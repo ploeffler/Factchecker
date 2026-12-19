@@ -35,6 +35,10 @@ Vor WordPress steht Caddy und ist der einzige Dienst mit offenen Ports (`HTTP_PO
 
 Zertifikate liegen im Volume `caddy_data` und überstehen Neustarts. WordPress erkennt HTTPS über den Header `X-Forwarded-Proto`; `WP_HOME` und `WP_SITEURL` kommen aus `WP_URL`.
 
+### Portainer
+
+Für Portainer gibt es [`docker/portainer/docker-compose.yml`](docker/portainer/docker-compose.yml). Sie braucht keinen Build und keine Dateien, alle Images kommen fertig aus der Registry. In Portainer unter Stacks › Add stack › Web editor den Inhalt einfügen und unter „Environment variables“ mindestens `WP_ADMIN_PASSWORD` und `DB_PASSWORD` eintragen. Alle anderen Variablen aus `.env.example` sind optional und haben dieselben Standardwerte. `FACTCHECKER_TAG` wählt die Image-Version: `edge` (Standard, jeder Stand von `main`), `latest` (letzte Release) oder eine feste Version wie `v1.0.0`.
+
 ## Quellen und Gruppierung
 
 - **Quellen** (Menü Factchecker › Quellen): beliebig viele Feeds, je mit Abrufintervall, optionalem Laden des Artikeltexts und überprüfbaren Angaben (Eigentümer, Finanzierung, Gattung, Land, Presserat) statt einer Links/Rechts-Einordnung.
