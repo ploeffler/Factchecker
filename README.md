@@ -2,7 +2,7 @@
 
 WordPress-Plugin, das Nachrichten aus beliebig vielen RSS-Feeds und Quellseiten sammelt, zu Ereignissen gruppiert und jedes Ereignis quellenübergreifend mit KI prüft. Optional als fertiges Docker-Image mit vorinstalliertem WordPress.
 
-> Status: in Entwicklung. Sammeln und Gruppieren funktionieren; Prüfung und Veröffentlichung folgen.
+> Status: in Entwicklung. Sammeln, Gruppieren und Prüfen funktionieren; Veröffentlichung als Beiträge folgt.
 
 Die Bewertung ist eine automatische Konsistenz- und Belegprüfung über die gesammelten Quellen, keine unabhängige Wahrheitsfeststellung.
 
@@ -25,6 +25,14 @@ Der Dienst `cron` stößt alle `FACTCHECKER_INTERVAL_MINUTES` Minuten einen Lauf
 - **Import** (Factchecker › Quellen importieren): OPML-Datei aus einem Feedreader oder eine Liste von Adressen. Bei normalen Webseiten wird der angekündigte Feed (`<link rel="alternate">`) gesucht.
 - **Abruf**: fällige Feeds in Stapeln, Duplikate über eine normalisierte URL (ohne `utm_*`, `ref`, `fbclid`), geänderte Überschriften werden nachgeführt. Artikeltexte nur von öffentlichen Seiten derselben Website; Consent-, Login- und Paywall-Seiten werden erkannt und übersprungen.
 - **Gruppierung** (Factchecker › Ereignisse): regelbasierter Abgleich der Überschriften aus [PersonalNewsHost](https://github.com/ploeffler/PersonalNewsHost), nach PHP portiert. Grenzfälle (zwei gemeinsame Wortstämme, höchstens 6 Stunden auseinander, verschiedene Medien) entscheidet das eingestellte Sprachmodell, in beiden Reihenfolgen gefragt; nur ein übereinstimmendes „ja“ zählt. Verschiedene Orte halten Meldungen immer getrennt.
+
+## Prüfung
+
+- **Vorprüfung ohne KI:** abweichende Zahlen von Verletzten oder Toten, Sätze, die sich nur durch eine Verneinung oder ein „möglicherweise“ unterscheiden, und nahezu gleichlautende Texte (übernommene Agenturmeldungen zählen als eine Quelle).
+- **KI-Abgleich:** Das Sprachmodell nennt 3 bis 8 Kernaussagen und für jede Quelle, ob sie die Aussage stützt, ihr widerspricht oder sie nicht erwähnt, jeweils mit wörtlichem Zitat. Jedes Zitat wird gegen den gespeicherten Text geprüft. Stimmt eines nicht, gibt es einen Korrekturlauf; danach wird das Ereignis zurückgestellt.
+- **Bewertung je Aussage und Ereignis:** Mehrfach belegt, Amtlich bestätigt, Einzelquelle, Widersprüchlich, Nicht prüfbar.
+- **Gesicherte Quellen:** Administratoren können Quellen wie Polizei oder Behörden mit Begründung als „gesichert“ einstufen (mit Änderungsprotokoll). Was eine gesicherte Quelle bestätigt, gilt als belegt; Widerspruch anderer Medien wird markiert. Ereignisse mit gesicherter Quelle werden auch mit nur einem Medium geprüft.
+- **Kostenbremse:** geprüft wird ab 2 Medien (einstellbar), erneut nur bei neuen Meldungen, mit Grenzen je Lauf und je 24 Stunden.
 
 ## Auslöser für Läufe
 

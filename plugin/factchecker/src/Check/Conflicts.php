@@ -21,27 +21,27 @@ use Factchecker\Grouping\Text;
 final class Conflicts {
 
 	private const NUMBERS = array(
-		'kein'      => '0',
-		'keine'     => '0',
-		'keinen'    => '0',
-		'ein'       => '1',
-		'eine'      => '1',
-		'einer'     => '1',
-		'zwei'      => '2',
-		'drei'      => '3',
-		'vier'      => '4',
-		'fünf'      => '5',
-		'sechs'     => '6',
-		'sieben'    => '7',
-		'acht'      => '8',
-		'neun'      => '9',
-		'zehn'      => '10',
-		'elf'       => '11',
-		'zwölf'     => '12',
-		'dreizehn'  => '13',
-		'vierzehn'  => '14',
-		'fünfzehn'  => '15',
-		'zwanzig'   => '20',
+		'kein'     => '0',
+		'keine'    => '0',
+		'keinen'   => '0',
+		'ein'      => '1',
+		'eine'     => '1',
+		'einer'    => '1',
+		'zwei'     => '2',
+		'drei'     => '3',
+		'vier'     => '4',
+		'fünf'     => '5',
+		'sechs'    => '6',
+		'sieben'   => '7',
+		'acht'     => '8',
+		'neun'     => '9',
+		'zehn'     => '10',
+		'elf'      => '11',
+		'zwölf'    => '12',
+		'dreizehn' => '13',
+		'vierzehn' => '14',
+		'fünfzehn' => '15',
+		'zwanzig'  => '20',
 	);
 
 	private const NEGATIVE  = array( 'nicht', 'kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines', 'nie', 'not', 'no' );
@@ -201,7 +201,7 @@ final class Conflicts {
 		$result = array();
 		$number = array();
 		foreach ( $keys as $k => $key ) {
-			$number[ $cluster[ $k ] ] = $number[ $cluster[ $k ] ] ?? count( $number ) + 1;
+			$number[ $cluster[ $k ] ]         = $number[ $cluster[ $k ] ] ?? count( $number ) + 1;
 			$result[ $members[ $key ]['id'] ] = $number[ $cluster[ $k ] ];
 		}
 		return $result;

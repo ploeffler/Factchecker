@@ -14,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '1';
+	public const VERSION = '2';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
 	 * Table name with prefix.
 	 *
-	 * @param string $name articles, events or pairs.
+	 * @param string $name articles, events, pairs, checks, claims or evidence.
 	 */
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -46,6 +46,9 @@ final class Schema {
 		$articles = self::table( 'articles' );
 		$events   = self::table( 'events' );
 		$pairs    = self::table( 'pairs' );
+		$claims   = self::table( 'claims' );
+		$evidence = self::table( 'evidence' );
+		$checks   = self::table( 'checks' );
 		dbDelta(
 			"CREATE TABLE {$articles} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -79,6 +82,11 @@ CREATE TABLE {$events} (
   status varchar(20) NOT NULL DEFAULT 'new',
   post_id bigint(20) unsigned NOT NULL DEFAULT 0,
   updated_at int(10) unsigned NOT NULL DEFAULT 0,
+  rating varchar(20) NOT NULL DEFAULT '',
+  summary text NOT NULL,
+  checked_at int(10) unsigned NOT NULL DEFAULT 0,
+  checked_count int(10) unsigned NOT NULL DEFAULT 0,
+  check_id bigint(20) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY  (id),
   KEY last_at (last_at),
   KEY status (status)
@@ -89,6 +97,45 @@ CREATE TABLE {$pairs} (
   model varchar(190) NOT NULL DEFAULT '',
   decided_at int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY  (pair_key)
+) {$charset};
+CREATE TABLE {$checks} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  provider varchar(40) NOT NULL DEFAULT '',
+  model varchar(190) NOT NULL DEFAULT '',
+  started_at int(10) unsigned NOT NULL DEFAULT 0,
+  duration_ms int(10) unsigned NOT NULL DEFAULT 0,
+  rounds tinyint(3) unsigned NOT NULL DEFAULT 0,
+  status varchar(20) NOT NULL DEFAULT '',
+  rating varchar(20) NOT NULL DEFAULT '',
+  article_count int(10) unsigned NOT NULL DEFAULT 0,
+  details mediumtext NOT NULL,
+  error text NOT NULL,
+  PRIMARY KEY  (id),
+  KEY event_id (event_id),
+  KEY started_at (started_at)
+) {$charset};
+CREATE TABLE {$claims} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  check_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  position tinyint(3) unsigned NOT NULL DEFAULT 0,
+  claim text NOT NULL,
+  kind varchar(20) NOT NULL DEFAULT '',
+  rating varchar(20) NOT NULL DEFAULT '',
+  flags varchar(190) NOT NULL DEFAULT '',
+  PRIMARY KEY  (id),
+  KEY check_id (check_id),
+  KEY event_id (event_id)
+) {$charset};
+CREATE TABLE {$evidence} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  claim_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  article_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  stance varchar(20) NOT NULL DEFAULT '',
+  quote text NOT NULL,
+  PRIMARY KEY  (id),
+  KEY claim_id (claim_id)
 ) {$charset};"
 		);
 		update_option( self::OPTION, self::VERSION );
@@ -99,7 +146,7 @@ CREATE TABLE {$pairs} (
 	 */
 	public static function drop(): void {
 		global $wpdb;
-		foreach ( array( 'articles', 'events', 'pairs' ) as $name ) {
+		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence' ) as $name ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table( $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 		}
 		delete_option( self::OPTION );

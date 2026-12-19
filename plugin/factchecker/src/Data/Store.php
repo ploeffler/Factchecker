@@ -220,6 +220,7 @@ final class Store {
 		$deleted  = (int) $wpdb->query( $wpdb->prepare( "DELETE a FROM {$articles} a LEFT JOIN {$events} e ON e.id = a.event_id WHERE a.first_seen_at < %d AND (e.id IS NULL OR e.post_id = 0)", $cutoff ) );
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$pairs} WHERE decided_at < %d", $cutoff ) );
 		self::delete_empty_events();
+		self::delete_orphans();
 		return $deleted;
 	}
 
@@ -234,6 +235,183 @@ final class Store {
 		$result = array();
 		foreach ( (array) $wpdb->get_results( "SELECT source_id, COUNT(*) AS n FROM {$table} GROUP BY source_id" ) as $row ) {
 			$result[ (int) $row->source_id ] = (int) $row->n;
+		}
+		return $result;
+	}
+
+	/**
+	 * Events changed since their last check, active after a time, with
+	 * enough media or an article from one of the given sources.
+	 *
+	 * @param int   $since          Unix time.
+	 * @param int   $min_publishers Minimum number of media.
+	 * @param int[] $source_ids     Sources that make an event due on their own (secured).
+	 * @param int   $limit          Rows.
+	 * @return object[]
+	 */
+	public static function events_to_check( int $since, int $min_publishers, array $source_ids, int $limit = 200 ): array {
+		global $wpdb;
+		$events   = Schema::table( 'events' );
+		$articles = Schema::table( 'articles' );
+		$secured  = $source_ids ? implode( ',', array_map( 'intval', $source_ids ) ) : '0';
+		return (array) $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$events} e WHERE e.article_count <> e.checked_count AND e.last_at > %d
+				AND ( e.publisher_count >= %d OR EXISTS ( SELECT 1 FROM {$articles} a WHERE a.event_id = e.id AND a.source_id IN ({$secured}) ) )
+				ORDER BY e.publisher_count DESC, e.last_at DESC LIMIT %d",
+				$since,
+				$min_publishers,
+				$limit
+			)
+		);
+	}
+
+	/**
+	 * One event.
+	 *
+	 * @param int $id Event id.
+	 */
+	public static function event( int $id ): ?object {
+		global $wpdb;
+		$table = Schema::table( 'events' );
+		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ) ) ?: null;
+	}
+
+	/**
+	 * Full articles of an event, oldest first.
+	 *
+	 * @param int $event_id Event id.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function event_articles( int $event_id ): array {
+		global $wpdb;
+		$table = Schema::table( 'articles' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A );
+	}
+
+	/**
+	 * Number of checks started after a time.
+	 *
+	 * @param int $since Unix time.
+	 */
+	public static function checks_since( int $since ): int {
+		global $wpdb;
+		$table = Schema::table( 'checks' );
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE started_at > %d", $since ) );
+	}
+
+	/**
+	 * Stores a check, replaces the event's claims and updates the event.
+	 *
+	 * @param int                 $event_id Event id.
+	 * @param array<string,mixed> $check    Row for the checks table.
+	 * @param array<int,array>    $claims   Rated claims with evidence (article ids as source_id).
+	 * @param array<string,mixed> $event    Event columns to update.
+	 */
+	public static function save_check( int $event_id, array $check, array $claims, array $event ): int {
+		global $wpdb;
+		$wpdb->insert( Schema::table( 'checks' ), $check + array( 'event_id' => $event_id ) );
+		$check_id = (int) $wpdb->insert_id;
+		if ( 'error' === $check['status'] ) {
+			return $check_id;
+		}
+		$claims_table   = Schema::table( 'claims' );
+		$evidence_table = Schema::table( 'evidence' );
+		$wpdb->query( $wpdb->prepare( "DELETE v FROM {$evidence_table} v JOIN {$claims_table} c ON c.id = v.claim_id WHERE c.event_id = %d", $event_id ) );
+		$wpdb->delete( $claims_table, array( 'event_id' => $event_id ) );
+		foreach ( array_values( $claims ) as $position => $claim ) {
+			$wpdb->insert(
+				$claims_table,
+				array(
+					'check_id' => $check_id,
+					'event_id' => $event_id,
+					'position' => $position,
+					'claim'    => $claim['text'],
+					'kind'     => $claim['kind'],
+					'rating'   => $claim['rating'] ?? '',
+					'flags'    => implode( ',', $claim['flags'] ?? array() ),
+				)
+			);
+			$claim_id = (int) $wpdb->insert_id;
+			foreach ( $claim['evidence'] as $item ) {
+				$wpdb->insert(
+					$evidence_table,
+					array(
+						'claim_id'   => $claim_id,
+						'article_id' => (int) $item['source_id'],
+						'stance'     => $item['stance'],
+						'quote'      => $item['quote'],
+					)
+				);
+			}
+		}
+		$wpdb->update( Schema::table( 'events' ), $event + array( 'check_id' => $check_id ), array( 'id' => $event_id ) );
+		return $check_id;
+	}
+
+	/**
+	 * Claims with evidence of some events.
+	 *
+	 * @param int[] $event_ids Event ids.
+	 * @return array<int,object[]> Claims by event id; each claim has an evidence list.
+	 */
+	public static function claims_of( array $event_ids ): array {
+		global $wpdb;
+		if ( ! $event_ids ) {
+			return array();
+		}
+		$claims_table   = Schema::table( 'claims' );
+		$evidence_table = Schema::table( 'evidence' );
+		$list           = implode( ',', array_map( 'intval', $event_ids ) );
+		$claims         = (array) $wpdb->get_results( "SELECT * FROM {$claims_table} WHERE event_id IN ({$list}) ORDER BY event_id, position" );
+		if ( ! $claims ) {
+			return array();
+		}
+		$ids      = implode( ',', array_map( static fn( $c ): int => (int) $c->id, $claims ) );
+		$evidence = array();
+		foreach ( (array) $wpdb->get_results( "SELECT * FROM {$evidence_table} WHERE claim_id IN ({$ids})" ) as $row ) {
+			$evidence[ (int) $row->claim_id ][] = $row;
+		}
+		$result = array();
+		foreach ( $claims as $claim ) {
+			$claim->evidence                    = $evidence[ (int) $claim->id ] ?? array();
+			$result[ (int) $claim->event_id ][] = $claim;
+		}
+		return $result;
+	}
+
+	/**
+	 * Removes claims, evidence and check logs of events that no longer exist.
+	 */
+	public static function delete_orphans(): void {
+		global $wpdb;
+		$events   = Schema::table( 'events' );
+		$claims   = Schema::table( 'claims' );
+		$evidence = Schema::table( 'evidence' );
+		$checks   = Schema::table( 'checks' );
+		$wpdb->query( "DELETE v FROM {$evidence} v LEFT JOIN {$claims} c ON c.id = v.claim_id WHERE c.id IS NULL" );
+		$wpdb->query( "DELETE c FROM {$claims} c LEFT JOIN {$events} e ON e.id = c.event_id WHERE e.id IS NULL" );
+		$wpdb->query( "DELETE k FROM {$checks} k LEFT JOIN {$events} e ON e.id = k.event_id WHERE e.id IS NULL" );
+		$wpdb->query( "DELETE v FROM {$evidence} v LEFT JOIN {$claims} c ON c.id = v.claim_id WHERE c.id IS NULL" );
+	}
+
+	/**
+	 * Decoded details of checks.
+	 *
+	 * @param int[] $check_ids Check ids.
+	 * @return array<int,array<string,mixed>> By check id.
+	 */
+	public static function check_details( array $check_ids ): array {
+		global $wpdb;
+		$check_ids = array_filter( array_map( 'intval', $check_ids ) );
+		if ( ! $check_ids ) {
+			return array();
+		}
+		$table  = Schema::table( 'checks' );
+		$list   = implode( ',', $check_ids );
+		$result = array();
+		foreach ( (array) $wpdb->get_results( "SELECT id, details FROM {$table} WHERE id IN ({$list})" ) as $row ) {
+			$result[ (int) $row->id ] = (array) json_decode( (string) $row->details, true );
 		}
 		return $result;
 	}
