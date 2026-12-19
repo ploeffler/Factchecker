@@ -42,6 +42,7 @@ final class Renderer {
 		if ( '' !== (string) ( $data['summary'] ?? '' ) ) {
 			$out[] = self::paragraph( esc_html( $data['summary'] ) );
 		}
+		$out     = array_merge( $out, self::body( (string) ( $data['body'] ?? '' ) ) );
 		$sources = self::sources( $data );
 		$claims  = (array) ( $data['claims'] ?? array() );
 		$html    = self::overview( $data, $claims );
@@ -54,6 +55,30 @@ final class Renderer {
 		$html .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
 		$out[] = "<!-- wp:html -->\n<div class=\"fc-report\">" . $html . "</div>\n<!-- /wp:html -->";
 		return implode( "\n\n", $out ) . "\n";
+	}
+
+	/**
+	 * Blocks of the full text: paragraphs and subheadings ("## "). References
+	 * [Q1] stay visible as plain text.
+	 *
+	 * @param string $body Full text.
+	 * @return string[]
+	 */
+	public static function body( string $body ): array {
+		$blocks = array();
+		foreach ( preg_split( '/\n{2,}/', trim( $body ) ) ?: array() as $part ) {
+			$part = trim( $part );
+			if ( '' === $part ) {
+				continue;
+			}
+			if ( str_starts_with( $part, '## ' ) && ! str_contains( $part, "\n" ) ) {
+				$text     = trim( substr( $part, 3 ) );
+				$blocks[] = "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . esc_html( $text ) . "</h3>\n<!-- /wp:heading -->";
+				continue;
+			}
+			$blocks[] = self::paragraph( nl2br( esc_html( $part ) ) );
+		}
+		return $blocks;
 	}
 
 	/**

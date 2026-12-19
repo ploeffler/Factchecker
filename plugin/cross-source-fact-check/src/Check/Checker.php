@@ -42,11 +42,18 @@ final class Checker {
 	 * JSON schema of the answer.
 	 *
 	 * @param string[] $ressorts Allowed ressorts; empty for none.
+	 * @param bool     $body     Whether the answer also holds the full text.
 	 * @return array<string,mixed>
 	 */
-	public static function schema( array $ressorts = array() ): array {
-		$extra    = array();
+	public static function schema( array $ressorts = array(), bool $body = false ): array {
+		$extra = array();
+		if ( $body ) {
+			$extra['fliesstext'] = array( 'type' => 'string' );
+		}
 		$required = array( 'zusammenfassung', 'aussagen' );
+		if ( $body ) {
+			$required[] = 'fliesstext';
+		}
 		if ( $ressorts ) {
 			$extra['ressort']       = array(
 				'type' => 'string',
@@ -146,7 +153,7 @@ final class Checker {
 	 * @param array<string,mixed>            $answer  Model answer.
 	 * @param array<int,array<string,mixed>> $sources Sources in prompt order.
 	 * @param string[]                       $ressorts Allowed ressorts.
-	 * @return array{summary:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,tags:string[]}
+	 * @return array{summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,tags:string[]}
 	 */
 	public static function verify( array $answer, array $sources, array $ressorts = array() ): array {
 		$sources = array_values( $sources );
@@ -195,6 +202,7 @@ final class Checker {
 		}
 		return array(
 			'summary' => trim( (string) ( $answer['zusammenfassung'] ?? '' ) ),
+			'body'    => Length::clean_body( (string) ( $answer['fliesstext'] ?? '' ), count( $sources ) ),
 			'claims'  => array_slice( $claims, 0, 8 ),
 			'failed'  => $failed,
 			'ressort' => in_array( $ressort, $ressorts, true ) ? $ressort : '',
@@ -208,24 +216,26 @@ final class Checker {
 	 * @param Provider                       $provider Language model.
 	 * @param array<int,array<string,mixed>> $sources  Sources (articles with publisher and secured).
 	 * @param string[]                       $ressorts Ressorts the model may choose from.
+	 * @param string                         $level    Length level (see Length).
 	 * @return array<string,mixed> status (checked, held, error), summary, claims with rating, conflicts, ressort, tags.
 	 */
-	public static function check( Provider $provider, array $sources, array $ressorts = array() ): array {
+	public static function check( Provider $provider, array $sources, array $ressorts = array(), string $level = 'short' ): array {
 		$sources   = array_slice( array_values( $sources ), 0, self::MAX_SOURCES );
 		$conflicts = array_merge( Conflicts::numeric( $sources ), Conflicts::wording( $sources ) );
 		$clusters  = Conflicts::independence( $sources );
-		$schema    = self::schema( $ressorts );
+		$schema    = self::schema( $ressorts, Length::target( $level ) > 0 );
+		$system    = self::SYSTEM . Length::instruction( $level );
 		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nRessorts: " . implode( ', ', $ressorts ) : '' );
 		$rounds    = 0;
 		try {
-			$answer = $provider->complete( self::SYSTEM, $prompt, $schema );
+			$answer = $provider->complete( $system, $prompt, $schema );
 			++$rounds;
 			$result = self::verify( $answer, $sources, $ressorts );
 			if ( $result['failed'] ) {
 				$fix    = "\n\nDiese Zitate stehen nicht wörtlich in der angegebenen Quelle:\n"
 					. implode( "\n", array_map( static fn( array $f ): string => $f['quelle'] . ': ' . $f['zitat'], $result['failed'] ) )
 					. "\n\nBeantworte die Aufgabe erneut. Kopiere Zitate Zeichen für Zeichen aus der jeweiligen Quelle oder setze erwaehnt_nicht.";
-				$answer = $provider->complete( self::SYSTEM, $prompt . $fix, $schema );
+				$answer = $provider->complete( $system, $prompt . $fix, $schema );
 				++$rounds;
 				$result = self::verify( $answer, $sources, $ressorts );
 			}
@@ -238,6 +248,7 @@ final class Checker {
 		}
 		$base = array(
 			'summary'   => $result['summary'],
+			'body'      => $result['body'],
 			'conflicts' => $conflicts,
 			'clusters'  => $clusters,
 			'rounds'    => $rounds,
