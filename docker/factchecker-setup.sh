@@ -34,7 +34,7 @@ setup() {
   install_plugin
   if ! wpcli core is-installed >/dev/null 2>&1; then
     wpcli core install \
-      --url="${WP_URL:-http://localhost:8080}" \
+      --url="${WP_URL:-https://localhost}" \
       --title="${WP_TITLE:-Factchecker}" \
       --admin_user="${WP_ADMIN_USER:-admin}" \
       --admin_password="${WP_ADMIN_PASSWORD:?WP_ADMIN_PASSWORD fehlt in .env}" \
@@ -57,9 +57,18 @@ setup() {
 if [ "$ROLE" = "cron" ]; then
   wait_for_wordpress
   until wpcli core is-installed >/dev/null 2>&1; do sleep 10; done
+  # WP-Cron is disabled in wp-config (no loopback through the proxy needed);
+  # due WordPress events run here every minute, Factchecker every N minutes.
+  interval=$(( ${FACTCHECKER_INTERVAL_MINUTES:-15} * 60 ))
+  last=0
   while true; do
-    wpcli factchecker run || true
-    sleep "$(( ${FACTCHECKER_INTERVAL_MINUTES:-15} * 60 ))"
+    now=$(date +%s)
+    if [ $(( now - last )) -ge "$interval" ]; then
+      wpcli factchecker run || true
+      last=$now
+    fi
+    wpcli cron event run --due-now --quiet || true
+    sleep 60
   done
 fi
 

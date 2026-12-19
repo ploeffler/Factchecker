@@ -44,3 +44,12 @@ jobs:
           tags: |
             ghcr.io/ploeffler/factchecker:latest
             ghcr.io/ploeffler/factchecker:${{ github.ref_name }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/caddy/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/ploeffler/factchecker-caddy:latest
+            ghcr.io/ploeffler/factchecker-caddy:${{ github.ref_name }}
