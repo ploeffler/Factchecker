@@ -21,9 +21,10 @@ final class Runner {
 
 	/**
 	 * Pipeline stages in order. Each stage is a WordPress action that the
-	 * components hook into (fetch, group, check, publish posts).
+	 * components hook into (fetch, group, detect breaking news, check,
+	 * publish posts).
 	 */
-	public const STAGES = array( 'fetch', 'group', 'check', 'publish' );
+	public const STAGES = array( 'fetch', 'group', 'breaking', 'check', 'publish' );
 
 	/**
 	 * Runs all stages, or the given ones.

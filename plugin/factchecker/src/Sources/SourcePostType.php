@@ -75,6 +75,7 @@ final class SourcePostType {
 			'fc_fetch_interval'   => array( 'integer', 15 ),
 			'fc_fulltext'         => array( 'boolean', false ),
 			'fc_active'           => array( 'boolean', true ),
+			'fc_breaking_feed'    => array( 'boolean', false ),
 			'fc_owner'            => array( 'string', '' ),
 			'fc_financing'        => array( 'string', '' ),
 			'fc_genre'            => array( 'string', '' ),

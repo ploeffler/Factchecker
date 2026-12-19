@@ -103,7 +103,7 @@ final class SourcesAdmin {
 		echo '</td></tr><tr><th><label for="fc_press_council">' . esc_html__( 'Presserat', 'factchecker' ) . '</label></th><td>';
 		self::select( 'fc_press_council', SourcePostType::press_council_options(), (string) $m( 'fc_press_council' ) );
 		echo '</td></tr><tr><th><label for="fc_fetch_interval">' . esc_html__( 'Abrufintervall (Minuten)', 'factchecker' ) . '</label></th><td><input type="number" min="1" max="1440" id="fc_fetch_interval" name="fc_fetch_interval" value="' . esc_attr( (string) ( (int) $m( 'fc_fetch_interval' ) ?: 15 ) ) . '"></td></tr>';
-		echo '<tr><th>' . esc_html__( 'Optionen', 'factchecker' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'aktiv', 'factchecker' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Artikeltext von der verlinkten Seite laden, wenn der Feed nur Anrisse liefert', 'factchecker' ) . '</label></td></tr>';
+		echo '<tr><th>' . esc_html__( 'Optionen', 'factchecker' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'aktiv', 'factchecker' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Artikeltext von der verlinkten Seite laden, wenn der Feed nur Anrisse liefert', 'factchecker' ) . '</label><br><label><input type="checkbox" name="fc_breaking_feed" value="1"' . checked( (bool) $m( 'fc_breaking_feed' ), true, false ) . '> ' . esc_html__( 'Eil-Feed: jede neue Meldung daraus gilt als Eilmeldung', 'factchecker' ) . '</label></td></tr>';
 		echo '</table>';
 		self::render_reliability( $post->ID );
 		echo '<p class="description">' . esc_html__( 'Die Angaben zu Eigentümer, Finanzierung, Gattung, Land und Presserat sind überprüfbare Fakten über die Quelle. Factchecker nutzt sie, um zu zeigen, wie breit ein Ereignis belegt ist, und ordnet Quellen keinem politischen Lager zu.', 'factchecker' ) . '</p>';
@@ -230,6 +230,7 @@ final class SourcesAdmin {
 		update_post_meta( $post_id, 'fc_fetch_interval', min( 1440, max( 1, (int) $value( 'fc_fetch_interval' ) ?: 15 ) ) );
 		update_post_meta( $post_id, 'fc_active', '1' === $value( 'fc_active' ) );
 		update_post_meta( $post_id, 'fc_fulltext', '1' === $value( 'fc_fulltext' ) );
+		update_post_meta( $post_id, 'fc_breaking_feed', '1' === $value( 'fc_breaking_feed' ) );
 		if ( isset( $_POST['fc_reliability'] ) && ! self::set_reliability( $post_id, $value( 'fc_reliability' ), $value( 'fc_reliability_note' ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 			set_transient( 'factchecker_source_notice_' . get_current_user_id(), __( 'Für „gesichert“ braucht es eine Begründung. Die Einstufung wurde nicht geändert.', 'factchecker' ), MINUTE_IN_SECONDS );
 		}

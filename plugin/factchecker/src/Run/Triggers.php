@@ -115,7 +115,7 @@ final class Triggers {
 	 * ## OPTIONS
 	 *
 	 * [--stages=<stages>]
-	 * : Comma-separated stages: fetch,group,check,publish
+	 * : Comma-separated stages: fetch,group,breaking,check,publish
 	 *
 	 * @param string[]             $args       Positional arguments.
 	 * @param array<string,string> $assoc_args Named arguments.

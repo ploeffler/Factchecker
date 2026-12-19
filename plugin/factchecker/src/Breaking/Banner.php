@@ -1,0 +1,124 @@
+<?php
+/**
+ * Breaking-news banner in the frontend: block, shortcode and optionally
+ * shown automatically at the top of every page.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Breaking;
+
+use Factchecker\Check\Rating;
+use Factchecker\Data\Store;
+use Factchecker\Publish\Categories;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Renders the banner.
+ */
+final class Banner {
+
+	public const AUTO_OPTION = 'factchecker_breaking_banner';
+	private const MAX        = 3;
+
+	/**
+	 * Hooks block, shortcode and the automatic banner.
+	 */
+	public static function register(): void {
+		add_action( 'init', array( self::class, 'init' ) );
+		add_action( 'wp_body_open', array( self::class, 'auto' ) );
+	}
+
+	/**
+	 * Registers block, shortcode and style.
+	 */
+	public static function init(): void {
+		add_shortcode( 'factchecker_eilmeldung', array( self::class, 'render' ) );
+		wp_register_style( 'factchecker-banner', false, array(), FACTCHECKER_VERSION );
+		wp_add_inline_style( 'factchecker-banner', self::css() );
+		wp_register_script( 'factchecker-banner-block', plugins_url( 'assets/banner-block.js', FACTCHECKER_FILE ), array( 'wp-blocks', 'wp-element', 'wp-server-side-render' ), FACTCHECKER_VERSION, true );
+		register_block_type(
+			'factchecker/eilmeldung',
+			array(
+				'editor_script'   => 'factchecker-banner-block',
+				'render_callback' => array( self::class, 'render' ),
+			)
+		);
+	}
+
+	/**
+	 * Shows the banner at the top of each frontend page when enabled.
+	 */
+	public static function auto(): void {
+		if ( '1' === (string) get_option( self::AUTO_OPTION, '1' ) && ! is_admin() ) {
+			echo self::render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
+		}
+	}
+
+	/**
+	 * Current breaking posts: in the category "Eilmeldung", mark not ended.
+	 *
+	 * @return \WP_Post[]
+	 */
+	public static function posts(): array {
+		$term = term_exists( Categories::BREAKING, 'category', Categories::parent() );
+		if ( ! $term ) {
+			return array();
+		}
+		return get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => self::MAX,
+				'cat'            => (int) $term['term_id'],
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- few posts in one category.
+					array(
+						'key'     => '_fc_breaking_until',
+						'value'   => time(),
+						'compare' => '>',
+						'type'    => 'NUMERIC',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Banner markup, empty when there is no current breaking news.
+	 */
+	public static function render(): string {
+		$posts = self::posts();
+		if ( ! $posts ) {
+			return '';
+		}
+		wp_enqueue_style( 'factchecker-banner' );
+		$items = '';
+		foreach ( $posts as $post ) {
+			$event  = Store::event( (int) get_post_meta( $post->ID, '_fc_event_id', true ) );
+			$status = __( 'Prüfung läuft', 'factchecker' );
+			if ( $event && 'checked' === $event->status && '' !== (string) $event->rating ) {
+				$status = Rating::LABELS[ $event->rating ] ?? $event->rating;
+			}
+			$items .= sprintf(
+				'<li><a href="%1$s">%2$s</a> <span class="fc-breaking-meta">%3$s · %4$s</span></li>',
+				esc_url( get_permalink( $post ) ),
+				esc_html( get_the_title( $post ) ),
+				esc_html( get_the_time( 'H:i', $post ) ),
+				esc_html( $status )
+			);
+		}
+		return '<aside class="fc-breaking" role="region" aria-label="' . esc_attr__( 'Eilmeldungen', 'factchecker' ) . '"><strong class="fc-breaking-label">' . esc_html__( 'Eilmeldung', 'factchecker' ) . '</strong><ul>' . $items . '</ul></aside>';
+	}
+
+	/**
+	 * Banner style.
+	 */
+	private static function css(): string {
+		return '.fc-breaking{display:flex;gap:.75em;align-items:baseline;background:#b00020;color:#fff;padding:.6em 1em;font-size:1rem;line-height:1.4}'
+			. '.fc-breaking-label{text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}'
+			. '.fc-breaking ul{list-style:none;margin:0;padding:0}'
+			. '.fc-breaking a{color:#fff;font-weight:600}'
+			. '.fc-breaking-meta{opacity:.85;font-size:.9em}';
+	}
+}
