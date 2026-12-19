@@ -196,7 +196,7 @@ final class CheckStage {
 		$sources  = self::sources( $event_id );
 		$provider = Registry::make();
 		$started  = microtime( true );
-		$result   = Checker::check( $provider, $sources, \Factchecker\Publish\Categories::ressorts() );
+		$result   = Checker::check( $provider, $sources, \Factchecker\Publish\Categories::ressorts(), Length::level( substr( (string) get_locale(), 0, 2 ) ) );
 		$coverage = self::coverage( $sources );
 		$check    = array(
 			'provider'      => $provider::id(),
@@ -210,6 +210,7 @@ final class CheckStage {
 			'details'       => (string) wp_json_encode(
 				array(
 					'summary'   => $result['summary'] ?? '',
+					'body'      => $result['body'] ?? '',
 					'conflicts' => $result['conflicts'] ?? array(),
 					'clusters'  => $result['clusters'] ?? array(),
 					'failed'    => $result['failed'] ?? array(),

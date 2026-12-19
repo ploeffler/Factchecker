@@ -12,6 +12,7 @@ use Factchecker\Breaking\Banner;
 use Factchecker\Breaking\BreakingStage;
 use Factchecker\Breaking\Detector;
 use Factchecker\Check\CheckStage;
+use Factchecker\Check\Length;
 use Factchecker\Publish\Categories;
 use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
@@ -94,6 +95,23 @@ final class SettingsPage {
 				'type'              => 'string',
 				'default'           => 'after_check',
 				'sanitize_callback' => static fn( $value ): string => isset( Publisher::modes()[ $value ] ) ? (string) $value : 'after_check',
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Length::OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => Length::DEFAULT_LEVEL,
+				'sanitize_callback' => array( Length::class, 'sanitize' ),
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Length::LANGUAGES_OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( Length::class, 'sanitize_languages' ),
 			)
 		);
 		register_setting(
@@ -228,6 +246,16 @@ final class SettingsPage {
 		foreach ( Publisher::modes() as $key => $label ) {
 			echo '<label><input type="radio" name="' . esc_attr( Publisher::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Publisher::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
 		}
+		echo '</td></tr><tr><th>' . esc_html__( 'Length of posts', 'cross-source-fact-check' ) . '</th><td>';
+		foreach ( Length::labels() as $key => $label ) {
+			echo '<label><input type="radio" name="' . esc_attr( Length::OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Length::level(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
+		}
+		$overrides = '';
+		foreach ( (array) get_option( Length::LANGUAGES_OPTION, array() ) as $code => $level ) {
+			$overrides .= $code . '=' . $level . "\n";
+		}
+		echo '<p class="description">' . esc_html__( 'The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …', 'cross-source-fact-check' ) . '</p>';
+		echo '<p><label for="fc_length_languages">' . esc_html__( 'Different length per language (one "code=level" per line, e.g. en=long)', 'cross-source-fact-check' ) . '</label><br><textarea id="fc_length_languages" name="' . esc_attr( Length::LANGUAGES_OPTION ) . '" rows="3" cols="20">' . esc_textarea( $overrides ) . '</textarea></p>';
 		echo '</td></tr><tr><th><label for="fc_parent">' . esc_html__( 'Parent category', 'cross-source-fact-check' ) . '</label></th><td>';
 		wp_dropdown_categories(
 			array(

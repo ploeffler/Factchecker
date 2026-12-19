@@ -219,6 +219,7 @@ final class Publisher {
 		}
 		$data = array(
 			'summary'   => (string) $event->summary,
+			'body'      => (string) ( $details['body'] ?? '' ),
 			'rating'    => (string) $event->rating,
 			'status'    => (string) $event->status,
 			'claims'    => $claims,
@@ -346,6 +347,7 @@ final class Publisher {
 		wp_set_object_terms( $post_id, '' !== (string) $event->rating ? array( Categories::rating_term( (string) $event->rating ) ) : array(), Categories::RATING_TAX );
 		wp_set_object_terms( $post_id, (array) ( $data['coverage']['countries'] ?? array() ), Categories::REGION_TAX );
 		update_post_meta( $post_id, '_fc_event_id', $event_id );
+		update_post_meta( $post_id, '_fc_summary', (string) $event->summary );
 		update_post_meta( $post_id, '_fc_content_hash', $hash );
 		update_post_meta( $post_id, '_fc_saved_hash', md5( (string) get_post_field( 'post_content', $post_id, 'raw' ) ) );
 		update_post_meta( $post_id, '_fc_article_count', (int) $event->article_count );
