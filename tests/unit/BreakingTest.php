@@ -1,0 +1,133 @@
+<?php
+/**
+ * Breaking-news rules, same cases as in PersonalNewsHost (tests/test_short_updates.py).
+ *
+ * @package Factchecker
+ */
+
+use Factchecker\Breaking\Detector;
+use Factchecker\Publish\Publisher;
+use PHPUnit\Framework\TestCase;
+
+final class BreakingTest extends TestCase {
+
+	private const NOW   = 1800000000;
+	private const TITLE = 'Hauseinsturz in New York: Mindestens acht Tote';
+
+	private static function article( string $title, string $text, string $publisher, int $minutes_ago = 10, int $source = 1 ): array {
+		$t = self::NOW - $minutes_ago * 60;
+		return array(
+			'title'         => $title,
+			'text'          => $text,
+			'publisher'     => $publisher,
+			'source_id'     => $source,
+			'published_at'  => $t,
+			'first_seen_at' => $t,
+		);
+	}
+
+	private static function reason( array $articles, array $settings = array() ): string {
+		return Detector::assess( $articles, Detector::settings( $settings ), self::NOW )[0];
+	}
+
+	private static function a(): array {
+		return self::article( self::TITLE, 'In New York ist ein Wohnhaus eingestürzt. Mindestens acht Menschen kamen ums Leben.', 'orf.at' );
+	}
+
+	private static function b(): array {
+		return self::article( self::TITLE, 'Ein Wohnhaus in New York ist eingestürzt. Die Feuerwehr sucht nach Verschütteten.', 'derstandard.at', 10, 2 );
+	}
+
+	public function test_serious_event_confirmed_by_two_media(): void {
+		$this->assertSame( array( 'severe', 2 ), Detector::assess( array( self::a(), self::b() ), Detector::settings( array() ), self::NOW ) );
+	}
+
+	public function test_single_medium_is_not_enough(): void {
+		$this->assertSame( '', self::reason( array( self::a() ) ) );
+	}
+
+	public function test_marker_or_breaking_feed_needs_one_medium(): void {
+		$this->assertSame( 'marked', self::reason( array( self::article( 'Eilmeldung: Nationalrat beschließt Budget', 'Der Nationalrat hat das Budget beschlossen.', 'orf.at' ) ) ) );
+		$this->assertSame( 'marked', self::reason( array( self::article( '+++ Regierung tritt zurück +++', '', 'orf.at' ) ) ) );
+		$feed = self::article( 'Nationalrat beschließt Budget', 'Der Nationalrat hat das Budget beschlossen.', 'sz.de', 10, 7 );
+		$this->assertSame( '', self::reason( array( $feed ) ) );
+		$this->assertSame( 'marked', self::reason( array( $feed ), array( 'breaking_sources' => array( 7 ) ) ) );
+	}
+
+	public function test_sports_and_closures_are_not_breaking(): void {
+		$this->assertSame( '', self::reason( array( self::article( 'Salzburg gewinnt Torshow bei Sturm', 'Salzburg gewann 4:3.', 'orf.at' ), self::article( 'Salzburg gewinnt Torshow bei Sturm', 'Salzburg siegte mit 4:3.', 'krone.at' ) ) ) );
+		$this->assertSame( '', self::reason( array( self::article( 'Weg zum Wasserfall gesperrt', 'Der Weg ist gesperrt.', 'orf.at' ), self::article( 'Weg zum Wasserfall gesperrt', 'Der Wanderweg bleibt gesperrt.', 'krone.at' ) ) ) );
+	}
+
+	public function test_dead_animals_are_not_deaths(): void {
+		$this->assertSame( '', self::reason( array( self::article( 'Strafantrag nach Fund von 400 toten Schweinen', '', 'orf.at' ), self::article( 'Strafantrag nach Fund von 400 toten Schweinen', '', 'derstandard.at' ) ) ) );
+		$this->assertFalse( Detector::serious( 'Zwei Tauben getötet' ) );
+		$this->assertTrue( Detector::serious( 'Mindestens zwei Tote bei Hauseinsturz' ) );
+		$this->assertFalse( Detector::serious( 'Energieagentur: Ölversorgung erholt sich erstmals seit Iran-Krieg' ) );
+	}
+
+	public function test_top_office_change(): void {
+		$this->assertSame( 'office', self::reason( array( self::article( 'Nvidia-Chef Huang tritt zurück', 'Jensen Huang tritt als Chef von Nvidia zurück.', 'orf.at' ), self::article( 'Nvidia-Chef Huang tritt zurück', 'Der Nvidia-Chef ist zurückgetreten.', 'krone.at' ) ) ) );
+	}
+
+	public function test_region_rule_needs_urgency_and_can_be_changed(): void {
+		$x = self::article( 'Russland droht Wien mit Vergeltung', 'Russland droht Österreich wegen der Ausweisung von Diplomaten.', 'orf.at' );
+		$y = self::article( 'Russland droht Wien mit Vergeltung', 'Moskau droht Wien nach Ausweisungen mit Konsequenzen.', 'derstandard.at' );
+		$this->assertSame( 'regional', self::reason( array( $x, $y ) ) );
+		$this->assertSame( '', self::reason( array( $x, $y ), array( 'region' => '' ) ) );
+		$this->assertSame( '', self::reason( array( $x, $y ), array( 'region' => "Bayern\nMünchen*" ) ) );
+		$m = self::article( 'Unwetter: Münchner Feuerwehr im Großeinsatz', 'In München ...', 'br.de' );
+		$n = self::article( 'Unwetter: Münchner Feuerwehr im Großeinsatz', 'Die Feuerwehr in München ...', 'sz.de' );
+		$this->assertSame( 'regional', self::reason( array( $m, $n ), array( 'region' => "Bayern\nMünchen*\nMünchner*" ) ) );
+		$this->assertSame( 'regional', self::reason( array( self::article( 'ÖVP droht mit Koalitionsbruch', '', 'orf.at' ), self::article( 'ÖVP droht mit Koalitionsbruch', '', 'krone.at' ) ) ) );
+		$this->assertSame( '', self::reason( array( self::article( 'Zuwanderung nach Österreich gesunken', '', 'orf.at' ), self::article( 'Zuwanderung nach Österreich gesunken', '', 'krone.at' ) ) ) );
+	}
+
+	public function test_old_or_stale_events_are_ignored(): void {
+		$old = self::a();
+		$old['published_at'] = self::NOW - 4 * HOUR_IN_SECONDS;
+		$old['first_seen_at'] = $old['published_at'];
+		$this->assertSame( '', self::reason( array( $old, self::b() ) ) );
+		$this->assertSame( '', self::reason( array( self::article( self::TITLE, '', 'orf.at', 120 ), self::article( self::TITLE, '', 'krone.at', 120 ) ) ) );
+	}
+
+	public function test_select_applies_brakes_and_prefers_marked(): void {
+		$s = Detector::settings( array() );
+		$c = array(
+			array( 'id' => 1, 'headline' => self::TITLE, 'reason' => 'severe', 'count' => 3, 'newest' => self::NOW ),
+			array( 'id' => 2, 'headline' => 'Eilmeldung: Budget beschlossen', 'reason' => 'marked', 'count' => 1, 'newest' => self::NOW - 60 ),
+		);
+		$this->assertSame( 2, Detector::select( $c, array(), 0, $s, self::NOW )['id'] );
+		$this->assertNull( Detector::select( $c, array(), 6, $s, self::NOW ), 'daily limit' );
+		$this->assertNull( Detector::select( $c, array( array( 'headline' => 'x', 'at' => self::NOW - 600 ) ), 1, $s, self::NOW ), 'interval' );
+		$recent = array( array( 'headline' => 'Eilmeldung: Budget beschlossen!', 'at' => self::NOW - 3600 ) );
+		$this->assertSame( 1, Detector::select( $c, $recent, 1, $s, self::NOW )['id'], 'similar headline skipped' );
+	}
+
+	public function test_region_pattern(): void {
+		$p = Detector::region_pattern( "Graz*\nÖBB\n\n*" );
+		$this->assertSame( 1, preg_match( $p, 'Grazer Polizei' ) );
+		$this->assertSame( 1, preg_match( $p, 'Zug der ÖBB entgleist' ) );
+		$this->assertSame( 0, preg_match( $p, 'ÖBBler' ) );
+		$this->assertSame( '', Detector::region_pattern( "\n " ) );
+	}
+
+	public function test_breaking_event_is_published_at_once(): void {
+		$event = array(
+			'publisher_count' => 1,
+			'rating'          => '',
+			'status'          => 'new',
+			'article_count'   => 1,
+		);
+		$this->assertSame( 'skip', Publisher::decide( $event, array(), 'after_check', 2, 'h', self::NOW ) );
+		$this->assertSame( 'create', Publisher::decide( array( 'breaking' => true ) + $event, array(), 'after_check', 2, 'h', self::NOW ) );
+	}
+
+	public function test_title_drops_breaking_markers(): void {
+		$this->assertSame( 'Landesregierung tritt zurück', Publisher::title( 'Eilmeldung: Landesregierung tritt zurück' ) );
+		$this->assertSame( 'Regierung tritt zurück', Publisher::title( '+++ Regierung tritt zurück +++' ) );
+		$this->assertSame( 'Gold für Österreich', Publisher::title( 'Breaking News – Gold für Österreich' ) );
+		$this->assertSame( 'Eilverfahren gestartet', Publisher::title( 'Eilverfahren gestartet' ) );
+		$this->assertSame( '+++', Publisher::title( '+++' ) );
+	}
+}

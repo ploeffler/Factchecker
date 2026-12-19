@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '2';
+	public const VERSION = '3';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
@@ -87,8 +87,11 @@ CREATE TABLE {$events} (
   checked_at int(10) unsigned NOT NULL DEFAULT 0,
   checked_count int(10) unsigned NOT NULL DEFAULT 0,
   check_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  breaking_at int(10) unsigned NOT NULL DEFAULT 0,
+  breaking_reason varchar(20) NOT NULL DEFAULT '',
   PRIMARY KEY  (id),
   KEY last_at (last_at),
+  KEY breaking_at (breaking_at),
   KEY status (status)
 ) {$charset};
 CREATE TABLE {$pairs} (

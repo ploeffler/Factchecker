@@ -8,6 +8,9 @@
 
 namespace Factchecker\Admin;
 
+use Factchecker\Breaking\Banner;
+use Factchecker\Breaking\BreakingStage;
+use Factchecker\Breaking\Detector;
 use Factchecker\Check\CheckStage;
 use Factchecker\Publish\Categories;
 use Factchecker\Publish\Publisher;
@@ -115,6 +118,23 @@ final class SettingsPage {
 				'sanitize_callback' => static fn( $value ): int => max( 0, (int) $value ),
 			)
 		);
+		register_setting(
+			self::GROUP,
+			BreakingStage::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( self::class, 'sanitize_breaking' ),
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Banner::AUTO_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => '1',
+				'sanitize_callback' => static fn( $value ): string => $value ? '1' : '0',
+			)
+		);
 		foreach ( self::switches() as $option => [ $default ] ) {
 			register_setting(
 				self::GROUP,
@@ -126,6 +146,57 @@ final class SettingsPage {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Breaking-news numbers: key => label, with bounds from Detector::settings().
+	 *
+	 * @return array<string,string>
+	 */
+	public static function breaking_numbers(): array {
+		return array(
+			'freshness_minutes' => __( 'Neueste Meldung höchstens so viele Minuten alt', 'factchecker' ),
+			'window_minutes'    => __( 'Zweite Quelle innerhalb so vieler Minuten', 'factchecker' ),
+			'min_publishers'    => __( 'Mindestens so viele Medien (außer bei Kennzeichnung)', 'factchecker' ),
+			'max_per_day'       => __( 'Höchstens so viele Eilmeldungen am Tag', 'factchecker' ),
+			'interval_minutes'  => __( 'Mindestens so viele Minuten Abstand', 'factchecker' ),
+		);
+	}
+
+	/**
+	 * Cleans the breaking-news settings.
+	 *
+	 * @param mixed $value Submitted value.
+	 * @return array<string,mixed>
+	 */
+	public static function sanitize_breaking( $value ): array {
+		$value  = is_array( $value ) ? $value : array();
+		$region = sanitize_textarea_field( (string) ( $value['region'] ?? '' ) );
+		$clean  = Detector::settings(
+			array(
+				'enabled' => ! empty( $value['enabled'] ),
+				'region'  => $region,
+			) + array_map( 'intval', array_intersect_key( $value, self::breaking_numbers() ) )
+		);
+		unset( $clean['breaking_sources'] );
+		return $clean;
+	}
+
+	/**
+	 * Renders the breaking-news section.
+	 */
+	private static function render_breaking(): void {
+		$s    = BreakingStage::settings();
+		$name = BreakingStage::OPTION;
+		echo '<h2>' . esc_html__( 'Eilmeldungen', 'factchecker' ) . '</h2><p>' . esc_html__( 'Eine Eilmeldung erscheint sofort als Beitrag mit dem Hinweis „Prüfung läuft“, in der Kategorie „Eilmeldung“ und im Banner. Die KI-Prüfung wird vorgezogen. Nach 24 Stunden endet die Kennzeichnung, der Beitrag bleibt. Eil-Feeds markierst du bei der Quelle.', 'factchecker' ) . '</p><table class="form-table" role="presentation">';
+		echo '<tr><th>' . esc_html__( 'Erkennung', 'factchecker' ) . '</th><td><label><input type="checkbox" name="' . esc_attr( $name ) . '[enabled]" value="1"' . checked( $s['enabled'], true, false ) . '> ' . esc_html__( 'an', 'factchecker' ) . '</label></td></tr>';
+		foreach ( self::breaking_numbers() as $key => $label ) {
+			$min = Detector::settings( array( $key => PHP_INT_MIN ) )[ $key ];
+			$max = Detector::settings( array( $key => PHP_INT_MAX ) )[ $key ];
+			echo '<tr><th><label for="fc_breaking_' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><input type="number" id="fc_breaking_' . esc_attr( $key ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" min="' . (int) $min . '" max="' . (int) $max . '" value="' . (int) $s[ $key ] . '"></td></tr>';
+		}
+		echo '<tr><th><label for="fc_breaking_region">' . esc_html__( 'Region', 'factchecker' ) . '</label></th><td><textarea id="fc_breaking_region" name="' . esc_attr( $name ) . '[region]" rows="8" cols="30">' . esc_textarea( $s['region'] ) . '</textarea><p class="description">' . esc_html__( 'Orte, Länder und Institutionen deiner Region, eines je Zeile; * am Ende passt auf jede Endung. Dringende Ereignisse (Unwetter, Stromausfall, Großeinsatz …) dort werden ab der Mindestzahl an Medien zur Eilmeldung. Leer schaltet die Regel ab.', 'factchecker' ) . '</p></td></tr>';
+		echo '<tr><th>' . esc_html__( 'Banner', 'factchecker' ) . '</th><td><input type="hidden" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="1"' . checked( (string) get_option( Banner::AUTO_OPTION, '1' ), '1', false ) . '> ' . esc_html__( 'oben auf jeder Seite anzeigen', 'factchecker' ) . '</label><p class="description">' . esc_html__( 'Sonst an beliebiger Stelle mit dem Block „Eilmeldungen“ oder dem Shortcode [factchecker_eilmeldung].', 'factchecker' ) . '</p></td></tr></table>';
 	}
 
 	/**
@@ -171,6 +242,7 @@ final class SettingsPage {
 			)
 		);
 		echo '</td></tr></table>';
+		self::render_breaking();
 		submit_button();
 		echo '</form><h2>' . esc_html__( 'Externer Cron', 'factchecker' ) . '</h2><p>' . esc_html__( 'Diese Adresse startet einen Lauf, z. B. per System-Cron oder Uptime-Dienst. Sie enthält einen geheimen Schlüssel.', 'factchecker' ) . '</p>';
 		echo '<p><code>' . esc_html( add_query_arg( 'key', Triggers::key(), rest_url( 'factchecker/v1/run' ) ) ) . '</code></p>';

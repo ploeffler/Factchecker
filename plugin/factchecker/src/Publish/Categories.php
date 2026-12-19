@@ -21,6 +21,7 @@ final class Categories {
 	public const RATING_TAX      = 'fc_rating';
 	public const REGION_TAX      = 'fc_region';
 	public const FALLBACK        = 'Sonstiges';
+	public const BREAKING        = 'Eilmeldung';
 
 	/**
 	 * Default ressorts.
@@ -125,6 +126,25 @@ final class Categories {
 		$term   = term_exists( $ressort, 'category', $parent );
 		if ( ! $term ) {
 			$term = wp_insert_term( $ressort, 'category', array( 'parent' => $parent ) );
+		}
+		return is_wp_error( $term ) ? 0 : (int) $term['term_id'];
+	}
+
+	/**
+	 * Category "Eilmeldung" under the parent category, created on first use.
+	 */
+	public static function breaking(): int {
+		$parent = self::parent();
+		$term   = term_exists( self::BREAKING, 'category', $parent );
+		if ( ! $term ) {
+			$term = wp_insert_term(
+				self::BREAKING,
+				'category',
+				array(
+					'parent' => $parent,
+					'slug'   => 'eilmeldung',
+				)
+			);
 		}
 		return is_wp_error( $term ) ? 0 : (int) $term['term_id'];
 	}

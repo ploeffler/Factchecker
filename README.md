@@ -42,6 +42,19 @@ Aus Ereignissen werden WordPress-Beiträge: Titel ist die Schlagzeile, der Text 
 - **Kategorien:** Alle Ressorts liegen unter einer Mutterkategorie (Standard „Nachrichten“). Die KI ordnet jedes Ereignis einem der eingestellten Ressorts zu und vergibt bis zu 8 Schlagwörter. Bewertung und Länder werden als eigene Taxonomien (`bewertung`, `land`) gesetzt.
 - **Aktualisieren:** Kommen neue Meldungen dazu, wird der Beitrag neu geschrieben. Wurde er von Hand bearbeitet, bleibt er unangetastet. Ist der Beitrag älter als 24 Stunden, entsteht stattdessen ein Folgebeitrag mit Link „Fortsetzung von“.
 
+## Eilmeldungen
+
+Nach dem Gruppieren prüft das Plugin, ob ein Ereignis eine Eilmeldung ist (Regeln aus PersonalNewsHost):
+
+- **Kennzeichnung:** „Eilmeldung“, „Breaking“, „Eil“ oder „+++“ in einer Überschrift, oder die Meldung kommt aus einer Quelle, die als Eil-Feed markiert ist. Eine Quelle genügt.
+- **Schwere:** Tote, Anschlag, Explosion, Erdbeben, Evakuierung u. Ä. (nicht bei Tieren), ab 2 Medien innerhalb von 3 Stunden.
+- **Spitzenamt:** Rücktritt, Festnahme oder Tod in einem hohen Amt, ab 2 Medien.
+- **Regionalbezug:** Ein dringendes Ereignis (Unwetter, Stromausfall, Großeinsatz …) in der eingestellten Region, ab 2 Medien. Die Region ist eine Begriffsliste in den Einstellungen (Standard Österreich).
+
+Bremsen: neueste Meldung höchstens 60 Minuten alt, höchstens 6 Eilmeldungen am Tag, mindestens 15 Minuten Abstand, keine zweite zum selben Ereignis oder mit sehr ähnlicher Überschrift innerhalb von 24 Stunden. Alles ist einstellbar.
+
+Eine Eilmeldung erscheint sofort als Beitrag mit dem Hinweis „Prüfung läuft“ und der Kategorie „Eilmeldung“, die KI-Prüfung wird vorgezogen. Das Banner erscheint oben auf jeder Seite (abschaltbar) oder per Block „Eilmeldungen“ bzw. Shortcode `[factchecker_eilmeldung]`. Nach 24 Stunden endet die Kennzeichnung, der Beitrag bleibt. Für Telegram, Facebook und Co. nutzt du die Kategorie „Eilmeldung“ mit den üblichen WordPress-Mitteln (Social-Plugins, Kategorie-Feed, Newsletter). Andere Plugins können sich außerdem an die Aktion `factchecker_breaking` hängen.
+
 ## Auslöser für Läufe
 
 - Externer Cron: `GET /wp-json/factchecker/v1/run?key=…` oder `wp factchecker run`

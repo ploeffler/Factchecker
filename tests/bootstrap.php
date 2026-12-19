@@ -26,3 +26,9 @@ if ( ! function_exists( 'sanitize_html_class' ) ) {
 		return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $class );
 	}
 }
+
+if ( ! function_exists( 'wp_strip_all_tags' ) ) {
+	function wp_strip_all_tags( $text ) {
+		return trim( strip_tags( (string) $text ) );
+	}
+}

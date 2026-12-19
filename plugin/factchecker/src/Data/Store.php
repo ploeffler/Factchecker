@@ -257,8 +257,8 @@ final class Store {
 		return (array) $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT * FROM {$events} e WHERE e.article_count <> e.checked_count AND e.last_at > %d
-				AND ( e.publisher_count >= %d OR EXISTS ( SELECT 1 FROM {$articles} a WHERE a.event_id = e.id AND a.source_id IN ({$secured}) ) )
-				ORDER BY e.publisher_count DESC, e.last_at DESC LIMIT %d",
+				AND ( e.publisher_count >= %d OR e.breaking_at > 0 OR EXISTS ( SELECT 1 FROM {$articles} a WHERE a.event_id = e.id AND a.source_id IN ({$secured}) ) )
+				ORDER BY e.breaking_at DESC, e.publisher_count DESC, e.last_at DESC LIMIT %d",
 				$since,
 				$min_publishers,
 				$limit
@@ -432,7 +432,7 @@ final class Store {
 		return (array) $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT e.* FROM {$events} e LEFT JOIN {$wpdb->postmeta} m ON m.post_id = e.post_id AND m.meta_key = '_fc_article_count'
-				WHERE e.last_at > %d AND ( e.publisher_count >= %d OR e.rating = 'official' )
+				WHERE e.last_at > %d AND ( e.publisher_count >= %d OR e.rating = 'official' OR e.breaking_at > 0 )
 				AND ( e.post_id = 0 OR m.meta_value IS NULL OR CAST(m.meta_value AS UNSIGNED) <> e.article_count )
 				AND ( %d = 0 OR e.checked_at > 0 )
 				ORDER BY e.last_at DESC LIMIT %d",
@@ -470,5 +470,30 @@ final class Store {
 				SET e.article_count = s.n, e.publisher_count = s.p, e.first_at = s.f, e.last_at = s.l"
 			);
 		}
+	}
+
+	/**
+	 * Events with a report after a time that were never breaking news.
+	 *
+	 * @param int $since Unix time.
+	 * @param int $limit Rows.
+	 * @return object[]
+	 */
+	public static function breaking_candidates( int $since, int $limit = 100 ): array {
+		global $wpdb;
+		$events = Schema::table( 'events' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$events} WHERE last_at > %d AND breaking_at = 0 ORDER BY last_at DESC LIMIT %d", $since, $limit ) );
+	}
+
+	/**
+	 * Breaking events marked after a time, newest first.
+	 *
+	 * @param int $since Unix time.
+	 * @return object[] Rows with id, headline, breaking_at, breaking_reason, post_id.
+	 */
+	public static function breaking_since( int $since ): array {
+		global $wpdb;
+		$events = Schema::table( 'events' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, headline, breaking_at, breaking_reason, post_id FROM {$events} WHERE breaking_at > %d ORDER BY breaking_at DESC", $since ) );
 	}
 }

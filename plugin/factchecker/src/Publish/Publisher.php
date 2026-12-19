@@ -50,7 +50,7 @@ final class Publisher {
 	/**
 	 * What to do with an event.
 	 *
-	 * @param array<string,mixed> $event Event: publisher_count, rating, status, article_count.
+	 * @param array<string,mixed> $event Event: publisher_count, rating, status, article_count, breaking (active breaking news).
 	 * @param array<string,mixed> $post  Existing post: exists, deleted, locked, published_at, article_count, hash; empty if none.
 	 * @param string              $mode  Publishing mode.
 	 * @param int                 $min   Minimum number of media.
@@ -60,12 +60,14 @@ final class Publisher {
 	 */
 	public static function decide( array $event, array $post, string $mode, int $min, string $hash, int $now ): string {
 		$official = 'official' === ( $event['rating'] ?? '' );
-		if ( (int) $event['publisher_count'] < $min && ! $official ) {
+		$breaking = ! empty( $event['breaking'] );
+		if ( (int) $event['publisher_count'] < $min && ! $official && ! $breaking ) {
 			return 'skip';
 		}
 		$checked = 'checked' === ( $event['status'] ?? '' ) && '' !== (string) ( $event['rating'] ?? '' );
 		if ( empty( $post ) ) {
-			return ( 'after_check' !== $mode || $checked ) ? 'create' : 'skip';
+			// Breaking news appear at once, the check follows.
+			return ( 'after_check' !== $mode || $checked || $breaking ) ? 'create' : 'skip';
 		}
 		if ( ! empty( $post['deleted'] ) || $post['hash'] === $hash ) {
 			return 'skip';
@@ -247,7 +249,8 @@ final class Publisher {
 		$content  = Renderer::render( $data );
 		$hash     = md5( $content . '|' . $event->headline . '|' . $data['ressort'] . '|' . implode( ',', $data['tags'] ) );
 		$state    = self::post_state( $post_id );
-		$action   = self::decide( (array) $event, $state, self::mode(), self::threshold(), $hash, time() );
+		$breaking = self::breaking_until( $event ) > time();
+		$action   = self::decide( array( 'breaking' => $breaking ) + (array) $event, $state, self::mode(), self::threshold(), $hash, time() );
 		if ( 'skip' === $action ) {
 			$waiting = empty( $state['deleted'] ) && (int) $event->article_count > (int) ( $state['article_count'] ?? 0 );
 			if ( $state && ! $waiting ) {
@@ -264,7 +267,7 @@ final class Publisher {
 			$post_id  = 0;
 		}
 		$postarr = array(
-			'post_title'   => wp_strip_all_tags( (string) $event->headline ),
+			'post_title'   => self::title( (string) $event->headline ),
 			'post_content' => $content,
 			'post_excerpt' => (string) $event->summary,
 			'post_type'    => 'post',
@@ -282,6 +285,9 @@ final class Publisher {
 		}
 		$post_id = (int) $result;
 		wp_set_post_categories( $post_id, array( Categories::category( '' !== $data['ressort'] ? $data['ressort'] : Categories::FALLBACK ) ) );
+		if ( $breaking && 'follow_up' !== $action ) {
+			self::mark_breaking( $post_id, self::breaking_until( $event ) );
+		}
 		if ( $data['tags'] ) {
 			wp_set_post_tags( $post_id, $data['tags'] );
 		}
@@ -297,6 +303,73 @@ final class Publisher {
 		}
 		Store::save_event( $event_id, array( 'post_id' => $post_id ) );
 		return $action;
+	}
+
+	/**
+	 * Post title: the headline without breaking markers such as "Eilmeldung:"
+	 * or "+++", which the category and the banner show instead.
+	 *
+	 * @param string $headline Headline.
+	 */
+	public static function title( string $headline ): string {
+		$title = trim( preg_replace( '/^\s*(\+{3}\s*)?(eilmeldung|breaking( news)?|eil)\s*[:+\-–—|]+\s*|^\s*\+{3}\s*|\s*\+{3}\s*$/iu', '', wp_strip_all_tags( $headline ) ) );
+		return '' !== $title ? $title : wp_strip_all_tags( $headline );
+	}
+
+	/**
+	 * Adds the category "Eilmeldung" until a time.
+	 *
+	 * @param int $post_id Post id.
+	 * @param int $until   Unix time when the mark ends.
+	 */
+	public static function mark_breaking( int $post_id, int $until ): void {
+		wp_set_post_categories( $post_id, array( Categories::breaking() ), true );
+		update_post_meta( $post_id, '_fc_breaking_until', $until );
+	}
+
+	/**
+	 * Removes the category "Eilmeldung" from posts whose mark has ended.
+	 *
+	 * @param int $now Current time.
+	 * @return int Number of posts.
+	 */
+	public static function expire_breaking( int $now ): int {
+		$term = Categories::breaking();
+		$ids  = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'any',
+				'posts_per_page' => 50,
+				'fields'         => 'ids',
+				'cat'            => $term,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- few posts in one category.
+					array(
+						'key'     => '_fc_breaking_until',
+						'value'   => $now,
+						'compare' => '<=',
+						'type'    => 'NUMERIC',
+					),
+				),
+			)
+		);
+		foreach ( $ids as $id ) {
+			wp_remove_object_terms( (int) $id, $term, 'category' );
+			if ( ! wp_get_post_categories( (int) $id ) ) {
+				wp_set_post_categories( (int) $id, array( Categories::category( Categories::FALLBACK ) ) );
+			}
+			delete_post_meta( (int) $id, '_fc_breaking_until' );
+		}
+		return count( $ids );
+	}
+
+	/**
+	 * End of the breaking-news mark of an event (0 if it never was one).
+	 *
+	 * @param object $event Event row.
+	 */
+	public static function breaking_until( object $event ): int {
+		$at = (int) ( $event->breaking_at ?? 0 );
+		return $at ? $at + DAY_IN_SECONDS : 0;
 	}
 
 	/**
