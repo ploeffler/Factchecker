@@ -7,7 +7,7 @@
  *
  * Minimal stand-ins for the WordPress functions the providers use; options
  * live in tests/live/.state.json so a second run reuses the OpenHands anchor.
- * Never prints the key.
+ * Never prints the key and never stores it in .state.json.
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
@@ -17,7 +17,9 @@ define( 'HOUR_IN_SECONDS', 3600 );
 $state_file = __DIR__ . '/.state.json';
 $GLOBALS['fc_options'] = is_readable( $state_file ) ? (array) json_decode( file_get_contents( $state_file ), true ) : array();
 register_shutdown_function( static function () use ( $state_file ) {
-	file_put_contents( $state_file, json_encode( $GLOBALS['fc_options'], JSON_PRETTY_PRINT ) );
+	// Keys come from the environment on every run and are never written to disk.
+	$keep = array_filter( $GLOBALS['fc_options'], static fn( $name ) => ! str_contains( (string) $name, 'api_key' ), ARRAY_FILTER_USE_KEY );
+	file_put_contents( $state_file, json_encode( $keep, JSON_PRETTY_PRINT ) );
 } );
 
 function get_option( $name, $default = false ) { return $GLOBALS['fc_options'][ $name ] ?? $default; }
