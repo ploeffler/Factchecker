@@ -43,6 +43,8 @@ setup() {
     wpcli language core install de_DE --activate || true
     wpcli plugin activate factchecker
     if [ -n "${FACTCHECKER_AI_PROVIDER:-}" ]; then wpcli option update factchecker_ai_provider "$FACTCHECKER_AI_PROVIDER"; fi
+    if [ -n "${FACTCHECKER_AI_BASE_URL:-}" ]; then wpcli option update factchecker_ai_base_url "$FACTCHECKER_AI_BASE_URL"; fi
+    if [ -n "${FACTCHECKER_AI_MODEL:-}" ]; then wpcli option update factchecker_ai_model "$FACTCHECKER_AI_MODEL"; fi
     if [ -n "${FACTCHECKER_AI_KEY:-}" ]; then wpcli option update factchecker_ai_key "$FACTCHECKER_AI_KEY"; fi
     # The cron service starts runs, so page views do not need to.
     wpcli option update factchecker_trigger_on_visit 0
