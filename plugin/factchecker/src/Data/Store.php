@@ -415,4 +415,57 @@ final class Store {
 		}
 		return $result;
 	}
+
+	/**
+	 * Events without a post yet, or with new articles since their post was
+	 * written, active after a time, with enough media or an official rating.
+	 *
+	 * @param int $since          Unix time.
+	 * @param int $min_publishers Minimum number of media.
+	 * @param int $limit          Rows.
+	 * @return object[]
+	 */
+	public static function events_to_publish( int $since, int $min_publishers, int $limit = 200 ): array {
+		global $wpdb;
+		$events = Schema::table( 'events' );
+		return (array) $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT e.* FROM {$events} e LEFT JOIN {$wpdb->postmeta} m ON m.post_id = e.post_id AND m.meta_key = '_fc_article_count'
+				WHERE e.last_at > %d AND ( e.publisher_count >= %d OR e.rating = 'official' )
+				AND ( e.post_id = 0 OR m.meta_value IS NULL OR CAST(m.meta_value AS UNSIGNED) <> e.article_count )
+				ORDER BY e.last_at DESC LIMIT %d",
+				$since,
+				$min_publishers,
+				$limit
+			)
+		);
+	}
+
+	/**
+	 * Recomputes counts and times of events from all their articles (not only
+	 * those inside the grouping window).
+	 *
+	 * @param int[] $event_ids Event ids.
+	 */
+	public static function refresh_event_stats( array $event_ids ): void {
+		global $wpdb;
+		$event_ids = array_filter( array_map( 'intval', $event_ids ) );
+		if ( ! $event_ids ) {
+			return;
+		}
+		$events   = Schema::table( 'events' );
+		$articles = Schema::table( 'articles' );
+		foreach ( array_chunk( $event_ids, 500 ) as $chunk ) {
+			$list = implode( ',', $chunk );
+			$wpdb->query(
+				"UPDATE {$events} e JOIN (
+					SELECT event_id, COUNT(*) AS n, COUNT(DISTINCT publisher) AS p,
+					MIN(IF(published_at > 0, LEAST(first_seen_at, published_at), first_seen_at)) AS f,
+					MAX(IF(published_at > 0, LEAST(first_seen_at, published_at), first_seen_at)) AS l
+					FROM {$articles} WHERE event_id IN ({$list}) GROUP BY event_id
+				) s ON s.event_id = e.id
+				SET e.article_count = s.n, e.publisher_count = s.p, e.first_at = s.f, e.last_at = s.l"
+			);
+		}
+	}
 }

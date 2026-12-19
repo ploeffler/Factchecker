@@ -9,6 +9,8 @@
 namespace Factchecker\Admin;
 
 use Factchecker\Check\CheckStage;
+use Factchecker\Publish\Categories;
+use Factchecker\Publish\Publisher;
 use Factchecker\Run\Triggers;
 
 defined( 'ABSPATH' ) || exit;
@@ -42,6 +44,7 @@ final class SettingsPage {
 			'factchecker_group_window_hours' => array( 48, 6, 336, __( 'Gruppierungsfenster in Stunden', 'factchecker' ) ),
 			'factchecker_pair_max'           => array( 40, 0, 200, __( 'Höchstens so viele KI-Grenzfälle je Lauf', 'factchecker' ) ),
 			'factchecker_retention_days'     => array( 14, 1, 365, __( 'Meldungen ohne Beitrag nach so vielen Tagen löschen', 'factchecker' ) ),
+			Publisher::THRESHOLD_OPTION      => array( 2, 1, 10, __( 'Beitrag ab so vielen Medien (amtlich bestätigte Ereignisse immer)', 'factchecker' ) ),
 		) + CheckStage::settings();
 	}
 
@@ -79,6 +82,39 @@ final class SettingsPage {
 				)
 			);
 		}
+		register_setting(
+			self::GROUP,
+			Publisher::MODE_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => 'after_check',
+				'sanitize_callback' => static fn( $value ): string => isset( Publisher::modes()[ $value ] ) ? (string) $value : 'after_check',
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Categories::PARENT_OPTION,
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => static fn( $value ): int => max( 0, (int) $value ),
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Categories::RESSORTS_OPTION,
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => static fn( $value ): string => implode( "\n", Categories::parse( sanitize_textarea_field( (string) $value ) ) ),
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Publisher::AUTHOR_OPTION,
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => static fn( $value ): int => max( 0, (int) $value ),
+			)
+		);
 		foreach ( self::switches() as $option => [ $default ] ) {
 			register_setting(
 				self::GROUP,
@@ -105,7 +141,36 @@ final class SettingsPage {
 		foreach ( self::switches() as $option => [ $default, $label ] ) {
 			echo '<tr><th>' . esc_html( $label ) . '</th><td><input type="hidden" name="' . esc_attr( $option ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( $option ) . '" value="1"' . checked( (bool) get_option( $option, $default ), true, false ) . '> ' . esc_html__( 'an', 'factchecker' ) . '</label></td></tr>';
 		}
-		echo '</table>';
+		echo '</table><h2>' . esc_html__( 'Beiträge', 'factchecker' ) . '</h2><table class="form-table" role="presentation">';
+		echo '<tr><th>' . esc_html__( 'Veröffentlichung', 'factchecker' ) . '</th><td>';
+		foreach ( Publisher::modes() as $key => $label ) {
+			echo '<label><input type="radio" name="' . esc_attr( Publisher::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Publisher::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
+		}
+		echo '</td></tr><tr><th><label for="fc_parent">' . esc_html__( 'Mutterkategorie', 'factchecker' ) . '</label></th><td>';
+		wp_dropdown_categories(
+			array(
+				'name'              => Categories::PARENT_OPTION,
+				'id'                => 'fc_parent',
+				'hide_empty'        => false,
+				'hierarchical'      => true,
+				'selected'          => Categories::parent(),
+				'show_option_none'  => __( '– keine –', 'factchecker' ),
+				'option_none_value' => 0,
+			)
+		);
+		echo '<p class="description">' . esc_html__( 'Alle Ressorts liegen unter dieser Kategorie.', 'factchecker' ) . '</p></td></tr>';
+		echo '<tr><th><label for="fc_ressorts">' . esc_html__( 'Ressorts', 'factchecker' ) . '</label></th><td><textarea id="fc_ressorts" name="' . esc_attr( Categories::RESSORTS_OPTION ) . '" rows="9" cols="30">' . esc_textarea( implode( "\n", Categories::ressorts() ) ) . '</textarea><p class="description">' . esc_html__( 'Eines je Zeile. Die KI ordnet jedes Ereignis einem davon zu und legt keine neuen an; „Sonstiges“ ist immer dabei.', 'factchecker' ) . '</p></td></tr>';
+		echo '<tr><th><label for="fc_author">' . esc_html__( 'Autor der Beiträge', 'factchecker' ) . '</label></th><td>';
+		wp_dropdown_users(
+			array(
+				'name'             => Publisher::AUTHOR_OPTION,
+				'id'               => 'fc_author',
+				'selected'         => (int) get_option( Publisher::AUTHOR_OPTION, 0 ),
+				'show_option_none' => __( 'erster Administrator', 'factchecker' ),
+				'capability'       => array( 'edit_posts' ),
+			)
+		);
+		echo '</td></tr></table>';
 		submit_button();
 		echo '</form><h2>' . esc_html__( 'Externer Cron', 'factchecker' ) . '</h2><p>' . esc_html__( 'Diese Adresse startet einen Lauf, z. B. per System-Cron oder Uptime-Dienst. Sie enthält einen geheimen Schlüssel.', 'factchecker' ) . '</p>';
 		echo '<p><code>' . esc_html( add_query_arg( 'key', Triggers::key(), rest_url( 'factchecker/v1/run' ) ) ) . '</code></p>';

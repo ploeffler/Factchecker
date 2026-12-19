@@ -1,0 +1,312 @@
+<?php
+/**
+ * Stage "publish": turns events into normal WordPress posts and keeps them
+ * up to date. Running stories get a new post after 24 hours that links to
+ * the previous one. Posts edited by hand are no longer overwritten.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Publish;
+
+use Factchecker\Check\Rating;
+use Factchecker\Data\Store;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Creates and updates event posts.
+ */
+final class Publisher {
+
+	public const MODE_OPTION      = 'factchecker_publish_mode';
+	public const THRESHOLD_OPTION = 'factchecker_publish_min_publishers';
+	public const AUTHOR_OPTION    = 'factchecker_post_author';
+	public const FOLLOW_UP_AFTER  = DAY_IN_SECONDS;
+	private const PER_RUN         = 30;
+
+	/**
+	 * Publishing modes.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function modes(): array {
+		return array(
+			'after_check' => __( 'erst nach der KI-Prüfung veröffentlichen', 'factchecker' ),
+			'immediate'   => __( 'sofort veröffentlichen, Prüfung wird nachgetragen', 'factchecker' ),
+			'draft'       => __( 'als Entwurf anlegen, Redaktion veröffentlicht', 'factchecker' ),
+		);
+	}
+
+	/**
+	 * Hooks the stage and the taxonomies.
+	 */
+	public static function register(): void {
+		add_action( 'init', array( Categories::class, 'register' ) );
+		add_action( 'factchecker_stage_publish', array( self::class, 'run' ) );
+		add_action( 'factchecker_event_checked', array( self::class, 'on_checked' ) );
+	}
+
+	/**
+	 * What to do with an event.
+	 *
+	 * @param array<string,mixed> $event Event: publisher_count, rating, status, article_count.
+	 * @param array<string,mixed> $post  Existing post: exists, deleted, locked, published_at, article_count, hash; empty if none.
+	 * @param string              $mode  Publishing mode.
+	 * @param int                 $min   Minimum number of media.
+	 * @param string              $hash  Hash of the freshly rendered content.
+	 * @param int                 $now   Current time.
+	 * @return string skip, create, update or follow_up.
+	 */
+	public static function decide( array $event, array $post, string $mode, int $min, string $hash, int $now ): string {
+		$official = 'official' === ( $event['rating'] ?? '' );
+		if ( (int) $event['publisher_count'] < $min && ! $official ) {
+			return 'skip';
+		}
+		$checked = 'checked' === ( $event['status'] ?? '' ) && '' !== (string) ( $event['rating'] ?? '' );
+		if ( empty( $post ) ) {
+			return ( 'after_check' !== $mode || $checked ) ? 'create' : 'skip';
+		}
+		if ( ! empty( $post['deleted'] ) || $post['hash'] === $hash ) {
+			return 'skip';
+		}
+		$grown = (int) $event['article_count'] > (int) $post['article_count'];
+		if ( $grown && $post['published_at'] && $now - (int) $post['published_at'] >= self::FOLLOW_UP_AFTER ) {
+			return 'follow_up';
+		}
+		return empty( $post['locked'] ) ? 'update' : 'skip';
+	}
+
+	/**
+	 * Publishes due events.
+	 *
+	 * @return array<string,int> Counts.
+	 */
+	public static function run(): array {
+		$now     = time();
+		$summary = array(
+			'created'   => 0,
+			'updated'   => 0,
+			'follow_up' => 0,
+		);
+		$done    = 0;
+		foreach ( Store::events_to_publish( $now - 2 * DAY_IN_SECONDS, self::threshold() ) as $event ) {
+			if ( $done >= self::PER_RUN ) {
+				break;
+			}
+			$action = self::publish_event( (int) $event->id );
+			if ( 'skip' !== $action ) {
+				++$done;
+				++$summary[ 'create' === $action ? 'created' : ( 'update' === $action ? 'updated' : 'follow_up' ) ];
+			}
+		}
+		update_option( 'factchecker_last_publish_summary', $summary + array( 'at' => $now ), false );
+		return $summary;
+	}
+
+	/**
+	 * Updates the post right after a check.
+	 *
+	 * @param int $event_id Event id.
+	 */
+	public static function on_checked( int $event_id ): void {
+		self::publish_event( $event_id );
+	}
+
+	/**
+	 * Minimum number of media for a post.
+	 */
+	public static function threshold(): int {
+		return min( 10, max( 1, (int) get_option( self::THRESHOLD_OPTION, 2 ) ) );
+	}
+
+	/**
+	 * Configured mode.
+	 */
+	public static function mode(): string {
+		$mode = (string) get_option( self::MODE_OPTION, 'after_check' );
+		return isset( self::modes()[ $mode ] ) ? $mode : 'after_check';
+	}
+
+	/**
+	 * State of the event's current post.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array<string,mixed>
+	 */
+	private static function post_state( int $post_id ): array {
+		if ( ! $post_id ) {
+			return array();
+		}
+		$post = get_post( $post_id );
+		if ( ! $post || 'trash' === $post->post_status ) {
+			return array( 'deleted' => true );
+		}
+		$stored = (string) get_post_meta( $post_id, '_fc_content_hash', true );
+		return array(
+			'deleted'       => false,
+			'locked'        => '' !== $stored && md5( $post->post_content ) !== (string) get_post_meta( $post_id, '_fc_saved_hash', true ),
+			'published_at'  => 'publish' === $post->post_status ? (int) get_post_time( 'U', true, $post ) : 0,
+			'article_count' => (int) get_post_meta( $post_id, '_fc_article_count', true ),
+			'hash'          => $stored,
+		);
+	}
+
+	/**
+	 * Data for the renderer.
+	 *
+	 * @param object $event    Event row.
+	 * @param int    $previous Previous post id for running stories.
+	 * @return array<string,mixed>
+	 */
+	public static function data( object $event, int $previous = 0 ): array {
+		$articles = array();
+		$by_id    = array();
+		foreach ( Store::event_articles( (int) $event->id ) as $a ) {
+			$time                    = (int) ( $a['published_at'] ?: $a['first_seen_at'] );
+			$by_id[ (int) $a['id'] ] = $a;
+			$articles[]              = array(
+				'publisher' => $a['publisher'],
+				'title'     => $a['title'],
+				'url'       => $a['url'],
+				'time'      => $time ? wp_date( 'j.n.Y H:i', $time ) : '',
+			);
+		}
+		$claims = array();
+		foreach ( Store::claims_of( array( (int) $event->id ) )[ (int) $event->id ] ?? array() as $c ) {
+			$evidence = array();
+			foreach ( $c->evidence as $e ) {
+				$a          = $by_id[ (int) $e->article_id ] ?? null;
+				$evidence[] = array(
+					'publisher' => $a ? $a['publisher'] : '?',
+					'url'       => $a ? $a['url'] : '',
+					'stance'    => $e->stance,
+					'quote'     => $e->quote,
+				);
+			}
+			$claims[] = array(
+				'text'     => $c->claim,
+				'rating'   => $c->rating,
+				'flags'    => array_filter( explode( ',', (string) $c->flags ) ),
+				'evidence' => $evidence,
+			);
+		}
+		$details  = Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ] ?? array();
+		$coverage = (array) ( $details['coverage'] ?? array() );
+		if ( $coverage ) {
+			$coverage['independent'] = count( array_unique( array_values( (array) ( $details['clusters'] ?? array() ) ) ) );
+		}
+		$conflicts = array();
+		foreach ( (array) ( $details['conflicts'] ?? array() ) as $conflict ) {
+			if ( isset( $conflict['metric'] ) ) {
+				$values = array();
+				foreach ( $conflict['values'] as $v ) {
+					$values[] = ( isset( $by_id[ (int) $v['source_id'] ] ) ? $by_id[ (int) $v['source_id'] ]['publisher'] : '?' ) . ' ' . $v['value'];
+				}
+				/* translators: 1: Verletzte/Tote, 2: values per medium */
+				$conflicts[] = sprintf( __( 'Die Medien nennen unterschiedliche Zahlen (%1$s): %2$s.', 'factchecker' ), 'injured' === $conflict['metric'] ? __( 'Verletzte', 'factchecker' ) : __( 'Tote', 'factchecker' ), implode( ', ', $values ) );
+			} else {
+				/* translators: 1: quote, 2: quote */
+				$conflicts[] = sprintf( __( 'Abweichende Darstellung: „%1$s“ gegenüber „%2$s“', 'factchecker' ), $conflict['quotes'][0] ?? '', $conflict['quotes'][1] ?? '' );
+			}
+		}
+		$data = array(
+			'summary'   => (string) $event->summary,
+			'rating'    => (string) $event->rating,
+			'status'    => (string) $event->status,
+			'claims'    => $claims,
+			'coverage'  => $coverage,
+			'conflicts' => $conflicts,
+			'articles'  => $articles,
+			'ressort'   => (string) ( $details['ressort'] ?? '' ),
+			'tags'      => (array) ( $details['tags'] ?? array() ),
+		);
+		if ( $previous ) {
+			$data['previous'] = array(
+				'url'   => (string) get_permalink( $previous ),
+				'title' => get_the_title( $previous ),
+			);
+		}
+		return $data;
+	}
+
+	/**
+	 * Creates, updates or continues the post of one event.
+	 *
+	 * @param int $event_id Event id.
+	 * @return string Action taken.
+	 */
+	public static function publish_event( int $event_id ): string {
+		$event = Store::event( $event_id );
+		if ( ! $event ) {
+			return 'skip';
+		}
+		$post_id  = (int) $event->post_id;
+		$previous = $post_id ? (int) get_post_meta( $post_id, '_fc_previous_post', true ) : 0;
+		$data     = self::data( $event, $previous );
+		$content  = Renderer::render( $data );
+		$hash     = md5( $content . '|' . $event->headline . '|' . $data['ressort'] . '|' . implode( ',', $data['tags'] ) );
+		$action   = self::decide( (array) $event, self::post_state( $post_id ), self::mode(), self::threshold(), $hash, time() );
+		if ( 'skip' === $action ) {
+			return $action;
+		}
+		if ( 'follow_up' === $action ) {
+			$previous = $post_id;
+			$data     = self::data( $event, $previous );
+			$content  = Renderer::render( $data );
+			$post_id  = 0;
+		}
+		$postarr = array(
+			'post_title'   => wp_strip_all_tags( (string) $event->headline ),
+			'post_content' => $content,
+			'post_excerpt' => (string) $event->summary,
+			'post_type'    => 'post',
+		);
+		if ( $post_id ) {
+			$postarr['ID'] = $post_id;
+			$result        = wp_update_post( wp_slash( $postarr ), true );
+		} else {
+			$postarr['post_status'] = 'draft' === self::mode() ? 'draft' : 'publish';
+			$postarr['post_author'] = self::author();
+			$result                 = wp_insert_post( wp_slash( $postarr ), true );
+		}
+		if ( is_wp_error( $result ) || ! $result ) {
+			return 'skip';
+		}
+		$post_id = (int) $result;
+		wp_set_post_categories( $post_id, array( Categories::category( '' !== $data['ressort'] ? $data['ressort'] : Categories::FALLBACK ) ) );
+		if ( $data['tags'] ) {
+			wp_set_post_tags( $post_id, $data['tags'] );
+		}
+		wp_set_object_terms( $post_id, '' !== (string) $event->rating ? array( Rating::LABELS[ $event->rating ] ?? $event->rating ) : array(), Categories::RATING_TAX );
+		wp_set_object_terms( $post_id, (array) ( $data['coverage']['countries'] ?? array() ), Categories::REGION_TAX );
+		update_post_meta( $post_id, '_fc_event_id', $event_id );
+		update_post_meta( $post_id, '_fc_content_hash', $hash );
+		update_post_meta( $post_id, '_fc_saved_hash', md5( (string) get_post_field( 'post_content', $post_id, 'raw' ) ) );
+		update_post_meta( $post_id, '_fc_article_count', (int) $event->article_count );
+		if ( $previous && 'follow_up' === $action ) {
+			update_post_meta( $post_id, '_fc_previous_post', $previous );
+			update_post_meta( $previous, '_fc_next_post', $post_id );
+		}
+		Store::save_event( $event_id, array( 'post_id' => $post_id ) );
+		return $action;
+	}
+
+	/**
+	 * Author of new posts: the configured user or the first administrator.
+	 */
+	private static function author(): int {
+		$author = (int) get_option( self::AUTHOR_OPTION, 0 );
+		if ( $author && get_userdata( $author ) ) {
+			return $author;
+		}
+		$admins = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		);
+		return (int) ( $admins[0] ?? 1 );
+	}
+}
