@@ -1,0 +1,71 @@
+# Factchecker: WordPress mit vorinstalliertem Plugin.
+# Start: cp .env.example .env  (Werte anpassen), dann  docker compose up -d
+# Enthält Ollama mit einem kleinen Modell (Standard qwen3.5:4b, ca. 3,5 GB, läuft auf CPU).
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD fehlt in .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+  wordpress: &wordpress
+    image: ${FACTCHECKER_IMAGE:-ghcr.io/ploeffler/factchecker:latest}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on: [db, ollama]
+    ports:
+      - "${WP_PORT:-8080}:80"
+    env_file: .env
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - wordpress:/var/www/html
+
+  cron:
+    <<: *wordpress
+    ports: []
+    depends_on: [wordpress]
+    environment:
+      FACTCHECKER_ROLE: cron
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+
+  # Lokales Sprachmodell: KI-Prüfung ohne API-Kosten und ohne Daten nach außen.
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # Lädt beim ersten Start das kleine Modell (danach liegt es im Volume).
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen3.5:4b}"]
+    restart: "no"
+
+volumes:
+  db:
+  wordpress:
+  ollama:
