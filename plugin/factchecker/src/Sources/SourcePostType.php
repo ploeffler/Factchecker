@@ -51,7 +51,9 @@ final class SourcePostType {
 					'single'        => true,
 					'default'       => $spec[1],
 					'show_in_rest'  => true,
-					'auth_callback' => static fn(): bool => current_user_can( 'edit_posts' ),
+					'auth_callback' => str_starts_with( $key, 'fc_reliability' )
+						? static fn(): bool => current_user_can( 'manage_options' )
+						: static fn(): bool => current_user_can( 'edit_posts' ),
 				)
 			);
 		}
@@ -66,22 +68,45 @@ final class SourcePostType {
 	 */
 	public static function fields(): array {
 		return array(
-			'fc_feed_url'       => array( 'string', '' ),
-			'fc_site_url'       => array( 'string', '' ),
-			'fc_language'       => array( 'string', 'de' ),
-			'fc_source_type'    => array( 'string', 'rss' ),
-			'fc_fetch_interval' => array( 'integer', 15 ),
-			'fc_fulltext'       => array( 'boolean', false ),
-			'fc_active'         => array( 'boolean', true ),
-			'fc_owner'          => array( 'string', '' ),
-			'fc_financing'      => array( 'string', '' ),
-			'fc_genre'          => array( 'string', '' ),
-			'fc_country'        => array( 'string', '' ),
-			'fc_press_council'  => array( 'string', '' ),
-			'fc_last_fetch'     => array( 'integer', 0 ),
-			'fc_last_error'     => array( 'string', '' ),
-			'fc_last_count'     => array( 'integer', 0 ),
-			'fc_last_new'       => array( 'integer', 0 ),
+			'fc_feed_url'         => array( 'string', '' ),
+			'fc_site_url'         => array( 'string', '' ),
+			'fc_language'         => array( 'string', 'de' ),
+			'fc_source_type'      => array( 'string', 'rss' ),
+			'fc_fetch_interval'   => array( 'integer', 15 ),
+			'fc_fulltext'         => array( 'boolean', false ),
+			'fc_active'           => array( 'boolean', true ),
+			'fc_owner'            => array( 'string', '' ),
+			'fc_financing'        => array( 'string', '' ),
+			'fc_genre'            => array( 'string', '' ),
+			'fc_country'          => array( 'string', '' ),
+			'fc_press_council'    => array( 'string', '' ),
+			'fc_reliability'      => array( 'string', 'normal' ),
+			'fc_reliability_note' => array( 'string', '' ),
+			'fc_last_fetch'       => array( 'integer', 0 ),
+			'fc_last_error'       => array( 'string', '' ),
+			'fc_last_count'       => array( 'integer', 0 ),
+			'fc_last_new'         => array( 'integer', 0 ),
+		);
+	}
+
+	/**
+	 * Whether a source is classified as secured (official primary source).
+	 *
+	 * @param int $source_id Source post id.
+	 */
+	public static function is_secured( int $source_id ): bool {
+		return 'secured' === get_post_meta( $source_id, 'fc_reliability', true );
+	}
+
+	/**
+	 * Choices for reliability. Only administrators may set "secured".
+	 *
+	 * @return array<string,string>
+	 */
+	public static function reliability_options(): array {
+		return array(
+			'normal'  => __( 'normal', 'factchecker' ),
+			'secured' => __( 'gesichert (amtliche oder Primärquelle)', 'factchecker' ),
 		);
 	}
 

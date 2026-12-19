@@ -23,11 +23,13 @@ final class Plugin {
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
 		Grouping\Grouper::register();
+		Check\CheckStage::register();
 		Update\GitHubUpdater::register();
 		if ( is_admin() ) {
 			Admin\EventsPage::register();
 			Admin\SourcesAdmin::register();
 			Admin\AiSettingsPage::register();
+			Admin\SettingsPage::register();
 		}
 	}
 

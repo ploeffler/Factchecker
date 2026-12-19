@@ -33,6 +33,19 @@ final class SourcesAdmin {
 		add_action( 'manage_' . SourcePostType::NAME . '_posts_custom_column', array( self::class, 'column' ), 10, 2 );
 		add_action( 'admin_menu', array( self::class, 'menu' ), 15 );
 		add_action( 'admin_post_factchecker_import', array( self::class, 'action_import' ) );
+		add_action( 'admin_notices', array( self::class, 'notice' ) );
+	}
+
+	/**
+	 * Shows a pending message after saving a source.
+	 */
+	public static function notice(): void {
+		$key     = 'factchecker_source_notice_' . get_current_user_id();
+		$message = get_transient( $key );
+		if ( $message ) {
+			delete_transient( $key );
+			echo '<div class="notice notice-warning"><p>' . esc_html( $message ) . '</p></div>';
+		}
 	}
 
 	/**
@@ -92,8 +105,75 @@ final class SourcesAdmin {
 		echo '</td></tr><tr><th><label for="fc_fetch_interval">' . esc_html__( 'Abrufintervall (Minuten)', 'factchecker' ) . '</label></th><td><input type="number" min="1" max="1440" id="fc_fetch_interval" name="fc_fetch_interval" value="' . esc_attr( (string) ( (int) $m( 'fc_fetch_interval' ) ?: 15 ) ) . '"></td></tr>';
 		echo '<tr><th>' . esc_html__( 'Optionen', 'factchecker' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'aktiv', 'factchecker' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Artikeltext von der verlinkten Seite laden, wenn der Feed nur Anrisse liefert', 'factchecker' ) . '</label></td></tr>';
 		echo '</table>';
+		self::render_reliability( $post->ID );
 		echo '<p class="description">' . esc_html__( 'Die Angaben zu Eigentümer, Finanzierung, Gattung, Land und Presserat sind überprüfbare Fakten über die Quelle. Factchecker nutzt sie, um zu zeigen, wie breit ein Ereignis belegt ist, und ordnet Quellen keinem politischen Lager zu.', 'factchecker' ) . '</p>';
 		self::render_status( $post->ID );
+	}
+
+	/**
+	 * Reliability section: only administrators can change it.
+	 *
+	 * @param int $id Source id.
+	 */
+	private static function render_reliability( int $id ): void {
+		$can     = current_user_can( 'manage_options' );
+		$value   = (string) get_post_meta( $id, 'fc_reliability', true ) ?: 'normal';
+		$note    = (string) get_post_meta( $id, 'fc_reliability_note', true );
+		$disable = $can ? '' : ' disabled';
+		echo '<h3>' . esc_html__( 'Verlässlichkeit', 'factchecker' ) . '</h3><table class="form-table" role="presentation"><tr><th>' . esc_html__( 'Einstufung', 'factchecker' ) . '</th><td>';
+		foreach ( SourcePostType::reliability_options() as $key => $label ) {
+			echo '<label><input type="radio" name="fc_reliability" value="' . esc_attr( $key ) . '"' . checked( $value, $key, false ) . esc_attr( $disable ) . '> ' . esc_html( $label ) . '</label><br>';
+		}
+		echo '<p class="description">' . esc_html__( 'Gesichert sind amtliche Primärquellen wie Polizei, Behörden, Gerichte oder Statistikämter. Was eine gesicherte Quelle bestätigt, gilt in der Prüfung als belegt; widersprechen andere Medien, wird das markiert.', 'factchecker' ) . '</p>';
+		echo '</td></tr><tr><th><label for="fc_reliability_note">' . esc_html__( 'Begründung', 'factchecker' ) . '</label></th><td><input class="large-text" type="text" id="fc_reliability_note" name="fc_reliability_note" value="' . esc_attr( $note ) . '" placeholder="' . esc_attr__( 'z. B. Landespolizeidirektion, amtliche Aussendungen', 'factchecker' ) . '"' . esc_attr( $disable ) . '>';
+		if ( ! $can ) {
+			echo '<p class="description">' . esc_html__( 'Nur Administratoren können die Einstufung ändern.', 'factchecker' ) . '</p>';
+		}
+		$log = (array) get_post_meta( $id, 'fc_reliability_log', true );
+		if ( array_filter( $log ) ) {
+			echo '<details><summary>' . esc_html__( 'Änderungen', 'factchecker' ) . '</summary><ul>';
+			foreach ( array_reverse( array_filter( $log ) ) as $entry ) {
+				$user   = get_userdata( (int) ( $entry['user'] ?? 0 ) );
+				$labels = SourcePostType::reliability_options();
+				echo '<li>' . esc_html( wp_date( 'j.n.Y H:i', (int) ( $entry['at'] ?? 0 ) ) . ' · ' . ( $user ? $user->display_name : '?' ) . ' · ' . strtok( $labels[ $entry['from'] ?? '' ] ?? '?', ' ' ) . ' → ' . strtok( $labels[ $entry['to'] ?? '' ] ?? '?', ' ' ) . ( empty( $entry['note'] ) ? '' : ' · ' . $entry['note'] ) ) . '</li>';
+			}
+			echo '</ul></details>';
+		}
+		echo '</td></tr></table>';
+	}
+
+	/**
+	 * Stores a reliability change (administrators only, "secured" needs a reason) and logs it.
+	 *
+	 * @param int    $post_id Source id.
+	 * @param string $to      New value.
+	 * @param string $note    Reason.
+	 * @return bool False when "secured" lacked a reason.
+	 */
+	public static function set_reliability( int $post_id, string $to, string $note ): bool {
+		if ( ! current_user_can( 'manage_options' ) || ! isset( SourcePostType::reliability_options()[ $to ] ) ) {
+			return true;
+		}
+		if ( 'secured' === $to && '' === trim( $note ) ) {
+			return false;
+		}
+		$from     = (string) get_post_meta( $post_id, 'fc_reliability', true ) ?: 'normal';
+		$old_note = (string) get_post_meta( $post_id, 'fc_reliability_note', true );
+		if ( $from === $to && $old_note === $note ) {
+			return true;
+		}
+		update_post_meta( $post_id, 'fc_reliability', $to );
+		update_post_meta( $post_id, 'fc_reliability_note', $note );
+		$log   = array_filter( (array) get_post_meta( $post_id, 'fc_reliability_log', true ) );
+		$log[] = array(
+			'at'   => time(),
+			'user' => get_current_user_id(),
+			'from' => $from,
+			'to'   => $to,
+			'note' => $note,
+		);
+		update_post_meta( $post_id, 'fc_reliability_log', array_slice( $log, -50 ) );
+		return true;
 	}
 
 	/**
@@ -150,6 +230,9 @@ final class SourcesAdmin {
 		update_post_meta( $post_id, 'fc_fetch_interval', min( 1440, max( 1, (int) $value( 'fc_fetch_interval' ) ?: 15 ) ) );
 		update_post_meta( $post_id, 'fc_active', '1' === $value( 'fc_active' ) );
 		update_post_meta( $post_id, 'fc_fulltext', '1' === $value( 'fc_fulltext' ) );
+		if ( isset( $_POST['fc_reliability'] ) && ! self::set_reliability( $post_id, $value( 'fc_reliability' ), $value( 'fc_reliability_note' ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+			set_transient( 'factchecker_source_notice_' . get_current_user_id(), __( 'Für „gesichert“ braucht es eine Begründung. Die Einstufung wurde nicht geändert.', 'factchecker' ), MINUTE_IN_SECONDS );
+		}
 		if ( '' === $post->post_title && '' !== $value( 'fc_feed_url' ) ) {
 			remove_action( 'save_post_' . SourcePostType::NAME, array( self::class, 'save' ) );
 			wp_update_post(
@@ -220,6 +303,11 @@ final class SourcesAdmin {
 					),
 					static fn( string $p ): bool => '' !== $p && __( 'unbekannt', 'factchecker' ) !== $p
 				);
+				if ( SourcePostType::is_secured( $post_id ) ) {
+					echo '<span class="dashicons dashicons-shield" title="' . esc_attr( (string) get_post_meta( $post_id, 'fc_reliability_note', true ) ) . '"></span> <strong>' . esc_html__( 'gesichert', 'factchecker' ) . '</strong>' . ( $parts ? ' · ' : '' );
+					echo esc_html( implode( ' · ', $parts ) );
+					break;
+				}
 				echo esc_html( $parts ? implode( ' · ', $parts ) : '–' );
 				break;
 		}
