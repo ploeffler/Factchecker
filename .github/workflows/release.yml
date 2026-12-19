@@ -1,26 +1,57 @@
-# Tag vX.Y.Z pushen oder auf github.com eine Release mit neuem Tag vX.Y.Z anlegen: baut cross-source-fact-check.zip (mit GitHub-Updater) und
-# cross-source-fact-check-wporg.zip (ohne, für WordPress.org), legt die GitHub-Release an
-# (daraus aktualisiert sich das Plugin selbst) und veröffentlicht das Docker-Image.
+# Legt die Release automatisch an, sobald auf main eine neue Versionsnummer liegt
+# (Plugin-Header, FACTCHECKER_VERSION und Stable tag gleich, Tag vX.Y.Z noch nicht vorhanden).
+# Geht auch per Hand (workflow_dispatch) oder über einen gepushten bzw. auf github.com angelegten Tag.
+# Baut cross-source-fact-check.zip (mit GitHub-Updater) und cross-source-fact-check-wporg.zip
+# (ohne, für WordPress.org), hängt beide an die Release (daraus aktualisiert sich das Plugin selbst)
+# und veröffentlicht die Docker-Images als :latest und :vX.Y.Z.
 name: Release
 on:
   push:
+    branches: [main]
     tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: write
   packages: write
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
-  plugin-zip:
+  version:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      release: ${{ steps.v.outputs.release }}
     steps:
       - uses: actions/checkout@v4
-      - name: Version im Plugin-Header muss zum Tag passen
+      - id: v
+        name: Version prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${GITHUB_REF_NAME#v}"
           main=plugin/cross-source-fact-check/cross-source-fact-check.php
           header=$(grep -m1 -oP 'Version:\s*\K[0-9.]+' $main)
           const=$(grep -m1 -oP "FACTCHECKER_VERSION', '\K[0-9.]+" $main)
           stable=$(grep -m1 -oP 'Stable tag:\s*\K[0-9.]+' plugin/cross-source-fact-check/readme.txt)
-          test "$tag" = "$header" && test "$tag" = "$const" && test "$tag" = "$stable" || { echo "Tag $tag, Header $header, Konstante $const, Stable tag $stable"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"; else tag="v$header"; fi
+          if [ "${tag#v}" != "$header" ] || [ "$header" != "$const" ] || [ "$header" != "$stable" ]; then
+            echo "Tag $tag, Header $header, Konstante $const, Stable tag $stable passen nicht zusammen"
+            [ "$GITHUB_REF_TYPE" = tag ] && exit 1
+            echo "release=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          # On main: release only once per version.
+          if [ "$GITHUB_REF_TYPE" != tag ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag gibt es schon"; echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+  plugin-zip:
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: ZIPs bauen
         run: |
           cd plugin
@@ -30,14 +61,16 @@ jobs:
       - name: Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}
-        # The release may already exist when it was created on github.com (which also creates the tag).
+          TAG: ${{ needs.version.outputs.tag }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" cross-source-fact-check.zip cross-source-fact-check-wporg.zip --clobber
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" cross-source-fact-check.zip cross-source-fact-check-wporg.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" cross-source-fact-check.zip cross-source-fact-check-wporg.zip --title "$GITHUB_REF_NAME" --generate-notes
+            gh release create "$TAG" cross-source-fact-check.zip cross-source-fact-check-wporg.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
           fi
   docker-image:
+    needs: version
+    if: needs.version.outputs.release == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,7 +89,7 @@ jobs:
           push: true
           tags: |
             ghcr.io/ploeffler/factchecker:latest
-            ghcr.io/ploeffler/factchecker:${{ github.ref_name }}
+            ghcr.io/ploeffler/factchecker:${{ needs.version.outputs.tag }}
       - uses: docker/build-push-action@v6
         with:
           context: .
@@ -65,4 +98,4 @@ jobs:
           push: true
           tags: |
             ghcr.io/ploeffler/factchecker-caddy:latest
-            ghcr.io/ploeffler/factchecker-caddy:${{ github.ref_name }}
+            ghcr.io/ploeffler/factchecker-caddy:${{ needs.version.outputs.tag }}
