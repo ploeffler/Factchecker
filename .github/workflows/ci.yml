@@ -38,5 +38,5 @@ jobs:
           check() { docker run --rm "$@" --entrypoint sh factchecker-caddy:ci -c 'sed "s/^exec caddy run/exec caddy validate/" /usr/local/bin/caddy-start.sh | sh'; }
           check
           check -e FACTCHECKER_DOMAIN=fc.example.org -e FACTCHECKER_ACME_EMAIL=a@example.org
-          for p in cloudflare hetzner desec; do check -e FACTCHECKER_DOMAIN=fc.example.org -e FACTCHECKER_ACME_DNS=$p -e FACTCHECKER_ACME_DNS_TOKEN=x; done
+          for p in cloudflare hetzner desec; do check -e FACTCHECKER_DOMAIN=fc.example.org -e FACTCHECKER_ACME_DNS=$p -e FACTCHECKER_ACME_DNS_TOKEN=0123456789abcdefghijABCDEFGHIJ0123456789; done
           check -e FACTCHECKER_DOMAIN=fc.example.org -e FACTCHECKER_ACME_DNS=inwx -e FACTCHECKER_ACME_DNS_USER=u -e FACTCHECKER_ACME_DNS_PASSWORD=p
