@@ -1,0 +1,63 @@
+#!/bin/bash
+# Factchecker container start.
+#  web  (default): official WordPress entrypoint + first-start setup in the background
+#  cron          : runs "wp factchecker run" every FACTCHECKER_INTERVAL_MINUTES
+set -euo pipefail
+
+ROLE="${FACTCHECKER_ROLE:-web}"
+WP_PATH=/var/www/html
+
+wpcli() { wp --allow-root --path="$WP_PATH" "$@"; }
+plugin_version() { grep -m1 -oP 'Version:\s*\K[0-9.]+' "$1/factchecker.php" 2>/dev/null || echo 0; }
+
+# Copy the image's plugin into wp-content when missing or older. Afterwards the
+# plugin updates itself from GitHub releases.
+install_plugin() {
+  local target="$WP_PATH/wp-content/plugins/factchecker"
+  local have newest
+  have=$(plugin_version "$target")
+  newest=$(printf '%s\n%s\n' "$(plugin_version /usr/src/factchecker)" "$have" | sort -V | tail -1)
+  if [ ! -d "$target" ] || [ "$newest" != "$have" ]; then
+    rm -rf "$target"
+    cp -r /usr/src/factchecker "$target"
+    chown -R www-data:www-data "$target"
+  fi
+}
+
+wait_for_wordpress() {
+  until [ -f "$WP_PATH/wp-config.php" ]; do sleep 2; done
+  until wpcli db check >/dev/null 2>&1; do sleep 2; done
+}
+
+setup() {
+  wait_for_wordpress
+  install_plugin
+  if ! wpcli core is-installed >/dev/null 2>&1; then
+    wpcli core install \
+      --url="${WP_URL:-http://localhost:8080}" \
+      --title="${WP_TITLE:-Factchecker}" \
+      --admin_user="${WP_ADMIN_USER:-admin}" \
+      --admin_password="${WP_ADMIN_PASSWORD:?WP_ADMIN_PASSWORD fehlt in .env}" \
+      --admin_email="${WP_ADMIN_EMAIL:-admin@example.com}" \
+      --skip-email
+    wpcli language core install de_DE --activate || true
+    wpcli plugin activate factchecker
+    if [ -n "${FACTCHECKER_AI_PROVIDER:-}" ]; then wpcli option update factchecker_ai_provider "$FACTCHECKER_AI_PROVIDER"; fi
+    if [ -n "${FACTCHECKER_AI_KEY:-}" ]; then wpcli option update factchecker_ai_key "$FACTCHECKER_AI_KEY"; fi
+    # The cron service starts runs, so page views do not need to.
+    wpcli option update factchecker_trigger_on_visit 0
+  fi
+  chown -R www-data:www-data "$WP_PATH/wp-content"
+}
+
+if [ "$ROLE" = "cron" ]; then
+  wait_for_wordpress
+  until wpcli core is-installed >/dev/null 2>&1; do sleep 10; done
+  while true; do
+    wpcli factchecker run || true
+    sleep "$(( ${FACTCHECKER_INTERVAL_MINUTES:-15} * 60 ))"
+  done
+fi
+
+setup &
+exec docker-entrypoint.sh "$@"
