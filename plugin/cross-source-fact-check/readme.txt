@@ -1,0 +1,69 @@
+=== Cross-Source Fact Check ===
+Contributors: ploeffler
+Tags: news, fact check, rss, aggregator, ai
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 0.1.0
+License: GPLv3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+
+Collects news from many feeds, groups reports about the same event and checks each event across sources with AI. Publishes events as posts.
+
+== Description ==
+
+Cross-Source Fact Check (short: Factchecker) reads any number of RSS feeds and web pages, groups the reports of different outlets about the same event and checks every event across its sources with a language model:
+
+* **Grouping:** reports about the same event are grouped by title and text similarity; borderline cases can be decided by the language model.
+* **Cross-source check:** the model names the core claims of an event and, for every source, whether it supports or contradicts each claim, with a verbatim quote. The plugin verifies every quote against the stored text; invented evidence is rejected.
+* **Ratings:** confirmed by several outlets, officially confirmed, single source, contradictory, not verifiable. Different numbers (injured, dead) and contradicting wording are detected without AI.
+* **Verifiable source details** instead of political labels: owner, funding, type, country, press council. Official primary sources (police, authorities) can be classified as "secured".
+* **Posts:** every event with enough outlets becomes a normal WordPress post with summary, claims and evidence, coverage and source list, in a section below a parent category, with tags, rating and country.
+* **Breaking news:** detected from markers, severity, top-office changes or urgent events in your region; published at once with a banner, block and shortcode.
+* **AI providers:** Ollama (local, no data leaves your server), Anthropic, OpenAI, any OpenAI-compatible server, OpenHands.
+
+The rating is an automatic consistency and evidence check across the sources collected. It is not an independent determination of truth.
+
+Runs are started by WP-CLI (`wp factchecker run`), a secret cron URL, page views or a button in the admin.
+
+== Installation ==
+
+1. Install and activate the plugin.
+2. Under *Factchecker › AI provider* choose a provider and test the connection.
+3. Under *Factchecker › Import sources* paste feed addresses or upload an OPML file.
+4. Set up a cron job for `wp factchecker run` or the cron URL shown under *Factchecker › Settings*.
+
+== Frequently Asked Questions ==
+
+= Which language model should I use? =
+
+Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted models (Anthropic, OpenAI) are faster and more precise but cost money and receive the article texts.
+
+= Which languages are supported? =
+
+The admin is in English with a German translation. Grouping and the AI instructions are currently tuned for German-language news.
+
+= Does the plugin decide what is true? =
+
+No. It checks whether the sources it collected agree with each other and whether the evidence the model cites really appears in them.
+
+== External services ==
+
+This plugin connects to the following services. Nothing is sent before you configure them.
+
+* **News feeds and web pages you add as sources.** The plugin downloads the feeds and, if enabled for a source, the linked article pages to read their text. Only the address is requested; no data about your site or visitors is sent. The terms of each publisher apply.
+* **Ollama** (your own server, default `http://ollama:11434`): receives the titles and texts of the reports of an event for grouping decisions and checks. Runs on your infrastructure.
+* **Anthropic API** (`https://api.anthropic.com`), only if selected as provider: receives titles and texts of the reports of an event and the check instructions. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy](https://www.anthropic.com/legal/privacy).
+* **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
+* **OpenAI-compatible server** at the address you enter, only if selected: same data. The terms of that server's operator apply.
+* **OpenHands** (`https://app.all-hands.dev` or your own server), only if selected: same data, sent to a sandbox conversation in your account. [Terms](https://openhands.dev/tos), [Privacy](https://openhands.dev/privacy).
+
+== Screenshots ==
+
+1. A published event with rating, claims, evidence and coverage.
+2. Settings for posts and breaking news.
+
+== Changelog ==
+
+= 0.1.0 =
+* First version: sources, grouping, cross-source check, posts, breaking news.

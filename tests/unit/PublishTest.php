@@ -68,22 +68,22 @@ final class PublishTest extends TestCase {
 				'previous'  => array( 'url' => 'https://seite/alt', 'title' => 'Unfall (Vortag)' ),
 			)
 		);
-		$this->assertStringContainsString( 'Fortsetzung von:', $html );
+		$this->assertStringContainsString( 'Continued from:', $html );
 		$this->assertStringContainsString( '&lt;b&gt;wurden&lt;/b&gt;', $html );
-		$this->assertStringContainsString( 'Bewertung: Widersprüchlich', $html );
+		$this->assertStringContainsString( 'Rating: Contradictory', $html );
 		$this->assertStringContainsString( 'unterschiedliche Zahlen', $html );
-		$this->assertStringContainsString( '<strong>Amtlich bestätigt:</strong> Zehn Menschen wurden verletzt.', $html );
-		$this->assertStringContainsString( 'andere Medien widersprechen der gesicherten Quelle', $html );
-		$this->assertStringContainsString( 'stützt: „Zehn Personen wurden verletzt.“', $html );
-		$this->assertStringContainsString( '3 Medien · 2 unabhängige Texte · 1 gesicherte Quelle · Eigentümer: ORF · Länder: AT · alle Quellen gehören einem Eigentümer', $html );
+		$this->assertStringContainsString( '<strong>Officially confirmed:</strong> Zehn Menschen wurden verletzt.', $html );
+		$this->assertStringContainsString( 'other media contradict the secured source', $html );
+		$this->assertStringContainsString( 'supports: &quot;Zehn Personen wurden verletzt.&quot;', $html );
+		$this->assertStringContainsString( '3 outlets · 2 independent texts · 1 secured source · Owners: ORF · Countries: AT · all sources belong to one owner', $html );
 		$this->assertStringContainsString( '<a href="https://a.at/1" rel="nofollow noopener">Unfall</a> – a.at, 19.12.2026 10:00', $html );
-		$this->assertStringContainsString( 'keine unabhängige Wahrheitsfeststellung', $html );
+		$this->assertStringContainsString( 'not an independent determination of truth', $html );
 		$this->assertStringContainsString( '<!-- wp:paragraph', $html );
 	}
 
 	public function test_status_line(): void {
-		$this->assertSame( 'Prüfung läuft.', Renderer::status_line( array( 'status' => 'new', 'rating' => '' ) ) );
-		$this->assertStringStartsWith( 'Prüfung zurückgestellt', Renderer::status_line( array( 'status' => 'held' ) ) );
+		$this->assertSame( 'Check in progress.', Renderer::status_line( array( 'status' => 'new', 'rating' => '' ) ) );
+		$this->assertStringStartsWith( 'Check held', Renderer::status_line( array( 'status' => 'held' ) ) );
 	}
 
 	public function test_ressort_list_parsing(): void {

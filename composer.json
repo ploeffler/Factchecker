@@ -13,12 +13,17 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Factchecker\\": "plugin/factchecker/src/"
+            "Factchecker\\": "plugin/cross-source-fact-check/src/"
         }
     },
     "scripts": {
         "lint": "phpcs",
-        "test": "phpunit"
+        "test": "phpunit",
+        "i18n": [
+            "wp i18n make-pot plugin/cross-source-fact-check plugin/cross-source-fact-check/languages/cross-source-fact-check.pot --domain=cross-source-fact-check",
+            "wp i18n update-po plugin/cross-source-fact-check/languages/cross-source-fact-check.pot plugin/cross-source-fact-check/languages",
+            "wp i18n make-mo plugin/cross-source-fact-check/languages"
+        ]
     },
     "config": {
         "allow-plugins": {

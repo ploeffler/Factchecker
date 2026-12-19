@@ -1,4 +1,5 @@
-# Tag vX.Y.Z pushen: baut factchecker.zip, legt die GitHub-Release an
+# Tag vX.Y.Z pushen: baut cross-source-fact-check.zip (mit GitHub-Updater) und
+# cross-source-fact-check-wporg.zip (ohne, für WordPress.org), legt die GitHub-Release an
 # (daraus aktualisiert sich das Plugin selbst) und veröffentlicht das Docker-Image.
 name: Release
 on:
@@ -15,15 +16,21 @@ jobs:
       - name: Version im Plugin-Header muss zum Tag passen
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          header=$(grep -m1 -oP 'Version:\s*\K[0-9.]+' plugin/factchecker/factchecker.php)
-          const=$(grep -m1 -oP "FACTCHECKER_VERSION', '\K[0-9.]+" plugin/factchecker/factchecker.php)
-          test "$tag" = "$header" && test "$tag" = "$const" || { echo "Tag $tag, Header $header, Konstante $const"; exit 1; }
-      - name: ZIP bauen
-        run: cd plugin && zip -r ../factchecker.zip factchecker
+          main=plugin/cross-source-fact-check/cross-source-fact-check.php
+          header=$(grep -m1 -oP 'Version:\s*\K[0-9.]+' $main)
+          const=$(grep -m1 -oP "FACTCHECKER_VERSION', '\K[0-9.]+" $main)
+          stable=$(grep -m1 -oP 'Stable tag:\s*\K[0-9.]+' plugin/cross-source-fact-check/readme.txt)
+          test "$tag" = "$header" && test "$tag" = "$const" && test "$tag" = "$stable" || { echo "Tag $tag, Header $header, Konstante $const, Stable tag $stable"; exit 1; }
+      - name: ZIPs bauen
+        run: |
+          cd plugin
+          zip -r ../cross-source-fact-check.zip cross-source-fact-check
+          # WordPress.org: updates come from the directory, so no GitHub updater.
+          zip -r ../cross-source-fact-check-wporg.zip cross-source-fact-check -x 'cross-source-fact-check/src/Update/*'
       - name: Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" factchecker.zip --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" cross-source-fact-check.zip cross-source-fact-check-wporg.zip --title "$GITHUB_REF_NAME" --generate-notes
   docker-image:
     runs-on: ubuntu-latest
     steps:

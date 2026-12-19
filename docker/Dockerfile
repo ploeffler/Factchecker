@@ -6,7 +6,7 @@ RUN curl -fsSL -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/bui
 
 # The plugin ships inside the image; wp-content stays in a volume, so it is
 # copied in on every start (see factchecker-setup.sh).
-COPY plugin/factchecker /usr/src/factchecker
+COPY plugin/cross-source-fact-check /usr/src/cross-source-fact-check
 COPY docker/factchecker-setup.sh /usr/local/bin/factchecker-setup.sh
 RUN chmod +x /usr/local/bin/factchecker-setup.sh
 

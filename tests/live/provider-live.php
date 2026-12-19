@@ -54,7 +54,7 @@ function wp_remote_request( $url, $args ) {
 }
 
 spl_autoload_register( static function ( $class ) {
-	$file = dirname( __DIR__, 2 ) . '/plugin/factchecker/src/' . str_replace( array( 'Factchecker\\', '\\' ), array( '', '/' ), $class ) . '.php';
+	$file = dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/src/' . str_replace( array( 'Factchecker\\', '\\' ), array( '', '/' ), $class ) . '.php';
 	if ( is_readable( $file ) ) { require $file; }
 } );
 

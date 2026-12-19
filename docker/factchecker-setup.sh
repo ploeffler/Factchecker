@@ -8,18 +8,18 @@ ROLE="${FACTCHECKER_ROLE:-web}"
 WP_PATH=/var/www/html
 
 wpcli() { wp --allow-root --path="$WP_PATH" "$@"; }
-plugin_version() { grep -m1 -oP 'Version:\s*\K[0-9.]+' "$1/factchecker.php" 2>/dev/null || echo 0; }
+plugin_version() { grep -m1 -oP 'Version:\s*\K[0-9.]+' "$1/cross-source-fact-check.php" 2>/dev/null || echo 0; }
 
 # Copy the image's plugin into wp-content when missing or older. Afterwards the
 # plugin updates itself from GitHub releases.
 install_plugin() {
-  local target="$WP_PATH/wp-content/plugins/factchecker"
+  local target="$WP_PATH/wp-content/plugins/cross-source-fact-check"
   local have newest
   have=$(plugin_version "$target")
-  newest=$(printf '%s\n%s\n' "$(plugin_version /usr/src/factchecker)" "$have" | sort -V | tail -1)
+  newest=$(printf '%s\n%s\n' "$(plugin_version /usr/src/cross-source-fact-check)" "$have" | sort -V | tail -1)
   if [ ! -d "$target" ] || [ "$newest" != "$have" ]; then
     rm -rf "$target"
-    cp -r /usr/src/factchecker "$target"
+    cp -r /usr/src/cross-source-fact-check "$target"
     chown -R www-data:www-data "$target"
   fi
 }
@@ -41,7 +41,7 @@ setup() {
       --admin_email="${WP_ADMIN_EMAIL:-admin@example.com}" \
       --skip-email
     wpcli language core install de_DE --activate || true
-    wpcli plugin activate factchecker
+    wpcli plugin activate cross-source-fact-check
     # KI-Anbieter: factchecker_ai_provider und factchecker_ai_<anbieter>_<feld>
     provider="${FACTCHECKER_AI_PROVIDER:-ollama}"
     wpcli option update factchecker_ai_provider "$provider"

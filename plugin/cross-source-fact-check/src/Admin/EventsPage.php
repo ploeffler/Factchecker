@@ -1,0 +1,257 @@
+<?php
+/**
+ * Backend page "Factchecker › Ereignisse": events found by grouping, with
+ * their reports, plus the status of the last runs and a run button.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Admin;
+
+use Factchecker\Check\CheckStage;
+use Factchecker\Check\Rating;
+use Factchecker\Data\Store;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Overview of events.
+ */
+final class EventsPage {
+
+	public const SLUG = 'factchecker';
+
+	/**
+	 * Registers the menu.
+	 */
+	public static function register(): void {
+		add_action( 'admin_menu', array( self::class, 'menu' ), 9 );
+		add_action( 'admin_post_factchecker_check_event', array( self::class, 'action_check' ) );
+	}
+
+	/**
+	 * Adds the top-level menu with this page as its first entry.
+	 */
+	public static function menu(): void {
+		add_menu_page( 'Factchecker', 'Factchecker', 'edit_posts', self::SLUG, array( self::class, 'render' ), 'dashicons-search', 58 );
+		add_submenu_page( self::SLUG, __( 'Events', 'cross-source-fact-check' ), __( 'Events', 'cross-source-fact-check' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
+	}
+
+	/**
+	 * Formats a Unix time in the site's time zone.
+	 *
+	 * @param int $time Unix time.
+	 */
+	private static function when( int $time ): string {
+		return $time ? wp_date( 'j.n.Y H:i', $time ) : '–';
+	}
+
+	/**
+	 * Human label of a rating.
+	 *
+	 * @param string $rating Rating key.
+	 */
+	public static function rating_label( string $rating ): string {
+		return '' === $rating ? '–' : Rating::label( $rating );
+	}
+
+	/**
+	 * Claims with their rating and verbatim evidence.
+	 *
+	 * @param object[]          $claims   Claims with evidence.
+	 * @param array<int,object> $articles Articles by id.
+	 */
+	private static function render_claims( array $claims, array $articles ): void {
+		if ( ! $claims ) {
+			return;
+		}
+		$stances = array(
+			'stuetzt'      => __( 'supports', 'cross-source-fact-check' ),
+			'widerspricht' => __( 'contradicts', 'cross-source-fact-check' ),
+		);
+		$flags   = array(
+			'contradicts_secured'     => __( 'other media contradict the secured source', 'cross-source-fact-check' ),
+			'contradicted_by_secured' => __( 'a secured source contradicts', 'cross-source-fact-check' ),
+		);
+		echo '<ol>';
+		foreach ( $claims as $claim ) {
+			echo '<li><strong>' . esc_html( self::rating_label( (string) $claim->rating ) ) . ':</strong> ' . esc_html( $claim->claim );
+			foreach ( array_filter( explode( ',', (string) $claim->flags ) ) as $flag ) {
+				echo ' <span style="color:#b32d2e">(' . esc_html( $flags[ $flag ] ?? $flag ) . ')</span>';
+			}
+			echo '<ul>';
+			foreach ( $claim->evidence as $item ) {
+				$article = $articles[ (int) $item->article_id ] ?? null;
+				echo '<li><span class="description">' . esc_html( ( $article ? $article->publisher : '?' ) . ' ' . ( $stances[ $item->stance ] ?? $item->stance ) ) . ':</span> ' . esc_html( sprintf( /* translators: %s: quoted text */ __( '"%s"', 'cross-source-fact-check' ), $item->quote ) ) . '</li>';
+			}
+			echo '</ul></li>';
+		}
+		echo '</ol>';
+	}
+
+	/**
+	 * Coverage and rule-based conflicts of the last check.
+	 *
+	 * @param array<string,mixed> $details  Check details.
+	 * @param array<int,object>   $articles Articles by id.
+	 */
+	private static function render_details( array $details, array $articles ): void {
+		$coverage = (array) ( $details['coverage'] ?? array() );
+		if ( $coverage ) {
+			$parts = array(
+				/* translators: %d: number of media */
+				sprintf( _n( '%d outlet', '%d outlets', (int) $coverage['media'], 'cross-source-fact-check' ), (int) $coverage['media'] ),
+			);
+			if ( ! empty( $coverage['secured'] ) ) {
+				/* translators: %d: number of secured sources */
+				$parts[] = sprintf( _n( '%d secured source', '%d secured sources', (int) $coverage['secured'], 'cross-source-fact-check' ), (int) $coverage['secured'] );
+			}
+			if ( ! empty( $coverage['owners'] ) ) {
+				/* translators: %s: owners */
+				$parts[] = sprintf( __( 'Owners: %s', 'cross-source-fact-check' ), implode( ', ', $coverage['owners'] ) );
+			}
+			if ( ! empty( $coverage['countries'] ) ) {
+				/* translators: %s: countries */
+				$parts[] = sprintf( __( 'Countries: %s', 'cross-source-fact-check' ), implode( ', ', $coverage['countries'] ) );
+			}
+			$clusters = array_unique( array_values( (array) ( $details['clusters'] ?? array() ) ) );
+			if ( $clusters && count( $clusters ) < (int) $coverage['media'] ) {
+				/* translators: %d: independent texts */
+				$parts[] = sprintf( __( 'of which %d independent texts (reused agency copy counts once)', 'cross-source-fact-check' ), count( $clusters ) );
+			}
+			echo '<p class="description">' . esc_html( implode( ' · ', $parts ) ) . '</p>';
+		}
+		foreach ( (array) ( $details['conflicts'] ?? array() ) as $conflict ) {
+			if ( isset( $conflict['metric'] ) ) {
+				$values = array();
+				foreach ( $conflict['values'] as $value ) {
+					$values[] = ( isset( $articles[ (int) $value['source_id'] ] ) ? $articles[ (int) $value['source_id'] ]->publisher : '?' ) . ': ' . $value['value'];
+				}
+				$label = 'injured' === $conflict['metric'] ? __( 'injured', 'cross-source-fact-check' ) : __( 'dead', 'cross-source-fact-check' );
+				echo '<p style="color:#b32d2e">' . esc_html( sprintf( /* translators: 1: metric, 2: values */ __( 'Different number of %1$s: %2$s', 'cross-source-fact-check' ), $label, implode( ', ', $values ) ) ) . '</p>';
+			} else {
+				$label = 'negation' === $conflict['kind'] ? __( 'negation', 'cross-source-fact-check' ) : __( 'uncertainty', 'cross-source-fact-check' );
+				echo '<p style="color:#b32d2e">' . esc_html( sprintf( /* translators: 1: kind, 2: quote, 3: quote */ __( 'Difference (%1$s): "%2$s" versus "%3$s"', 'cross-source-fact-check' ), $label, $conflict['quotes'][0] ?? '', $conflict['quotes'][1] ?? '' ) ) . '</p>';
+			}
+		}
+	}
+
+	/**
+	 * Checks one event right away (button in the overview).
+	 */
+	public static function action_check(): void {
+		$id = isset( $_POST['event'] ) ? absint( $_POST['event'] ) : 0;
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
+		}
+		check_admin_referer( 'factchecker_check_event_' . $id );
+		$result  = CheckStage::check_event( $id );
+		$message = match ( $result['status'] ) {
+			'checked' => sprintf( /* translators: %s: rating */ __( 'Checked: %s.', 'cross-source-fact-check' ), self::rating_label( (string) $result['rating'] ) ),
+			'held'    => __( 'Held: the AI cited evidence that does not appear verbatim in the sources.', 'cross-source-fact-check' ),
+			default   => __( 'Check failed:', 'cross-source-fact-check' ) . ' ' . ( $result['error'] ?? '' ),
+		};
+		set_transient( 'factchecker_check_notice_' . get_current_user_id(), $message, MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+		exit;
+	}
+
+	/**
+	 * Renders the page.
+	 */
+	public static function render(): void {
+		$events   = Store::latest_events( 100 );
+		$ids      = array_map( static fn( $e ): int => (int) $e->id, $events );
+		$articles = Store::articles_of( $ids );
+		$claims   = Store::claims_of( $ids );
+		$details  = Store::check_details( array_map( static fn( $e ): int => (int) $e->check_id, $events ) );
+		$fetch    = (array) get_option( 'factchecker_last_fetch_summary', array() );
+		$group    = (array) get_option( 'factchecker_last_group_summary', array() );
+		echo '<div class="wrap"><h1>' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</h1>';
+		echo '<p>';
+		if ( $fetch ) {
+			printf(
+				/* translators: 1: time, 2: sources, 3: new articles, 4: article texts */
+				esc_html__( 'Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded.', 'cross-source-fact-check' ),
+				esc_html( self::when( (int) ( $fetch['at'] ?? 0 ) ) ),
+				(int) ( $fetch['sources'] ?? 0 ),
+				(int) ( $fetch['new'] ?? 0 ),
+				(int) ( $fetch['texts'] ?? 0 )
+			);
+			echo ' ';
+		}
+		if ( $group ) {
+			printf(
+				/* translators: 1: articles, 2: events, 3: pairs decided by the model */
+				esc_html__( 'Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI.', 'cross-source-fact-check' ),
+				(int) ( $group['articles'] ?? 0 ),
+				(int) ( $group['events'] ?? 0 ),
+				(int) ( $group['judged'] ?? 0 )
+			);
+			if ( ! empty( $group['error'] ) ) {
+				echo ' <strong>' . esc_html__( 'AI not reachable, only the rules applied:', 'cross-source-fact-check' ) . '</strong> ' . esc_html( $group['error'] );
+			}
+		}
+		$check = (array) get_option( 'factchecker_last_check_summary', array() );
+		if ( $check ) {
+			echo ' ';
+			printf(
+				/* translators: 1: checked events, 2: held events */
+				esc_html__( 'Check: %1$d events checked, %2$d held.', 'cross-source-fact-check' ),
+				(int) ( $check['checked'] ?? 0 ),
+				(int) ( $check['held'] ?? 0 )
+			);
+			if ( ! empty( $check['limited'] ) ) {
+				echo ' ' . esc_html__( 'Daily limit reached.', 'cross-source-fact-check' );
+			}
+			if ( ! empty( $check['error'] ) ) {
+				echo ' <strong>' . esc_html__( 'AI error:', 'cross-source-fact-check' ) . '</strong> ' . esc_html( $check['error'] );
+			}
+		}
+		echo '</p>';
+		$notice = get_transient( 'factchecker_check_notice_' . get_current_user_id() );
+		if ( $notice ) {
+			delete_transient( 'factchecker_check_notice_' . get_current_user_id() );
+			echo '<div class="notice notice-info"><p>' . esc_html( $notice ) . '</p></div>';
+		}
+		if ( current_user_can( 'manage_options' ) ) {
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			wp_nonce_field( 'factchecker_run' );
+			echo '<input type="hidden" name="action" value="factchecker_run">';
+			submit_button( __( 'Fetch now (runs in the background)', 'cross-source-fact-check' ), 'secondary', 'submit', false );
+			echo '</form>';
+		}
+		if ( ! $events ) {
+			echo '<p>' . esc_html__( 'No events yet. Add sources or import an OPML list.', 'cross-source-fact-check' ) . '</p></div>';
+			return;
+		}
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Rating', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Outlets', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Reports', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'First', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Last', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $events as $event ) {
+			$id     = (int) $event->id;
+			$by_art = array();
+			foreach ( $articles[ $id ] ?? array() as $article ) {
+				$by_art[ (int) $article->id ] = $article;
+			}
+			echo '<tr><td><details><summary><strong>' . esc_html( $event->headline ) . '</strong></summary>';
+			if ( '' !== (string) $event->summary ) {
+				echo '<p><em>' . esc_html( $event->summary ) . '</em></p>';
+			}
+			self::render_details( $details[ (int) $event->check_id ] ?? array(), $by_art );
+			self::render_claims( $claims[ $id ] ?? array(), $by_art );
+			echo '<ul>';
+			foreach ( $articles[ $id ] ?? array() as $article ) {
+				echo '<li><a href="' . esc_url( $article->url ) . '" target="_blank" rel="noopener">' . esc_html( $article->title ) . '</a> <span class="description">' . esc_html( $article->publisher . ' · ' . self::when( (int) ( $article->published_at ?: $article->first_seen_at ) ) ) . '</span></li>';
+			}
+			echo '</ul>';
+			if ( current_user_can( 'manage_options' ) ) {
+				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+				wp_nonce_field( 'factchecker_check_event_' . $id );
+				echo '<input type="hidden" name="action" value="factchecker_check_event"><input type="hidden" name="event" value="' . (int) $id . '">';
+				submit_button( (int) $event->checked_at ? __( 'Check again', 'cross-source-fact-check' ) : __( 'Check now', 'cross-source-fact-check' ), 'small', 'submit', false );
+				echo '</form>';
+			}
+			echo '</details></td><td>' . esc_html( self::rating_label( (string) $event->rating ) ) . '</td><td>' . (int) $event->publisher_count . '</td><td>' . (int) $event->article_count . '</td><td>' . esc_html( self::when( (int) $event->first_at ) ) . '</td><td>' . esc_html( self::when( (int) $event->last_at ) ) . '</td></tr>';
+		}
+		echo '</tbody></table></div>';
+	}
+}

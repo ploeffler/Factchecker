@@ -1,0 +1,66 @@
+<?php
+/**
+ * Plugin bootstrap.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Wires the plugin's components into WordPress.
+ */
+final class Plugin {
+
+	/**
+	 * Registers hooks once WordPress has loaded all plugins.
+	 */
+	public static function boot(): void {
+		add_action( 'init', array( self::class, 'load_textdomain' ), 0 );
+		add_action( 'init', array( Sources\SourcePostType::class, 'register' ) );
+		Data\Schema::maybe_install();
+		Run\Triggers::register();
+		Fetch\Fetcher::register();
+		Grouping\Grouper::register();
+		Check\CheckStage::register();
+		Breaking\BreakingStage::register();
+		Breaking\Banner::register();
+		Publish\Publisher::register();
+		// The GitHub and Docker builds update themselves from GitHub releases;
+		// the WordPress.org build ships without this class and updates from there.
+		if ( class_exists( Update\GitHubUpdater::class ) ) {
+			Update\GitHubUpdater::register();
+		}
+		if ( is_admin() ) {
+			Admin\EventsPage::register();
+			Admin\SourcesAdmin::register();
+			Admin\AiSettingsPage::register();
+			Admin\SettingsPage::register();
+		}
+	}
+
+	/**
+	 * Loads the bundled translations (WordPress.org language packs take precedence).
+	 */
+	public static function load_textdomain(): void {
+		load_plugin_textdomain( 'cross-source-fact-check', false, dirname( plugin_basename( FACTCHECKER_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Runs on plugin activation.
+	 */
+	public static function activate(): void {
+		Sources\SourcePostType::register();
+		Data\Schema::install();
+		flush_rewrite_rules();
+	}
+
+	/**
+	 * Runs on plugin deactivation.
+	 */
+	public static function deactivate(): void {
+		flush_rewrite_rules();
+	}
+}
