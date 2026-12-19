@@ -61,6 +61,7 @@ Aus Ereignissen werden WordPress-Beiträge: Titel ist die Schlagzeile, der Text 
 - **Modus:** erst nach der KI-Prüfung (Standard), sofort mit nachgetragener Prüfung, oder als Entwurf für die Redaktion.
 - **Kategorien:** Alle Ressorts liegen unter einer Mutterkategorie (Standard „Nachrichten“). Die KI ordnet jedes Ereignis einem der eingestellten Ressorts zu und vergibt bis zu 8 Schlagwörter. Bewertung und Länder werden als eigene Taxonomien (`bewertung`, `land`) gesetzt.
 - **Aktualisieren:** Kommen neue Meldungen dazu, wird der Beitrag neu geschrieben. Wurde er von Hand bearbeitet, bleibt er unangetastet. Ist der Beitrag älter als 24 Stunden, entsteht stattdessen ein Folgebeitrag mit Link „Fortsetzung von“.
+- **Beitragslänge:** Unter Einstellungen › Beiträge wählst du eine Stufe: kurz (nur Zusammenfassung, Standard), mittel (Zusammenfassung plus Text von etwa 180 Wörtern) oder ausführlich (etwa 450 Wörter). Die Stufe gilt global und lässt sich je Sprache überschreiben (`en=long`). Die Wortzahl ist nur eine Vorgabe an die KI. Die KI liefert Zusammenfassung (Beitragsauszug) und Fließtext in einem Auftrag; der Text darf nur Aussagen aus den Quellen enthalten und nennt sie mit [Q1], [Q2] …. Verweise auf nicht vorhandene Quellen werden entfernt. Die Zusammenfassung steht zusätzlich im Meta-Feld `_fc_summary`.
 
 ## Anzeige für Besucher
 
