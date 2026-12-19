@@ -26,10 +26,14 @@ final class FullText {
 
 	private const BODY_CLASSES = array( 'article-text', 'article-body', 'article__body', 'article-content', 'story-body', 'story-content', 'entry-content', 'story-story' );
 
+	private const PAYWALL_MARKERS = '/nur für abonnent|jetzt abonnieren|weiterlesen mit|zum weiterlesen|plus-artikel|premium-inhalt|bezahlschranke|subscribe to (?:continue|read)|subscribers only|for subscribers/iu';
+	private const CONSENT_MARKERS = '/cookies? (?:zustimm|akzeptier)|einwilligung|datenschutzeinstellungen|accept (?:all )?cookies|we value your privacy|privacy settings|consent/iu';
+	private const LOGIN_MARKERS   = '/bitte (?:melden sie sich )?an|anmelden,? um|sign in to (?:continue|read)|log ?in to (?:continue|read)|kostenlos registrieren/iu';
+
 	/**
 	 * Collected page parts.
 	 *
-	 * @var array{body:string[],article:string[],title:string,h1:string,meta:array<string,string>,canonical:string,json_ld:array<int,mixed>}
+	 * @var array{body:string[],article:string[],main:string[],title:string,h1:string,meta:array<string,string>,canonical:string,json_ld:array<int,mixed>}
 	 */
 	private array $doc;
 
@@ -66,6 +70,104 @@ final class FullText {
 		}
 		similar_text( implode( ' ', $a ), implode( ' ', $b ), $percent );
 		return $percent >= 65;
+	}
+
+	/**
+	 * Reason a page gave no text, from locked-content metadata and typical
+	 * wording: paywall, consent_or_login, or null when nothing points to a barrier.
+	 *
+	 * @param array<string,string> $meta Page meta tags.
+	 * @param string               $html Page.
+	 */
+	public static function barrier( array $meta, string $html ): ?string {
+		$tier = strtolower( ( $meta['article:content_tier'] ?? '' ) . ' ' . ( $meta['content_tier'] ?? '' ) );
+		if ( preg_match( '/locked|premium|metered|paid/', $tier ) ) {
+			return 'paywall';
+		}
+		$text = (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) preg_replace( '#<(script|style)\b.*?</\1>#is', ' ', substr( $html, 0, 400000 ) ) ) );
+		if ( preg_match( self::PAYWALL_MARKERS, $text ) ) {
+			return 'paywall';
+		}
+		if ( preg_match( self::LOGIN_MARKERS, $text ) || preg_match( self::CONSENT_MARKERS, $text ) ) {
+			return 'consent_or_login';
+		}
+		return null;
+	}
+
+	/**
+	 * Readable reasons for the fetch statuses.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function status_labels(): array {
+		return array(
+			'success'            => __( 'text loaded', 'cross-source-fact-check' ),
+			'paywall'            => __( 'paywall', 'cross-source-fact-check' ),
+			'consent_or_login'   => __( 'consent or login page', 'cross-source-fact-check' ),
+			'title_mismatch'     => __( 'page does not match the headline', 'cross-source-fact-check' ),
+			'no_article_text'    => __( 'no article text found', 'cross-source-fact-check' ),
+			'redirect_rejected'  => __( 'redirect to another site', 'cross-source-fact-check' ),
+			'canonical_rejected' => __( 'canonical address on another site', 'cross-source-fact-check' ),
+			'network_error'      => __( 'network error', 'cross-source-fact-check' ),
+			'http_error'         => __( 'server error', 'cross-source-fact-check' ),
+			'not_html'           => __( 'not a web page', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Adds one download result to a source's statistics.
+	 *
+	 * @param array<string,mixed> $stats  Statistics: ok, fail, reasons, last.
+	 * @param string              $status Fetch status.
+	 * @return array{ok:int,fail:int,reasons:array<string,int>,last:string}
+	 */
+	public static function record( array $stats, string $status ): array {
+		$stats = array(
+			'ok'      => (int) ( $stats['ok'] ?? 0 ),
+			'fail'    => (int) ( $stats['fail'] ?? 0 ),
+			'reasons' => array_map( 'intval', (array) ( $stats['reasons'] ?? array() ) ),
+			'last'    => $status,
+		);
+		if ( 'success' === $status ) {
+			++$stats['ok'];
+		} else {
+			++$stats['fail'];
+			$stats['reasons'][ $status ] = ( $stats['reasons'][ $status ] ?? 0 ) + 1;
+		}
+		if ( $stats['ok'] + $stats['fail'] > 100 ) {
+			$stats['ok']      = intdiv( $stats['ok'], 2 );
+			$stats['fail']    = intdiv( $stats['fail'], 2 );
+			$stats['reasons'] = array_filter( array_map( static fn( int $n ): int => intdiv( $n, 2 ), $stats['reasons'] ) );
+		}
+		return $stats;
+	}
+
+	/**
+	 * Whether full text works for a source: unknown (fewer than three tries),
+	 * works, partial or fails, plus the most frequent failure reason.
+	 *
+	 * @param array<string,mixed> $stats Statistics from record().
+	 * @return array{verdict:string,reason:string}
+	 */
+	public static function verdict( array $stats ): array {
+		$ok    = (int) ( $stats['ok'] ?? 0 );
+		$fail  = (int) ( $stats['fail'] ?? 0 );
+		$total = $ok + $fail;
+		$why   = (array) ( $stats['reasons'] ?? array() );
+		arsort( $why );
+		$reason = (string) ( array_key_first( $why ) ?? '' );
+		if ( $total < 3 ) {
+			return array(
+				'verdict' => 'unknown',
+				'reason'  => $reason,
+			);
+		}
+		$share   = $ok / $total;
+		$verdict = $share >= .7 ? 'works' : ( $share >= .25 ? 'partial' : 'fails' );
+		return array(
+			'verdict' => $verdict,
+			'reason'  => 'works' === $verdict ? '' : $reason,
+		);
 	}
 
 	/**
@@ -109,7 +211,7 @@ final class FullText {
 			}
 		}
 		if ( null === $matched ) {
-			return array( 'status' => 'title_mismatch' );
+			return array( 'status' => self::barrier( $doc['meta'], $html ) ?? 'title_mismatch' );
 		}
 		$candidates = array();
 		foreach ( $records as $record ) {
@@ -119,6 +221,7 @@ final class FullText {
 		}
 		$candidates['article_body_dom'] = implode( "\n\n", array_unique( $doc['body'] ) );
 		$candidates['article_dom']      = implode( "\n\n", array_unique( $doc['article'] ) );
+		$candidates['main_dom']         = implode( "\n\n", array_unique( $doc['main'] ) );
 		foreach ( $candidates as $method => $text ) {
 			$text = trim( mb_substr( $text, 0, 24000 ) );
 			if ( self::usable( $title, $text ) ) {
@@ -130,7 +233,7 @@ final class FullText {
 				);
 			}
 		}
-		return array( 'status' => 'no_article_text' );
+		return array( 'status' => self::barrier( $doc['meta'], $html ) ?? 'no_article_text' );
 	}
 
 	/**
@@ -171,6 +274,7 @@ final class FullText {
 		$this->doc = array(
 			'body'      => array(),
 			'article'   => array(),
+			'main'      => array(),
 			'title'     => '',
 			'h1'        => '',
 			'meta'      => array(),
@@ -208,6 +312,9 @@ final class FullText {
 			}
 			if ( 'article' === $tag ) {
 				$inner['article'] = true;
+			}
+			if ( 'main' === $tag || 'main' === $child->getAttribute( 'role' ) ) {
+				$inner['main'] = true;
 			}
 			switch ( $tag ) {
 				case 'meta':

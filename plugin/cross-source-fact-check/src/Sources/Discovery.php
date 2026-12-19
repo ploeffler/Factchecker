@@ -13,13 +13,14 @@ use Factchecker\Fetch\Url;
 /**
  * Pure parsers for source import.
  */
+// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property names.
 final class Discovery {
 
 	/**
 	 * Feeds of an OPML document, in order, without duplicates.
 	 *
 	 * @param string $xml OPML text.
-	 * @return array<int,array{feed_url:string,title:string,site_url:string}>
+	 * @return array<int,array{feed_url:string,title:string,site_url:string,folder:string}>
 	 */
 	public static function opml( string $xml ): array {
 		$dom      = new DOMDocument();
@@ -40,9 +41,24 @@ final class Discovery {
 				'feed_url' => $url,
 				'title'    => trim( $outline->getAttribute( 'title' ) ?: $outline->getAttribute( 'text' ) ),
 				'site_url' => trim( $outline->getAttribute( 'htmlUrl' ) ),
+				'folder'   => self::folder_of( $outline ),
 			);
 		}
 		return array_values( $feeds );
+	}
+
+	/**
+	 * Name of the nearest enclosing outline without feed address (the OPML folder).
+	 *
+	 * @param \DOMElement $outline Feed outline.
+	 */
+	private static function folder_of( \DOMElement $outline ): string {
+		for ( $parent = $outline->parentNode; $parent instanceof \DOMElement && 'outline' === $parent->tagName; $parent = $parent->parentNode ) {
+			if ( '' === trim( $parent->getAttribute( 'xmlUrl' ) ) ) {
+				return trim( $parent->getAttribute( 'title' ) ?: $parent->getAttribute( 'text' ) );
+			}
+		}
+		return '';
 	}
 
 	/**

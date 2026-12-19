@@ -43,7 +43,7 @@ final class FetchTest extends TestCase {
 		$opml  = '<?xml version="1.0"?><opml version="2.0"><body><outline text="Österreich"><outline type="rss" text="ORF" xmlUrl="https://rss.orf.at/news.xml" htmlUrl="https://orf.at"/><outline text="Doppelt" xmlUrl="https://rss.orf.at/news.xml"/><outline text="Standard" title="DER STANDARD" xmlUrl="https://www.derstandard.at/rss"/></outline></body></opml>';
 		$feeds = Discovery::opml( $opml );
 		$this->assertCount( 2, $feeds );
-		$this->assertSame( array( 'feed_url' => 'https://rss.orf.at/news.xml', 'title' => 'ORF', 'site_url' => 'https://orf.at' ), $feeds[0] );
+		$this->assertSame( array( 'feed_url' => 'https://rss.orf.at/news.xml', 'title' => 'ORF', 'site_url' => 'https://orf.at', 'folder' => 'Österreich' ), $feeds[0] );
 		$this->assertSame( 'DER STANDARD', $feeds[1]['title'] );
 		$this->assertSame( array(), Discovery::opml( 'kein xml' ) );
 

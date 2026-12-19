@@ -9,8 +9,10 @@
 namespace Factchecker\Admin;
 
 use Factchecker\Data\Store;
+use Factchecker\Fetch\FullText;
 use Factchecker\Fetch\Url;
 use Factchecker\Sources\Discovery;
+use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
 
 defined( 'ABSPATH' ) || exit;
@@ -34,12 +36,182 @@ final class SourcesAdmin {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 15 );
 		add_action( 'admin_post_factchecker_import', array( self::class, 'action_import' ) );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
+		add_filter( 'parent_file', array( self::class, 'parent_file' ) );
+		add_action( 'restrict_manage_posts', array( self::class, 'folder_filter' ) );
+		add_filter( 'bulk_actions-edit-' . SourcePostType::NAME, array( self::class, 'bulk_actions' ) );
+		add_filter( 'handle_bulk_actions-edit-' . SourcePostType::NAME, array( self::class, 'handle_bulk' ), 10, 3 );
+		add_action( Folders::TAXONOMY . '_add_form_fields', array( self::class, 'folder_add_fields' ) );
+		add_action( Folders::TAXONOMY . '_edit_form_fields', array( self::class, 'folder_edit_fields' ) );
+		add_action( 'created_' . Folders::TAXONOMY, array( self::class, 'folder_save' ) );
+		add_action( 'edited_' . Folders::TAXONOMY, array( self::class, 'folder_save' ) );
+	}
+
+	/**
+	 * Explains the filter rule syntax.
+	 */
+	public static function rules_help(): void {
+		echo '<p class="description">' . esc_html__( 'One rule per line: "keyword: text", "section: name", "language: de" or "age: 7d" (h, d, w). A leading minus excludes: "-keyword: horoscope". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched.', 'cross-source-fact-check' ) . '</p>';
+	}
+
+	/**
+	 * Keeps the Factchecker menu open on the folders screen.
+	 *
+	 * @param string $parent_file Parent file.
+	 */
+	public static function parent_file( string $parent_file ): string {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		return $screen && Folders::TAXONOMY === $screen->taxonomy ? EventsPage::SLUG : $parent_file;
+	}
+
+	/**
+	 * Folder dropdown above the source list.
+	 *
+	 * @param string $post_type Post type of the list.
+	 */
+	public static function folder_filter( string $post_type ): void {
+		if ( SourcePostType::NAME !== $post_type ) {
+			return;
+		}
+		wp_dropdown_categories(
+			array(
+				'taxonomy'        => Folders::TAXONOMY,
+				'name'            => Folders::TAXONOMY,
+				'value_field'     => 'slug',
+				'show_option_all' => __( 'All folders', 'cross-source-fact-check' ),
+				'hide_empty'      => false,
+				'hierarchical'    => true,
+				'selected'        => isset( $_GET[ Folders::TAXONOMY ] ) ? sanitize_title( wp_unslash( $_GET[ Folders::TAXONOMY ] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filter.
+			)
+		);
+	}
+
+	/**
+	 * Bulk actions for the source list.
+	 *
+	 * @param array<string,string> $actions Actions.
+	 * @return array<string,string>
+	 */
+	public static function bulk_actions( array $actions ): array {
+		return $actions + array(
+			'fc_activate'     => __( 'Activate', 'cross-source-fact-check' ),
+			'fc_deactivate'   => __( 'Deactivate', 'cross-source-fact-check' ),
+			'fc_fulltext_on'  => __( 'Load article text: on', 'cross-source-fact-check' ),
+			'fc_fulltext_off' => __( 'Load article text: off', 'cross-source-fact-check' ),
+			'fc_interval_15'  => __( 'Fetch every 15 minutes', 'cross-source-fact-check' ),
+			'fc_interval_60'  => __( 'Fetch every hour', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Applies a bulk action to the selected sources.
+	 *
+	 * @param string $redirect Redirect URL.
+	 * @param string $action   Action.
+	 * @param int[]  $ids      Selected ids.
+	 */
+	public static function handle_bulk( string $redirect, string $action, array $ids ): string {
+		$settings = array(
+			'fc_activate'     => array( 'active' => true ),
+			'fc_deactivate'   => array( 'active' => false ),
+			'fc_fulltext_on'  => array( 'fulltext' => true ),
+			'fc_fulltext_off' => array( 'fulltext' => false ),
+			'fc_interval_15'  => array( 'interval' => 15 ),
+			'fc_interval_60'  => array( 'interval' => 60 ),
+		)[ $action ] ?? null;
+		if ( null === $settings || ! current_user_can( 'manage_options' ) ) {
+			return $redirect;
+		}
+		Folders::apply( array_map( 'intval', $ids ), $settings );
+		return add_query_arg( 'fc_bulk', count( $ids ), $redirect );
+	}
+
+	/**
+	 * Fields when adding a folder.
+	 */
+	public static function folder_add_fields(): void {
+		echo '<div class="form-field"><label for="fc_folder_rules">' . esc_html__( 'Filter rules', 'cross-source-fact-check' ) . '</label><textarea id="fc_folder_rules" name="fc_folder_rules" rows="4"></textarea>';
+		self::rules_help();
+		echo '</div>';
+		self::folder_apply_fields( false );
+	}
+
+	/**
+	 * Fields when editing a folder.
+	 *
+	 * @param \WP_Term $term Folder.
+	 */
+	public static function folder_edit_fields( \WP_Term $term ): void {
+		echo '<tr class="form-field"><th><label for="fc_folder_rules">' . esc_html__( 'Filter rules', 'cross-source-fact-check' ) . '</label></th><td><textarea id="fc_folder_rules" name="fc_folder_rules" rows="4" class="large-text code">' . esc_textarea( (string) get_term_meta( $term->term_id, Folders::RULES, true ) ) . '</textarea>';
+		self::rules_help();
+		echo '</td></tr>';
+		self::folder_apply_fields( true );
+	}
+
+	/**
+	 * Shared settings that are applied to every source in the folder when saved.
+	 *
+	 * @param bool $table Render as table rows.
+	 */
+	private static function folder_apply_fields( bool $table ): void {
+		$choices = array(
+			''  => __( '– leave unchanged –', 'cross-source-fact-check' ),
+			'1' => __( 'on', 'cross-source-fact-check' ),
+			'0' => __( 'off', 'cross-source-fact-check' ),
+		);
+		$fields  = array(
+			'fc_folder_active'   => __( 'Active', 'cross-source-fact-check' ),
+			'fc_folder_fulltext' => __( 'Load article text', 'cross-source-fact-check' ),
+		);
+		wp_nonce_field( 'factchecker_folder', 'factchecker_folder_nonce' );
+		foreach ( $fields as $name => $label ) {
+			echo $table ? '<tr class="form-field"><th><label for="' . esc_attr( $name ) . '">' : '<div class="form-field"><label for="' . esc_attr( $name ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
+			echo esc_html( $label ) . ( $table ? '</label></th><td>' : '</label>' ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
+			self::select( $name, $choices, '' );
+			echo $table ? '</td></tr>' : '</div>';
+		}
+		echo $table ? '<tr class="form-field"><th><label for="fc_folder_interval">' : '<div class="form-field"><label for="fc_folder_interval">'; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
+		echo esc_html__( 'Fetch interval (minutes)', 'cross-source-fact-check' ) . ( $table ? '</label></th><td>' : '</label>' ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
+		echo '<input type="number" min="1" max="1440" id="fc_folder_interval" name="fc_folder_interval" value="">';
+		echo '<p class="description">' . esc_html__( 'Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are.', 'cross-source-fact-check' ) . '</p>';
+		echo $table ? '</td></tr>' : '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
+	}
+
+	/**
+	 * Saves folder rules and applies shared settings.
+	 *
+	 * @param int $term_id Folder id.
+	 */
+	public static function folder_save( int $term_id ): void {
+		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['factchecker_folder_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['factchecker_folder_nonce'] ) ), 'factchecker_folder' ) ) {
+			return;
+		}
+		$value    = static fn( string $key ): string => isset( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		update_term_meta( $term_id, Folders::RULES, $value( 'fc_folder_rules' ) );
+		$settings = array();
+		foreach ( array(
+			'active'   => 'fc_folder_active',
+			'fulltext' => 'fc_folder_fulltext',
+		) as $key => $field ) {
+			if ( in_array( $value( $field ), array( '0', '1' ), true ) ) {
+				$settings[ $key ] = '1' === $value( $field );
+			}
+		}
+		if ( (int) $value( 'fc_folder_interval' ) > 0 ) {
+			$settings['interval'] = (int) $value( 'fc_folder_interval' );
+		}
+		if ( $settings ) {
+			Folders::apply( Folders::source_ids( $term_id ), $settings );
+		}
 	}
 
 	/**
 	 * Shows a pending message after saving a source.
 	 */
 	public static function notice(): void {
+		if ( isset( $_GET['fc_bulk'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+			/* translators: %d: number of sources */
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( '%d source updated.', '%d sources updated.', (int) $_GET['fc_bulk'], 'cross-source-fact-check' ), (int) $_GET['fc_bulk'] ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		}
 		$key     = 'factchecker_source_notice_' . get_current_user_id();
 		$message = get_transient( $key );
 		if ( $message ) {
@@ -52,6 +224,7 @@ final class SourcesAdmin {
 	 * Adds the import page.
 	 */
 	public static function menu(): void {
+		add_submenu_page( EventsPage::SLUG, __( 'Folders', 'cross-source-fact-check' ), __( 'Folders', 'cross-source-fact-check' ), 'manage_options', 'edit-tags.php?taxonomy=' . Folders::TAXONOMY . '&post_type=' . SourcePostType::NAME );
 		add_submenu_page( EventsPage::SLUG, __( 'Import sources', 'cross-source-fact-check' ), __( 'Import sources', 'cross-source-fact-check' ), 'manage_options', self::IMPORT_SLUG, array( self::class, 'render_import' ) );
 	}
 
@@ -104,10 +277,46 @@ final class SourcesAdmin {
 		self::select( 'fc_press_council', SourcePostType::press_council_options(), (string) $m( 'fc_press_council' ) );
 		echo '</td></tr><tr><th><label for="fc_fetch_interval">' . esc_html__( 'Fetch interval (minutes)', 'cross-source-fact-check' ) . '</label></th><td><input type="number" min="1" max="1440" id="fc_fetch_interval" name="fc_fetch_interval" value="' . esc_attr( (string) ( (int) $m( 'fc_fetch_interval' ) ?: 15 ) ) . '"></td></tr>';
 		echo '<tr><th>' . esc_html__( 'Options', 'cross-source-fact-check' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'active', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Load the article text from the linked page when the feed only has teasers', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_breaking_feed" value="1"' . checked( (bool) $m( 'fc_breaking_feed' ), true, false ) . '> ' . esc_html__( 'Breaking feed: every new report from it counts as breaking news', 'cross-source-fact-check' ) . '</label></td></tr>';
-		echo '</table>';
+		echo '<tr><th><label for="fc_filter_rules">' . esc_html__( 'Filter rules', 'cross-source-fact-check' ) . '</label></th><td><textarea class="large-text code" rows="3" id="fc_filter_rules" name="fc_filter_rules">' . esc_textarea( (string) $m( 'fc_filter_rules' ) ) . '</textarea>';
+		self::rules_help();
+		echo '</td></tr></table>';
 		self::render_reliability( $post->ID );
 		echo '<p class="description">' . esc_html__( 'Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp.', 'cross-source-fact-check' ) . '</p>';
 		self::render_status( $post->ID );
+		$hint = self::fulltext_hint( $post->ID );
+		if ( '' !== $hint ) {
+			echo '<p>' . esc_html( $hint ) . '</p>';
+		}
+	}
+
+	/**
+	 * Whether loading article text works for a source, from past downloads.
+	 *
+	 * @param int $id Source id.
+	 */
+	public static function fulltext_hint( int $id ): string {
+		if ( ! get_post_meta( $id, 'fc_fulltext', true ) ) {
+			return '';
+		}
+		$stats   = (array) get_post_meta( $id, 'fc_fulltext_stats', true );
+		$verdict = FullText::verdict( $stats );
+		$labels  = FullText::status_labels();
+		$reason  = '' !== $verdict['reason'] ? ' (' . ( $labels[ $verdict['reason'] ] ?? $verdict['reason'] ) . ')' : '';
+		$ok      = (int) ( $stats['ok'] ?? 0 );
+		$total   = $ok + (int) ( $stats['fail'] ?? 0 );
+		switch ( $verdict['verdict'] ) {
+			case 'works':
+				/* translators: 1: successful downloads, 2: all downloads */
+				return sprintf( __( 'Article text: works (%1$d of %2$d pages).', 'cross-source-fact-check' ), $ok, $total );
+			case 'partial':
+				/* translators: 1: successful downloads, 2: all downloads, 3: main reason */
+				return sprintf( __( 'Article text: only partly (%1$d of %2$d pages)%3$s.', 'cross-source-fact-check' ), $ok, $total, $reason );
+			case 'fails':
+				/* translators: 1: successful downloads, 2: all downloads, 3: main reason */
+				return sprintf( __( 'Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead.', 'cross-source-fact-check' ), $ok, $total, $reason );
+			default:
+				return __( 'Article text: not enough pages tried yet.', 'cross-source-fact-check' );
+		}
 	}
 
 	/**
@@ -217,6 +426,7 @@ final class SourcesAdmin {
 			update_post_meta( $post_id, $key, esc_url_raw( $value( $key ) ) );
 		}
 		update_post_meta( $post_id, 'fc_owner', $value( 'fc_owner' ) );
+		update_post_meta( $post_id, 'fc_filter_rules', isset( $_POST['fc_filter_rules'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fc_filter_rules'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		update_post_meta( $post_id, 'fc_country', strtoupper( substr( preg_replace( '/[^a-z]/i', '', $value( 'fc_country' ) ), 0, 2 ) ) );
 		update_post_meta( $post_id, 'fc_language', strtolower( substr( preg_replace( '/[^a-z-]/i', '', $value( 'fc_language' ) ), 0, 10 ) ) );
 		$choices = array(
@@ -257,6 +467,7 @@ final class SourcesAdmin {
 		$columns['fc_feed']     = __( 'Feed', 'cross-source-fact-check' );
 		$columns['fc_status']   = __( 'Last fetch', 'cross-source-fact-check' );
 		$columns['fc_articles'] = __( 'Stored reports', 'cross-source-fact-check' );
+		$columns['fc_fulltext'] = __( 'Article text', 'cross-source-fact-check' );
 		$columns['fc_attrs']    = __( 'Details', 'cross-source-fact-check' );
 		if ( $date ) {
 			$columns['date'] = $date;
@@ -290,6 +501,10 @@ final class SourcesAdmin {
 				} else {
 					echo esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . sprintf( /* translators: %d: new items */ __( '%d new', 'cross-source-fact-check' ), (int) get_post_meta( $post_id, 'fc_last_new', true ) ) );
 				}
+				break;
+			case 'fc_fulltext':
+				$hint = self::fulltext_hint( $post_id );
+				echo '' !== $hint ? esc_html( (string) preg_replace( '/^[^:]+: /', '', $hint ) ) : esc_html__( 'off', 'cross-source-fact-check' );
 				break;
 			case 'fc_articles':
 				$counts = $counts ?? Store::counts_by_source();
@@ -330,6 +545,7 @@ final class SourcesAdmin {
 		echo '<input type="hidden" name="action" value="factchecker_import">';
 		echo '<p><label for="fc_urls"><strong>' . esc_html__( 'Addresses', 'cross-source-fact-check' ) . '</strong></label><br><textarea id="fc_urls" name="urls" rows="8" class="large-text code" placeholder="https://rss.orf.at/news.xml&#10;https://www.derstandard.at"></textarea></p>';
 		echo '<p><label for="fc_opml"><strong>' . esc_html__( 'OPML file', 'cross-source-fact-check' ) . '</strong></label><br><input type="file" id="fc_opml" name="opml" accept=".opml,.xml,text/xml,application/xml"></p>';
+		echo '<p><label for="fc_import_folder"><strong>' . esc_html__( 'Folder', 'cross-source-fact-check' ) . '</strong></label><br><input type="text" id="fc_import_folder" name="folder" class="regular-text" placeholder="' . esc_attr__( 'optional, e.g. Austria', 'cross-source-fact-check' ) . '"><span class="description"> ' . esc_html__( 'Folders from an OPML file are created automatically.', 'cross-source-fact-check' ) . '</span></p>';
 		echo '<p><label><input type="checkbox" name="fulltext" value="1"> ' . esc_html__( 'Load article text from linked pages', 'cross-source-fact-check' ) . '</label></p>';
 		submit_button( __( 'Import', 'cross-source-fact-check' ) );
 		echo '</form></div>';
@@ -357,13 +573,15 @@ final class SourcesAdmin {
 				'title'    => '',
 				'site_url' => '',
 				'checked'  => false,
+				'folder'   => '',
 			);
 		}
-		$fulltext = ! empty( $_POST['fulltext'] );
-		$known    = self::known_feeds();
-		$added    = 0;
-		$skipped  = 0;
-		$failed   = array();
+		$default_folder = isset( $_POST['folder'] ) ? sanitize_text_field( wp_unslash( $_POST['folder'] ) ) : '';
+		$fulltext       = ! empty( $_POST['fulltext'] );
+		$known          = self::known_feeds();
+		$added          = 0;
+		$skipped        = 0;
+		$failed         = array();
 		foreach ( $candidates as $candidate ) {
 			$feeds = $candidate['checked'] ? array( $candidate ) : self::discover( $candidate['feed_url'] );
 			if ( ! $feeds ) {
@@ -376,7 +594,7 @@ final class SourcesAdmin {
 					continue;
 				}
 				$known[ $feed['feed_url'] ] = true;
-				self::create( $feed, $fulltext );
+				self::create( $feed, $fulltext, '' !== $default_folder ? $default_folder : (string) ( $candidate['folder'] ?? '' ) );
 				++$added;
 			}
 		}
@@ -460,8 +678,9 @@ final class SourcesAdmin {
 	 *
 	 * @param array{feed_url:string,title:string,site_url:string} $feed     Feed.
 	 * @param bool                                                $fulltext Load article texts.
+	 * @param string                                              $folder   Folder name, empty for none.
 	 */
-	private static function create( array $feed, bool $fulltext ): void {
+	private static function create( array $feed, bool $fulltext, string $folder = '' ): void {
 		$id = wp_insert_post(
 			array(
 				'post_type'   => SourcePostType::NAME,
@@ -477,5 +696,9 @@ final class SourcesAdmin {
 		update_post_meta( $id, 'fc_active', true );
 		update_post_meta( $id, 'fc_fulltext', $fulltext );
 		update_post_meta( $id, 'fc_fetch_interval', 15 );
+		$term = Folders::ensure( $folder );
+		if ( $term ) {
+			wp_set_object_terms( $id, array( $term ), Folders::TAXONOMY );
+		}
 	}
 }

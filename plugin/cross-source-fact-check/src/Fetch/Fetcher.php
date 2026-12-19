@@ -10,6 +10,8 @@ namespace Factchecker\Fetch;
 
 use Factchecker\Data\Store;
 use Factchecker\Grouping\Text;
+use Factchecker\Sources\Filter;
+use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
 
 defined( 'ABSPATH' ) || exit;
@@ -120,18 +122,49 @@ final class Fetcher {
 				'updated' => 0,
 			);
 		}
-		$items = array();
+		$items    = array();
+		$rules    = Filter::parse( Folders::rules_for( $source->ID ) );
+		$language = strtolower( (string) ( $feed->get_language() ?: get_post_meta( $source->ID, 'fc_language', true ) ) );
 		foreach ( $feed->get_items( 0, self::MAX_ITEMS ) as $item ) {
 			$article = self::item( $item, $feed_url, $source->ID, $now );
-			if ( $article ) {
-				$items[ $article['uid'] ] = $article;
+			if ( ! $article ) {
+				continue;
 			}
+			if ( $rules && ! Filter::passes( $rules, self::filter_view( $item, $article, $language ), $now ) ) {
+				continue;
+			}
+			$items[ $article['uid'] ] = $article;
 		}
 		$result = self::store( $items, $now );
 		update_post_meta( $source->ID, 'fc_last_error', '' );
 		update_post_meta( $source->ID, 'fc_last_count', count( $items ) );
 		update_post_meta( $source->ID, 'fc_last_new', $result['new'] );
 		return $result;
+	}
+
+	/**
+	 * What the filter rules see of an item.
+	 *
+	 * @param \SimplePie_Item|\SimplePie\Item $item     Feed item.
+	 * @param array<string,mixed>             $article  Article row.
+	 * @param string                          $language Feed language.
+	 * @return array{title:string,text:string,sections:string[],language:string,published:int}
+	 */
+	private static function filter_view( $item, array $article, string $language ): array {
+		$sections = array();
+		foreach ( (array) $item->get_categories() as $category ) {
+			$label = trim( (string) ( $category->get_label() ?: $category->get_term() ) );
+			if ( '' !== $label ) {
+				$sections[] = $label;
+			}
+		}
+		return array(
+			'title'     => (string) $article['title'],
+			'text'      => (string) $article['rss_text'],
+			'sections'  => $sections,
+			'language'  => $language,
+			'published' => (int) $article['published_at'],
+		);
 	}
 
 	/**
@@ -209,7 +242,8 @@ final class Fetcher {
 	 * @return int Pages downloaded.
 	 */
 	public static function fetch_texts( int $source_id, int $now, int $budget ): int {
-		$done = 0;
+		$done  = 0;
+		$stats = (array) get_post_meta( $source_id, 'fc_fulltext_stats', true );
 		foreach ( Store::needing_text( $source_id, $now - DAY_IN_SECONDS ) as $row ) {
 			if ( $done >= $budget ) {
 				break;
@@ -232,6 +266,10 @@ final class Fetcher {
 				$change['text_origin'] = 'linked_article';
 			}
 			Store::update_article( (int) $row->id, $change );
+			$stats = FullText::record( $stats, $result['status'] );
+		}
+		if ( $done > 0 ) {
+			update_post_meta( $source_id, 'fc_fulltext_stats', $stats );
 		}
 		return $done;
 	}

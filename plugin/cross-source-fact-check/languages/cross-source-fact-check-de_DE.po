@@ -1226,3 +1226,169 @@ msgstr "kein Presserat"
 #: src/Admin/SettingsPage.php
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Faktencheck-Markup (schema.org ClaimReview) in Beiträge einfügen"
+
+#: src/Sources/Folders.php
+msgid "Folders"
+msgstr "Ordner"
+
+#: src/Sources/Folders.php
+msgid "Folder"
+msgstr "Ordner"
+
+#: src/Sources/Folders.php
+msgid "All folders"
+msgstr "Alle Ordner"
+
+#: src/Sources/Folders.php
+msgid "Edit folder"
+msgstr "Ordner bearbeiten"
+
+#: src/Sources/Folders.php
+msgid "Add new folder"
+msgstr "Neuen Ordner hinzufügen"
+
+#: src/Sources/Folders.php
+msgid "Search folders"
+msgstr "Ordner durchsuchen"
+
+#: src/Sources/Folders.php
+msgid "No folders found."
+msgstr "Keine Ordner gefunden."
+
+#: src/Admin/SourcesAdmin.php
+msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched."
+msgstr "Eine Regel pro Zeile: „stichwort: Text“, „ressort: Name“, „sprache: de“ oder „alter: 7d“ (h, d, w). Ein Minus davor schließt aus: „-stichwort: Horoskop“. Mehrere Einschluss-Regeln derselben Art gelten alternativ, verschiedene Arten müssen alle zutreffen; jede Ausschluss-Regel verwirft die Meldung. Meldungen ohne Ressort, Sprache oder Datum werden von Regeln dazu nicht verworfen. Zeilen mit # sind Kommentare. Die Regeln wirken beim Abruf der Feeds. (Die englischen Feldnamen keyword, section, language und age gehen ebenfalls.)"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Activate"
+msgstr "Aktivieren"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Deactivate"
+msgstr "Deaktivieren"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Load article text: on"
+msgstr "Artikeltext laden: an"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Load article text: off"
+msgstr "Artikeltext laden: aus"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch every 15 minutes"
+msgstr "Alle 15 Minuten abrufen"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch every hour"
+msgstr "Stündlich abrufen"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Filter rules"
+msgstr "Filterregeln"
+
+#: src/Admin/SourcesAdmin.php
+msgid "– leave unchanged –"
+msgstr "– unverändert lassen –"
+
+#: src/Admin/SourcesAdmin.php
+msgid "off"
+msgstr "aus"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Active"
+msgstr "Aktiv"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Load article text"
+msgstr "Artikeltext laden"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are."
+msgstr "Was Sie hier wählen, wird beim Speichern bei allen Quellen dieses Ordners und seiner Unterordner gesetzt. Leer oder unverändert lässt sie, wie sie sind."
+
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Article text: works (%1$d of %2$d pages)."
+msgstr "Artikeltext: funktioniert (%1$d von %2$d Seiten)."
+
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
+msgstr "Artikeltext: nur teilweise (%1$d von %2$d Seiten)%3$s."
+
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
+msgstr "Artikeltext: funktioniert nicht (%1$d von %2$d Seiten)%3$s. Stattdessen wird der Feed-Text verwendet."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Article text: not enough pages tried yet."
+msgstr "Artikeltext: noch zu wenige Seiten probiert."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Article text"
+msgstr "Artikeltext"
+
+#: src/Admin/SourcesAdmin.php
+msgid "optional, e.g. Austria"
+msgstr "optional, z. B. Österreich"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Folders from an OPML file are created automatically."
+msgstr "Ordner aus einer OPML-Datei werden automatisch angelegt."
+
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "%d source updated."
+msgid_plural "%d sources updated."
+msgstr[0] "%d Quelle aktualisiert."
+msgstr[1] "%d Quellen aktualisiert."
+
+#: src/Admin/SettingsPage.php
+msgid "Filters for all sources"
+msgstr "Filter für alle Quellen"
+
+#: src/Admin/SettingsPage.php
+msgid "Rules"
+msgstr "Regeln"
+
+#: src/Fetch/FullText.php
+msgid "text loaded"
+msgstr "Text geladen"
+
+#: src/Fetch/FullText.php
+msgid "paywall"
+msgstr "Bezahlschranke"
+
+#: src/Fetch/FullText.php
+msgid "consent or login page"
+msgstr "Einwilligungs- oder Anmeldeseite"
+
+#: src/Fetch/FullText.php
+msgid "page does not match the headline"
+msgstr "Seite passt nicht zur Überschrift"
+
+#: src/Fetch/FullText.php
+msgid "no article text found"
+msgstr "kein Artikeltext gefunden"
+
+#: src/Fetch/FullText.php
+msgid "redirect to another site"
+msgstr "Weiterleitung auf eine andere Seite"
+
+#: src/Fetch/FullText.php
+msgid "canonical address on another site"
+msgstr "kanonische Adresse auf anderer Seite"
+
+#: src/Fetch/FullText.php
+msgid "network error"
+msgstr "Netzwerkfehler"
+
+#: src/Fetch/FullText.php
+msgid "server error"
+msgstr "Serverfehler"
+
+#: src/Fetch/FullText.php
+msgid "not a web page"
+msgstr "keine Webseite"

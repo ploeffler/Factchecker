@@ -137,6 +137,15 @@ final class SettingsPage {
 				'sanitize_callback' => static fn( $value ): string => $value ? '1' : '0',
 			)
 		);
+		register_setting(
+			self::GROUP,
+			'factchecker_filter_rules',
+			array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_textarea_field',
+			)
+		);
 		foreach ( self::switches() as $option => [ $default ] ) {
 			register_setting(
 				self::GROUP,
@@ -243,6 +252,9 @@ final class SettingsPage {
 				'capability'       => array( 'edit_posts' ),
 			)
 		);
+		echo '</td></tr></table>';
+		echo '<h2>' . esc_html__( 'Filters for all sources', 'cross-source-fact-check' ) . '</h2><table class="form-table" role="presentation"><tr><th><label for="fc_filter_rules">' . esc_html__( 'Rules', 'cross-source-fact-check' ) . '</label></th><td><textarea id="fc_filter_rules" name="factchecker_filter_rules" class="large-text code" rows="5">' . esc_textarea( (string) get_option( 'factchecker_filter_rules', '' ) ) . '</textarea>';
+		SourcesAdmin::rules_help();
 		echo '</td></tr></table>';
 		self::render_breaking();
 		submit_button();
