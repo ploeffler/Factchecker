@@ -2,7 +2,7 @@
 
 WordPress-Plugin, das Nachrichten aus beliebig vielen RSS-Feeds und Quellseiten sammelt, zu Ereignissen gruppiert und jedes Ereignis quellenübergreifend mit KI prüft. Optional als fertiges Docker-Image mit vorinstalliertem WordPress.
 
-> Status: in Entwicklung. Sammeln, Gruppieren und Prüfen funktionieren; Veröffentlichung als Beiträge folgt.
+> Status: in Entwicklung bis 1.0. Sammeln, Gruppieren, Prüfen, Veröffentlichen und Eilmeldungen funktionieren.
 
 Die Bewertung ist eine automatische Konsistenz- und Belegprüfung über die gesammelten Quellen, keine unabhängige Wahrheitsfeststellung.
 
@@ -12,12 +12,26 @@ Lizenz: GPL-3.0-or-later
 
 ```bash
 cp .env.example .env   # Passwörter und KI-Schlüssel eintragen
-docker compose up -d   # WordPress auf http://localhost:8080, Plugin aktiv, Ollama mit kleinem Modell
+docker compose up -d   # WordPress auf https://localhost, Plugin aktiv, Ollama mit kleinem Modell
 ```
 
 Der Stack enthält Ollama und lädt beim ersten Start ein kleines Sprachmodell (`OLLAMA_MODEL`, Standard `qwen3.5:4b`, etwa 3,5 GB). Die KI-Prüfung läuft damit lokal ohne API-Kosten. Wer lieber die Claude-API oder einen anderen Anbieter nutzt, ändert `FACTCHECKER_AI_PROVIDER` in `.env`.
 
-Der Dienst `cron` stößt alle `FACTCHECKER_INTERVAL_MINUTES` Minuten einen Lauf an.
+Der Dienst `cron` stößt alle `FACTCHECKER_INTERVAL_MINUTES` Minuten einen Lauf an und führt jede Minute die fälligen WordPress-Cronjobs aus (WP-Cron per Seitenaufruf ist im Stack abgeschaltet).
+
+### HTTPS mit Caddy
+
+Vor WordPress steht Caddy und ist der einzige Dienst mit offenen Ports (`HTTP_PORT`, `HTTPS_PORT`, Standard 80 und 443). Aufrufe über HTTP werden auf HTTPS umgeleitet. Es gibt drei Betriebsarten, eingestellt in `.env`:
+
+1. **Lokal (Standard):** `FACTCHECKER_DOMAIN` bleibt leer. Caddy stellt mit seiner eigenen Zertifizierungsstelle ein Zertifikat für `localhost` aus (weitere Namen in `FACTCHECKER_LOCAL_NAMES`, z. B. `localhost, factchecker.lan`). Damit der Browser nicht warnt, das Wurzelzertifikat exportieren und als vertrauenswürdig eintragen:
+   ```bash
+   docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
+   ```
+   Linux: `sudo cp caddy-root.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates`; Firefox: Einstellungen › Zertifikate › Importieren; macOS: Schlüsselbundverwaltung, „Immer vertrauen“; Windows: `certutil -addstore -f ROOT caddy-root.crt`.
+2. **Eigene Domain, öffentlich erreichbar:** `FACTCHECKER_DOMAIN=news.example.org`, `FACTCHECKER_ACME_EMAIL` und `WP_URL=https://news.example.org` setzen. Let's Encrypt prüft über Port 80 und 443 (HTTP-Challenge), die Ports müssen also aus dem Internet erreichbar sein.
+3. **Eigene Domain ohne öffentliche Erreichbarkeit:** zusätzlich `FACTCHECKER_ACME_DNS` setzen (DNS-Challenge). Unterstützt werden `cloudflare`, `hetzner` und `desec` mit `FACTCHECKER_ACME_DNS_TOKEN` sowie `inwx` mit `FACTCHECKER_ACME_DNS_USER`, `FACTCHECKER_ACME_DNS_PASSWORD` und optional `FACTCHECKER_ACME_DNS_SECRET` (Zwei-Faktor-Geheimnis). Das Caddy-Image `ghcr.io/ploeffler/factchecker-caddy` enthält diese Module.
+
+Zertifikate liegen im Volume `caddy_data` und überstehen Neustarts. WordPress erkennt HTTPS über den Header `X-Forwarded-Proto`; `WP_HOME` und `WP_SITEURL` kommen aus `WP_URL`.
 
 ## Quellen und Gruppierung
 

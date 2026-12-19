@@ -30,4 +30,13 @@ jobs:
       - run: docker build -f docker/Dockerfile -t factchecker:ci .
       - run: bash -n docker/factchecker-setup.sh
       - name: Compose-Datei gültig
-        run: cp .env.example .env && docker compose config -q
+        run: cp .env.example .env && sed -i 's/=bitte-aendern/=ci/' .env && docker compose config -q
+      - name: Caddy mit DNS-Modulen bauen
+        run: docker build -f docker/caddy/Dockerfile -t factchecker-caddy:ci .
+      - name: Caddy-Konfiguration für alle Betriebsarten gültig
+        run: |
+          check() { docker run --rm "$@" --entrypoint sh factchecker-caddy:ci -c 'sed "s/^exec caddy run/exec caddy validate/" /usr/local/bin/caddy-start.sh | sh'; }
+          check
+          check -e FACTCHECKER_DOMAIN=fc.example.org -e FACTCHECKER_ACME_EMAIL=a@example.org
+          for p in cloudflare hetzner desec; do check -e FACTCHECKER_DOMAIN=fc.example.org -e FACTCHECKER_ACME_DNS=$p -e FACTCHECKER_ACME_DNS_TOKEN=x; done
+          check -e FACTCHECKER_DOMAIN=fc.example.org -e FACTCHECKER_ACME_DNS=inwx -e FACTCHECKER_ACME_DNS_USER=u -e FACTCHECKER_ACME_DNS_PASSWORD=p

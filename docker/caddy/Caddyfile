@@ -1,0 +1,14 @@
+# Reverse proxy with HTTPS in front of WordPress.
+# The TLS part is chosen by caddy-start.sh from the environment:
+#   no FACTCHECKER_DOMAIN       -> https://localhost with Caddy's own local CA
+#   FACTCHECKER_DOMAIN          -> Let's Encrypt via HTTP challenge
+#   + FACTCHECKER_ACME_DNS      -> Let's Encrypt via DNS challenge
+{
+	{$FACTCHECKER_CADDY_GLOBAL}
+}
+
+{$FACTCHECKER_SITE} {
+	{$FACTCHECKER_CADDY_TLS}
+	encode zstd gzip
+	reverse_proxy wordpress:80
+}
