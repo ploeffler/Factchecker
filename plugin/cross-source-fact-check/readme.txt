@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -66,6 +66,10 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.1.0 =
+* Event posts now carry schema.org ClaimReview markup (JSON-LD), one review per checked claim with the rating as a number and the sources where the claim appeared. Can be switched off under Settings.
+* New check report for visitors with evidence matrix, coverage bars and event list.
+
 = 1.0.0 =
 * First stable release.
 * Collects news from any number of RSS feeds and source pages and groups them into events.
@@ -79,6 +83,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds ClaimReview markup to event posts. Older posts get it on their first view.
 
 = 1.0.0 =
 First stable release.
