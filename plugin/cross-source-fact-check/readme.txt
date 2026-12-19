@@ -18,7 +18,8 @@ Cross-Source Fact Check (short: Factchecker) reads any number of RSS feeds and w
 * **Cross-source check:** the model names the core claims of an event and, for every source, whether it supports or contradicts each claim, with a verbatim quote. The plugin verifies every quote against the stored text; invented evidence is rejected.
 * **Ratings:** confirmed by several outlets, officially confirmed, single source, contradictory, not verifiable. Different numbers (injured, dead) and contradicting wording are detected without AI.
 * **Verifiable source details** instead of political labels: owner, funding, type, country, press council. Official primary sources (police, authorities) can be classified as "secured".
-* **Posts:** every event with enough outlets becomes a normal WordPress post with summary, claims and evidence, coverage and source list, in a section below a parent category, with tags, rating and country.
+* **Posts:** every event with enough outlets becomes a normal WordPress post laid out as a check report: result overview, evidence matrix (which source supports or contradicts which claim), verbatim quotes to expand, coverage bars by type and country and a table of the sources with owner, funding, type and country. In a section below a parent category, with tags, rating and country.
+* **Event list for visitors:** block "Checked events", widget and shortcode `[factchecker_events]` with rating, backed claims and outlets; visitors filter by section, rating and country. Theme-neutral styles with CSS custom properties and dark mode.
 * **Breaking news:** detected from markers, severity, top-office changes or urgent events in your region; published at once with a banner, block and shortcode.
 * **AI providers:** Ollama (local, no data leaves your server), Anthropic, OpenAI, any OpenAI-compatible server, OpenHands.
 

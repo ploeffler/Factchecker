@@ -62,6 +62,12 @@ Aus Ereignissen werden WordPress-Beiträge: Titel ist die Schlagzeile, der Text 
 - **Kategorien:** Alle Ressorts liegen unter einer Mutterkategorie (Standard „Nachrichten“). Die KI ordnet jedes Ereignis einem der eingestellten Ressorts zu und vergibt bis zu 8 Schlagwörter. Bewertung und Länder werden als eigene Taxonomien (`bewertung`, `land`) gesetzt.
 - **Aktualisieren:** Kommen neue Meldungen dazu, wird der Beitrag neu geschrieben. Wurde er von Hand bearbeitet, bleibt er unangetastet. Ist der Beitrag älter als 24 Stunden, entsteht stattdessen ein Folgebeitrag mit Link „Fortsetzung von“.
 
+## Anzeige für Besucher
+
+- **Beitrag als Prüfprotokoll:** Übersicht (Gesamtbewertung, Aussagen je Bewertung, Medien und unabhängige Texte, gesicherte Quellen und Länder), Hinweis auf uneinheitliche Angaben, Belegmatrix (Aussage mal Quelle: ✓ stützt, ✕ widerspricht, – erwähnt es nicht; gesicherte Quellen zuerst, ab der siebten Quelle zusammengefasst), aufklappbare Zitate je Aussage, Abdeckungsbalken nach Gattung und Land und eine Tabelle „Wer berichtet“ mit Eigentümer, Finanzierung, Gattung, Land und erstem Bericht.
+- **Ereignisliste:** Block „Geprüfte Ereignisse“, Widget und Shortcode `[factchecker_events count="10" filters="1"]` mit Bewertung, belegten Aussagen, Medien und Zeit. Besucher filtern nach Ressort, Bewertung und Land; feste Filter gehen mit `ressort`, `rating` und `country` (Slugs). In schmalen Spalten wird aus der Tabelle eine kompakte Liste.
+- **Gestaltung:** Schrift und Textfarbe kommen vom Theme, alle Farben sind CSS-Variablen (`--fc-supports`, `--fc-contradicts`, `--fc-multiple` …), die ein Theme überschreiben kann. Dunkelmodus über `prefers-color-scheme` und die Klasse `is-dark-theme`. Bewertungen tragen immer Symbol und Text, nicht nur Farbe.
+
 ## Eilmeldungen
 
 Nach dem Gruppieren prüft das Plugin, ob ein Ereignis eine Eilmeldung ist (Regeln aus PersonalNewsHost):

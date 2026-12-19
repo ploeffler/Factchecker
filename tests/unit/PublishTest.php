@@ -60,25 +60,75 @@ final class PublishTest extends TestCase {
 						'text'     => 'Zehn Menschen wurden verletzt.',
 						'rating'   => 'official',
 						'flags'    => array( 'contradicts_secured' ),
-						'evidence' => array( array( 'publisher' => 'polizei.gv.at', 'url' => 'https://polizei.gv.at/1', 'stance' => 'stuetzt', 'quote' => 'Zehn Personen wurden verletzt.' ) ),
+						'evidence' => array(
+							array( 'source' => 's1', 'publisher' => 'polizei.gv.at', 'url' => 'https://polizei.gv.at/1', 'stance' => 'stuetzt', 'quote' => 'Zehn Personen wurden verletzt.' ),
+							array( 'source' => 's2', 'publisher' => 'a.at', 'url' => 'https://a.at/1', 'stance' => 'widerspricht', 'quote' => 'Zwölf Verletzte.' ),
+						),
 					),
 				),
 				'coverage'  => array( 'media' => 3, 'independent' => 2, 'secured' => 1, 'owners' => array( 'ORF' ), 'countries' => array( 'AT' ) ),
 				'articles'  => array( array( 'publisher' => 'a.at', 'title' => 'Unfall', 'url' => 'https://a.at/1', 'time' => '19.12.2026 10:00' ) ),
+				'sources'   => array(
+					array( 'key' => 's2', 'publisher' => 'a.at', 'owner' => 'ORF', 'financing' => 'commercial', 'genre' => 'tabloid', 'country' => 'AT', 'secured' => false, 'time' => '19.12.2026 10:00', 'title' => 'Unfall', 'url' => 'https://a.at/1', 'count' => 2 ),
+					array( 'key' => 's1', 'publisher' => 'polizei.gv.at', 'owner' => '', 'financing' => '', 'genre' => 'authority', 'country' => 'AT', 'secured' => true, 'time' => '19.12.2026 09:30', 'title' => 'Meldung', 'url' => 'https://polizei.gv.at/1', 'count' => 1 ),
+					array( 'key' => 's3', 'publisher' => 'b.at', 'owner' => 'ORF', 'financing' => '', 'genre' => 'tabloid', 'country' => 'AT', 'secured' => false, 'time' => '', 'title' => 'Unfall B', 'url' => 'https://b.at/1', 'count' => 1 ),
+				),
 				'previous'  => array( 'url' => 'https://seite/alt', 'title' => 'Unfall (Vortag)' ),
 			)
 		);
 		$this->assertStringContainsString( 'Continued from:', $html );
 		$this->assertStringContainsString( '&lt;b&gt;wurden&lt;/b&gt;', $html );
-		$this->assertStringContainsString( 'Rating: Contradictory', $html );
+		$this->assertStringContainsString( '<span class="fc-badge fc-r-contradictory"><span aria-hidden="true">✕</span> Contradictory</span>', $html );
 		$this->assertStringContainsString( 'unterschiedliche Zahlen', $html );
-		$this->assertStringContainsString( '<strong>Officially confirmed:</strong> Zehn Menschen wurden verletzt.', $html );
-		$this->assertStringContainsString( 'other media contradict the secured source', $html );
-		$this->assertStringContainsString( 'supports: &quot;Zehn Personen wurden verletzt.&quot;', $html );
-		$this->assertStringContainsString( '3 outlets · 2 independent texts · 1 secured source · Owners: ORF · Countries: AT · all sources belong to one owner', $html );
-		$this->assertStringContainsString( '<a href="https://a.at/1" rel="nofollow noopener">Unfall</a> – a.at, 19.12.2026 10:00', $html );
+		$this->assertStringContainsString( '1 × Officially confirmed', $html );
+		$this->assertStringContainsString( '<dd>3 / 2</dd>', $html );
+		$this->assertStringContainsString( 'Zehn Menschen wurden verletzt.<br><small class="fc-flag">other media contradict the secured source</small>', $html );
+		// The secured source gets the first column, then the matrix marks each source.
+		$this->assertMatchesRegularExpression( '/<thead><tr><th scope="col">Claim<\/th><th scope="col" class="fc-col-source">polizei\.gv\.at <span class="fc-secured">secured<\/span><\/th><th scope="col" class="fc-col-source">a\.at<\/th>/', $html );
+		$this->assertStringContainsString( '<td class="fc-cell fc-m-supports"><span aria-hidden="true">✓</span><span class="fc-sr">supports</span></td><td class="fc-cell fc-m-contradicts">', $html );
+		$this->assertStringContainsString( '<span class="fc-sr">does not mention it</span>', $html );
+		$this->assertStringContainsString( '<summary>Evidence for claim 1 (2)</summary>', $html );
+		$this->assertStringContainsString( '<q>Zwölf Verletzte.</q>', $html );
+		$this->assertStringContainsString( 'style="flex-grow:2"></span>', $html );
+		$this->assertStringContainsString( '<a href="https://a.at/1" rel="nofollow noopener">Unfall</a> <small>+1 article</small>', $html );
+		$this->assertStringContainsString( 'a.at, b.at belong to the same owner (ORF).', $html );
 		$this->assertStringContainsString( 'not an independent determination of truth', $html );
+		$this->assertStringContainsString( '<!-- wp:html -->', $html );
 		$this->assertStringContainsString( '<!-- wp:paragraph', $html );
+	}
+
+	public function test_matrix_sums_up_sources_beyond_the_columns(): void {
+		$sources = array();
+		$evidence = array();
+		for ( $i = 1; $i <= Renderer::MATRIX_COLUMNS + 2; $i++ ) {
+			$sources[]  = array( 'key' => "s$i", 'publisher' => "m$i.at" );
+			$evidence[] = array( 'source' => "s$i", 'publisher' => "m$i.at", 'stance' => $i > Renderer::MATRIX_COLUMNS ? 'widerspricht' : 'stuetzt', 'quote' => 'x' );
+		}
+		$claims = array( array( 'text' => 'A', 'rating' => 'contradictory', 'evidence' => $evidence ) );
+		list( $shown, $rest ) = Renderer::columns( $claims, $sources );
+		$this->assertCount( Renderer::MATRIX_COLUMNS, $shown );
+		$this->assertCount( 2, $rest );
+		$html = Renderer::render( array( 'status' => 'checked', 'rating' => 'contradictory', 'claims' => $claims, 'sources' => $sources ) );
+		$this->assertStringContainsString( '+2 more', $html );
+		$this->assertStringContainsString( '<td class="fc-cell fc-rest">2 <span class="fc-m-contradicts"', $html );
+		$this->assertStringContainsString( '<details class="fc-evidence" open>', $html );
+	}
+
+	public function test_sources_fall_back_to_articles_and_stance(): void {
+		$sources = Renderer::sources(
+			array(
+				'articles' => array(
+					array( 'publisher' => 'a.at', 'title' => 'T1', 'url' => 'https://a.at/1' ),
+					array( 'publisher' => 'a.at', 'title' => 'T2', 'url' => 'https://a.at/2' ),
+					array( 'publisher' => 'b.at', 'title' => 'T3', 'url' => 'https://b.at/1' ),
+				),
+			)
+		);
+		$this->assertCount( 2, $sources );
+		$this->assertSame( 2, $sources[0]['count'] );
+		$claim = array( 'evidence' => array( array( 'publisher' => 'a.at', 'stance' => 'stuetzt' ) ) );
+		$this->assertSame( 'supports', Renderer::stance( $claim, $sources[0] ) );
+		$this->assertSame( 'none', Renderer::stance( $claim, $sources[1] ) );
 	}
 
 	public function test_status_line(): void {

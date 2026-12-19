@@ -11,7 +11,7 @@ if ( ! function_exists( 'esc_html' ) ) {
 		return htmlspecialchars( (string) $text, ENT_QUOTES );
 	}
 }
-foreach ( array( '__', 'esc_html__', 'esc_attr', 'esc_url' ) as $factchecker_fn ) {
+foreach ( array( '__', 'esc_html__', 'esc_attr__', 'esc_attr', 'esc_url' ) as $factchecker_fn ) {
 	if ( ! function_exists( $factchecker_fn ) ) {
 		eval( 'function ' . $factchecker_fn . '( $text, $domain = null ) { return "esc_url" === __FUNCTION__ || "__" === __FUNCTION__ ? (string) $text : htmlspecialchars( (string) $text, ENT_QUOTES ); }' );
 	}

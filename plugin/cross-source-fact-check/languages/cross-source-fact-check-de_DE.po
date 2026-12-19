@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Deutsch\n"
 "Last-Translator: ploeffler\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-19T13:45:05+00:00\n"
+"PO-Revision-Date: 2026-12-19T17:57:24+00:00\n"
 "POT-Creation-Date: 2026-12-19T13:42:43+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.0.0\n"
@@ -101,35 +101,36 @@ msgid "Events"
 msgstr "Ereignisse"
 
 #: src/Admin/EventsPage.php:69
-#: src/Publish/Renderer.php:51
+#: src/Publish/Renderer.php:289
+#: src/Publish/Renderer.php:357
 msgid "supports"
 msgstr "stützt"
 
 #: src/Admin/EventsPage.php:70
-#: src/Publish/Renderer.php:51
+#: src/Publish/Renderer.php:290
+#: src/Publish/Renderer.php:357
 msgid "contradicts"
 msgstr "widerspricht"
 
 #: src/Admin/EventsPage.php:73
-#: src/Publish/Renderer.php:136
+#: src/Publish/Renderer.php:116
 msgid "other media contradict the secured source"
 msgstr "andere Medien widersprechen der gesicherten Quelle"
 
 #: src/Admin/EventsPage.php:74
-#: src/Publish/Renderer.php:137
+#: src/Publish/Renderer.php:117
 msgid "a secured source contradicts"
 msgstr "eine gesicherte Quelle widerspricht"
 
 #. translators: %s: quoted text
 #: src/Admin/EventsPage.php:85
-#: src/Publish/Renderer.php:52
 #, php-format
 msgid "\"%s\""
 msgstr "„%s“"
 
 #. translators: %d: number of media
 #: src/Admin/EventsPage.php:103
-#: src/Publish/Renderer.php:106
+#: src/Publish/Renderer.php:86
 #, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
@@ -138,7 +139,7 @@ msgstr[1] "%d Medien"
 
 #. translators: %d: number of secured sources
 #: src/Admin/EventsPage.php:107
-#: src/Publish/Renderer.php:113
+#: src/Publish/Renderer.php:93
 #, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
@@ -147,14 +148,14 @@ msgstr[1] "%d gesicherte Quellen"
 
 #. translators: %s: owners
 #: src/Admin/EventsPage.php:111
-#: src/Publish/Renderer.php:117
+#: src/Publish/Renderer.php:97
 #, php-format
 msgid "Owners: %s"
 msgstr "Eigentümer: %s"
 
 #. translators: %s: countries
 #: src/Admin/EventsPage.php:115
-#: src/Publish/Renderer.php:121
+#: src/Publish/Renderer.php:101
 #, php-format
 msgid "Countries: %s"
 msgstr "Länder: %s"
@@ -166,12 +167,12 @@ msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr "davon %d unabhängige Texte (übernommene Agenturtexte zählen einmal)"
 
 #: src/Admin/EventsPage.php:130
-#: src/Publish/Publisher.php:209
+#: src/Publish/Publisher.php:212
 msgid "injured"
 msgstr "Verletzte"
 
 #: src/Admin/EventsPage.php:130
-#: src/Publish/Publisher.php:209
+#: src/Publish/Publisher.php:212
 msgid "dead"
 msgstr "Tote"
 
@@ -249,15 +250,20 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Noch keine Ereignisse. Lege Quellen an oder importiere eine OPML-Liste."
 
 #: src/Admin/EventsPage.php:228
+#: src/Display/EventList.php:211
 msgid "Event"
 msgstr "Ereignis"
 
 #: src/Admin/EventsPage.php:228
+#: src/Display/EventList.php:211
+#: src/Display/EventList.php:263
 #: src/Publish/Categories.php:92
+#: src/Publish/Renderer.php:300
 msgid "Rating"
 msgstr "Bewertung"
 
 #: src/Admin/EventsPage.php:228
+#: src/Display/EventList.php:211
 msgid "Outlets"
 msgstr "Medien"
 
@@ -319,6 +325,7 @@ msgstr "Grenzfälle der Gruppierung vom Sprachmodell entscheiden lassen"
 
 #: src/Admin/SettingsPage.php:70
 #: src/Admin/SettingsPage.php:206
+#: assets/events-block.js:22
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -459,10 +466,13 @@ msgid "Language (e.g. de)"
 msgstr "Sprache (z. B. de)"
 
 #: src/Admin/SourcesAdmin.php:99
+#: src/Publish/Renderer.php:392
 msgid "Funding"
 msgstr "Finanzierung"
 
 #: src/Admin/SourcesAdmin.php:101
+#: src/Publish/Renderer.php:383
+#: src/Publish/Renderer.php:392
 msgid "Type"
 msgstr "Gattung"
 
@@ -567,6 +577,8 @@ msgid "%d new"
 msgstr "%d neu"
 
 #: src/Admin/SourcesAdmin.php:305
+#: src/Publish/Renderer.php:439
+#: src/Publish/Renderer.php:442
 #: src/Sources/SourcePostType.php:121
 #: src/Sources/SourcePostType.php:138
 #: src/Sources/SourcePostType.php:158
@@ -574,6 +586,8 @@ msgid "unknown"
 msgstr "unbekannt"
 
 #: src/Admin/SourcesAdmin.php:308
+#: src/Publish/Renderer.php:302
+#: src/Publish/Renderer.php:402
 msgid "secured"
 msgstr "gesichert"
 
@@ -776,6 +790,7 @@ msgid "Key valid, anchor conversation exists, sandbox %s."
 msgstr "Schlüssel gültig, Anker-Conversation vorhanden, Sandbox %s."
 
 #: src/Breaking/Banner.php:100
+#: src/Publish/Renderer.php:147
 msgid "Check in progress"
 msgstr "Prüfung läuft"
 
@@ -840,6 +855,72 @@ msgstr "Nicht prüfbar"
 msgid "Held"
 msgstr "Zurückgestellt"
 
+#: src/Display/EventList.php:203
+msgid "No checked events match."
+msgstr "Keine geprüften Ereignisse gefunden."
+
+#: src/Display/EventList.php:211
+msgid "Claims backed"
+msgstr "Belegte Aussagen"
+
+#: src/Display/EventList.php:211
+msgid "Time"
+msgstr "Zeit"
+
+#: src/Display/EventList.php:228
+#: src/Publish/Renderer.php:54
+msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Automatische Konsistenz- und Belegprüfung über die genannten Quellen, keine unabhängige Wahrheitsfeststellung."
+
+#: src/Display/EventList.php:260
+msgid "Section"
+msgstr "Ressort"
+
+#: src/Display/EventList.php:266
+#: src/Publish/Categories.php:107
+#: src/Publish/Renderer.php:384
+#: src/Publish/Renderer.php:392
+msgid "Country"
+msgstr "Land"
+
+#: src/Display/EventList.php:268
+msgid "Filter events"
+msgstr "Ereignisse filtern"
+
+#: src/Display/EventList.php:271
+msgid "All"
+msgstr "Alle"
+
+#: src/Display/EventList.php:277
+msgid "Filter"
+msgstr "Filtern"
+
+#: src/Display/EventsWidget.php:23
+#: src/Display/EventsWidget.php:38
+#: src/Display/EventsWidget.php:59
+#: assets/events-block.js:5
+msgid "Checked events"
+msgstr "Geprüfte Ereignisse"
+
+#: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
+msgid "Latest events with rating, claims and outlets."
+msgstr "Aktuelle Ereignisse mit Bewertung, Aussagen und Medien."
+
+#: src/Display/EventsWidget.php:65
+msgid "Title"
+msgstr "Titel"
+
+#: src/Display/EventsWidget.php:72
+#: assets/events-block.js:24
+msgid "Number of events"
+msgstr "Anzahl der Ereignisse"
+
+#: src/Display/EventsWidget.php:81
+#: assets/events-block.js:33
+msgid "Let visitors filter by section, rating and country"
+msgstr "Besucher können nach Ressort, Bewertung und Land filtern"
+
 #: src/Publish/Categories.php:29
 msgid "Other"
 msgstr "Sonstiges"
@@ -884,83 +965,154 @@ msgstr "Bewertungen"
 msgid "Countries"
 msgstr "Länder"
 
-#: src/Publish/Categories.php:107
-msgid "Country"
-msgstr "Land"
-
 #: src/Publish/Categories.php:124
 msgid "News"
 msgstr "Nachrichten"
 
-#: src/Publish/Publisher.php:35
+#: src/Publish/Publisher.php:36
 msgid "publish only after the AI check"
 msgstr "erst nach der KI-Prüfung veröffentlichen"
 
-#: src/Publish/Publisher.php:36
+#: src/Publish/Publisher.php:37
 msgid "publish at once, the check is added later"
 msgstr "sofort veröffentlichen, Prüfung wird nachgetragen"
 
-#: src/Publish/Publisher.php:37
+#: src/Publish/Publisher.php:38
 msgid "create as draft, editors publish"
 msgstr "als Entwurf anlegen, Redaktion veröffentlicht"
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:209
+#: src/Publish/Publisher.php:212
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr "Die Medien nennen unterschiedliche Zahlen (%1$s): %2$s."
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:212
+#: src/Publish/Publisher.php:215
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Abweichende Darstellung: „%1$s“ gegenüber „%2$s“"
 
-#: src/Publish/Renderer.php:31
+#: src/Publish/Renderer.php:40
 msgid "Continued from:"
 msgstr "Fortsetzung von:"
 
-#: src/Publish/Renderer.php:42
-msgid "Claims and evidence"
-msgstr "Aussagen und Belege"
-
-#: src/Publish/Renderer.php:63
-msgid "Coverage"
-msgstr "Abdeckung"
-
-#: src/Publish/Renderer.php:68
-#: src/Sources/SourcePostType.php:28
-#: src/Sources/SourcePostType.php:32
-msgid "Sources"
-msgstr "Quellen"
-
-#: src/Publish/Renderer.php:75
-msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
-msgstr "Automatische Konsistenz- und Belegprüfung über die genannten Quellen, keine unabhängige Wahrheitsfeststellung."
-
-#: src/Publish/Renderer.php:87
+#: src/Publish/Renderer.php:67
 msgid "Check held: the evidence could not be found verbatim in the sources."
 msgstr "Prüfung zurückgestellt: Die Belege ließen sich nicht wörtlich in den Quellen finden."
 
-#: src/Publish/Renderer.php:90
+#: src/Publish/Renderer.php:70
 msgid "Check in progress."
 msgstr "Prüfung läuft."
 
 #. translators: %s: rating
-#: src/Publish/Renderer.php:93
+#: src/Publish/Renderer.php:73
 #, php-format
 msgid "Rating: %s"
 msgstr "Bewertung: %s"
 
 #. translators: %d: number of independent texts
-#: src/Publish/Renderer.php:109
+#: src/Publish/Renderer.php:89
 #, php-format
 msgid "%d independent texts"
 msgstr "%d unabhängige Texte"
 
-#: src/Publish/Renderer.php:124
+#: src/Publish/Renderer.php:104
 msgid "all sources belong to one owner"
 msgstr "alle Quellen gehören einem Eigentümer"
+
+#: src/Publish/Renderer.php:236
+msgid "Overall rating"
+msgstr "Gesamtbewertung"
+
+#: src/Publish/Renderer.php:248
+msgid "Claims"
+msgstr "Aussagen"
+
+#: src/Publish/Renderer.php:254
+msgid "Outlets / independent texts"
+msgstr "Medien / unabhängige Texte"
+
+#: src/Publish/Renderer.php:255
+msgid "Secured sources · countries"
+msgstr "Gesicherte Quellen · Länder"
+
+#: src/Publish/Renderer.php:273
+msgid "Reported differently"
+msgstr "Uneinheitlich berichtet"
+
+#: src/Publish/Renderer.php:291
+msgid "does not mention it"
+msgstr "erwähnt es nicht"
+
+#: src/Publish/Renderer.php:293
+#: src/Publish/Renderer.php:300
+msgid "Evidence matrix"
+msgstr "Belegmatrix"
+
+#: src/Publish/Renderer.php:294
+msgid "Which source supports or contradicts which claim."
+msgstr "Welche Quelle welche Aussage stützt oder ihr widerspricht."
+
+#: src/Publish/Renderer.php:300
+msgid "Claim"
+msgstr "Aussage"
+
+#. translators: %d: number of further sources
+#: src/Publish/Renderer.php:306
+#, php-format
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] "+%d weiteres"
+msgstr[1] "+%d weitere"
+
+#: src/Publish/Renderer.php:359
+msgid "Article"
+msgstr "Artikel"
+
+#. translators: 1: claim number, 2: number of quotes
+#: src/Publish/Renderer.php:364
+#, php-format
+msgid "Evidence for claim %1$d (%2$d)"
+msgstr "Belege zu Aussage %1$d (%2$d)"
+
+#: src/Publish/Renderer.php:379
+msgid "Coverage"
+msgstr "Abdeckung"
+
+#: src/Publish/Renderer.php:380
+msgid "Sources are described by verifiable attributes, not by political leaning."
+msgstr "Quellen werden nach überprüfbaren Merkmalen beschrieben, nicht nach politischer Richtung."
+
+#: src/Publish/Renderer.php:391
+msgid "Who reports"
+msgstr "Wer berichtet"
+
+#: src/Publish/Renderer.php:392
+msgid "Outlet"
+msgstr "Medium"
+
+#: src/Publish/Renderer.php:392
+msgid "Owner"
+msgstr "Eigentümer"
+
+#: src/Publish/Renderer.php:392
+msgid "First report"
+msgstr "Erster Bericht"
+
+#. translators: %d: number of further articles
+#: src/Publish/Renderer.php:407
+#, php-format
+msgid "+%d article"
+msgid_plural "+%d articles"
+msgstr[0] "+%d Artikel"
+msgstr[1] "+%d Artikel"
+
+#. translators: 1: outlets, 2: owner
+#: src/Publish/Renderer.php:421
+#, php-format
+msgid "%1$s belong to the same owner (%2$s)."
+msgstr "%1$s gehören demselben Eigentümer (%2$s)."
 
 #: src/Run/Triggers.php:126
 msgid "Run finished."
@@ -969,6 +1121,11 @@ msgstr "Lauf abgeschlossen."
 #: src/Run/Triggers.php:128
 msgid "Another run is still active."
 msgstr "Ein anderer Lauf ist noch aktiv."
+
+#: src/Sources/SourcePostType.php:28
+#: src/Sources/SourcePostType.php:32
+msgid "Sources"
+msgstr "Quellen"
 
 #: src/Sources/SourcePostType.php:29
 msgid "Source"

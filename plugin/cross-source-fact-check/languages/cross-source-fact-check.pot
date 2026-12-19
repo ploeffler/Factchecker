@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T13:45:05+00:00\n"
+"POT-Creation-Date: 2026-12-19T17:57:24+00:00\n"
 "Project-Id-Version: Cross-Source Fact Check 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ploeffler/Factchecker/issues\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "X-Domain: cross-source-fact-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -101,35 +101,36 @@ msgid "Events"
 msgstr ""
 
 #: src/Admin/EventsPage.php:69
-#: src/Publish/Renderer.php:51
+#: src/Publish/Renderer.php:289
+#: src/Publish/Renderer.php:357
 msgid "supports"
 msgstr ""
 
 #: src/Admin/EventsPage.php:70
-#: src/Publish/Renderer.php:51
+#: src/Publish/Renderer.php:290
+#: src/Publish/Renderer.php:357
 msgid "contradicts"
 msgstr ""
 
 #: src/Admin/EventsPage.php:73
-#: src/Publish/Renderer.php:136
+#: src/Publish/Renderer.php:116
 msgid "other media contradict the secured source"
 msgstr ""
 
 #: src/Admin/EventsPage.php:74
-#: src/Publish/Renderer.php:137
+#: src/Publish/Renderer.php:117
 msgid "a secured source contradicts"
 msgstr ""
 
 #. translators: %s: quoted text
 #: src/Admin/EventsPage.php:85
-#: src/Publish/Renderer.php:52
 #, php-format
 msgid "\"%s\""
 msgstr ""
 
 #. translators: %d: number of media
 #: src/Admin/EventsPage.php:103
-#: src/Publish/Renderer.php:106
+#: src/Publish/Renderer.php:86
 #, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
@@ -138,7 +139,7 @@ msgstr[1] ""
 
 #. translators: %d: number of secured sources
 #: src/Admin/EventsPage.php:107
-#: src/Publish/Renderer.php:113
+#: src/Publish/Renderer.php:93
 #, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
@@ -147,14 +148,14 @@ msgstr[1] ""
 
 #. translators: %s: owners
 #: src/Admin/EventsPage.php:111
-#: src/Publish/Renderer.php:117
+#: src/Publish/Renderer.php:97
 #, php-format
 msgid "Owners: %s"
 msgstr ""
 
 #. translators: %s: countries
 #: src/Admin/EventsPage.php:115
-#: src/Publish/Renderer.php:121
+#: src/Publish/Renderer.php:101
 #, php-format
 msgid "Countries: %s"
 msgstr ""
@@ -166,12 +167,12 @@ msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr ""
 
 #: src/Admin/EventsPage.php:130
-#: src/Publish/Publisher.php:209
+#: src/Publish/Publisher.php:212
 msgid "injured"
 msgstr ""
 
 #: src/Admin/EventsPage.php:130
-#: src/Publish/Publisher.php:209
+#: src/Publish/Publisher.php:212
 msgid "dead"
 msgstr ""
 
@@ -249,15 +250,20 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr ""
 
 #: src/Admin/EventsPage.php:228
+#: src/Display/EventList.php:211
 msgid "Event"
 msgstr ""
 
 #: src/Admin/EventsPage.php:228
+#: src/Display/EventList.php:211
+#: src/Display/EventList.php:263
 #: src/Publish/Categories.php:92
+#: src/Publish/Renderer.php:300
 msgid "Rating"
 msgstr ""
 
 #: src/Admin/EventsPage.php:228
+#: src/Display/EventList.php:211
 msgid "Outlets"
 msgstr ""
 
@@ -319,6 +325,7 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:70
 #: src/Admin/SettingsPage.php:206
+#: assets/events-block.js:22
 msgid "Settings"
 msgstr ""
 
@@ -459,10 +466,13 @@ msgid "Language (e.g. de)"
 msgstr ""
 
 #: src/Admin/SourcesAdmin.php:99
+#: src/Publish/Renderer.php:392
 msgid "Funding"
 msgstr ""
 
 #: src/Admin/SourcesAdmin.php:101
+#: src/Publish/Renderer.php:383
+#: src/Publish/Renderer.php:392
 msgid "Type"
 msgstr ""
 
@@ -567,6 +577,8 @@ msgid "%d new"
 msgstr ""
 
 #: src/Admin/SourcesAdmin.php:305
+#: src/Publish/Renderer.php:439
+#: src/Publish/Renderer.php:442
 #: src/Sources/SourcePostType.php:121
 #: src/Sources/SourcePostType.php:138
 #: src/Sources/SourcePostType.php:158
@@ -574,6 +586,8 @@ msgid "unknown"
 msgstr ""
 
 #: src/Admin/SourcesAdmin.php:308
+#: src/Publish/Renderer.php:302
+#: src/Publish/Renderer.php:402
 msgid "secured"
 msgstr ""
 
@@ -776,6 +790,7 @@ msgid "Key valid, anchor conversation exists, sandbox %s."
 msgstr ""
 
 #: src/Breaking/Banner.php:100
+#: src/Publish/Renderer.php:147
 msgid "Check in progress"
 msgstr ""
 
@@ -840,6 +855,72 @@ msgstr ""
 msgid "Held"
 msgstr ""
 
+#: src/Display/EventList.php:203
+msgid "No checked events match."
+msgstr ""
+
+#: src/Display/EventList.php:211
+msgid "Claims backed"
+msgstr ""
+
+#: src/Display/EventList.php:211
+msgid "Time"
+msgstr ""
+
+#: src/Display/EventList.php:228
+#: src/Publish/Renderer.php:54
+msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr ""
+
+#: src/Display/EventList.php:260
+msgid "Section"
+msgstr ""
+
+#: src/Display/EventList.php:266
+#: src/Publish/Categories.php:107
+#: src/Publish/Renderer.php:384
+#: src/Publish/Renderer.php:392
+msgid "Country"
+msgstr ""
+
+#: src/Display/EventList.php:268
+msgid "Filter events"
+msgstr ""
+
+#: src/Display/EventList.php:271
+msgid "All"
+msgstr ""
+
+#: src/Display/EventList.php:277
+msgid "Filter"
+msgstr ""
+
+#: src/Display/EventsWidget.php:23
+#: src/Display/EventsWidget.php:38
+#: src/Display/EventsWidget.php:59
+#: assets/events-block.js:5
+msgid "Checked events"
+msgstr ""
+
+#: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
+msgid "Latest events with rating, claims and outlets."
+msgstr ""
+
+#: src/Display/EventsWidget.php:65
+msgid "Title"
+msgstr ""
+
+#: src/Display/EventsWidget.php:72
+#: assets/events-block.js:24
+msgid "Number of events"
+msgstr ""
+
+#: src/Display/EventsWidget.php:81
+#: assets/events-block.js:33
+msgid "Let visitors filter by section, rating and country"
+msgstr ""
+
 #: src/Publish/Categories.php:29
 msgid "Other"
 msgstr ""
@@ -884,82 +965,153 @@ msgstr ""
 msgid "Countries"
 msgstr ""
 
-#: src/Publish/Categories.php:107
-msgid "Country"
-msgstr ""
-
 #: src/Publish/Categories.php:124
 msgid "News"
 msgstr ""
 
-#: src/Publish/Publisher.php:35
+#: src/Publish/Publisher.php:36
 msgid "publish only after the AI check"
 msgstr ""
 
-#: src/Publish/Publisher.php:36
+#: src/Publish/Publisher.php:37
 msgid "publish at once, the check is added later"
 msgstr ""
 
-#: src/Publish/Publisher.php:37
+#: src/Publish/Publisher.php:38
 msgid "create as draft, editors publish"
 msgstr ""
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:209
+#: src/Publish/Publisher.php:212
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr ""
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:212
+#: src/Publish/Publisher.php:215
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr ""
 
-#: src/Publish/Renderer.php:31
+#: src/Publish/Renderer.php:40
 msgid "Continued from:"
 msgstr ""
 
-#: src/Publish/Renderer.php:42
-msgid "Claims and evidence"
-msgstr ""
-
-#: src/Publish/Renderer.php:63
-msgid "Coverage"
-msgstr ""
-
-#: src/Publish/Renderer.php:68
-#: src/Sources/SourcePostType.php:28
-#: src/Sources/SourcePostType.php:32
-msgid "Sources"
-msgstr ""
-
-#: src/Publish/Renderer.php:75
-msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
-msgstr ""
-
-#: src/Publish/Renderer.php:87
+#: src/Publish/Renderer.php:67
 msgid "Check held: the evidence could not be found verbatim in the sources."
 msgstr ""
 
-#: src/Publish/Renderer.php:90
+#: src/Publish/Renderer.php:70
 msgid "Check in progress."
 msgstr ""
 
 #. translators: %s: rating
-#: src/Publish/Renderer.php:93
+#: src/Publish/Renderer.php:73
 #, php-format
 msgid "Rating: %s"
 msgstr ""
 
 #. translators: %d: number of independent texts
-#: src/Publish/Renderer.php:109
+#: src/Publish/Renderer.php:89
 #, php-format
 msgid "%d independent texts"
 msgstr ""
 
-#: src/Publish/Renderer.php:124
+#: src/Publish/Renderer.php:104
 msgid "all sources belong to one owner"
+msgstr ""
+
+#: src/Publish/Renderer.php:236
+msgid "Overall rating"
+msgstr ""
+
+#: src/Publish/Renderer.php:248
+msgid "Claims"
+msgstr ""
+
+#: src/Publish/Renderer.php:254
+msgid "Outlets / independent texts"
+msgstr ""
+
+#: src/Publish/Renderer.php:255
+msgid "Secured sources · countries"
+msgstr ""
+
+#: src/Publish/Renderer.php:273
+msgid "Reported differently"
+msgstr ""
+
+#: src/Publish/Renderer.php:291
+msgid "does not mention it"
+msgstr ""
+
+#: src/Publish/Renderer.php:293
+#: src/Publish/Renderer.php:300
+msgid "Evidence matrix"
+msgstr ""
+
+#: src/Publish/Renderer.php:294
+msgid "Which source supports or contradicts which claim."
+msgstr ""
+
+#: src/Publish/Renderer.php:300
+msgid "Claim"
+msgstr ""
+
+#. translators: %d: number of further sources
+#: src/Publish/Renderer.php:306
+#, php-format
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Publish/Renderer.php:359
+msgid "Article"
+msgstr ""
+
+#. translators: 1: claim number, 2: number of quotes
+#: src/Publish/Renderer.php:364
+#, php-format
+msgid "Evidence for claim %1$d (%2$d)"
+msgstr ""
+
+#: src/Publish/Renderer.php:379
+msgid "Coverage"
+msgstr ""
+
+#: src/Publish/Renderer.php:380
+msgid "Sources are described by verifiable attributes, not by political leaning."
+msgstr ""
+
+#: src/Publish/Renderer.php:391
+msgid "Who reports"
+msgstr ""
+
+#: src/Publish/Renderer.php:392
+msgid "Outlet"
+msgstr ""
+
+#: src/Publish/Renderer.php:392
+msgid "Owner"
+msgstr ""
+
+#: src/Publish/Renderer.php:392
+msgid "First report"
+msgstr ""
+
+#. translators: %d: number of further articles
+#: src/Publish/Renderer.php:407
+#, php-format
+msgid "+%d article"
+msgid_plural "+%d articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: outlets, 2: owner
+#: src/Publish/Renderer.php:421
+#, php-format
+msgid "%1$s belong to the same owner (%2$s)."
 msgstr ""
 
 #: src/Run/Triggers.php:126
@@ -968,6 +1120,11 @@ msgstr ""
 
 #: src/Run/Triggers.php:128
 msgid "Another run is still active."
+msgstr ""
+
+#: src/Sources/SourcePostType.php:28
+#: src/Sources/SourcePostType.php:32
+msgid "Sources"
 msgstr ""
 
 #: src/Sources/SourcePostType.php:29
