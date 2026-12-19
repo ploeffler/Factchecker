@@ -83,7 +83,7 @@ Eine Eilmeldung erscheint sofort als Beitrag mit dem Hinweis „Prüfung läuft�
 
 ## Updates
 
-Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-Update-Dialog an, auch als automatisches Update. Eine Release entsteht durch einen Tag `vX.Y.Z` (Version im Plugin-Kopf, in `FACTCHECKER_VERSION` und als `Stable tag` in `readme.txt` müssen passen). Der Workflow baut:
+Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-Update-Dialog an, auch als automatisches Update. Eine Release entsteht automatisch, sobald auf `main` eine neue Versionsnummer liegt (Version im Plugin-Kopf, in `FACTCHECKER_VERSION` und als `Stable tag` in `readme.txt` gleich, Tag `vX.Y.Z` noch nicht vorhanden). Der Workflow legt dann Tag und Release selbst an. Ein gepushter Tag oder ein Start per Hand (Actions › Release › Run workflow) geht auch. Der Workflow baut:
 
 - `cross-source-fact-check.zip` mit dem GitHub-Updater (für GitHub und Docker),
 - `cross-source-fact-check-wporg.zip` ohne Updater, zum Einreichen im WordPress.org-Plugin-Verzeichnis (dort kommen Updates von WordPress.org),
