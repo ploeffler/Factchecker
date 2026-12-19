@@ -20,6 +20,7 @@ final class Plugin {
 	public static function boot(): void {
 		add_action( 'init', array( self::class, 'load_textdomain' ), 0 );
 		add_action( 'init', array( Sources\SourcePostType::class, 'register' ) );
+		add_action( 'init', array( Sources\Folders::class, 'register' ) );
 		Data\Schema::maybe_install();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
@@ -55,6 +56,7 @@ final class Plugin {
 	 */
 	public static function activate(): void {
 		Sources\SourcePostType::register();
+		Sources\Folders::register();
 		Data\Schema::install();
 		flush_rewrite_rules();
 	}
