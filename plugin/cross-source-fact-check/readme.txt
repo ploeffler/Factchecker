@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,5 +65,19 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.0.0 =
+* First stable release.
+* Collects news from any number of RSS feeds and source pages and groups them into events.
+* Checks each event across sources with AI (Ollama, OpenHands, Anthropic, OpenAI or any OpenAI-compatible service).
+* Sources can be marked as secured (for example official authorities).
+* Publishes events as posts under one parent category, with follow-up posts and an edit lock.
+* Detects breaking news and shows a banner, block and shortcode.
+* English interface with German translation.
+
 = 0.1.0 =
 * First version: sources, grouping, cross-source check, posts, breaking news.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First stable release.
