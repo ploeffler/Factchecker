@@ -10,6 +10,7 @@ namespace Factchecker\Admin;
 
 use Factchecker\Data\Store;
 use Factchecker\Fetch\FullText;
+use Factchecker\Fetch\Tier;
 use Factchecker\Fetch\Url;
 use Factchecker\Sources\Discovery;
 use Factchecker\Sources\Folders;
@@ -283,10 +284,25 @@ final class SourcesAdmin {
 		self::render_reliability( $post->ID );
 		echo '<p class="description">' . esc_html__( 'Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp.', 'cross-source-fact-check' ) . '</p>';
 		self::render_status( $post->ID );
-		$hint = self::fulltext_hint( $post->ID );
-		if ( '' !== $hint ) {
-			echo '<p>' . esc_html( $hint ) . '</p>';
+		$hint  = self::fulltext_hint( $post->ID );
+		$tiers = self::tier_hint( $post->ID );
+		if ( '' !== $hint || '' !== $tiers ) {
+			echo '<p>' . esc_html( trim( $hint . ' ' . $tiers ) ) . '</p>';
 		}
+	}
+
+	/**
+	 * Share of full texts, teasers and metadata among the latest articles.
+	 *
+	 * @param int $id Source id.
+	 */
+	public static function tier_hint( int $id ): string {
+		$counts = Tier::counts( Store::recent_texts( $id ) );
+		if ( ! array_sum( $counts ) ) {
+			return '';
+		}
+		/* translators: 1: articles with full text, 2: only teaser, 3: only metadata */
+		return sprintf( __( 'Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only.', 'cross-source-fact-check' ), $counts[ Tier::FULL ], $counts[ Tier::TEASER ], $counts[ Tier::META ] );
 	}
 
 	/**
@@ -505,6 +521,7 @@ final class SourcesAdmin {
 			case 'fc_fulltext':
 				$hint = self::fulltext_hint( $post_id );
 				echo '' !== $hint ? esc_html( (string) preg_replace( '/^[^:]+: /', '', $hint ) ) : esc_html__( 'off', 'cross-source-fact-check' );
+				echo '<br><small>' . esc_html( self::tier_hint( $post_id ) ) . '</small>';
 				break;
 			case 'fc_articles':
 				$counts = $counts ?? Store::counts_by_source();

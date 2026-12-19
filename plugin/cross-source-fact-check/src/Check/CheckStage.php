@@ -11,6 +11,7 @@ namespace Factchecker\Check;
 use Factchecker\AI\Registry;
 use Factchecker\AI\Settings;
 use Factchecker\Data\Store;
+use Factchecker\Fetch\Tier;
 use Factchecker\Grouping\Text;
 use Factchecker\Sources\SourcePostType;
 
@@ -119,6 +120,7 @@ final class CheckStage {
 		$by_publisher = array();
 		foreach ( Store::event_articles( $event_id ) as $article ) {
 			$article['secured']                    = SourcePostType::is_secured( (int) $article['source_id'] );
+			$article['tier']                       = Tier::of( (string) ( $article['text_origin'] ?? 'rss' ), (string) $article['title'], (string) ( $article['text'] ?? '' ) );
 			$by_publisher[ $article['publisher'] ] = $article;
 		}
 		$sources = array_values( $by_publisher );

@@ -251,7 +251,7 @@ final class Fetcher {
 			if ( FullText::usable( $row->title, $row->rss_text ) || ! Url::allowed( $row->url ) ) {
 				continue;
 			}
-			$retry = in_array( $row->fetch_status, array( 'consent_or_login', 'paywall' ), true ) ? 6 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS;
+			$retry = in_array( $row->fetch_status, array( 'consent_or_login', 'paywall', 'robots_blocked', 'tdm_reserved' ), true ) ? 6 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS;
 			if ( $now - (int) $row->fetch_attempt_at < $retry ) {
 				continue;
 			}
@@ -264,6 +264,10 @@ final class Fetcher {
 			if ( 'success' === $result['status'] ) {
 				$change['text']        = $result['text'];
 				$change['text_origin'] = 'linked_article';
+			} elseif ( 'paywall' === $result['status'] && mb_strlen( (string) ( $result['teaser'] ?? '' ) ) > mb_strlen( (string) $row->rss_text ) ) {
+				// Metadata teaser (Open Graph, schema.org) as fallback; the paywall stays untouched.
+				$change['text']        = $result['teaser'];
+				$change['text_origin'] = 'meta';
 			}
 			Store::update_article( (int) $row->id, $change );
 			$stats = FullText::record( $stats, $result['status'] );
@@ -282,6 +286,9 @@ final class Fetcher {
 	 * @return array<string,string>
 	 */
 	public static function download_text( string $title, string $url ): array {
+		if ( ! Robots::url_allowed( $url ) ) {
+			return array( 'status' => 'robots_blocked' );
+		}
 		$current = $url;
 		for ( $hop = 0; $hop <= 5; $hop++ ) {
 			if ( ! Url::same_site( $url, $current ) || ! Url::allowed( $current, true ) ) {
@@ -316,7 +323,14 @@ final class Fetcher {
 			if ( preg_match( '/charset=["\']?([\w-]+)/', $header, $m ) && 'utf-8' !== $m[1] && in_array( strtoupper( $m[1] ), array_map( 'strtoupper', mb_list_encodings() ), true ) ) {
 				$body = (string) mb_convert_encoding( $body, 'UTF-8', $m[1] );
 			}
-			return FullText::extract( $title, $url, $current, $body );
+			if ( '1' === trim( (string) wp_remote_retrieve_header( $response, 'tdm-reservation' ) ) ) {
+				return array( 'status' => 'tdm_reserved' );
+			}
+			$result = FullText::extract( $title, $url, $current, $body );
+			if ( 'paywall' === $result['status'] ) {
+				$result['teaser'] = FullText::teaser( $body );
+			}
+			return $result;
 		}
 		return array( 'status' => 'redirect_rejected' );
 	}

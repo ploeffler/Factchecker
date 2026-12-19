@@ -11,6 +11,7 @@ namespace Factchecker\Publish;
 
 use Factchecker\Check\Rating;
 use Factchecker\Data\Store;
+use Factchecker\Fetch\Tier;
 use Factchecker\Sources\SourcePostType;
 
 defined( 'ABSPATH' ) || exit;
@@ -276,6 +277,7 @@ final class Publisher {
 				'time'      => (string) ( $articles[ $i ]['time'] ?? '' ),
 				'title'     => (string) $row['title'],
 				'url'       => (string) $row['url'],
+				'tier'      => Tier::of( (string) ( $row['text_origin'] ?? 'rss' ), (string) $row['title'], (string) ( $row['text'] ?? '' ) ),
 				'count'     => 1,
 			);
 		}
