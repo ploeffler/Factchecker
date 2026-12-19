@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -56,6 +56,8 @@ This plugin connects to the following services. Nothing is sent before you confi
 * **Ollama** (your own server, default `http://ollama:11434`): receives the titles and texts of the reports of an event for grouping decisions and checks. Runs on your infrastructure.
 * **Anthropic API** (`https://api.anthropic.com`), only if selected as provider: receives titles and texts of the reports of an event and the check instructions. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy](https://www.anthropic.com/legal/privacy).
 * **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
+* **OpenAI image API** (`https://api.openai.com/v1/images`), only if posts get an AI image as fallback and an OpenAI key is set: receives a prompt built from the headline (no names of readers or site data). At most a few images per day, adjustable. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
+* **Images of your sources**: if a source provides an image, the plugin downloads it from the publisher's server into your media library and shows credit below it.
 * **OpenAI-compatible server** at the address you enter, only if selected: same data. The terms of that server's operator apply.
 * **OpenHands** (`https://app.all-hands.dev` or your own server), only if selected: same data, sent to a sandbox conversation in your account. [Terms](https://openhands.dev/tos), [Privacy](https://openhands.dev/privacy).
 
@@ -65,6 +67,11 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.4.0 =
+* Adjustable post length: short (summary only), medium or detailed (summary plus full text with a word target), globally and per language. The full text only uses statements from the sources and marks them with [Q1], [Q2].
+* Paywall sources: every article is graded as full text, teaser only or metadata only. The grade shows in the source list, in the AI check and in the post. `robots.txt` and TDM reservations are respected before a page is loaded; paywalls are never bypassed.
+* Featured images: the image of a source with credit by default; otherwise an AI illustration (OpenAI, daily limit, clearly marked as AI-generated, never real people or events). Opt-out per source, a manually set image is never replaced.
 
 = 1.3.0 =
 * Source folders (nestable) with a filter and bulk actions in the source list; shared settings (active, article text, interval) can be applied to a whole folder. Folders in OPML files are created on import.
@@ -88,6 +95,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds post length levels, paywall grades and featured images. AI images are only made with an OpenAI key and are limited per day (default 5; set 0 to turn off). Database table gets one new column automatically.
 
 = 1.3.0 =
 Adds source folders, filter rules and article text hints. No changes to existing sources.
