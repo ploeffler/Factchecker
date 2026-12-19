@@ -422,10 +422,11 @@ final class Store {
 	 *
 	 * @param int $since          Unix time.
 	 * @param int $min_publishers Minimum number of media.
-	 * @param int $limit          Rows.
+	 * @param bool $checked_only  Only events that were checked already.
+	 * @param int  $limit         Rows.
 	 * @return object[]
 	 */
-	public static function events_to_publish( int $since, int $min_publishers, int $limit = 200 ): array {
+	public static function events_to_publish( int $since, int $min_publishers, bool $checked_only = false, int $limit = 200 ): array {
 		global $wpdb;
 		$events = Schema::table( 'events' );
 		return (array) $wpdb->get_results(
@@ -433,9 +434,11 @@ final class Store {
 				"SELECT e.* FROM {$events} e LEFT JOIN {$wpdb->postmeta} m ON m.post_id = e.post_id AND m.meta_key = '_fc_article_count'
 				WHERE e.last_at > %d AND ( e.publisher_count >= %d OR e.rating = 'official' )
 				AND ( e.post_id = 0 OR m.meta_value IS NULL OR CAST(m.meta_value AS UNSIGNED) <> e.article_count )
+				AND ( %d = 0 OR e.checked_at > 0 )
 				ORDER BY e.last_at DESC LIMIT %d",
 				$since,
 				$min_publishers,
+				$checked_only ? 1 : 0,
 				$limit
 			)
 		);

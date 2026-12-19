@@ -34,6 +34,14 @@ Der Dienst `cron` stößt alle `FACTCHECKER_INTERVAL_MINUTES` Minuten einen Lauf
 - **Gesicherte Quellen:** Administratoren können Quellen wie Polizei oder Behörden mit Begründung als „gesichert“ einstufen (mit Änderungsprotokoll). Was eine gesicherte Quelle bestätigt, gilt als belegt; Widerspruch anderer Medien wird markiert. Ereignisse mit gesicherter Quelle werden auch mit nur einem Medium geprüft.
 - **Kostenbremse:** geprüft wird ab 2 Medien (einstellbar), erneut nur bei neuen Meldungen, mit Grenzen je Lauf und je 24 Stunden.
 
+## Veröffentlichung
+
+Aus Ereignissen werden WordPress-Beiträge: Titel ist die Schlagzeile, der Text enthält Zusammenfassung, Bewertung, die geprüften Aussagen mit wörtlichen Belegen, die Abdeckung (Medien, unabhängige Texte, gesicherte Quellen, Eigentümer, Länder) und die Quellenliste. Ein Beitrag entsteht ab der eingestellten Zahl an Medien (Standard 2), amtlich bestätigte Ereignisse immer.
+
+- **Modus:** erst nach der KI-Prüfung (Standard), sofort mit nachgetragener Prüfung, oder als Entwurf für die Redaktion.
+- **Kategorien:** Alle Ressorts liegen unter einer Mutterkategorie (Standard „Nachrichten“). Die KI ordnet jedes Ereignis einem der eingestellten Ressorts zu und vergibt bis zu 8 Schlagwörter. Bewertung und Länder werden als eigene Taxonomien (`bewertung`, `land`) gesetzt.
+- **Aktualisieren:** Kommen neue Meldungen dazu, wird der Beitrag neu geschrieben. Wurde er von Hand bearbeitet, bleibt er unangetastet. Ist der Beitrag älter als 24 Stunden, entsteht stattdessen ein Folgebeitrag mit Link „Fortsetzung von“.
+
 ## Auslöser für Läufe
 
 - Externer Cron: `GET /wp-json/factchecker/v1/run?key=…` oder `wp factchecker run`

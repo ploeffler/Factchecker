@@ -90,7 +90,7 @@ final class Publisher {
 			'follow_up' => 0,
 		);
 		$done    = 0;
-		foreach ( Store::events_to_publish( $now - 2 * DAY_IN_SECONDS, self::threshold() ) as $event ) {
+		foreach ( Store::events_to_publish( $now - 2 * DAY_IN_SECONDS, self::threshold(), 'after_check' === self::mode() ) as $event ) {
 			if ( $done >= self::PER_RUN ) {
 				break;
 			}
@@ -246,8 +246,15 @@ final class Publisher {
 		$data     = self::data( $event, $previous );
 		$content  = Renderer::render( $data );
 		$hash     = md5( $content . '|' . $event->headline . '|' . $data['ressort'] . '|' . implode( ',', $data['tags'] ) );
-		$action   = self::decide( (array) $event, self::post_state( $post_id ), self::mode(), self::threshold(), $hash, time() );
+		$state    = self::post_state( $post_id );
+		$action   = self::decide( (array) $event, $state, self::mode(), self::threshold(), $hash, time() );
 		if ( 'skip' === $action ) {
+			$waiting = empty( $state['deleted'] ) && (int) $event->article_count > (int) ( $state['article_count'] ?? 0 );
+			if ( $state && ! $waiting ) {
+				// Remember the state so the post is not picked again until new articles arrive.
+				// A locked post that grew keeps waiting for its follow-up.
+				update_post_meta( $post_id, '_fc_article_count', (int) $event->article_count );
+			}
 			return $action;
 		}
 		if ( 'follow_up' === $action ) {
