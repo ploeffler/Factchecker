@@ -13,6 +13,7 @@ use Factchecker\Breaking\BreakingStage;
 use Factchecker\Breaking\Detector;
 use Factchecker\Check\CheckStage;
 use Factchecker\Publish\Categories;
+use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
 use Factchecker\Run\Triggers;
 
@@ -60,6 +61,7 @@ final class SettingsPage {
 		return array(
 			'factchecker_trigger_on_visit' => array( true, __( 'Page views in frontend and admin start a due run', 'cross-source-fact-check' ) ),
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
+			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 		);
 	}
 

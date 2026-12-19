@@ -18,3 +18,4 @@ delete_option( 'factchecker_last_group_summary' );
 delete_option( 'factchecker_last_check_summary' );
 delete_option( 'factchecker_last_publish_summary' );
 delete_option( 'factchecker_last_breaking_summary' );
+delete_option( 'factchecker_claimreview' );

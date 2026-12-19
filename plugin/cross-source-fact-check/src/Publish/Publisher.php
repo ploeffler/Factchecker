@@ -46,6 +46,7 @@ final class Publisher {
 		add_action( 'init', array( Categories::class, 'register' ) );
 		add_action( 'factchecker_stage_publish', array( self::class, 'run' ) );
 		add_action( 'factchecker_event_checked', array( self::class, 'on_checked' ) );
+		ClaimReview::register();
 	}
 
 	/**
@@ -346,6 +347,7 @@ final class Publisher {
 		update_post_meta( $post_id, '_fc_content_hash', $hash );
 		update_post_meta( $post_id, '_fc_saved_hash', md5( (string) get_post_field( 'post_content', $post_id, 'raw' ) ) );
 		update_post_meta( $post_id, '_fc_article_count', (int) $event->article_count );
+		ClaimReview::save( $post_id, $data );
 		if ( $previous && 'follow_up' === $action ) {
 			update_post_meta( $post_id, '_fc_previous_post', $previous );
 			update_post_meta( $previous, '_fc_next_post', $post_id );
