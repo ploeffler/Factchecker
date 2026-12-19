@@ -21,6 +21,9 @@ final class Plugin {
 		add_action( 'init', array( Sources\SourcePostType::class, 'register' ) );
 		Run\Triggers::register();
 		Update\GitHubUpdater::register();
+		if ( is_admin() ) {
+			Admin\AiSettingsPage::register();
+		}
 	}
 
 	/**
