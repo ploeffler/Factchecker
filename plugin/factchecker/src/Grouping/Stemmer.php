@@ -20,19 +20,30 @@ final class Stemmer {
 	private const SUFFIXES = array( 'ern', 'en', 'er', 'es', 'em', 'e', 'n', 's' );
 
 	/**
-	 * Lowercase words of a text, without stop words, number words and words under three letters.
+	 * Distinct case-folded words of a text's prose, without stop words, number words and words under three letters.
 	 *
 	 * @param string $text Input text.
 	 * @return string[]
 	 */
 	public static function words( string $text ): array {
-		preg_match_all( '/[\p{L}\p{N}]+/u', mb_strtolower( $text ), $matches );
+		preg_match_all( '/[\p{L}\p{N}\p{M}]{3,}/u', Text::fold( Text::prose( $text ) ), $matches );
 		return array_values(
-			array_filter(
-				$matches[0],
-				static fn( string $w ): bool => mb_strlen( $w ) > 2 && ! in_array( $w, self::STOP, true ) && ! in_array( $w, self::NUMBERS, true )
+			array_unique(
+				array_filter(
+					$matches[0],
+					static fn( string $w ): bool => ! in_array( $w, self::STOP, true ) && ! in_array( $w, self::NUMBERS, true )
+				)
 			)
 		);
+	}
+
+	/**
+	 * Whether a case-folded word is a stop word.
+	 *
+	 * @param string $word Folded word.
+	 */
+	public static function is_stop_word( string $word ): bool {
+		return in_array( $word, self::STOP, true );
 	}
 
 	/**

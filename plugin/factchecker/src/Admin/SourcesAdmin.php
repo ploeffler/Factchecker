@@ -1,0 +1,392 @@
+<?php
+/**
+ * Source management: edit box with feed data and source attributes, status
+ * columns in the list, and import of OPML files or URL lists with feed discovery.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Admin;
+
+use Factchecker\Data\Store;
+use Factchecker\Fetch\Url;
+use Factchecker\Sources\Discovery;
+use Factchecker\Sources\SourcePostType;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Admin screens for fc_source.
+ */
+final class SourcesAdmin {
+
+	public const IMPORT_SLUG = 'factchecker-import';
+	private const NOTICE     = 'factchecker_import_notice';
+
+	/**
+	 * Registers hooks.
+	 */
+	public static function register(): void {
+		add_action( 'add_meta_boxes_' . SourcePostType::NAME, array( self::class, 'meta_box' ) );
+		add_action( 'save_post_' . SourcePostType::NAME, array( self::class, 'save' ), 10, 2 );
+		add_filter( 'manage_' . SourcePostType::NAME . '_posts_columns', array( self::class, 'columns' ) );
+		add_action( 'manage_' . SourcePostType::NAME . '_posts_custom_column', array( self::class, 'column' ), 10, 2 );
+		add_action( 'admin_menu', array( self::class, 'menu' ), 15 );
+		add_action( 'admin_post_factchecker_import', array( self::class, 'action_import' ) );
+	}
+
+	/**
+	 * Adds the import page.
+	 */
+	public static function menu(): void {
+		add_submenu_page( EventsPage::SLUG, __( 'Quellen importieren', 'factchecker' ), __( 'Quellen importieren', 'factchecker' ), 'manage_options', self::IMPORT_SLUG, array( self::class, 'render_import' ) );
+	}
+
+	/**
+	 * Adds the edit box.
+	 */
+	public static function meta_box(): void {
+		add_meta_box( 'factchecker-source', __( 'Feed und Quellenangaben', 'factchecker' ), array( self::class, 'render_box' ), SourcePostType::NAME, 'normal', 'high' );
+	}
+
+	/**
+	 * Renders a select element.
+	 *
+	 * @param string               $name    Field name.
+	 * @param array<string,string> $options Choices.
+	 * @param string               $value   Current value.
+	 */
+	private static function select( string $name, array $options, string $value ): void {
+		echo '<select name="' . esc_attr( $name ) . '" id="' . esc_attr( $name ) . '">';
+		foreach ( $options as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $value, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select>';
+	}
+
+	/**
+	 * Renders the edit box.
+	 *
+	 * @param \WP_Post $post Source.
+	 */
+	public static function render_box( \WP_Post $post ): void {
+		wp_nonce_field( 'factchecker_source_' . $post->ID, 'factchecker_source_nonce' );
+		$m    = static fn( string $key ) => get_post_meta( $post->ID, $key, true );
+		$text = array(
+			'fc_feed_url' => array( __( 'Feed-URL', 'factchecker' ), 'url' ),
+			'fc_site_url' => array( __( 'Website', 'factchecker' ), 'url' ),
+			'fc_owner'    => array( __( 'Eigentümer/Herausgeber', 'factchecker' ), 'text' ),
+			'fc_country'  => array( __( 'Land (ISO-Code, z. B. AT)', 'factchecker' ), 'text' ),
+			'fc_language' => array( __( 'Sprache (z. B. de)', 'factchecker' ), 'text' ),
+		);
+		echo '<table class="form-table" role="presentation">';
+		foreach ( $text as $key => [ $label, $type ] ) {
+			echo '<tr><th><label for="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><input class="regular-text" type="' . esc_attr( $type ) . '" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( (string) $m( $key ) ) . '"></td></tr>';
+		}
+		echo '<tr><th><label for="fc_financing">' . esc_html__( 'Finanzierung', 'factchecker' ) . '</label></th><td>';
+		self::select( 'fc_financing', SourcePostType::financing_options(), (string) $m( 'fc_financing' ) );
+		echo '</td></tr><tr><th><label for="fc_genre">' . esc_html__( 'Gattung', 'factchecker' ) . '</label></th><td>';
+		self::select( 'fc_genre', SourcePostType::genre_options(), (string) $m( 'fc_genre' ) );
+		echo '</td></tr><tr><th><label for="fc_press_council">' . esc_html__( 'Presserat', 'factchecker' ) . '</label></th><td>';
+		self::select( 'fc_press_council', SourcePostType::press_council_options(), (string) $m( 'fc_press_council' ) );
+		echo '</td></tr><tr><th><label for="fc_fetch_interval">' . esc_html__( 'Abrufintervall (Minuten)', 'factchecker' ) . '</label></th><td><input type="number" min="1" max="1440" id="fc_fetch_interval" name="fc_fetch_interval" value="' . esc_attr( (string) ( (int) $m( 'fc_fetch_interval' ) ?: 15 ) ) . '"></td></tr>';
+		echo '<tr><th>' . esc_html__( 'Optionen', 'factchecker' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'aktiv', 'factchecker' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Artikeltext von der verlinkten Seite laden, wenn der Feed nur Anrisse liefert', 'factchecker' ) . '</label></td></tr>';
+		echo '</table>';
+		echo '<p class="description">' . esc_html__( 'Die Angaben zu Eigentümer, Finanzierung, Gattung, Land und Presserat sind überprüfbare Fakten über die Quelle. Factchecker nutzt sie, um zu zeigen, wie breit ein Ereignis belegt ist, und ordnet Quellen keinem politischen Lager zu.', 'factchecker' ) . '</p>';
+		self::render_status( $post->ID );
+	}
+
+	/**
+	 * Fetch status line.
+	 *
+	 * @param int $id Source id.
+	 */
+	private static function render_status( int $id ): void {
+		$last = (int) get_post_meta( $id, 'fc_last_fetch', true );
+		if ( ! $last ) {
+			echo '<p>' . esc_html__( 'Noch nicht abgerufen.', 'factchecker' ) . '</p>';
+			return;
+		}
+		$error = (string) get_post_meta( $id, 'fc_last_error', true );
+		echo '<p>' . esc_html(
+			sprintf(
+				/* translators: 1: time, 2: items in feed, 3: new items */
+				__( 'Letzter Abruf %1$s: %2$d Einträge, davon %3$d neu.', 'factchecker' ),
+				wp_date( 'j.n.Y H:i', $last ),
+				(int) get_post_meta( $id, 'fc_last_count', true ),
+				(int) get_post_meta( $id, 'fc_last_new', true )
+			)
+		) . ( '' !== $error ? ' <strong>' . esc_html__( 'Fehler:', 'factchecker' ) . '</strong> ' . esc_html( $error ) : '' ) . '</p>';
+	}
+
+	/**
+	 * Saves the edit box.
+	 *
+	 * @param int      $post_id Source id.
+	 * @param \WP_Post $post    Source.
+	 */
+	public static function save( int $post_id, \WP_Post $post ): void {
+		if ( ! isset( $_POST['factchecker_source_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['factchecker_source_nonce'] ) ), 'factchecker_source_' . $post_id ) ) {
+			return;
+		}
+		if ( wp_is_post_autosave( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		$value = static fn( string $key ): string => isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		foreach ( array( 'fc_feed_url', 'fc_site_url' ) as $key ) {
+			update_post_meta( $post_id, $key, esc_url_raw( $value( $key ) ) );
+		}
+		update_post_meta( $post_id, 'fc_owner', $value( 'fc_owner' ) );
+		update_post_meta( $post_id, 'fc_country', strtoupper( substr( preg_replace( '/[^a-z]/i', '', $value( 'fc_country' ) ), 0, 2 ) ) );
+		update_post_meta( $post_id, 'fc_language', strtolower( substr( preg_replace( '/[^a-z-]/i', '', $value( 'fc_language' ) ), 0, 10 ) ) );
+		$choices = array(
+			'fc_financing'     => SourcePostType::financing_options(),
+			'fc_genre'         => SourcePostType::genre_options(),
+			'fc_press_council' => SourcePostType::press_council_options(),
+		);
+		foreach ( $choices as $key => $options ) {
+			update_post_meta( $post_id, $key, isset( $options[ $value( $key ) ] ) ? $value( $key ) : '' );
+		}
+		update_post_meta( $post_id, 'fc_fetch_interval', min( 1440, max( 1, (int) $value( 'fc_fetch_interval' ) ?: 15 ) ) );
+		update_post_meta( $post_id, 'fc_active', '1' === $value( 'fc_active' ) );
+		update_post_meta( $post_id, 'fc_fulltext', '1' === $value( 'fc_fulltext' ) );
+		if ( '' === $post->post_title && '' !== $value( 'fc_feed_url' ) ) {
+			remove_action( 'save_post_' . SourcePostType::NAME, array( self::class, 'save' ) );
+			wp_update_post(
+				array(
+					'ID'         => $post_id,
+					'post_title' => Url::host( $value( 'fc_feed_url' ) ),
+				)
+			);
+		}
+	}
+
+	/**
+	 * List columns.
+	 *
+	 * @param array<string,string> $columns Columns.
+	 * @return array<string,string>
+	 */
+	public static function columns( array $columns ): array {
+		$date = $columns['date'] ?? null;
+		unset( $columns['date'] );
+		$columns['fc_feed']     = __( 'Feed', 'factchecker' );
+		$columns['fc_status']   = __( 'Letzter Abruf', 'factchecker' );
+		$columns['fc_articles'] = __( 'Gespeicherte Meldungen', 'factchecker' );
+		$columns['fc_attrs']    = __( 'Angaben', 'factchecker' );
+		if ( $date ) {
+			$columns['date'] = $date;
+		}
+		return $columns;
+	}
+
+	/**
+	 * Renders one list cell.
+	 *
+	 * @param string $column  Column key.
+	 * @param int    $post_id Source id.
+	 */
+	public static function column( string $column, int $post_id ): void {
+		static $counts = null;
+		switch ( $column ) {
+			case 'fc_feed':
+				$url = (string) get_post_meta( $post_id, 'fc_feed_url', true );
+				echo '' !== $url ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( Url::host( $url ) ) . '</a>' : '–';
+				if ( ! get_post_meta( $post_id, 'fc_active', true ) ) {
+					echo ' <em>(' . esc_html__( 'inaktiv', 'factchecker' ) . ')</em>';
+				}
+				break;
+			case 'fc_status':
+				$last  = (int) get_post_meta( $post_id, 'fc_last_fetch', true );
+				$error = (string) get_post_meta( $post_id, 'fc_last_error', true );
+				if ( ! $last ) {
+					echo '–';
+				} elseif ( '' !== $error ) {
+					echo '<span style="color:#b32d2e">' . esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . $error ) . '</span>';
+				} else {
+					echo esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . sprintf( /* translators: %d: new items */ __( '%d neu', 'factchecker' ), (int) get_post_meta( $post_id, 'fc_last_new', true ) ) );
+				}
+				break;
+			case 'fc_articles':
+				$counts = $counts ?? Store::counts_by_source();
+				echo (int) ( $counts[ $post_id ] ?? 0 );
+				break;
+			case 'fc_attrs':
+				$parts = array_filter(
+					array(
+						(string) get_post_meta( $post_id, 'fc_country', true ),
+						SourcePostType::genre_options()[ (string) get_post_meta( $post_id, 'fc_genre', true ) ] ?? '',
+						SourcePostType::financing_options()[ (string) get_post_meta( $post_id, 'fc_financing', true ) ] ?? '',
+					),
+					static fn( string $p ): bool => '' !== $p && __( 'unbekannt', 'factchecker' ) !== $p
+				);
+				echo esc_html( $parts ? implode( ' · ', $parts ) : '–' );
+				break;
+		}
+	}
+
+	/**
+	 * Renders the import page.
+	 */
+	public static function render_import(): void {
+		$notice = get_transient( self::NOTICE );
+		delete_transient( self::NOTICE );
+		echo '<div class="wrap"><h1>' . esc_html__( 'Quellen importieren', 'factchecker' ) . '</h1>';
+		if ( $notice ) {
+			echo '<div class="notice notice-info"><p>' . esc_html( $notice ) . '</p></div>';
+		}
+		echo '<p>' . esc_html__( 'Füge Feed-Adressen oder normale Webseiten ein (eine pro Zeile) oder lade eine OPML-Datei aus einem Feedreader hoch. Bei Webseiten sucht Factchecker den angekündigten Feed selbst. Bereits vorhandene Feeds werden übersprungen. Es gibt keine Obergrenze.', 'factchecker' ) . '</p>';
+		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'factchecker_import' );
+		echo '<input type="hidden" name="action" value="factchecker_import">';
+		echo '<p><label for="fc_urls"><strong>' . esc_html__( 'Adressen', 'factchecker' ) . '</strong></label><br><textarea id="fc_urls" name="urls" rows="8" class="large-text code" placeholder="https://rss.orf.at/news.xml&#10;https://www.derstandard.at"></textarea></p>';
+		echo '<p><label for="fc_opml"><strong>' . esc_html__( 'OPML-Datei', 'factchecker' ) . '</strong></label><br><input type="file" id="fc_opml" name="opml" accept=".opml,.xml,text/xml,application/xml"></p>';
+		echo '<p><label><input type="checkbox" name="fulltext" value="1"> ' . esc_html__( 'Artikeltext von verlinkten Seiten laden', 'factchecker' ) . '</label></p>';
+		submit_button( __( 'Importieren', 'factchecker' ) );
+		echo '</form></div>';
+	}
+
+	/**
+	 * Handles the import form.
+	 */
+	public static function action_import(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Keine Berechtigung.', 'factchecker' ), 403 );
+		}
+		check_admin_referer( 'factchecker_import' );
+		$candidates = array();
+		if ( ! empty( $_FILES['opml']['tmp_name'] ) && is_uploaded_file( $_FILES['opml']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- temp path from PHP.
+			$xml = (string) file_get_contents( $_FILES['opml']['tmp_name'], false, null, 0, 5000000 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local upload.
+			foreach ( Discovery::opml( $xml ) as $feed ) {
+				$candidates[] = $feed + array( 'checked' => true );
+			}
+		}
+		$text = isset( $_POST['urls'] ) ? sanitize_textarea_field( wp_unslash( $_POST['urls'] ) ) : '';
+		foreach ( Discovery::urls( $text ) as $url ) {
+			$candidates[] = array(
+				'feed_url' => $url,
+				'title'    => '',
+				'site_url' => '',
+				'checked'  => false,
+			);
+		}
+		$fulltext = ! empty( $_POST['fulltext'] );
+		$known    = self::known_feeds();
+		$added    = 0;
+		$skipped  = 0;
+		$failed   = array();
+		foreach ( $candidates as $candidate ) {
+			$feeds = $candidate['checked'] ? array( $candidate ) : self::discover( $candidate['feed_url'] );
+			if ( ! $feeds ) {
+				$failed[] = $candidate['feed_url'];
+				continue;
+			}
+			foreach ( $feeds as $feed ) {
+				if ( isset( $known[ $feed['feed_url'] ] ) ) {
+					++$skipped;
+					continue;
+				}
+				$known[ $feed['feed_url'] ] = true;
+				self::create( $feed, $fulltext );
+				++$added;
+			}
+		}
+		$message = sprintf(
+			/* translators: 1: added, 2: skipped */
+			__( '%1$d Quellen angelegt, %2$d schon vorhanden.', 'factchecker' ),
+			$added,
+			$skipped
+		);
+		if ( $failed ) {
+			/* translators: %s: hosts */
+			$message .= ' ' . sprintf( __( 'Kein Feed gefunden unter: %s.', 'factchecker' ), implode( ', ', array_unique( $failed ) ) );
+		}
+		set_transient( self::NOTICE, $message, MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::IMPORT_SLUG ) );
+		exit;
+	}
+
+	/**
+	 * Feed URLs already stored.
+	 *
+	 * @return array<string,true>
+	 */
+	private static function known_feeds(): array {
+		$known = array();
+		$ids   = get_posts(
+			array(
+				'post_type'      => SourcePostType::NAME,
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $ids as $id ) {
+			$known[ (string) get_post_meta( $id, 'fc_feed_url', true ) ] = true;
+		}
+		return $known;
+	}
+
+	/**
+	 * The URL itself if it is a feed, else the feeds the page announces.
+	 *
+	 * @param string $url URL.
+	 * @return array<int,array{feed_url:string,title:string,site_url:string}>
+	 */
+	private static function discover( string $url ): array {
+		$response = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout'             => 10,
+				'limit_response_size' => 1000000,
+			)
+		);
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return array();
+		}
+		$body = (string) wp_remote_retrieve_body( $response );
+		if ( Discovery::is_feed( $body ) ) {
+			$title = preg_match( '/<title[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>/is', $body, $m ) ? trim( html_entity_decode( wp_strip_all_tags( $m[1] ) ) ) : '';
+			return array(
+				array(
+					'feed_url' => $url,
+					'title'    => $title,
+					'site_url' => '',
+				),
+			);
+		}
+		$page_title = preg_match( '/<title[^>]*>(.*?)<\/title>/is', $body, $m ) ? trim( html_entity_decode( wp_strip_all_tags( $m[1] ) ) ) : '';
+		return array_map(
+			static fn( array $feed ): array => array(
+				'feed_url' => $feed['feed_url'],
+				'title'    => trim( $page_title . ( '' !== $feed['title'] && $feed['title'] !== $page_title ? ' – ' . $feed['title'] : '' ) ),
+				'site_url' => $url,
+			),
+			Discovery::feed_links( $body, $url )
+		);
+	}
+
+	/**
+	 * Creates one source.
+	 *
+	 * @param array{feed_url:string,title:string,site_url:string} $feed     Feed.
+	 * @param bool                                                $fulltext Load article texts.
+	 */
+	private static function create( array $feed, bool $fulltext ): void {
+		$id = wp_insert_post(
+			array(
+				'post_type'   => SourcePostType::NAME,
+				'post_status' => 'publish',
+				'post_title'  => '' !== $feed['title'] ? mb_substr( $feed['title'], 0, 190 ) : Url::host( $feed['feed_url'] ),
+			)
+		);
+		if ( ! $id || is_wp_error( $id ) ) {
+			return;
+		}
+		update_post_meta( $id, 'fc_feed_url', esc_url_raw( $feed['feed_url'] ) );
+		update_post_meta( $id, 'fc_site_url', esc_url_raw( $feed['site_url'] ) );
+		update_post_meta( $id, 'fc_active', true );
+		update_post_meta( $id, 'fc_fulltext', $fulltext );
+		update_post_meta( $id, 'fc_fetch_interval', 15 );
+	}
+}

@@ -1,0 +1,98 @@
+<?php
+/**
+ * Reads OPML lists and finds feeds behind ordinary web pages.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Sources;
+
+use DOMDocument;
+use Factchecker\Fetch\Url;
+
+/**
+ * Pure parsers for source import.
+ */
+final class Discovery {
+
+	/**
+	 * Feeds of an OPML document, in order, without duplicates.
+	 *
+	 * @param string $xml OPML text.
+	 * @return array<int,array{feed_url:string,title:string,site_url:string}>
+	 */
+	public static function opml( string $xml ): array {
+		$dom      = new DOMDocument();
+		$previous = libxml_use_internal_errors( true );
+		$ok       = $dom->loadXML( $xml, LIBXML_NONET );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $previous );
+		if ( ! $ok ) {
+			return array();
+		}
+		$feeds = array();
+		foreach ( $dom->getElementsByTagName( 'outline' ) as $outline ) {
+			$url = trim( $outline->getAttribute( 'xmlUrl' ) );
+			if ( '' === $url || ! preg_match( '#^https?://#i', $url ) || isset( $feeds[ $url ] ) ) {
+				continue;
+			}
+			$feeds[ $url ] = array(
+				'feed_url' => $url,
+				'title'    => trim( $outline->getAttribute( 'title' ) ?: $outline->getAttribute( 'text' ) ),
+				'site_url' => trim( $outline->getAttribute( 'htmlUrl' ) ),
+			);
+		}
+		return array_values( $feeds );
+	}
+
+	/**
+	 * Whether a response body is an RSS, Atom or RDF feed.
+	 *
+	 * @param string $body Response body.
+	 */
+	public static function is_feed( string $body ): bool {
+		return (bool) preg_match( '/^\s*(?:<\?xml[^>]*>\s*)?(?:<!--.*?-->\s*|<\?xml-stylesheet[^>]*>\s*)*<(?:rss|feed|rdf:RDF)\b/is', substr( $body, 0, 4096 ) );
+	}
+
+	/**
+	 * Feed links a page announces with link rel="alternate".
+	 *
+	 * @param string $html Page.
+	 * @param string $base Page URL.
+	 * @return array<int,array{feed_url:string,title:string}>
+	 */
+	public static function feed_links( string $html, string $base ): array {
+		$dom      = new DOMDocument();
+		$previous = libxml_use_internal_errors( true );
+		$dom->loadHTML( '<?xml encoding="UTF-8">' . substr( $html, 0, 500000 ), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $previous );
+		$found = array();
+		foreach ( $dom->getElementsByTagName( 'link' ) as $link ) {
+			$rel  = explode( ' ', strtolower( $link->getAttribute( 'rel' ) ) );
+			$type = strtolower( trim( $link->getAttribute( 'type' ) ) );
+			if ( ! in_array( 'alternate', $rel, true ) || ! in_array( $type, array( 'application/rss+xml', 'application/atom+xml', 'application/rdf+xml', 'application/feed+json' ), true ) ) {
+				continue;
+			}
+			$url = Url::absolute( $base, $link->getAttribute( 'href' ) );
+			if ( preg_match( '#^https?://#i', $url ) && ! isset( $found[ $url ] ) ) {
+				$found[ $url ] = array(
+					'feed_url' => $url,
+					'title'    => trim( $link->getAttribute( 'title' ) ),
+				);
+			}
+		}
+		return array_values( $found );
+	}
+
+	/**
+	 * URLs from free text: one per line, or separated by spaces or commas.
+	 *
+	 * @param string $text Input.
+	 * @return string[]
+	 */
+	public static function urls( string $text ): array {
+		preg_match_all( '#https?://[^\s,<>"\']+#i', $text, $m );
+		return array_values( array_unique( $m[0] ) );
+	}
+}

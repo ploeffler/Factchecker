@@ -8,6 +8,8 @@
 	<config name="testVersion" value="8.1-"/>
 	<rule ref="WordPress-Extra">
 		<exclude name="WordPress.Files.FileName"/>
+		<!-- PHP 8.1+: "?:" is used deliberately for defaults. -->
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
 	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>

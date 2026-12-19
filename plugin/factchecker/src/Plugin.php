@@ -19,9 +19,14 @@ final class Plugin {
 	 */
 	public static function boot(): void {
 		add_action( 'init', array( Sources\SourcePostType::class, 'register' ) );
+		Data\Schema::maybe_install();
 		Run\Triggers::register();
+		Fetch\Fetcher::register();
+		Grouping\Grouper::register();
 		Update\GitHubUpdater::register();
 		if ( is_admin() ) {
+			Admin\EventsPage::register();
+			Admin\SourcesAdmin::register();
 			Admin\AiSettingsPage::register();
 		}
 	}
@@ -31,6 +36,7 @@ final class Plugin {
 	 */
 	public static function activate(): void {
 		Sources\SourcePostType::register();
+		Data\Schema::install();
 		flush_rewrite_rules();
 	}
 
