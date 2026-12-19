@@ -1,6 +1,6 @@
 # Factchecker: WordPress mit vorinstalliertem Plugin.
 # Start: cp .env.example .env  (Werte anpassen), dann  docker compose up -d
-# Enthält Ollama mit einem kleinen Modell (Standard qwen3:4b, ca. 2,5 GB, läuft auf CPU).
+# Enthält Ollama mit einem kleinen Modell (Standard qwen3.5:4b, ca. 3,5 GB, läuft auf CPU).
 services:
   db:
     image: mariadb:11
@@ -62,7 +62,7 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_HOST: http://ollama:11434
-    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen3:4b}"]
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen3.5:4b}"]
     restart: "no"
 
 volumes:

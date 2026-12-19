@@ -15,7 +15,7 @@ cp .env.example .env   # Passwörter und KI-Schlüssel eintragen
 docker compose up -d   # WordPress auf http://localhost:8080, Plugin aktiv, Ollama mit kleinem Modell
 ```
 
-Der Stack enthält Ollama und lädt beim ersten Start ein kleines Sprachmodell (`OLLAMA_MODEL`, Standard `qwen3:4b`, etwa 2,5 GB). Die KI-Prüfung läuft damit lokal ohne API-Kosten. Wer lieber die Claude-API oder einen anderen Anbieter nutzt, ändert `FACTCHECKER_AI_PROVIDER` in `.env`.
+Der Stack enthält Ollama und lädt beim ersten Start ein kleines Sprachmodell (`OLLAMA_MODEL`, Standard `qwen3.5:4b`, etwa 3,5 GB). Die KI-Prüfung läuft damit lokal ohne API-Kosten. Wer lieber die Claude-API oder einen anderen Anbieter nutzt, ändert `FACTCHECKER_AI_PROVIDER` in `.env`.
 
 Der Dienst `cron` stößt alle `FACTCHECKER_INTERVAL_MINUTES` Minuten einen Lauf an.
 
