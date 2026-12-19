@@ -28,18 +28,17 @@ final class AiSettingsPage {
 	 * Registers menu, settings and actions.
 	 */
 	public static function register(): void {
-		add_action( 'admin_menu', array( self::class, 'menu' ) );
+		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
 		add_action( 'admin_init', array( self::class, 'settings' ) );
 		add_action( 'admin_post_factchecker_ai_test', array( self::class, 'action_test' ) );
 		add_action( 'admin_post_factchecker_openhands_init', array( self::class, 'action_openhands_init' ) );
 	}
 
 	/**
-	 * Adds the top-level menu and this page.
+	 * Adds this page below the Factchecker menu.
 	 */
 	public static function menu(): void {
-		add_menu_page( 'Factchecker', 'Factchecker', 'manage_options', self::SLUG, array( self::class, 'render' ), 'dashicons-search', 58 );
-		add_submenu_page( self::SLUG, __( 'KI-Anbieter', 'factchecker' ), __( 'KI-Anbieter', 'factchecker' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( EventsPage::SLUG, __( 'KI-Anbieter', 'factchecker' ), __( 'KI-Anbieter', 'factchecker' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	/**

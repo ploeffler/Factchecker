@@ -9,6 +9,7 @@
 
 namespace Factchecker\Fetch;
 
+// phpcs:disable WordPress.WP.AlternativeFunctions.parse_url_parse_url -- pure helpers, also used without WordPress (unit tests).
 /**
  * Pure URL functions without WordPress dependencies.
  */

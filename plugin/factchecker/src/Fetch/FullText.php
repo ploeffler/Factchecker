@@ -14,6 +14,8 @@ use DOMElement;
 use DOMNode;
 use Factchecker\Grouping\Text;
 
+// phpcs:disable WordPress.WP.AlternativeFunctions.parse_url_parse_url -- pure helpers, also used without WordPress (unit tests).
+// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property names.
 /**
  * Extracts the article body from HTML.
  */
@@ -175,8 +177,8 @@ final class FullText {
 			'canonical' => '',
 			'json_ld'   => array(),
 		);
-		$dom      = new DOMDocument();
-		$previous = libxml_use_internal_errors( true );
+		$dom       = new DOMDocument();
+		$previous  = libxml_use_internal_errors( true );
 		$dom->loadHTML( '<?xml encoding="UTF-8">' . substr( $html, 0, self::MAX_BYTES ), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 		libxml_clear_errors();
 		libxml_use_internal_errors( $previous );

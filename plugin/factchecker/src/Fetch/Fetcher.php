@@ -1,0 +1,285 @@
+<?php
+/**
+ * Stage "fetch": reads due feeds, stores new and changed articles and, where
+ * enabled for a source, the text of the linked article page.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Fetch;
+
+use Factchecker\Data\Store;
+use Factchecker\Grouping\Text;
+use Factchecker\Sources\SourcePostType;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Feed fetching in bounded batches.
+ */
+final class Fetcher {
+
+	public const DEFAULT_INTERVAL = 15;
+	private const MAX_ITEMS       = 100;
+	private const TIME_BUDGET_S   = 60;
+
+	/**
+	 * Hooks the stage.
+	 */
+	public static function register(): void {
+		add_action( 'factchecker_stage_fetch', array( self::class, 'run' ) );
+	}
+
+	/**
+	 * Fetches due sources, oldest fetch first, within the batch and time budget.
+	 *
+	 * @return array{sources:int,new:int,updated:int,texts:int,removed:int}
+	 */
+	public static function run(): array {
+		$now     = time();
+		$start   = microtime( true );
+		$batch   = max( 1, (int) get_option( 'factchecker_fetch_batch', 20 ) );
+		$texts   = max( 0, (int) get_option( 'factchecker_fulltext_per_run', 12 ) );
+		$summary = array(
+			'sources' => 0,
+			'new'     => 0,
+			'updated' => 0,
+			'texts'   => 0,
+			'removed' => 0,
+		);
+		foreach ( self::due_sources( $now ) as $source ) {
+			if ( $summary['sources'] >= $batch || microtime( true ) - $start > self::TIME_BUDGET_S ) {
+				break;
+			}
+			++$summary['sources'];
+			$result              = self::fetch_source( $source, $now );
+			$summary['new']     += $result['new'];
+			$summary['updated'] += $result['updated'];
+			if ( $texts > 0 && get_post_meta( $source->ID, 'fc_fulltext', true ) ) {
+				$done              = self::fetch_texts( $source->ID, $now, $texts );
+				$texts            -= $done;
+				$summary['texts'] += $done;
+			}
+		}
+		$days               = max( 1, (int) get_option( 'factchecker_retention_days', 14 ) );
+		$summary['removed'] = Store::cleanup( $now - $days * DAY_IN_SECONDS );
+		update_option( 'factchecker_last_fetch_summary', $summary + array( 'at' => $now ), false );
+		return $summary;
+	}
+
+	/**
+	 * Active sources whose interval has passed, oldest fetch first.
+	 *
+	 * @param int $now Current time.
+	 * @return \WP_Post[]
+	 */
+	public static function due_sources( int $now ): array {
+		$posts = get_posts(
+			array(
+				'post_type'      => SourcePostType::NAME,
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'no_found_rows'  => true,
+			)
+		);
+		$due   = array();
+		foreach ( $posts as $post ) {
+			if ( ! get_post_meta( $post->ID, 'fc_active', true ) || '' === (string) get_post_meta( $post->ID, 'fc_feed_url', true ) ) {
+				continue;
+			}
+			$interval = max( 1, (int) get_post_meta( $post->ID, 'fc_fetch_interval', true ) ?: self::DEFAULT_INTERVAL );
+			$last     = (int) get_post_meta( $post->ID, 'fc_last_fetch', true );
+			if ( $now - $last >= $interval * MINUTE_IN_SECONDS - 30 ) {
+				$due[ $last . '.' . $post->ID ] = $post;
+			}
+		}
+		ksort( $due, SORT_NATURAL );
+		return array_values( $due );
+	}
+
+	/**
+	 * Reads one feed and stores its items.
+	 *
+	 * @param \WP_Post $source Source post.
+	 * @param int      $now    Current time.
+	 * @return array{new:int,updated:int}
+	 */
+	public static function fetch_source( \WP_Post $source, int $now ): array {
+		require_once ABSPATH . WPINC . '/feed.php';
+		$feed_url = (string) get_post_meta( $source->ID, 'fc_feed_url', true );
+		$ttl      = static fn(): int => 5 * MINUTE_IN_SECONDS;
+		add_filter( 'wp_feed_cache_transient_lifetime', $ttl );
+		$feed     = fetch_feed( $feed_url );
+		remove_filter( 'wp_feed_cache_transient_lifetime', $ttl );
+		update_post_meta( $source->ID, 'fc_last_fetch', $now );
+		if ( is_wp_error( $feed ) ) {
+			update_post_meta( $source->ID, 'fc_last_error', mb_substr( $feed->get_error_message(), 0, 300 ) );
+			update_post_meta( $source->ID, 'fc_last_count', 0 );
+			return array(
+				'new'     => 0,
+				'updated' => 0,
+			);
+		}
+		$items = array();
+		foreach ( $feed->get_items( 0, self::MAX_ITEMS ) as $item ) {
+			$article = self::item( $item, $feed_url, $source->ID, $now );
+			if ( $article ) {
+				$items[ $article['uid'] ] = $article;
+			}
+		}
+		$result = self::store( $items, $now );
+		update_post_meta( $source->ID, 'fc_last_error', '' );
+		update_post_meta( $source->ID, 'fc_last_count', count( $items ) );
+		update_post_meta( $source->ID, 'fc_last_new', $result['new'] );
+		return $result;
+	}
+
+	/**
+	 * One feed item as an article row, or null without headline.
+	 *
+	 * @param \SimplePie_Item|\SimplePie\Item $item     Feed item.
+	 * @param string                          $feed_url Feed URL.
+	 * @param int                             $source   Source post id.
+	 * @param int                             $now      Current time.
+	 * @return array<string,mixed>|null
+	 */
+	private static function item( $item, string $feed_url, int $source, int $now ): ?array {
+		$title = Text::prose( (string) $item->get_title() );
+		if ( '' === $title ) {
+			return null;
+		}
+		$url       = (string) $item->get_permalink();
+		$published = (int) $item->get_date( 'U' );
+		return array(
+			'uid'           => Url::identity( $url, $title, $feed_url ),
+			'source_id'     => $source,
+			'publisher'     => mb_substr( Url::host( $url ) ?: Url::host( $feed_url ), 0, 190 ),
+			'url'           => $url,
+			'title'         => $title,
+			'rss_text'      => mb_substr( Text::prose( (string) ( $item->get_content() ?: $item->get_description() ) ), 0, 24000 ),
+			'published_at'  => $published > 0 ? min( $published, $now ) : 0,
+			'first_seen_at' => $now,
+			'updated_at'    => $now,
+		);
+	}
+
+	/**
+	 * Inserts new articles and updates changed headlines or feed texts.
+	 *
+	 * @param array<string,array<string,mixed>> $items Article rows by uid.
+	 * @param int                               $now   Current time.
+	 * @return array{new:int,updated:int}
+	 */
+	private static function store( array $items, int $now ): array {
+		$existing = Store::existing( array_keys( $items ) );
+		$new      = 0;
+		$updated  = 0;
+		foreach ( $items as $uid => $row ) {
+			$old = $existing[ $uid ] ?? null;
+			if ( ! $old ) {
+				Store::insert_article( $row + array( 'text' => $row['rss_text'] ) );
+				++$new;
+				continue;
+			}
+			if ( $old->title !== $row['title'] || $old->rss_text !== $row['rss_text'] ) {
+				$change = array(
+					'title'      => $row['title'],
+					'rss_text'   => $row['rss_text'],
+					'updated_at' => $now,
+				);
+				if ( 'rss' === $old->text_origin ) {
+					$change['text'] = $row['rss_text'];
+				}
+				Store::update_article( (int) $old->id, $change );
+				++$updated;
+			}
+		}
+		return array(
+			'new'     => $new,
+			'updated' => $updated,
+		);
+	}
+
+	/**
+	 * Fetches article pages for feed items with too little text.
+	 *
+	 * @param int $source_id Source post id.
+	 * @param int $now       Current time.
+	 * @param int $budget    Most pages to download.
+	 * @return int Pages downloaded.
+	 */
+	public static function fetch_texts( int $source_id, int $now, int $budget ): int {
+		$done = 0;
+		foreach ( Store::needing_text( $source_id, $now - DAY_IN_SECONDS ) as $row ) {
+			if ( $done >= $budget ) {
+				break;
+			}
+			if ( FullText::usable( $row->title, $row->rss_text ) || ! Url::allowed( $row->url ) ) {
+				continue;
+			}
+			$retry = in_array( $row->fetch_status, array( 'consent_or_login', 'paywall' ), true ) ? 6 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS;
+			if ( $now - (int) $row->fetch_attempt_at < $retry ) {
+				continue;
+			}
+			++$done;
+			$result = self::download_text( $row->title, $row->url );
+			$change = array(
+				'fetch_status'     => $result['status'],
+				'fetch_attempt_at' => $now,
+			);
+			if ( 'success' === $result['status'] ) {
+				$change['text']        = $result['text'];
+				$change['text_origin'] = 'linked_article';
+			}
+			Store::update_article( (int) $row->id, $change );
+		}
+		return $done;
+	}
+
+	/**
+	 * Downloads a public page of the same site (at most five redirects) and extracts the text.
+	 *
+	 * @param string $title Headline.
+	 * @param string $url   Article URL.
+	 * @return array<string,string>
+	 */
+	public static function download_text( string $title, string $url ): array {
+		$current = $url;
+		for ( $hop = 0; $hop <= 5; $hop++ ) {
+			if ( ! Url::same_site( $url, $current ) || ! Url::allowed( $current, true ) ) {
+				return array( 'status' => 'redirect_rejected' );
+			}
+			$response = wp_safe_remote_get(
+				$current,
+				array(
+					'timeout'             => 10,
+					'redirection'         => 0,
+					'limit_response_size' => FullText::MAX_BYTES,
+					'user-agent'          => 'Factchecker/' . FACTCHECKER_VERSION . ' (WordPress; article text)',
+					'headers'             => array( 'Accept' => 'text/html,application/xhtml+xml' ),
+				)
+			);
+			if ( is_wp_error( $response ) ) {
+				return array( 'status' => 'network_error' );
+			}
+			$code = (int) wp_remote_retrieve_response_code( $response );
+			if ( $code >= 300 && $code < 400 && wp_remote_retrieve_header( $response, 'location' ) ) {
+				$current = Url::absolute( $current, (string) wp_remote_retrieve_header( $response, 'location' ) );
+				continue;
+			}
+			if ( 200 !== $code ) {
+				return array( 'status' => 'http_error' );
+			}
+			$header = strtolower( (string) wp_remote_retrieve_header( $response, 'content-type' ) );
+			if ( ! in_array( trim( explode( ';', $header )[0] ), array( 'text/html', 'application/xhtml+xml' ), true ) ) {
+				return array( 'status' => 'not_html' );
+			}
+			$body = (string) wp_remote_retrieve_body( $response );
+			if ( preg_match( '/charset=["\']?([\w-]+)/', $header, $m ) && 'utf-8' !== $m[1] && in_array( strtoupper( $m[1] ), array_map( 'strtoupper', mb_list_encodings() ), true ) ) {
+				$body = (string) mb_convert_encoding( $body, 'UTF-8', $m[1] );
+			}
+			return FullText::extract( $title, $url, $current, $body );
+		}
+		return array( 'status' => 'redirect_rejected' );
+	}
+}

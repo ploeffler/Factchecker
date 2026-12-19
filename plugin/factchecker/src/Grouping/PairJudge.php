@@ -93,7 +93,12 @@ final class PairJudge {
 		$answer = $provider->complete( self::SYSTEM, $user, self::SCHEMA );
 		$value  = $answer['gleich'] ?? null;
 		if ( is_string( $value ) ) {
-			$value = array( 'ja' => true, 'true' => true, 'nein' => false, 'false' => false )[ strtolower( trim( $value ) ) ] ?? null;
+			$value = array(
+				'ja'    => true,
+				'true'  => true,
+				'nein'  => false,
+				'false' => false,
+			)[ strtolower( trim( $value ) ) ] ?? null;
 		}
 		return is_bool( $value ) ? $value : null;
 	}

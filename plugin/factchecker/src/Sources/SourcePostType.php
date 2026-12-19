@@ -28,34 +28,110 @@ final class SourcePostType {
 					'name'          => __( 'Quellen', 'factchecker' ),
 					'singular_name' => __( 'Quelle', 'factchecker' ),
 					'add_new_item'  => __( 'Neue Quelle', 'factchecker' ),
+					'edit_item'     => __( 'Quelle bearbeiten', 'factchecker' ),
+					'all_items'     => __( 'Quellen', 'factchecker' ),
+					'search_items'  => __( 'Quellen durchsuchen', 'factchecker' ),
+					'not_found'     => __( 'Keine Quellen gefunden.', 'factchecker' ),
 				),
 				'public'       => false,
 				'show_ui'      => true,
 				'show_in_rest' => true,
 				'menu_icon'    => 'dashicons-rss',
+				'show_in_menu' => 'factchecker',
 				'supports'     => array( 'title' ),
 			)
 		);
 
-		$fields = array(
-			'fc_feed_url'       => 'string',
-			'fc_site_url'       => 'string',
-			'fc_language'       => 'string',
-			'fc_source_type'    => 'string',
-			'fc_fetch_interval' => 'integer',
-			'fc_fulltext'       => 'boolean',
-			'fc_active'         => 'boolean',
-		);
-		foreach ( $fields as $key => $type ) {
+		foreach ( self::fields() as $key => $spec ) {
 			register_post_meta(
 				self::NAME,
 				$key,
 				array(
-					'type'         => $type,
-					'single'       => true,
-					'show_in_rest' => true,
+					'type'          => $spec[0],
+					'single'        => true,
+					'default'       => $spec[1],
+					'show_in_rest'  => true,
+					'auth_callback' => static fn(): bool => current_user_can( 'edit_posts' ),
 				)
 			);
 		}
+	}
+
+	/**
+	 * Meta fields with type and default. Besides feed data, every source has
+	 * verifiable attributes (owner, financing, genre, country, press council)
+	 * instead of a left/right label.
+	 *
+	 * @return array<string,array{0:string,1:mixed}>
+	 */
+	public static function fields(): array {
+		return array(
+			'fc_feed_url'       => array( 'string', '' ),
+			'fc_site_url'       => array( 'string', '' ),
+			'fc_language'       => array( 'string', 'de' ),
+			'fc_source_type'    => array( 'string', 'rss' ),
+			'fc_fetch_interval' => array( 'integer', 15 ),
+			'fc_fulltext'       => array( 'boolean', false ),
+			'fc_active'         => array( 'boolean', true ),
+			'fc_owner'          => array( 'string', '' ),
+			'fc_financing'      => array( 'string', '' ),
+			'fc_genre'          => array( 'string', '' ),
+			'fc_country'        => array( 'string', '' ),
+			'fc_press_council'  => array( 'string', '' ),
+			'fc_last_fetch'     => array( 'integer', 0 ),
+			'fc_last_error'     => array( 'string', '' ),
+			'fc_last_count'     => array( 'integer', 0 ),
+			'fc_last_new'       => array( 'integer', 0 ),
+		);
+	}
+
+	/**
+	 * Choices for financing.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function financing_options(): array {
+		return array(
+			''           => __( 'unbekannt', 'factchecker' ),
+			'private'    => __( 'privatwirtschaftlich', 'factchecker' ),
+			'public'     => __( 'öffentlich-rechtlich (Gebühren/Beitrag)', 'factchecker' ),
+			'state'      => __( 'staatlich', 'factchecker' ),
+			'nonprofit'  => __( 'gemeinnützig/Stiftung', 'factchecker' ),
+			'membership' => __( 'Mitglieder/Abos/Spenden', 'factchecker' ),
+			'party'      => __( 'Partei oder Verband', 'factchecker' ),
+		);
+	}
+
+	/**
+	 * Choices for genre.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function genre_options(): array {
+		return array(
+			''          => __( 'unbekannt', 'factchecker' ),
+			'agency'    => __( 'Nachrichtenagentur', 'factchecker' ),
+			'broadcast' => __( 'Rundfunk', 'factchecker' ),
+			'quality'   => __( 'Tages-/Wochenzeitung', 'factchecker' ),
+			'tabloid'   => __( 'Boulevard', 'factchecker' ),
+			'regional'  => __( 'Regionalmedium', 'factchecker' ),
+			'online'    => __( 'reines Onlinemedium', 'factchecker' ),
+			'trade'     => __( 'Fachmedium', 'factchecker' ),
+			'official'  => __( 'Behörde/Institution', 'factchecker' ),
+			'blog'      => __( 'Blog/Newsletter', 'factchecker' ),
+		);
+	}
+
+	/**
+	 * Choices for press council membership.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function press_council_options(): array {
+		return array(
+			''    => __( 'unbekannt', 'factchecker' ),
+			'yes' => __( 'unterliegt einem Presserat', 'factchecker' ),
+			'no'  => __( 'kein Presserat', 'factchecker' ),
+		);
 	}
 }

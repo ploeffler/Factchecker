@@ -1,0 +1,17 @@
+<?php
+/**
+ * Removes the plugin's tables and settings when the plugin is deleted.
+ * Sources (fc_source posts) and published posts stay.
+ *
+ * @package Factchecker
+ */
+
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+
+global $wpdb;
+foreach ( array( 'articles', 'events', 'pairs' ) as $factchecker_table ) {
+	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'fc_' . $factchecker_table ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
+}
+delete_option( 'factchecker_db_version' );
+delete_option( 'factchecker_last_fetch_summary' );
+delete_option( 'factchecker_last_group_summary' );
