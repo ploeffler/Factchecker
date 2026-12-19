@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -66,6 +66,11 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.3.0 =
+* Source folders (nestable) with a filter and bulk actions in the source list; shared settings (active, article text, interval) can be applied to a whole folder. Folders in OPML files are created on import.
+* Filter rules by keyword, section, language and age, to include or exclude, combinable. Global, per folder and per source.
+* Article text: better detection of paywall, consent and login pages, `main` as text source, and a note per source whether article text works.
+
 = 1.1.0 =
 * Event posts now carry schema.org ClaimReview markup (JSON-LD), one review per checked claim with the rating as a number and the sources where the claim appeared. Can be switched off under Settings.
 * New check report for visitors with evidence matrix, coverage bars and event list.
@@ -83,6 +88,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds source folders, filter rules and article text hints. No changes to existing sources.
 
 = 1.1.0 =
 Adds ClaimReview markup to event posts. Older posts get it on their first view.
