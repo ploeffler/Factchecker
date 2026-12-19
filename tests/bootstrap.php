@@ -11,3 +11,18 @@ if ( ! function_exists( 'esc_html' ) ) {
 		return htmlspecialchars( (string) $text, ENT_QUOTES );
 	}
 }
+foreach ( array( '__', 'esc_html__', 'esc_attr', 'esc_url' ) as $factchecker_fn ) {
+	if ( ! function_exists( $factchecker_fn ) ) {
+		eval( 'function ' . $factchecker_fn . '( $text, $domain = null ) { return "esc_url" === __FUNCTION__ || "__" === __FUNCTION__ ? (string) $text : htmlspecialchars( (string) $text, ENT_QUOTES ); }' );
+	}
+}
+if ( ! function_exists( '_n' ) ) {
+	function _n( $single, $plural, $number, $domain = null ) {
+		return 1 === (int) $number ? $single : $plural;
+	}
+}
+if ( ! function_exists( 'sanitize_html_class' ) ) {
+	function sanitize_html_class( $class ) {
+		return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $class );
+	}
+}

@@ -40,10 +40,12 @@ final class Grouper {
 		$decisions = $judged['decisions'] + $decisions;
 		$groups    = ( new EventMatcher( $decisions ) )->grouping( $articles );
 		$events    = 0;
+		$touched   = array();
 		foreach ( $groups as $group ) {
-			self::save_group( $group, $now );
+			$touched[] = self::save_group( $group, $now );
 			++$events;
 		}
+		Store::refresh_event_stats( $touched );
 		Store::delete_empty_events();
 		$summary = array(
 			'at'       => $now,
@@ -100,8 +102,9 @@ final class Grouper {
 	 *
 	 * @param array<int,array<string,mixed>> $group Articles of one event.
 	 * @param int                            $now   Current time.
+	 * @return int Event id.
 	 */
-	private static function save_group( array $group, int $now ): void {
+	private static function save_group( array $group, int $now ): int {
 		$existing = array_filter( array_map( static fn( array $a ): int => (int) $a['event_id'], $group ) );
 		$event_id = $existing ? min( $existing ) : 0;
 		$ages     = array_map( array( EventMatcher::class, 'age' ), $group );
@@ -122,5 +125,6 @@ final class Grouper {
 			}
 		}
 		Store::assign( $move, $event_id );
+		return $event_id;
 	}
 }

@@ -24,6 +24,7 @@ final class Plugin {
 		Fetch\Fetcher::register();
 		Grouping\Grouper::register();
 		Check\CheckStage::register();
+		Publish\Publisher::register();
 		Update\GitHubUpdater::register();
 		if ( is_admin() ) {
 			Admin\EventsPage::register();

@@ -194,7 +194,7 @@ final class CheckStage {
 		$sources  = self::sources( $event_id );
 		$provider = Registry::make();
 		$started  = microtime( true );
-		$result   = Checker::check( $provider, $sources );
+		$result   = Checker::check( $provider, $sources, \Factchecker\Publish\Categories::ressorts() );
 		$coverage = self::coverage( $sources );
 		$check    = array(
 			'provider'      => $provider::id(),
@@ -212,6 +212,8 @@ final class CheckStage {
 					'clusters'  => $result['clusters'] ?? array(),
 					'failed'    => $result['failed'] ?? array(),
 					'coverage'  => $coverage,
+					'ressort'   => $result['ressort'] ?? '',
+					'tags'      => $result['tags'] ?? array(),
 				)
 			),
 			'error'         => (string) ( $result['error'] ?? '' ),

@@ -34,19 +34,36 @@ final class Checker {
 		. 'Tatsachengehalt). Gib für jede Aussage und jede Quelle an, ob die Quelle sie stützt, ihr widerspricht oder sie nicht erwähnt '
 		. '(stuetzt, widerspricht, erwaehnt_nicht). Bei stuetzt und widerspricht muss "zitat" eine wörtliche, zusammenhängende Stelle aus '
 		. 'genau dieser Quelle sein, Zeichen für Zeichen kopiert, höchstens ein Satz. Erfinde nichts und ergänze kein Wissen von außen. '
-		. 'Fasse das Ereignis zusätzlich in höchstens zwei sachlichen Sätzen zusammen. Antworte nur als JSON nach dem Schema.';
+		. 'Fasse das Ereignis zusätzlich in höchstens zwei sachlichen Sätzen zusammen. Ordne es genau einem der vorgegebenen Ressorts zu '
+		. 'und nenne bis zu acht Schlagwörter (Personen, Orte, Organisationen) so, wie sie in den Meldungen stehen. '
+		. 'Antworte nur als JSON nach dem Schema.';
 
 	/**
 	 * JSON schema of the answer.
 	 *
+	 * @param string[] $ressorts Allowed ressorts; empty for none.
 	 * @return array<string,mixed>
 	 */
-	public static function schema(): array {
+	public static function schema( array $ressorts = array() ): array {
+		$extra    = array();
+		$required = array( 'zusammenfassung', 'aussagen' );
+		if ( $ressorts ) {
+			$extra['ressort']       = array(
+				'type' => 'string',
+				'enum' => array_values( $ressorts ),
+			);
+			$extra['schlagwoerter'] = array(
+				'type'  => 'array',
+				'items' => array( 'type' => 'string' ),
+			);
+			$required[]             = 'ressort';
+			$required[]             = 'schlagwoerter';
+		}
 		return array(
 			'type'                 => 'object',
 			'additionalProperties' => false,
-			'required'             => array( 'zusammenfassung', 'aussagen' ),
-			'properties'           => array(
+			'required'             => $required,
+			'properties'           => $extra + array(
 				'zusammenfassung' => array( 'type' => 'string' ),
 				'aussagen'        => array(
 					'type'  => 'array',
@@ -128,9 +145,10 @@ final class Checker {
 	 *
 	 * @param array<string,mixed>            $answer  Model answer.
 	 * @param array<int,array<string,mixed>> $sources Sources in prompt order.
-	 * @return array{summary:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>}
+	 * @param string[]                       $ressorts Allowed ressorts.
+	 * @return array{summary:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,tags:string[]}
 	 */
-	public static function verify( array $answer, array $sources ): array {
+	public static function verify( array $answer, array $sources, array $ressorts = array() ): array {
 		$sources = array_values( $sources );
 		$claims  = array();
 		$failed  = array();
@@ -167,10 +185,20 @@ final class Checker {
 				'evidence' => array_values( $evidence ),
 			);
 		}
+		$ressort = (string) ( $answer['ressort'] ?? '' );
+		$tags    = array();
+		foreach ( (array) ( $answer['schlagwoerter'] ?? array() ) as $tag ) {
+			$tag = trim( Text::prose( (string) $tag ) );
+			if ( '' !== $tag && mb_strlen( $tag ) <= 60 ) {
+				$tags[ Text::fold( $tag ) ] = $tags[ Text::fold( $tag ) ] ?? $tag;
+			}
+		}
 		return array(
 			'summary' => trim( (string) ( $answer['zusammenfassung'] ?? '' ) ),
 			'claims'  => array_slice( $claims, 0, 8 ),
 			'failed'  => $failed,
+			'ressort' => in_array( $ressort, $ressorts, true ) ? $ressort : '',
+			'tags'    => array_slice( array_values( $tags ), 0, 8 ),
 		);
 	}
 
@@ -179,26 +207,27 @@ final class Checker {
 	 *
 	 * @param Provider                       $provider Language model.
 	 * @param array<int,array<string,mixed>> $sources  Sources (articles with publisher and secured).
-	 * @return array<string,mixed> status (checked, held, error), summary, claims with rating, conflicts, coverage data.
+	 * @param string[]                       $ressorts Ressorts the model may choose from.
+	 * @return array<string,mixed> status (checked, held, error), summary, claims with rating, conflicts, ressort, tags.
 	 */
-	public static function check( Provider $provider, array $sources ): array {
+	public static function check( Provider $provider, array $sources, array $ressorts = array() ): array {
 		$sources   = array_slice( array_values( $sources ), 0, self::MAX_SOURCES );
 		$conflicts = array_merge( Conflicts::numeric( $sources ), Conflicts::wording( $sources ) );
 		$clusters  = Conflicts::independence( $sources );
-		$schema    = self::schema();
-		$prompt    = self::prompt( $sources );
+		$schema    = self::schema( $ressorts );
+		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nRessorts: " . implode( ', ', $ressorts ) : '' );
 		$rounds    = 0;
 		try {
 			$answer = $provider->complete( self::SYSTEM, $prompt, $schema );
 			++$rounds;
-			$result = self::verify( $answer, $sources );
+			$result = self::verify( $answer, $sources, $ressorts );
 			if ( $result['failed'] ) {
 				$fix    = "\n\nDiese Zitate stehen nicht wörtlich in der angegebenen Quelle:\n"
 					. implode( "\n", array_map( static fn( array $f ): string => $f['quelle'] . ': ' . $f['zitat'], $result['failed'] ) )
 					. "\n\nBeantworte die Aufgabe erneut. Kopiere Zitate Zeichen für Zeichen aus der jeweiligen Quelle oder setze erwaehnt_nicht.";
 				$answer = $provider->complete( self::SYSTEM, $prompt . $fix, $schema );
 				++$rounds;
-				$result = self::verify( $answer, $sources );
+				$result = self::verify( $answer, $sources, $ressorts );
 			}
 		} catch ( AiException $e ) {
 			return array(
@@ -213,6 +242,8 @@ final class Checker {
 			'clusters'  => $clusters,
 			'rounds'    => $rounds,
 			'failed'    => $result['failed'],
+			'ressort'   => $result['ressort'],
+			'tags'      => $result['tags'],
 		);
 		if ( $result['failed'] || ! $result['claims'] ) {
 			return $base + array(
