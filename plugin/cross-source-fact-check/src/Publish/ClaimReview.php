@@ -144,6 +144,9 @@ final class ClaimReview {
 			if ( '' !== (string) ( $context['date_modified'] ?? '' ) ) {
 				$node['dateModified'] = (string) $context['date_modified'];
 			}
+			if ( '' !== (string) ( $context['image'] ?? '' ) ) {
+				$node['image'] = (string) $context['image'];
+			}
 			if ( '' !== (string) ( $context['language'] ?? '' ) ) {
 				$node['inLanguage'] = (string) $context['language'];
 			}
@@ -224,6 +227,7 @@ final class ClaimReview {
 				'language'       => (string) get_bloginfo( 'language' ),
 				'site_name'      => (string) get_bloginfo( 'name' ),
 				'site_url'       => (string) home_url( '/' ),
+				'image'          => Images::url( $post->ID ),
 			)
 		);
 		/**

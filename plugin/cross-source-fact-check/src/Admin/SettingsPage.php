@@ -14,6 +14,7 @@ use Factchecker\Breaking\Detector;
 use Factchecker\Check\CheckStage;
 use Factchecker\Check\Length;
 use Factchecker\Publish\Categories;
+use Factchecker\Publish\Images;
 use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
 use Factchecker\Run\Triggers;
@@ -49,6 +50,8 @@ final class SettingsPage {
 			'factchecker_group_window_hours' => array( 48, 6, 336, __( 'Grouping window in hours', 'cross-source-fact-check' ) ),
 			'factchecker_pair_max'           => array( 40, 0, 200, __( 'At most this many AI borderline cases per run', 'cross-source-fact-check' ) ),
 			'factchecker_retention_days'     => array( 14, 1, 365, __( 'Delete reports without a post after this many days', 'cross-source-fact-check' ) ),
+			Images::AI_DAY_OPTION            => array( 5, 0, 100, __( 'At most this many AI images per day as featured image (0 = none)', 'cross-source-fact-check' ) ),
+			Images::DEFAULT_OPTION           => array( 0, 0, 999999999, __( 'Default featured image (media ID, 0 = none)', 'cross-source-fact-check' ) ),
 			Publisher::THRESHOLD_OPTION      => array( 2, 1, 10, __( 'Post from this many outlets (officially confirmed events always)', 'cross-source-fact-check' ) ),
 		) + CheckStage::settings();
 	}
@@ -95,6 +98,15 @@ final class SettingsPage {
 				'type'              => 'string',
 				'default'           => 'after_check',
 				'sanitize_callback' => static fn( $value ): string => isset( Publisher::modes()[ $value ] ) ? (string) $value : 'after_check',
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Images::MODE_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => 'source_ai',
+				'sanitize_callback' => static fn( $value ): string => isset( Images::modes()[ $value ] ) ? (string) $value : 'source_ai',
 			)
 		);
 		register_setting(
@@ -246,6 +258,11 @@ final class SettingsPage {
 		foreach ( Publisher::modes() as $key => $label ) {
 			echo '<label><input type="radio" name="' . esc_attr( Publisher::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Publisher::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
 		}
+		echo '</td></tr><tr><th>' . esc_html__( 'Featured image', 'cross-source-fact-check' ) . '</th><td>';
+		foreach ( Images::modes() as $key => $label ) {
+			echo '<label><input type="radio" name="' . esc_attr( Images::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Images::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
+		}
+		echo '<p class="description">' . esc_html__( 'Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an OpenAI key (AI settings), are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) . '</p>';
 		echo '</td></tr><tr><th>' . esc_html__( 'Length of posts', 'cross-source-fact-check' ) . '</th><td>';
 		foreach ( Length::labels() as $key => $label ) {
 			echo '<label><input type="radio" name="' . esc_attr( Length::OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Length::level(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';

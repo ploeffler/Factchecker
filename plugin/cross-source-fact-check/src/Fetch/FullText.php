@@ -252,6 +252,20 @@ final class FullText {
 	}
 
 	/**
+	 * Image address from the Open Graph tag of a page ("" if none).
+	 *
+	 * @param string $html Page.
+	 * @param string $base Page address, to resolve relative addresses.
+	 */
+	public static function image( string $html, string $base ): string {
+		$head = substr( $html, 0, 200000 );
+		if ( preg_match( '/<meta\b[^>]*\bproperty=["\']og:image(?::secure_url)?["\'][^>]*\bcontent=["\']([^"\']+)["\']/i', $head, $m ) || preg_match( '/<meta\b[^>]*\bcontent=["\']([^"\']+)["\'][^>]*\bproperty=["\']og:image(?::secure_url)?["\']/i', $head, $m ) ) {
+			return mb_substr( Url::absolute( $base, html_entity_decode( trim( $m[1] ), ENT_QUOTES ) ), 0, 1000 );
+		}
+		return '';
+	}
+
+	/**
 	 * Teaser of a page from its metadata (Open Graph, schema.org, meta
 	 * description). Used as the fallback tier when no article text is
 	 * available; never reads hidden article text.
