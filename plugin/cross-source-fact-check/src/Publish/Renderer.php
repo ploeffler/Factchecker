@@ -10,6 +10,7 @@
 namespace Factchecker\Publish;
 
 use Factchecker\Check\Rating;
+use Factchecker\Fetch\Tier;
 
 /**
  * Builds post HTML (block markup) from prepared event data.
@@ -47,6 +48,7 @@ final class Renderer {
 		$claims  = (array) ( $data['claims'] ?? array() );
 		$html    = self::overview( $data, $claims );
 		$html   .= self::conflicts( (array) ( $data['conflicts'] ?? array() ) );
+		$html   .= self::tier_note( $sources );
 		if ( $claims ) {
 			$html .= self::matrix( $claims, $sources );
 			$html .= self::evidence( $claims );
@@ -300,6 +302,16 @@ final class Renderer {
 			$html .= '<li>' . esc_html( $conflict ) . '</li>';
 		}
 		return $html . '</ul></div>';
+	}
+
+	/**
+	 * Notice about sources whose text was only available as teaser or metadata.
+	 *
+	 * @param array<int,array<string,mixed>> $sources Sources with tier.
+	 */
+	private static function tier_note( array $sources ): string {
+		$note = Tier::note( $sources );
+		return '' === $note ? '' : '<p class="fc-tier-note"><strong>' . esc_html__( 'Basis of the check:', 'cross-source-fact-check' ) . '</strong> ' . esc_html( $note ) . ' ' . esc_html__( 'These outlets could only be compared on that basis; no paywall was bypassed.', 'cross-source-fact-check' ) . '</p>';
 	}
 
 	/**

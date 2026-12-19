@@ -15,6 +15,7 @@ namespace Factchecker\Check;
 
 use Factchecker\AI\AiException;
 use Factchecker\AI\Provider;
+use Factchecker\Fetch\Tier;
 use Factchecker\Grouping\Text;
 
 /**
@@ -33,7 +34,8 @@ final class Checker {
 		. 'neutralen Worten. Gib für jede Aussage die Art an: tatsache, meinung, prognose oder zitat (Äußerung einer Person ohne eigenen '
 		. 'Tatsachengehalt). Gib für jede Aussage und jede Quelle an, ob die Quelle sie stützt, ihr widerspricht oder sie nicht erwähnt '
 		. '(stuetzt, widerspricht, erwaehnt_nicht). Bei stuetzt und widerspricht muss "zitat" eine wörtliche, zusammenhängende Stelle aus '
-		. 'genau dieser Quelle sein, Zeichen für Zeichen kopiert, höchstens ein Satz. Erfinde nichts und ergänze kein Wissen von außen. '
+		. 'genau dieser Quelle sein, Zeichen für Zeichen kopiert, höchstens ein Satz. Erfinde nichts und ergänze kein Wissen von außen. Bei Quellen, die als „nur Anreißer“ oder „nur Metadaten“ gekennzeichnet sind, '
+		. 'darfst du nur stützen, was dort wörtlich steht; fehlt etwas, ist es nicht widerlegt, sondern erwaehnt_nicht. '
 		. 'Fasse das Ereignis zusätzlich in höchstens zwei sachlichen Sätzen zusammen. Ordne es genau einem der vorgegebenen Ressorts zu '
 		. 'und nenne bis zu acht Schlagwörter (Personen, Orte, Organisationen) so, wie sie in den Meldungen stehen. '
 		. 'Antworte nur als JSON nach dem Schema.';
@@ -116,7 +118,11 @@ final class Checker {
 		$parts = array();
 		foreach ( array_values( $sources ) as $index => $source ) {
 			$text    = mb_substr( Text::prose( (string) ( $source['text'] ?? '' ) ), 0, self::MAX_CHARS_SOURCE );
-			$parts[] = 'Q' . ( $index + 1 ) . ' (' . $source['publisher'] . ")\nÜberschrift: " . Text::prose( (string) $source['title'] ) . "\nText: " . $text;
+			$limited = array(
+				Tier::TEASER => ' – nur Anreißer verfügbar, kein Volltext',
+				Tier::META   => ' – nur Metadaten verfügbar, kein Text',
+			)[ $source['tier'] ?? '' ] ?? '';
+			$parts[] = 'Q' . ( $index + 1 ) . ' (' . $source['publisher'] . $limited . ")\nÜberschrift: " . Text::prose( (string) $source['title'] ) . "\nText: " . $text;
 		}
 		return implode( "\n\n", $parts );
 	}

@@ -111,6 +111,8 @@ final class FullText {
 			'network_error'      => __( 'network error', 'cross-source-fact-check' ),
 			'http_error'         => __( 'server error', 'cross-source-fact-check' ),
 			'not_html'           => __( 'not a web page', 'cross-source-fact-check' ),
+			'robots_blocked'     => __( 'blocked by robots.txt', 'cross-source-fact-check' ),
+			'tdm_reserved'       => __( 'text and data mining reserved', 'cross-source-fact-check' ),
 		);
 	}
 
@@ -193,6 +195,9 @@ final class FullText {
 		if ( ! Url::same_site( $final_url, $canonical ) || ! Url::allowed( $canonical ) ) {
 			return array( 'status' => 'canonical_rejected' );
 		}
+		if ( self::tdm_reserved( $doc['meta'] ) ) {
+			return array( 'status' => 'tdm_reserved' );
+		}
 		$records = array();
 		foreach ( $doc['json_ld'] as $data ) {
 			self::records( $data, $records );
@@ -234,6 +239,48 @@ final class FullText {
 			}
 		}
 		return array( 'status' => self::barrier( $doc['meta'], $html ) ?? 'no_article_text' );
+	}
+
+	/**
+	 * Whether the page reserves text and data mining rights (TDM
+	 * reservation protocol, § 44b UrhG).
+	 *
+	 * @param array<string,string> $meta Page meta tags.
+	 */
+	public static function tdm_reserved( array $meta ): bool {
+		return '1' === trim( $meta['tdm-reservation'] ?? '' );
+	}
+
+	/**
+	 * Teaser of a page from its metadata (Open Graph, schema.org, meta
+	 * description). Used as the fallback tier when no article text is
+	 * available; never reads hidden article text.
+	 *
+	 * @param string $html Page.
+	 */
+	public static function teaser( string $html ): string {
+		$self = new self();
+		$self->parse( $html );
+		$doc = $self->doc;
+		if ( self::tdm_reserved( $doc['meta'] ) ) {
+			return '';
+		}
+		$found = array( $doc['meta']['og:description'] ?? '', $doc['meta']['description'] ?? '' );
+		$recs  = array();
+		foreach ( $doc['json_ld'] as $data ) {
+			self::records( $data, $recs );
+		}
+		foreach ( $recs as $record ) {
+			$found[] = is_string( $record['description'] ?? null ) ? $record['description'] : '';
+		}
+		$best = '';
+		foreach ( $found as $text ) {
+			$text = mb_substr( self::plain( wp_strip_all_tags( (string) $text ) ), 0, 1000 );
+			if ( mb_strlen( $text ) > mb_strlen( $best ) ) {
+				$best = $text;
+			}
+		}
+		return $best;
 	}
 
 	/**

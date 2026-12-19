@@ -74,6 +74,18 @@ final class Store {
 	}
 
 	/**
+	 * Latest articles of a source for the tier statistics.
+	 *
+	 * @param int $source_id Source post id.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function recent_texts( int $source_id ): array {
+		global $wpdb;
+		$table = Schema::table( 'articles' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT title, text, text_origin FROM {$table} WHERE source_id = %d ORDER BY first_seen_at DESC LIMIT 50", $source_id ), ARRAY_A );
+	}
+
+	/**
 	 * Articles first reported after a time, as arrays for the matcher.
 	 *
 	 * @param int $since Unix time.
@@ -286,7 +298,7 @@ final class Store {
 	public static function event_articles( int $event_id ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A );
 	}
 
 	/**
