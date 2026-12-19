@@ -1,0 +1,106 @@
+# Cross-Source Fact Check für Portainer (Stacks > Add stack > Web editor).
+# Kein lokaler Build und keine Dateien nötig: alle Images kommen fertig aus der Registry.
+# Die Werte unten (${...}) trägst du in Portainer unter "Environment variables" ein.
+# Pflicht: WP_ADMIN_PASSWORD und DB_PASSWORD. Alles andere hat Standardwerte.
+x-wp-config: &wp-config |
+  if (($$_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+  define('WP_HOME', getenv('WP_URL') ?: 'https://localhost');
+  define('WP_SITEURL', WP_HOME);
+  define('DISABLE_WP_CRON', true);
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD fehlt}
+  WORDPRESS_CONFIG_EXTRA: *wp-config
+  WP_URL: ${WP_URL:-https://localhost}
+  WP_TITLE: ${WP_TITLE:-Factchecker}
+  WP_ADMIN_USER: ${WP_ADMIN_USER:-admin}
+  WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:?WP_ADMIN_PASSWORD fehlt}
+  WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-admin@example.com}
+  FACTCHECKER_AI_PROVIDER: ${FACTCHECKER_AI_PROVIDER:-ollama}
+  FACTCHECKER_AI_BASE_URL: ${FACTCHECKER_AI_BASE_URL:-http://ollama:11434}
+  FACTCHECKER_AI_MODEL: ${FACTCHECKER_AI_MODEL:-qwen3.5:4b}
+  FACTCHECKER_AI_KEY: ${FACTCHECKER_AI_KEY:-}
+  FACTCHECKER_INTERVAL_MINUTES: ${FACTCHECKER_INTERVAL_MINUTES:-15}
+
+services:
+  caddy:
+    image: ghcr.io/ploeffler/factchecker-caddy:${FACTCHECKER_TAG:-edge}
+    restart: unless-stopped
+    depends_on: [wordpress]
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    environment:
+      FACTCHECKER_DOMAIN: ${FACTCHECKER_DOMAIN:-}
+      FACTCHECKER_LOCAL_NAMES: ${FACTCHECKER_LOCAL_NAMES:-localhost}
+      FACTCHECKER_ACME_EMAIL: ${FACTCHECKER_ACME_EMAIL:-}
+      FACTCHECKER_ACME_DNS: ${FACTCHECKER_ACME_DNS:-}
+      FACTCHECKER_ACME_DNS_TOKEN: ${FACTCHECKER_ACME_DNS_TOKEN:-}
+      FACTCHECKER_ACME_DNS_USER: ${FACTCHECKER_ACME_DNS_USER:-}
+      FACTCHECKER_ACME_DNS_PASSWORD: ${FACTCHECKER_ACME_DNS_PASSWORD:-}
+      FACTCHECKER_ACME_DNS_SECRET: ${FACTCHECKER_ACME_DNS_SECRET:-}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD fehlt}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+  wordpress:
+    image: ghcr.io/ploeffler/factchecker:${FACTCHECKER_TAG:-edge}
+    restart: unless-stopped
+    depends_on: [db, ollama]
+    environment:
+      <<: *wp-env
+    volumes:
+      - wordpress:/var/www/html
+
+  cron:
+    image: ghcr.io/ploeffler/factchecker:${FACTCHECKER_TAG:-edge}
+    restart: unless-stopped
+    depends_on: [wordpress]
+    environment:
+      <<: *wp-env
+      FACTCHECKER_ROLE: cron
+    volumes:
+      - wordpress:/var/www/html
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${FACTCHECKER_AI_MODEL:-qwen3.5:4b}"]
+    restart: "no"
+
+volumes:
+  caddy_data:
+  caddy_config:
+  db:
+  wordpress:
+  ollama:
