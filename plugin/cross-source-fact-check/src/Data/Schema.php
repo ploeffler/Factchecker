@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '3';
+	public const VERSION = '4';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
@@ -60,6 +60,7 @@ final class Schema {
   rss_text mediumtext NOT NULL,
   text mediumtext NOT NULL,
   text_origin varchar(20) NOT NULL DEFAULT 'rss',
+  image_url text NOT NULL,
   fetch_status varchar(30) NOT NULL DEFAULT '',
   fetch_attempt_at int(10) unsigned NOT NULL DEFAULT 0,
   published_at int(10) unsigned NOT NULL DEFAULT 0,

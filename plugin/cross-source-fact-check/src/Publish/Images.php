@@ -1,0 +1,412 @@
+<?php
+/**
+ * Featured images of event posts. Default: the image of a source, with
+ * credit. Fallback: a photorealistic AI illustration, clearly marked as
+ * AI-generated and never showing real people or events. A featured image set
+ * by hand is never replaced.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Publish;
+
+use Factchecker\AI\AiException;
+use Factchecker\AI\Http;
+use Factchecker\AI\OpenAI;
+use Factchecker\AI\Settings;
+use Factchecker\Check\Rating;
+use Factchecker\Data\Store;
+use Factchecker\Fetch\Url;
+use Factchecker\Sources\SourcePostType;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Chooses, downloads and marks the featured image of a post.
+ */
+final class Images {
+
+	public const MODE_OPTION    = 'factchecker_image_mode';
+	public const AI_DAY_OPTION  = 'factchecker_image_ai_per_day';
+	public const DEFAULT_OPTION = 'factchecker_image_default';
+	public const AI_COUNT       = 'factchecker_image_ai_count';
+	public const META           = '_fc_image';
+	private const MAX_BYTES     = 5000000;
+	private const RETRY_AFTER   = 12 * HOUR_IN_SECONDS;
+
+	/**
+	 * Modes.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function modes(): array {
+		return array(
+			'source_ai' => __( 'image of a source, otherwise an AI illustration', 'cross-source-fact-check' ),
+			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
+			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Configured mode.
+	 */
+	public static function mode(): string {
+		$mode = (string) get_option( self::MODE_OPTION, 'source_ai' );
+		return isset( self::modes()[ $mode ] ) ? $mode : 'source_ai';
+	}
+
+	/**
+	 * Hooks display and cleanup.
+	 */
+	public static function register(): void {
+		add_filter( 'post_thumbnail_html', array( self::class, 'credit' ), 10, 5 );
+		add_action( 'before_delete_post', array( self::class, 'cleanup' ) );
+	}
+
+	/**
+	 * Which image to use.
+	 *
+	 * @param string $mode         Mode.
+	 * @param bool   $has_source   A usable source image exists.
+	 * @param bool   $ai_ready     AI images are possible (key and daily limit left).
+	 * @param bool   $has_default  A default image is configured.
+	 * @return string source, ai, default or none.
+	 */
+	public static function plan( string $mode, bool $has_source, bool $ai_ready, bool $has_default ): string {
+		if ( 'off' === $mode ) {
+			return 'none';
+		}
+		if ( $has_source ) {
+			return 'source';
+		}
+		if ( 'source_ai' === $mode && $ai_ready ) {
+			return 'ai';
+		}
+		return $has_default ? 'default' : 'none';
+	}
+
+	/**
+	 * Picks the image of a source: secured sources first, never from a
+	 * source that opted out, only public https addresses.
+	 *
+	 * @param array<int,array<string,mixed>> $articles Article rows with image_url, publisher, source_id, url.
+	 * @param callable|null                  $allowed  Whether a source id may provide images; default checks the source setting.
+	 * @return array{url:string,publisher:string,page:string}|null
+	 */
+	public static function pick( array $articles, ?callable $allowed = null ): ?array {
+		$allowed = $allowed ?? static fn( int $id ): bool => ! $id || ! get_post_meta( $id, 'fc_no_image', true );
+		$best    = null;
+		foreach ( $articles as $row ) {
+			$image = (string) ( $row['image_url'] ?? '' );
+			$id    = (int) ( $row['source_id'] ?? 0 );
+			if ( '' === $image || ! str_starts_with( $image, 'https://' ) || ! $allowed( $id ) ) {
+				continue;
+			}
+			$secured = (bool) ( $row['secured'] ?? false );
+			if ( null === $best || ( $secured && ! $best['secured'] ) ) {
+				$best = array(
+					'url'       => $image,
+					'publisher' => (string) $row['publisher'],
+					'page'      => (string) ( $row['url'] ?? '' ),
+					'secured'   => $secured,
+				);
+			}
+		}
+		return $best ? array(
+			'url'       => $best['url'],
+			'publisher' => $best['publisher'],
+			'page'      => $best['page'],
+		) : null;
+	}
+
+	/**
+	 * Alternative text: headline, rating and, for AI images, the marking.
+	 *
+	 * @param string $title  Headline.
+	 * @param string $rating Rating key ("" if none).
+	 * @param string $kind   source, ai or default.
+	 */
+	public static function alt( string $title, string $rating, string $kind ): string {
+		$text = $title . ( '' !== $rating ? ' – ' . Rating::label( $rating ) : '' );
+		return 'ai' === $kind ? __( 'AI-generated illustration:', 'cross-source-fact-check' ) . ' ' . $text : $text;
+	}
+
+	/**
+	 * Credit line.
+	 *
+	 * @param string $kind      source, ai or default.
+	 * @param string $publisher Publisher of a source image.
+	 */
+	public static function caption( string $kind, string $publisher ): string {
+		if ( 'ai' === $kind ) {
+			return __( 'AI-generated illustration, not a photo of the event.', 'cross-source-fact-check' );
+		}
+		if ( 'source' === $kind ) {
+			/* translators: %s: outlet */
+			return sprintf( __( 'Image: %s (source image, copyright with the owner)', 'cross-source-fact-check' ), $publisher );
+		}
+		return '';
+	}
+
+	/**
+	 * Prompt for the AI image: a generic, realistic scene, no real people,
+	 * no recreation of the event, no text.
+	 *
+	 * @param string $headline Headline.
+	 * @param string $ressort  Section.
+	 */
+	public static function ai_prompt( string $headline, string $ressort ): string {
+		return 'Photorealistic editorial stock photo, natural light, documentary style, of a generic scene that fits this news topic: "' . wp_strip_all_tags( $headline ) . '"'
+			. ( '' !== $ressort ? ' (section: ' . $ressort . ')' : '' )
+			. '. Strict rules: no identifiable real people, no celebrities or politicians, no faces in close-up, do not recreate a specific real event or disaster, '
+			. 'no text, no logos, no flags, no weapons or injured people. Show a neutral symbolic setting such as a street, building, landscape or objects.';
+	}
+
+	/**
+	 * Free AI images today.
+	 */
+	public static function ai_left(): int {
+		$limit = max( 0, (int) get_option( self::AI_DAY_OPTION, 5 ) );
+		$count = (array) get_option( self::AI_COUNT, array() );
+		return max( 0, $limit - (int) ( $count[ gmdate( 'Y-m-d' ) ] ?? 0 ) );
+	}
+
+	/**
+	 * Whether AI images can be made now: OpenAI key and daily limit left.
+	 */
+	public static function ai_ready(): bool {
+		return '' !== Settings::get( OpenAI::class, 'api_key' ) && self::ai_left() > 0;
+	}
+
+	/**
+	 * Sets the featured image of a post when it has none of its own.
+	 *
+	 * @param int $post_id  Post id.
+	 * @param int $event_id Event id.
+	 */
+	public static function ensure( int $post_id, int $event_id ): void {
+		if ( 'off' === self::mode() ) {
+			return;
+		}
+		$current = (int) get_post_thumbnail_id( $post_id );
+		if ( $current ) {
+			// Set by hand or already ours: leave it.
+			return;
+		}
+		$tried = (int) get_post_meta( $post_id, '_fc_image_tried', true );
+		if ( $tried && time() - $tried < self::RETRY_AFTER ) {
+			return;
+		}
+		update_post_meta( $post_id, '_fc_image_tried', time() );
+		$event = Store::event( $event_id );
+		if ( ! $event ) {
+			return;
+		}
+		$articles = Store::event_articles( $event_id );
+		foreach ( $articles as $i => $row ) {
+			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
+		}
+		$source  = self::pick( $articles );
+		$default = (int) get_option( self::DEFAULT_OPTION, 0 );
+		$plan    = self::plan( self::mode(), null !== $source, self::ai_ready(), $default > 0 && 'attachment' === get_post_type( $default ) );
+		$title   = (string) get_the_title( $post_id );
+		$id      = 0;
+		if ( 'source' === $plan && $source ) {
+			$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
+			if ( $id ) {
+				self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
+			} elseif ( self::ai_ready() && 'source_ai' === self::mode() ) {
+				$plan = 'ai';
+			} else {
+				$plan = $default ? 'default' : 'none';
+			}
+		}
+		if ( 'ai' === $plan ) {
+			$id = self::sideload( self::generate( $title, (string) ( Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ]['ressort'] ?? '' ) ), $post_id, 'ki-illustration.png', $title );
+			if ( $id ) {
+				self::mark( $id, 'ai', $title, (string) $event->rating, '', '' );
+			} else {
+				$plan = $default ? 'default' : 'none';
+			}
+		}
+		if ( 'default' === $plan ) {
+			$id = $default;
+		}
+		if ( $id ) {
+			set_post_thumbnail( $post_id, $id );
+		}
+	}
+
+	/**
+	 * Downloads a source image to a temporary file; checks size and type.
+	 *
+	 * @param string $url Image URL.
+	 * @return string Temporary file or "".
+	 */
+	private static function download( string $url ): string {
+		if ( ! Url::allowed( $url, true ) ) {
+			return '';
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		$tmp = download_url( $url, 15 );
+		if ( is_wp_error( $tmp ) ) {
+			return '';
+		}
+		$info = @getimagesize( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- invalid files are rejected below.
+		if ( ! $info || ! in_array( $info[2], array( IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_GIF ), true ) || filesize( $tmp ) > self::MAX_BYTES || $info[0] < 400 ) {
+			wp_delete_file( $tmp );
+			return '';
+		}
+		return $tmp;
+	}
+
+	/**
+	 * Makes an AI image with OpenAI and stores it in a temporary file.
+	 *
+	 * @param string $headline Headline.
+	 * @param string $ressort  Section.
+	 * @return string Temporary file or "".
+	 */
+	private static function generate( string $headline, string $ressort ): string {
+		if ( ! self::ai_ready() ) {
+			return '';
+		}
+		$key   = Settings::get( OpenAI::class, 'api_key' );
+		$model = (string) apply_filters( 'factchecker_image_model', 'gpt-image-1' );
+		try {
+			$data = Http::ok(
+				'POST',
+				'https://api.openai.com/v1/images/generations',
+				array( 'Authorization' => 'Bearer ' . $key ),
+				array(
+					'model'   => $model,
+					'prompt'  => self::ai_prompt( $headline, $ressort ),
+					'size'    => '1536x1024',
+					'quality' => 'low',
+					'n'       => 1,
+				),
+				180
+			);
+		} catch ( AiException $e ) {
+			return '';
+		}
+		$b64 = is_array( $data ) ? (string) ( $data['data'][0]['b64_json'] ?? '' ) : '';
+		$raw = base64_decode( $b64, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- image data from the API.
+		if ( false === $raw || '' === $raw || strlen( $raw ) > 15000000 ) {
+			return '';
+		}
+		$count = (array) get_option( self::AI_COUNT, array() );
+		$today = gmdate( 'Y-m-d' );
+		$count = array( $today => 1 + (int) ( $count[ $today ] ?? 0 ) );
+		update_option( self::AI_COUNT, $count, false );
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		$tmp = wp_tempnam( 'fc-ai.png' );
+		if ( ! $tmp || false === file_put_contents( $tmp, $raw ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary file.
+			return '';
+		}
+		return $tmp;
+	}
+
+	/**
+	 * Moves a temporary file into the media library.
+	 *
+	 * @param string $tmp     Temporary file ("" = nothing).
+	 * @param int    $post_id Parent post.
+	 * @param string $name    File name or URL it comes from.
+	 * @param string $title   Title of the attachment.
+	 * @return int Attachment id or 0.
+	 */
+	private static function sideload( string $tmp, int $post_id, string $name, string $title ): int {
+		if ( '' === $tmp ) {
+			return 0;
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$file = basename( (string) wp_parse_url( $name, PHP_URL_PATH ) );
+		$file = '' === $file || ! preg_match( '/\.(jpe?g|png|webp|gif)$/i', $file ) ? 'factchecker-' . $post_id . '.jpg' : $file;
+		$id   = media_handle_sideload(
+			array(
+				'name'     => sanitize_file_name( $file ),
+				'tmp_name' => $tmp,
+			),
+			$post_id,
+			$title
+		);
+		if ( is_wp_error( $id ) ) {
+			wp_delete_file( $tmp );
+			return 0;
+		}
+		return (int) $id;
+	}
+
+	/**
+	 * Marks an attachment as made by the plugin and sets alt text and caption.
+	 *
+	 * @param int    $id        Attachment id.
+	 * @param string $kind      source or ai.
+	 * @param string $title     Headline.
+	 * @param string $rating    Rating key.
+	 * @param string $publisher Publisher.
+	 * @param string $page      Page the image comes from.
+	 */
+	private static function mark( int $id, string $kind, string $title, string $rating, string $publisher, string $page ): void {
+		update_post_meta( $id, self::META, $kind );
+		update_post_meta( $id, '_fc_image_publisher', $publisher );
+		update_post_meta( $id, '_fc_image_page', esc_url_raw( $page ) );
+		update_post_meta( $id, '_wp_attachment_image_alt', self::alt( $title, $rating, $kind ) );
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_excerpt' => self::caption( $kind, $publisher ),
+			)
+		);
+	}
+
+	/**
+	 * Adds the credit below the featured image of our images.
+	 *
+	 * @param string $html      Image HTML.
+	 * @param int    $post_id   Post id.
+	 * @param int    $thumb_id  Attachment id.
+	 * @return string
+	 */
+	public static function credit( string $html, int $post_id, int $thumb_id ): string {
+		$kind = (string) get_post_meta( $thumb_id, self::META, true );
+		if ( '' === $html || '' === $kind ) {
+			return $html;
+		}
+		$caption = self::caption( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) );
+		return '' === $caption ? $html : $html . '<span class="fc-image-credit" style="display:block;font-size:.8em;opacity:.8">' . esc_html( $caption ) . '</span>';
+	}
+
+	/**
+	 * Deletes the images the plugin created for a post that is deleted.
+	 *
+	 * @param int $post_id Post id.
+	 */
+	public static function cleanup( int $post_id ): void {
+		$ids = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'any',
+				'post_parent'    => $post_id,
+				'posts_per_page' => 5,
+				'fields'         => 'ids',
+				'meta_key'       => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- few attachments of one post.
+			)
+		);
+		foreach ( $ids as $id ) {
+			wp_delete_attachment( (int) $id, true );
+		}
+	}
+
+	/**
+	 * URL of the featured image of a post, for markup ("" if none).
+	 *
+	 * @param int $post_id Post id.
+	 */
+	public static function url( int $post_id ): string {
+		return (string) ( get_the_post_thumbnail_url( $post_id, 'large' ) ?: '' );
+	}
+}

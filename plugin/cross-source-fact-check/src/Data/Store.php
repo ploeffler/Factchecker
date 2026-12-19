@@ -70,7 +70,7 @@ final class Store {
 	public static function needing_text( int $source_id, int $since ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, url, title, rss_text, fetch_status, fetch_attempt_at FROM {$table} WHERE source_id = %d AND text_origin = 'rss' AND first_seen_at > %d ORDER BY first_seen_at DESC LIMIT 50", $source_id, $since ) );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, url, title, rss_text, image_url, fetch_status, fetch_attempt_at FROM {$table} WHERE source_id = %d AND text_origin = 'rss' AND first_seen_at > %d ORDER BY first_seen_at DESC LIMIT 50", $source_id, $since ) );
 	}
 
 	/**
@@ -298,7 +298,7 @@ final class Store {
 	public static function event_articles( int $event_id ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A );
 	}
 
 	/**

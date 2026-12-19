@@ -190,10 +190,32 @@ final class Fetcher {
 			'url'           => $url,
 			'title'         => $title,
 			'rss_text'      => mb_substr( Text::prose( (string) ( $item->get_content() ?: $item->get_description() ) ), 0, 24000 ),
+			'image_url'     => self::feed_image( $item, $url ),
 			'published_at'  => $published > 0 ? min( $published, $now ) : 0,
 			'first_seen_at' => $now,
 			'updated_at'    => $now,
 		);
+	}
+
+	/**
+	 * Image address of a feed item: media thumbnail or image enclosure.
+	 *
+	 * @param \SimplePie_Item|\SimplePie\Item $item Feed item.
+	 * @param string                          $page Article URL, to resolve relative addresses.
+	 */
+	private static function feed_image( $item, string $page ): string {
+		$thumbnail = $item->get_thumbnail();
+		$found     = is_array( $thumbnail ) ? (string) ( $thumbnail['url'] ?? '' ) : '';
+		if ( '' === $found ) {
+			foreach ( (array) $item->get_enclosures() as $enclosure ) {
+				$type = strtolower( (string) $enclosure->get_type() );
+				if ( ( 'image' === $enclosure->get_medium() || str_starts_with( $type, 'image/' ) ) && $enclosure->get_link() ) {
+					$found = (string) $enclosure->get_link();
+					break;
+				}
+			}
+		}
+		return '' === $found ? '' : mb_substr( Url::absolute( $page, $found ), 0, 1000 );
 	}
 
 	/**
@@ -269,6 +291,9 @@ final class Fetcher {
 				$change['text']        = $result['teaser'];
 				$change['text_origin'] = 'meta';
 			}
+			if ( ! empty( $result['image'] ) && '' === (string) ( $row->image_url ?? '' ) ) {
+				$change['image_url'] = $result['image'];
+			}
 			Store::update_article( (int) $row->id, $change );
 			$stats = FullText::record( $stats, $result['status'] );
 		}
@@ -326,7 +351,8 @@ final class Fetcher {
 			if ( '1' === trim( (string) wp_remote_retrieve_header( $response, 'tdm-reservation' ) ) ) {
 				return array( 'status' => 'tdm_reserved' );
 			}
-			$result = FullText::extract( $title, $url, $current, $body );
+			$result          = FullText::extract( $title, $url, $current, $body );
+			$result['image'] = FullText::image( $body, $current );
 			if ( 'paywall' === $result['status'] ) {
 				$result['teaser'] = FullText::teaser( $body );
 			}
