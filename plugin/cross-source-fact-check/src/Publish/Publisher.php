@@ -11,6 +11,7 @@ namespace Factchecker\Publish;
 
 use Factchecker\Check\Rating;
 use Factchecker\Data\Store;
+use Factchecker\Sources\SourcePostType;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -174,12 +175,14 @@ final class Publisher {
 				'time'      => $time ? wp_date( 'j.n.Y H:i', $time ) : '',
 			);
 		}
-		$claims = array();
+		$sources = self::sources( $articles, Store::event_articles( (int) $event->id ) );
+		$claims  = array();
 		foreach ( Store::claims_of( array( (int) $event->id ) )[ (int) $event->id ] ?? array() as $c ) {
 			$evidence = array();
 			foreach ( $c->evidence as $e ) {
 				$a          = $by_id[ (int) $e->article_id ] ?? null;
 				$evidence[] = array(
+					'source'    => $a ? self::source_key( $a ) : '?',
 					'publisher' => $a ? $a['publisher'] : '?',
 					'url'       => $a ? $a['url'] : '',
 					'stance'    => $e->stance,
@@ -220,6 +223,7 @@ final class Publisher {
 			'coverage'  => $coverage,
 			'conflicts' => $conflicts,
 			'articles'  => $articles,
+			'sources'   => $sources,
 			'ressort'   => (string) ( $details['ressort'] ?? '' ),
 			'tags'      => (array) ( $details['tags'] ?? array() ),
 		);
@@ -230,6 +234,51 @@ final class Publisher {
 			);
 		}
 		return $data;
+	}
+
+	/**
+	 * Key that ties an article to its source: the source post, else the publisher name.
+	 *
+	 * @param array<string,mixed> $article Article row.
+	 */
+	private static function source_key( array $article ): string {
+		return (int) $article['source_id'] ? 'source-' . (int) $article['source_id'] : 'publisher-' . $article['publisher'];
+	}
+
+	/**
+	 * Sources behind the event with their verifiable attributes, in the
+	 * order of their first report.
+	 *
+	 * @param array<int,array<string,string>> $articles Rendered articles, same order as the rows.
+	 * @param array<int,array<string,mixed>>  $rows     Article rows.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private static function sources( array $articles, array $rows ): array {
+		$sources = array();
+		foreach ( $rows as $i => $row ) {
+			$key = self::source_key( $row );
+			if ( isset( $sources[ $key ] ) ) {
+				++$sources[ $key ]['count'];
+				continue;
+			}
+			$id              = (int) $row['source_id'];
+			$genre           = $id ? (string) get_post_meta( $id, 'fc_genre', true ) : '';
+			$financing       = $id ? (string) get_post_meta( $id, 'fc_financing', true ) : '';
+			$sources[ $key ] = array(
+				'key'       => $key,
+				'publisher' => (string) $row['publisher'],
+				'owner'     => $id ? trim( (string) get_post_meta( $id, 'fc_owner', true ) ) : '',
+				'financing' => '' !== $financing ? ( SourcePostType::financing_options()[ $financing ] ?? $financing ) : '',
+				'genre'     => '' !== $genre ? ( SourcePostType::genre_options()[ $genre ] ?? $genre ) : '',
+				'country'   => $id ? (string) get_post_meta( $id, 'fc_country', true ) : '',
+				'secured'   => $id && SourcePostType::is_secured( $id ),
+				'time'      => (string) ( $articles[ $i ]['time'] ?? '' ),
+				'title'     => (string) $row['title'],
+				'url'       => (string) $row['url'],
+				'count'     => 1,
+			);
+		}
+		return array_values( $sources );
 	}
 
 	/**

@@ -1,7 +1,8 @@
 <?php
 /**
- * Post content for an event: summary, check status, statements with their
- * rating and verbatim evidence, coverage, conflicts and source list.
+ * Post content for an event, laid out as a check report: summary, result
+ * overview, evidence matrix (claim by source), quotes per claim to expand,
+ * coverage by verifiable source attributes and the disclaimer.
  *
  * @package Factchecker
  */
@@ -16,12 +17,20 @@ use Factchecker\Check\Rating;
 final class Renderer {
 
 	/**
+	 * Most sources shown as their own matrix column; the rest are summed up.
+	 */
+	public const MATRIX_COLUMNS = 6;
+
+	/**
 	 * Renders the post body.
 	 *
 	 * Data keys: summary, rating, status (new, checked, held), claims (text,
-	 * rating, flags, evidence: publisher, stance, quote, url), coverage
-	 * (media, secured, owners, countries, independent), conflicts (strings),
-	 * articles (publisher, title, url, time), previous (url, title).
+	 * rating, flags, evidence: publisher, stance, quote, url, source),
+	 * coverage (media, secured, owners, countries, independent), conflicts
+	 * (strings), articles (publisher, title, url, time), sources (key,
+	 * publisher, owner, financing, genre, country, secured, time, title, url,
+	 * count), previous (url, title). Without sources they are taken from the
+	 * articles.
 	 *
 	 * @param array<string,mixed> $data Event data.
 	 */
@@ -33,46 +42,17 @@ final class Renderer {
 		if ( '' !== (string) ( $data['summary'] ?? '' ) ) {
 			$out[] = self::paragraph( esc_html( $data['summary'] ) );
 		}
-		$out[] = self::paragraph( '<strong>' . esc_html( self::status_line( $data ) ) . '</strong>', 'fc-status fc-rating-' . sanitize_html_class( (string) ( $data['rating'] ?? 'none' ) ) );
-		foreach ( (array) ( $data['conflicts'] ?? array() ) as $conflict ) {
-			$out[] = self::paragraph( esc_html( $conflict ), 'fc-conflict' );
-		}
-		$claims = (array) ( $data['claims'] ?? array() );
+		$sources = self::sources( $data );
+		$claims  = (array) ( $data['claims'] ?? array() );
+		$html    = self::overview( $data, $claims );
+		$html   .= self::conflicts( (array) ( $data['conflicts'] ?? array() ) );
 		if ( $claims ) {
-			$out[] = self::heading( __( 'Claims and evidence', 'cross-source-fact-check' ) );
-			$items = array();
-			foreach ( $claims as $claim ) {
-				$item = '<strong>' . esc_html( Rating::label( (string) $claim['rating'] ) ) . ':</strong> ' . esc_html( $claim['text'] );
-				foreach ( (array) ( $claim['flags'] ?? array() ) as $flag ) {
-					$item .= ' <em>(' . esc_html( self::flag( $flag ) ) . ')</em>';
-				}
-				$quotes = array();
-				foreach ( (array) ( $claim['evidence'] ?? array() ) as $e ) {
-					$verb     = 'widerspricht' === $e['stance'] ? __( 'contradicts', 'cross-source-fact-check' ) : __( 'supports', 'cross-source-fact-check' );
-					$quotes[] = '<li>' . ( '' !== (string) ( $e['url'] ?? '' ) ? '<a href="' . esc_url( $e['url'] ) . '">' . esc_html( $e['publisher'] ) . '</a>' : esc_html( $e['publisher'] ) ) . ' ' . esc_html( $verb ) . ': ' . esc_html( sprintf( /* translators: %s: quoted text */ __( '"%s"', 'cross-source-fact-check' ), $e['quote'] ) ) . '</li>';
-				}
-				if ( $quotes ) {
-					$item .= '<ul>' . implode( '', $quotes ) . '</ul>';
-				}
-				$items[] = '<li>' . $item . '</li>';
-			}
-			$out[] = "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"fc-claims\">" . implode( '', $items ) . "</ol>\n<!-- /wp:list -->";
+			$html .= self::matrix( $claims, $sources );
+			$html .= self::evidence( $claims );
 		}
-		$coverage = self::coverage_line( (array) ( $data['coverage'] ?? array() ) );
-		if ( '' !== $coverage ) {
-			$out[] = self::heading( __( 'Coverage', 'cross-source-fact-check' ) );
-			$out[] = self::paragraph( esc_html( $coverage ) );
-		}
-		$articles = (array) ( $data['articles'] ?? array() );
-		if ( $articles ) {
-			$out[] = self::heading( __( 'Sources', 'cross-source-fact-check' ) );
-			$items = array();
-			foreach ( $articles as $a ) {
-				$items[] = '<li><a href="' . esc_url( $a['url'] ) . '" rel="nofollow noopener">' . esc_html( $a['title'] ) . '</a> – ' . esc_html( $a['publisher'] ) . ( '' !== (string) ( $a['time'] ?? '' ) ? ', ' . esc_html( $a['time'] ) : '' ) . '</li>';
-			}
-			$out[] = "<!-- wp:list -->\n<ul class=\"fc-sources\">" . implode( '', $items ) . "</ul>\n<!-- /wp:list -->";
-		}
-		$out[] = self::paragraph( '<small>' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</small>', 'fc-disclaimer' );
+		$html .= self::coverage( (array) ( $data['coverage'] ?? array() ), $sources );
+		$html .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
+		$out[] = "<!-- wp:html -->\n<div class=\"fc-report\">" . $html . "</div>\n<!-- /wp:html -->";
 		return implode( "\n\n", $out ) . "\n";
 	}
 
@@ -140,6 +120,342 @@ final class Renderer {
 	}
 
 	/**
+	 * Symbol shown next to a rating; the label is always written out too.
+	 *
+	 * @param string $rating Rating key.
+	 */
+	public static function symbol( string $rating ): string {
+		$symbols = array(
+			'multiple'      => '✓',
+			'official'      => '■',
+			'single'        => '◆',
+			'contradictory' => '✕',
+			'unverifiable'  => '○',
+			'held'          => '○',
+		);
+		return $symbols[ $rating ] ?? '○';
+	}
+
+	/**
+	 * Rating as a labelled badge.
+	 *
+	 * @param string $rating Rating key, empty while the check runs.
+	 * @param string $text   Text, the rating label by default.
+	 */
+	public static function badge( string $rating, string $text = '' ): string {
+		$key  = '' !== $rating ? $rating : 'pending';
+		$text = '' !== $text ? $text : ( '' !== $rating ? Rating::label( $rating ) : __( 'Check in progress', 'cross-source-fact-check' ) );
+		return '<span class="fc-badge fc-r-' . esc_attr( sanitize_html_class( $key ) ) . '"><span aria-hidden="true">' . esc_html( self::symbol( $rating ) ) . '</span> ' . esc_html( $text ) . '</span>';
+	}
+
+	/**
+	 * Sources of the event, from the data or derived from the articles.
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function sources( array $data ): array {
+		if ( ! empty( $data['sources'] ) ) {
+			return array_values( (array) $data['sources'] );
+		}
+		$sources = array();
+		foreach ( (array) ( $data['articles'] ?? array() ) as $a ) {
+			$key = (string) $a['publisher'];
+			if ( ! isset( $sources[ $key ] ) ) {
+				$sources[ $key ] = array(
+					'key'       => $key,
+					'publisher' => $key,
+					'title'     => (string) $a['title'],
+					'url'       => (string) $a['url'],
+					'time'      => (string) ( $a['time'] ?? '' ),
+					'count'     => 0,
+				);
+			}
+			++$sources[ $key ]['count'];
+		}
+		return array_values( $sources );
+	}
+
+	/**
+	 * Stance of a source towards a claim: supports, contradicts or none.
+	 *
+	 * @param array<string,mixed> $claim  Claim.
+	 * @param array<string,mixed> $source Source.
+	 */
+	public static function stance( array $claim, array $source ): string {
+		$stance = 'none';
+		foreach ( (array) ( $claim['evidence'] ?? array() ) as $e ) {
+			$key = (string) ( $e['source'] ?? $e['publisher'] );
+			if ( $key !== (string) $source['key'] ) {
+				continue;
+			}
+			if ( 'widerspricht' === $e['stance'] ) {
+				return 'contradicts';
+			}
+			if ( 'stuetzt' === $e['stance'] ) {
+				$stance = 'supports';
+			}
+		}
+		return $stance;
+	}
+
+	/**
+	 * Sources that get a matrix column: secured ones first, then those
+	 * with the most evidence, in their original order otherwise.
+	 *
+	 * @param array<int,array<string,mixed>> $claims  Claims.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 * @return array{0:array<int,array<string,mixed>>,1:array<int,array<string,mixed>>} Shown and remaining sources.
+	 */
+	public static function columns( array $claims, array $sources ): array {
+		$weight = array();
+		foreach ( $sources as $i => $source ) {
+			$hits = 0;
+			foreach ( $claims as $claim ) {
+				$hits += 'none' !== self::stance( $claim, $source ) ? 1 : 0;
+			}
+			$weight[ $i ] = array( empty( $source['secured'] ) ? 1 : 0, -$hits, $i );
+		}
+		uksort( $weight, static fn( $a, $b ): int => $weight[ $a ] <=> $weight[ $b ] );
+		$order = array();
+		foreach ( array_keys( $weight ) as $i ) {
+			$order[] = $sources[ $i ];
+		}
+		return array( array_slice( $order, 0, self::MATRIX_COLUMNS ), array_slice( $order, self::MATRIX_COLUMNS ) );
+	}
+
+	/**
+	 * Result overview: rating, claims by rating, outlets, secured sources and countries.
+	 *
+	 * @param array<string,mixed>            $data   Event data.
+	 * @param array<int,array<string,mixed>> $claims Claims.
+	 */
+	private static function overview( array $data, array $claims ): string {
+		$checked = 'checked' === ( $data['status'] ?? '' ) && '' !== (string) ( $data['rating'] ?? '' );
+		$rating  = $checked ? self::badge( (string) $data['rating'] ) : self::badge( 'held' === ( $data['status'] ?? '' ) ? 'held' : '', self::status_line( $data ) );
+		$items   = array( array( __( 'Overall rating', 'cross-source-fact-check' ), $rating ) );
+		if ( $claims ) {
+			$counts = array();
+			foreach ( $claims as $claim ) {
+				$counts[ (string) $claim['rating'] ] = ( $counts[ (string) $claim['rating'] ] ?? 0 ) + 1;
+			}
+			$parts = array();
+			foreach ( Rating::KEYS as $key ) {
+				if ( ! empty( $counts[ $key ] ) ) {
+					$parts[] = $counts[ $key ] . ' × ' . Rating::label( $key );
+				}
+			}
+			$items[] = array( __( 'Claims', 'cross-source-fact-check' ), implode( '<br>', array_map( 'esc_html', $parts ) ) );
+		}
+		$c = (array) ( $data['coverage'] ?? array() );
+		if ( ! empty( $c['media'] ) ) {
+			$media   = (int) $c['media'];
+			$indep   = (int) ( $c['independent'] ?? 0 );
+			$items[] = array( __( 'Outlets / independent texts', 'cross-source-fact-check' ), esc_html( $indep ? $media . ' / ' . $indep : (string) $media ) );
+			$items[] = array( __( 'Secured sources · countries', 'cross-source-fact-check' ), esc_html( (int) ( $c['secured'] ?? 0 ) . ( ! empty( $c['countries'] ) ? ' · ' . implode( ', ', (array) $c['countries'] ) : '' ) ) );
+		}
+		$html = '<dl class="fc-overview">';
+		foreach ( $items as $item ) {
+			$html .= '<div><dt>' . esc_html( $item[0] ) . '</dt><dd>' . $item[1] . '</dd></div>';
+		}
+		return $html . '</dl>';
+	}
+
+	/**
+	 * Conflicting accounts between the outlets.
+	 *
+	 * @param string[] $conflicts Conflict texts.
+	 */
+	private static function conflicts( array $conflicts ): string {
+		if ( ! $conflicts ) {
+			return '';
+		}
+		$html = '<div class="fc-conflicts"><strong>' . esc_html__( 'Reported differently', 'cross-source-fact-check' ) . '</strong><ul>';
+		foreach ( $conflicts as $conflict ) {
+			$html .= '<li>' . esc_html( $conflict ) . '</li>';
+		}
+		return $html . '</ul></div>';
+	}
+
+	/**
+	 * Evidence matrix: one row per claim, one column per source.
+	 *
+	 * @param array<int,array<string,mixed>> $claims  Claims.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 */
+	private static function matrix( array $claims, array $sources ): string {
+		list( $shown, $rest ) = self::columns( $claims, $sources );
+		$marks                = array(
+			'supports'    => array( '✓', __( 'supports', 'cross-source-fact-check' ) ),
+			'contradicts' => array( '✕', __( 'contradicts', 'cross-source-fact-check' ) ),
+			'none'        => array( '–', __( 'does not mention it', 'cross-source-fact-check' ) ),
+		);
+		$html                 = '<h2 class="fc-heading">' . esc_html__( 'Evidence matrix', 'cross-source-fact-check' ) . '</h2>';
+		$html                .= '<p class="fc-legend">' . esc_html__( 'Which source supports or contradicts which claim.', 'cross-source-fact-check' ) . ' ';
+		$legend               = array();
+		foreach ( $marks as $key => $mark ) {
+			$legend[] = '<span class="fc-m-' . $key . '" aria-hidden="true">' . $mark[0] . '</span> ' . esc_html( $mark[1] );
+		}
+		$html .= implode( ' · ', $legend ) . '</p>';
+		$html .= '<div class="fc-scroll" tabindex="0" role="region" aria-label="' . esc_attr__( 'Evidence matrix', 'cross-source-fact-check' ) . '"><table class="fc-matrix"><thead><tr><th scope="col">' . esc_html__( 'Claim', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $shown as $source ) {
+			$html .= '<th scope="col" class="fc-col-source">' . esc_html( $source['publisher'] ) . ( ! empty( $source['secured'] ) ? ' <span class="fc-secured">' . esc_html__( 'secured', 'cross-source-fact-check' ) . '</span>' : '' ) . '</th>';
+		}
+		if ( $rest ) {
+			/* translators: %d: number of further sources */
+			$html .= '<th scope="col" class="fc-col-source">' . esc_html( sprintf( _n( '+%d more', '+%d more', count( $rest ), 'cross-source-fact-check' ), count( $rest ) ) ) . '</th>';
+		}
+		$html .= '</tr></thead><tbody>';
+		foreach ( $claims as $n => $claim ) {
+			$text = '<span class="fc-num">' . ( $n + 1 ) . '</span> ' . esc_html( $claim['text'] );
+			foreach ( (array) ( $claim['flags'] ?? array() ) as $flag ) {
+				$text .= '<br><small class="fc-flag">' . esc_html( self::flag( $flag ) ) . '</small>';
+			}
+			$html .= '<tr><th scope="row">' . $text . '<br>' . self::badge( (string) $claim['rating'] ) . '</th>';
+			foreach ( $shown as $source ) {
+				$stance = self::stance( $claim, $source );
+				$html  .= '<td class="fc-cell fc-m-' . $stance . '"><span aria-hidden="true">' . $marks[ $stance ][0] . '</span><span class="fc-sr">' . esc_html( $marks[ $stance ][1] ) . '</span></td>';
+			}
+			if ( $rest ) {
+				$sum = array(
+					'supports'    => 0,
+					'contradicts' => 0,
+					'none'        => 0,
+				);
+				foreach ( $rest as $source ) {
+					++$sum[ self::stance( $claim, $source ) ];
+				}
+				$parts = array();
+				foreach ( $sum as $stance => $count ) {
+					if ( $count ) {
+						$parts[] = $count . ' <span class="fc-m-' . $stance . '" aria-hidden="true">' . $marks[ $stance ][0] . '</span><span class="fc-sr"> ' . esc_html( $marks[ $stance ][1] ) . '</span>';
+					}
+				}
+				$html .= '<td class="fc-cell fc-rest">' . implode( ' ', $parts ) . '</td>';
+			}
+			$html .= '</tr>';
+		}
+		return $html . '</tbody></table></div>';
+	}
+
+	/**
+	 * Verbatim quotes per claim, collapsed; claims with a contradiction start open.
+	 *
+	 * @param array<int,array<string,mixed>> $claims Claims.
+	 */
+	private static function evidence( array $claims ): string {
+		$html = '';
+		foreach ( $claims as $n => $claim ) {
+			$evidence = (array) ( $claim['evidence'] ?? array() );
+			if ( ! $evidence ) {
+				continue;
+			}
+			$open  = 'contradictory' === $claim['rating'] ? ' open' : '';
+			$items = '';
+			foreach ( $evidence as $e ) {
+				$contra = 'widerspricht' === $e['stance'];
+				$items .= '<li><span class="fc-m-' . ( $contra ? 'contradicts' : 'supports' ) . '" aria-hidden="true">' . ( $contra ? '✕' : '✓' ) . '</span> <strong>' . esc_html( $e['publisher'] ) . '</strong> <span class="fc-stance">' . esc_html( $contra ? __( 'contradicts', 'cross-source-fact-check' ) : __( 'supports', 'cross-source-fact-check' ) ) . '</span>: <q>' . esc_html( $e['quote'] ) . '</q>';
+				if ( '' !== (string) ( $e['url'] ?? '' ) ) {
+					$items .= ' <a href="' . esc_url( $e['url'] ) . '" rel="nofollow noopener">' . esc_html__( 'Article', 'cross-source-fact-check' ) . '</a>';
+				}
+				$items .= '</li>';
+			}
+			/* translators: 1: claim number, 2: number of quotes */
+			$html .= '<details class="fc-evidence"' . $open . '><summary>' . esc_html( sprintf( __( 'Evidence for claim %1$d (%2$d)', 'cross-source-fact-check' ), $n + 1, count( $evidence ) ) ) . '</summary><ul>' . $items . '</ul></details>';
+		}
+		return $html;
+	}
+
+	/**
+	 * Coverage: bars by type and country, then the table of sources.
+	 *
+	 * @param array<string,mixed>            $c       Coverage.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 */
+	private static function coverage( array $c, array $sources ): string {
+		if ( ! $sources ) {
+			return '';
+		}
+		$html  = '<h2 class="fc-heading">' . esc_html__( 'Coverage', 'cross-source-fact-check' ) . '</h2>';
+		$html .= '<p class="fc-legend">' . esc_html( self::coverage_line( $c ) ) . ( '' !== self::coverage_line( $c ) ? ' · ' : '' ) . esc_html__( 'Sources are described by verifiable attributes, not by political leaning.', 'cross-source-fact-check' ) . '</p>';
+		$bars  = '';
+		foreach ( array(
+			'genre'   => __( 'Type', 'cross-source-fact-check' ),
+			'country' => __( 'Country', 'cross-source-fact-check' ),
+		) as $field => $label ) {
+			$bars .= self::bar( $label, $sources, $field );
+		}
+		if ( '' !== $bars ) {
+			$html .= '<div class="fc-bars">' . $bars . '</div>';
+		}
+		$html .= '<div class="fc-scroll" tabindex="0" role="region" aria-label="' . esc_attr__( 'Who reports', 'cross-source-fact-check' ) . '"><table class="fc-sources"><thead><tr>';
+		foreach ( array( __( 'Outlet', 'cross-source-fact-check' ), __( 'Owner', 'cross-source-fact-check' ), __( 'Funding', 'cross-source-fact-check' ), __( 'Type', 'cross-source-fact-check' ), __( 'Country', 'cross-source-fact-check' ), __( 'First report', 'cross-source-fact-check' ) ) as $head ) {
+			$html .= '<th scope="col">' . esc_html( $head ) . '</th>';
+		}
+		$html  .= '</tr></thead><tbody>';
+		$owners = array();
+		foreach ( $sources as $s ) {
+			$owner = (string) ( $s['owner'] ?? '' );
+			if ( '' !== $owner ) {
+				$owners[ $owner ][] = (string) $s['publisher'];
+			}
+			$name = esc_html( $s['publisher'] ) . ( ! empty( $s['secured'] ) ? ' <span class="fc-secured">' . esc_html__( 'secured', 'cross-source-fact-check' ) . '</span>' : '' );
+			if ( '' !== (string) ( $s['url'] ?? '' ) ) {
+				$name .= '<br><a href="' . esc_url( $s['url'] ) . '" rel="nofollow noopener">' . esc_html( $s['title'] ) . '</a>';
+				if ( (int) ( $s['count'] ?? 1 ) > 1 ) {
+					/* translators: %d: number of further articles */
+					$name .= ' <small>' . esc_html( sprintf( _n( '+%d article', '+%d articles', (int) $s['count'] - 1, 'cross-source-fact-check' ), (int) $s['count'] - 1 ) ) . '</small>';
+				}
+			}
+			$html .= '<tr><th scope="row">' . $name . '</th>';
+			foreach ( array( 'owner', 'financing', 'genre', 'country', 'time' ) as $field ) {
+				$value = (string) ( $s[ $field ] ?? '' );
+				$html .= '<td' . ( 'time' === $field ? ' class="fc-nowrap"' : '' ) . '>' . ( '' !== $value ? esc_html( $value ) : '<span class="fc-muted">–</span>' ) . '</td>';
+			}
+			$html .= '</tr>';
+		}
+		$html .= '</tbody></table></div>';
+		foreach ( $owners as $owner => $names ) {
+			if ( count( $names ) > 1 ) {
+				/* translators: 1: outlets, 2: owner */
+				$html .= '<p class="fc-legend">' . esc_html( sprintf( __( '%1$s belong to the same owner (%2$s).', 'cross-source-fact-check' ), implode( ', ', $names ), $owner ) ) . '</p>';
+			}
+		}
+		return $html;
+	}
+
+	/**
+	 * Stacked bar with the share of sources per value of one attribute.
+	 * The bar is decoration; the legend below carries the numbers.
+	 *
+	 * @param string                         $label   Heading.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 * @param string                         $field   Attribute.
+	 */
+	private static function bar( string $label, array $sources, string $field ): string {
+		$counts = array();
+		foreach ( $sources as $s ) {
+			$value            = (string) ( $s[ $field ] ?? '' );
+			$value            = '' !== $value ? $value : __( 'unknown', 'cross-source-fact-check' );
+			$counts[ $value ] = ( $counts[ $value ] ?? 0 ) + 1;
+		}
+		if ( count( $counts ) < 1 || ( 1 === count( $counts ) && isset( $counts[ __( 'unknown', 'cross-source-fact-check' ) ] ) ) ) {
+			return '';
+		}
+		arsort( $counts );
+		$segments = '';
+		$legend   = array();
+		$i        = 0;
+		foreach ( $counts as $value => $count ) {
+			$seg       = 'fc-seg fc-seg-' . ( min( $i, 3 ) + 1 );
+			$segments .= '<span class="' . $seg . '" style="flex-grow:' . (int) $count . '"></span>';
+			$legend[]  = '<span class="fc-key"><span class="' . $seg . '" aria-hidden="true"></span>' . esc_html( $value . ' ' . $count ) . '</span>';
+			++$i;
+		}
+		return '<div class="fc-bar-group"><h3>' . esc_html( $label ) . '</h3><div class="fc-bar" aria-hidden="true">' . $segments . '</div><p class="fc-bar-legend">' . implode( ' ', $legend ) . '</p></div>';
+	}
+
+	/**
 	 * Paragraph block.
 	 *
 	 * @param string $html      Inner HTML (escaped).
@@ -149,14 +465,5 @@ final class Renderer {
 		$attr = '' === $css_class ? '' : ' {"className":"' . esc_attr( $css_class ) . '"}';
 		$cls  = '' === $css_class ? '' : ' class="' . esc_attr( $css_class ) . '"';
 		return "<!-- wp:paragraph{$attr} -->\n<p{$cls}>{$html}</p>\n<!-- /wp:paragraph -->";
-	}
-
-	/**
-	 * Heading block (h2).
-	 *
-	 * @param string $text Text.
-	 */
-	private static function heading( string $text ): string {
-		return "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( $text ) . "</h2>\n<!-- /wp:heading -->";
 	}
 }

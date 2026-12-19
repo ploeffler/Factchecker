@@ -1,0 +1,403 @@
+/*
+ * Cross-Source Fact Check: check report in posts and the event list.
+ * Theme-neutral: text and font come from the theme, lines and muted text
+ * are mixed from the current text colour. Every colour is a custom
+ * property, so a theme can override it, e.g.
+ *   .fc-report, .fc-events { --fc-supports: #0057b8; }
+ */
+.fc-report,
+.fc-events {
+	--fc-line: color-mix(in srgb, currentColor 18%, transparent);
+	--fc-line-strong: currentColor;
+	--fc-muted: color-mix(in srgb, currentColor 68%, transparent);
+	--fc-soft: color-mix(in srgb, currentColor 5%, transparent);
+	--fc-supports: #1d5bbf;
+	--fc-contradicts: #a83a12;
+	--fc-multiple: #1d5bbf;
+	--fc-multiple-bg: #e7effb;
+	--fc-official: #0a6b58;
+	--fc-official-bg: #e3f4ef;
+	--fc-single: #7a5200;
+	--fc-single-bg: #fbf0d6;
+	--fc-contradictory: #a83a12;
+	--fc-contradictory-bg: #fbe9e1;
+	--fc-neutral: #555a61;
+	--fc-neutral-bg: #eceef1;
+	--fc-seg-1: #173f86;
+	--fc-seg-2: #2f66c4;
+	--fc-seg-3: #7aa3e6;
+	--fc-seg-4: #c4d6f5;
+	--fc-on-dark: #ffffff;
+	--fc-on-light: #14213d;
+	--fc-radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not(.is-light-theme) .fc-report,
+	:root:not(.is-light-theme) .fc-events {
+		--fc-supports: #9cbff7;
+		--fc-contradicts: #f5a283;
+		--fc-multiple: #9cbff7;
+		--fc-multiple-bg: #1c2a42;
+		--fc-official: #7fd6bf;
+		--fc-official-bg: #173229;
+		--fc-single: #f0c66b;
+		--fc-single-bg: #352a12;
+		--fc-contradictory: #f5a283;
+		--fc-contradictory-bg: #3a2017;
+		--fc-neutral: #b7bbc2;
+		--fc-neutral-bg: #2a2d33;
+		--fc-seg-1: #c4d6f5;
+		--fc-seg-2: #7aa3e6;
+		--fc-seg-3: #3d6fc2;
+		--fc-seg-4: #223e6e;
+		--fc-on-dark: #0f1a2e;
+		--fc-on-light: #e6eefc;
+	}
+}
+
+/* Themes that switch to dark themselves (body class used by several core themes). */
+.is-dark-theme .fc-report,
+.is-dark-theme .fc-events {
+	--fc-supports: #9cbff7;
+	--fc-contradicts: #f5a283;
+	--fc-multiple: #9cbff7;
+	--fc-multiple-bg: #1c2a42;
+	--fc-official: #7fd6bf;
+	--fc-official-bg: #173229;
+	--fc-single: #f0c66b;
+	--fc-single-bg: #352a12;
+	--fc-contradictory: #f5a283;
+	--fc-contradictory-bg: #3a2017;
+	--fc-neutral: #b7bbc2;
+	--fc-neutral-bg: #2a2d33;
+	--fc-seg-1: #c4d6f5;
+	--fc-seg-2: #7aa3e6;
+	--fc-seg-3: #3d6fc2;
+	--fc-seg-4: #223e6e;
+	--fc-on-dark: #0f1a2e;
+	--fc-on-light: #e6eefc;
+}
+
+.fc-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.fc-muted,
+.fc-legend,
+.fc-disclaimer,
+.fc-bar-legend {
+	color: var(--fc-muted);
+}
+
+/* Rating badges */
+.fc-badge {
+	display: inline-block;
+	padding: 0.1em 0.55em;
+	border-radius: 4px;
+	font-size: 0.85em;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+	color: var(--fc-neutral);
+	background: var(--fc-neutral-bg);
+}
+.fc-r-multiple { color: var(--fc-multiple); background: var(--fc-multiple-bg); }
+.fc-r-official { color: var(--fc-official); background: var(--fc-official-bg); }
+.fc-r-single { color: var(--fc-single); background: var(--fc-single-bg); }
+.fc-r-contradictory { color: var(--fc-contradictory); background: var(--fc-contradictory-bg); }
+
+.fc-secured {
+	display: inline-block;
+	padding: 0 0.4em;
+	border-radius: 4px;
+	font-size: 0.75em;
+	font-weight: 600;
+	color: var(--fc-official);
+	background: var(--fc-official-bg);
+	white-space: nowrap;
+}
+
+.fc-m-supports { color: var(--fc-supports); }
+.fc-m-contradicts { color: var(--fc-contradicts); }
+.fc-m-none { color: var(--fc-muted); }
+
+/* Report */
+.fc-report {
+	margin-block: 1.5em;
+}
+.fc-report .fc-heading {
+	margin: 1.8em 0 0.2em;
+}
+.fc-report .fc-legend {
+	margin: 0 0 0.75em;
+	font-size: 0.875em;
+}
+
+.fc-overview {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	margin: 0 0 1.5em;
+	border-top: 1px solid var(--fc-line);
+	border-inline-start: 1px solid var(--fc-line);
+}
+.fc-overview > div {
+	padding: 0.8em 1em;
+	border-bottom: 1px solid var(--fc-line);
+	border-inline-end: 1px solid var(--fc-line);
+}
+.fc-overview dt {
+	font-size: 0.75em;
+	color: var(--fc-muted);
+}
+.fc-overview dd {
+	margin: 0.15em 0 0;
+	font-weight: 600;
+}
+.fc-overview .fc-badge {
+	white-space: normal;
+}
+
+.fc-conflicts {
+	margin: 0 0 1.5em;
+	padding: 0.8em 1em;
+	border-radius: var(--fc-radius);
+	color: var(--fc-contradictory);
+	background: var(--fc-contradictory-bg);
+	font-size: 0.925em;
+}
+.fc-conflicts ul {
+	margin: 0.3em 0 0;
+	padding-inline-start: 1.2em;
+}
+
+/* Tables */
+.fc-scroll {
+	overflow-x: auto;
+	margin: 0 0 1em;
+}
+.fc-scroll:focus-visible {
+	outline: 2px solid var(--fc-supports);
+	outline-offset: 2px;
+}
+.fc-report table,
+.fc-events table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	font-size: 0.9em;
+}
+.fc-report th,
+.fc-report td,
+.fc-events th,
+.fc-events td {
+	padding: 0.55em 0.6em;
+	border: 0;
+	border-bottom: 1px solid var(--fc-line);
+	text-align: start;
+	vertical-align: top;
+	background: none;
+}
+.fc-report thead th,
+.fc-events thead th {
+	font-size: 0.8em;
+	font-weight: 600;
+	color: var(--fc-muted);
+	border-bottom: 2px solid var(--fc-line-strong);
+	vertical-align: bottom;
+}
+.fc-report tbody th {
+	font-weight: 600;
+}
+.fc-matrix tbody th {
+	min-width: 13em;
+}
+.fc-matrix tbody th .fc-badge {
+	margin-top: 0.3em;
+}
+.fc-matrix .fc-col-source {
+	min-width: 4.5em;
+	max-width: 8em;
+	text-align: center;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+.fc-matrix .fc-cell {
+	font-weight: 700;
+	text-align: center;
+	vertical-align: middle;
+}
+.fc-matrix .fc-rest {
+	font-weight: 400;
+	white-space: nowrap;
+}
+.fc-num {
+	font-weight: 400;
+	color: var(--fc-muted);
+	font-variant-numeric: tabular-nums;
+}
+.fc-flag {
+	font-weight: 400;
+	color: var(--fc-contradictory);
+}
+
+/* Evidence */
+.fc-evidence {
+	margin: 0 0 0.5em;
+	padding: 0.2em 1em;
+	border-radius: var(--fc-radius);
+	background: var(--fc-soft);
+}
+.fc-evidence summary {
+	padding: 0.5em 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+.fc-evidence ul {
+	margin: 0 0 0.8em;
+	padding: 0;
+	list-style: none;
+	font-size: 0.925em;
+}
+.fc-evidence li {
+	margin: 0 0 0.45em;
+}
+.fc-evidence .fc-stance {
+	color: var(--fc-muted);
+}
+
+/* Coverage bars */
+.fc-bars {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1em 2em;
+	margin: 0 0 1em;
+}
+.fc-bar-group h3 {
+	margin: 0 0 0.3em;
+	font-size: 0.9em;
+}
+.fc-bar {
+	display: flex;
+	gap: 2px;
+	height: 0.9em;
+	border-radius: var(--fc-radius);
+	overflow: hidden;
+}
+.fc-seg {
+	flex-basis: 0;
+	min-width: 4px;
+}
+.fc-key {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	margin-inline-end: 0.9em;
+	white-space: nowrap;
+}
+.fc-key .fc-seg {
+	flex: none;
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	border-radius: 2px;
+}
+.fc-seg-1 { background: var(--fc-seg-1); color: var(--fc-on-dark); }
+.fc-seg-2 { background: var(--fc-seg-2); color: var(--fc-on-dark); }
+.fc-seg-3 { background: var(--fc-seg-3); color: var(--fc-on-light); }
+.fc-seg-4 { background: var(--fc-seg-4); color: var(--fc-on-light); }
+.fc-bar-legend {
+	margin: 0.3em 0 0;
+	font-size: 0.8em;
+}
+
+.fc-disclaimer {
+	margin: 1.5em 0 0;
+	padding-top: 0.8em;
+	border-top: 1px solid var(--fc-line);
+	font-size: 0.8em;
+}
+
+/* Event list (widget, block, shortcode) */
+.fc-events {
+	container-type: inline-size;
+	margin-block: 1em;
+}
+.fc-events-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 1em;
+	align-items: flex-end;
+	margin: 0 0 0.8em;
+	font-size: 0.875em;
+}
+.fc-events-filter label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+	color: var(--fc-muted);
+}
+.fc-events-filter select,
+.fc-events-filter button {
+	min-height: 2.5em;
+	font: inherit;
+}
+.fc-events-title a {
+	font-weight: 600;
+}
+.fc-report .fc-nowrap,
+.fc-events .fc-nowrap {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.fc-events .fc-empty {
+	color: var(--fc-muted);
+}
+.fc-events .fc-disclaimer {
+	margin-top: 0.8em;
+}
+
+/* Narrow places (sidebars, phones): every event becomes a small block. */
+@container (max-width: 34rem) {
+	.fc-events thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+	.fc-events tr {
+		display: block;
+		padding: 0.6em 0;
+		border-bottom: 1px solid var(--fc-line);
+	}
+	.fc-events td {
+		display: inline;
+		padding: 0;
+		border: 0;
+	}
+	.fc-events td:empty {
+		display: none;
+	}
+	.fc-events td.fc-events-title {
+		display: block;
+		margin-bottom: 0.2em;
+	}
+	.fc-events td:not(.fc-events-title):not(:last-child)::after {
+		content: " · ";
+		color: var(--fc-muted);
+	}
+	.fc-events td:not(.fc-events-title) {
+		font-size: 0.85em;
+		color: var(--fc-muted);
+	}
+}
