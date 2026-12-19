@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <ruleset name="Factchecker">
 	<description>WordPress Coding Standards für Factchecker</description>
-	<file>plugin/factchecker</file>
+	<file>plugin/cross-source-fact-check</file>
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>
 	<config name="minimum_wp_version" value="6.5"/>
@@ -14,7 +14,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="factchecker"/>
+				<element value="cross-source-fact-check"/>
 			</property>
 		</properties>
 	</rule>

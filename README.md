@@ -1,4 +1,6 @@
-# Factchecker
+# Cross-Source Fact Check
+
+Kurz „Factchecker“. Plugin-Slug `cross-source-fact-check`.
 
 WordPress-Plugin, das Nachrichten aus beliebig vielen RSS-Feeds und Quellseiten sammelt, zu Ereignissen gruppiert und jedes Ereignis quellenübergreifend mit KI prüft. Optional als fertiges Docker-Image mit vorinstalliertem WordPress.
 
@@ -67,7 +69,7 @@ Nach dem Gruppieren prüft das Plugin, ob ein Ereignis eine Eilmeldung ist (Rege
 
 Bremsen: neueste Meldung höchstens 60 Minuten alt, höchstens 6 Eilmeldungen am Tag, mindestens 15 Minuten Abstand, keine zweite zum selben Ereignis oder mit sehr ähnlicher Überschrift innerhalb von 24 Stunden. Alles ist einstellbar.
 
-Eine Eilmeldung erscheint sofort als Beitrag mit dem Hinweis „Prüfung läuft“ und der Kategorie „Eilmeldung“, die KI-Prüfung wird vorgezogen. Das Banner erscheint oben auf jeder Seite (abschaltbar) oder per Block „Eilmeldungen“ bzw. Shortcode `[factchecker_eilmeldung]`. Nach 24 Stunden endet die Kennzeichnung, der Beitrag bleibt. Für Telegram, Facebook und Co. nutzt du die Kategorie „Eilmeldung“ mit den üblichen WordPress-Mitteln (Social-Plugins, Kategorie-Feed, Newsletter). Andere Plugins können sich außerdem an die Aktion `factchecker_breaking` hängen.
+Eine Eilmeldung erscheint sofort als Beitrag mit dem Hinweis „Prüfung läuft“ und der Kategorie „Eilmeldung“, die KI-Prüfung wird vorgezogen. Das Banner erscheint oben auf jeder Seite (abschaltbar) oder per Block „Eilmeldungen“ bzw. Shortcode `[factchecker_breaking]`. Nach 24 Stunden endet die Kennzeichnung, der Beitrag bleibt. Für Telegram, Facebook und Co. nutzt du die Kategorie „Eilmeldung“ mit den üblichen WordPress-Mitteln (Social-Plugins, Kategorie-Feed, Newsletter). Andere Plugins können sich außerdem an die Aktion `factchecker_breaking` hängen.
 
 ## Auslöser für Läufe
 
@@ -77,7 +79,15 @@ Eine Eilmeldung erscheint sofort als Beitrag mit dem Hinweis „Prüfung läuft�
 
 ## Updates
 
-Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-Update-Dialog an, auch als automatisches Update. Eine Release entsteht durch einen Tag `vX.Y.Z`; der Workflow baut `factchecker.zip` und das Docker-Image `ghcr.io/ploeffler/factchecker`.
+Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-Update-Dialog an, auch als automatisches Update. Eine Release entsteht durch einen Tag `vX.Y.Z` (Version im Plugin-Kopf, in `FACTCHECKER_VERSION` und als `Stable tag` in `readme.txt` müssen passen). Der Workflow baut:
+
+- `cross-source-fact-check.zip` mit dem GitHub-Updater (für GitHub und Docker),
+- `cross-source-fact-check-wporg.zip` ohne Updater, zum Einreichen im WordPress.org-Plugin-Verzeichnis (dort kommen Updates von WordPress.org),
+- die Docker-Images `ghcr.io/ploeffler/factchecker` und `ghcr.io/ploeffler/factchecker-caddy`.
+
+## Sprachen
+
+Die Oberfläche ist auf Englisch geschrieben; die deutsche Übersetzung liegt in `plugin/cross-source-fact-check/languages`. Nach Textänderungen `composer i18n` ausführen (braucht WP-CLI) und neue Einträge in der `.po`-Datei übersetzen; ein Test prüft, dass jede Zeichenkette übersetzt ist und die Platzhalter stimmen. Gruppierung und KI-Aufträge sind noch auf deutschsprachige Nachrichten ausgelegt (Issues 13 und 14).
 
 ## Entwicklung
 

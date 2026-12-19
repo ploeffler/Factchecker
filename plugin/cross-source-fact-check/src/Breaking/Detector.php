@@ -1,0 +1,233 @@
+<?php
+/**
+ * Breaking-news rules, ported from PersonalNewsHost (scripts/short_updates.py).
+ * Judges events, not single reports: a marked headline or a breaking feed is
+ * enough on its own; severity, a change in a top office or an urgent event in
+ * the configured region need a second medium within the window.
+ *
+ * Pure PHP apart from translations, so it can be unit tested.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Breaking;
+
+use Factchecker\Grouping\Text;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Detects and selects breaking news.
+ */
+final class Detector {
+
+	public const MARKED = '/(*UCP)\b(eilmeldung|eil|breaking)\b|\+\+\+/iu';
+	// "Tote" only as a capitalised noun so "400 toten Schweinen" does not count as deaths.
+	public const DEATHS        = '/(*UCP)\bTote[nr]?\b|\bTodesopfer\b|\bgetötet\b|\bist tot\b|\btot aufgefunden\b|\btot gefunden\b|\btot in\b/u';
+	public const SERIOUS       = '/(*UCP)\b(explosion\w*|explodiert|anschlag|attentat|terror\w*|erdbeben|tsunami|evakuiert|evakuierung|geiselnahme|absturz|abgestürzt|stürzt ab|amoklauf|schüsse|erschossen|großbrand|einsturz|eingestürzt|killed|dead|earthquake|explosion|attack|shooting)\b/iu';
+	public const ANIMALS       = '/(*UCP)\b(schwein\w*|rind\w*|kühe|kuh|tier\w*|fisch\w*|vögel|vogel\w*|hühner|hund\w*|katze\w*|tauben?|wölfe?|wolf|bär\w*|hahn|pferd\w*)\b/iu';
+	public const TOP_OFFICE    = '/(*UCP)\b(kanzler\w*|präsident\w*|minister\w*|regierung\w*|ceo|chef\w*|papst|bürgermeister\w*|landeshauptm\w*|president|prime minister)\b/iu';
+	public const OFFICE_CHANGE = '/(*UCP)\b(rücktritt|tritt zurück|zurückgetreten|entlassen|abgesetzt|gestorben|verstorben|festgenommen|resigns|resigned|fired|dies|died)\b/iu';
+	public const URGENT        = '/(*UCP)\b(droht|drohung|warnt|warnung|alarm|notstand|neuwahl\w*|regierungskrise|koalitionsbruch|misstrauen\w*|ausweis\w*|vergeltung|unwetter\w*|hochwasser|überflutung\w*|lawine\w*|stromausfall|blackout|streik\w*|großeinsatz|vermisst\w*|festgenommen|razzia)\b/iu';
+
+	/**
+	 * Default region terms (Austria). A trailing * matches any ending.
+	 */
+	public const DEFAULT_REGION = "Österreich*\nAustria*\nWien*\nNÖ\nOÖ\nNiederösterreich*\nOberösterreich*\nSteiermark\nsteirisch*\nKärnten\nKärntner*\nTirol*\nSalzburg*\nVorarlberg*\nBurgenland*\nGraz*\nLinz*\nInnsbruck*\nKlagenfurt*\nVillach*\nSt. Pölten\nBregenz*\nEisenstadt*\nWels\nLeoben\nBundesheer\nNationalrat\nBundesregierung\nBundeskanzler*\nBundespräsident*\nÖBB\nAsfinag\nÖVP\nSPÖ\nFPÖ\nNeos";
+
+	/**
+	 * Reasons with labels.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function reasons(): array {
+		return array(
+			'marked'   => __( 'Marked', 'cross-source-fact-check' ),
+			'severe'   => __( 'Severity', 'cross-source-fact-check' ),
+			'office'   => __( 'Top office', 'cross-source-fact-check' ),
+			'regional' => __( 'Regional relevance', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Settings with defaults, clamped like in PersonalNewsHost.
+	 *
+	 * @param array<string,mixed> $raw Raw values.
+	 * @return array<string,mixed>
+	 */
+	public static function settings( array $raw ): array {
+		$s = $raw + array(
+			'enabled'           => true,
+			'freshness_minutes' => 60,
+			'window_minutes'    => 180,
+			'min_publishers'    => 2,
+			'max_per_day'       => 6,
+			'interval_minutes'  => 15,
+			'region'            => self::DEFAULT_REGION,
+			'breaking_sources'  => array(),
+		);
+		return array(
+			'enabled'           => (bool) $s['enabled'],
+			'freshness_minutes' => min( 120, max( 5, (int) $s['freshness_minutes'] ) ),
+			'window_minutes'    => min( 720, max( 30, (int) $s['window_minutes'] ) ),
+			'min_publishers'    => min( 5, max( 1, (int) $s['min_publishers'] ) ),
+			'max_per_day'       => min( 48, max( 0, (int) $s['max_per_day'] ) ),
+			'interval_minutes'  => min( 1440, max( 15, (int) $s['interval_minutes'] ) ),
+			'region'            => (string) $s['region'],
+			'breaking_sources'  => array_map( 'intval', (array) $s['breaking_sources'] ),
+		);
+	}
+
+	/**
+	 * Regular expression for the region terms, or '' when none are set.
+	 *
+	 * @param string $terms One term per line; a trailing * matches any ending.
+	 */
+	public static function region_pattern( string $terms ): string {
+		$parts = array();
+		foreach ( preg_split( '/\R/u', $terms ) as $term ) {
+			$term = trim( $term );
+			if ( '' === $term || '*' === $term ) {
+				continue;
+			}
+			$wild    = str_ends_with( $term, '*' );
+			$quoted  = preg_quote( rtrim( $term, '*' ), '/' );
+			$parts[] = $quoted . ( $wild ? '\w*' : '' );
+		}
+		return $parts ? '/(*UCP)(?<!\w)(' . implode( '|', $parts ) . ')(?!\w)/iu' : '';
+	}
+
+	/**
+	 * Whether a headline reports deaths or a disaster (not about animals).
+	 *
+	 * @param string $title Headline.
+	 */
+	public static function serious( string $title ): bool {
+		return ( preg_match( self::DEATHS, $title ) || preg_match( self::SERIOUS, $title ) ) && ! preg_match( self::ANIMALS, $title );
+	}
+
+	/**
+	 * Time of a report: publication time, but never after it was first seen.
+	 *
+	 * @param array<string,mixed> $article Article with published_at, first_seen_at.
+	 */
+	public static function time( array $article ): int {
+		$seen      = (int) ( $article['first_seen_at'] ?? 0 );
+		$published = (int) ( $article['published_at'] ?? 0 );
+		return $published > 0 && ( ! $seen || $published < $seen ) ? $published : $seen;
+	}
+
+	/**
+	 * Judges one event.
+	 *
+	 * @param array<int,array<string,mixed>> $articles Articles: title, text, publisher, source_id, published_at, first_seen_at.
+	 * @param array<string,mixed>            $settings Settings from settings().
+	 * @param int                            $now      Current time.
+	 * @return array{0:string,1:int} Reason key ('' if none) and number of media in the window.
+	 */
+	public static function assess( array $articles, array $settings, int $now ): array {
+		if ( ! $articles ) {
+			return array( '', 0 );
+		}
+		$window     = $settings['window_minutes'] * 60;
+		$times      = array_map( array( self::class, 'time' ), $articles );
+		$publishers = array();
+		$titles     = array();
+		foreach ( $articles as $i => $a ) {
+			if ( $times[ $i ] > $now - $window && $times[ $i ] <= $now ) {
+				$publishers[ (string) $a['publisher'] ] = true;
+			}
+			$titles[] = (string) $a['title'];
+		}
+		$count = count( $publishers );
+		if ( $now - max( $times ) > $settings['freshness_minutes'] * 60 ) {
+			return array( '', $count ); // No fresh report in this event.
+		}
+		foreach ( $articles as $a ) {
+			if ( preg_match( self::MARKED, (string) $a['title'] ) || in_array( (int) ( $a['source_id'] ?? 0 ), $settings['breaking_sources'], true ) ) {
+				return array( 'marked', $count );
+			}
+		}
+		if ( $now - min( $times ) > $window || $count < $settings['min_publishers'] ) {
+			return array( '', $count ); // Old story, or not yet confirmed by a second medium.
+		}
+		foreach ( $titles as $t ) {
+			if ( self::serious( $t ) ) {
+				return array( 'severe', $count );
+			}
+		}
+		foreach ( $titles as $t ) {
+			if ( preg_match( self::TOP_OFFICE, $t ) && preg_match( self::OFFICE_CHANGE, $t ) ) {
+				return array( 'office', $count );
+			}
+		}
+		$region = self::region_pattern( $settings['region'] );
+		if ( '' !== $region ) {
+			$context = '';
+			foreach ( $articles as $a ) {
+				$first    = Text::sentence_units( (string) ( $a['text'] ?? '' ) );
+				$context .= ' ' . $a['title'] . ' ' . ( $first[0] ?? '' );
+			}
+			if ( preg_match( $region, $context ) ) {
+				foreach ( $titles as $t ) {
+					if ( preg_match( self::URGENT, $t ) ) {
+						return array( 'regional', $count );
+					}
+				}
+			}
+		}
+		return array( '', $count );
+	}
+
+	/**
+	 * Picks at most one new breaking event, with the brakes: at most
+	 * max_per_day per local day, interval_minutes between two, no headline
+	 * similar to one of the last 24 hours. Marked events win, then the event
+	 * with more media, then the newest.
+	 *
+	 * @param array<int,array{id:int,headline:string,reason:string,count:int,newest:int}> $candidates Candidates.
+	 * @param array<int,array{headline:string,at:int}>                                     $recent     Breaking events of the last 24 hours.
+	 * @param int                                                                          $today      Breaking events already today (local day).
+	 * @param array<string,mixed>                                                          $settings   Settings.
+	 * @param int                                                                          $now        Current time.
+	 * @return array<string,mixed>|null The chosen candidate.
+	 */
+	public static function select( array $candidates, array $recent, int $today, array $settings, int $now ): ?array {
+		$last = 0;
+		foreach ( $recent as $r ) {
+			$last = max( $last, (int) $r['at'] );
+		}
+		if ( $today >= $settings['max_per_day'] || $now - $last < $settings['interval_minutes'] * 60 ) {
+			return null;
+		}
+		$best = null;
+		foreach ( $candidates as $c ) {
+			foreach ( $recent as $r ) {
+				if ( self::similarity( $c['headline'], $r['headline'] ) > .72 ) {
+					continue 2;
+				}
+			}
+			$key = array( 'marked' === $c['reason'] ? 1 : 0, (int) $c['count'], (int) $c['newest'] );
+			if ( null === $best || $key > $best[0] ) {
+				$best = array( $key, $c );
+			}
+		}
+		return $best ? $best[1] : null;
+	}
+
+	/**
+	 * Similarity of two headlines between 0 and 1 (case-insensitive).
+	 *
+	 * @param string $a Headline.
+	 * @param string $b Headline.
+	 */
+	public static function similarity( string $a, string $b ): float {
+		$a = mb_strtolower( $a );
+		$b = mb_strtolower( $b );
+		if ( '' === $a && '' === $b ) {
+			return 1.0;
+		}
+		similar_text( $a, $b, $percent );
+		return $percent / 100;
+	}
+}
