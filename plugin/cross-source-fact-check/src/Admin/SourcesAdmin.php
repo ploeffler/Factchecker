@@ -517,6 +517,7 @@ final class SourcesAdmin {
 		echo '</td></tr><tr><th><label for="fc_press_council">' . esc_html__( 'Press council', 'cross-source-fact-check' ) . '</label></th><td>';
 		self::select( 'fc_press_council', SourcePostType::press_council_options(), (string) $m( 'fc_press_council' ) );
 		echo '</td></tr><tr><th><label for="fc_fetch_interval">' . esc_html__( 'Fetch interval (minutes)', 'cross-source-fact-check' ) . '</label></th><td><input type="number" min="1" max="1440" id="fc_fetch_interval" name="fc_fetch_interval" value="' . esc_attr( (string) ( (int) $m( 'fc_fetch_interval' ) ?: 15 ) ) . '"></td></tr>';
+		echo '<tr><th><label for="fc_display_limit">' . esc_html__( 'Front page limit', 'cross-source-fact-check' ) . '</label></th><td><input type="number" min="0" max="100" id="fc_display_limit" name="fc_display_limit" value="' . esc_attr( (string) $m( 'fc_display_limit' ) ) . '" placeholder="' . esc_attr__( 'default', 'cross-source-fact-check' ) . '"><p class="description">' . esc_html__( 'At most this many recent posts of this source on the front page. Empty uses the setting of the Posts tab, 0 means no limit.', 'cross-source-fact-check' ) . '</p></td></tr>';
 		$paths = array( '' => __( '– automatic –', 'cross-source-fact-check' ) );
 		foreach ( \Factchecker\Publish\Categories::paths( \Factchecker\Publish\Categories::tree_with_fallback() ) as $path ) {
 			$paths[ $path ] = str_repeat( '– ', substr_count( $path, '>' ) ) . ( substr_count( $path, '>' ) ? trim( substr( $path, (int) strrpos( $path, '>' ) + 1 ) ) : $path );
@@ -704,6 +705,9 @@ final class SourcesAdmin {
 		$section = trim( preg_replace( '/\s*>\s*/u', ' > ', $value( 'fc_section' ) ) );
 		update_post_meta( $post_id, 'fc_section', in_array( $section, \Factchecker\Publish\Categories::paths( \Factchecker\Publish\Categories::tree_with_fallback() ), true ) ? $section : '' );
 		update_post_meta( $post_id, 'fc_fetch_interval', min( 1440, max( 1, (int) $value( 'fc_fetch_interval' ) ?: 15 ) ) );
+		$limit = trim( (string) $value( 'fc_display_limit' ) );
+		update_post_meta( $post_id, 'fc_display_limit', '' === $limit ? '' : (string) max( 0, min( 100, (int) $limit ) ) );
+		\Factchecker\Display\Limits::flush();
 		update_post_meta( $post_id, 'fc_active', '1' === $value( 'fc_active' ) );
 		update_post_meta( $post_id, 'fc_fulltext', '1' === $value( 'fc_fulltext' ) );
 		update_post_meta( $post_id, 'fc_no_image', '1' === $value( 'fc_no_image' ) );

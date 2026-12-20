@@ -73,6 +73,7 @@ final class SourcePostType {
 			'fc_language'         => array( 'string', 'de' ),
 			'fc_source_type'      => array( 'string', 'rss' ),
 			'fc_fetch_interval'   => array( 'integer', 15 ),
+			'fc_display_limit'    => array( 'string', '' ),
 			'fc_fulltext'         => array( 'boolean', false ),
 			'fc_active'           => array( 'boolean', true ),
 			'fc_breaking_feed'    => array( 'boolean', false ),

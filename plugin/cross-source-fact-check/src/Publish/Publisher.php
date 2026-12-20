@@ -456,6 +456,7 @@ final class Publisher {
 		wp_set_object_terms( $post_id, '' !== (string) $event->rating ? array( Categories::rating_term( (string) $event->rating ) ) : array(), Categories::RATING_TAX );
 		wp_set_object_terms( $post_id, (array) ( $data['coverage']['countries'] ?? array() ), Categories::REGION_TAX );
 		update_post_meta( $post_id, '_fc_event_id', $event_id );
+		\Factchecker\Display\Limits::tag_post( $post_id, $event_id );
 		update_post_meta( $post_id, '_fc_basis', $data['basis'] );
 		update_post_meta( $post_id, '_fc_summary', (string) $event->summary );
 		update_post_meta( $post_id, '_fc_content_hash', $hash );
