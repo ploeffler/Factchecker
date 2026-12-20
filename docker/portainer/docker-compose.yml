@@ -4,7 +4,7 @@
 # Pflicht: WP_ADMIN_PASSWORD und DB_PASSWORD. Alles andere hat Standardwerte.
 services:
   caddy:
-    image: ghcr.io/ploeffler/factchecker-caddy:${FACTCHECKER_TAG:-edge}
+    image: ghcr.io/ploeffler/factchecker-caddy:${FACTCHECKER_TAG:-latest}
     restart: unless-stopped
     depends_on: [wordpress]
     ports:
@@ -36,7 +36,7 @@ services:
       - db:/var/lib/mysql
 
   wordpress:
-    image: ghcr.io/ploeffler/factchecker:${FACTCHECKER_TAG:-edge}
+    image: ghcr.io/ploeffler/factchecker:${FACTCHECKER_TAG:-latest}
     restart: unless-stopped
     depends_on: [db, ollama]
     environment:
@@ -63,7 +63,7 @@ services:
       - wordpress:/var/www/html
 
   cron:
-    image: ghcr.io/ploeffler/factchecker:${FACTCHECKER_TAG:-edge}
+    image: ghcr.io/ploeffler/factchecker:${FACTCHECKER_TAG:-latest}
     restart: unless-stopped
     depends_on: [wordpress]
     environment:

@@ -37,7 +37,7 @@ Zertifikate liegen im Volume `caddy_data` und überstehen Neustarts. WordPress e
 
 ### Portainer
 
-Für Portainer gibt es [`docker/portainer/docker-compose.yml`](docker/portainer/docker-compose.yml). Sie braucht keinen Build und keine Dateien, alle Images kommen fertig aus der Registry. In Portainer unter Stacks › Add stack › Web editor den Inhalt einfügen und unter „Environment variables“ mindestens `WP_ADMIN_PASSWORD` und `DB_PASSWORD` eintragen. Alle anderen Variablen aus `.env.example` sind optional und haben dieselben Standardwerte. `FACTCHECKER_TAG` wählt die Image-Version: `edge` (Standard, jeder Stand von `main`), `latest` (letzte Release) oder eine feste Version wie `v1.0.0`.
+Für Portainer gibt es [`docker/portainer/docker-compose.yml`](docker/portainer/docker-compose.yml). Sie braucht keinen Build und keine Dateien, alle Images kommen fertig aus der Registry. In Portainer unter Stacks › Add stack › Web editor den Inhalt einfügen und unter „Environment variables“ mindestens `WP_ADMIN_PASSWORD` und `DB_PASSWORD` eintragen. Alle anderen Variablen aus `.env.example` sind optional und haben dieselben Standardwerte. `FACTCHECKER_TAG` wählt die Image-Version: `latest` (Standard, letzte Release mit zweistelliger Version) oder eine feste Version wie `v1.8`. Docker-Images gibt es nur für Releases mit zweistelliger Version (x.y, zum Beispiel 1.8 oder 2.0), nicht für Patch-Releases (x.y.z) und nicht für jeden Stand von `main`.
 
 ## Quellen und Gruppierung
 
@@ -110,7 +110,7 @@ Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-U
 
 - `cross-source-fact-check.zip` mit dem GitHub-Updater (für GitHub und Docker),
 - `cross-source-fact-check-wporg.zip` ohne Updater, zum Einreichen im WordPress.org-Plugin-Verzeichnis (dort kommen Updates von WordPress.org),
-- die Docker-Images `ghcr.io/ploeffler/factchecker` und `ghcr.io/ploeffler/factchecker-caddy`.
+- die Docker-Images `ghcr.io/ploeffler/factchecker` und `ghcr.io/ploeffler/factchecker-caddy`, nur bei Releases mit zweistelliger Version (x.y); Patch-Releases (x.y.z) bekommen keine neuen Images.
 
 ## Sprachen
 
