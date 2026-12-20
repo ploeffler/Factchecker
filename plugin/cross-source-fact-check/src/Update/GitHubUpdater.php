@@ -19,6 +19,10 @@ final class GitHubUpdater {
 	public const ASSET      = 'cross-source-fact-check.zip';
 	private const CACHE     = 'factchecker_latest_release';
 	private const CACHE_TTL = 6 * HOUR_IN_SECONDS;
+	private const ERROR_TTL = 5 * MINUTE_IN_SECONDS;
+	private const DEBOUNCE  = 'factchecker_update_check_last';
+	private const ACTION    = 'factchecker_check_update';
+	private const RESULT    = 'factchecker_update_result_';
 
 	/**
 	 * Registers the update hooks.
@@ -27,6 +31,10 @@ final class GitHubUpdater {
 		add_filter( 'pre_set_site_transient_update_plugins', array( self::class, 'inject_update' ) );
 		add_filter( 'plugins_api', array( self::class, 'plugin_info' ), 10, 3 );
 		add_action( 'upgrader_process_complete', array( self::class, 'clear_cache' ) );
+		add_filter( 'plugin_row_meta', array( self::class, 'row_meta' ), 10, 2 );
+		add_action( 'admin_post_' . self::ACTION, array( self::class, 'handle_check' ) );
+		add_action( 'admin_notices', array( self::class, 'render_notice' ) );
+		add_action( 'network_admin_notices', array( self::class, 'render_notice' ) );
 	}
 
 	/**
@@ -46,6 +54,18 @@ final class GitHubUpdater {
 		if ( is_array( $cached ) ) {
 			return $cached ? $cached : null;
 		}
+		$result = self::fetch();
+		// Failures are cached briefly (as an empty array) so an outage does not slow down every admin page.
+		set_site_transient( self::CACHE, $result['release'] ? $result['release'] : array(), $result['release'] || 'no_release' === $result['error'] ? self::CACHE_TTL : self::ERROR_TTL );
+		return $result['release'];
+	}
+
+	/**
+	 * Asks GitHub for the latest release and reports why it failed, if it did.
+	 *
+	 * @return array{release:?array<string,string>,error:string}
+	 */
+	private static function fetch(): array {
 		$response = wp_remote_get(
 			'https://api.github.com/repos/' . self::REPO . '/releases/latest',
 			array(
@@ -56,13 +76,146 @@ final class GitHubUpdater {
 				),
 			)
 		);
-		$release  = null;
-		if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
-			$release = self::parse_release( json_decode( wp_remote_retrieve_body( $response ), true ) );
+		if ( is_wp_error( $response ) ) {
+			return array(
+				'release' => null,
+				'error'   => 'unreachable',
+			);
 		}
-		// Cache failures too (as an empty array) so a GitHub outage does not slow down every admin page.
-		set_site_transient( self::CACHE, $release ? $release : array(), self::CACHE_TTL );
-		return $release;
+		return self::interpret(
+			(int) wp_remote_retrieve_response_code( $response ),
+			(string) wp_remote_retrieve_header( $response, 'x-ratelimit-remaining' ),
+			json_decode( (string) wp_remote_retrieve_body( $response ), true )
+		);
+	}
+
+	/**
+	 * Turns a GitHub answer into a release or an error code.
+	 *
+	 * @param int    $code      HTTP status.
+	 * @param string $remaining Value of X-RateLimit-Remaining ('' when absent).
+	 * @param mixed  $data      Decoded JSON.
+	 * @return array{release:?array<string,string>,error:string}
+	 */
+	public static function interpret( int $code, string $remaining, $data ): array {
+		if ( 429 === $code || ( 403 === $code && '0' === $remaining ) ) {
+			$error = 'rate_limit';
+		} elseif ( 404 === $code ) {
+			$error = 'no_release';
+		} elseif ( 200 !== $code ) {
+			$error = 'unreachable';
+		} else {
+			$release = self::parse_release( $data );
+			return array(
+				'release' => $release,
+				'error'   => $release ? '' : 'no_release',
+			);
+		}
+		return array(
+			'release' => null,
+			'error'   => $error,
+		);
+	}
+
+	/**
+	 * Checks GitHub right now, bypassing the caches.
+	 *
+	 * @return array{status:string,version?:string,error?:string}
+	 */
+	public static function check_now(): array {
+		$last = (int) get_site_transient( self::DEBOUNCE );
+		if ( $last && time() - $last < MINUTE_IN_SECONDS ) {
+			return array( 'status' => 'wait' );
+		}
+		set_site_transient( self::DEBOUNCE, time(), MINUTE_IN_SECONDS );
+		delete_site_transient( self::CACHE );
+		delete_site_transient( 'update_plugins' );
+		$result = self::fetch();
+		set_site_transient( self::CACHE, $result['release'] ? $result['release'] : array(), $result['release'] || 'no_release' === $result['error'] ? self::CACHE_TTL : self::ERROR_TTL );
+		if ( $result['error'] ) {
+			return array(
+				'status' => 'error',
+				'error'  => $result['error'],
+			);
+		}
+		if ( function_exists( 'wp_update_plugins' ) ) {
+			wp_update_plugins();
+		}
+		$version = $result['release']['version'];
+		return array(
+			'status'  => version_compare( $version, FACTCHECKER_VERSION, '>' ) ? 'available' : 'current',
+			'version' => $version,
+		);
+	}
+
+	/**
+	 * Adds "Check for updates" to the plugin row.
+	 *
+	 * @param array<int,string> $links Row meta links.
+	 * @param string            $file  Plugin basename.
+	 * @return array<int,string>
+	 */
+	public static function row_meta( $links, $file ) {
+		if ( self::basename() !== $file || ! current_user_can( 'update_plugins' ) ) {
+			return $links;
+		}
+		$links[] = '<a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ) . '">' . esc_html__( 'Check for updates', 'cross-source-fact-check' ) . '</a>';
+		return $links;
+	}
+
+	/**
+	 * Handles the click: checks, stores the result for this user and goes back to the plugin list.
+	 */
+	public static function handle_check(): void {
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'You are not allowed to update plugins.', 'cross-source-fact-check' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::ACTION );
+		set_site_transient( self::RESULT . get_current_user_id(), self::check_now(), 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( is_multisite() ? network_admin_url( 'plugins.php' ) : admin_url( 'plugins.php' ) );
+		exit;
+	}
+
+	/**
+	 * Shows the outcome of the last manual check once, on the plugin screen.
+	 */
+	public static function render_notice(): void {
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			return;
+		}
+		$key    = self::RESULT . get_current_user_id();
+		$result = get_site_transient( $key );
+		if ( ! is_array( $result ) || empty( $result['status'] ) ) {
+			return;
+		}
+		delete_site_transient( $key );
+		list( $class, $text ) = self::notice_text( $result );
+		echo '<div class="notice notice-' . esc_attr( $class ) . ' is-dismissible"><p>' . esc_html( $text ) . '</p></div>';
+	}
+
+	/**
+	 * Notice class and text for a check result.
+	 *
+	 * @param array<string,string> $result Result of check_now().
+	 * @return array{0:string,1:string}
+	 */
+	public static function notice_text( array $result ): array {
+		$version = (string) ( $result['version'] ?? '' );
+		switch ( $result['status'] ) {
+			case 'available':
+				/* translators: %s: version number. */
+				return array( 'warning', sprintf( __( 'Factchecker: version %s is available. You can update it in the plugin list.', 'cross-source-fact-check' ), $version ) );
+			case 'current':
+				/* translators: %s: version number. */
+				return array( 'success', sprintf( __( 'Factchecker is up to date (version %s).', 'cross-source-fact-check' ), $version ) );
+			case 'wait':
+				return array( 'info', __( 'Please wait a moment before checking again.', 'cross-source-fact-check' ) );
+		}
+		$messages = array(
+			'rate_limit' => __( 'GitHub rate limit reached, please try again later.', 'cross-source-fact-check' ),
+			'no_release' => __( 'No matching release found.', 'cross-source-fact-check' ),
+		);
+		return array( 'error', $messages[ $result['error'] ?? '' ] ?? __( 'GitHub cannot be reached.', 'cross-source-fact-check' ) );
 	}
 
 	/**
