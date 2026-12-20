@@ -77,7 +77,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 * Database: new column "title" for events (added automatically).
 
 = 1.5.0 =
-* Multilingual: every source has a language, and grouping and the rule-based pre-check use a language profile (German, English, French; other languages run with a neutral profile). Reports in different languages are not merged yet.
+* Multilingual: every source has a language, and grouping and the rule-based pre-check use a language profile (German, English, French; other languages run with a neutral profile). Reports in different languages are merged with the help of the AI (since 1.6).
 * New setting "Language of posts": summary, claims and section names are written in this language whatever language the sources use (default: the site language). Quotes stay in their original language.
 * AI instructions are now written in English with the target language as a parameter.
 * Anthropic: optional workspace ID for keys tied to a workspace.

@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Grouper {
 
+	public const CROSS_OPTION = 'factchecker_cross_language';
+
 	/**
 	 * Hooks the stage.
 	 */
@@ -38,7 +40,7 @@ final class Grouper {
 		$decisions = Store::decisions();
 		$judged    = self::judge( $articles, $decisions, $now );
 		$decisions = $judged['decisions'] + $decisions;
-		$groups    = ( new EventMatcher( $decisions ) )->grouping( $articles );
+		$groups    = ( new EventMatcher( $decisions, (bool) get_option( self::CROSS_OPTION, true ) ) )->grouping( $articles );
 		$events    = 0;
 		$touched   = array();
 		foreach ( $groups as $group ) {
@@ -74,7 +76,7 @@ final class Grouper {
 		if ( ! get_option( 'factchecker_pair_judge', true ) ) {
 			return $none;
 		}
-		$pairs = PairJudge::pending_pairs( $articles, $decisions, $now );
+		$pairs = PairJudge::pending_pairs( $articles, $decisions, $now, (bool) get_option( self::CROSS_OPTION, true ) );
 		if ( ! $pairs ) {
 			return $none;
 		}

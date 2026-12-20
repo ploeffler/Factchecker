@@ -24,6 +24,7 @@ final class PairJudge {
 		. 'Answer no if one report is a consequence, reaction, analysis, background story or another development on the same topic - for example a '
 		. 'resignation and a later summons before a committee, a resignation and the proposal of a successor, an incident and a later commemoration, an '
 		. 'event and a comment on it. When in doubt, no. '
+		. 'The reports may be written in different languages; compare what they say, not the wording. '
 		. 'Answer as a JSON object with the field "same": true for yes, false for no.';
 
 	public const SCHEMA = array(
@@ -40,10 +41,11 @@ final class PairJudge {
 	 * @param array<int,array<string,mixed>> $articles Articles with publisher.
 	 * @param array<string,mixed>            $decided  Existing decisions by pair key.
 	 * @param int                            $now      Current time.
+	 * @param bool                           $cross    Include pairs in different languages.
 	 * @return array<int,array{0:array<string,mixed>,1:array<string,mixed>}>
 	 */
-	public static function pending_pairs( array $articles, array $decided, int $now ): array {
-		$matcher = new EventMatcher();
+	public static function pending_pairs( array $articles, array $decided, int $now, bool $cross = true ): array {
+		$matcher = new EventMatcher( array(), $cross );
 		$recent  = array_values(
 			array_filter(
 				$articles,
@@ -76,7 +78,8 @@ final class PairJudge {
 	 */
 	public static function brief( array $article ): string {
 		$units = array_slice( Text::evidence_units( (string) $article['title'], (string) ( $article['text'] ?? '' ), (string) ( $article['language'] ?? 'de' ) ), 0, 2 );
-		return trim( $article['title'] . ' – ' . implode( ' ', $units ), ' –' );
+		$lang  = (string) ( $article['language'] ?? '' );
+		return trim( ( '' !== $lang ? '[' . $lang . '] ' : '' ) . $article['title'] . ' – ' . implode( ' ', $units ), ' –' );
 	}
 
 	/**
