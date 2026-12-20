@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -68,6 +68,12 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.5.0 =
+* Multilingual: every source has a language, and grouping and the rule-based pre-check use a language profile (German, English, French; other languages run with a neutral profile). Reports in different languages are not merged yet.
+* New setting "Language of posts": summary, claims and section names are written in this language whatever language the sources use (default: the site language). Quotes stay in their original language.
+* AI instructions are now written in English with the target language as a parameter.
+* Anthropic: optional workspace ID for keys tied to a workspace.
+
 = 1.4.0 =
 * Adjustable post length: short (summary only), medium or detailed (summary plus full text with a word target), globally and per language. The full text only uses statements from the sources and marks them with [Q1], [Q2].
 * Paywall sources: every article is graded as full text, teaser only or metadata only. The grade shows in the source list, in the AI check and in the post. `robots.txt` and TDM reservations are respected before a page is loaded; paywalls are never bypassed.
@@ -95,6 +101,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds language profiles and a target language for posts. Existing sources keep German as their language; set the language of English or French feeds in the source. No database changes.
 
 = 1.4.0 =
 Adds post length levels, paywall grades and featured images. AI images are only made with an OpenAI key and are limited per day (default 5; set 0 to turn off). Database table gets one new column automatically.
