@@ -129,6 +129,7 @@ final class Limits {
 		$lead = self::lead( Store::event_articles( $event_id ) );
 		update_post_meta( $post_id, '_fc_lead_source', $lead['source'] );
 		update_post_meta( $post_id, '_fc_multi', $lead['multi'] ? 1 : 0 );
+		SourceArchive::assign( $post_id, $lead['source'] );
 	}
 
 	/**
@@ -191,6 +192,32 @@ final class Limits {
 			$last  = $item['source'];
 		}
 		return $out;
+	}
+
+	/**
+	 * Applies limits to a list of posts (for lists in blocks and shortcodes).
+	 *
+	 * @param int[] $ids         Post ids, newest first.
+	 * @param int   $per_source  Maximum per source (0 = none).
+	 * @param int   $per_section Maximum per section (0 = none).
+	 * @param bool  $mix         Separate posts of one source.
+	 * @return int[]
+	 */
+	public static function limit_list( array $ids, int $per_source, int $per_section, bool $mix ): array {
+		$rows = array();
+		$now  = time();
+		foreach ( $ids as $id ) {
+			$path   = (string) get_post_meta( $id, '_fc_section_path', true );
+			$rows[] = array(
+				'id'      => (int) $id,
+				'source'  => (int) get_post_meta( $id, '_fc_lead_source', true ),
+				'section' => '' === $path ? '' : trim( explode( Categories::SEPARATOR, $path )[0] ),
+				'exempt'  => (bool) get_post_meta( $id, '_fc_multi', true ) || (int) get_post_meta( $id, '_fc_breaking_until', true ) > $now,
+			);
+		}
+		$hidden = self::hidden( $rows, static fn( int $source_id ): int => $source_id > 0 ? $per_source : 0, $per_section );
+		$rows   = array_values( array_filter( $rows, static fn( array $r ): bool => ! in_array( $r['id'], $hidden, true ) ) );
+		return $mix ? self::mix( $rows ) : array_column( $rows, 'id' );
 	}
 
 	/**

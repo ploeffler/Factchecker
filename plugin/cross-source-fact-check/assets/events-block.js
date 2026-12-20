@@ -16,6 +16,9 @@
 			tag: { type: 'string', default: '' },
 			days: { type: 'number', default: 0 },
 			focus: { type: 'string', default: '' },
+			per_source: { type: 'number', default: 0 },
+			per_ressort: { type: 'number', default: 0 },
+			mix: { type: 'boolean', default: false },
 		},
 		edit: function ( props ) {
 			return el(
@@ -74,6 +77,29 @@
 									props.setAttributes( o );
 								},
 							} );
+						} ),
+						el( components.TextControl, {
+							type: 'number',
+							label: __( 'At most per source (0 = no limit)', 'cross-source-fact-check' ),
+							value: props.attributes.per_source,
+							onChange: function ( value ) {
+								props.setAttributes( { per_source: parseInt( value, 10 ) || 0 } );
+							},
+						} ),
+						el( components.TextControl, {
+							type: 'number',
+							label: __( 'At most per section (0 = no limit)', 'cross-source-fact-check' ),
+							value: props.attributes.per_ressort,
+							onChange: function ( value ) {
+								props.setAttributes( { per_ressort: parseInt( value, 10 ) || 0 } );
+							},
+						} ),
+						el( components.ToggleControl, {
+							label: __( 'Mix sources', 'cross-source-fact-check' ),
+							checked: props.attributes.mix,
+							onChange: function ( value ) {
+								props.setAttributes( { mix: value } );
+							},
 						} ),
 						el( components.TextControl, {
 							type: 'number',
