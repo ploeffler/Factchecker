@@ -3,7 +3,8 @@
  * archives. Only posts of events (class "fc-event-post") are touched. Switch it
  * off under Settings > Posts if your theme does it better; the rules are
  * written for the Blocksy card grid and common block themes:
- *   - titles are limited to three lines and keep the room of three lines, so
+ *   - titles are limited to four lines (only the display is shortened, the stored
+ *     title is never cut) and keep the room of four lines, so
  *     image, credit and excerpt start at the same height in every card,
  *   - the credit under the image stays small and on one line,
  *   - the excerpt is limited to four lines.
@@ -13,13 +14,13 @@
 .fc-event-post .card-title {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 3;
-	line-clamp: 3;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
 	overflow: hidden;
 	line-height: 1.25;
-	min-height: 3.75em;
-	overflow-wrap: anywhere;
-	hyphens: auto;
+	min-height: 5em;
+	overflow-wrap: break-word;
+	hyphens: manual;
 }
 
 .fc-event-post .entry-excerpt,

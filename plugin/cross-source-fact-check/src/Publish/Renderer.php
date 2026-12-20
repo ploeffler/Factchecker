@@ -1,6 +1,6 @@
 <?php
 /**
- * Post content for an event, laid out as a check report: summary, result
+ * Post content for an event, laid out as a check report: lead (long headline), result
  * overview, evidence matrix (claim by source), quotes per claim to expand,
  * coverage by verifiable source attributes and the disclaimer.
  *
@@ -45,7 +45,10 @@ final class Renderer {
 		if ( '' !== $notice ) {
 			$out[] = self::paragraph( '<strong>' . esc_html( $notice ) . '.</strong> ' . esc_html__( 'The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation.', 'cross-source-fact-check' ), 'fc-basis-note' );
 		}
-		if ( '' !== (string) ( $data['summary'] ?? '' ) ) {
+		if ( '' !== (string) ( $data['headline_long'] ?? '' ) ) {
+			// The long headline is the lead; the summary is not repeated as a second, nearly identical paragraph.
+			$out[] = self::paragraph( esc_html( $data['headline_long'] ), 'fc-lead' );
+		} elseif ( '' !== (string) ( $data['summary'] ?? '' ) ) {
 			$out[] = self::paragraph( esc_html( $data['summary'] ) );
 		}
 		$out     = array_merge( $out, self::body( (string) ( $data['body'] ?? '' ) ) );

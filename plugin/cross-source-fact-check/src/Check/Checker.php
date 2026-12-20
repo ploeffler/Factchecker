@@ -58,7 +58,8 @@ final class Checker {
 		. 'that source, copied character by character in the source\'s original language and never translated, at most one sentence. '
 		. 'Invent nothing and add no outside knowledge. For sources marked "teaser only" or "metadata only" you may only support what is '
 		. 'literally there; what is missing is not contradicted but not_mentioned. The sources may be in different languages; compare their content regardless of language. '
-		. 'Also give the event a short, neutral headline of at most 70 characters (field "title"), naming first what happened (the event and its victims) and only then its consequences, and summarize it in at most two factual sentences. Assign it to exactly one of the given sections '
+		. 'Also give the event a short, neutral headline (field "title"): a complete phrase naming first what happened (the event and its victims) and only then its consequences; it is never cut off, so keep it short by choosing fewer words, not by dropping the end. '
+		. 'Also give a longer headline (field "headline_long") of one complete, neutral sentence that says what happened, to whom, where and what followed; it opens the article and must not simply repeat the short title. Summarize the event in at most two factual sentences (field "summary"). Assign it to exactly one of the given sections '
 		. 'and name up to eight keywords (people, places, organisations) as they appear in the reports. '
 		. 'Use plain text in all fields, without Markdown. Answer only as JSON following the schema.';
 
@@ -81,12 +82,16 @@ final class Checker {
 	 * Instructions including the language of the answer.
 	 *
 	 * @param string $language English name of the target language, e.g. "German"; empty for the language of the reports.
+	 * @param int    $title_max Target length of the short title in characters; 0 takes the setting.
 	 */
-	public static function system( string $language = '' ): string {
-		$target = '' !== $language
-			? ' Write the headline (title), summary, claims and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
-			: ' Write the headline (title), summary, claims and full text in the language of the reports.';
-		return self::SYSTEM . self::IMAGE_INSTRUCTION . $target;
+	public static function system( string $language = '', int $title_max = 0 ): string {
+		$title_max = $title_max > 0 ? $title_max : \Factchecker\Publish\Publisher::title_max();
+		$target    = '' !== $language
+			? ' Write the headlines (title, headline_long), summary, claims and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
+			: ' Write the headlines (title, headline_long), summary, claims and full text in the language of the reports.';
+		/* The target length of the short title is a setting; the model keeps to it better when told the number. */
+		$length = ' Keep the short headline ("title") within ' . (int) $title_max . ' characters.';
+		return self::SYSTEM . $length . self::IMAGE_INSTRUCTION . $target;
 	}
 
 	/**
@@ -104,7 +109,7 @@ final class Checker {
 		$extra['place']       = array( 'type' => 'string' );
 		$extra['image_scene'] = array( 'type' => 'string' );
 		$extra['image_ok']    = array( 'type' => 'boolean' );
-		$required             = array( 'title', 'summary', 'claims', 'place', 'image_scene', 'image_ok' );
+		$required             = array( 'title', 'headline_long', 'summary', 'claims', 'place', 'image_scene', 'image_ok' );
 		if ( $body ) {
 			$required[] = 'body';
 		}
@@ -127,9 +132,10 @@ final class Checker {
 			'additionalProperties' => false,
 			'required'             => $required,
 			'properties'           => $extra + array(
-				'title'   => array( 'type' => 'string' ),
-				'summary' => array( 'type' => 'string' ),
-				'claims'  => array(
+				'title'         => array( 'type' => 'string' ),
+				'headline_long' => array( 'type' => 'string' ),
+				'summary'       => array( 'type' => 'string' ),
+				'claims'        => array(
 					'type'  => 'array',
 					'items' => array(
 						'type'                 => 'object',
@@ -263,17 +269,18 @@ final class Checker {
 		}
 		$subsection = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['subsection'] ?? '' ) ) ) ), 0, 40 );
 		return array(
-			'place'       => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['place'] ?? '' ) ) ) ), 0, 120 ),
-			'image_scene' => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 ),
-			'image_ok'    => ! empty( $answer['image_ok'] ),
-			'subsection'  => $subsection,
-			'title'       => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
-			'summary'     => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
-			'body'        => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
-			'claims'      => array_slice( $claims, 0, 8 ),
-			'failed'      => $failed,
-			'ressort'     => in_array( $ressort, $ressorts, true ) ? $ressort : '',
-			'tags'        => array_slice( array_values( $tags ), 0, 8 ),
+			'place'         => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['place'] ?? '' ) ) ) ), 0, 120 ),
+			'image_scene'   => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 ),
+			'image_ok'      => ! empty( $answer['image_ok'] ),
+			'subsection'    => $subsection,
+			'title'         => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
+			'headline_long' => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['headline_long'] ?? '' ) ) ) ), 0, 400 ),
+			'summary'       => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
+			'body'          => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
+			'claims'        => array_slice( $claims, 0, 8 ),
+			'failed'        => $failed,
+			'ressort'       => in_array( $ressort, $ressorts, true ) ? $ressort : '',
+			'tags'          => array_slice( array_values( $tags ), 0, 8 ),
 		);
 	}
 
@@ -383,19 +390,20 @@ final class Checker {
 			);
 		}
 		$base = ( $tools ? array( 'tools' => self::tools_report( $tools, $sources ) ) : array() ) + array(
-			'title'       => $result['title'],
-			'summary'     => $result['summary'],
-			'body'        => $result['body'],
-			'conflicts'   => $conflicts,
-			'clusters'    => $clusters,
-			'rounds'      => $rounds,
-			'failed'      => $result['failed'],
-			'ressort'     => $result['ressort'],
-			'place'       => $result['place'],
-			'image_scene' => $result['image_scene'],
-			'image_ok'    => $result['image_ok'],
-			'subsection'  => $result['subsection'],
-			'tags'        => $result['tags'],
+			'title'         => $result['title'],
+			'headline_long' => $result['headline_long'],
+			'summary'       => $result['summary'],
+			'body'          => $result['body'],
+			'conflicts'     => $conflicts,
+			'clusters'      => $clusters,
+			'rounds'        => $rounds,
+			'failed'        => $result['failed'],
+			'ressort'       => $result['ressort'],
+			'place'         => $result['place'],
+			'image_scene'   => $result['image_scene'],
+			'image_ok'      => $result['image_ok'],
+			'subsection'    => $result['subsection'],
+			'tags'          => $result['tags'],
 		);
 		if ( $result['failed'] || ! $result['claims'] ) {
 			return $base + array(

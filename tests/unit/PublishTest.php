@@ -189,24 +189,46 @@ final class PublishTest extends TestCase {
 		$this->assertSame( $fixed, Renderer::repair_headings( $fixed ), 'idempotent' );
 	}
 
-	public function test_long_titles_are_shortened_where_it_reads_well(): void {
-		$short = 'Australien meldet Cyberangriff auf Ministerium';
-		$this->assertSame( $short, Publisher::shorten( $short, 70 ) );
-		$long = 'Waterford: Weitere Festnahme nach tödlichem Brandanschlag auf eine Familie mit drei Kindern in der Nacht';
-		$cut  = Publisher::shorten( $long, 70 );
-		$this->assertLessThanOrEqual( 70, mb_strlen( $cut ) );
-		$this->assertSame( 'Waterford: Weitere Festnahme nach tödlichem Brandanschlag…', $cut );
+	public function test_titles_are_never_cut_and_have_no_ellipsis(): void {
+		$long = 'Waterford: Weitere Festnahme nach tödlichem Brandanschlag auf eine Familie mit drei Kindern in der Nacht zum Sonntag';
+		$this->assertSame( $long, Publisher::title( $long ), 'a long headline stays whole' );
+		$source = str_repeat( 'Eine sehr lange Quellenüberschrift ohne Satzzeichen ', 8 );
+		$this->assertSame( trim( $source ), Publisher::title( $source ), 'the source headline of a breaking post is not shortened' );
+		$this->assertStringNotContainsString( '…', Publisher::title( $long ) );
 	}
 
-	public function test_title_without_a_good_break_is_cut_at_a_word(): void {
-		$cut = Publisher::shorten( 'Eine sehr lange Überschrift ohne jedes Satzzeichen die einfach nicht enden will und noch weiter geht', 50 );
-		$this->assertLessThanOrEqual( 50, mb_strlen( $cut ) );
-		$this->assertStringEndsWith( '…', $cut );
-		$this->assertStringNotContainsString( '  ', $cut );
-		$this->assertSame( 'Zwei Tote bei ICE-Unfall nahe Potsdam', Publisher::shorten( 'Zwei Tote bei ICE-Unfall nahe Potsdam, Bahn rechnet mit tagelangen Reparaturen', 50 ) );
+	public function test_title_length_setting_defaults_to_ninety_and_is_limited(): void {
+		$this->assertSame( 90, Publisher::title_max() );
+		$this->assertArrayHasKey( Publisher::TITLE_MAX_OPTION, \Factchecker\Admin\SettingsPage::numbers() );
 	}
 
-	public function test_excerpt_comes_from_the_summary_or_the_first_report(): void {
+	public function test_long_headline_is_the_lead_once_without_a_repeated_summary(): void {
+		$data = array(
+			'headline_long' => 'In Waterford ist nach einem Brandanschlag eine weitere Person festgenommen worden.',
+			'summary'       => 'In Waterford wurde nach dem Brandanschlag eine weitere Person festgenommen. Die Polizei ermittelt.',
+			'claims'        => array(),
+		);
+		$html = Renderer::render( $data );
+		$this->assertSame( 1, substr_count( $html, 'In Waterford ist nach einem Brandanschlag' ) );
+		$this->assertStringContainsString( 'class="fc-lead"', $html );
+		$this->assertStringNotContainsString( 'Die Polizei ermittelt', $html, 'the summary is not a second paragraph' );
+	}
+
+	public function test_without_long_headline_the_summary_is_still_the_first_paragraph(): void {
+		$html = Renderer::render( array( 'summary' => 'Eine Zusammenfassung.', 'claims' => array() ) );
+		$this->assertStringContainsString( '<p>Eine Zusammenfassung.</p>', $html );
+		$this->assertStringNotContainsString( 'fc-lead', $html );
+	}
+
+	public function test_checker_returns_the_long_headline_and_asks_for_it(): void {
+		$source = array( 'id' => 'a', 'title' => 'Brand', 'text' => 'Text.', 'publisher' => 'a.at' );
+		$answer = array( 'title' => 'Brand in Graz', 'headline_long' => '<b>In Graz</b> brannte eine Halle.', 'summary' => 'x', 'claims' => array() );
+		$this->assertSame( 'In Graz brannte eine Halle.', Checker::verify( $answer, array( $source ) )['headline_long'] );
+		$this->assertContains( 'headline_long', Checker::schema()['required'] );
+		$this->assertArrayHasKey( 'headline_long', Checker::schema()['properties'] );
+	}
+
+	public function test_excerpt_comes_from_the_long_headline_the_summary_or_the_first_report(): void {
 		$this->assertSame( 'Zusammenfassung.', Publisher::excerpt( 'Zusammenfassung.', 'Lead.', 'full' ) );
 		$this->assertSame( 'Lead der ersten Meldung.', Publisher::excerpt( '', 'Lead der ersten Meldung.', 'full' ) );
 		$this->assertSame( 'Only teasers evaluated. Lead.', Publisher::excerpt( '', 'Lead.', 'teaser' ) );
@@ -217,7 +239,9 @@ final class PublishTest extends TestCase {
 	}
 
 	public function test_prompt_asks_for_short_titles_and_cards_are_short(): void {
-		$this->assertStringContainsString( 'at most 70 characters', \Factchecker\Check\Checker::SYSTEM );
+		$this->assertStringContainsString( 'never cut off', \Factchecker\Check\Checker::SYSTEM );
+		$this->assertStringContainsString( 'headline_long', \Factchecker\Check\Checker::SYSTEM );
+		$this->assertStringContainsString( 'within 70 characters', \Factchecker\Check\Checker::system( '', 70 ) );
 		$this->assertSame( 'AI image', \Factchecker\Publish\Images::caption_short( 'ai', '' ) );
 		$this->assertSame( '', \Factchecker\Publish\Images::caption_short( 'default', '' ) );
 	}

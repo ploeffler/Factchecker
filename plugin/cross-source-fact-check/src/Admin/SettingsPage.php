@@ -62,6 +62,7 @@ final class SettingsPage {
 			'factchecker_retention_days'            => array( 14, 1, 365, __( 'Delete reports without a post after this many days', 'cross-source-fact-check' ) ),
 			Images::DEFAULT_OPTION                  => array( 0, 0, 999999999, __( 'Default featured image (media ID, 0 = none)', 'cross-source-fact-check' ) ),
 			Sections::PER_DAY_OPTION                => array( 5, 0, 50, __( 'At most this many new sub-sections per day', 'cross-source-fact-check' ) ),
+			Publisher::TITLE_MAX_OPTION             => array( 90, 40, 160, __( 'Title length (characters the AI aims for)', 'cross-source-fact-check' ) ),
 			Publisher::THRESHOLD_OPTION             => array( 2, 1, 10, __( 'Post from this many outlets (officially confirmed events always)', 'cross-source-fact-check' ) ),
 			'factchecker_fulltext_priority_per_run' => array( 12, 0, 100, __( 'Load at most this many pages of events with several outlets first', 'cross-source-fact-check' ) ),
 			Independence::OPTION_SHINGLE            => array( 50, 20, 100, __( 'Same origin: identical text at least (percent)', 'cross-source-fact-check' ) ),
@@ -82,7 +83,7 @@ final class SettingsPage {
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
 			Grouper::CROSS_OPTION          => array( true, __( 'Merge reports in different languages about the same event', 'cross-source-fact-check' ) ),
 			Sections::BACKFILL_OPTION      => array( true, __( 'Assign sub-sections to existing posts in the background', 'cross-source-fact-check' ) ),
-			Frontend::CARDS_OPTION         => array( true, __( 'Tidy event cards on the home page and in archives (titles on three lines, credit on one line)', 'cross-source-fact-check' ) ),
+			Frontend::CARDS_OPTION         => array( true, __( 'Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)', 'cross-source-fact-check' ) ),
 			Independence::OPTION_DEBUG     => array( false, __( 'Show the similarity values of the reports in the events list (diagnostic, administrators only)', 'cross-source-fact-check' ) ),
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 		);
@@ -306,6 +307,7 @@ final class SettingsPage {
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
 			Sections::PER_DAY_OPTION           => array( __( 'When the limit is reached, further posts go into the section only. 0 creates no new sub-sections.', 'cross-source-fact-check' ), __( 'per day', 'cross-source-fact-check' ), true ),
 			Sections::BACKFILL_OPTION          => array( __( 'A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched.', 'cross-source-fact-check' ), '', true ),
+			Publisher::TITLE_MAX_OPTION        => array( __( 'Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post.', 'cross-source-fact-check' ), __( 'characters', 'cross-source-fact-check' ), false ),
 			Publisher::THRESHOLD_OPTION        => array( __( 'Events with fewer outlets wait until more report; officially confirmed events are always posted.', 'cross-source-fact-check' ), __( 'outlets', 'cross-source-fact-check' ), false ),
 			'factchecker_trigger_on_visit'     => array( __( 'Without a system cron this keeps the plugin running. With an external cron you can switch it off.', 'cross-source-fact-check' ), '', false ),
 			Grouper::CROSS_OPTION              => array( __( 'Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls.', 'cross-source-fact-check' ), '', false ),
@@ -338,6 +340,7 @@ final class SettingsPage {
 			Sections::BACKFILL_OPTION          => 'sections',
 			Categories::DEPTH_OPTION           => 'sections',
 			Publisher::THRESHOLD_OPTION        => 'posts',
+			Publisher::TITLE_MAX_OPTION        => 'posts',
 			ClaimReview::OPTION                => 'posts',
 		);
 		return $map[ $option ] ?? 'posts';
@@ -529,6 +532,7 @@ final class SettingsPage {
 		self::part_start( false );
 		self::radio_row( __( 'Publishing', 'cross-source-fact-check' ), Publisher::MODE_OPTION, Publisher::modes(), Publisher::mode() );
 		self::number_row( Publisher::THRESHOLD_OPTION, self::numbers()[ Publisher::THRESHOLD_OPTION ], self::numbers()[ Publisher::THRESHOLD_OPTION ][3] );
+		self::number_row( Publisher::TITLE_MAX_OPTION, self::numbers()[ Publisher::TITLE_MAX_OPTION ], self::numbers()[ Publisher::TITLE_MAX_OPTION ][3] );
 		self::radio_row( __( 'Publish from', 'cross-source-fact-check' ), Publisher::BASIS_OPTION, Publisher::bases(), Publisher::basis_setting(), __( 'Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back.', 'cross-source-fact-check' ) );
 		self::row_start( __( 'Language of posts', 'cross-source-fact-check' ), 'fc_target_language' );
 		echo '<select id="fc_target_language" name="' . esc_attr( Target::OPTION ) . '">';
