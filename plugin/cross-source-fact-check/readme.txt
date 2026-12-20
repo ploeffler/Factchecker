@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -62,6 +62,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 * **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
 * **OpenAI image API** (`https://api.openai.com/v1/images`), only if you set up an OpenAI Images connection with a key and a limit: receives a prompt built from the headline (no names of readers or site data). [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
 * **Display instance** (the WordPress site whose address you enter under a "Display" connection), only if you add one: receives your posts, section names, tags, featured images and the deletions of posts, sent with the application password you enter, over HTTPS only. Nothing is sent without a configured display. The terms of the operator of that site apply.
+* **OpenAI and OpenHands key check** (the address of your OpenAI, OpenAI-compatible or OpenHands connection): the "Check key and rights" button reads the model list and account data (never writes). No texts are sent.
 * **Anthropic key check** (`https://api.anthropic.com`): the "Check" button also lists models and reads (never writes) the Managed Agents and environments of your account to show what the key may do. No texts are sent.
 * **MCP server address you enter** (connector check): the check asks it for its list of tools (no texts are sent).
 * **Exchange rates:** limits can be shown in your currency. The rates are built into the plugin and entered by hand; there is no online lookup and nothing is sent.
@@ -76,6 +77,13 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.8.2 =
+* New: titles are no longer cut with "...". The AI writes a short title and a full one-sentence headline; the headline becomes the excerpt and the lead of the post (the summary is no longer repeated as a near-identical paragraph). Source headlines of breaking news stay complete; cards limit them by CSS only (up to four lines). New setting "Title length" (default 90, 40 to 160).
+* New: display style of posts and event lists is selectable under Settings, Posts: the current mix (default), A (calm, typographic), B (cards with coverage bar) or C (check log with evidence matrix), with a preview. Applies when shown, stored posts are not changed; blocks, widgets and shortcodes can override it (`style="a"`).
+* New: five building blocks for the sidebar of the single view (rating, sources, basis of the check, state of the check, topics), each as widget, block and shortcode (`[factchecker_rating]`, `[factchecker_sources]`, `[factchecker_basis]`, `[factchecker_status]`, `[factchecker_topics]`). They show only stored data and print nothing outside a checked event.
+* New: "Check key and rights" for OpenAI, OpenAI-compatible servers and OpenHands (read only): key type, model list, rate limits, account and sandbox state where the service provides them.
+* Change: Docker images are built only for releases with a two-part version (1.8, 1.9, 2.0), not for patch releases.
 
 = 1.8.1 =
 * New: three neutral default featured images come with the plugin (light mosaic, network, convergence; no photo, no text, no people). The light mosaic is the default; choose another one or none under Settings, Images. A default image from the media library still takes precedence. Used when neither a source nor the AI supplies an image.
@@ -154,6 +162,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.8.2 =
+Titles are no longer cut with "..."; new posts get a full headline as excerpt and lead. Existing posts are not changed. New optional settings: title length and display style (default: as before). New sidebar blocks and widgets appear only where you add them. No database changes.
 
 = 1.8.1 =
 Posts without a source or AI image now get a neutral built-in default image (changeable or switchable off in the settings). Existing featured images are not touched. No database changes.
