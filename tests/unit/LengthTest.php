@@ -42,4 +42,22 @@ final class LengthTest extends TestCase {
 		$this->assertStringContainsString( '<h3', $blocks[0] );
 		$this->assertStringNotContainsString( '<script>', $blocks[1] );
 	}
+
+	public function test_plain_removes_markdown(): void {
+		$this->assertSame( 'Ein fetter Satz mit Link und Code.', Length::plain( 'Ein **fetter** Satz mit [Link](https://x.at) und `Code`.' ) );
+		$this->assertSame( 'Titel', Length::plain( '# Titel' ) );
+		$this->assertSame( 'a_b und 2*3', Length::plain( 'a_b und 2*3' ) );
+	}
+
+	public function test_body_cleans_markdown_but_keeps_subheadings(): void {
+		$body = Length::clean_body( "### Lage\n\nEin **wichtiger** Punkt [Q1].\n\n- Eins\n- Zwei [Link](http://x)", 1 );
+		$this->assertSame( "## Lage\n\nEin wichtiger Punkt [Q1].\n\nEins\nZwei Link", $body );
+	}
+
+	public function test_verify_cleans_summary_title_and_claims(): void {
+		$result = Checker::verify( array( 'title' => '**T**', 'summary' => '**Z** [a](u)', 'claims' => array( array( 'claim' => '- *C*', 'kind' => 'fact', 'evidence' => array() ) ) ), array() );
+		$this->assertSame( 'T', $result['title'] );
+		$this->assertSame( 'Z a', $result['summary'] );
+		$this->assertSame( 'C', $result['claims'][0]['text'] );
+	}
 }

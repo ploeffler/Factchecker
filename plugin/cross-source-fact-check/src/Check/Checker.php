@@ -58,7 +58,7 @@ final class Checker {
 		. 'literally there; what is missing is not contradicted but not_mentioned. The sources may be in different languages; compare their content regardless of language. '
 		. 'Also give the event a short, neutral headline of at most 120 characters (field "title") and summarize it in at most two factual sentences. Assign it to exactly one of the given sections '
 		. 'and name up to eight keywords (people, places, organisations) as they appear in the reports. '
-		. 'Answer only as JSON following the schema.';
+		. 'Use plain text in all fields, without Markdown. Answer only as JSON following the schema.';
 
 	/**
 	 * Instructions including the language of the answer.
@@ -199,7 +199,7 @@ final class Checker {
 		$claims  = array();
 		$failed  = array();
 		foreach ( (array) ( $answer['claims'] ?? array() ) as $raw ) {
-			$text = trim( (string) ( $raw['claim'] ?? '' ) );
+			$text = Length::plain( (string) ( $raw['claim'] ?? '' ) );
 			if ( '' === $text ) {
 				continue;
 			}
@@ -240,8 +240,8 @@ final class Checker {
 			}
 		}
 		return array(
-			'title'   => mb_substr( trim( Text::prose( (string) ( $answer['title'] ?? '' ) ) ), 0, 200 ),
-			'summary' => trim( (string) ( $answer['summary'] ?? '' ) ),
+			'title'   => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
+			'summary' => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
 			'body'    => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
 			'claims'  => array_slice( $claims, 0, 8 ),
 			'failed'  => $failed,
