@@ -13,6 +13,8 @@ use Factchecker\AI\Base;
 use Factchecker\AI\Anthropic;
 use Factchecker\AI\Checks;
 use Factchecker\AI\Connectors;
+use Factchecker\AI\OpenAI;
+use Factchecker\AI\OpenAICompatible;
 use Factchecker\AI\OpenHands;
 use Factchecker\Mirror\Display;
 use Factchecker\Mirror\Queue;
@@ -490,10 +492,11 @@ final class ConnectionsPage {
 	public static function action_check_rights(): void {
 		self::guard( 'factchecker_connection_check_rights' );
 		$c = Repository::get( self::posted_id() );
-		if ( ! $c || Anthropic::id() !== $c->driver ) {
+		if ( ! $c || ! self::has_rights_check( $c->driver ) ) {
 			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
 		}
-		Checks::put( $c->id, 'rights', ( new Anthropic( $c ) )->inspect() );
+		$provider = Anthropic::id() === $c->driver ? new Anthropic( $c ) : ( OpenHands::id() === $c->driver ? new OpenHands( $c ) : ( OpenAI::id() === $c->driver ? new OpenAI( $c ) : new OpenAICompatible( $c ) ) );
+		Checks::put( $c->id, 'rights', $provider->inspect() );
 		self::back( true, __( 'Key and rights checked.', 'cross-source-fact-check' ), $c->id );
 	}
 
@@ -989,7 +992,7 @@ final class ConnectionsPage {
 			if ( OpenHands::id() === $c->driver ) {
 				self::render_openhands( $c );
 			}
-			if ( Anthropic::id() === $c->driver ) {
+			if ( self::has_rights_check( $c->driver ) ) {
 				self::render_rights( $c );
 			}
 			if ( Display::id() === $c->driver ) {
@@ -1052,12 +1055,163 @@ final class ConnectionsPage {
 	}
 
 	/**
+	 * Whether a driver offers the read-only "Check key and rights".
+	 *
+	 * @param string $driver Driver id.
+	 */
+	private static function has_rights_check( string $driver ): bool {
+		return in_array( $driver, array( Anthropic::id(), OpenAI::id(), OpenAICompatible::id(), OpenHands::id() ), true );
+	}
+
+	/**
+	 * Result of the OpenAI (and compatible) check as plain lines.
+	 *
+	 * @param array<string,mixed> $r Stored result of OpenAICompatible::inspect().
+	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|bad|info, text].
+	 */
+	public static function openai_rights_lines( array $r ): array {
+		$kind  = (string) ( $r['kind'] ?? '' );
+		$own   = 'openai' !== (string) ( $r['provider'] ?? '' );
+		$lines = array();
+		if ( 'empty' === $kind ) {
+			return array( array( 'bad', __( 'No key entered.', 'cross-source-fact-check' ) ) );
+		}
+		if ( isset( $r['error'] ) ) {
+			return array( array( 'bad', (string) $r['error'] ) );
+		}
+		if ( empty( $r['valid'] ) ) {
+			/* translators: %d: HTTP status */
+			$lines[] = array( 'bad', sprintf( __( 'Key rejected (HTTP %d).', 'cross-source-fact-check' ), (int) ( $r['http'] ?? 0 ) ) );
+			if ( 'admin' === $kind ) {
+				$lines[] = array( 'warn', __( 'The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key.', 'cross-source-fact-check' ) );
+			}
+			return $lines;
+		}
+		$lines[] = array( 'ok', $own ? __( 'Server reachable, the key (if needed) was accepted.', 'cross-source-fact-check' ) : __( 'API key accepted: it can list models.', 'cross-source-fact-check' ) );
+		$names   = array(
+			'project'         => __( 'Key type: project key.', 'cross-source-fact-check' ),
+			'service_account' => __( 'Key type: service account key.', 'cross-source-fact-check' ),
+			'legacy'          => __( 'Key type: older key (usable).', 'cross-source-fact-check' ),
+		);
+		if ( isset( $names[ $kind ] ) ) {
+			$lines[] = array( 'info', $names[ $kind ] );
+		} elseif ( 'admin' === $kind ) {
+			$lines[] = array( 'warn', __( 'The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks.', 'cross-source-fact-check' ) );
+		}
+		$count = (int) ( $r['models'] ?? 0 );
+		if ( 0 === $count ) {
+			$lines[] = array( 'warn', __( 'The model list is empty.', 'cross-source-fact-check' ) );
+		} else {
+			/* translators: %d: number of models */
+			$lines[] = array( 'info', sprintf( _n( '%d model available.', '%d models available.', $count, 'cross-source-fact-check' ), $count ) );
+		}
+		if ( false === ( $r['model_found'] ?? null ) && 0 < $count ) {
+			/* translators: %s: model */
+			$lines[] = array( 'bad', sprintf( __( 'The set model %s is not in the list of this key.', 'cross-source-fact-check' ), (string) $r['model'] ) );
+		} elseif ( true === ( $r['model_found'] ?? null ) ) {
+			/* translators: %s: model */
+			$lines[] = array( 'ok', sprintf( __( 'The set model %s is in the list.', 'cross-source-fact-check' ), (string) $r['model'] ) );
+		}
+		$lines[] = array( 'info', __( 'Capabilities and context size: not queryable (the model list of this API does not provide them).', 'cross-source-fact-check' ) );
+		if ( '' !== (string) ( $r['shutdown'] ?? '' ) && Anthropic::retires_soon( (string) $r['shutdown'], 90, (int) ( $r['checked'] ?? 0 ) ) ) {
+			/* translators: %s: date */
+			$lines[] = array( 'warn', sprintf( __( 'The set model is shut down on %s. Switch to a newer one in time.', 'cross-source-fact-check' ), (string) $r['shutdown'] ) );
+		}
+		$rate = (array) ( $r['rate'] ?? array() );
+		if ( ! $rate ) {
+			$lines[] = array( 'info', __( 'Rate limits: not queryable (they arrive with model answers, not with the model list).', 'cross-source-fact-check' ) );
+		}
+		foreach ( $rate as $name => $value ) {
+			$lines[] = array( 'info', str_replace( 'x-ratelimit-', '', (string) $name ) . ': ' . (string) $value );
+		}
+		return $lines;
+	}
+
+	/**
+	 * Result of the OpenHands check as plain lines.
+	 *
+	 * @param array<string,mixed> $r Stored result of OpenHands::inspect().
+	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|bad|info, text].
+	 */
+	public static function openhands_rights_lines( array $r ): array {
+		if ( 'empty' === (string) ( $r['kind'] ?? '' ) ) {
+			return array( array( 'bad', __( 'No key entered.', 'cross-source-fact-check' ) ) );
+		}
+		if ( isset( $r['error'] ) ) {
+			return array( array( 'bad', (string) $r['error'] ) );
+		}
+		$http = (int) ( $r['http'] ?? 0 );
+		if ( empty( $r['valid'] ) ) {
+			if ( in_array( $http, array( 401, 403 ), true ) ) {
+				/* translators: %d: HTTP status */
+				return array( array( 'bad', sprintf( __( 'Key rejected (HTTP %d).', 'cross-source-fact-check' ), $http ) ) );
+			}
+			/* translators: %d: HTTP status */
+			return array( array( 'bad', sprintf( __( 'The server answered with HTTP %d.', 'cross-source-fact-check' ), $http ) ) );
+		}
+		$lines   = array();
+		$lines[] = array( 'ok', ! empty( $r['cloud'] ) ? __( 'Key accepted by OpenHands Cloud.', 'cross-source-fact-check' ) : __( 'Key accepted by your own OpenHands server.', 'cross-source-fact-check' ) );
+		if ( '' !== (string) ( $r['account'] ?? '' ) ) {
+			/* translators: %s: account */
+			$lines[] = array( 'info', sprintf( __( 'Account: %s', 'cross-source-fact-check' ), (string) $r['account'] ) );
+		}
+		$lines[] = array( 'info', __( 'Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides).', 'cross-source-fact-check' ) );
+		$anchor  = (string) ( $r['anchor'] ?? 'unknown' );
+		if ( 'missing' === $anchor ) {
+			$lines[] = array( 'warn', __( 'Sandbox and anchor conversation are missing: click "Initialize".', 'cross-source-fact-check' ) );
+		} elseif ( 'gone' === $anchor ) {
+			$lines[] = array( 'bad', __( 'The anchor conversation no longer exists: click "Initialize again".', 'cross-source-fact-check' ) );
+		} elseif ( 'present' === $anchor ) {
+			$state = (string) ( $r['sandbox'] ?? '' );
+			if ( 'RUNNING' === $state ) {
+				$lines[] = array( 'ok', __( 'Anchor conversation exists, sandbox is running.', 'cross-source-fact-check' ) );
+			} elseif ( 'PAUSED' === $state ) {
+				$lines[] = array( 'info', __( 'Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it.', 'cross-source-fact-check' ) );
+			} elseif ( in_array( $state, array( 'MISSING', 'ERROR' ), true ) ) {
+				/* translators: %s: sandbox state */
+				$lines[] = array( 'bad', sprintf( __( 'Anchor conversation exists, but the sandbox is in state %s: click "Initialize again".', 'cross-source-fact-check' ), strtolower( $state ) ) );
+			} else {
+				/* translators: %s: sandbox state */
+				$lines[] = array( 'info', sprintf( __( 'Anchor conversation exists, sandbox state: %s.', 'cross-source-fact-check' ), '' !== $state ? strtolower( $state ) : __( 'unknown', 'cross-source-fact-check' ) ) );
+			}
+		} else {
+			$lines[] = array( 'info', __( 'Anchor conversation: could not be determined.', 'cross-source-fact-check' ) );
+		}
+		$model = (string) ( $r['model'] ?? '' );
+		/* translators: %s: model */
+		$lines[] = array( 'info', '' !== $model ? sprintf( __( 'Model: %s', 'cross-source-fact-check' ), $model ) : __( 'Model: account default (set in OpenHands).', 'cross-source-fact-check' ) );
+		$lines[] = array( 'info', __( 'Model list and capabilities: not queryable (the OpenHands app API does not provide them).', 'cross-source-fact-check' ) );
+		$lines[] = array( 'info', ! empty( $r['tools'] ) ? __( 'Tools (connectors) are switched on in the settings of this connection.', 'cross-source-fact-check' ) : __( 'Tools (connectors) are switched off in the settings of this connection.', 'cross-source-fact-check' ) );
+		$rate    = (array) ( $r['rate'] ?? array() );
+		if ( ! $rate ) {
+			$lines[] = array( 'info', __( 'Rate limits and account balance: not queryable (the server sends none).', 'cross-source-fact-check' ) );
+		}
+		foreach ( $rate as $name => $value ) {
+			$lines[] = array( 'info', (string) $name . ': ' . (string) $value );
+		}
+		if ( empty( $r['cloud'] ) ) {
+			$lines[] = array( 'info', __( 'Own server: runs without a limit of this plugin.', 'cross-source-fact-check' ) );
+		} elseif ( ! empty( $r['calls_limit'] ) ) {
+			/* translators: %d: calls per day */
+			$lines[] = array( 'info', sprintf( __( 'Limit of this plugin: %d calls per day.', 'cross-source-fact-check' ), (int) $r['calls_limit'] ) );
+		}
+		return $lines;
+	}
+
+	/**
 	 * Result of the keys-and-rights check as plain lines.
 	 *
-	 * @param array<string,mixed> $r Stored result of Anthropic::inspect().
+	 * @param array<string,mixed> $r Stored result of the provider's inspect().
 	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|bad|info, text].
 	 */
 	public static function rights_lines( array $r ): array {
+		$provider = (string) ( $r['provider'] ?? '' );
+		if ( 'openhands' === $provider ) {
+			return self::openhands_rights_lines( $r );
+		}
+		if ( 'openai' === $provider || 'openai_compatible' === $provider ) {
+			return self::openai_rights_lines( $r );
+		}
 		$lines = array();
 		$kind  = (string) ( $r['kind'] ?? '' );
 		if ( 'empty' === $kind ) {
@@ -1106,7 +1260,7 @@ final class ConnectionsPage {
 	}
 
 	/**
-	 * Anthropic: keys and rights, read only.
+	 * Keys and rights, read only.
 	 *
 	 * @param Connection $c Connection.
 	 */
@@ -1115,7 +1269,7 @@ final class ConnectionsPage {
 		?>
 		<h4><?php esc_html_e( 'Key and rights', 'cross-source-fact-check' ); ?></h4>
 		<?php if ( null === $result ) : ?>
-			<p class="description"><?php esc_html_e( 'Not checked yet. The check only reads (models, access to Managed Agents) and costs nothing.', 'cross-source-fact-check' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Not checked yet. The check only reads (key, models, state of the connection) and costs nothing.', 'cross-source-fact-check' ); ?></p>
 		<?php else : ?>
 			<ul class="fc-rights">
 				<?php foreach ( self::rights_lines( $result ) as $line ) : ?>
