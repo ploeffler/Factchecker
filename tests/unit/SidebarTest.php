@@ -38,7 +38,7 @@ final class SidebarTest extends TestCase {
 			$this->assertNotSame( '', $part['title'], $slug );
 			$this->assertNotSame( '', $part['description'], $slug );
 		}
-		$this->assertSame( array( 'rating', 'sources', 'basis', 'status', 'topics' ), Sidebar::SLUGS );
+		$this->assertSame( array( 'rating', 'sources', 'basis', 'status', 'topics', 'related' ), Sidebar::SLUGS );
 	}
 
 	public function test_rating_shows_badge_and_claims_backed(): void {

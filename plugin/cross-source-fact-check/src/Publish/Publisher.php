@@ -462,6 +462,8 @@ final class Publisher {
 		update_post_meta( $post_id, '_fc_event_id', $event_id );
 		\Factchecker\Display\Limits::tag_post( $post_id, $event_id );
 		\Factchecker\Focus\Focus::assign( $post_id );
+		// Recalculated at the first view (a calculation here would slow every publishing run).
+		delete_post_meta( $post_id, '_fc_related' );
 		update_post_meta( $post_id, '_fc_basis', $data['basis'] );
 		update_post_meta( $post_id, '_fc_summary', (string) $event->summary );
 		update_post_meta( $post_id, '_fc_content_hash', $hash );
