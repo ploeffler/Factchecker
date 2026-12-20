@@ -14,6 +14,7 @@ use Factchecker\Fetch\Tier;
 use Factchecker\Fetch\Url;
 use Factchecker\Sources\Discovery;
 use Factchecker\Sources\Exporter;
+use Factchecker\Sources\FailCount;
 use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
 
@@ -102,16 +103,20 @@ final class SourcesAdmin {
 	 * @param int    $last   Time of the last fetch, 0 = never.
 	 * @param string $error  Last error.
 	 * @param int    $now    Current time.
+	 * @param int    $fails  Failed fetches in a row; an error counts from the threshold, fewer give "warning".
 	 */
-	public static function state( bool $active, int $last, string $error, int $now ): string {
+	public static function state( bool $active, int $last, string $error, int $now, int $fails = 0 ): string {
 		if ( ! $active ) {
 			return 'inactive';
 		}
 		if ( ! $last ) {
 			return 'new';
 		}
-		if ( '' !== $error ) {
+		if ( FailCount::is_error( $fails, $error ) ) {
 			return 'error';
+		}
+		if ( '' !== $error && $fails > 0 ) {
+			return 'warning';
 		}
 		return $now - $last > DAY_IN_SECONDS ? 'stale' : 'ok';
 	}
@@ -168,6 +173,12 @@ final class SourcesAdmin {
 						'key'     => 'fc_last_error',
 						'value'   => '',
 						'compare' => '!=',
+					),
+					array(
+						'key'     => FailCount::META,
+						'value'   => FailCount::threshold(),
+						'type'    => 'NUMERIC',
+						'compare' => '>=',
 					),
 				);
 			case 'stale':
@@ -657,7 +668,7 @@ final class SourcesAdmin {
 				(int) get_post_meta( $id, 'fc_last_count', true ),
 				(int) get_post_meta( $id, 'fc_last_new', true )
 			)
-		) . ( '' !== $error ? ' <strong>' . esc_html__( 'Error:', 'cross-source-fact-check' ) . '</strong> ' . esc_html( $error ) : '' ) . '</p>';
+		) . ( '' !== $error ? ' <strong>' . esc_html( FailCount::is_error( FailCount::of( $id ), $error ) ? __( 'Error:', 'cross-source-fact-check' ) : __( 'Fetch failed:', 'cross-source-fact-check' ) ) . '</strong> ' . esc_html( $error ) . ( FailCount::of( $id ) > 0 ? ' (' . esc_html( sprintf( /* translators: %d: failed fetches in a row */ _n( '%d failure in a row', '%d failures in a row', FailCount::of( $id ), 'cross-source-fact-check' ), FailCount::of( $id ) ) ) . ')' : '' ) : '' ) . '</p>';
 	}
 
 	/**
@@ -750,19 +761,24 @@ final class SourcesAdmin {
 			case 'fc_status':
 				$last  = (int) get_post_meta( $post_id, 'fc_last_fetch', true );
 				$error = (string) get_post_meta( $post_id, 'fc_last_error', true );
-				$state = self::state( (bool) get_post_meta( $post_id, 'fc_active', true ), $last, $error, time() );
+				$fails = FailCount::of( $post_id );
+				$state = self::state( (bool) get_post_meta( $post_id, 'fc_active', true ), $last, $error, time(), $fails );
 				$dots  = array(
 					'inactive' => array( '#a7aaad', __( 'inactive', 'cross-source-fact-check' ) ),
 					'new'      => array( '#a7aaad', __( 'not fetched yet', 'cross-source-fact-check' ) ),
 					'error'    => array( '#b32d2e', __( 'error', 'cross-source-fact-check' ) ),
+					'warning'  => array( '#dba617', __( 'last fetch failed', 'cross-source-fact-check' ) ),
 					'stale'    => array( '#dba617', __( 'not fetched for a long time', 'cross-source-fact-check' ) ),
 					'ok'       => array( '#00a32a', __( 'ok', 'cross-source-fact-check' ) ),
 				);
 				echo '<span title="' . esc_attr( $dots[ $state ][1] ) . '" style="display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.4em;background:' . esc_attr( $dots[ $state ][0] ) . '"></span><span class="screen-reader-text">' . esc_html( $dots[ $state ][1] ) . '</span>';
 				if ( ! $last ) {
 					echo '–';
-				} elseif ( '' !== $error ) {
-					echo '<span style="color:#b32d2e">' . esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . $error ) . '</span>';
+				} elseif ( 'error' === $state ) {
+					/* translators: %d: failed fetches in a row */
+					echo '<span style="color:#b32d2e">' . esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . $error . ' · ' . sprintf( _n( '%d failure in a row', '%d failures in a row', $fails, 'cross-source-fact-check' ), $fails ) ) . '</span>';
+				} elseif ( 'warning' === $state ) {
+					echo esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . __( 'Fetch failed, trying again', 'cross-source-fact-check' ) );
 				} else {
 					echo esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . sprintf( /* translators: %d: new items */ __( '%d new', 'cross-source-fact-check' ), (int) get_post_meta( $post_id, 'fc_last_new', true ) ) );
 				}

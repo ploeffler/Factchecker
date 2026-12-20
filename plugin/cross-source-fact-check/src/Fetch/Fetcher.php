@@ -11,6 +11,7 @@ namespace Factchecker\Fetch;
 use Factchecker\Data\Store;
 use Factchecker\Grouping\Text;
 use Factchecker\Sources\Filter;
+use Factchecker\Sources\FailCount;
 use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
 
@@ -124,6 +125,7 @@ final class Fetcher {
 		if ( is_wp_error( $feed ) ) {
 			update_post_meta( $source->ID, 'fc_last_error', mb_substr( $feed->get_error_message(), 0, 300 ) );
 			update_post_meta( $source->ID, 'fc_last_count', 0 );
+			FailCount::record( $source->ID, false );
 			return array(
 				'new'     => 0,
 				'updated' => 0,
@@ -144,6 +146,7 @@ final class Fetcher {
 		}
 		$result = self::store( $items, $now );
 		update_post_meta( $source->ID, 'fc_last_error', '' );
+		FailCount::record( $source->ID, true );
 		update_post_meta( $source->ID, 'fc_last_count', count( $items ) );
 		update_post_meta( $source->ID, 'fc_last_new', $result['new'] );
 		return $result;

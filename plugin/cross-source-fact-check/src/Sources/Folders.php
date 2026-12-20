@@ -151,6 +151,7 @@ final class Folders {
 			}
 			if ( ! empty( $settings['clear_errors'] ) ) {
 				delete_post_meta( $id, 'fc_last_error' );
+				delete_post_meta( $id, FailCount::META );
 			}
 			if ( isset( $settings['interval'] ) ) {
 				update_post_meta( $id, 'fc_fetch_interval', min( 1440, max( 1, (int) $settings['interval'] ) ) );

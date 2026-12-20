@@ -22,6 +22,7 @@ use Factchecker\Publish\Images;
 use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
 use Factchecker\Publish\Rights;
+use Factchecker\Sources\FailCount;
 use Factchecker\Publish\Sections;
 use Factchecker\Publish\Backfill;
 use Factchecker\Lang\Target;

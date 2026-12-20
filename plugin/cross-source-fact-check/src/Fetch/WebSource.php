@@ -12,6 +12,7 @@ namespace Factchecker\Fetch;
 use Factchecker\Data\Store;
 use Factchecker\Grouping\Text;
 use Factchecker\Sources\Filter;
+use Factchecker\Sources\FailCount;
 use Factchecker\Sources\Folders;
 use Factchecker\Sources\Listing;
 use Factchecker\Sources\Sitemap;
@@ -372,6 +373,7 @@ final class WebSource {
 		);
 		update_post_meta( $source->ID, 'fc_last_fetch', $now );
 		update_post_meta( $source->ID, 'fc_last_error', mb_substr( $found['error'], 0, 300 ) );
+		FailCount::record( $source->ID, '' === (string) $found['error'] );
 		if ( ! $found['items'] ) {
 			update_post_meta( $source->ID, 'fc_last_count', 0 );
 			return array(
