@@ -33,9 +33,10 @@ final class Anthropic implements Provider {
 	/** {@inheritDoc} */
 	public static function fields(): array {
 		return array(
-			'api_key' => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
-			'model'   => array( __( 'Model', 'cross-source-fact-check' ), 'text', 'claude-opus-5-5' ),
-			'effort'  => array( __( 'Effort (low, medium, high)', 'cross-source-fact-check' ), 'text', 'medium' ),
+			'api_key'      => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
+			'model'        => array( __( 'Model', 'cross-source-fact-check' ), 'text', 'claude-opus-5-5' ),
+			'effort'       => array( __( 'Effort (low, medium, high)', 'cross-source-fact-check' ), 'text', 'medium' ),
+			'workspace_id' => array( __( 'Workspace ID (optional, only for keys tied to a workspace)', 'cross-source-fact-check' ), 'text', '' ),
 		);
 	}
 
@@ -45,11 +46,27 @@ final class Anthropic implements Provider {
 	 * @return array<string,string>
 	 */
 	private function headers(): array {
-		return array(
-			'x-api-key'         => Settings::get( self::class, 'api_key' ),
+		return self::build_headers( Settings::get( self::class, 'api_key' ), Settings::get( self::class, 'workspace_id' ) );
+	}
+
+	/**
+	 * Request headers; the workspace header only when a workspace ID is set.
+	 *
+	 * @param string $api_key      API key.
+	 * @param string $workspace_id Workspace ID or empty.
+	 * @return array<string,string>
+	 */
+	public static function build_headers( string $api_key, string $workspace_id = '' ): array {
+		$headers = array(
+			'x-api-key'         => $api_key,
 			'anthropic-version' => self::VERSION,
 			'anthropic-beta'    => 'server-side-fallback-2026-07-01',
 		);
+		$id      = trim( $workspace_id );
+		if ( '' !== $id ) {
+			$headers['anthropic-workspace-id'] = $id;
+		}
+		return $headers;
 	}
 
 	/** {@inheritDoc} */

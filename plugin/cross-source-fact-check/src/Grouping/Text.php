@@ -8,6 +8,8 @@
 
 namespace Factchecker\Grouping;
 
+use Factchecker\Lang\Profile;
+
 /**
  * Turns feed HTML into plain prose and splits it into sentences.
  */
@@ -50,16 +52,21 @@ final class Text {
 	 * abbreviations do not end a sentence; a German sentence never starts lowercase.
 	 *
 	 * @param string|null $text Raw text.
+	 * @param string      $lang Language code of the text.
 	 * @return string[]
 	 */
-	public static function sentence_units( ?string $text ): array {
-		$text  = self::prose( $text );
-		$text  = (string) preg_replace( '/(?<=\d)\.(?=\d|\s+(?:Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember))/u', self::DOT, $text );
-		$guard = static fn( array $m ): string => str_replace( '.', self::DOT, $m[0] );
-		$text  = (string) preg_replace_callback( '/(*UCP)\b(?:z\.\s*B|u\.\s*a|d\.\s*h)\./u', $guard, $text );
-		$text  = (string) preg_replace_callback( '/(*UCP)\b(?:Dr|Prof|bzw|ca|Nr|Mio|Mrd|Tsd|St|Hl|Abs|Str|Bd|inkl|ggf|evtl|vgl|Mag|Ing)\./u', $guard, $text );
+	public static function sentence_units( ?string $text, string $lang = Profile::DEFAULT ): array {
+		$profile = Profile::get( $lang );
+		$text    = self::prose( $text );
+		$months  = $profile['months'] ? '|\s+(?:' . implode( '|', array_map( 'preg_quote', $profile['months'] ) ) . ')' : '';
+		$text    = (string) preg_replace( '/(?<=\d)\.(?=\d' . $months . ')/iu', self::DOT, $text );
+		$guard   = static fn( array $m ): string => str_replace( '.', self::DOT, $m[0] );
+		if ( 'de' === Profile::code( $lang ) ) {
+			$text = (string) preg_replace_callback( '/(*UCP)\b(?:z\.\s*B|u\.\s*a|d\.\s*h)\./u', $guard, $text );
+		}
+		$text  = (string) preg_replace_callback( '/(*UCP)\b(?:' . implode( '|', array_map( 'preg_quote', $profile['abbrev'] ) ) . ')\./u', $guard, $text );
 		$units = array();
-		foreach ( preg_split( '/(?<=[.!?])\s+(?![a-zäöüß])/u', $text ) as $part ) {
+		foreach ( preg_split( '/(?<=[.!?])\s+(?![' . $profile['lower'] . '])/u', $text ) as $part ) {
 			$part = trim( str_replace( self::DOT, '.', $part ) );
 			if ( '' === $part ) {
 				continue;
@@ -78,18 +85,20 @@ final class Text {
 	 *
 	 * @param string $title Headline.
 	 * @param string $text  Body text.
+	 * @param string $lang  Language code of the text.
 	 * @return string[]
 	 */
-	public static function evidence_units( string $title, string $text ): array {
+	public static function evidence_units( string $title, string $text, string $lang = Profile::DEFAULT ): array {
+		$boiler   = (string) Profile::get( $lang )['boilerplate'];
 		$headline = rtrim( self::fold( self::prose( $title ) ), '.!?' );
 		return array_values(
 			array_filter(
-				self::sentence_units( $text ),
-				static function ( string $s ) use ( $headline ): bool {
+				self::sentence_units( $text, $lang ),
+				static function ( string $s ) use ( $headline, $lang, $boiler ): bool {
 					$length = mb_strlen( $s );
-					return $length >= 18 && $length <= 700 && count( Stemmer::words( $s ) ) >= 2 && ! str_ends_with( $s, '?' )
+					return $length >= 18 && $length <= 700 && count( Stemmer::words( $s, $lang ) ) >= 2 && ! str_ends_with( $s, '?' )
 						&& rtrim( self::fold( $s ), '.!?' ) !== $headline
-						&& ! preg_match( '/^(?:lesen sie|mehr dazu|jetzt abonnieren|hier klicken|read more)\b/iu', $s );
+						&& ! preg_match( '/^(?:' . $boiler . ')\b/iu', $s );
 				}
 			)
 		);

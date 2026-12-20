@@ -142,13 +142,13 @@ final class PublishTest extends TestCase {
 
 	public function test_checker_returns_only_allowed_ressort_and_clean_tags(): void {
 		$source = array( 'id' => 'a', 'title' => 'Brand in Graz', 'text' => 'In Graz brannte eine Halle.', 'publisher' => 'a.at' );
-		$answer = array( 'zusammenfassung' => 'x', 'aussagen' => array(), 'ressort' => 'Chronik', 'schlagwoerter' => array( 'Graz', 'graz', '<b>Feuerwehr</b>', '' ) );
+		$answer = array( 'summary' => 'x', 'claims' => array(), 'section' => 'Chronik', 'keywords' => array( 'Graz', 'graz', '<b>Feuerwehr</b>', '' ) );
 		$r      = Checker::verify( $answer, array( $source ), array( 'Chronik', 'Sonstiges' ) );
 		$this->assertSame( array( 'Chronik', array( 'Graz', 'Feuerwehr' ) ), array( $r['ressort'], $r['tags'] ) );
-		$answer['ressort'] = 'Erfunden';
+		$answer['section'] = 'Erfunden';
 		$this->assertSame( '', Checker::verify( $answer, array( $source ), array( 'Chronik' ) )['ressort'] );
 		$schema = Checker::schema( array( 'Chronik', 'Sonstiges' ) );
-		$this->assertSame( array( 'Chronik', 'Sonstiges' ), $schema['properties']['ressort']['enum'] );
-		$this->assertArrayNotHasKey( 'ressort', Checker::schema()['properties'] );
+		$this->assertSame( array( 'Chronik', 'Sonstiges' ), $schema['properties']['section']['enum'] );
+		$this->assertArrayNotHasKey( 'section', Checker::schema()['properties'] );
 	}
 }

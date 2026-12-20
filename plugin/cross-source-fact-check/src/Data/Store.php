@@ -95,15 +95,35 @@ final class Store {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
 		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at, event_id FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d ORDER BY id", $since ), ARRAY_A );
-		return array_map(
-			static function ( array $row ): array {
-				foreach ( array( 'id', 'source_id', 'published_at', 'first_seen_at', 'event_id' ) as $key ) {
-					$row[ $key ] = (int) $row[ $key ];
-				}
-				return $row;
-			},
-			(array) $rows
+		return self::with_language(
+			array_map(
+				static function ( array $row ): array {
+					foreach ( array( 'id', 'source_id', 'published_at', 'first_seen_at', 'event_id' ) as $key ) {
+						$row[ $key ] = (int) $row[ $key ];
+					}
+					return $row;
+				},
+				(array) $rows
+			)
 		);
+	}
+
+	/**
+	 * Adds the language of each article's source (setting of the source, default German).
+	 *
+	 * @param array<int,array<string,mixed>> $rows Article rows with source_id.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function with_language( array $rows ): array {
+		$cache = array();
+		foreach ( $rows as $index => $row ) {
+			$id = (int) ( $row['source_id'] ?? 0 );
+			if ( ! isset( $cache[ $id ] ) ) {
+				$cache[ $id ] = \Factchecker\Lang\Profile::code( (string) get_post_meta( $id, 'fc_language', true ) ) ?: \Factchecker\Lang\Profile::DEFAULT;
+			}
+			$rows[ $index ]['language'] = $cache[ $id ];
+		}
+		return $rows;
 	}
 
 	/**
@@ -298,7 +318,7 @@ final class Store {
 	public static function event_articles( int $event_id ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A );
+		return self::with_language( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A ) );
 	}
 
 	/**

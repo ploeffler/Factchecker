@@ -29,7 +29,7 @@ final class FakeJudge implements Provider {
 		if ( $answer instanceof AiException ) {
 			throw $answer;
 		}
-		return array( 'gleich' => $answer );
+		return array( 'same' => $answer );
 	}
 	public function test(): string {
 		return 'ok';

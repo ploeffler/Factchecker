@@ -94,22 +94,22 @@ final class CheckTest extends TestCase {
 
 	private static function answer( string $quote_b ): array {
 		return array(
-			'zusammenfassung' => 'Bei einem Zugunglück in München wurden zehn Menschen verletzt.',
-			'aussagen'        => array(
+			'summary'         => 'Bei einem Zugunglück in München wurden zehn Menschen verletzt.',
+			'claims'          => array(
 				array(
-					'aussage' => 'Zehn Menschen wurden verletzt.',
-					'art'     => 'tatsache',
-					'belege'  => array(
-						array( 'quelle' => 'Q1', 'haltung' => 'stuetzt', 'zitat' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
-						array( 'quelle' => 'Q2', 'haltung' => 'stuetzt', 'zitat' => $quote_b ),
+					'claim'   => 'Zehn Menschen wurden verletzt.',
+					'kind'    => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+						array( 'source' => 'Q2', 'stance' => 'supports', 'quote' => $quote_b ),
 					),
 				),
 				array(
-					'aussage' => 'Die Strecke ist bis zum Abend gesperrt.',
-					'art'     => 'tatsache',
-					'belege'  => array(
-						array( 'quelle' => 'Q1', 'haltung' => 'erwaehnt_nicht', 'zitat' => '' ),
-						array( 'quelle' => 'Q2', 'haltung' => 'stuetzt', 'zitat' => 'Die Bahnstrecke bleibt bis zum Abend gesperrt.' ),
+					'claim'   => 'Die Strecke ist bis zum Abend gesperrt.',
+					'kind'    => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q1', 'stance' => 'not_mentioned', 'quote' => '' ),
+						array( 'source' => 'Q2', 'stance' => 'supports', 'quote' => 'Die Bahnstrecke bleibt bis zum Abend gesperrt.' ),
 					),
 				),
 			),
@@ -130,7 +130,7 @@ final class CheckTest extends TestCase {
 		$bad    = self::answer( 'Zehn Personen erlitten Verletzungen.' );
 		$result = Checker::check( new ArrayProvider( array( $bad, $bad ) ), self::members() );
 		$this->assertSame( 'held', $result['status'] );
-		$this->assertSame( 'Zehn Personen erlitten Verletzungen.', $result['failed'][0]['zitat'] );
+		$this->assertSame( 'Zehn Personen erlitten Verletzungen.', $result['failed'][0]['quote'] );
 	}
 
 	public function test_check_reports_unreachable_model(): void {
@@ -140,7 +140,7 @@ final class CheckTest extends TestCase {
 
 	public function test_prompt_lists_sources_with_ids(): void {
 		$prompt = Checker::prompt( self::members() );
-		$this->assertStringContainsString( "Q1 (example.org)\nÜberschrift: Zugunglück in München", $prompt );
+		$this->assertStringContainsString( "Q1 (example.org)\nHeadline: Zugunglück in München", $prompt );
 		$this->assertStringContainsString( 'Q2 (second.org)', $prompt );
 	}
 }

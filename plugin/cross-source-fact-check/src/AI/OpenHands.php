@@ -49,10 +49,10 @@ final class OpenHands implements Provider {
 	 * Instructions sent once when the anchor conversation starts.
 	 */
 	public static function anchor_prompt(): string {
-		return 'Du bist der Prüfdienst des WordPress-Plugins Factchecker. In dieser Unterhaltung kommen nacheinander Prüfaufträge. '
-			. 'Jeder Auftrag beginnt mit einer Auftrags-ID, enthält Anweisungen, Quelltexte und ein JSON-Schema. '
-			. 'Antworte auf jeden Auftrag mit genau einer Nachricht, die nur ein JSON-Objekt nach dem Schema enthält. '
-			. 'Benutze keine Werkzeuge, lege keine Dateien an und rufe keine Webseiten auf. Bestätige diese Anweisung jetzt mit {"bereit": true}.';
+		return 'You are the checking service of the WordPress plugin Factchecker. In this conversation, checking tasks arrive one after another. '
+			. 'Each task starts with a task ID and contains instructions, source texts and a JSON schema. '
+			. 'Answer every task with exactly one message that contains only a JSON object following the schema. '
+			. 'Use no tools, create no files and open no web pages. Confirm these instructions now with {"ready": true}.';
 	}
 
 	/**
@@ -209,7 +209,7 @@ final class OpenHands implements Provider {
 	public function complete( string $system, string $user, array $schema ): array {
 		$conversation_id = $this->ensure_running();
 		$marker          = 'fc-' . wp_generate_password( 12, false );
-		$text            = "Auftrags-ID: {$marker}\n\n{$system}\n\n{$user}\n\nJSON-Schema der Antwort:\n" . wp_json_encode( $schema );
+		$text            = "Task ID: {$marker}\n\n{$system}\n\n{$user}\n\nJSON schema of the answer:\n" . wp_json_encode( $schema );
 
 		list( $status ) = Http::request(
 			'POST',

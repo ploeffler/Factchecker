@@ -100,7 +100,14 @@ Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-U
 
 ## Sprachen
 
-Die Oberfläche ist auf Englisch geschrieben; die deutsche Übersetzung liegt in `plugin/cross-source-fact-check/languages`. Nach Textänderungen `composer i18n` ausführen (braucht WP-CLI) und neue Einträge in der `.po`-Datei übersetzen; ein Test prüft, dass jede Zeichenkette übersetzt ist und die Platzhalter stimmen. Gruppierung und KI-Aufträge sind noch auf deutschsprachige Nachrichten ausgelegt (Issues 13 und 14).
+Die Oberfläche ist auf Englisch geschrieben; die deutsche Übersetzung liegt in `plugin/cross-source-fact-check/languages`. Nach Textänderungen `composer i18n` ausführen (braucht WP-CLI) und neue Einträge in der `.po`-Datei übersetzen; ein Test prüft, dass jede Zeichenkette übersetzt ist und die Platzhalter stimmen.
+
+### Mehrsprachige Quellen und Zielsprache
+
+- **Sprache je Quelle:** Jede Quelle hat eine Sprache (Feld „Language“, Standard `de`). Gruppierung und Vorprüfung nutzen dafür ein Sprachprofil (`src/Lang/Profile.php`) mit Stoppwörtern, Zahlwörtern, Endungen, Verneinungen, Unsicherheitswörtern, Monatsnamen, Abkürzungen und den Wörtern rund um Verletzten- und Totenzahlen. Vorhanden sind Deutsch, Englisch und Französisch; bei jeder anderen Sprache läuft die Prüfung mit einem neutralen Profil (ohne Stoppwörter und Stämme), nichts bricht ab. Weitere Sprachen sind ein Eintrag im Profil.
+- **Zielsprache der Beiträge:** Unter Einstellungen › Beiträge legst du die Sprache der erzeugten Beiträge fest, unabhängig von der Sprache der Quellen. Standard ist die Sprache der WordPress-Installation. Zusammenfassung, Aussagen, Fließtext und Ressortnamen schreibt die KI in der Zielsprache; wörtliche Belege bleiben im Original, weil sie gegen den gespeicherten Quelltext geprüft werden (das funktioniert auch mit anderen Schriftsystemen und Anführungszeichen). Feste Bezeichnungen im Beitrag (Bewertungen, Überschriften) sind für Deutsch und Englisch übersetzt, in anderen Zielsprachen erscheinen sie auf Englisch.
+- **Aufträge an die KI** sind englisch formuliert und bekommen die Zielsprache als Parameter. Die Antwortfelder heißen englisch (`claims`, `evidence`, `supports`, `contradicts`, `not_mentioned`); gespeichert werden weiter die bisherigen Werte.
+- **Grenzen:** Meldungen in verschiedenen Sprachen über dasselbe Ereignis werden noch nicht zusammengeführt (geplant für 1.6); die Gruppierung vergleicht nur Meldungen derselben Sprache. Die Eilmeldungs-Erkennung nutzt deutsche und englische Schlüsselwörter.
 
 ## Entwicklung
 

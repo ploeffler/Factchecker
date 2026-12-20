@@ -78,7 +78,7 @@ class OpenAICompatible implements Provider {
 		if ( 400 === $status ) {
 			// Some compatible servers know only plain JSON mode.
 			$body['response_format']         = array( 'type' => 'json_object' );
-			$body['messages'][0]['content'] .= "\n\nAntworte ausschließlich mit JSON nach diesem Schema:\n" . wp_json_encode( $schema );
+			$body['messages'][0]['content'] .= "\n\nAnswer only with JSON following this schema:\n" . wp_json_encode( $schema );
 			$data                            = Http::ok( 'POST', $this->base() . '/chat/completions', $this->headers(), $body, 600 );
 		} elseif ( $status < 200 || $status >= 300 ) {
 			throw new AiException( esc_html( sprintf( 'HTTP %d', $status ) ) );
