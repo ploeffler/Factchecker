@@ -272,7 +272,7 @@ final class CheckStage {
 					'ressort'      => $section[0] ?? '',
 					'section_path' => $section,
 					'tags'         => $result['tags'] ?? array(),
-				)
+				) + ( isset( $result['tools'] ) ? array( 'tools' => $result['tools'] ) : array() )
 			),
 			'error'         => (string) ( $result['error'] ?? '' ),
 		);

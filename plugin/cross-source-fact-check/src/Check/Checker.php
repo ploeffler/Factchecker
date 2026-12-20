@@ -15,6 +15,8 @@ namespace Factchecker\Check;
 
 use Factchecker\AI\AiException;
 use Factchecker\AI\Provider;
+use Factchecker\AI\ToolCapable;
+use Factchecker\AI\Tools;
 use Factchecker\Fetch\Tier;
 use Factchecker\Grouping\Text;
 
@@ -281,6 +283,53 @@ final class Checker {
 	}
 
 	/**
+	 * First request of a check. A provider with tools set up may use them; if that fails
+	 * (connector blocked, limit, error) the same request is asked again without tools.
+	 *
+	 * @param Provider            $provider Language model.
+	 * @param string              $system   System prompt.
+	 * @param string              $prompt   User prompt.
+	 * @param array<string,mixed> $schema   JSON schema.
+	 * @param array<string,mixed> $tools    Receives "log" (tool calls) and "error" when tools were tried.
+	 * @return array<mixed> Answer.
+	 * @throws AiException When the plain request fails as well.
+	 */
+	private static function first_answer( Provider $provider, string $system, string $prompt, array $schema, array &$tools ): array {
+		if ( $provider instanceof ToolCapable && $provider->tools_ready() ) {
+			try {
+				$with  = $provider->complete_with_tools( $system, $prompt, $schema );
+				$tools = array(
+					'log'   => $with['tools'],
+					'error' => '',
+				);
+				return $with['answer'];
+			} catch ( AiException $e ) {
+				$tools = array(
+					'log'   => array(),
+					'error' => $e->getMessage(),
+				);
+			}
+		}
+		return $provider->complete( $system, $prompt, $schema );
+	}
+
+	/**
+	 * What is stored about tool use: the calls, hints to sources not stored by the plugin, and a failure that led to the fallback.
+	 * Findings of tools are hints ("source to check"), never evidence: verify() accepts quotes from stored texts only.
+	 *
+	 * @param array<string,mixed>            $tools   Result of first_answer().
+	 * @param array<int,array<string,mixed>> $sources Stored sources.
+	 * @return array<string,mixed>
+	 */
+	private static function tools_report( array $tools, array $sources ): array {
+		return array(
+			'calls' => $tools['log'],
+			'hints' => Tools::hints( $tools['log'], $sources ),
+			'error' => $tools['error'],
+		);
+	}
+
+	/**
 	 * Checks one event.
 	 *
 	 * @param Provider                       $provider Language model.
@@ -299,8 +348,9 @@ final class Checker {
 		$system    = self::system( $language ) . ( $ressorts ? self::SUBSECTION_INSTRUCTION : '' ) . Length::instruction( $level );
 		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . ( '' !== (string) ( $hints['tree'] ?? '' ) ? $hints['tree'] : implode( ', ', $ressorts ) ) . self::hint_lines( $hints ) : '' );
 		$rounds    = 0;
+		$tools     = array();
 		try {
-			$answer = $provider->complete( $system, $prompt, $schema );
+			$answer = self::first_answer( $provider, $system, $prompt, $schema, $tools );
 			++$rounds;
 			$result = self::verify( $answer, $sources, $ressorts );
 			if ( $result['failed'] ) {
@@ -318,7 +368,7 @@ final class Checker {
 				'rounds' => $rounds,
 			);
 		}
-		$base = array(
+		$base = ( $tools ? array( 'tools' => self::tools_report( $tools, $sources ) ) : array() ) + array(
 			'title'      => $result['title'],
 			'summary'    => $result['summary'],
 			'body'       => $result['body'],
