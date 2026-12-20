@@ -25,6 +25,7 @@ final class Publisher {
 	public const THRESHOLD_OPTION = 'factchecker_publish_min_publishers';
 	public const AUTHOR_OPTION    = 'factchecker_post_author';
 	public const BASIS_OPTION     = 'factchecker_publish_basis';
+	public const TITLE_MAX_OPTION = 'factchecker_title_max';
 	public const FOLLOW_UP_AFTER  = DAY_IN_SECONDS;
 	private const PER_RUN         = 30;
 
@@ -242,7 +243,8 @@ final class Publisher {
 	public static function data( object $event, int $previous = 0 ): array {
 		$articles = array();
 		$by_id    = array();
-		foreach ( Store::event_articles( (int) $event->id ) as $a ) {
+		$rows     = Store::event_articles( (int) $event->id );
+		foreach ( $rows as $a ) {
 			$time                    = (int) ( $a['published_at'] ?: $a['first_seen_at'] );
 			$by_id[ (int) $a['id'] ] = $a;
 			$articles[]              = array(
@@ -252,7 +254,7 @@ final class Publisher {
 				'time'      => $time ? wp_date( 'j.n.Y H:i', $time ) : '',
 			);
 		}
-		$sources = self::sources( $articles, Store::event_articles( (int) $event->id ) );
+		$sources = self::sources( $articles, $rows );
 		$tiers   = array_column( $sources, 'tier' );
 		$claims  = array();
 		foreach ( Store::claims_of( array( (int) $event->id ) )[ (int) $event->id ] ?? array() as $c ) {
@@ -300,6 +302,7 @@ final class Publisher {
 			'rating'       => (string) $event->rating,
 			'status'       => (string) $event->status,
 			'breaking'     => (int) ( $event->breaking_at ?? 0 ) > 0,
+			'lead'         => self::lead( $rows ),
 			'shared'       => $shared,
 			'basis'        => Tier::basis( $tiers ),
 			'full_media'   => count( array_filter( $tiers, static fn( $t ): bool => Tier::FULL === $t ) ),
@@ -425,7 +428,7 @@ final class Publisher {
 		$postarr = array(
 			'post_title'   => self::title( self::event_title( $event ) ),
 			'post_content' => $content,
-			'post_excerpt' => trim( ( '' !== Tier::basis_notice( $data['basis'] ) ? Tier::basis_notice( $data['basis'] ) . '. ' : '' ) . (string) $event->summary ),
+			'post_excerpt' => self::excerpt( (string) $event->summary, (string) $data['lead'], (string) $data['basis'] ),
 			'post_type'    => 'post',
 		);
 		if ( $post_id ) {
@@ -479,12 +482,88 @@ final class Publisher {
 	}
 
 	/**
+	 * Excerpt of a post: the summary of the check, else the opening of the first
+	 * report; teaser-only posts start with their notice. Never empty when a
+	 * report exists, so the theme does not build one from the check report.
+	 *
+	 * @param string $summary Summary of the check.
+	 * @param string $lead    Opening sentences of the first report.
+	 * @param string $basis   full, teaser or meta.
+	 */
+	public static function excerpt( string $summary, string $lead, string $basis ): string {
+		$text   = '' !== trim( $summary ) ? trim( $summary ) : trim( $lead );
+		$notice = Tier::basis_notice( $basis );
+		return trim( ( '' !== $notice ? $notice . '. ' : '' ) . $text );
+	}
+
+	/**
+	 * Opening of the first report with a text: the first sentences up to 240 characters.
+	 *
+	 * @param array<int,array<string,mixed>> $rows Reports, oldest first.
+	 */
+	public static function lead( array $rows ): string {
+		foreach ( $rows as $row ) {
+			$units = \Factchecker\Grouping\Text::sentence_units( (string) ( $row['text'] ?? '' ), (string) ( $row['language'] ?? 'de' ) );
+			$lead  = '';
+			foreach ( array_slice( $units, 0, 3 ) as $sentence ) {
+				if ( '' !== $lead && mb_strlen( $lead . ' ' . $sentence ) > 240 ) {
+					break;
+				}
+				$lead .= ( '' !== $lead ? ' ' : '' ) . trim( $sentence );
+			}
+			if ( '' !== $lead ) {
+				return mb_substr( $lead, 0, 300 );
+			}
+		}
+		return '';
+	}
+
+	/**
 	 * Post title: the headline without breaking markers such as "Eilmeldung:"
 	 * or "+++", which the category and the banner show instead.
 	 *
 	 * @param string $headline Headline.
 	 */
 	public static function title( string $headline ): string {
+		return self::shorten( self::clean_title( $headline ), self::title_max() );
+	}
+
+	/**
+	 * Longest post title in characters (setting, 40 to 120, default 70).
+	 */
+	public static function title_max(): int {
+		return min( 120, max( 40, (int) get_option( self::TITLE_MAX_OPTION, 70 ) ) );
+	}
+
+	/**
+	 * Shortens a headline to a limit: at a colon, dash or comma when the first part says enough, else at a word.
+	 *
+	 * @param string $title Headline.
+	 * @param int    $max   Limit in characters.
+	 */
+	public static function shorten( string $title, int $max ): string {
+		$title = trim( $title );
+		if ( mb_strlen( $title ) <= $max ) {
+			return $title;
+		}
+		$head = mb_substr( $title, 0, $max );
+		if ( preg_match( '/^(.{25,})(?::|\s[–—-]\s|,)\s/u', $head, $m ) && mb_strlen( $m[1] ) <= $max ) {
+			return rtrim( $m[1], ' ,;:–—-' );
+		}
+		$cut = preg_replace( '/\s+\S*$/u', '', mb_substr( $title, 0, $max - 1 ) );
+		// No dangling little words such as "auf eine" or "of the" at the end.
+		while ( preg_match( '/^(.{20,})\s+\p{Ll}{1,4}$/u', (string) $cut, $m ) ) {
+			$cut = $m[1];
+		}
+		return rtrim( (string) $cut, ' ,;:–—-' ) . '…';
+	}
+
+	/**
+	 * Post title without breaking markers.
+	 *
+	 * @param string $headline Headline.
+	 */
+	private static function clean_title( string $headline ): string {
 		$title = trim( preg_replace( '/^\s*(\+{3}\s*)?(eilmeldung|breaking( news)?|eil)\s*[:+\-–—|]+\s*|^\s*\+{3}\s*|\s*\+{3}\s*$/iu', '', wp_strip_all_tags( $headline ) ) );
 		return '' !== $title ? $title : wp_strip_all_tags( $headline );
 	}

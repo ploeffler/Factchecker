@@ -1,0 +1,54 @@
+/*
+ * Cross-Source Fact Check: tidy cards for event posts on the home page and in
+ * archives. Only posts of events (class "fc-event-post") are touched. Switch it
+ * off under Settings > Posts if your theme does it better; the rules are
+ * written for the Blocksy card grid and common block themes:
+ *   - titles are limited to three lines and keep the room of three lines, so
+ *     image, credit and excerpt start at the same height in every card,
+ *   - the credit under the image stays small and on one line,
+ *   - the excerpt is limited to four lines.
+ */
+.fc-event-post .entry-title,
+.fc-event-post .wp-block-post-title,
+.fc-event-post .card-title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+	line-height: 1.25;
+	min-height: 3.75em;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+.fc-event-post .entry-excerpt,
+.fc-event-post .wp-block-post-excerpt__excerpt {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
+	overflow: hidden;
+}
+
+.fc-event-post .fc-image-credit {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-size: .75em;
+	line-height: 1.4;
+	margin-top: .25em;
+}
+
+/* Cards of the Blocksy grid stand in a column: image on top, text below, same height per row. */
+.fc-event-post.entry-card,
+.fc-event-post.ct-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.fc-event-post .ct-media-container,
+.fc-event-post .wp-block-post-featured-image {
+	flex: 0 0 auto;
+}

@@ -188,4 +188,37 @@ final class PublishTest extends TestCase {
 		$this->assertStringNotContainsString( '## ', $fixed );
 		$this->assertSame( $fixed, Renderer::repair_headings( $fixed ), 'idempotent' );
 	}
+
+	public function test_long_titles_are_shortened_where_it_reads_well(): void {
+		$short = 'Australien meldet Cyberangriff auf Ministerium';
+		$this->assertSame( $short, Publisher::shorten( $short, 70 ) );
+		$long = 'Waterford: Weitere Festnahme nach tödlichem Brandanschlag auf eine Familie mit drei Kindern in der Nacht';
+		$cut  = Publisher::shorten( $long, 70 );
+		$this->assertLessThanOrEqual( 70, mb_strlen( $cut ) );
+		$this->assertSame( 'Waterford: Weitere Festnahme nach tödlichem Brandanschlag…', $cut );
+	}
+
+	public function test_title_without_a_good_break_is_cut_at_a_word(): void {
+		$cut = Publisher::shorten( 'Eine sehr lange Überschrift ohne jedes Satzzeichen die einfach nicht enden will und noch weiter geht', 50 );
+		$this->assertLessThanOrEqual( 50, mb_strlen( $cut ) );
+		$this->assertStringEndsWith( '…', $cut );
+		$this->assertStringNotContainsString( '  ', $cut );
+		$this->assertSame( 'Zwei Tote bei ICE-Unfall nahe Potsdam', Publisher::shorten( 'Zwei Tote bei ICE-Unfall nahe Potsdam, Bahn rechnet mit tagelangen Reparaturen', 50 ) );
+	}
+
+	public function test_excerpt_comes_from_the_summary_or_the_first_report(): void {
+		$this->assertSame( 'Zusammenfassung.', Publisher::excerpt( 'Zusammenfassung.', 'Lead.', 'full' ) );
+		$this->assertSame( 'Lead der ersten Meldung.', Publisher::excerpt( '', 'Lead der ersten Meldung.', 'full' ) );
+		$this->assertSame( 'Only teasers evaluated. Lead.', Publisher::excerpt( '', 'Lead.', 'teaser' ) );
+		$this->assertStringNotContainsString( 'Overall rating', Publisher::excerpt( '', '', 'full' ), 'never the report block' );
+		$lead = Publisher::lead( array( array( 'text' => '', 'language' => 'de' ), array( 'text' => 'Ein Haus ist eingestürzt. Zwei Menschen wurden verletzt. Die Feuerwehr ist im Einsatz. Weitere Details folgen später.', 'language' => 'de' ) ) );
+		$this->assertStringStartsWith( 'Ein Haus ist eingestürzt.', $lead );
+		$this->assertLessThanOrEqual( 300, mb_strlen( $lead ) );
+	}
+
+	public function test_prompt_asks_for_short_titles_and_cards_are_short(): void {
+		$this->assertStringContainsString( 'at most 70 characters', \Factchecker\Check\Checker::SYSTEM );
+		$this->assertSame( 'AI illustration', \Factchecker\Publish\Images::caption_short( 'ai', '' ) );
+		$this->assertSame( '', \Factchecker\Publish\Images::caption_short( 'default', '' ) );
+	}
 }
