@@ -138,6 +138,26 @@ final class EventsPage {
 	}
 
 	/**
+	 * Similarity values of the reports of an event, only with the diagnostic switch on.
+	 *
+	 * @param int $event_id Event id.
+	 */
+	private static function render_similarity( int $event_id ): void {
+		if ( ! get_option( \Factchecker\Check\Independence::OPTION_DEBUG, false ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$pairs = \Factchecker\Check\Independence::pairs( \Factchecker\Data\Store::event_articles( $event_id ) );
+		if ( ! $pairs ) {
+			return;
+		}
+		echo '<table class="widefat"><caption>' . esc_html__( 'Similarity of the reports (percent)', 'cross-source-fact-check' ) . '</caption><thead><tr><th>' . esc_html__( 'Pair', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Text', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Opening', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Facts', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Agency', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Same origin', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $pairs as $pair ) {
+			echo '<tr><td>' . esc_html( $pair['a'] . ' / ' . $pair['b'] ) . '</td><td>' . (int) round( $pair['shingle'] * 100 ) . '</td><td>' . (int) round( $pair['lead'] * 100 ) . '</td><td>' . (int) round( $pair['facts'] * 100 ) . '</td><td>' . esc_html( $pair['agency'] ) . '</td><td>' . esc_html( $pair['related'] ? __( 'yes', 'cross-source-fact-check' ) : __( 'no', 'cross-source-fact-check' ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
 	 * Section path of an event, from its last check ('' if not checked yet).
 	 *
 	 * @param int $event_id Event id.
@@ -263,6 +283,7 @@ final class EventsPage {
 				echo '<p><em>' . esc_html( $event->summary ) . '</em></p>';
 			}
 			self::render_details( $details[ (int) $event->check_id ] ?? array(), $by_art );
+			self::render_similarity( $id );
 			self::render_claims( $claims[ $id ] ?? array(), $by_art );
 			echo '<ul>';
 			foreach ( $articles[ $id ] ?? array() as $article ) {
