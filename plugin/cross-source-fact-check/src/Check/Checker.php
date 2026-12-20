@@ -367,7 +367,7 @@ final class Checker {
 		$conflicts = array_merge( Conflicts::numeric( $sources ), Conflicts::wording( $sources ) );
 		$clusters  = Conflicts::independence( $sources );
 		$schema    = self::schema( $ressorts, Length::target( $level ) > 0 );
-		$system    = self::system( $language ) . ( $ressorts ? self::SUBSECTION_INSTRUCTION : '' ) . Length::instruction( $level );
+		$system    = self::system( $language ) . ( $ressorts ? self::SUBSECTION_INSTRUCTION : '' ) . Length::instruction( $level ) . \Factchecker\Keywords\Tags::instruction();
 		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . ( '' !== (string) ( $hints['tree'] ?? '' ) ? $hints['tree'] : implode( ', ', $ressorts ) ) . self::hint_lines( $hints ) : '' );
 		$rounds    = 0;
 		$tools     = array();

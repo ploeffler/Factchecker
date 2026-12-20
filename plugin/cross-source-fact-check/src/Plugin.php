@@ -29,6 +29,9 @@ final class Plugin {
 		Mirror\Display::register();
 		Mirror\Queue::register();
 		Mirror\Receiver::register();
+		Mirror\Pickup::register();
+		Mirror\Puller::register();
+		Mirror\Reconcile::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
 		Fetch\TextPriority::register();
@@ -37,6 +40,9 @@ final class Plugin {
 		Breaking\BreakingStage::register();
 		Breaking\Banner::register();
 		Breaking\Ticker::register();
+		Keywords\TopKeywords::register();
+		add_filter( 'factchecker_repair_tasks', array( Keywords\Tags::class, 'add_task' ) );
+		add_filter( 'factchecker_repair_run_tags', static fn( $count, $apply ) => Keywords\Tags::run( (bool) $apply ), 10, 2 );
 		Publish\Publisher::register();
 		Publish\Backfill::register();
 		Publish\Repair::register();
