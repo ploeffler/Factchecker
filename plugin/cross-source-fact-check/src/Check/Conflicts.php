@@ -149,52 +149,13 @@ final class Conflicts {
 	}
 
 	/**
-	 * Groups members whose texts are nearly identical (copied agency reports):
-	 * five-word shingles with a Jaccard overlap of at least 0.5.
+	 * Groups members that go back to the same text: copied or lightly edited agency
+	 * reports and shared templates, see Independence.
 	 *
 	 * @param array<int,array<string,mixed>> $members Articles of one event.
 	 * @return array<mixed,int> Cluster number by member id.
 	 */
 	public static function independence( array $members ): array {
-		$members  = array_values( $members );
-		$shingles = array();
-		foreach ( $members as $member ) {
-			preg_match_all( '/[\p{L}\p{N}\p{M}]+/u', Text::fold( Text::prose( $member['title'] . ' ' . ( $member['text'] ?? '' ) ) ), $m );
-			$words = $m[0];
-			$set   = array();
-			for ( $i = 0, $n = count( $words ) - 4; $i < $n; $i++ ) {
-				$set[ implode( ' ', array_slice( $words, $i, 5 ) ) ] = true;
-			}
-			$shingles[] = $set;
-		}
-		$cluster = array_keys( $members );
-		$count   = count( $members );
-		$keys    = array_keys( $members );
-		for ( $i = 0; $i < $count; $i++ ) {
-			for ( $j = $i + 1; $j < $count; $j++ ) {
-				$a = $shingles[ $i ];
-				$b = $shingles[ $j ];
-				if ( count( $a ) < 8 || count( $b ) < 8 ) {
-					continue;
-				}
-				$shared = count( array_intersect_key( $a, $b ) );
-				if ( $shared / max( 1, count( $a + $b ) ) >= .5 ) {
-					$from = $cluster[ $j ];
-					$to   = $cluster[ $i ];
-					foreach ( $cluster as $k => $c ) {
-						if ( $c === $from ) {
-							$cluster[ $k ] = $to;
-						}
-					}
-				}
-			}
-		}
-		$result = array();
-		$number = array();
-		foreach ( $keys as $k => $key ) {
-			$number[ $cluster[ $k ] ]         = $number[ $cluster[ $k ] ] ?? count( $number ) + 1;
-			$result[ $members[ $key ]['id'] ] = $number[ $cluster[ $k ] ];
-		}
-		return $result;
+		return Independence::clusters( $members );
 	}
 }

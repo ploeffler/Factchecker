@@ -201,6 +201,38 @@ final class Publisher {
 	}
 
 	/**
+	 * Outlets that go back to the same text, per cluster of two or more.
+	 *
+	 * @param array<mixed,int>                $clusters Cluster number by article id.
+	 * @param array<int,array<string,mixed>>  $by_id    Articles by id.
+	 * @return array<int,array{publishers:string[],agency:string}>
+	 */
+	public static function shared_origin( array $clusters, array $by_id ): array {
+		$groups = array();
+		foreach ( $clusters as $article_id => $cluster ) {
+			if ( isset( $by_id[ (int) $article_id ] ) ) {
+				$groups[ (int) $cluster ][] = $by_id[ (int) $article_id ];
+			}
+		}
+		$out = array();
+		foreach ( $groups as $members ) {
+			$publishers = array_values( array_unique( array_map( static fn( array $a ): string => (string) $a['publisher'], $members ) ) );
+			if ( count( $publishers ) < 2 ) {
+				continue;
+			}
+			$agency = '';
+			foreach ( $members as $a ) {
+				$agency = '' !== $agency ? $agency : \Factchecker\Check\Independence::agency( (string) $a['title'] . ' ' . (string) ( $a['text'] ?? '' ) );
+			}
+			$out[] = array(
+				'publishers' => $publishers,
+				'agency'     => $agency,
+			);
+		}
+		return $out;
+	}
+
+	/**
 	 * Data for the renderer.
 	 *
 	 * @param object $event    Event row.
@@ -243,6 +275,7 @@ final class Publisher {
 			);
 		}
 		$details  = Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ] ?? array();
+		$shared   = self::shared_origin( (array) ( $details['clusters'] ?? array() ), $by_id );
 		$coverage = (array) ( $details['coverage'] ?? array() );
 		if ( $coverage ) {
 			$coverage['independent'] = count( array_unique( array_values( (array) ( $details['clusters'] ?? array() ) ) ) );
@@ -267,6 +300,7 @@ final class Publisher {
 			'rating'       => (string) $event->rating,
 			'status'       => (string) $event->status,
 			'breaking'     => (int) ( $event->breaking_at ?? 0 ) > 0,
+			'shared'       => $shared,
 			'basis'        => Tier::basis( $tiers ),
 			'full_media'   => count( array_filter( $tiers, static fn( $t ): bool => Tier::FULL === $t ) ),
 			'claims'       => $claims,

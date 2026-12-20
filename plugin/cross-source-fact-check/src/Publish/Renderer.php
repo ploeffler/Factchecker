@@ -330,6 +330,17 @@ final class Renderer {
 			$media   = (int) $c['media'];
 			$indep   = (int) ( $c['independent'] ?? 0 );
 			$items[] = array( __( 'Outlets / independent texts', 'cross-source-fact-check' ), esc_html( $indep ? $media . ' / ' . $indep : (string) $media ) );
+			foreach ( (array) ( $data['shared'] ?? array() ) as $group ) {
+				$list = implode( ', ', $group['publishers'] );
+				if ( '' !== (string) $group['agency'] ) {
+					/* translators: 1: news agency, 2: list of outlets */
+					$text = sprintf( __( 'Same report (%1$s): %2$s', 'cross-source-fact-check' ), $group['agency'], $list );
+				} else {
+					/* translators: %s: list of outlets */
+					$text = sprintf( __( 'Same report or shared template: %s', 'cross-source-fact-check' ), $list );
+				}
+				$items[] = array( __( 'Common origin', 'cross-source-fact-check' ), esc_html( $text ) );
+			}
 			$items[] = array( __( 'Secured sources · countries', 'cross-source-fact-check' ), esc_html( (int) ( $c['secured'] ?? 0 ) . ( ! empty( $c['countries'] ) ? ' · ' . implode( ', ', (array) $c['countries'] ) : '' ) ) );
 		}
 		$html = '<dl class="fc-overview">';

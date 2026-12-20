@@ -13,6 +13,7 @@ use Factchecker\Breaking\Banner;
 use Factchecker\Breaking\BreakingStage;
 use Factchecker\Breaking\Detector;
 use Factchecker\Check\CheckStage;
+use Factchecker\Check\Independence;
 use Factchecker\Check\Length;
 use Factchecker\Grouping\Grouper;
 use Factchecker\Publish\Categories;
@@ -51,15 +52,20 @@ final class SettingsPage {
 	 */
 	public static function numbers(): array {
 		return array(
-			'factchecker_interval_minutes'   => array( 15, 1, 1440, __( 'Run every this many minutes (page-view trigger and Docker cron)', 'cross-source-fact-check' ) ),
-			'factchecker_fetch_batch'        => array( 20, 1, 500, __( 'At most this many feeds per run', 'cross-source-fact-check' ) ),
-			'factchecker_fulltext_per_run'   => array( 12, 0, 100, __( 'Load at most this many article pages per run', 'cross-source-fact-check' ) ),
-			'factchecker_group_window_hours' => array( 48, 6, 336, __( 'Grouping window in hours', 'cross-source-fact-check' ) ),
-			'factchecker_pair_max'           => array( 40, 0, 200, __( 'At most this many AI borderline cases per run', 'cross-source-fact-check' ) ),
-			'factchecker_retention_days'     => array( 14, 1, 365, __( 'Delete reports without a post after this many days', 'cross-source-fact-check' ) ),
-			Images::DEFAULT_OPTION           => array( 0, 0, 999999999, __( 'Default featured image (media ID, 0 = none)', 'cross-source-fact-check' ) ),
-			Sections::PER_DAY_OPTION         => array( 5, 0, 50, __( 'At most this many new sub-sections per day', 'cross-source-fact-check' ) ),
-			Publisher::THRESHOLD_OPTION      => array( 2, 1, 10, __( 'Post from this many outlets (officially confirmed events always)', 'cross-source-fact-check' ) ),
+			'factchecker_interval_minutes'          => array( 15, 1, 1440, __( 'Run every this many minutes (page-view trigger and Docker cron)', 'cross-source-fact-check' ) ),
+			'factchecker_fetch_batch'               => array( 20, 1, 500, __( 'At most this many feeds per run', 'cross-source-fact-check' ) ),
+			'factchecker_fulltext_per_run'          => array( 12, 0, 100, __( 'Load at most this many article pages per run', 'cross-source-fact-check' ) ),
+			'factchecker_group_window_hours'        => array( 48, 6, 336, __( 'Grouping window in hours', 'cross-source-fact-check' ) ),
+			'factchecker_pair_max'                  => array( 40, 0, 200, __( 'At most this many AI borderline cases per run', 'cross-source-fact-check' ) ),
+			'factchecker_retention_days'            => array( 14, 1, 365, __( 'Delete reports without a post after this many days', 'cross-source-fact-check' ) ),
+			Images::DEFAULT_OPTION                  => array( 0, 0, 999999999, __( 'Default featured image (media ID, 0 = none)', 'cross-source-fact-check' ) ),
+			Sections::PER_DAY_OPTION                => array( 5, 0, 50, __( 'At most this many new sub-sections per day', 'cross-source-fact-check' ) ),
+			Publisher::THRESHOLD_OPTION             => array( 2, 1, 10, __( 'Post from this many outlets (officially confirmed events always)', 'cross-source-fact-check' ) ),
+			'factchecker_fulltext_priority_per_run' => array( 12, 0, 100, __( 'Load at most this many pages of events with several outlets first', 'cross-source-fact-check' ) ),
+			Independence::OPTION_SHINGLE            => array( 50, 20, 100, __( 'Same origin: identical text at least (percent)', 'cross-source-fact-check' ) ),
+			Independence::OPTION_LEAD               => array( 70, 30, 100, __( 'Same origin: opening sentences at least (percent, together with the facts)', 'cross-source-fact-check' ) ),
+			Independence::OPTION_FACTS              => array( 60, 30, 100, __( 'Same origin: shared names and numbers at least (percent)', 'cross-source-fact-check' ) ),
+			Independence::OPTION_AGENCY             => array( 25, 5, 100, __( 'Same origin with the same news agency: text at least (percent)', 'cross-source-fact-check' ) ),
 		) + CheckStage::settings();
 	}
 
@@ -74,6 +80,7 @@ final class SettingsPage {
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
 			Grouper::CROSS_OPTION          => array( true, __( 'Merge reports in different languages about the same event', 'cross-source-fact-check' ) ),
 			Sections::BACKFILL_OPTION      => array( true, __( 'Assign sub-sections to existing posts in the background', 'cross-source-fact-check' ) ),
+			Independence::OPTION_DEBUG     => array( false, __( 'Show the similarity values of the reports in the events list (diagnostic, administrators only)', 'cross-source-fact-check' ) ),
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 		);
 	}
