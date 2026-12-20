@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -70,6 +70,17 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.6.0 =
+* New: settings are sorted into tabs (Run, Grouping & check, Posts, Sections, Images, Filters, Breaking news) with search, units, defaults and a "reset to defaults" per part. The sources list has status views, language and country filters, search in feed addresses, sortable columns and more bulk actions.
+* New: sections and sub-sections. The section tree is edited in the settings (drag and drop). The AI also names a sub-section; feed categories and address paths are used as hints, a fixed section per source is possible, and a daily limit and a block list keep the tree tidy. Existing posts can be assigned in the background.
+* New: groups and rights per section: who sees events, who checks, who publishes; publishing without the right creates a pending post. Optional default page per section.
+* New: export and import of sources as JSON or OPML with folders and all settings. Web addresses with credentials are asked about on every export (default: removed).
+* New: French and Hungarian interface (machine-translated, not reviewed by native speakers; corrections are welcome). The fixed labels in posts (ratings, headings) are translated into both languages, even when WordPress has no language pack for them installed.
+* New: sources without a feed. The import tries well-known feed paths and sitemaps; sources of type "Sitemap" and "Links from a web page" with selection rules per source and a preview of what would be fetched. robots.txt, crawl delay, paywall and TDM rules are respected. Optional, with your own key and a daily limit: Yep for news search, Tavily for article text and link finding (see External services).
+* New: reports in different languages about the same event are merged. Candidates are found by shared names and numbers, the AI decides (two calls per pair; switchable).
+* New: plugin logo, icon and banner. Fix: Markdown is removed from AI answers.
+* Database: new column "categories" for articles (added automatically).
+
 = 1.5.1 =
 * Fix: titles of foreign-language reports are now translated. The AI check writes the event headline in the post language; the post title uses it (until the check, the source headline is shown).
 * Fix: breaking news only for recent events. An event must have begun within the new setting "Event began at most this many hours ago" (default 12), so a new report on a two-day-old story is no longer breaking news. Marks and banner entries end after the new setting "Show as breaking news for this many hours" (default 6, was fixed 24). The banner shows the date for entries from other days.
@@ -109,6 +120,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Settings are reorganized into tabs; your values are kept. New: sub-sections, rights per section, export/import, French and Hungarian, sources without a feed, cross-language grouping. Adds a column to the articles table automatically. Optional paid services (Yep, Tavily) are off until you enter a key.
 
 = 1.5.1 =
 Fixes untranslated titles and old events in the breaking-news banner. Adds a column to the events table automatically; new breaking-news time settings.
