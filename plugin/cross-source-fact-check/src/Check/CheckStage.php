@@ -9,7 +9,6 @@
 namespace Factchecker\Check;
 
 use Factchecker\AI\Registry;
-use Factchecker\AI\Settings;
 use Factchecker\Data\Store;
 use Factchecker\Publish\Categories;
 use Factchecker\Publish\Sections;
@@ -207,13 +206,7 @@ final class CheckStage {
 	 * @param \Factchecker\AI\Provider $provider Provider.
 	 */
 	private static function model_name( $provider ): string {
-		$fields = $provider::fields();
-		foreach ( array( 'model', 'llm_model' ) as $field ) {
-			if ( isset( $fields[ $field ] ) ) {
-				return Settings::get( get_class( $provider ), $field );
-			}
-		}
-		return '';
+		return $provider instanceof \Factchecker\AI\Base ? $provider->model() : '';
 	}
 
 	/**

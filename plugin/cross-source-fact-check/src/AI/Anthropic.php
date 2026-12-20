@@ -10,12 +10,15 @@
 
 namespace Factchecker\AI;
 
+use Factchecker\Connections\Connection;
+use Factchecker\Connections\Status;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Anthropic provider with structured JSON output.
  */
-final class Anthropic implements Provider {
+final class Anthropic extends Base {
 
 	private const ENDPOINT = 'https://api.anthropic.com/v1/messages';
 	private const VERSION  = '2026-10-21';
@@ -46,7 +49,41 @@ final class Anthropic implements Provider {
 	 * @return array<string,string>
 	 */
 	private function headers(): array {
-		return self::build_headers( Settings::get( self::class, 'api_key' ), Settings::get( self::class, 'workspace_id' ) );
+		return self::build_headers( $this->setting( 'api_key' ), $this->setting( 'workspace_id' ) );
+	}
+
+	/** {@inheritDoc} */
+	public static function external_service(): array {
+		return array(
+			'name'        => 'Anthropic API (https://api.anthropic.com)',
+			'purpose'     => __( 'Checks and grouping decisions by the Claude models.', 'cross-source-fact-check' ),
+			'data'        => __( 'Titles and texts of the reports of an event and the check instructions.', 'cross-source-fact-check' ),
+			'terms_url'   => 'https://www.anthropic.com/legal/commercial-terms',
+			'privacy_url' => 'https://www.anthropic.com/legal/privacy',
+		);
+	}
+
+	/** {@inheritDoc} */
+	public static function legacy(): ?Connection {
+		return self::legacy_connection();
+	}
+
+	/** {@inheritDoc} */
+	public function status( Connection $c ): Status {
+		$self = new self( $c );
+		return $self->run_status(
+			function () use ( $self ): array {
+				$model = $self->setting( 'model' );
+				$data  = Http::ok( 'GET', 'https://api.anthropic.com/v1/models/' . rawurlencode( $model ), $self->headers(), null, 8 );
+				$id    = is_array( $data ) ? (string) ( $data['display_name'] ?? $data['id'] ?? $model ) : $model;
+				$ws    = $self->setting( 'workspace_id' );
+				return array(
+					'model'   => $id,
+					'account' => '' !== $ws ? 'Workspace ' . $ws : null,
+					'quota'   => $self->own_quota(),
+				);
+			}
+		);
 	}
 
 	/**
@@ -71,12 +108,32 @@ final class Anthropic implements Provider {
 
 	/** {@inheritDoc} */
 	public function complete( string $system, string $user, array $schema ): array {
-		$data = Http::ok(
+		return $this->guarded(
+			function () use ( $system, $user, $schema ): array {
+				$data = $this->request( $system, $user, $schema );
+				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
+				return array( self::parse( $data ), $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) ) );
+			},
+			$this->estimate( $system, $user )
+		);
+	}
+
+	/**
+	 * Sends the Messages API request.
+	 *
+	 * @param string              $system System prompt.
+	 * @param string              $user   User prompt.
+	 * @param array<string,mixed> $schema JSON schema.
+	 * @return mixed Decoded response.
+	 * @throws AiException On failure.
+	 */
+	private function request( string $system, string $user, array $schema ) {
+		return Http::ok(
 			'POST',
 			self::ENDPOINT,
 			$this->headers(),
 			array(
-				'model'         => Settings::get( self::class, 'model' ),
+				'model'         => $this->setting( 'model' ),
 				'max_tokens'    => 16000,
 				'system'        => $system,
 				'messages'      => array(
@@ -86,7 +143,7 @@ final class Anthropic implements Provider {
 					),
 				),
 				'output_config' => array(
-					'effort' => Settings::get( self::class, 'effort' ),
+					'effort' => $this->setting( 'effort' ),
 					'format' => array(
 						'type'   => 'json_schema',
 						'schema' => $schema,
@@ -97,7 +154,6 @@ final class Anthropic implements Provider {
 			),
 			600
 		);
-		return self::parse( $data );
 	}
 
 	/**
@@ -129,7 +185,7 @@ final class Anthropic implements Provider {
 
 	/** {@inheritDoc} */
 	public function test(): string {
-		$model = Settings::get( self::class, 'model' );
+		$model = $this->setting( 'model' );
 		Http::ok( 'GET', 'https://api.anthropic.com/v1/models/' . rawurlencode( $model ), $this->headers(), null, 15 );
 		/* translators: %s: model name */
 		return sprintf( __( 'Key valid, model %s available.', 'cross-source-fact-check' ), $model );

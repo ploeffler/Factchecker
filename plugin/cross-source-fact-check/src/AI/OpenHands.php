@@ -12,12 +12,15 @@
 
 namespace Factchecker\AI;
 
+use Factchecker\Connections\Connection;
+use Factchecker\Connections\Status;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
  * OpenHands provider with sandbox and anchor conversation.
  */
-final class OpenHands implements Provider {
+final class OpenHands extends Base {
 
 	public const OPT_SANDBOX      = 'factchecker_openhands_sandbox_id';
 	public const OPT_CONVERSATION = 'factchecker_openhands_conversation_id';
@@ -45,6 +48,51 @@ final class OpenHands implements Provider {
 		);
 	}
 
+	/** {@inheritDoc} */
+	public static function paid(): bool {
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public static function external_service(): array {
+		return array(
+			'name'        => 'OpenHands (https://app.all-hands.dev ' . __( 'or your own server', 'cross-source-fact-check' ) . ')',
+			'purpose'     => __( 'Checks and grouping decisions by an agent in a sandbox conversation.', 'cross-source-fact-check' ),
+			'data'        => __( 'Titles and texts of the reports of an event, sent to a sandbox conversation in your account.', 'cross-source-fact-check' ),
+			'terms_url'   => 'https://openhands.dev/tos',
+			'privacy_url' => 'https://openhands.dev/privacy',
+		);
+	}
+
+	/** {@inheritDoc} */
+	public static function legacy(): ?Connection {
+		return self::legacy_connection();
+	}
+
+	/** {@inheritDoc} */
+	public function status( Connection $c ): Status {
+		$self = new self( $c );
+		return $self->run_status(
+			function () use ( $self ): array {
+				$me = Http::ok( 'GET', $self->base() . '/api/v1/users/me', $self->headers(), null, 8 );
+				$id = (string) get_option( self::OPT_CONVERSATION, '' );
+				if ( '' === $id ) {
+					throw new AiException( esc_html__( 'Key valid. Sandbox and anchor conversation are missing: click "Initialize".', 'cross-source-fact-check' ) );
+				}
+				$conversation = $self->conversation( $id );
+				if ( null === $conversation ) {
+					throw new AiException( esc_html__( 'The anchor conversation no longer exists. Please initialize again.', 'cross-source-fact-check' ) );
+				}
+				$own = ! str_contains( $self->base(), 'all-hands.dev' );
+				return array(
+					'account' => is_array( $me ) ? (string) ( $me['email'] ?? $me['login'] ?? $me['name'] ?? '' ) : null,
+					'model'   => '' !== $self->model() ? $self->model() : null,
+					'quota'   => $own ? $self->own_quota( true ) : $self->own_quota(),
+				);
+			}
+		);
+	}
+
 	/**
 	 * Instructions sent once when the anchor conversation starts.
 	 */
@@ -59,7 +107,7 @@ final class OpenHands implements Provider {
 	 * API base without trailing slash.
 	 */
 	private function base(): string {
-		return untrailingslashit( Settings::get( self::class, 'base_url' ) );
+		return untrailingslashit( $this->setting( 'base_url' ) );
 	}
 
 	/**
@@ -68,7 +116,7 @@ final class OpenHands implements Provider {
 	 * @return array<string,string>
 	 */
 	private function headers(): array {
-		return array( 'Authorization' => 'Bearer ' . Settings::get( self::class, 'api_key' ) );
+		return array( 'Authorization' => 'Bearer ' . $this->setting( 'api_key' ) );
 	}
 
 	/**
@@ -96,7 +144,7 @@ final class OpenHands implements Provider {
 				'run'     => true,
 			),
 		);
-		$model = Settings::get( self::class, 'llm_model' );
+		$model = $this->setting( 'llm_model' );
 		if ( '' !== $model ) {
 			$body['llm_model'] = $model;
 		}
@@ -207,6 +255,19 @@ final class OpenHands implements Provider {
 
 	/** {@inheritDoc} */
 	public function complete( string $system, string $user, array $schema ): array {
+		return $this->guarded( fn(): array => array( $this->ask( $system, $user, $schema ), 0.0 ), 0.0 );
+	}
+
+	/**
+	 * Sends one task to the anchor conversation and reads the answer.
+	 *
+	 * @param string              $system System prompt.
+	 * @param string              $user   User prompt.
+	 * @param array<string,mixed> $schema JSON schema.
+	 * @return array<mixed>
+	 * @throws AiException On failure.
+	 */
+	private function ask( string $system, string $user, array $schema ): array {
 		$conversation_id = $this->ensure_running();
 		$marker          = 'fc-' . wp_generate_password( 12, false );
 		$text            = "Task ID: {$marker}\n\n{$system}\n\n{$user}\n\nJSON schema of the answer:\n" . wp_json_encode( $schema );

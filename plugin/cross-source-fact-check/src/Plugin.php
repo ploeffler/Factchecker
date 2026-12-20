@@ -22,6 +22,7 @@ final class Plugin {
 		add_action( 'init', array( Sources\SourcePostType::class, 'register' ) );
 		add_action( 'init', array( Sources\Folders::class, 'register' ) );
 		Data\Schema::maybe_install();
+		AI\Registry::register();
 		Connections\Repository::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();

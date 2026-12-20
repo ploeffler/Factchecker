@@ -7,13 +7,16 @@
 
 namespace Factchecker\AI;
 
+use Factchecker\Connections\Connection;
+use Factchecker\Connections\Status;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Ollama provider. Uses /api/chat with a JSON schema in "format" and thinking off,
  * which keeps small models fast on CPU.
  */
-final class Ollama implements Provider {
+final class Ollama extends Base {
 
 	/** {@inheritDoc} */
 	public static function id(): string {
@@ -33,21 +36,78 @@ final class Ollama implements Provider {
 		);
 	}
 
+	/** {@inheritDoc} */
+	public static function paid(): bool {
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public static function external_service(): array {
+		return array(
+			'name'        => 'Ollama (' . __( 'your own server', 'cross-source-fact-check' ) . ')',
+			'purpose'     => __( 'Checks and grouping decisions by a local model.', 'cross-source-fact-check' ),
+			'data'        => __( 'Titles and texts of the reports of an event. Runs on your infrastructure.', 'cross-source-fact-check' ),
+			'terms_url'   => '',
+			'privacy_url' => '',
+		);
+	}
+
+	/** {@inheritDoc} */
+	public static function legacy(): ?Connection {
+		return self::legacy_connection();
+	}
+
+	/** {@inheritDoc} */
+	public function status( Connection $c ): Status {
+		$self = new self( $c );
+		return $self->run_status(
+			function () use ( $self ): array {
+				$data  = Http::ok( 'GET', $self->base() . '/api/tags', array(), null, 8 );
+				$model = $self->setting( 'model' );
+				if ( ! in_array( $model, array_column( (array) ( $data['models'] ?? array() ), 'name' ), true ) ) {
+					/* translators: %s: model name */
+					throw new AiException( esc_html( sprintf( __( 'Ollama is reachable, but model %s is not loaded.', 'cross-source-fact-check' ), $model ) ) );
+				}
+				return array(
+					'model' => $model,
+					'quota' => $self->own_quota( true ),
+				);
+			},
+			false
+		);
+	}
+
 	/**
 	 * Server URL without trailing slash.
 	 */
 	private function base(): string {
-		return untrailingslashit( Settings::get( self::class, 'base_url' ) );
+		return untrailingslashit( $this->setting( 'base_url' ) );
 	}
 
 	/** {@inheritDoc} */
 	public function complete( string $system, string $user, array $schema ): array {
-		$data = Http::ok(
+		return $this->guarded(
+			fn(): array => array( self::parse( $this->chat( $system, $user, $schema ) ), 0.0 ),
+			0.0
+		);
+	}
+
+	/**
+	 * Sends the /api/chat request.
+	 *
+	 * @param string              $system System prompt.
+	 * @param string              $user   User prompt.
+	 * @param array<string,mixed> $schema JSON schema.
+	 * @return mixed Decoded response.
+	 * @throws AiException On failure.
+	 */
+	private function chat( string $system, string $user, array $schema ) {
+		return Http::ok(
 			'POST',
 			$this->base() . '/api/chat',
 			array(),
 			array(
-				'model'    => Settings::get( self::class, 'model' ),
+				'model'    => $this->setting( 'model' ),
 				'stream'   => false,
 				'think'    => false,
 				'format'   => $schema,
@@ -65,7 +125,6 @@ final class Ollama implements Provider {
 			),
 			600
 		);
-		return self::parse( $data );
 	}
 
 	/**
@@ -86,7 +145,7 @@ final class Ollama implements Provider {
 	/** {@inheritDoc} */
 	public function test(): string {
 		$data  = Http::ok( 'GET', $this->base() . '/api/tags', array(), null, 15 );
-		$model = Settings::get( self::class, 'model' );
+		$model = $this->setting( 'model' );
 		$names = array_column( (array) ( $data['models'] ?? array() ), 'name' );
 		if ( ! in_array( $model, $names, true ) ) {
 			/* translators: %s: model name */

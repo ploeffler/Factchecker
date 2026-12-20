@@ -28,7 +28,7 @@ final class Gate {
 			return 'inactive';
 		}
 		$class = Repository::drivers()[ $c->driver ] ?? null;
-		$paid  = $class ? $class::paid() : true;
+		$paid  = ( $class ? $class::paid() : true ) && '1' !== $c->get( 'free' ); // A connection can declare itself free (own server).
 		if ( $paid && self::lacks_key( $c, $class ) ) {
 			return 'no_key';
 		}
