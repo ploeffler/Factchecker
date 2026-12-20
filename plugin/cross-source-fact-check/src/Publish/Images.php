@@ -64,6 +64,7 @@ final class Images {
 		Fal::register();
 		OpenAIImage::register();
 		add_filter( 'post_thumbnail_html', array( self::class, 'credit' ), 10, 5 );
+		add_filter( 'wp_get_attachment_caption', array( self::class, 'hide_stored_caption' ), 10, 2 );
 		add_action( 'before_delete_post', array( self::class, 'cleanup' ) );
 	}
 
@@ -426,6 +427,22 @@ final class Images {
 		}
 		$caption = self::caption( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) );
 		return '' === $caption ? $html : $html . '<span class="fc-image-credit" style="display:block;font-size:.8em;opacity:.8">' . esc_html( $caption ) . '</span>';
+	}
+
+	/**
+	 * On the public site our images get their credit only once, from credit(),
+	 * in the language of the site: themes that print the stored caption of the
+	 * featured image would show it twice. Admin and REST keep the caption.
+	 *
+	 * @param string|false $caption Stored caption.
+	 * @param int          $id      Attachment id.
+	 * @return string|false
+	 */
+	public static function hide_stored_caption( $caption, $id ) {
+		if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || '' === (string) get_post_meta( (int) $id, self::META, true ) ) {
+			return $caption;
+		}
+		return '';
 	}
 
 	/**
