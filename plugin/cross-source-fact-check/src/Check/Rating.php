@@ -50,9 +50,10 @@ final class Rating {
 	 * @param array<string,mixed> $claim    Claim with kind and evidence.
 	 * @param array<mixed,int>    $clusters Independence cluster by source id.
 	 * @param array<mixed,bool>   $secured  Whether a source is secured, by id.
+	 * @param array<mixed,bool>   $weak     Whether a source gave only a teaser or metadata, by id.
 	 * @return array{rating:string,flags:string[],independent:int}
 	 */
-	public static function claim( array $claim, array $clusters, array $secured ): array {
+	public static function claim( array $claim, array $clusters, array $secured, array $weak = array() ): array {
 		$support    = array();
 		$contradict = array();
 		foreach ( $claim['evidence'] as $item ) {
@@ -63,6 +64,7 @@ final class Rating {
 			}
 		}
 		$independent = count( array_unique( array_map( static fn( $id ) => $clusters[ $id ] ?? $id, $support ) ) );
+		$strong      = count( array_unique( array_map( static fn( $id ) => $clusters[ $id ] ?? $id, array_filter( $support, static fn( $id ): bool => empty( $weak[ $id ] ) ) ) ) );
 		$by_secured  = (bool) array_filter( $support, static fn( $id ): bool => ! empty( $secured[ $id ] ) );
 		$secured_no  = (bool) array_filter( $contradict, static fn( $id ): bool => ! empty( $secured[ $id ] ) );
 		$flags       = array();
@@ -72,15 +74,18 @@ final class Rating {
 		if ( $secured_no && $support ) {
 			$flags[] = 'contradicted_by_secured';
 		}
+		if ( $independent >= 1 && $strong < 1 ) {
+			$flags[] = 'teaser_basis';
+		}
 		if ( 'tatsache' !== $claim['kind'] ) {
 			$rating = 'unverifiable';
 		} elseif ( $by_secured ) {
 			$rating = 'official';
 		} elseif ( $contradict ) {
 			$rating = 'contradictory';
-		} elseif ( $independent >= 2 ) {
-			$rating = 'multiple';
-		} elseif ( 1 === $independent ) {
+		} elseif ( $independent >= 2 && $strong >= 2 ) {
+			$rating = 'multiple'; // Teasers repeat the headline: they do not confirm each other.
+		} elseif ( $independent >= 1 ) {
 			$rating = 'single';
 		} else {
 			$rating = 'unverifiable';

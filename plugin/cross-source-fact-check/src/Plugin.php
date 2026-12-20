@@ -28,6 +28,7 @@ final class Plugin {
 		Fetch\Providers::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
+		Fetch\TextPriority::register();
 		Grouping\Grouper::register();
 		Check\CheckStage::register();
 		Breaking\BreakingStage::register();

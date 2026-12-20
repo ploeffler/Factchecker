@@ -111,6 +111,15 @@ final class SettingsPage {
 		);
 		register_setting(
 			self::GROUP,
+			Publisher::BASIS_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => 'any',
+				'sanitize_callback' => static fn( $value ): string => isset( Publisher::bases()[ $value ] ) ? (string) $value : 'any',
+			)
+		);
+		register_setting(
+			self::GROUP,
 			Images::MODE_OPTION,
 			array(
 				'type'              => 'string',
@@ -501,6 +510,7 @@ final class SettingsPage {
 		self::part_start( false );
 		self::radio_row( __( 'Publishing', 'cross-source-fact-check' ), Publisher::MODE_OPTION, Publisher::modes(), Publisher::mode() );
 		self::number_row( Publisher::THRESHOLD_OPTION, self::numbers()[ Publisher::THRESHOLD_OPTION ], self::numbers()[ Publisher::THRESHOLD_OPTION ][3] );
+		self::radio_row( __( 'Publish from', 'cross-source-fact-check' ), Publisher::BASIS_OPTION, Publisher::bases(), Publisher::basis_setting(), __( 'Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back.', 'cross-source-fact-check' ) );
 		self::row_start( __( 'Language of posts', 'cross-source-fact-check' ), 'fc_target_language' );
 		echo '<select id="fc_target_language" name="' . esc_attr( Target::OPTION ) . '">';
 		$chosen = Target::sanitize( get_option( Target::OPTION, '' ) );
