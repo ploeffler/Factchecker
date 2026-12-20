@@ -835,6 +835,17 @@ final class SettingsPage {
 	private static function tab_focus(): void {
 		echo '<p class="description">' . esc_html__( 'A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug="…"], the running ones with [factchecker_focus_running].', 'cross-source-fact-check' ) . '</p>';
 		echo '<p><a class="button" href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=' . \Factchecker\Focus\Focus::TAXONOMY ) ) . '">' . esc_html__( 'Manage focus topics', 'cross-source-fact-check' ) . '</a> <a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=sections#fc-repair' ) ) . '">' . esc_html__( 'Assign existing posts by the rules (preview first)', 'cross-source-fact-check' ) . '</a></p>';
+		$pending = \Factchecker\Focus\Suggest::pending();
+		if ( $pending ) {
+			echo '<h3>' . esc_html__( 'Suggestions of the AI', 'cross-source-fact-check' ) . '</h3><table class="widefat striped" style="max-width:50em"><thead><tr><th>' . esc_html__( 'Post', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th></th></tr></thead><tbody>';
+			foreach ( $pending as $post_id => $slugs ) {
+				foreach ( $slugs as $slug ) {
+					$term = get_term_by( 'slug', $slug, \Factchecker\Focus\Focus::TAXONOMY );
+					echo '<tr><td><a href="' . esc_url( (string) get_permalink( $post_id ) ) . '">' . esc_html( get_the_title( $post_id ) ) . '</a></td><td>' . esc_html( $term instanceof \WP_Term ? $term->name : $slug ) . '</td><td><a class="button button-primary" href="' . esc_url( \Factchecker\Focus\Suggest::url( $post_id, $slug, 'confirm' ) ) . '">' . esc_html__( 'Confirm', 'cross-source-fact-check' ) . '</a> <a class="button" href="' . esc_url( \Factchecker\Focus\Suggest::url( $post_id, $slug, 'reject' ) ) . '">' . esc_html__( 'Reject', 'cross-source-fact-check' ) . '</a></td></tr>';
+				}
+			}
+			echo '</tbody></table>';
+		}
 		$terms = get_terms(
 			array(
 				'taxonomy'   => \Factchecker\Focus\Focus::TAXONOMY,

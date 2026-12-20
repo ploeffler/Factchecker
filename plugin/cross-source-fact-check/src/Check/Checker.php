@@ -102,7 +102,7 @@ final class Checker {
 	 * @param bool     $body     Whether the answer also holds the full text.
 	 * @return array<string,mixed>
 	 */
-	public static function schema( array $ressorts = array(), bool $body = false ): array {
+	public static function schema( array $ressorts = array(), bool $body = false, array $focus_slugs = array() ): array {
 		$extra = array();
 		if ( $body ) {
 			$extra['body'] = array( 'type' => 'string' );
@@ -127,6 +127,16 @@ final class Checker {
 			$required[]          = 'section';
 			$required[]          = 'subsection';
 			$required[]          = 'keywords';
+		}
+		if ( $focus_slugs ) {
+			$extra['focus'] = array(
+				'type'  => 'array',
+				'items' => array(
+					'type' => 'string',
+					'enum' => array_values( $focus_slugs ),
+				),
+			);
+			$required[]     = 'focus';
 		}
 		return array(
 			'type'                 => 'object',
@@ -223,7 +233,7 @@ final class Checker {
 	 * @param string[]                       $ressorts Allowed ressorts.
 	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,subsection:string,tags:string[]}
 	 */
-	public static function verify( array $answer, array $sources, array $ressorts = array() ): array {
+	public static function verify( array $answer, array $sources, array $ressorts = array(), array $focus_slugs = array() ): array {
 		$sources = array_values( $sources );
 		$claims  = array();
 		$failed  = array();
@@ -282,6 +292,7 @@ final class Checker {
 			'failed'        => $failed,
 			'ressort'       => in_array( $ressort, $ressorts, true ) ? $ressort : '',
 			'tags'          => array_slice( array_values( $tags ), 0, 8 ),
+			'focus'         => array_values( array_intersect( array_map( 'strval', (array) ( $answer['focus'] ?? array() ) ), $focus_slugs ) ),
 		);
 	}
 
@@ -366,15 +377,16 @@ final class Checker {
 		$sources   = array_slice( array_values( $sources ), 0, self::MAX_SOURCES );
 		$conflicts = array_merge( Conflicts::numeric( $sources ), Conflicts::wording( $sources ) );
 		$clusters  = Conflicts::independence( $sources );
-		$schema    = self::schema( $ressorts, Length::target( $level ) > 0 );
-		$system    = self::system( $language ) . ( $ressorts ? self::SUBSECTION_INSTRUCTION : '' ) . Length::instruction( $level ) . \Factchecker\Keywords\Tags::instruction();
+		$focus     = \Factchecker\Focus\Suggest::options();
+		$schema    = self::schema( $ressorts, Length::target( $level ) > 0, array_keys( $focus ) );
+		$system    = self::system( $language ) . ( $ressorts ? self::SUBSECTION_INSTRUCTION : '' ) . Length::instruction( $level ) . \Factchecker\Keywords\Tags::instruction() . \Factchecker\Focus\Suggest::instruction( $focus );
 		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . ( '' !== (string) ( $hints['tree'] ?? '' ) ? $hints['tree'] : implode( ', ', $ressorts ) ) . self::hint_lines( $hints ) : '' );
 		$rounds    = 0;
 		$tools     = array();
 		try {
 			$answer = self::first_answer( $provider, $system, $prompt, $schema, $tools );
 			++$rounds;
-			$result = self::verify( $answer, $sources, $ressorts );
+			$result = self::verify( $answer, $sources, $ressorts, array_keys( $focus ) );
 			$hard   = Base::tiered( $provider, 'hard' );
 			// A stronger model is worth a second look at held checks and conflicting sources, but only when it is another model.
 			$better = $hard !== $provider && $hard instanceof Base && $provider instanceof Base && $hard->model() !== $provider->model();
@@ -388,7 +400,7 @@ final class Checker {
 				$first  = $result;
 				$answer = $hard->complete( $system, $prompt . $fix, $schema );
 				++$rounds;
-				$result = self::verify( $answer, $sources, $ressorts );
+				$result = self::verify( $answer, $sources, $ressorts, array_keys( $focus ) );
 				if ( ! $first['failed'] && ( $result['failed'] || ! $result['claims'] ) ) {
 					$result = $first; // The second look was only for comfort: keep the clean first answer.
 				}
@@ -415,6 +427,7 @@ final class Checker {
 			'image_ok'      => $result['image_ok'],
 			'subsection'    => $result['subsection'],
 			'tags'          => $result['tags'],
+			'focus'         => $result['focus'] ?? array(),
 		);
 		if ( $result['failed'] || ! $result['claims'] ) {
 			return $base + array(
