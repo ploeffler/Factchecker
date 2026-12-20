@@ -42,6 +42,7 @@ final class Plugin {
 		Publish\Rights::register();
 		Display\Frontend::register();
 		Display\EventList::register();
+		Display\Sidebar::register();
 		// The GitHub and Docker builds update themselves from GitHub releases;
 		// the WordPress.org build ships without this class and updates from there.
 		if ( class_exists( Update\GitHubUpdater::class ) ) {
