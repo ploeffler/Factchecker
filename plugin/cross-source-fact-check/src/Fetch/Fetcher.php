@@ -292,37 +292,52 @@ final class Fetcher {
 			if ( $done >= $budget ) {
 				break;
 			}
-			if ( FullText::usable( $row->title, $row->rss_text ) || ! Url::allowed( $row->url ) ) {
-				continue;
+			if ( self::fetch_row_text( $row, $now, $stats ) ) {
+				++$done;
 			}
-			$retry = in_array( $row->fetch_status, array( 'consent_or_login', 'paywall', 'robots_blocked', 'tdm_reserved' ), true ) ? 6 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS;
-			if ( $now - (int) $row->fetch_attempt_at < $retry ) {
-				continue;
-			}
-			++$done;
-			$result = self::download_text( $row->title, $row->url );
-			$change = array(
-				'fetch_status'     => $result['status'],
-				'fetch_attempt_at' => $now,
-			);
-			if ( 'success' === $result['status'] ) {
-				$change['text']        = $result['text'];
-				$change['text_origin'] = 'linked_article';
-			} elseif ( 'paywall' === $result['status'] && mb_strlen( (string) ( $result['teaser'] ?? '' ) ) > mb_strlen( (string) $row->rss_text ) ) {
-				// Metadata teaser (Open Graph, schema.org) as fallback; the paywall stays untouched.
-				$change['text']        = $result['teaser'];
-				$change['text_origin'] = 'meta';
-			}
-			if ( ! empty( $result['image'] ) && '' === (string) ( $row->image_url ?? '' ) ) {
-				$change['image_url'] = $result['image'];
-			}
-			Store::update_article( (int) $row->id, $change );
-			$stats = FullText::record( $stats, $result['status'] );
 		}
 		if ( $done > 0 ) {
 			update_post_meta( $source_id, 'fc_fulltext_stats', $stats );
 		}
 		return $done;
+	}
+
+	/**
+	 * Downloads the article page of one stored report when it needs a text and
+	 * is due for a new attempt.
+	 *
+	 * @param object               $row   Article row (id, url, title, rss_text, image_url, fetch_status, fetch_attempt_at).
+	 * @param int                  $now   Current time.
+	 * @param array<string,mixed>  $stats Statistics of the source, updated.
+	 * @return bool Whether a page was downloaded.
+	 */
+	public static function fetch_row_text( object $row, int $now, array &$stats ): bool {
+		if ( FullText::usable( $row->title, $row->rss_text ) || ! Url::allowed( $row->url ) ) {
+			return false;
+		}
+		$retry = in_array( $row->fetch_status, array( 'consent_or_login', 'paywall', 'robots_blocked', 'tdm_reserved' ), true ) ? 6 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS;
+		if ( $now - (int) $row->fetch_attempt_at < $retry ) {
+			return false;
+		}
+		$result = self::download_text( $row->title, $row->url );
+		$change = array(
+			'fetch_status'     => $result['status'],
+			'fetch_attempt_at' => $now,
+		);
+		if ( 'success' === $result['status'] ) {
+			$change['text']        = $result['text'];
+			$change['text_origin'] = 'linked_article';
+		} elseif ( 'paywall' === $result['status'] && mb_strlen( (string) ( $result['teaser'] ?? '' ) ) > mb_strlen( (string) $row->rss_text ) ) {
+			// Metadata teaser (Open Graph, schema.org) as fallback; the paywall stays untouched.
+			$change['text']        = $result['teaser'];
+			$change['text_origin'] = 'meta';
+		}
+		if ( ! empty( $result['image'] ) && '' === (string) ( $row->image_url ?? '' ) ) {
+			$change['image_url'] = $result['image'];
+		}
+		Store::update_article( (int) $row->id, $change );
+		$stats = FullText::record( $stats, $result['status'] );
+		return true;
 	}
 
 	/**

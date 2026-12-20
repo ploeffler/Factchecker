@@ -41,6 +41,10 @@ final class Renderer {
 		if ( ! empty( $data['previous'] ) ) {
 			$out[] = self::paragraph( '<em>' . esc_html__( 'Continued from:', 'cross-source-fact-check' ) . ' <a href="' . esc_url( $data['previous']['url'] ) . '">' . esc_html( $data['previous']['title'] ) . '</a></em>' );
 		}
+		$notice = Tier::basis_notice( (string) ( $data['basis'] ?? Tier::FULL ) );
+		if ( '' !== $notice ) {
+			$out[] = self::paragraph( '<strong>' . esc_html( $notice ) . '.</strong> ' . esc_html__( 'The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation.', 'cross-source-fact-check' ), 'fc-basis-note' );
+		}
 		if ( '' !== (string) ( $data['summary'] ?? '' ) ) {
 			$out[] = self::paragraph( esc_html( $data['summary'] ) );
 		}
@@ -188,6 +192,7 @@ final class Renderer {
 		$labels = array(
 			'contradicts_secured'     => __( 'other media contradict the secured source', 'cross-source-fact-check' ),
 			'contradicted_by_secured' => __( 'a secured source contradicts', 'cross-source-fact-check' ),
+			'teaser_basis'            => __( 'only teasers or metadata, no full text', 'cross-source-fact-check' ),
 		);
 		return $labels[ $flag ] ?? $flag;
 	}

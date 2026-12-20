@@ -388,10 +388,12 @@ final class Checker {
 			);
 		}
 		$secured = array();
+		$weak    = array();
 		foreach ( $sources as $source ) {
 			$secured[ $source['id'] ] = ! empty( $source['secured'] );
+			$weak[ $source['id'] ]    = isset( $source['tier'] ) && Tier::FULL !== $source['tier'];
 		}
-		$claims = array_map( static fn( array $c ): array => $c + Rating::claim( $c, $clusters, $secured ), $result['claims'] );
+		$claims = array_map( static fn( array $c ): array => $c + Rating::claim( $c, $clusters, $secured, $weak ), $result['claims'] );
 		return $base + array(
 			'status' => 'checked',
 			'claims' => $claims,

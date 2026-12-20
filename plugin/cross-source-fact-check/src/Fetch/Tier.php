@@ -75,6 +75,34 @@ final class Tier {
 	}
 
 	/**
+	 * Basis of a whole event: full when at least one source gave its full text,
+	 * else teaser (some teaser) or meta.
+	 *
+	 * @param string[] $tiers Tier of each source.
+	 */
+	public static function basis( array $tiers ): string {
+		if ( ! $tiers || in_array( self::FULL, $tiers, true ) ) {
+			return self::FULL;
+		}
+		return in_array( self::TEASER, $tiers, true ) ? self::TEASER : self::META;
+	}
+
+	/**
+	 * Short notice for the top of a post and its excerpt; empty with a full text.
+	 *
+	 * @param string $basis Result of basis().
+	 */
+	public static function basis_notice( string $basis ): string {
+		if ( self::TEASER === $basis ) {
+			return __( 'Only teasers evaluated', 'cross-source-fact-check' );
+		}
+		if ( self::META === $basis ) {
+			return __( 'Only metadata evaluated', 'cross-source-fact-check' );
+		}
+		return '';
+	}
+
+	/**
 	 * Sentence for a post: which sources only gave a teaser or metadata.
 	 *
 	 * @param array<int,array<string,mixed>> $sources Sources with publisher and tier.

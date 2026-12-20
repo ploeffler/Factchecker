@@ -218,7 +218,7 @@ final class EventList {
 			if ( is_array( $countries ) && $countries ) {
 				$outlets .= ( '' !== $outlets ? ' · ' : '' ) . implode( ' ', $countries );
 			}
-			$html .= '<tr><td class="fc-events-title"><a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a></td>';
+			$html .= '<tr><td class="fc-events-title"><a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a>' . self::basis_badge( $post->ID ) . '</td>';
 			$html .= '<td>' . $rating . '</td>';
 			$html .= '<td class="fc-nowrap">' . esc_html( self::backed( $claims[ $events[ $post->ID ] ] ?? array() ) ) . '</td>';
 			$html .= '<td class="fc-nowrap">' . esc_html( $outlets ) . '</td>';
@@ -227,6 +227,16 @@ final class EventList {
 		$html .= '</tbody></table>';
 		$html .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
 		return $html . '</div>';
+	}
+
+	/**
+	 * Badge for posts written from teasers or metadata only.
+	 *
+	 * @param int $post_id Post id.
+	 */
+	private static function basis_badge( int $post_id ): string {
+		$notice = \Factchecker\Fetch\Tier::basis_notice( (string) get_post_meta( $post_id, '_fc_basis', true ) );
+		return '' === $notice ? '' : ' <span class="fc-basis-badge" style="font-size:.8em;border:1px solid currentColor;border-radius:3px;padding:0 .35em;white-space:nowrap">' . esc_html( $notice ) . '</span>';
 	}
 
 	/**

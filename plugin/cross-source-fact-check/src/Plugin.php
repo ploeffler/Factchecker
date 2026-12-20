@@ -31,6 +31,7 @@ final class Plugin {
 		Mirror\Receiver::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
+		Fetch\TextPriority::register();
 		Grouping\Grouper::register();
 		Check\CheckStage::register();
 		Breaking\BreakingStage::register();

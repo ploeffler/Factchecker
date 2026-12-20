@@ -24,6 +24,7 @@ final class Publisher {
 	public const MODE_OPTION      = 'factchecker_publish_mode';
 	public const THRESHOLD_OPTION = 'factchecker_publish_min_publishers';
 	public const AUTHOR_OPTION    = 'factchecker_post_author';
+	public const BASIS_OPTION     = 'factchecker_publish_basis';
 	public const FOLLOW_UP_AFTER  = DAY_IN_SECONDS;
 	private const PER_RUN         = 30;
 
@@ -52,6 +53,44 @@ final class Publisher {
 	}
 
 	/**
+	 * Minimum basis for a post.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function bases(): array {
+		return array(
+			'any'      => __( 'as before, with a notice when only teasers were available', 'cross-source-fact-check' ),
+			'one_full' => __( 'only when at least one outlet gave its full text', 'cross-source-fact-check' ),
+			'two_full' => __( 'only when at least two outlets report and one of them gave its full text', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Configured minimum basis.
+	 */
+	public static function basis_setting(): string {
+		$basis = (string) get_option( self::BASIS_OPTION, 'any' );
+		return isset( self::bases()[ $basis ] ) ? $basis : 'any';
+	}
+
+	/**
+	 * Whether the basis (outlets with full text, outlets in all) is enough.
+	 *
+	 * @param string $setting   any, one_full or two_full.
+	 * @param int    $full      Outlets with full text.
+	 * @param int    $publishers Outlets in all.
+	 */
+	public static function basis_enough( string $setting, int $full, int $publishers ): bool {
+		if ( 'one_full' === $setting ) {
+			return $full >= 1;
+		}
+		if ( 'two_full' === $setting ) {
+			return $full >= 1 && $publishers >= 2;
+		}
+		return true;
+	}
+
+	/**
 	 * What to do with an event.
 	 *
 	 * @param array<string,mixed> $event Event: publisher_count, rating, status, article_count, breaking (active breaking news).
@@ -67,6 +106,9 @@ final class Publisher {
 		$breaking = ! empty( $event['breaking'] );
 		if ( (int) $event['publisher_count'] < $min && ! $official && ! $breaking ) {
 			return 'skip';
+		}
+		if ( ! $official && ! $breaking && isset( $event['full_media'] ) && ! self::basis_enough( (string) ( $event['basis_setting'] ?? 'any' ), (int) $event['full_media'], (int) $event['publisher_count'] ) ) {
+			return 'skip'; // Not enough full texts yet; the event moves up in the text queue.
 		}
 		$checked = 'checked' === ( $event['status'] ?? '' ) && '' !== (string) ( $event['rating'] ?? '' );
 		if ( empty( $post ) ) {
@@ -179,6 +221,7 @@ final class Publisher {
 			);
 		}
 		$sources = self::sources( $articles, Store::event_articles( (int) $event->id ) );
+		$tiers   = array_column( $sources, 'tier' );
 		$claims  = array();
 		foreach ( Store::claims_of( array( (int) $event->id ) )[ (int) $event->id ] ?? array() as $c ) {
 			$evidence = array();
@@ -224,6 +267,8 @@ final class Publisher {
 			'rating'       => (string) $event->rating,
 			'status'       => (string) $event->status,
 			'breaking'     => (int) ( $event->breaking_at ?? 0 ) > 0,
+			'basis'        => Tier::basis( $tiers ),
+			'full_media'   => count( array_filter( $tiers, static fn( $t ): bool => Tier::FULL === $t ) ),
 			'claims'       => $claims,
 			'coverage'     => $coverage,
 			'conflicts'    => $conflicts,
@@ -316,7 +361,18 @@ final class Publisher {
 		$hash     = md5( $content . '|' . self::event_title( $event ) . '|' . implode( Categories::SEPARATOR, $data['section_path'] ) . '|' . implode( ',', $data['tags'] ) );
 		$state    = self::post_state( $post_id );
 		$breaking = self::breaking_until( $event ) > time();
-		$action   = self::decide( array( 'breaking' => $breaking ) + (array) $event, $state, self::mode(), self::threshold(), $hash, time() );
+		$action   = self::decide(
+			array(
+				'breaking'      => $breaking,
+				'full_media'    => $data['full_media'],
+				'basis_setting' => self::basis_setting(),
+			) + (array) $event,
+			$state,
+			self::mode(),
+			self::threshold(),
+			$hash,
+			time()
+		);
 		if ( 'skip' === $action ) {
 			$waiting = empty( $state['deleted'] ) && (int) $event->article_count > (int) ( $state['article_count'] ?? 0 );
 			if ( $state && ! $waiting ) {
@@ -335,7 +391,7 @@ final class Publisher {
 		$postarr = array(
 			'post_title'   => self::title( self::event_title( $event ) ),
 			'post_content' => $content,
-			'post_excerpt' => (string) $event->summary,
+			'post_excerpt' => trim( ( '' !== Tier::basis_notice( $data['basis'] ) ? Tier::basis_notice( $data['basis'] ) . '. ' : '' ) . (string) $event->summary ),
 			'post_type'    => 'post',
 		);
 		if ( $post_id ) {
@@ -362,6 +418,7 @@ final class Publisher {
 		wp_set_object_terms( $post_id, '' !== (string) $event->rating ? array( Categories::rating_term( (string) $event->rating ) ) : array(), Categories::RATING_TAX );
 		wp_set_object_terms( $post_id, (array) ( $data['coverage']['countries'] ?? array() ), Categories::REGION_TAX );
 		update_post_meta( $post_id, '_fc_event_id', $event_id );
+		update_post_meta( $post_id, '_fc_basis', $data['basis'] );
 		update_post_meta( $post_id, '_fc_summary', (string) $event->summary );
 		update_post_meta( $post_id, '_fc_content_hash', $hash );
 		update_post_meta( $post_id, '_fc_saved_hash', md5( (string) get_post_field( 'post_content', $post_id, 'raw' ) ) );

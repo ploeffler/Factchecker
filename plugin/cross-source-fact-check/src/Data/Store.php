@@ -74,6 +74,20 @@ final class Store {
 	}
 
 	/**
+	 * Reports without article text that belong to events several media cover.
+	 *
+	 * @param int $since Only reports first seen after this time.
+	 * @param int $limit Most rows.
+	 * @return object[]
+	 */
+	public static function priority_texts( int $since, int $limit ): array {
+		global $wpdb;
+		$articles = Schema::table( 'articles' );
+		$events   = Schema::table( 'events' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT a.id, a.source_id, a.url, a.title, a.rss_text, a.image_url, a.fetch_status, a.fetch_attempt_at, e.publisher_count FROM {$articles} a INNER JOIN {$events} e ON e.id = a.event_id WHERE a.text_origin = 'rss' AND a.first_seen_at > %d AND e.publisher_count >= 2 ORDER BY e.publisher_count DESC, a.first_seen_at DESC LIMIT %d", $since, $limit ) );
+	}
+
+	/**
 	 * Latest articles of a source for the tier statistics.
 	 *
 	 * @param int $source_id Source post id.
