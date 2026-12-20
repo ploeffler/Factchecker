@@ -32,6 +32,7 @@ final class Plugin {
 		Mirror\Pickup::register();
 		Mirror\Puller::register();
 		Mirror\Reconcile::register();
+		Stats\Nightly::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
 		Fetch\TextPriority::register();
@@ -60,6 +61,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			Admin\Branding::register();
 			Admin\EventsPage::register();
+			Admin\StatsPage::register();
 			Admin\SourcesAdmin::register();
 			Admin\SourcesDrawer::register();
 			Admin\WebSourcesAdmin::register();

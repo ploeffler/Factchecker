@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '6';
+	public const VERSION = '7';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
@@ -49,6 +49,8 @@ final class Schema {
 		$claims   = self::table( 'claims' );
 		$evidence = self::table( 'evidence' );
 		$checks   = self::table( 'checks' );
+		$stats    = self::table( 'stats' );
+		$pairs_st = self::table( 'stat_pairs' );
 		dbDelta(
 			"CREATE TABLE {$articles} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -142,6 +144,36 @@ CREATE TABLE {$evidence} (
   quote text NOT NULL,
   PRIMARY KEY  (id),
   KEY claim_id (claim_id)
+) {$charset};
+CREATE TABLE {$stats} (
+  day date NOT NULL,
+  source_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  ressort varchar(60) NOT NULL DEFAULT '',
+  publisher varchar(190) NOT NULL DEFAULT '',
+  articles int(10) unsigned NOT NULL DEFAULT 0,
+  full_text int(10) unsigned NOT NULL DEFAULT 0,
+  teaser int(10) unsigned NOT NULL DEFAULT 0,
+  meta int(10) unsigned NOT NULL DEFAULT 0,
+  checked int(10) unsigned NOT NULL DEFAULT 0,
+  templates int(10) unsigned NOT NULL DEFAULT 0,
+  derived int(10) unsigned NOT NULL DEFAULT 0,
+  events int(10) unsigned NOT NULL DEFAULT 0,
+  firsts int(10) unsigned NOT NULL DEFAULT 0,
+  lags text NOT NULL,
+  supports int(10) unsigned NOT NULL DEFAULT 0,
+  confirmed int(10) unsigned NOT NULL DEFAULT 0,
+  contradicted int(10) unsigned NOT NULL DEFAULT 0,
+  disputes int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (day,source_id,ressort),
+  KEY source_id (source_id)
+) {$charset};
+CREATE TABLE {$pairs_st} (
+  day date NOT NULL,
+  source_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  from_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  n int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (day,source_id,from_id),
+  KEY from_id (from_id)
 ) {$charset};"
 		);
 		update_option( self::OPTION, self::VERSION );
@@ -152,7 +184,7 @@ CREATE TABLE {$evidence} (
 	 */
 	public static function drop(): void {
 		global $wpdb;
-		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence' ) as $name ) {
+		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'stats', 'stat_pairs' ) as $name ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table( $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 		}
 		delete_option( self::OPTION );

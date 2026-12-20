@@ -208,7 +208,7 @@ final class Store {
 		}
 		$table  = Schema::table( 'articles' );
 		$list   = implode( ',', array_map( 'intval', $event_ids ) );
-		$rows   = $wpdb->get_results( "SELECT id, event_id, publisher, url, title, published_at, first_seen_at, text_origin FROM {$table} WHERE event_id IN ({$list}) ORDER BY first_seen_at" );
+		$rows   = $wpdb->get_results( "SELECT id, event_id, source_id, publisher, url, title, published_at, first_seen_at, text_origin FROM {$table} WHERE event_id IN ({$list}) ORDER BY first_seen_at" );
 		$result = array();
 		foreach ( (array) $rows as $row ) {
 			$result[ (int) $row->event_id ][] = $row;
