@@ -102,6 +102,20 @@ final class Discovery {
 	}
 
 	/**
+	 * Well-known feed addresses to try when a page announces none.
+	 *
+	 * @param string $page Any address of the site.
+	 * @return string[]
+	 */
+	public static function feed_paths( string $page ): array {
+		$origin = Sitemap::origin( $page );
+		if ( '' === $origin ) {
+			return array();
+		}
+		return array_map( static fn( string $path ): string => $origin . $path, array( '/feed', '/rss', '/rss.xml', '/atom.xml', '/index.xml', '/feed.xml' ) );
+	}
+
+	/**
 	 * URLs from free text: one per line, or separated by spaces or commas.
 	 *
 	 * @param string $text Input.

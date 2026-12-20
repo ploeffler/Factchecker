@@ -42,6 +42,7 @@ final class Plugin {
 			Admin\Branding::register();
 			Admin\EventsPage::register();
 			Admin\SourcesAdmin::register();
+			Admin\WebSourcesAdmin::register();
 			Admin\AiSettingsPage::register();
 			Admin\SettingsPage::register();
 		}

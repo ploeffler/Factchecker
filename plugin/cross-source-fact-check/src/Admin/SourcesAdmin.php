@@ -488,13 +488,14 @@ final class SourcesAdmin {
 		wp_nonce_field( 'factchecker_source_' . $post->ID, 'factchecker_source_nonce' );
 		$m    = static fn( string $key ) => get_post_meta( $post->ID, $key, true );
 		$text = array(
-			'fc_feed_url' => array( __( 'Feed URL', 'cross-source-fact-check' ), 'url' ),
+			'fc_feed_url' => array( __( 'Feed URL or address', 'cross-source-fact-check' ), 'url' ),
 			'fc_site_url' => array( __( 'Website', 'cross-source-fact-check' ), 'url' ),
 			'fc_owner'    => array( __( 'Owner/publisher', 'cross-source-fact-check' ), 'text' ),
 			'fc_country'  => array( __( 'Country (ISO code, e.g. AT)', 'cross-source-fact-check' ), 'text' ),
 			'fc_language' => array( __( 'Language (e.g. de)', 'cross-source-fact-check' ), 'text' ),
 		);
 		echo '<table class="form-table" role="presentation">';
+		WebSourcesAdmin::box_rows( $post );
 		foreach ( $text as $key => [ $label, $type ] ) {
 			echo '<tr><th><label for="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><input class="regular-text" type="' . esc_attr( $type ) . '" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( (string) $m( $key ) ) . '"></td></tr>';
 		}
@@ -676,6 +677,7 @@ final class SourcesAdmin {
 		foreach ( array( 'fc_feed_url', 'fc_site_url' ) as $key ) {
 			update_post_meta( $post_id, $key, esc_url_raw( $value( $key ) ) );
 		}
+		WebSourcesAdmin::save( $post_id, $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		update_post_meta( $post_id, 'fc_owner', $value( 'fc_owner' ) );
 		update_post_meta( $post_id, 'fc_filter_rules', isset( $_POST['fc_filter_rules'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fc_filter_rules'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		update_post_meta( $post_id, 'fc_country', strtoupper( substr( preg_replace( '/[^a-z]/i', '', $value( 'fc_country' ) ), 0, 2 ) ) );
@@ -817,6 +819,7 @@ final class SourcesAdmin {
 		echo '<p><label><input type="checkbox" name="fulltext" value="1"> ' . esc_html__( 'Load article text from linked pages', 'cross-source-fact-check' ) . '</label></p>';
 		submit_button( __( 'Import', 'cross-source-fact-check' ) );
 		echo '</form>';
+		WebSourcesAdmin::render_form();
 		self::render_export_form();
 		echo '</div>';
 	}
@@ -990,7 +993,7 @@ final class SourcesAdmin {
 		}
 		if ( $failed ) {
 			/* translators: %s: hosts */
-			$message .= ' ' . sprintf( __( 'No feed found at: %s.', 'cross-source-fact-check' ), implode( ', ', array_unique( $failed ) ) );
+			$message .= ' ' . sprintf( __( 'No feed found at: %s.', 'cross-source-fact-check' ), implode( ', ', array_unique( $failed ) ) ) . ' ' . __( 'For a page without a feed use "Source without a feed" below.', 'cross-source-fact-check' );
 		}
 		set_transient( self::NOTICE, $message, MINUTE_IN_SECONDS );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::IMPORT_SLUG ) );
@@ -1047,6 +1050,13 @@ final class SourcesAdmin {
 			);
 		}
 		$page_title = preg_match( '/<title[^>]*>(.*?)<\/title>/is', $body, $m ) ? trim( html_entity_decode( wp_strip_all_tags( $m[1] ) ) ) : '';
+		if ( ! Discovery::feed_links( $body, $url ) ) {
+			$probed = WebSourcesAdmin::probe( $url );
+			if ( $probed ) {
+				$probed[0]['title'] = '' !== $page_title ? $page_title : $probed[0]['title'];
+				return $probed;
+			}
+		}
 		return array_map(
 			static fn( array $feed ): array => array(
 				'feed_url' => $feed['feed_url'],
@@ -1060,11 +1070,12 @@ final class SourcesAdmin {
 	/**
 	 * Creates one source.
 	 *
-	 * @param array{feed_url:string,title:string,site_url:string} $feed     Feed.
-	 * @param bool                                                $fulltext Load article texts.
-	 * @param string                                              $folder   Folder name, empty for none.
+	 * @param array{feed_url:string,title:string,site_url:string,type?:string} $feed     Feed.
+	 * @param bool                                                            $fulltext Load article texts.
+	 * @param string                                                          $folder   Folder name, empty for none.
+	 * @return int Source id, 0 on failure.
 	 */
-	private static function create( array $feed, bool $fulltext, string $folder = '' ): void {
+	public static function create( array $feed, bool $fulltext, string $folder = '' ): int {
 		$id = wp_insert_post(
 			array(
 				'post_type'   => SourcePostType::NAME,
@@ -1073,8 +1084,9 @@ final class SourcesAdmin {
 			)
 		);
 		if ( ! $id || is_wp_error( $id ) ) {
-			return;
+			return 0;
 		}
+		update_post_meta( $id, 'fc_source_type', \Factchecker\Fetch\WebSource::type( $feed['type'] ?? 'rss' ) );
 		update_post_meta( $id, 'fc_feed_url', esc_url_raw( $feed['feed_url'] ) );
 		update_post_meta( $id, 'fc_site_url', esc_url_raw( $feed['site_url'] ) );
 		update_post_meta( $id, 'fc_active', true );
@@ -1084,5 +1096,6 @@ final class SourcesAdmin {
 		if ( $term ) {
 			wp_set_object_terms( $id, array( $term ), Folders::TAXONOMY );
 		}
+		return (int) $id;
 	}
 }
