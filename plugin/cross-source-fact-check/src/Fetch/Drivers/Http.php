@@ -22,14 +22,15 @@ final class Http {
 	 * @param string              $key     Key sent as bearer token.
 	 * @param array<string,mixed> $body    JSON body for POST.
 	 * @param int                 $timeout Seconds.
+	 * @param string              $scheme  Authorization scheme (Bearer, or Key for fal.ai).
 	 * @return array<string,mixed> Decoded JSON (an empty array for an empty answer).
 	 * @throws \RuntimeException On network errors, non-2xx answers and invalid JSON.
 	 */
-	public static function json( string $method, string $url, string $key, array $body = array(), int $timeout = 25 ): array {
+	public static function json( string $method, string $url, string $key, array $body = array(), int $timeout = 25, string $scheme = 'Bearer' ): array {
 		$args = array(
 			'timeout' => $timeout,
 			'headers' => array(
-				'Authorization' => 'Bearer ' . $key,
+				'Authorization' => $scheme . ' ' . $key,
 				'Content-Type'  => 'application/json',
 				'Accept'        => 'application/json',
 			),
