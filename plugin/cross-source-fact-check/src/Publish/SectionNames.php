@@ -74,4 +74,24 @@ final class SectionNames {
 		$group = self::group( $a );
 		return '' !== $group && self::group( $b ) === $group;
 	}
+
+	/**
+	 * Which of the given category names stands for each standard section.
+	 *
+	 * @param string[] $names Names of existing categories (under the parent category).
+	 * @return array<string,string[]> Group => the existing names that belong to it (empty when none).
+	 */
+	public static function assign( array $names ): array {
+		$out = array();
+		foreach ( array_keys( self::groups() ) as $group ) {
+			$out[ $group ] = array();
+		}
+		foreach ( $names as $name ) {
+			$group = self::group( (string) $name );
+			if ( '' !== $group ) {
+				$out[ $group ][] = (string) $name;
+			}
+		}
+		return $out;
+	}
 }

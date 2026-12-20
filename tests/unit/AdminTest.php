@@ -74,4 +74,18 @@ final class AdminTest extends TestCase {
 		preg_match( '/function rights_table.*?function tab_images/s', $src, $m );
 		$this->assertStringNotContainsString( '<details', $m[0] );
 	}
+
+	public function test_standard_names_are_assigned_to_existing_categories(): void {
+		$found = \Factchecker\Publish\SectionNames::assign( array( 'Sport', 'Politik', 'Sports', 'Eigenes' ) );
+		$this->assertSame( array( 'Sport', 'Sports' ), $found['sports'] );
+		$this->assertSame( array( 'Politik' ), $found['politics'] );
+		$this->assertSame( array(), $found['culture'] );
+		$this->assertArrayNotHasKey( 'Eigenes', array_flip( array_merge( ...array_values( $found ) ) ) );
+	}
+
+	public function test_breaking_category_is_a_setting_of_the_sections_tab(): void {
+		$src = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/src/Admin/SettingsPage.php' );
+		$this->assertMatchesRegularExpression( '/function tab_sections.*?Categories::BREAKING_OPTION.*?function standard_names_table/s', $src );
+		$this->assertStringContainsString( 'register_setting', substr( $src, (int) strpos( $src, 'Categories::BREAKING_OPTION' ) - 120, 140 ) );
+	}
 }
