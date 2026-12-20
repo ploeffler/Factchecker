@@ -32,9 +32,13 @@ final class Repair {
 	 */
 	public static function tasks(): array {
 		$tasks = array(
-			'headings' => array(
+			'headings'   => array(
 				'label' => __( 'Fix headings in posts', 'cross-source-fact-check' ),
 				'text'  => __( 'Turns "## Heading" lines that are shown as plain text into real headings.', 'cross-source-fact-check' ),
+			),
+			'categories' => array(
+				'label' => __( 'Merge duplicate sections', 'cross-source-fact-check' ),
+				'text'  => __( 'Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays.', 'cross-source-fact-check' ),
 			),
 		);
 		/**
@@ -107,6 +111,9 @@ final class Repair {
 	public static function run( string $task, bool $apply ): int {
 		if ( 'headings' === $task ) {
 			return self::headings( $apply );
+		}
+		if ( 'categories' === $task ) {
+			return CategoryMerge::run( $apply );
 		}
 		return (int) apply_filters( 'factchecker_repair_run_' . $task, 0, $apply );
 	}
