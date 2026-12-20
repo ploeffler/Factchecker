@@ -36,7 +36,7 @@ final class Categories {
 	 * Section for everything else; always part of the list.
 	 */
 	public static function fallback(): string {
-		return __( 'Other', 'cross-source-fact-check' );
+		return (string) \Factchecker\Lang\Target::run( static fn(): string => __( 'Other', 'cross-source-fact-check' ) );
 	}
 
 	/**
@@ -45,16 +45,19 @@ final class Categories {
 	 * @return string[]
 	 */
 	public static function defaults(): array {
-		return array(
-			__( 'Politics', 'cross-source-fact-check' ),
-			__( 'Business', 'cross-source-fact-check' ),
-			__( 'Local & crime', 'cross-source-fact-check' ),
-			__( 'World', 'cross-source-fact-check' ),
-			__( 'Science', 'cross-source-fact-check' ),
-			__( 'Culture', 'cross-source-fact-check' ),
-			__( 'Sports', 'cross-source-fact-check' ),
-			__( 'Regional', 'cross-source-fact-check' ),
-			self::fallback(),
+		// In the language of the posts, not the language of the admin who happens to open the page.
+		return (array) \Factchecker\Lang\Target::run(
+			static fn(): array => array(
+				__( 'Politics', 'cross-source-fact-check' ),
+				__( 'Business', 'cross-source-fact-check' ),
+				__( 'Local & crime', 'cross-source-fact-check' ),
+				__( 'World', 'cross-source-fact-check' ),
+				__( 'Science', 'cross-source-fact-check' ),
+				__( 'Culture', 'cross-source-fact-check' ),
+				__( 'Sports', 'cross-source-fact-check' ),
+				__( 'Regional', 'cross-source-fact-check' ),
+				__( 'Other', 'cross-source-fact-check' ),
+			)
 		);
 	}
 
@@ -214,7 +217,7 @@ final class Categories {
 	public static function parent(): int {
 		$value = get_option( self::PARENT_OPTION, null );
 		if ( null === $value || false === $value ) {
-			$name  = __( 'News', 'cross-source-fact-check' );
+			$name  = (string) \Factchecker\Lang\Target::run( static fn(): string => __( 'News', 'cross-source-fact-check' ) );
 			$term  = term_exists( $name, 'category' );
 			$term  = $term ? $term : wp_insert_term( $name, 'category' );
 			$value = is_wp_error( $term ) ? 0 : (int) $term['term_id'];
@@ -234,6 +237,15 @@ final class Categories {
 			if ( Sections::key( $name ) === Sections::key( $ressort ) ) {
 				$match = $name;
 				break;
+			}
+		}
+		if ( null === $match ) {
+			// "Politik" for a site whose section is called "Politics" (and the other way round).
+			foreach ( self::ressorts() as $name ) {
+				if ( SectionNames::same( $name, $ressort ) ) {
+					$match = $name;
+					break;
+				}
 			}
 		}
 		$ressort = $match ?? self::fallback();
@@ -311,8 +323,11 @@ final class Categories {
 		$blocked = (string) get_option( Sections::BLOCKLIST_OPTION, Sections::DEFAULT_BLOCKLIST );
 		$count   = count( $path );
 		for ( $i = 1; $i < $count && $parent; $i++ ) {
+			if ( SectionNames::same( $path[ $i ], $path[ $i - 1 ] ) ) {
+				continue; // "Sport" below "Sports" says nothing new.
+			}
 			$trail[] = $path[ $i ];
-			$term    = term_exists( $path[ $i ], 'category', $parent );
+			$term    = term_exists( $path[ $i ], 'category', $parent ) ?: self::equivalent_child( $parent, $path[ $i ] );
 			if ( ! $term ) {
 				$configured = in_array( Sections::key( implode( self::SEPARATOR, $trail ) ), $known, true );
 				if ( ! $configured && ( ! Sections::plausible( $path[ $i ], $blocked ) || self::new_budget_left() < 1 ) ) {
@@ -330,6 +345,29 @@ final class Categories {
 			$ids[]  = $parent;
 		}
 		return array_values( array_filter( $ids ) );
+	}
+
+	/**
+	 * Child category of a parent that means the same as a name ("Sport" for "Sports").
+	 *
+	 * @param int    $parent_id Parent term id.
+	 * @param string $name   Name.
+	 * @return int Term id, 0 if none.
+	 */
+	public static function equivalent_child( int $parent_id, string $name ): int {
+		$children = get_terms(
+			array(
+				'taxonomy'   => 'category',
+				'parent'     => $parent_id,
+				'hide_empty' => false,
+			)
+		);
+		foreach ( is_array( $children ) ? $children : array() as $child ) {
+			if ( SectionNames::same( (string) $child->name, $name ) ) {
+				return (int) $child->term_id;
+			}
+		}
+		return 0;
 	}
 
 	/**
@@ -363,7 +401,7 @@ final class Categories {
 		if ( ! $create ) {
 			return 0;
 		}
-		$name = __( 'Breaking news', 'cross-source-fact-check' );
+		$name = (string) \Factchecker\Lang\Target::run( static fn(): string => __( 'Breaking news', 'cross-source-fact-check' ) );
 		$term = term_exists( $name, 'category', self::parent() );
 		$term = $term ? $term : wp_insert_term( $name, 'category', array( 'parent' => self::parent() ) );
 		$id   = is_wp_error( $term ) ? 0 : (int) $term['term_id'];

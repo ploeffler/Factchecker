@@ -18,6 +18,7 @@ final class Plugin {
 	 * Registers hooks once WordPress has loaded all plugins.
 	 */
 	public static function boot(): void {
+		Lang\LocaleFallback::register();
 		add_action( 'init', array( self::class, 'load_textdomain' ), 0 );
 		add_action( 'init', array( Sources\SourcePostType::class, 'register' ) );
 		add_action( 'init', array( Sources\Folders::class, 'register' ) );
@@ -66,7 +67,7 @@ final class Plugin {
 	 */
 	public static function load_textdomain_for( string $locale ): void {
 		unload_textdomain( 'cross-source-fact-check' );
-		$file = FACTCHECKER_DIR . 'languages/cross-source-fact-check-' . $locale . '.mo';
+		$file = Lang\LocaleFallback::mofile( FACTCHECKER_DIR . 'languages/cross-source-fact-check-' . $locale . '.mo', 'cross-source-fact-check' );
 		if ( preg_match( '/^[a-z]{2,3}(_[A-Z]{2})?$/', $locale ) && is_readable( $file ) ) {
 			load_textdomain( 'cross-source-fact-check', $file );
 		}
