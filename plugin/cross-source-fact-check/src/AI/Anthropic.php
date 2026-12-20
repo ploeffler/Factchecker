@@ -72,10 +72,12 @@ final class Anthropic extends Base implements ToolCapable {
 		$log    = array();
 		$answer = $this->guarded(
 			function () use ( $system, $user, $schema, $config, &$log ): array {
-				$data = $this->request( $system, $user, $schema, $config );
+				$data = $this->request( $system . "\n\n" . Tools::rules( $config ), $user, $schema, $config );
 				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
 				$log  = is_array( $data ) ? Tools::log_from_blocks( (array) ( $data['content'] ?? array() ), $this->connection ) : array();
-				return array( self::parse( $data ), $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) ), array( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ), 0 ) );
+				$cost = $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) );
+				Tools::add_cost( $this->connection, $cost );
+				return array( self::parse( $data ), $cost, array( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ), 0 ) );
 			},
 			$this->estimate( $system, $user )
 		);

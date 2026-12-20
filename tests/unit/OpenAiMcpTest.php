@@ -34,13 +34,14 @@ final class OpenAiMcpTest extends TestCase {
 					'limit_calls' => 10,
 					'settings'    => array_merge(
 						array(
-							'api_key'     => self::KEY,
-							'mcp_enabled' => '1',
-							'mcp_url'     => 'https://mcp.apify.com',
-							'mcp_name'    => 'apify',
-							'mcp_token'   => self::TOK,
-							'mcp_tools'   => 'search-actors, call-actor',
-							'mcp_per_day' => '2',
+							'api_key'        => self::KEY,
+							'mcp_enabled'    => '1',
+							'mcp_url'        => 'https://mcp.apify.com',
+							'mcp_name'       => 'apify',
+							'mcp_token'      => self::TOK,
+							'mcp_tools'      => 'search-actors, call-actor',
+							'mcp_per_day'    => '2',
+							'mcp_cost_limit' => '5',
 						),
 						$settings
 					),
@@ -238,5 +239,59 @@ final class OpenAiMcpTest extends TestCase {
 				'output' => array(),
 			)
 		);
+	}
+
+	public function test_without_any_limit_tools_stay_off(): void {
+		foreach ( array(
+			'mcp_cost_limit' => '',
+			'mcp_per_day'    => '0',
+			'mcp_max_calls'  => '0',
+		) as $field => $value ) {
+			$this->assertNull( Tools::config( $this->conn( array( $field => $value ) ) ), $field );
+		}
+		$this->assertSame( 5, Tools::config( $this->conn() )['max_calls'], 'default 5 calls' );
+	}
+
+	public function test_call_cap_goes_to_the_request_and_the_rules_to_the_prompt(): void {
+		$c    = $this->conn(
+			array(
+				'mcp_max_calls' => '3',
+				'mcp_run_cap'   => '0.25',
+			)
+		);
+		$conf = Tools::config( $c );
+		$this->assertSame( 3, ( new OpenAI( $c ) )->responses_body( 's', 'u', null, $conf )['max_tool_calls'] );
+		$rules = Tools::rules( $conf );
+		$this->assertStringContainsString( 'at most 3 times', $rules );
+		$this->assertStringContainsString( 'limit its price to 0.25 US dollars', $rules );
+		$this->answer( array( $this->message( '{"ok":true}' ) ) );
+		( new OpenAI( $c ) )->complete_with_tools( 'sys', 'u', array( 'type' => 'object' ) );
+		$sent = json_decode( (string) $GLOBALS['fc_ai_calls'][0]['args']['body'], true );
+		$this->assertStringContainsString( 'at most 3 times', $sent['instructions'] );
+	}
+
+	public function test_cost_limit_ends_tools_for_the_day_and_cost_is_shown_in_the_site_currency(): void {
+		$c = $this->conn(
+			array(
+				'mcp_cost_limit' => '0.01',
+				'mcp_per_day'    => '9',
+			)
+		);
+		$this->answer(
+			array( $this->message( '{"ok":true}' ) ),
+			array(
+				'input_tokens'  => 100000,
+				'output_tokens' => 10000,
+			)
+		);
+		$p = new OpenAI( $c );
+		$this->assertTrue( $p->tools_ready() );
+		$p->complete_with_tools( 's', 'u', array( 'type' => 'object' ) );
+		$this->assertGreaterThan( 0.01, Tools::cost_today( $c ) );
+		$this->assertFalse( $p->tools_ready(), 'limit reached: the check goes on without tools' );
+		$line = Tools::usage_line( $c );
+		$this->assertStringContainsString( '1 of 9 checks', $line );
+		$this->assertStringContainsString( '≈', $line, 'approximation marked' );
+		$this->assertStringContainsString( 'Tools are off', Tools::usage_line( $this->conn( array( 'mcp_cost_limit' => '' ) ) ) );
 	}
 }

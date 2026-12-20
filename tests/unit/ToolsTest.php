@@ -35,7 +35,13 @@ final class ToolsTest extends TestCase {
 					'label'       => 'Claude',
 					'purposes'    => array( 'check' ),
 					'limit_calls' => 50,
-					'settings'    => array_merge( array( 'api_key' => self::KEY, 'model' => 'claude-opus-5-5' ), $settings ),
+					'settings'    => array_merge(
+						array(
+							'api_key' => self::KEY,
+							'model'   => 'claude-opus-5-5',
+						),
+						$settings
+					),
 				),
 				$over
 			)
@@ -43,7 +49,18 @@ final class ToolsTest extends TestCase {
 	}
 
 	private function tools_on( array $extra = array() ): array {
-		return array_merge( array( 'mcp_enabled' => '1', 'mcp_url' => 'https://mcp.apify.com', 'mcp_name' => 'apify', 'mcp_token' => self::TOKEN, 'mcp_tools' => 'search-actors, call-actor', 'mcp_per_day' => '3' ), $extra );
+		return array_merge(
+			array(
+				'mcp_enabled'    => '1',
+				'mcp_url'        => 'https://mcp.apify.com',
+				'mcp_name'       => 'apify',
+				'mcp_token'      => self::TOKEN,
+				'mcp_tools'      => 'search-actors, call-actor',
+				'mcp_per_day'    => '3',
+				'mcp_cost_limit' => '5',
+			),
+			$extra
+		);
 	}
 
 	/**
@@ -62,7 +79,22 @@ final class ToolsTest extends TestCase {
 	}
 
 	private static function plain( array $answer ): array {
-		return array( 200, array( 'stop_reason' => 'end_turn', 'content' => array( array( 'type' => 'text', 'text' => json_encode( $answer ) ) ), 'usage' => array( 'input_tokens' => 100, 'output_tokens' => 50 ) ) );
+		return array(
+			200,
+			array(
+				'stop_reason' => 'end_turn',
+				'content'     => array(
+					array(
+						'type' => 'text',
+						'text' => json_encode( $answer ),
+					),
+				),
+				'usage'       => array(
+					'input_tokens'  => 100,
+					'output_tokens' => 50,
+				),
+			),
+		);
 	}
 
 	private static function with_tools( array $answer ): array {
@@ -71,20 +103,62 @@ final class ToolsTest extends TestCase {
 			array(
 				'stop_reason' => 'end_turn',
 				'content'     => array(
-					array( 'type' => 'text', 'text' => 'Ich suche kurz nach dem Vorfall.' ),
-					array( 'type' => 'mcp_tool_use', 'id' => 'tu1', 'name' => 'search-actors', 'server_name' => 'apify', 'input' => array( 'q' => 'zugunglück münchen', 'token' => self::TOKEN ) ),
-					array( 'type' => 'mcp_tool_result', 'tool_use_id' => 'tu1', 'is_error' => false, 'content' => array( array( 'type' => 'text', 'text' => 'Gefunden: https://neu.example/bericht und https://example.org/a1. Bearer ' . self::TOKEN ) ) ),
-					array( 'type' => 'text', 'text' => json_encode( $answer ) ),
+					array(
+						'type' => 'text',
+						'text' => 'Ich suche kurz nach dem Vorfall.',
+					),
+					array(
+						'type'        => 'mcp_tool_use',
+						'id'          => 'tu1',
+						'name'        => 'search-actors',
+						'server_name' => 'apify',
+						'input'       => array(
+							'q'     => 'zugunglück münchen',
+							'token' => self::TOKEN,
+						),
+					),
+					array(
+						'type'        => 'mcp_tool_result',
+						'tool_use_id' => 'tu1',
+						'is_error'    => false,
+						'content'     => array(
+							array(
+								'type' => 'text',
+								'text' => 'Gefunden: https://neu.example/bericht und https://example.org/a1. Bearer ' . self::TOKEN,
+							),
+						),
+					),
+					array(
+						'type' => 'text',
+						'text' => json_encode( $answer ),
+					),
 				),
-				'usage'       => array( 'input_tokens' => 400, 'output_tokens' => 200 ),
+				'usage'       => array(
+					'input_tokens'  => 400,
+					'output_tokens' => 200,
+				),
 			),
 		);
 	}
 
 	private static function sources(): array {
 		return array(
-			array( 'id' => 'a', 'title' => 'Zugunglück in München: Zehn Menschen verletzt', 'text' => 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Polizei ermittelt zur Ursache.', 'publisher' => 'example.org', 'url' => 'https://example.org/a1', 'secured' => false ),
-			array( 'id' => 'b', 'title' => 'Zugunglück in München: Strecke gesperrt', 'text' => 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Bahnstrecke bleibt bis zum Abend gesperrt.', 'publisher' => 'second.org', 'url' => 'https://second.org/b1', 'secured' => false ),
+			array(
+				'id'        => 'a',
+				'title'     => 'Zugunglück in München: Zehn Menschen verletzt',
+				'text'      => 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Polizei ermittelt zur Ursache.',
+				'publisher' => 'example.org',
+				'url'       => 'https://example.org/a1',
+				'secured'   => false,
+			),
+			array(
+				'id'        => 'b',
+				'title'     => 'Zugunglück in München: Strecke gesperrt',
+				'text'      => 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Bahnstrecke bleibt bis zum Abend gesperrt.',
+				'publisher' => 'second.org',
+				'url'       => 'https://second.org/b1',
+				'secured'   => false,
+			),
 		);
 	}
 
@@ -97,8 +171,16 @@ final class ToolsTest extends TestCase {
 					'claim'    => 'Zehn Menschen wurden verletzt.',
 					'kind'     => 'fact',
 					'evidence' => array(
-						array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
-						array( 'source' => 'Q2', 'stance' => 'supports', 'quote' => $quote_b ),
+						array(
+							'source' => 'Q1',
+							'stance' => 'supports',
+							'quote'  => 'Bei dem Zugunglück wurden zehn Menschen verletzt.',
+						),
+						array(
+							'source' => 'Q2',
+							'stance' => 'supports',
+							'quote'  => $quote_b,
+						),
 					),
 				),
 			),
@@ -129,7 +211,17 @@ final class ToolsTest extends TestCase {
 		$p      = new Anthropic( $this->claude( $this->tools_on() ) );
 		$result = $p->complete_with_tools( 's', 'u', array( 'type' => 'object' ) );
 		$body   = $this->bodies[0]['body'];
-		$this->assertSame( array( array( 'type' => 'url', 'url' => 'https://mcp.apify.com', 'name' => 'apify', 'authorization_token' => self::TOKEN ) ), $body['mcp_servers'] );
+		$this->assertSame(
+			array(
+				array(
+					'type'                => 'url',
+					'url'                 => 'https://mcp.apify.com',
+					'name'                => 'apify',
+					'authorization_token' => self::TOKEN,
+				),
+			),
+			$body['mcp_servers']
+		);
 		$this->assertSame( 'mcp_toolset', $body['tools'][0]['type'] );
 		$this->assertSame( 'apify', $body['tools'][0]['mcp_server_name'] );
 		$this->assertFalse( $body['tools'][0]['default_config']['enabled'] );
@@ -178,7 +270,15 @@ final class ToolsTest extends TestCase {
 	public function test_blocked_connector_falls_back_to_a_plain_request(): void {
 		$this->api(
 			array(
-				array( 400, array( 'error' => array( 'type' => 'invalid_request_error', 'message' => 'organization_mcp_servers_disabled' ) ) ),
+				array(
+					400,
+					array(
+						'error' => array(
+							'type'    => 'invalid_request_error',
+							'message' => 'organization_mcp_servers_disabled',
+						),
+					),
+				),
 				self::plain( self::answer( 'Die Bahnstrecke bleibt bis zum Abend gesperrt.' ) ),
 			)
 		);

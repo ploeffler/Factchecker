@@ -952,6 +952,9 @@ final class ConnectionsPage {
 			if ( $is_ai ) {
 				self::tokens_html( $c );
 			}
+			if ( $is_ai && is_subclass_of( $driver_class, \Factchecker\AI\ToolCapable::class ) && '1' === $c->get( 'mcp_enabled' ) ) {
+				echo '<p class="description">' . esc_html( \Factchecker\AI\Tools::usage_line( $c ) ) . '</p>';
+			}
 			?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="factchecker_connection_save">
