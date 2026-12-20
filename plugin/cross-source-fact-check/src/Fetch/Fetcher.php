@@ -86,11 +86,15 @@ final class Fetcher {
 		);
 		$due   = array();
 		foreach ( $posts as $post ) {
+			$type = WebSource::type( get_post_meta( $post->ID, 'fc_source_type', true ) );
 			if ( ! get_post_meta( $post->ID, 'fc_active', true ) || '' === (string) get_post_meta( $post->ID, 'fc_feed_url', true ) ) {
 				continue;
 			}
 			$interval = max( 1, (int) get_post_meta( $post->ID, 'fc_fetch_interval', true ) ?: self::DEFAULT_INTERVAL );
-			$last     = (int) get_post_meta( $post->ID, 'fc_last_fetch', true );
+			if ( WebSource::is_web( $type ) ) {
+				$interval = max( $interval, WebSource::MIN_INTERVAL );
+			}
+			$last = (int) get_post_meta( $post->ID, 'fc_last_fetch', true );
 			if ( $now - $last >= $interval * MINUTE_IN_SECONDS - 30 ) {
 				$due[ $last . '.' . $post->ID ] = $post;
 			}
@@ -107,6 +111,9 @@ final class Fetcher {
 	 * @return array{new:int,updated:int}
 	 */
 	public static function fetch_source( \WP_Post $source, int $now ): array {
+		if ( WebSource::is_web( WebSource::type( get_post_meta( $source->ID, 'fc_source_type', true ) ) ) ) {
+			return WebSource::fetch( $source, $now );
+		}
 		require_once ABSPATH . WPINC . '/feed.php';
 		$feed_url = (string) get_post_meta( $source->ID, 'fc_feed_url', true );
 		$ttl      = static fn(): int => 5 * MINUTE_IN_SECONDS;
@@ -237,7 +244,7 @@ final class Fetcher {
 	 * @param int                               $now   Current time.
 	 * @return array{new:int,updated:int}
 	 */
-	private static function store( array $items, int $now ): array {
+	public static function store( array $items, int $now ): array {
 		$existing = Store::existing( array_keys( $items ) );
 		$new      = 0;
 		$updated  = 0;

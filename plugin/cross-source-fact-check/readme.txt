@@ -53,6 +53,8 @@ No. It checks whether the sources it collected agree with each other and whether
 This plugin connects to the following services. Nothing is sent before you configure them.
 
 * **News feeds and web pages you add as sources.** The plugin downloads the feeds and, if enabled for a source, the linked article pages to read their text. Only the address is requested; no data about your site or visitors is sent. The terms of each publisher apply.
+* **Yep** (`https://platform.yep.com`), only if you enter a Yep key and create a source of type "News search": receives the search terms of that source (and its language, country and allowed domains). At most the daily limit you set. [Terms and privacy](https://yep.com/).
+* **Tavily** (`https://api.tavily.com`), only if you enter a Tavily key: receives the address of an article page (to read its text) or of a front page (to find article links) when the plugin's own fetching fails or finds nothing. robots.txt is checked first. At most the daily limit you set. [Terms](https://www.tavily.com/terms), [Privacy](https://www.tavily.com/privacy).
 * **Ollama** (your own server, default `http://ollama:11434`): receives the titles and texts of the reports of an event for grouping decisions and checks. Runs on your infrastructure.
 * **Anthropic API** (`https://api.anthropic.com`), only if selected as provider: receives titles and texts of the reports of an event and the check instructions. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy](https://www.anthropic.com/legal/privacy).
 * **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).

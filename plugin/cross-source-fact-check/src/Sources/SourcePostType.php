@@ -82,6 +82,8 @@ final class SourcePostType {
 			'fc_country'          => array( 'string', '' ),
 			'fc_press_council'    => array( 'string', '' ),
 			'fc_filter_rules'     => array( 'string', '' ),
+			'fc_page_rules'       => array( 'string', '' ),
+			'fc_search_query'     => array( 'string', '' ),
 			'fc_section'          => array( 'string', '' ),
 			'fc_reliability'      => array( 'string', 'normal' ),
 			'fc_reliability_note' => array( 'string', '' ),

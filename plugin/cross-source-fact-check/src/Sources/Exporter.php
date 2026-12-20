@@ -45,6 +45,8 @@ final class Exporter {
 			'country'          => 'country',
 			'press_council'    => 'press_council',
 			'filter_rules'     => 'multiline',
+			'page_rules'       => 'multiline',
+			'search_query'     => 'text',
 			'reliability'      => 'reliability',
 			'reliability_note' => 'text',
 			'section'          => 'text',

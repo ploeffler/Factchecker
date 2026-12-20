@@ -48,7 +48,7 @@ msgstr "KI-Anbieter"
 msgid "Provider"
 msgstr "Anbieter"
 
-#: src/Admin/AiSettingsPage.php:128
+#: src/Admin/AiSettingsPage.php:128 src/Admin/WebSourcesAdmin.php:281
 msgid "saved – leave empty to keep it"
 msgstr "gespeichert – leer lassen, um ihn zu behalten"
 
@@ -327,27 +327,27 @@ msgid "Let the language model decide borderline grouping cases"
 msgstr "Grenzfälle der Gruppierung vom Sprachmodell entscheiden lassen"
 
 #: src/Admin/Branding.php:50 src/Admin/SettingsPage.php:84
-#: src/Admin/SettingsPage.php:760
+#: src/Admin/SettingsPage.php:789
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/Admin/SettingsPage.php:693
+#: src/Admin/SettingsPage.php:722
 msgid "Newest report at most this many minutes old"
 msgstr "Neueste Meldung höchstens so viele Minuten alt"
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:723
 msgid "Second source within this many minutes"
 msgstr "Zweite Quelle innerhalb so vieler Minuten"
 
-#: src/Admin/SettingsPage.php:697
+#: src/Admin/SettingsPage.php:726
 msgid "At least this many outlets (except when marked)"
 msgstr "Mindestens so viele Medien (außer bei Kennzeichnung)"
 
-#: src/Admin/SettingsPage.php:698
+#: src/Admin/SettingsPage.php:727
 msgid "At most this many breaking news per day"
 msgstr "Höchstens so viele Eilmeldungen am Tag"
 
-#: src/Admin/SettingsPage.php:699
+#: src/Admin/SettingsPage.php:728
 msgid "At least this many minutes apart"
 msgstr "Mindestens so viele Minuten Abstand"
 
@@ -355,7 +355,7 @@ msgstr "Mindestens so viele Minuten Abstand"
 msgid "Breaking news alerts"
 msgstr "Eilmeldungen"
 
-#: src/Admin/SettingsPage.php:728
+#: src/Admin/SettingsPage.php:757
 msgid ""
 "Breaking news is published at once as a post with the note \"Check in "
 "progress\", in the category \"Breaking news\" and in the banner. Its AI "
@@ -369,20 +369,20 @@ msgstr ""
 "Beitrag bleibt. Es zählen nur Ereignisse, die erst kürzlich begonnen haben. "
 "Eil-Feeds markierst du bei der Quelle."
 
-#: src/Admin/SettingsPage.php:730
+#: src/Admin/SettingsPage.php:759
 msgid "Detection"
 msgstr "Erkennung"
 
-#: src/Admin/SettingsPage.php:406 src/Admin/SettingsPage.php:731
+#: src/Admin/SettingsPage.php:430 src/Admin/SettingsPage.php:760
 #: src/Admin/SourcesAdmin.php:387
 msgid "on"
 msgstr "an"
 
-#: src/Admin/SettingsPage.php:733
+#: src/Admin/SettingsPage.php:762
 msgid "Region"
 msgstr "Region"
 
-#: src/Admin/SettingsPage.php:735
+#: src/Admin/SettingsPage.php:764
 msgid ""
 "Places, countries and institutions of your region, one per line; a trailing "
 "* matches any ending. Urgent events there (storms, power cuts, major "
@@ -394,15 +394,15 @@ msgstr ""
 "Großeinsatz …) dort werden ab der Mindestzahl an Medien zur Eilmeldung. Leer"
 " schaltet die Regel ab."
 
-#: src/Admin/SettingsPage.php:736
+#: src/Admin/SettingsPage.php:765
 msgid "Banner"
 msgstr "Banner"
 
-#: src/Admin/SettingsPage.php:737
+#: src/Admin/SettingsPage.php:766
 msgid "show at the top of every page"
 msgstr "oben auf jeder Seite anzeigen"
 
-#: src/Admin/SettingsPage.php:738
+#: src/Admin/SettingsPage.php:767
 msgid ""
 "Otherwise anywhere with the block \"Breaking news\" or the shortcode "
 "[factchecker_breaking]."
@@ -410,43 +410,43 @@ msgstr ""
 "Sonst an beliebiger Stelle mit dem Block „Eilmeldungen“ oder dem Shortcode "
 "[factchecker_breaking]."
 
-#: src/Admin/SettingsPage.php:244
+#: src/Admin/SettingsPage.php:268
 msgid "Posts"
 msgstr "Beiträge"
 
-#: src/Admin/SettingsPage.php:501
+#: src/Admin/SettingsPage.php:525
 msgid "Publishing"
 msgstr "Veröffentlichung"
 
-#: src/Admin/SettingsPage.php:567
+#: src/Admin/SettingsPage.php:591
 msgid "Parent category"
 msgstr "Mutterkategorie"
 
-#: src/Admin/SettingsPage.php:575 src/Admin/SettingsPage.php:627
+#: src/Admin/SettingsPage.php:599 src/Admin/SettingsPage.php:651
 msgid "– none –"
 msgstr "– keine –"
 
-#: src/Admin/SettingsPage.php:579
+#: src/Admin/SettingsPage.php:603
 msgid "All sections are children of this category."
 msgstr "Alle Ressorts liegen unter dieser Kategorie."
 
-#: src/Admin/SettingsPage.php:245
+#: src/Admin/SettingsPage.php:269
 msgid "Sections"
 msgstr "Ressorts"
 
-#: src/Admin/SettingsPage.php:514
+#: src/Admin/SettingsPage.php:538
 msgid "Author of posts"
 msgstr "Autor der Beiträge"
 
-#: src/Admin/SettingsPage.php:520
+#: src/Admin/SettingsPage.php:544
 msgid "first administrator"
 msgstr "erster Administrator"
 
-#: src/Admin/SettingsPage.php:467
+#: src/Admin/SettingsPage.php:491
 msgid "External cron"
 msgstr "Externer Cron"
 
-#: src/Admin/SettingsPage.php:467
+#: src/Admin/SettingsPage.php:491
 msgid ""
 "This address starts a run, for example from a system cron or an uptime "
 "service. It contains a secret key."
@@ -454,17 +454,13 @@ msgstr ""
 "Diese Adresse startet einen Lauf, z. B. per System-Cron oder Uptime-Dienst. "
 "Sie enthält einen geheimen Schlüssel."
 
-#: src/Admin/SettingsPage.php:469
+#: src/Admin/SettingsPage.php:493
 msgid "Or on the server:"
 msgstr "Alternativ auf dem Server:"
 
 #: src/Admin/SourcesAdmin.php:464
 msgid "Feed and source details"
 msgstr "Feed und Quellenangaben"
-
-#: src/Admin/SourcesAdmin.php:491
-msgid "Feed URL"
-msgstr "Feed-URL"
 
 #: src/Admin/SourcesAdmin.php:492
 msgid "Website"
@@ -482,43 +478,43 @@ msgstr "Land (ISO-Code, z. B. AT)"
 msgid "Language (e.g. de)"
 msgstr "Sprache (z. B. de)"
 
-#: src/Admin/SourcesAdmin.php:501 src/Publish/Renderer.php:429
+#: src/Admin/SourcesAdmin.php:502 src/Publish/Renderer.php:429
 msgid "Funding"
 msgstr "Finanzierung"
 
-#: src/Admin/SourcesAdmin.php:503 src/Publish/Renderer.php:420
+#: src/Admin/SourcesAdmin.php:504 src/Publish/Renderer.php:420
 #: src/Publish/Renderer.php:429
 msgid "Type"
 msgstr "Gattung"
 
-#: src/Admin/SourcesAdmin.php:505
+#: src/Admin/SourcesAdmin.php:506
 msgid "Press council"
 msgstr "Presserat"
 
-#: src/Admin/SourcesAdmin.php:402 src/Admin/SourcesAdmin.php:507
+#: src/Admin/SourcesAdmin.php:402 src/Admin/SourcesAdmin.php:508
 msgid "Fetch interval (minutes)"
 msgstr "Abrufintervall (Minuten)"
 
-#: src/Admin/SourcesAdmin.php:515
+#: src/Admin/SourcesAdmin.php:516
 msgid "Options"
 msgstr "Optionen"
 
-#: src/Admin/SourcesAdmin.php:515
+#: src/Admin/SourcesAdmin.php:516
 msgid "active"
 msgstr "aktiv"
 
-#: src/Admin/SourcesAdmin.php:515
+#: src/Admin/SourcesAdmin.php:516
 msgid ""
 "Load the article text from the linked page when the feed only has teasers"
 msgstr ""
 "Artikeltext von der verlinkten Seite laden, wenn der Feed nur Anrisse "
 "liefert"
 
-#: src/Admin/SourcesAdmin.php:515
+#: src/Admin/SourcesAdmin.php:516
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Eil-Feed: jede neue Meldung daraus gilt als Eilmeldung"
 
-#: src/Admin/SourcesAdmin.php:520
+#: src/Admin/SourcesAdmin.php:521
 msgid ""
 "Owner, funding, type, country and press council are verifiable facts about "
 "the source. Factchecker uses them to show how broadly an event is covered "
@@ -529,15 +525,15 @@ msgstr ""
 "wie breit ein Ereignis belegt ist, und ordnet Quellen keinem politischen "
 "Lager zu."
 
-#: src/Admin/SourcesAdmin.php:583
+#: src/Admin/SourcesAdmin.php:584
 msgid "Reliability"
 msgstr "Verlässlichkeit"
 
-#: src/Admin/SourcesAdmin.php:583
+#: src/Admin/SourcesAdmin.php:584
 msgid "Classification"
 msgstr "Einstufung"
 
-#: src/Admin/SourcesAdmin.php:587
+#: src/Admin/SourcesAdmin.php:588
 msgid ""
 "Secured sources are official primary sources such as police, authorities, "
 "courts or statistics offices. What a secured source confirms counts as "
@@ -547,102 +543,102 @@ msgstr ""
 "Statistikämter. Was eine gesicherte Quelle bestätigt, gilt in der Prüfung "
 "als belegt; widersprechen andere Medien, wird das markiert."
 
-#: src/Admin/SourcesAdmin.php:588
+#: src/Admin/SourcesAdmin.php:589
 msgid "Reason"
 msgstr "Begründung"
 
-#: src/Admin/SourcesAdmin.php:588
+#: src/Admin/SourcesAdmin.php:589
 msgid "e.g. state police, official press releases"
 msgstr "z. B. Landespolizeidirektion, amtliche Aussendungen"
 
-#: src/Admin/SourcesAdmin.php:590
+#: src/Admin/SourcesAdmin.php:591
 msgid "Only administrators can change the classification."
 msgstr "Nur Administratoren können die Einstufung ändern."
 
-#: src/Admin/SourcesAdmin.php:594
+#: src/Admin/SourcesAdmin.php:595
 msgid "Changes"
 msgstr "Änderungen"
 
-#: src/Admin/SourcesAdmin.php:647
+#: src/Admin/SourcesAdmin.php:648
 msgid "Not fetched yet."
 msgstr "Noch nicht abgerufen."
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:654
+#: src/Admin/SourcesAdmin.php:655
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "Letzter Abruf %1$s: %2$d Einträge, davon %3$d neu."
 
-#: src/Admin/SourcesAdmin.php:659
+#: src/Admin/SourcesAdmin.php:660
 msgid "Error:"
 msgstr "Fehler:"
 
-#: src/Admin/SourcesAdmin.php:699
+#: src/Admin/SourcesAdmin.php:701
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr ""
 "Für „gesichert“ braucht es eine Begründung. Die Einstufung wurde nicht "
 "geändert."
 
-#: src/Admin/SourcesAdmin.php:721
+#: src/Admin/SourcesAdmin.php:723
 msgid "Feed"
 msgstr "Feed"
 
-#: src/Admin/SourcesAdmin.php:722
+#: src/Admin/SourcesAdmin.php:724
 msgid "Last fetch"
 msgstr "Letzter Abruf"
 
-#: src/Admin/SourcesAdmin.php:723
+#: src/Admin/SourcesAdmin.php:725
 msgid "Stored reports"
 msgstr "Gespeicherte Meldungen"
 
-#: src/Admin/SourcesAdmin.php:725
+#: src/Admin/SourcesAdmin.php:727
 msgid "Details"
 msgstr "Angaben"
 
-#: src/Admin/SourcesAdmin.php:745 src/Admin/SourcesAdmin.php:753
+#: src/Admin/SourcesAdmin.php:747 src/Admin/SourcesAdmin.php:755
 msgid "inactive"
 msgstr "inaktiv"
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:765
+#: src/Admin/SourcesAdmin.php:767
 #, php-format
 msgid "%d new"
 msgstr "%d neu"
 
-#: src/Admin/SourcesAdmin.php:784 src/Publish/Renderer.php:476
+#: src/Admin/SourcesAdmin.php:786 src/Publish/Renderer.php:476
 #: src/Publish/Renderer.php:479
 msgid "unknown"
 msgstr "unbekannt"
 
-#: src/Admin/SourcesAdmin.php:787 src/Publish/Renderer.php:339
+#: src/Admin/SourcesAdmin.php:789 src/Publish/Renderer.php:339
 #: src/Publish/Renderer.php:439
 msgid "secured"
 msgstr "gesichert"
 
-#: src/Admin/SourcesAdmin.php:813
+#: src/Admin/SourcesAdmin.php:815 src/Admin/WebSourcesAdmin.php:114
 msgid "Addresses"
 msgstr "Adressen"
 
-#: src/Admin/SourcesAdmin.php:814
+#: src/Admin/SourcesAdmin.php:816
 msgid "OPML file"
 msgstr "OPML-Datei"
 
-#: src/Admin/SourcesAdmin.php:817
+#: src/Admin/SourcesAdmin.php:819
 msgid "Load article text from linked pages"
 msgstr "Artikeltext von verlinkten Seiten laden"
 
-#: src/Admin/SourcesAdmin.php:808 src/Admin/SourcesAdmin.php:818
+#: src/Admin/SourcesAdmin.php:810 src/Admin/SourcesAdmin.php:820
 msgid "Import"
 msgstr "Importieren"
 
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:983
+#: src/Admin/SourcesAdmin.php:986
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "%1$d Quellen angelegt, %2$d schon vorhanden."
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:993
+#: src/Admin/SourcesAdmin.php:996
 #, php-format
 msgid "No feed found at: %s."
 msgstr "Kein Feed gefunden unter: %s."
@@ -827,7 +823,7 @@ msgstr "Schlüssel gültig, Anker-Conversation vorhanden, Sandbox %s."
 msgid "Check in progress"
 msgstr "Prüfung läuft"
 
-#: src/Admin/SettingsPage.php:248 src/Breaking/Banner.php:123
+#: src/Admin/SettingsPage.php:272 src/Breaking/Banner.php:123
 #: src/Publish/Categories.php:366
 msgid "Breaking news"
 msgstr "Eilmeldung"
@@ -896,7 +892,7 @@ msgstr "Keine geprüften Ereignisse gefunden."
 msgid "Claims backed"
 msgstr "Belegte Aussagen"
 
-#: src/Display/EventList.php:211
+#: src/Admin/WebSourcesAdmin.php:168 src/Display/EventList.php:211
 msgid "Time"
 msgstr "Zeit"
 
@@ -908,7 +904,7 @@ msgstr ""
 "Automatische Konsistenz- und Belegprüfung über die genannten Quellen, keine "
 "unabhängige Wahrheitsfeststellung."
 
-#: src/Admin/SettingsPage.php:603 src/Display/EventList.php:260
+#: src/Admin/SettingsPage.php:627 src/Display/EventList.php:260
 msgid "Section"
 msgstr "Ressort"
 
@@ -1096,7 +1092,7 @@ msgid_plural "+%d more"
 msgstr[0] "+%d weiteres"
 msgstr[1] "+%d weitere"
 
-#: src/Publish/Renderer.php:396
+#: src/Admin/WebSourcesAdmin.php:168 src/Publish/Renderer.php:396
 msgid "Article"
 msgstr "Artikel"
 
@@ -1180,79 +1176,79 @@ msgstr "Quellen durchsuchen"
 msgid "No sources found."
 msgstr "Keine Quellen gefunden."
 
-#: src/Sources/SourcePostType.php:111
+#: src/Sources/SourcePostType.php:113
 msgid "normal"
 msgstr "normal"
 
-#: src/Sources/SourcePostType.php:112
+#: src/Sources/SourcePostType.php:114
 msgid "secured (official or primary source)"
 msgstr "gesichert (amtliche oder Primärquelle)"
 
-#: src/Sources/SourcePostType.php:124
+#: src/Sources/SourcePostType.php:126
 msgid "commercial"
 msgstr "privatwirtschaftlich"
 
-#: src/Sources/SourcePostType.php:125
+#: src/Sources/SourcePostType.php:127
 msgid "public service (licence fee)"
 msgstr "öffentlich-rechtlich (Gebühren/Beitrag)"
 
-#: src/Sources/SourcePostType.php:126
+#: src/Sources/SourcePostType.php:128
 msgid "state-run"
 msgstr "staatlich"
 
-#: src/Sources/SourcePostType.php:127
+#: src/Sources/SourcePostType.php:129
 msgid "non-profit/foundation"
 msgstr "gemeinnützig/Stiftung"
 
-#: src/Sources/SourcePostType.php:128
+#: src/Sources/SourcePostType.php:130
 msgid "members/subscriptions/donations"
 msgstr "Mitglieder/Abos/Spenden"
 
-#: src/Sources/SourcePostType.php:129
+#: src/Sources/SourcePostType.php:131
 msgid "party or association"
 msgstr "Partei oder Verband"
 
-#: src/Sources/SourcePostType.php:141
+#: src/Sources/SourcePostType.php:143
 msgid "news agency"
 msgstr "Nachrichtenagentur"
 
-#: src/Sources/SourcePostType.php:142
+#: src/Sources/SourcePostType.php:144
 msgid "broadcaster"
 msgstr "Rundfunk"
 
-#: src/Sources/SourcePostType.php:143
+#: src/Sources/SourcePostType.php:145
 msgid "daily/weekly newspaper"
 msgstr "Tages-/Wochenzeitung"
 
-#: src/Sources/SourcePostType.php:144
+#: src/Sources/SourcePostType.php:146
 msgid "tabloid"
 msgstr "Boulevard"
 
-#: src/Sources/SourcePostType.php:145
+#: src/Sources/SourcePostType.php:147
 msgid "regional outlet"
 msgstr "Regionalmedium"
 
-#: src/Sources/SourcePostType.php:146
+#: src/Sources/SourcePostType.php:148
 msgid "online-only outlet"
 msgstr "reines Onlinemedium"
 
-#: src/Sources/SourcePostType.php:147
+#: src/Sources/SourcePostType.php:149
 msgid "trade publication"
 msgstr "Fachmedium"
 
-#: src/Sources/SourcePostType.php:148
+#: src/Sources/SourcePostType.php:150
 msgid "authority/institution"
 msgstr "Behörde/Institution"
 
-#: src/Sources/SourcePostType.php:149
+#: src/Sources/SourcePostType.php:151
 msgid "blog/newsletter"
 msgstr "Blog/Newsletter"
 
-#: src/Sources/SourcePostType.php:161
+#: src/Sources/SourcePostType.php:163
 msgid "member of a press council"
 msgstr "unterliegt einem Presserat"
 
-#: src/Sources/SourcePostType.php:162
+#: src/Sources/SourcePostType.php:164
 msgid "no press council"
 msgstr "kein Presserat"
 
@@ -1265,12 +1261,12 @@ msgstr "Faktencheck-Markup (schema.org ClaimReview) in Beiträge einfügen"
 msgid "Folders"
 msgstr "Ordner"
 
-#: src/Admin/SourcesAdmin.php:816 src/Admin/SourcesAdmin.php:833
+#: src/Admin/SourcesAdmin.php:818 src/Admin/SourcesAdmin.php:836
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Ordner"
 
-#: src/Admin/SourcesAdmin.php:89 src/Admin/SourcesAdmin.php:839
+#: src/Admin/SourcesAdmin.php:89 src/Admin/SourcesAdmin.php:842
 #: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Alle Ordner"
@@ -1334,7 +1330,7 @@ msgid "Fetch every hour"
 msgstr "Stündlich abrufen"
 
 #: src/Admin/SourcesAdmin.php:361 src/Admin/SourcesAdmin.php:373
-#: src/Admin/SourcesAdmin.php:516
+#: src/Admin/SourcesAdmin.php:517
 msgid "Filter rules"
 msgstr "Filterregeln"
 
@@ -1342,7 +1338,7 @@ msgstr "Filterregeln"
 msgid "– leave unchanged –"
 msgstr "– unverändert lassen –"
 
-#: src/Admin/SourcesAdmin.php:388 src/Admin/SourcesAdmin.php:770
+#: src/Admin/SourcesAdmin.php:388 src/Admin/SourcesAdmin.php:772
 msgid "off"
 msgstr "aus"
 
@@ -1363,17 +1359,17 @@ msgstr ""
 "und seiner Unterordner gesetzt. Leer oder unverändert lässt sie, wie sie "
 "sind."
 
-#: src/Admin/SourcesAdmin.php:561
+#: src/Admin/SourcesAdmin.php:562
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr "Artikeltext: funktioniert (%1$d von %2$d Seiten)."
 
-#: src/Admin/SourcesAdmin.php:564
+#: src/Admin/SourcesAdmin.php:565
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr "Artikeltext: nur teilweise (%1$d von %2$d Seiten)%3$s."
 
-#: src/Admin/SourcesAdmin.php:567
+#: src/Admin/SourcesAdmin.php:568
 #, php-format
 msgid ""
 "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used "
@@ -1382,19 +1378,19 @@ msgstr ""
 "Artikeltext: funktioniert nicht (%1$d von %2$d Seiten)%3$s. Stattdessen wird"
 " der Feed-Text verwendet."
 
-#: src/Admin/SourcesAdmin.php:569
+#: src/Admin/SourcesAdmin.php:570
 msgid "Article text: not enough pages tried yet."
 msgstr "Artikeltext: noch zu wenige Seiten probiert."
 
-#: src/Admin/SourcesAdmin.php:724
+#: src/Admin/SourcesAdmin.php:726
 msgid "Article text"
 msgstr "Artikeltext"
 
-#: src/Admin/SourcesAdmin.php:816
+#: src/Admin/SourcesAdmin.php:818
 msgid "optional, e.g. Austria"
 msgstr "optional, z. B. Österreich"
 
-#: src/Admin/SourcesAdmin.php:816
+#: src/Admin/SourcesAdmin.php:818
 msgid "Folders from an OPML file are created automatically."
 msgstr "Ordner aus einer OPML-Datei werden automatisch angelegt."
 
@@ -1457,11 +1453,11 @@ msgstr "mittel: Zusammenfassung und Text von etwa %d Wörtern"
 msgid "detailed: summary and text of about %d words"
 msgstr "ausführlich: Zusammenfassung und Text von etwa %d Wörtern"
 
-#: src/Admin/SettingsPage.php:513
+#: src/Admin/SettingsPage.php:537
 msgid "Length of posts"
 msgstr "Länge der Beiträge"
 
-#: src/Admin/SettingsPage.php:513
+#: src/Admin/SettingsPage.php:537
 msgid ""
 "The word count is a guideline for the AI, not a hard limit. Longer texts "
 "only use statements from the sources and mark them with [Q1], [Q2] …"
@@ -1508,7 +1504,7 @@ msgstr "durch robots.txt gesperrt"
 msgid "text and data mining reserved"
 msgstr "Text- und Data-Mining vorbehalten"
 
-#: src/Admin/SourcesAdmin.php:540
+#: src/Admin/SourcesAdmin.php:541
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr "Letzte Artikel: %1$d Volltext, %2$d nur Anreißer, %3$d nur Metadaten."
 
@@ -1544,11 +1540,11 @@ msgstr "Höchstens so viele KI-Bilder pro Tag als Beitragsbild (0 = keine)"
 msgid "Default featured image (media ID, 0 = none)"
 msgstr "Standard-Beitragsbild (Medien-ID, 0 = keines)"
 
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/SettingsPage.php:687
 msgid "Featured image"
 msgstr "Beitragsbild"
 
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/SettingsPage.php:687
 msgid ""
 "Source images are shown with credit; copyright stays with the owner, switch "
 "it off per source if needed. AI illustrations need an OpenAI key (AI "
@@ -1562,7 +1558,7 @@ msgstr ""
 "Personen oder Ereignisse. Ein von dir gesetztes Beitragsbild wird nie "
 "ersetzt."
 
-#: src/Admin/SourcesAdmin.php:515
+#: src/Admin/SourcesAdmin.php:516
 msgid "Do not use images of this source as featured image"
 msgstr "Bilder dieser Quelle nicht als Beitragsbild verwenden"
 
@@ -1572,20 +1568,20 @@ msgstr ""
 "Workspace-ID (optional, nur für Schlüssel, die an einen Workspace gebunden "
 "sind)"
 
-#: src/Admin/SettingsPage.php:503
+#: src/Admin/SettingsPage.php:527
 msgid "Language of posts"
 msgstr "Sprache der Beiträge"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:507
+#: src/Admin/SettingsPage.php:531
 msgid "Language of this site (%s)"
 msgstr "Sprache dieser Website (%s)"
 
-#: src/Admin/SettingsPage.php:695
+#: src/Admin/SettingsPage.php:724
 msgid "Event began at most this many hours ago"
 msgstr "Ereignis hat höchstens vor so vielen Stunden begonnen"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:725
 msgid "Show as breaking news for this many hours"
 msgstr "So viele Stunden als Eilmeldung anzeigen"
 
@@ -1597,20 +1593,20 @@ msgstr "KI-Illustration zuerst, sonst das Bild einer Quelle"
 msgid "The image service returned no usable image."
 msgstr "Der Bilddienst hat kein brauchbares Bild geliefert."
 
-#: src/Admin/SettingsPage.php:658
+#: src/Admin/SettingsPage.php:682
 msgid "AI images: not possible, no OpenAI key in the AI settings."
 msgstr ""
 "KI-Bilder: nicht möglich, kein OpenAI-Schlüssel in den KI-Einstellungen."
 
-#: src/Admin/SettingsPage.php:658
+#: src/Admin/SettingsPage.php:682
 msgid "AI images: daily limit reached or set to 0."
 msgstr "KI-Bilder: Tageslimit erreicht oder auf 0 gestellt."
 
-#: src/Admin/SettingsPage.php:657
+#: src/Admin/SettingsPage.php:681
 msgid "AI images: ready, %d left today."
 msgstr "KI-Bilder: bereit, heute noch %d übrig."
 
-#: src/Admin/SettingsPage.php:661
+#: src/Admin/SettingsPage.php:685
 msgid "Last error (%1$s): %2$s"
 msgstr "Letzter Fehler (%1$s): %2$s"
 
@@ -1618,23 +1614,23 @@ msgstr "Letzter Fehler (%1$s): %2$s"
 msgid "Factchecker"
 msgstr "Factchecker"
 
-#: src/Admin/SettingsPage.php:242
+#: src/Admin/SettingsPage.php:266
 msgid "Run"
 msgstr "Ablauf"
 
-#: src/Admin/SettingsPage.php:243
+#: src/Admin/SettingsPage.php:267
 msgid "Grouping & check"
 msgstr "Gruppierung & Prüfung"
 
-#: src/Admin/SettingsPage.php:246
+#: src/Admin/SettingsPage.php:270
 msgid "Images"
 msgstr "Bilder"
 
-#: src/Admin/SettingsPage.php:247
+#: src/Admin/SettingsPage.php:271
 msgid "Filters"
 msgstr "Filter"
 
-#: src/Admin/SettingsPage.php:267
+#: src/Admin/SettingsPage.php:291
 msgid ""
 "How often a run starts: fetching feeds, grouping, checking and publishing. "
 "Recommended: 15."
@@ -1642,22 +1638,22 @@ msgstr ""
 "Wie oft ein Lauf startet: Feeds abrufen, gruppieren, prüfen und "
 "veröffentlichen. Empfohlen: 15."
 
-#: src/Admin/SettingsPage.php:267 src/Admin/SettingsPage.php:744
+#: src/Admin/SettingsPage.php:291 src/Admin/SettingsPage.php:773
 msgid "minutes"
 msgstr "Minuten"
 
-#: src/Admin/SettingsPage.php:268
+#: src/Admin/SettingsPage.php:292
 msgid ""
 "Limits the load of one run. Feeds not reached are fetched in the next run."
 msgstr ""
 "Begrenzt die Last eines Laufs. Feeds, die nicht mehr drankommen, werden im "
 "nächsten Lauf abgerufen."
 
-#: src/Admin/SettingsPage.php:268
+#: src/Admin/SettingsPage.php:292
 msgid "feeds"
 msgstr "Feeds"
 
-#: src/Admin/SettingsPage.php:269
+#: src/Admin/SettingsPage.php:293
 msgid ""
 "Only for sources with \"load article text\". 0 turns loading article pages "
 "off."
@@ -1665,78 +1661,78 @@ msgstr ""
 "Nur für Quellen mit „Artikeltext laden“. 0 schaltet das Laden von "
 "Artikelseiten ab."
 
-#: src/Admin/SettingsPage.php:269
+#: src/Admin/SettingsPage.php:293
 msgid "pages"
 msgstr "Seiten"
 
-#: src/Admin/SettingsPage.php:270
+#: src/Admin/SettingsPage.php:294
 msgid ""
 "Reports that did not become a post are removed after this time. Posts stay."
 msgstr ""
 "Meldungen, aus denen kein Beitrag wurde, werden nach dieser Zeit gelöscht. "
 "Beiträge bleiben."
 
-#: src/Admin/SettingsPage.php:270
+#: src/Admin/SettingsPage.php:294
 msgid "days"
 msgstr "Tage"
 
-#: src/Admin/SettingsPage.php:271
+#: src/Admin/SettingsPage.php:295
 msgid "Reports further apart than this are not put into one event."
 msgstr ""
 "Meldungen, die weiter auseinanderliegen, werden nicht zu einem Ereignis "
 "zusammengefasst."
 
-#: src/Admin/SettingsPage.php:271 src/Admin/SettingsPage.php:744
+#: src/Admin/SettingsPage.php:295 src/Admin/SettingsPage.php:773
 msgid "hours"
 msgstr "Stunden"
 
-#: src/Admin/SettingsPage.php:272
+#: src/Admin/SettingsPage.php:296
 msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
 msgstr ""
 "Begrenzt die KI-Anfragen zum Gruppieren in einem Lauf. 0 fragt nie die KI."
 
-#: src/Admin/SettingsPage.php:272
+#: src/Admin/SettingsPage.php:296
 msgid "cases"
 msgstr "Fälle"
 
-#: src/Admin/SettingsPage.php:273
+#: src/Admin/SettingsPage.php:297
 msgid ""
 "Events with fewer outlets wait for more reports before the AI checks them."
 msgstr ""
 "Ereignisse mit weniger Medien warten auf weitere Meldungen, bevor die KI sie"
 " prüft."
 
-#: src/Admin/SettingsPage.php:273 src/Admin/SettingsPage.php:281
+#: src/Admin/SettingsPage.php:297 src/Admin/SettingsPage.php:305
 msgid "outlets"
 msgstr "Medien"
 
-#: src/Admin/SettingsPage.php:274
+#: src/Admin/SettingsPage.php:298
 msgid "Protects your AI budget and keeps a run short."
 msgstr "Schont Ihr KI-Budget und hält einen Lauf kurz."
 
-#: src/Admin/SettingsPage.php:274 src/Admin/SettingsPage.php:275
+#: src/Admin/SettingsPage.php:298 src/Admin/SettingsPage.php:299
 msgid "checks"
 msgstr "Prüfungen"
 
-#: src/Admin/SettingsPage.php:275
+#: src/Admin/SettingsPage.php:299
 msgid "Hard limit per 24 hours, whatever the other settings say."
 msgstr ""
 "Harte Grenze pro 24 Stunden, egal was die übrigen Einstellungen sagen."
 
-#: src/Admin/SettingsPage.php:276
+#: src/Admin/SettingsPage.php:300
 msgid "0 = no AI images. Every image uses credit of your OpenAI account."
 msgstr ""
 "0 = keine KI-Bilder. Jedes Bild verbraucht Guthaben Ihres OpenAI-Kontos."
 
-#: src/Admin/SettingsPage.php:276
+#: src/Admin/SettingsPage.php:300
 msgid "images"
 msgstr "Bilder"
 
-#: src/Admin/SettingsPage.php:277
+#: src/Admin/SettingsPage.php:301
 msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Wird verwendet, wenn weder die Quellen noch die KI ein Bild liefern."
 
-#: src/Admin/SettingsPage.php:278
+#: src/Admin/SettingsPage.php:302
 msgid ""
 "Including the parent category: 3 means parent category, section and sub-"
 "section."
@@ -1744,11 +1740,11 @@ msgstr ""
 "Einschließlich der Oberkategorie: 3 bedeutet Oberkategorie, Ressort und "
 "Unterrubrik."
 
-#: src/Admin/SettingsPage.php:278
+#: src/Admin/SettingsPage.php:302
 msgid "levels"
 msgstr "Ebenen"
 
-#: src/Admin/SettingsPage.php:281
+#: src/Admin/SettingsPage.php:305
 msgid ""
 "Events with fewer outlets wait until more report; officially confirmed "
 "events are always posted."
@@ -1756,7 +1752,7 @@ msgstr ""
 "Ereignisse mit weniger Medien warten, bis mehr berichten; amtlich bestätigte"
 " Ereignisse werden immer veröffentlicht."
 
-#: src/Admin/SettingsPage.php:282
+#: src/Admin/SettingsPage.php:306
 msgid ""
 "Without a system cron this keeps the plugin running. With an external cron "
 "you can switch it off."
@@ -1764,7 +1760,7 @@ msgstr ""
 "Ohne System-Cron hält das das Plugin am Laufen. Mit externem Cron können Sie"
 " es abschalten."
 
-#: src/Admin/SettingsPage.php:283
+#: src/Admin/SettingsPage.php:307
 msgid ""
 "Reports that are neither clearly the same nor clearly different are decided "
 "by the AI. Without it they stay apart."
@@ -1772,106 +1768,106 @@ msgstr ""
 "Meldungen, die weder eindeutig gleich noch eindeutig verschieden sind, "
 "entscheidet die KI. Ohne sie bleiben sie getrennt."
 
-#: src/Admin/SettingsPage.php:284
+#: src/Admin/SettingsPage.php:308
 msgid ""
 "Helps search engines show the rating. Does not change what visitors see."
 msgstr ""
 "Hilft Suchmaschinen, die Bewertung anzuzeigen. Ändert nichts an dem, was "
 "Besucher sehen."
 
-#: src/Admin/SettingsPage.php:335
+#: src/Admin/SettingsPage.php:359
 msgid "No setting matches your search."
 msgstr "Keine Einstellung passt zur Suche."
 
-#: src/Admin/SettingsPage.php:336 src/Admin/SettingsPage.php:779
+#: src/Admin/SettingsPage.php:360 src/Admin/SettingsPage.php:808
 msgid "You have unsaved changes."
 msgstr "Es gibt ungespeicherte Änderungen."
 
-#: src/Admin/SettingsPage.php:337
+#: src/Admin/SettingsPage.php:361
 msgid "Copied"
 msgstr "Kopiert"
 
-#: src/Admin/SettingsPage.php:338
+#: src/Admin/SettingsPage.php:362
 msgid "Choose default image"
 msgstr "Standardbild wählen"
 
-#: src/Admin/SettingsPage.php:339
+#: src/Admin/SettingsPage.php:363
 msgid "Use this image"
 msgstr "Dieses Bild verwenden"
 
-#: src/Admin/SettingsPage.php:340 src/Admin/SettingsPage.php:669
+#: src/Admin/SettingsPage.php:364 src/Admin/SettingsPage.php:693
 msgid "Remove"
 msgstr "Entfernen"
 
-#: src/Admin/SettingsPage.php:341
+#: src/Admin/SettingsPage.php:365
 msgid "Move up"
 msgstr "Nach oben"
 
-#: src/Admin/SettingsPage.php:342
+#: src/Admin/SettingsPage.php:366
 msgid "Move down"
 msgstr "Nach unten"
 
-#: src/Admin/SettingsPage.php:343
+#: src/Admin/SettingsPage.php:367
 msgid "Make a sub-section"
 msgstr "Zur Unterrubrik machen"
 
-#: src/Admin/SettingsPage.php:344
+#: src/Admin/SettingsPage.php:368
 msgid "Move out of the sub-section"
 msgstr "Aus der Unterrubrik herausnehmen"
 
-#: src/Admin/SettingsPage.php:345
+#: src/Admin/SettingsPage.php:369
 msgid "Add section"
 msgstr "Ressort hinzufügen"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:370
 msgid "Section name"
 msgstr "Name des Ressorts"
 
-#: src/Admin/SettingsPage.php:347
+#: src/Admin/SettingsPage.php:371
 msgid "Drag to reorder"
 msgstr "Zum Sortieren ziehen"
 
-#: src/Admin/SettingsPage.php:394
+#: src/Admin/SettingsPage.php:418
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Standard: %1$d (erlaubt: %2$d bis %3$d)."
 
-#: src/Admin/SettingsPage.php:417
+#: src/Admin/SettingsPage.php:441
 msgid "Advanced settings"
 msgstr "Erweiterte Einstellungen"
 
-#: src/Admin/SettingsPage.php:417
+#: src/Admin/SettingsPage.php:441
 msgid "Reset these fields to their defaults"
 msgstr "Diese Felder auf die Standardwerte zurücksetzen"
 
-#: src/Admin/SettingsPage.php:468
+#: src/Admin/SettingsPage.php:492
 msgid "Copy"
 msgstr "Kopieren"
 
-#: src/Admin/SettingsPage.php:527
+#: src/Admin/SettingsPage.php:551
 msgid "Different length per language"
 msgstr "Andere Länge je Sprache"
 
-#: src/Admin/SettingsPage.php:529
+#: src/Admin/SettingsPage.php:553
 msgid "Overrides the length above for posts in that language."
 msgstr "Ersetzt die Länge oben für Beiträge in dieser Sprache."
 
-#: src/Admin/SettingsPage.php:546
+#: src/Admin/SettingsPage.php:570
 msgid "Language"
 msgstr "Sprache"
 
-#: src/Admin/SettingsPage.php:546
+#: src/Admin/SettingsPage.php:570
 msgid "– language –"
 msgstr "– Sprache –"
 
-#: src/Admin/SettingsPage.php:550
+#: src/Admin/SettingsPage.php:574
 msgid "Length"
 msgstr "Länge"
 
-#: src/Admin/SettingsPage.php:556
+#: src/Admin/SettingsPage.php:580
 msgid "Add language"
 msgstr "Sprache hinzufügen"
 
-#: src/Admin/SettingsPage.php:563
+#: src/Admin/SettingsPage.php:587
 msgid ""
 "The AI assigns each event to one of these sections and, where one fits, to a"
 " sub-section. \"Other\" is always included. Drag rows to reorder them, use "
@@ -1881,34 +1877,34 @@ msgstr ""
 " Unterrubrik zu. „Sonstiges“ ist immer dabei. Zeilen per Ziehen sortieren, "
 "mit den Pfeilen eine Zeile zur Unterrubrik machen."
 
-#: src/Admin/SettingsPage.php:565
+#: src/Admin/SettingsPage.php:589
 msgid ""
 "Without the script: one section per line, a sub-section as \"Politics > "
 "Domestic\"."
 msgstr ""
 "Ohne Skript: ein Ressort pro Zeile, eine Unterrubrik als „Politik > Inland“."
 
-#: src/Admin/SettingsPage.php:582
+#: src/Admin/SettingsPage.php:606
 msgid "Category levels"
 msgstr "Kategorie-Ebenen"
 
-#: src/Admin/SettingsPage.php:668
+#: src/Admin/SettingsPage.php:692
 msgid "Default featured image"
 msgstr "Standard-Beitragsbild"
 
-#: src/Admin/SettingsPage.php:669
+#: src/Admin/SettingsPage.php:693
 msgid "Choose image"
 msgstr "Bild wählen"
 
-#: src/Admin/SettingsPage.php:679
+#: src/Admin/SettingsPage.php:703
 msgid "Rules for all sources"
 msgstr "Regeln für alle Quellen"
 
-#: src/Admin/SettingsPage.php:763
+#: src/Admin/SettingsPage.php:792
 msgid "Search settings"
 msgstr "Einstellungen durchsuchen"
 
-#: src/Admin/SettingsPage.php:763
+#: src/Admin/SettingsPage.php:792
 msgid "Search settings …"
 msgstr "Einstellungen durchsuchen …"
 
@@ -1944,19 +1940,19 @@ msgstr "Alle 6 Stunden abrufen"
 msgid "Reset fetch errors"
 msgstr "Abruffehler zurücksetzen"
 
-#: src/Admin/SourcesAdmin.php:754
+#: src/Admin/SourcesAdmin.php:756
 msgid "not fetched yet"
 msgstr "noch nicht abgerufen"
 
-#: src/Admin/SourcesAdmin.php:755
+#: src/Admin/SourcesAdmin.php:757
 msgid "error"
 msgstr "Fehler"
 
-#: src/Admin/SourcesAdmin.php:756
+#: src/Admin/SourcesAdmin.php:758
 msgid "not fetched for a long time"
 msgstr "lange nicht abgerufen"
 
-#: src/Admin/SourcesAdmin.php:757
+#: src/Admin/SourcesAdmin.php:759
 msgid "ok"
 msgstr "in Ordnung"
 
@@ -1968,7 +1964,7 @@ msgstr "Höchstens so viele neue Unterrubriken pro Tag"
 msgid "Assign sub-sections to existing posts in the background"
 msgstr "Unterrubriken bestehenden Beiträgen im Hintergrund zuordnen"
 
-#: src/Admin/SettingsPage.php:279
+#: src/Admin/SettingsPage.php:303
 msgid ""
 "When the limit is reached, further posts go into the section only. 0 creates"
 " no new sub-sections."
@@ -1976,11 +1972,11 @@ msgstr ""
 "Ist die Grenze erreicht, kommen weitere Beiträge nur ins Ressort. 0 legt "
 "keine neuen Unterrubriken an."
 
-#: src/Admin/SettingsPage.php:279
+#: src/Admin/SettingsPage.php:303
 msgid "per day"
 msgstr "pro Tag"
 
-#: src/Admin/SettingsPage.php:280
+#: src/Admin/SettingsPage.php:304
 msgid ""
 "A few posts per run, starting with the oldest. Posts whose categories you "
 "changed by hand are not touched."
@@ -1988,11 +1984,11 @@ msgstr ""
 "Einige Beiträge pro Lauf, die ältesten zuerst. Beiträge, deren Kategorien "
 "Sie von Hand geändert haben, bleiben unberührt."
 
-#: src/Admin/SettingsPage.php:584
+#: src/Admin/SettingsPage.php:608
 msgid "Never use as section"
 msgstr "Nie als Rubrik verwenden"
 
-#: src/Admin/SettingsPage.php:586
+#: src/Admin/SettingsPage.php:610
 msgid ""
 "One name per line, \"*\" matches any ending. Feed categories, address names "
 "and AI suggestions with these names never become a sub-section."
@@ -2000,19 +1996,19 @@ msgstr ""
 "Ein Name pro Zeile, „*“ steht für beliebige Endungen. Feed-Kategorien, "
 "Adressnamen und KI-Vorschläge mit diesen Namen werden nie zur Unterrubrik."
 
-#: src/Admin/SettingsPage.php:589
+#: src/Admin/SettingsPage.php:613
 msgid "Progress"
 msgstr "Fortschritt"
 
-#: src/Admin/SettingsPage.php:589
+#: src/Admin/SettingsPage.php:613
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d von %2$d Beiträgen zugeordnet."
 
-#: src/Admin/SettingsPage.php:601
+#: src/Admin/SettingsPage.php:625
 msgid "Groups, rights and default pages"
 msgstr "Gruppen, Rechte und Standardseiten"
 
-#: src/Admin/SettingsPage.php:602
+#: src/Admin/SettingsPage.php:626
 msgid ""
 "Per section you can limit which groups (user roles) see its events, check "
 "them and publish its posts. A section without entry follows its parent "
@@ -2029,15 +2025,15 @@ msgstr ""
 "immer alles. Änderungen an der Ressortliste oben gelten hier nach dem "
 "Speichern."
 
-#: src/Admin/SettingsPage.php:607
+#: src/Admin/SettingsPage.php:631
 msgid "Default page"
 msgstr "Standardseite"
 
-#: src/Admin/SettingsPage.php:644
+#: src/Admin/SettingsPage.php:668
 msgid "Create page with the events of this section"
 msgstr "Seite mit den Ereignissen dieses Ressorts anlegen"
 
-#: src/Admin/SettingsPage.php:648
+#: src/Admin/SettingsPage.php:672
 msgid ""
 "The default page replaces the category archive of the section where the "
 "plugin links to it."
@@ -2045,15 +2041,15 @@ msgstr ""
 "Die Standardseite ersetzt das Kategorie-Archiv des Ressorts dort, wo das "
 "Plugin darauf verlinkt."
 
-#: src/Admin/SourcesAdmin.php:508
+#: src/Admin/SourcesAdmin.php:509
 msgid "– automatic –"
 msgstr "– automatisch –"
 
-#: src/Admin/SourcesAdmin.php:512
+#: src/Admin/SourcesAdmin.php:513
 msgid "Fixed section"
 msgstr "Feste Rubrik"
 
-#: src/Admin/SourcesAdmin.php:514
+#: src/Admin/SourcesAdmin.php:515
 msgid ""
 "Posts from events in which this source reports go to this section. "
 "\"Automatic\" lets the feed categories, the address and the AI decide."
@@ -2078,11 +2074,11 @@ msgstr "Beiträge veröffentlichen"
 msgid "Import / export"
 msgstr "Import / Export"
 
-#: src/Admin/SourcesAdmin.php:457 src/Admin/SourcesAdmin.php:803
+#: src/Admin/SourcesAdmin.php:457 src/Admin/SourcesAdmin.php:805
 msgid "Import and export sources"
 msgstr "Quellen importieren und exportieren"
 
-#: src/Admin/SourcesAdmin.php:809
+#: src/Admin/SourcesAdmin.php:811
 msgid ""
 "Paste feed addresses or normal web pages (one per line) or upload an OPML "
 "file from a feed reader or a Factchecker export (OPML or JSON, with all "
@@ -2096,7 +2092,7 @@ msgstr ""
 "Factchecker den angekündigten Feed selbst. Vorhandene Feeds werden "
 "übersprungen, außer Sie wählen das Überschreiben. Es gibt keine Obergrenze."
 
-#: src/Admin/SourcesAdmin.php:815
+#: src/Admin/SourcesAdmin.php:817
 msgid ""
 "Overwrite existing sources with the settings from the file (only for "
 "Factchecker exports)"
@@ -2104,11 +2100,11 @@ msgstr ""
 "Vorhandene Quellen mit den Einstellungen aus der Datei überschreiben (nur "
 "bei Factchecker-Exporten)"
 
-#: src/Admin/SourcesAdmin.php:828 src/Admin/SourcesAdmin.php:907
+#: src/Admin/SourcesAdmin.php:831 src/Admin/SourcesAdmin.php:910
 msgid "Export"
 msgstr "Export"
 
-#: src/Admin/SourcesAdmin.php:828
+#: src/Admin/SourcesAdmin.php:831
 msgid ""
 "Downloads all sources with their settings, folders and classification, "
 "without keys, plugin options or fetch state. Import the file on another site"
@@ -2118,11 +2114,11 @@ msgstr ""
 "Schlüssel, Plugin-Optionen oder Abrufstand. Die Datei lässt sich auf einer "
 "anderen Seite importieren und stellt die Quellen unverändert wieder her."
 
-#: src/Admin/SourcesAdmin.php:832
+#: src/Admin/SourcesAdmin.php:835
 msgid "JSON (all settings)"
 msgstr "JSON (alle Einstellungen)"
 
-#: src/Admin/SourcesAdmin.php:832
+#: src/Admin/SourcesAdmin.php:835
 msgid ""
 "OPML with folders (usable in any feed reader, settings in an extra "
 "namespace)"
@@ -2130,19 +2126,19 @@ msgstr ""
 "OPML mit Ordnern (in jedem Feedreader nutzbar, Einstellungen in einem "
 "eigenen Namensraum)"
 
-#: src/Admin/SourcesAdmin.php:845
+#: src/Admin/SourcesAdmin.php:848
 msgid "Download export"
 msgstr "Export herunterladen"
 
-#: src/Admin/SourcesAdmin.php:857
+#: src/Admin/SourcesAdmin.php:860
 msgid "Export sources"
 msgstr "Quellen exportieren"
 
-#: src/Admin/SourcesAdmin.php:902
+#: src/Admin/SourcesAdmin.php:905
 msgid "Addresses with credentials"
 msgstr "Adressen mit Zugangsdaten"
 
-#: src/Admin/SourcesAdmin.php:902
+#: src/Admin/SourcesAdmin.php:905
 msgid ""
 "Some feed addresses contain a user name, a password or an access token. In a"
 " shared file these would give others access to your accounts. Should they be"
@@ -2152,19 +2148,19 @@ msgstr ""
 "Zugangstoken. In einer weitergegebenen Datei würden sie anderen Zugriff auf "
 "Ihre Konten geben. Sollen sie trotzdem exportiert werden?"
 
-#: src/Admin/SourcesAdmin.php:903
+#: src/Admin/SourcesAdmin.php:906
 msgid "Export without credentials (recommended)"
 msgstr "Ohne Zugangsdaten exportieren (empfohlen)"
 
-#: src/Admin/SourcesAdmin.php:904
+#: src/Admin/SourcesAdmin.php:907
 msgid "Include credentials"
 msgstr "Zugangsdaten einschließen"
 
-#: src/Admin/SourcesAdmin.php:989
+#: src/Admin/SourcesAdmin.php:992
 msgid "%d existing sources updated."
 msgstr "%d vorhandene Quellen aktualisiert."
 
-#: src/Admin/SettingsPage.php:512
+#: src/Admin/SettingsPage.php:536
 msgid ""
 "Summary, claims, section names and labels of the posts are written in this "
 "language, whatever language the sources use. Quotes stay in their original "
@@ -2178,3 +2174,189 @@ msgstr ""
 "Bewertungen sind nur für Sprachen übersetzt, für die dieses Plugin eine "
 "Übersetzung hat (Englisch, Deutsch, Französisch und Ungarisch); der KI-Text "
 "folgt jeder Sprache."
+
+#: src/Admin/SettingsPage.php:709
+msgid "External services (optional)"
+msgstr "Externe Dienste (optional)"
+
+#: src/Admin/SettingsPage.php:711
+msgid "Enter - to remove a saved key."
+msgstr "Gib - ein, um einen gespeicherten Schlüssel zu entfernen."
+
+#: src/Admin/SourcesAdmin.php:491
+msgid "Feed URL or address"
+msgstr "Feed-URL oder Adresse"
+
+#: src/Admin/SourcesAdmin.php:996
+msgid "For a page without a feed use \"Source without a feed\" below."
+msgstr "Für eine Seite ohne Feed nutze unten „Quelle ohne Feed“."
+
+#: src/Admin/WebSourcesAdmin.php:44
+msgid "Feed (RSS or Atom)"
+msgstr "Feed (RSS oder Atom)"
+
+#: src/Admin/WebSourcesAdmin.php:45
+msgid "Sitemap or news sitemap"
+msgstr "Sitemap oder News-Sitemap"
+
+#: src/Admin/WebSourcesAdmin.php:46
+msgid "Links from a web page (no feed)"
+msgstr "Links von einer Webseite (ohne Feed)"
+
+#: src/Admin/WebSourcesAdmin.php:47
+msgid "News search (Yep, needs a key)"
+msgstr "Nachrichtensuche (Yep, braucht einen Schlüssel)"
+
+#: src/Admin/WebSourcesAdmin.php:58 src/Admin/WebSourcesAdmin.php:115
+msgid "Source type"
+msgstr "Quellentyp"
+
+#: src/Admin/WebSourcesAdmin.php:62
+msgid ""
+"Without a feed the address is a sitemap or a front page. robots.txt is "
+"respected, the minimum interval is 60 minutes."
+msgstr ""
+"Ohne Feed ist die Adresse eine Sitemap oder eine Startseite. robots.txt wird"
+" beachtet, das Mindestintervall beträgt 60 Minuten."
+
+#: src/Admin/WebSourcesAdmin.php:63 src/Admin/WebSourcesAdmin.php:120
+msgid "Selection rules"
+msgstr "Auswahlregeln"
+
+#: src/Admin/WebSourcesAdmin.php:65 src/Admin/WebSourcesAdmin.php:121
+msgid "Search terms"
+msgstr "Suchbegriffe"
+
+#: src/Admin/WebSourcesAdmin.php:65
+msgid "Only for the news search."
+msgstr "Nur für die Nachrichtensuche."
+
+#: src/Admin/WebSourcesAdmin.php:68
+msgid "Preview: which articles would be fetched?"
+msgstr "Vorschau: Welche Artikel würden geholt?"
+
+#: src/Admin/WebSourcesAdmin.php:76
+msgid ""
+"One rule per line: \"pattern: /news/\" (the address must contain it, * "
+"matches anything; for the news search these are allowed domains), \"exclude:"
+" /tag/\", \"selector: main a\" (tag, .class, #id, descendants) and "
+"\"min_title: 30\" (shortest headline in characters)."
+msgstr ""
+"Eine Regel pro Zeile: „pattern: /news/“ (die Adresse muss es enthalten, * "
+"steht für beliebigen Text; bei der Nachrichtensuche sind das erlaubte "
+"Domains), „exclude: /tag/“, „selector: main a“ (Tag, .Klasse, #id, "
+"Nachkommen) und „min_title: 30“ (kürzeste Überschrift in Zeichen)."
+
+#: src/Admin/WebSourcesAdmin.php:109
+msgid "Source without a feed"
+msgstr "Quelle ohne Feed"
+
+#: src/Admin/WebSourcesAdmin.php:110
+msgid ""
+"For sites without RSS: a sitemap, a news sitemap or the front page. You see "
+"which articles would be fetched before the source is saved. Pages built with"
+" JavaScript are not supported."
+msgstr ""
+"Für Seiten ohne RSS: eine Sitemap, eine News-Sitemap oder die Startseite. Du"
+" siehst vor dem Speichern, welche Artikel geholt würden. Mit JavaScript "
+"aufgebaute Seiten werden nicht unterstützt."
+
+#: src/Admin/WebSourcesAdmin.php:122 src/Admin/WebSourcesAdmin.php:162
+msgid "Preview"
+msgstr "Vorschau"
+
+#: src/Admin/WebSourcesAdmin.php:170
+msgid "new"
+msgstr "neu"
+
+#: src/Admin/WebSourcesAdmin.php:173
+msgid ""
+"The list shows candidates. Article pages are checked when fetching: only "
+"pages that announce themselves as articles are kept, and paywalls are never "
+"bypassed."
+msgstr ""
+"Die Liste zeigt Kandidaten. Artikelseiten werden beim Abruf geprüft: Nur "
+"Seiten, die sich als Artikel ausweisen, werden übernommen, und Paywalls "
+"werden nie umgangen."
+
+#: src/Admin/WebSourcesAdmin.php:182
+msgid "Create source"
+msgstr "Quelle anlegen"
+
+#: src/Admin/WebSourcesAdmin.php:185
+msgid "Back"
+msgstr "Zurück"
+
+#: src/Admin/WebSourcesAdmin.php:273
+msgid ""
+"Optional paid services next to the built-in fetching. Off without your own "
+"key; every request counts against the daily limit. Yep receives search "
+"terms, Tavily receives addresses of pages. See \"External services\" in "
+"readme.txt."
+msgstr ""
+"Optionale kostenpflichtige Dienste neben dem eingebauten Abruf. Ohne eigenen"
+" Schlüssel aus; jede Anfrage zählt zum Tageslimit. Yep erhält Suchbegriffe, "
+"Tavily erhält Adressen von Seiten. Siehe „External services“ in der "
+"readme.txt."
+
+#: src/Admin/WebSourcesAdmin.php:275
+msgid "News search"
+msgstr "Nachrichtensuche"
+
+#: src/Admin/WebSourcesAdmin.php:276
+msgid "Article text and link finding"
+msgstr "Artikeltext und Link-Findung"
+
+#: src/Admin/WebSourcesAdmin.php:282
+msgid "At most this many requests per day"
+msgstr "Höchstens so viele Anfragen pro Tag"
+
+#: src/Admin/WebSourcesAdmin.php:284
+msgid "Today: %d"
+msgstr "Heute: %d"
+
+#: src/Fetch/WebSource.php:143
+msgid "This address cannot be fetched (not public)."
+msgstr "Diese Adresse kann nicht abgerufen werden (nicht öffentlich)."
+
+#: src/Fetch/WebSource.php:168
+msgid "The site asks for a crawl delay that is too long."
+msgstr "Die Seite verlangt eine zu lange Wartezeit zwischen Abrufen."
+
+#: src/Fetch/WebSource.php:195
+msgid "The file is not a sitemap."
+msgstr "Die Datei ist keine Sitemap."
+
+#: src/Fetch/WebSource.php:210
+msgid "No articles found in the sitemap."
+msgstr "In der Sitemap wurden keine Artikel gefunden."
+
+#: src/Fetch/WebSource.php:253
+msgid ""
+"The page is built with JavaScript, which is not supported. Use a sitemap or "
+"a feed."
+msgstr ""
+"Die Seite wird mit JavaScript aufgebaut, das wird nicht unterstützt. Nutze "
+"eine Sitemap oder einen Feed."
+
+#: src/Fetch/WebSource.php:253
+msgid "No article links found. Adjust the rules."
+msgstr "Keine Artikel-Links gefunden. Passe die Regeln an."
+
+#: src/Fetch/WebSource.php:266
+msgid "Enter search terms."
+msgstr "Gib Suchbegriffe ein."
+
+#: src/Fetch/WebSource.php:269
+msgid "Search is not available: no Yep key or the daily limit is reached."
+msgstr ""
+"Die Suche ist nicht verfügbar: Es gibt keinen Yep-Schlüssel oder das "
+"Tageslimit ist erreicht."
+
+#: src/Fetch/WebSource.php:281
+msgid "The search service did not answer."
+msgstr "Der Suchdienst hat nicht geantwortet."
+
+#: src/Fetch/WebSource.php:291
+msgid "The search found nothing."
+msgstr "Die Suche hat nichts gefunden."

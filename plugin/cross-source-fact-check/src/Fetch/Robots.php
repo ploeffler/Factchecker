@@ -77,20 +77,54 @@ final class Robots {
 	}
 
 	/**
-	 * Whether the page at a URL may be fetched; the robots.txt of the host is
-	 * cached for a day. Unreachable or missing robots.txt does not block.
+	 * Crawl delay in seconds the robots.txt asks for our agent (0 = none).
 	 *
-	 * @param string $url Article URL.
+	 * @param string $robots robots.txt content.
+	 * @param string $agent  Our user agent token.
 	 */
-	public static function url_allowed( string $url ): bool {
+	public static function crawl_delay( string $robots, string $agent = self::AGENT ): float {
+		$names = array();
+		$open  = false;
+		$delay = array();
+		foreach ( preg_split( '/\R/', $robots ) ?: array() as $line ) {
+			$line = trim( (string) preg_replace( '/#.*$/', '', $line ) );
+			if ( ! preg_match( '/^([A-Za-z-]+)\s*:\s*(.*)$/', $line, $m ) ) {
+				continue;
+			}
+			$key = strtolower( $m[1] );
+			if ( 'user-agent' === $key ) {
+				if ( $open ) {
+					$names = array();
+					$open  = false;
+				}
+				$names[] = strtolower( trim( $m[2] ) );
+				continue;
+			}
+			$open = true;
+			if ( 'crawl-delay' === $key && is_numeric( trim( $m[2] ) ) ) {
+				foreach ( $names as $name ) {
+					$delay[ $name ] = (float) trim( $m[2] );
+				}
+			}
+		}
+		return max( 0.0, $delay[ strtolower( $agent ) ] ?? $delay['*'] ?? 0.0 );
+	}
+
+	/**
+	 * robots.txt of the host of a URL, cached for a day. Unreachable or missing
+	 * robots.txt gives "" (no restrictions); null means server trouble: do not fetch now.
+	 *
+	 * @param string $url Any address of the host.
+	 */
+	public static function for_host( string $url ): ?string {
 		$parts = wp_parse_url( $url );
 		if ( empty( $parts['host'] ) || empty( $parts['scheme'] ) ) {
-			return false;
+			return null;
 		}
-		$key  = 'fc_robots_' . md5( $parts['scheme'] . '://' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' ) );
-		$body = get_transient( $key );
+		$origin = $parts['scheme'] . '://' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
+		$key    = 'fc_robots_' . md5( $origin );
+		$body   = get_transient( $key );
 		if ( false === $body ) {
-			$origin   = $parts['scheme'] . '://' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
 			$response = wp_safe_remote_get(
 				$origin . '/robots.txt',
 				array(
@@ -105,13 +139,27 @@ final class Robots {
 				if ( 200 === $code ) {
 					$body = (string) wp_remote_retrieve_body( $response );
 				} elseif ( $code >= 500 ) {
-					// Server trouble: be careful, do not load now and retry later.
-					return false;
+					return null;
 				}
 			}
 			set_transient( $key, $body, DAY_IN_SECONDS );
 		}
+		return (string) $body;
+	}
+
+	/**
+	 * Whether the page at a URL may be fetched; the robots.txt of the host is
+	 * cached for a day. Unreachable or missing robots.txt does not block.
+	 *
+	 * @param string $url Article URL.
+	 */
+	public static function url_allowed( string $url ): bool {
+		$parts = wp_parse_url( $url );
+		$body  = self::for_host( $url );
+		if ( null === $body || empty( $parts['host'] ) ) {
+			return false;
+		}
 		$path = ( $parts['path'] ?? '/' ) . ( isset( $parts['query'] ) ? '?' . $parts['query'] : '' );
-		return self::allows( (string) $body, '' === $path ? '/' : $path );
+		return self::allows( $body, '' === $path ? '/' : $path );
 	}
 }

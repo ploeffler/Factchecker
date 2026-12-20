@@ -298,6 +298,42 @@ final class FullText {
 	}
 
 	/**
+	 * Headline, publication time and kind of a page from its metadata.
+	 * "article" is true for og:type=article or JSON-LD Article/NewsArticle.
+	 *
+	 * @param string $html Page.
+	 * @return array{headline:string,published:int,article:bool,description:string}
+	 */
+	public static function page_meta( string $html ): array {
+		$self = new self();
+		$self->parse( $html );
+		$doc     = $self->doc;
+		$records = array();
+		foreach ( $doc['json_ld'] as $data ) {
+			self::records( $data, $records );
+		}
+		$headline = self::plain( (string) ( $doc['meta']['og:title'] ?? '' ) );
+		$date     = (string) ( $doc['meta']['article:published_time'] ?? $doc['meta']['og:article:published_time'] ?? '' );
+		foreach ( $records as $record ) {
+			if ( '' === $headline && is_string( $record['headline'] ?? null ) ) {
+				$headline = self::plain( $record['headline'] );
+			}
+			if ( '' === $date && is_string( $record['datePublished'] ?? null ) ) {
+				$date = $record['datePublished'];
+			}
+		}
+		if ( '' === $headline ) {
+			$headline = self::plain( $doc['h1'] ) ?: self::plain( $doc['title'] );
+		}
+		return array(
+			'headline'    => mb_substr( html_entity_decode( $headline, ENT_QUOTES ), 0, 300 ),
+			'published'   => '' === $date ? 0 : max( 0, (int) strtotime( $date ) ),
+			'article'     => 'article' === strtolower( (string) ( $doc['meta']['og:type'] ?? '' ) ) || (bool) $records,
+			'description' => self::teaser( $html ),
+		);
+	}
+
+	/**
 	 * Collapses whitespace.
 	 *
 	 * @param string $text Text.
