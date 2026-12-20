@@ -20,9 +20,11 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Anthropic extends Base implements ToolCapable {
 
-	private const ENDPOINT = 'https://api.anthropic.com/v1/messages';
-	private const VERSION  = '2026-10-21';
-	private const MCP_BETA = 'mcp-client-2026-11-21';
+	private const ENDPOINT    = 'https://api.anthropic.com/v1/messages';
+	private const VERSION     = '2026-10-21';
+	private const MCP_BETA    = 'mcp-client-2026-11-21';
+	private const AGENTS_BETA = 'managed-agents-2026-04-01';
+	private const API         = 'https://api.anthropic.com';
 
 	/** {@inheritDoc} */
 	public static function id(): string {
@@ -102,6 +104,13 @@ final class Anthropic extends Base implements ToolCapable {
 		$self = new self( $c );
 		return $self->run_status(
 			function () use ( $self ): array {
+				$kind = self::key_kind( $self->setting( 'api_key' ) );
+				if ( 'admin' === $kind ) {
+					throw new AiException( esc_html__( 'This is an Admin key. It manages the organization but cannot call Claude. Use a normal API key from the Console.', 'cross-source-fact-check' ) );
+				}
+				if ( 'subscription' === $kind ) {
+					throw new AiException( esc_html__( 'This looks like a subscription sign-in token. The plugin needs an API key from the Console.', 'cross-source-fact-check' ) );
+				}
 				$model = $self->setting( 'model' );
 				$data  = Http::ok( 'GET', 'https://api.anthropic.com/v1/models/' . rawurlencode( $model ), $self->headers(), null, 8 );
 				$id    = is_array( $data ) ? (string) ( $data['display_name'] ?? $data['id'] ?? $model ) : $model;
@@ -113,6 +122,135 @@ final class Anthropic extends Base implements ToolCapable {
 				);
 			}
 		);
+	}
+
+	/**
+	 * Kind of key from its prefix, checked locally. The prefix is neither stored nor shown.
+	 *
+	 * @param string $key API key.
+	 * @return string empty|admin|subscription|standard.
+	 */
+	public static function key_kind( string $key ): string {
+		$key = trim( $key );
+		if ( '' === $key ) {
+			return 'empty';
+		}
+		if ( str_starts_with( $key, 'sk-ant-admin01-' ) ) {
+			return 'admin';
+		}
+		if ( str_starts_with( $key, 'sk-ant-oat' ) ) {
+			return 'subscription';
+		}
+		return 'standard';
+	}
+
+	/**
+	 * Names of the capabilities a model supports, from the models list.
+	 *
+	 * @param array<mixed> $model Model entry.
+	 * @return array<int,string>
+	 */
+	public static function capabilities( array $model ): array {
+		$out = array();
+		foreach ( (array) ( $model['capabilities'] ?? array() ) as $name => $value ) {
+			if ( true === $value || ( is_array( $value ) && ! empty( $value['supported'] ) ) ) {
+				$out[] = (string) $name;
+			}
+		}
+		sort( $out );
+		return $out;
+	}
+
+	/**
+	 * Reads what the key can do. Only read calls, no tokens used; nothing is created.
+	 *
+	 * @return array<string,mixed> Result, see keys below; also stored by the caller.
+	 */
+	public function inspect(): array {
+		$now    = time();
+		$kind   = self::key_kind( $this->setting( 'api_key' ) );
+		$result = array(
+			'checked'      => $now,
+			'kind'         => $kind,
+			'valid'        => null,
+			'http'         => null,
+			'models'       => null,
+			'model'        => $this->setting( 'model' ),
+			'model_found'  => null,
+			'capabilities' => array(),
+			'retires_at'   => '',
+			'agents'       => 'unknown',
+			'environments' => 'unknown',
+			'rate'         => array(),
+		);
+		if ( 'empty' === $kind || 'admin' === $kind || 'subscription' === $kind ) {
+			return $result; // Nothing is sent: an admin or subscription token cannot call Claude here.
+		}
+		$headers = $this->headers();
+		try {
+			list( $status, $data, $received ) = Http::request_full( 'GET', self::API . '/v1/models?limit=1000', $headers, null, 15 );
+		} catch ( AiException $e ) {
+			$result['error'] = Base::friendly( \Factchecker\Connections\Secrets::mask( $e->getMessage(), $this->connection ) );
+			return $result;
+		}
+		$result['http']  = $status;
+		$result['valid'] = $status >= 200 && $status < 300;
+		$result['rate']  = self::rate_limits( $received );
+		if ( $result['valid'] ) {
+			$list                  = is_array( $data ) ? (array) ( $data['data'] ?? array() ) : array();
+			$result['models']      = count( $list );
+			$result['model_found'] = false;
+			foreach ( $list as $model ) {
+				if ( is_array( $model ) && ( $model['id'] ?? '' ) === $result['model'] ) {
+					$result['model_found']  = true;
+					$result['capabilities'] = self::capabilities( $model );
+					$result['retires_at']   = (string) ( $model['retires_at'] ?? '' );
+				}
+			}
+			$beta                   = $headers;
+			$beta['anthropic-beta'] = self::AGENTS_BETA;
+			foreach ( array(
+				'agents'       => '/v1/agents?limit=1',
+				'environments' => '/v1/environments?limit=1',
+			) as $field => $path ) {
+				try {
+					list( $code, , $received ) = Http::request_full( 'GET', self::API . $path, $beta, null, 15 );
+				} catch ( AiException $e ) {
+					continue;
+				}
+				$result[ $field ] = $code >= 200 && $code < 300 ? 'yes' : ( in_array( $code, array( 401, 403, 404 ), true ) ? 'no' : 'unknown' );
+				$result['rate']   = $result['rate'] + self::rate_limits( $received );
+			}
+		}
+		return $result;
+	}
+
+	/**
+	 * The anthropic-ratelimit-* headers of a response.
+	 *
+	 * @param array<string,string> $headers Headers, names in lower case.
+	 * @return array<string,string>
+	 */
+	public static function rate_limits( array $headers ): array {
+		$out = array();
+		foreach ( $headers as $name => $value ) {
+			if ( str_starts_with( $name, 'anthropic-ratelimit-' ) ) {
+				$out[ $name ] = $value;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether a model retires within $days (or already has), from its retires_at date.
+	 *
+	 * @param string $retires_at Date or timestamp, empty when none.
+	 * @param int    $days       Warning window.
+	 * @param int    $now        Time.
+	 */
+	public static function retires_soon( string $retires_at, int $days = 90, int $now = 0 ): bool {
+		$time = '' !== $retires_at ? strtotime( $retires_at ) : false;
+		return false !== $time && $time <= ( $now ? $now : time() ) + $days * DAY_IN_SECONDS;
 	}
 
 	/**
@@ -243,6 +381,13 @@ final class Anthropic extends Base implements ToolCapable {
 
 	/** {@inheritDoc} */
 	public function test(): string {
+		$kind = self::key_kind( $this->setting( 'api_key' ) );
+		if ( 'admin' === $kind ) {
+			throw new AiException( esc_html__( 'This is an Admin key. It manages the organization but cannot call Claude. Use a normal API key from the Console.', 'cross-source-fact-check' ) );
+		}
+		if ( 'subscription' === $kind ) {
+			throw new AiException( esc_html__( 'This looks like a subscription sign-in token. The plugin needs an API key from the Console.', 'cross-source-fact-check' ) );
+		}
 		$model = $this->setting( 'model' );
 		Http::ok( 'GET', 'https://api.anthropic.com/v1/models/' . rawurlencode( $model ), $this->headers(), null, 15 );
 		/* translators: %s: model name */
