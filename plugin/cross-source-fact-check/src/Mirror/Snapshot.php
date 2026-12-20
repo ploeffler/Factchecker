@@ -65,6 +65,7 @@ final class Snapshot {
 			'excerpt'    => (string) $post->post_excerpt,
 			'status'     => (string) $post->post_status,
 			'slug'       => (string) $post->post_name,
+			'author'     => (string) get_the_author_meta( 'display_name', (int) $post->post_author ),
 			'date_gmt'   => gmdate( 'Y-m-d\TH:i:s', (int) $gmt ),
 			'categories' => $categories,
 			'tags'       => array_map( 'strval', (array) wp_get_post_tags( $post_id, array( 'fields' => 'names' ) ) ),

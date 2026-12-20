@@ -86,7 +86,7 @@ final class Queue {
 		return array_values(
 			array_filter(
 				Repository::all(),
-				static fn( Connection $c ): bool => Display::id() === $c->driver && $c->enabled && '' !== $c->get( 'base_url' ) && '' !== $c->get( 'user' ) && '' !== $c->get( 'app_password' )
+				static fn( Connection $c ): bool => Display::id() === $c->driver && $c->enabled && 'pull' !== $c->get( 'transfer', 'push' ) && '' !== $c->get( 'base_url' ) && '' !== $c->get( 'user' ) && '' !== $c->get( 'app_password' )
 			)
 		);
 	}
@@ -98,11 +98,15 @@ final class Queue {
 	 * @param string $action  upsert|trash|delete.
 	 * @param int    $delay   Seconds until the first try.
 	 * @param array<string,int> $remote Remote ids by connection (for delete, when the post is gone).
+	 * @param string|null       $only   Only this connection (reconciliation); null = every one.
 	 */
-	public static function enqueue( int $post_id, string $action, int $delay = self::SETTLE, array $remote = array() ): void {
+	public static function enqueue( int $post_id, string $action, int $delay = self::SETTLE, array $remote = array(), ?string $only = null ): void {
 		$items = self::all();
 		$now   = time();
 		foreach ( self::targets() as $c ) {
+			if ( null !== $only && $c->id !== $only ) {
+				continue;
+			}
 			$items[ $c->id . ':' . $post_id ] = array(
 				'conn'   => $c->id,
 				'post'   => $post_id,
@@ -346,7 +350,7 @@ final class Queue {
 	 */
 	public static function enqueue_all( string $conn ): int {
 		$c = Repository::get( $conn );
-		if ( ! $c || Display::id() !== $c->driver ) {
+		if ( ! $c || Display::id() !== $c->driver || 'pull' === $c->get( 'transfer', 'push' ) ) {
 			return 0;
 		}
 		$ids   = get_posts(

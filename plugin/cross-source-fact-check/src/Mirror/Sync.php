@@ -77,9 +77,13 @@ final class Sync {
 			'status'     => (string) $snap['status'],
 			'slug'       => (string) $snap['slug'],
 			'date_gmt'   => (string) $snap['date_gmt'],
-			'categories' => $this->category_ids( (array) $snap['categories'] ),
+			'categories' => $this->category_ids( Mapping::apply( $this->client->connection()->get( 'section_map' ), (array) $snap['categories'] ) ),
 			'tags'       => $this->tag_ids( (array) $snap['tags'] ),
 		);
+		$author = $this->author( (string) ( $snap['author'] ?? '' ) );
+		if ( $author > 0 ) {
+			$body['author'] = $author;
+		}
 		if ( ! empty( $snap['thumb'] ) ) {
 			$body['featured_media'] = $this->media( $post, (array) $snap['thumb'] );
 		} else {
@@ -109,6 +113,48 @@ final class Sync {
 		}
 		State::set_remote_id( $this->conn, $post, $id );
 		return $id;
+	}
+
+	/**
+	 * Remote author: the chosen fixed user (empty = the user of the connection), or the user with the name
+	 * of the local author when "take over" is chosen and that name exists there; else the fixed one.
+	 *
+	 * @param string $name Local author name.
+	 * @return int Remote user id, 0 = leave to the connection's user.
+	 */
+	private function author( string $name ): int {
+		$conn  = $this->client->connection();
+		$fixed = (int) $conn->get( 'author_id' );
+		if ( 'take' !== $conn->get( 'author_mode', 'fixed' ) || '' === $name ) {
+			return max( 0, $fixed );
+		}
+		$key = 'user|' . mb_strtolower( $name );
+		$id  = State::term( $this->conn, $key );
+		if ( $id < 1 ) {
+			try {
+				list( , $found ) = $this->client->request(
+					'GET',
+					'/wp/v2/users',
+					null,
+					array(
+						'search'  => $name,
+						'context' => 'edit',
+						'_fields' => 'id,name',
+					)
+				);
+			} catch ( MirrorException $e ) {
+				unset( $e );
+				$found = array(); // No right to list users: the fixed author stays.
+			}
+			foreach ( (array) $found as $row ) {
+				if ( is_array( $row ) && 0 === strcasecmp( html_entity_decode( (string) ( $row['name'] ?? '' ) ), $name ) ) {
+					$id = (int) $row['id'];
+					State::set_term( $this->conn, $key, $id );
+					break;
+				}
+			}
+		}
+		return $id > 0 ? $id : max( 0, $fixed );
 	}
 
 	/**
