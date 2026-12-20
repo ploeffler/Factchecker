@@ -51,6 +51,7 @@ final class Plugin {
 			Admin\Branding::register();
 			Admin\EventsPage::register();
 			Admin\SourcesAdmin::register();
+			Admin\SourcesDrawer::register();
 			Admin\WebSourcesAdmin::register();
 			Admin\ConnectionsPage::register();
 			Admin\SettingsPage::register();
