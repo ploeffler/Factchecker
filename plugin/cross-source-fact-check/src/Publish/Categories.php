@@ -229,15 +229,123 @@ final class Categories {
 	 * @param string $ressort Ressort name.
 	 */
 	public static function category( string $ressort ): int {
-		if ( ! in_array( $ressort, self::ressorts(), true ) ) {
-			$ressort = self::fallback();
+		$match = null;
+		foreach ( self::ressorts() as $name ) {
+			if ( Sections::key( $name ) === Sections::key( $ressort ) ) {
+				$match = $name;
+				break;
+			}
 		}
-		$parent = self::parent();
-		$term   = term_exists( $ressort, 'category', $parent );
+		$ressort = $match ?? self::fallback();
+		$parent  = self::parent();
+		$term    = term_exists( $ressort, 'category', $parent );
 		if ( ! $term ) {
 			$term = wp_insert_term( $ressort, 'category', array( 'parent' => $parent ) );
 		}
 		return is_wp_error( $term ) ? 0 : (int) $term['term_id'];
+	}
+
+	/**
+	 * Section tree including the fallback section "Other".
+	 *
+	 * @return array<string,array>
+	 */
+	public static function tree_with_fallback(): array {
+		$tree = self::tree();
+		foreach ( array_keys( $tree ) as $name ) {
+			if ( Sections::key( (string) $name ) === Sections::key( self::fallback() ) ) {
+				return $tree;
+			}
+		}
+		return $tree + array( self::fallback() => array() );
+	}
+
+	/**
+	 * How many new sub-sections may still be created today (limit set in the
+	 * settings, 0 = none).
+	 */
+	public static function new_budget_left(): int {
+		$limit = max( 0, (int) get_option( Sections::PER_DAY_OPTION, 5 ) );
+		$state = (array) get_option( 'factchecker_new_sections_day', array() );
+		$today = (string) wp_date( 'Y-m-d' );
+		return max( 0, $limit - ( ( $state['day'] ?? '' ) === $today ? (int) ( $state['count'] ?? 0 ) : 0 ) );
+	}
+
+	/**
+	 * Counts one newly created sub-section for today's limit.
+	 */
+	private static function note_new_section(): void {
+		$state = (array) get_option( 'factchecker_new_sections_day', array() );
+		$today = (string) wp_date( 'Y-m-d' );
+		update_option(
+			'factchecker_new_sections_day',
+			array(
+				'day'   => $today,
+				'count' => ( ( $state['day'] ?? '' ) === $today ? (int) ( $state['count'] ?? 0 ) : 0 ) + 1,
+			),
+			false
+		);
+	}
+
+	/**
+	 * Category ids for a section path, one per level, deepest last. Existing
+	 * categories are used first (name compared without regard to case); levels
+	 * that are configured sections are created; other new names are created
+	 * only while the daily limit allows and they are not on the block list.
+	 * Where nothing more may be created, the path ends at the last level.
+	 *
+	 * @param string[] $path Names, section first.
+	 * @return int[]
+	 */
+	public static function path_ids( array $path ): array {
+		$path = array_values( array_filter( array_map( 'trim', $path ), static fn( string $n ): bool => '' !== $n ) );
+		if ( ! $path ) {
+			$path = array( self::fallback() );
+		}
+		$ids     = array();
+		$first   = self::category( $path[0] );
+		$ids[]   = $first;
+		$known   = array_map( array( Sections::class, 'key' ), self::paths( self::tree_with_fallback() ) );
+		$trail   = array( $path[0] );
+		$parent  = $first;
+		$blocked = (string) get_option( Sections::BLOCKLIST_OPTION, Sections::DEFAULT_BLOCKLIST );
+		$count   = count( $path );
+		for ( $i = 1; $i < $count && $parent; $i++ ) {
+			$trail[] = $path[ $i ];
+			$term    = term_exists( $path[ $i ], 'category', $parent );
+			if ( ! $term ) {
+				$configured = in_array( Sections::key( implode( self::SEPARATOR, $trail ) ), $known, true );
+				if ( ! $configured && ( ! Sections::plausible( $path[ $i ], $blocked ) || self::new_budget_left() < 1 ) ) {
+					break;
+				}
+				$term = wp_insert_term( $path[ $i ], 'category', array( 'parent' => $parent ) );
+				if ( is_wp_error( $term ) ) {
+					break;
+				}
+				if ( ! $configured ) {
+					self::note_new_section();
+				}
+			}
+			$parent = (int) ( is_array( $term ) ? $term['term_id'] : $term );
+			$ids[]  = $parent;
+		}
+		return array_values( array_filter( $ids ) );
+	}
+
+	/**
+	 * Whether a category with this name exists below the category of a path.
+	 *
+	 * @param string[] $path Section path (without the new name).
+	 * @param string   $name Name.
+	 */
+	public static function child_exists( array $path, string $name ): bool {
+		$parent = self::category( (string) ( $path[0] ?? self::fallback() ) );
+		$count  = count( $path );
+		for ( $i = 1; $i < $count && $parent; $i++ ) {
+			$term   = term_exists( $path[ $i ], 'category', $parent );
+			$parent = $term ? (int) ( is_array( $term ) ? $term['term_id'] : $term ) : 0;
+		}
+		return $parent && term_exists( $name, 'category', $parent );
 	}
 
 	/**

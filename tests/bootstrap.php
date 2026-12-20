@@ -32,3 +32,8 @@ if ( ! function_exists( 'wp_strip_all_tags' ) ) {
 		return trim( strip_tags( (string) $text ) );
 	}
 }
+if ( ! function_exists( 'wp_parse_url' ) ) {
+	function wp_parse_url( $url, $component = -1 ) {
+		return parse_url( $url, $component );
+	}
+}

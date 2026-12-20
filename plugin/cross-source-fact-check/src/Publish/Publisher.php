@@ -219,17 +219,18 @@ final class Publisher {
 			}
 		}
 		$data = array(
-			'summary'   => (string) $event->summary,
-			'body'      => (string) ( $details['body'] ?? '' ),
-			'rating'    => (string) $event->rating,
-			'status'    => (string) $event->status,
-			'claims'    => $claims,
-			'coverage'  => $coverage,
-			'conflicts' => $conflicts,
-			'articles'  => $articles,
-			'sources'   => $sources,
-			'ressort'   => (string) ( $details['ressort'] ?? '' ),
-			'tags'      => (array) ( $details['tags'] ?? array() ),
+			'summary'      => (string) $event->summary,
+			'body'         => (string) ( $details['body'] ?? '' ),
+			'rating'       => (string) $event->rating,
+			'status'       => (string) $event->status,
+			'claims'       => $claims,
+			'coverage'     => $coverage,
+			'conflicts'    => $conflicts,
+			'articles'     => $articles,
+			'sources'      => $sources,
+			'ressort'      => (string) ( $details['ressort'] ?? '' ),
+			'section_path' => array_values( array_filter( array_map( 'strval', (array) ( $details['section_path'] ?? array( $details['ressort'] ?? '' ) ) ), static fn( string $n ): bool => '' !== $n ) ),
+			'tags'         => (array) ( $details['tags'] ?? array() ),
 		);
 		if ( $previous ) {
 			$data['previous'] = array(
@@ -293,7 +294,7 @@ final class Publisher {
 	 * @return string Action taken.
 	 */
 	public static function publish_event( int $event_id ): string {
-		return (string) \Factchecker\Lang\Target::run( static fn(): string => self::publish_event_in_language( $event_id ) );
+		return (string) Rights::internal( static fn(): string => (string) \Factchecker\Lang\Target::run( static fn(): string => self::publish_event_in_language( $event_id ) ) );
 	}
 
 	/**
@@ -311,7 +312,7 @@ final class Publisher {
 		$previous = $post_id ? (int) get_post_meta( $post_id, '_fc_previous_post', true ) : 0;
 		$data     = self::data( $event, $previous );
 		$content  = Renderer::render( $data );
-		$hash     = md5( $content . '|' . self::event_title( $event ) . '|' . $data['ressort'] . '|' . implode( ',', $data['tags'] ) );
+		$hash     = md5( $content . '|' . self::event_title( $event ) . '|' . implode( Categories::SEPARATOR, $data['section_path'] ) . '|' . implode( ',', $data['tags'] ) );
 		$state    = self::post_state( $post_id );
 		$breaking = self::breaking_until( $event ) > time();
 		$action   = self::decide( array( 'breaking' => $breaking ) + (array) $event, $state, self::mode(), self::threshold(), $hash, time() );
@@ -348,7 +349,9 @@ final class Publisher {
 			return 'skip';
 		}
 		$post_id = (int) $result;
-		wp_set_post_categories( $post_id, array( Categories::category( '' !== $data['ressort'] ? $data['ressort'] : Categories::fallback() ) ) );
+		wp_set_post_categories( $post_id, Categories::path_ids( $data['section_path'] ) );
+		update_post_meta( $post_id, '_fc_section_path', implode( Categories::SEPARATOR, $data['section_path'] ) );
+		update_post_meta( $post_id, '_fc_section_v', Sections::VERSION );
 		if ( $breaking && 'follow_up' !== $action ) {
 			self::mark_breaking( $post_id, self::breaking_until( $event ) );
 		}

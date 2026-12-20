@@ -11,6 +11,7 @@ namespace Factchecker\Admin;
 use Factchecker\Check\CheckStage;
 use Factchecker\Check\Rating;
 use Factchecker\Data\Store;
+use Factchecker\Publish\Rights;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -137,15 +138,37 @@ final class EventsPage {
 	}
 
 	/**
+	 * Section path of an event, from its last check ('' if not checked yet).
+	 *
+	 * @param int $event_id Event id.
+	 */
+	private static function event_path( int $event_id ): string {
+		$event = Store::event( $event_id );
+		if ( ! $event || ! (int) $event->check_id ) {
+			return '';
+		}
+		return Rights::event_path( Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ] ?? array() );
+	}
+
+	/**
+	 * Whether the current user may check an event: administrators, and groups that have the right in its section.
+	 *
+	 * @param int $event_id Event id.
+	 */
+	private static function can_check( int $event_id ): bool {
+		return current_user_can( 'manage_options' ) || ( current_user_can( 'edit_posts' ) && Rights::can( 'check', self::event_path( $event_id ) ) );
+	}
+
+	/**
 	 * Checks one event right away (button in the overview).
 	 */
 	public static function action_check(): void {
 		$id = isset( $_POST['event'] ) ? absint( $_POST['event'] ) : 0;
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! self::can_check( $id ) ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
 		}
 		check_admin_referer( 'factchecker_check_event_' . $id );
-		$result  = CheckStage::check_event( $id );
+		$result  = \Factchecker\Publish\Rights::internal( static fn(): array => CheckStage::check_event( $id ) );
 		$message = match ( $result['status'] ) {
 			'checked' => sprintf( /* translators: %s: rating */ __( 'Checked: %s.', 'cross-source-fact-check' ), self::rating_label( (string) $result['rating'] ) ),
 			'held'    => __( 'Held: the AI cited evidence that does not appear verbatim in the sources.', 'cross-source-fact-check' ),
@@ -161,10 +184,11 @@ final class EventsPage {
 	 */
 	public static function render(): void {
 		$events   = Store::latest_events( 100 );
+		$details  = Store::check_details( array_map( static fn( $e ): int => (int) $e->check_id, $events ) );
+		$events   = array_values( array_filter( $events, static fn( $e ): bool => Rights::can( 'view', Rights::event_path( $details[ (int) $e->check_id ] ?? array() ) ) ) );
 		$ids      = array_map( static fn( $e ): int => (int) $e->id, $events );
 		$articles = Store::articles_of( $ids );
 		$claims   = Store::claims_of( $ids );
-		$details  = Store::check_details( array_map( static fn( $e ): int => (int) $e->check_id, $events ) );
 		$fetch    = (array) get_option( 'factchecker_last_fetch_summary', array() );
 		$group    = (array) get_option( 'factchecker_last_group_summary', array() );
 		echo '<div class="wrap">';
@@ -245,7 +269,7 @@ final class EventsPage {
 				echo '<li><a href="' . esc_url( $article->url ) . '" target="_blank" rel="noopener">' . esc_html( $article->title ) . '</a> <span class="description">' . esc_html( $article->publisher . ' · ' . self::when( (int) ( $article->published_at ?: $article->first_seen_at ) ) ) . '</span></li>';
 			}
 			echo '</ul>';
-			if ( current_user_can( 'manage_options' ) ) {
+			if ( current_user_can( 'manage_options' ) || ( current_user_can( 'edit_posts' ) && Rights::can( 'check', Rights::event_path( $details[ (int) $event->check_id ] ?? array() ) ) ) ) {
 				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 				wp_nonce_field( 'factchecker_check_event_' . $id );
 				echo '<input type="hidden" name="action" value="factchecker_check_event"><input type="hidden" name="event" value="' . (int) $id . '">';
