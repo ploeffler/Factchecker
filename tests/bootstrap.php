@@ -42,3 +42,57 @@ if ( ! function_exists( 'wp_json_encode' ) ) {
 		return json_encode( $data, $flags, $depth );
 	}
 }
+
+// In-memory options, filters and locale for tests that need them (Connections).
+$GLOBALS['factchecker_test_options'] = array();
+$GLOBALS['factchecker_test_filters'] = array();
+$GLOBALS['factchecker_test_locale']  = 'de_DE';
+if ( ! function_exists( 'get_option' ) ) {
+	function get_option( $name, $default = false ) {
+		return $GLOBALS['factchecker_test_options'][ $name ] ?? $default;
+	}
+}
+if ( ! function_exists( 'update_option' ) ) {
+	function update_option( $name, $value, $autoload = null ) {
+		$GLOBALS['factchecker_test_options'][ $name ] = $value;
+		return true;
+	}
+}
+if ( ! function_exists( 'delete_option' ) ) {
+	function delete_option( $name ) {
+		unset( $GLOBALS['factchecker_test_options'][ $name ] );
+		return true;
+	}
+}
+if ( ! function_exists( 'add_filter' ) ) {
+	function add_filter( $hook, $callback, $priority = 10, $args = 1 ) {
+		$GLOBALS['factchecker_test_filters'][ $hook ][] = $callback;
+		return true;
+	}
+}
+if ( ! function_exists( 'add_action' ) ) {
+	function add_action( $hook, $callback, $priority = 10, $args = 1 ) {
+		return add_filter( $hook, $callback, $priority, $args );
+	}
+}
+if ( ! function_exists( 'apply_filters' ) ) {
+	function apply_filters( $hook, $value, ...$args ) {
+		foreach ( $GLOBALS['factchecker_test_filters'][ $hook ] ?? array() as $callback ) {
+			$value = $callback( $value, ...$args );
+		}
+		return $value;
+	}
+}
+if ( ! function_exists( 'get_locale' ) ) {
+	function get_locale() {
+		return $GLOBALS['factchecker_test_locale'];
+	}
+}
+/**
+ * Clears options, filters and locale between tests.
+ */
+function factchecker_test_reset(): void {
+	$GLOBALS['factchecker_test_options'] = array();
+	$GLOBALS['factchecker_test_filters'] = array();
+	$GLOBALS['factchecker_test_locale']  = 'de_DE';
+}
