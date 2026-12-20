@@ -219,6 +219,14 @@ final class SettingsPage {
 		);
 		register_setting(
 			self::GROUP,
+			\Factchecker\Display\Limits::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( \Factchecker\Display\Limits::class, 'sanitize' ),
+			)
+		);
+		register_setting(
+			self::GROUP,
 			Sections::BLOCKLIST_OPTION,
 			array(
 				'type'              => 'string',
@@ -564,6 +572,7 @@ final class SettingsPage {
 		self::number_row( Publisher::THRESHOLD_OPTION, self::numbers()[ Publisher::THRESHOLD_OPTION ], self::numbers()[ Publisher::THRESHOLD_OPTION ][3] );
 		self::number_row( Publisher::TITLE_MAX_OPTION, self::numbers()[ Publisher::TITLE_MAX_OPTION ], self::numbers()[ Publisher::TITLE_MAX_OPTION ][3] );
 		self::radio_row( __( 'Publish from', 'cross-source-fact-check' ), Publisher::BASIS_OPTION, Publisher::bases(), Publisher::basis_setting(), __( 'Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back.', 'cross-source-fact-check' ) );
+		self::limits_rows();
 		self::row_start( __( 'Keyword aliases', 'cross-source-fact-check' ), 'fc_keyword_aliases' );
 		echo '<textarea id="fc_keyword_aliases" name="' . esc_attr( \Factchecker\Keywords\Tags::ALIAS_OPTION ) . '" rows="5" cols="40" placeholder="GTA 6 = GTA VI">' . esc_textarea( (string) get_option( \Factchecker\Keywords\Tags::ALIAS_OPTION, '' ) ) . '</textarea>';
 		self::row_end( __( 'One line per keyword: the spelling that stays first, then the variants, separated by "=" (for example "USA = United States = Vereinigte Staaten"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates.', 'cross-source-fact-check' ) );
@@ -627,6 +636,27 @@ final class SettingsPage {
 			echo '</select></td></tr>';
 		}
 		echo '</tbody></table><p><button type="button" class="button fc-add-lang">' . esc_html__( 'Add language', 'cross-source-fact-check' ) . '</button></p>';
+	}
+
+	/**
+	 * Rows for the limits on the front page.
+	 */
+	private static function limits_rows(): void {
+		$name = \Factchecker\Display\Limits::OPTION;
+		$s    = \Factchecker\Display\Limits::settings();
+		self::row_start( __( 'Front page limits', 'cross-source-fact-check' ) );
+		echo '<label><input type="checkbox" name="' . esc_attr( $name ) . '[enabled]" value="1"' . checked( $s['enabled'], true, false ) . '> ' . esc_html__( 'limit posts per source and section on the posts page', 'cross-source-fact-check' ) . '</label><br>';
+		$fields = array(
+			'per_source'   => __( 'Per source', 'cross-source-fact-check' ),
+			'per_official' => __( 'Per authority or police source', 'cross-source-fact-check' ),
+			'per_section'  => __( 'Per section', 'cross-source-fact-check' ),
+			'window_days'  => __( 'Within the last days', 'cross-source-fact-check' ),
+		);
+		foreach ( $fields as $key => $label ) {
+			echo '<label>' . esc_html( $label ) . ' <input type="number" min="' . ( 'window_days' === $key ? 1 : 0 ) . '" max="' . ( 'window_days' === $key ? 30 : 100 ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" value="' . esc_attr( (string) $s[ $key ] ) . '" style="width:5em"></label> ';
+		}
+		echo '<br><label><input type="checkbox" name="' . esc_attr( $name ) . '[mix]" value="1"' . checked( $s['mix'], true, false ) . '> ' . esc_html__( 'mix sources so that posts of one source do not follow each other', 'cross-source-fact-check' ) . '</label>';
+		self::row_end( __( 'Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values.', 'cross-source-fact-check' ) );
 	}
 
 	/**
