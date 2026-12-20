@@ -26,6 +26,22 @@ final class Http {
 	 * @throws AiException On network errors.
 	 */
 	public static function request( string $method, string $url, array $headers = array(), ?array $body = null, int $timeout = 120 ): array {
+		$full = self::request_full( $method, $url, $headers, $body, $timeout );
+		return array( $full[0], $full[1] );
+	}
+
+	/**
+	 * Like request(), but also returns the response headers (names in lower case).
+	 *
+	 * @param string              $method  GET|POST|DELETE.
+	 * @param string              $url     URL.
+	 * @param array<string,string> $headers Headers.
+	 * @param array<mixed>|null   $body    JSON body.
+	 * @param int                 $timeout Seconds.
+	 * @return array{0:int,1:mixed,2:array<string,string>}
+	 * @throws AiException On network errors.
+	 */
+	public static function request_full( string $method, string $url, array $headers = array(), ?array $body = null, int $timeout = 120 ): array {
 		$args = array(
 			'method'  => $method,
 			'timeout' => $timeout,
@@ -39,7 +55,13 @@ final class Http {
 		if ( is_wp_error( $response ) ) {
 			throw new AiException( esc_html( $response->get_error_message() ) );
 		}
-		return array( (int) wp_remote_retrieve_response_code( $response ), json_decode( wp_remote_retrieve_body( $response ), true ) );
+		$received = array();
+		if ( isset( $response['headers'] ) && ( is_array( $response['headers'] ) || $response['headers'] instanceof \ArrayAccess || $response['headers'] instanceof \Traversable ) ) {
+			foreach ( $response['headers'] as $name => $value ) {
+				$received[ strtolower( (string) $name ) ] = is_array( $value ) ? implode( ', ', $value ) : (string) $value;
+			}
+		}
+		return array( (int) wp_remote_retrieve_response_code( $response ), json_decode( wp_remote_retrieve_body( $response ), true ), $received );
 	}
 
 	/**

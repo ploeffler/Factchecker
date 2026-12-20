@@ -10,6 +10,8 @@ namespace Factchecker\Admin;
 
 use Factchecker\AI\AiException;
 use Factchecker\AI\Base;
+use Factchecker\AI\Anthropic;
+use Factchecker\AI\Checks;
 use Factchecker\AI\OpenHands;
 use Factchecker\AI\Registry;
 use Factchecker\Connections\Connection;
@@ -40,7 +42,7 @@ final class ConnectionsPage {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
 		add_action( 'admin_init', array( self::class, 'redirect_old_slug' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init' ) as $action ) {
+		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights' ) as $action ) {
 			add_action( 'admin_post_factchecker_connection_' . $action, array( self::class, 'action_' . $action ) );
 		}
 		add_action( 'wp_ajax_factchecker_connection_status', array( self::class, 'ajax_status' ) );
@@ -441,6 +443,7 @@ final class ConnectionsPage {
 	 */
 	public static function action_delete(): void {
 		self::guard( 'factchecker_connection_delete' );
+		Checks::forget( self::posted_id() );
 		Repository::delete( self::posted_id() );
 		self::back( true, __( 'Connection removed.', 'cross-source-fact-check' ) );
 	}
@@ -474,6 +477,19 @@ final class ConnectionsPage {
 		update_option( Currency::CODE_OPTION, $code, false );
 		Currency::set_rate( $code, $rate );
 		self::back( true, __( 'Currency saved.', 'cross-source-fact-check' ) );
+	}
+
+	/**
+	 * "Check key and rights" for Anthropic: read-only calls, result stored with its time.
+	 */
+	public static function action_check_rights(): void {
+		self::guard( 'factchecker_connection_check_rights' );
+		$c = Repository::get( self::posted_id() );
+		if ( ! $c || Anthropic::id() !== $c->driver ) {
+			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
+		}
+		Checks::put( $c->id, 'rights', ( new Anthropic( $c ) )->inspect() );
+		self::back( true, __( 'Key and rights checked.', 'cross-source-fact-check' ), $c->id );
 	}
 
 	/**
@@ -860,6 +876,9 @@ final class ConnectionsPage {
 			if ( OpenHands::id() === $c->driver ) {
 				self::render_openhands( $c );
 			}
+			if ( Anthropic::id() === $c->driver ) {
+				self::render_rights( $c );
+			}
 			?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
@@ -909,6 +928,93 @@ final class ConnectionsPage {
 			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
 			<?php wp_nonce_field( 'factchecker_connection_openhands_init' ); ?>
 			<?php submit_button( '' === $conversation ? __( 'Initialize', 'cross-source-fact-check' ) : __( 'Initialize again', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Result of the keys-and-rights check as plain lines.
+	 *
+	 * @param array<string,mixed> $r Stored result of Anthropic::inspect().
+	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|bad|info, text].
+	 */
+	public static function rights_lines( array $r ): array {
+		$lines = array();
+		$kind  = (string) ( $r['kind'] ?? '' );
+		if ( 'empty' === $kind ) {
+			return array( array( 'bad', __( 'No key entered.', 'cross-source-fact-check' ) ) );
+		}
+		if ( 'admin' === $kind ) {
+			return array( array( 'bad', __( 'Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console.', 'cross-source-fact-check' ) ) );
+		}
+		if ( 'subscription' === $kind ) {
+			return array( array( 'bad', __( 'This looks like a subscription sign-in token, not an API key. Enter an API key from the Console.', 'cross-source-fact-check' ) ) );
+		}
+		if ( isset( $r['error'] ) ) {
+			return array( array( 'bad', (string) $r['error'] ) );
+		}
+		if ( empty( $r['valid'] ) ) {
+			/* translators: %d: HTTP status */
+			return array( array( 'bad', sprintf( __( 'Key rejected (HTTP %d).', 'cross-source-fact-check' ), (int) ( $r['http'] ?? 0 ) ) ) );
+		}
+		$lines[] = array( 'ok', __( 'API key accepted: it can call Claude.', 'cross-source-fact-check' ) );
+		/* translators: %d: number of models */
+		$lines[] = array( 'info', sprintf( _n( '%d model available.', '%d models available.', (int) ( $r['models'] ?? 0 ), 'cross-source-fact-check' ), (int) ( $r['models'] ?? 0 ) ) );
+		if ( false === ( $r['model_found'] ?? null ) ) {
+			/* translators: %s: model */
+			$lines[] = array( 'bad', sprintf( __( 'The set model %s is not in the list of this key.', 'cross-source-fact-check' ), (string) $r['model'] ) );
+		} elseif ( ! empty( $r['capabilities'] ) ) {
+			/* translators: 1: model, 2: list of capabilities */
+			$lines[] = array( 'info', sprintf( __( '%1$s can: %2$s.', 'cross-source-fact-check' ), (string) $r['model'], implode( ', ', array_map( static fn( $n ): string => str_replace( '_', ' ', (string) $n ), (array) $r['capabilities'] ) ) ) );
+		}
+		if ( Anthropic::retires_soon( (string) ( $r['retires_at'] ?? '' ), 90, (int) ( $r['checked'] ?? 0 ) ) ) {
+			/* translators: %s: date */
+			$lines[] = array( 'warn', sprintf( __( 'The set model is retired on %s. Switch to a newer one in time.', 'cross-source-fact-check' ), (string) $r['retires_at'] ) );
+		}
+		$agents = (string) ( $r['agents'] ?? 'unknown' );
+		$env    = (string) ( $r['environments'] ?? 'unknown' );
+		if ( 'yes' === $agents && 'yes' === $env ) {
+			$lines[] = array( 'ok', __( 'Managed Agents (beta): access available (read only checked; nothing is created).', 'cross-source-fact-check' ) );
+		} elseif ( 'no' === $agents || 'no' === $env ) {
+			$lines[] = array( 'info', __( 'Managed Agents (beta): not enabled for this key.', 'cross-source-fact-check' ) );
+		} else {
+			$lines[] = array( 'info', __( 'Managed Agents (beta): could not be determined.', 'cross-source-fact-check' ) );
+		}
+		foreach ( (array) ( $r['rate'] ?? array() ) as $name => $value ) {
+			$lines[] = array( 'info', str_replace( 'anthropic-ratelimit-', '', (string) $name ) . ': ' . (string) $value );
+		}
+		return $lines;
+	}
+
+	/**
+	 * Anthropic: keys and rights, read only.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function render_rights( Connection $c ): void {
+		$result = Checks::get( $c->id, 'rights' );
+		?>
+		<h4><?php esc_html_e( 'Key and rights', 'cross-source-fact-check' ); ?></h4>
+		<?php if ( null === $result ) : ?>
+			<p class="description"><?php esc_html_e( 'Not checked yet. The check only reads (models, access to Managed Agents) and costs nothing.', 'cross-source-fact-check' ); ?></p>
+		<?php else : ?>
+			<ul class="fc-rights">
+				<?php foreach ( self::rights_lines( $result ) as $line ) : ?>
+					<li class="fc-rights-<?php echo esc_attr( $line[0] ); ?>"><?php echo esc_html( ( 'ok' === $line[0] ? '✓ ' : ( 'bad' === $line[0] ? '✗ ' : ( 'warn' === $line[0] ? '⚠ ' : '' ) ) ) . $line[1] ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="description">
+				<?php
+				/* translators: %s: date and time */
+				echo esc_html( sprintf( __( 'Checked %s.', 'cross-source-fact-check' ), self::time( (int) ( $result['checked'] ?? 0 ) ) ) );
+				?>
+			</p>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+			<input type="hidden" name="action" value="factchecker_connection_check_rights">
+			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+			<?php wp_nonce_field( 'factchecker_connection_check_rights' ); ?>
+			<?php submit_button( __( 'Check key and rights', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
 		</form>
 		<?php
 	}
