@@ -37,3 +37,8 @@ if ( ! function_exists( 'wp_parse_url' ) ) {
 		return parse_url( $url, $component );
 	}
 }
+if ( ! function_exists( 'wp_json_encode' ) ) {
+	function wp_json_encode( $data, $flags = 0, $depth = 512 ) {
+		return json_encode( $data, $flags, $depth );
+	}
+}

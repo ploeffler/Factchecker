@@ -374,7 +374,7 @@ msgid "Detection"
 msgstr "Erkennung"
 
 #: src/Admin/SettingsPage.php:406 src/Admin/SettingsPage.php:731
-#: src/Admin/SourcesAdmin.php:384
+#: src/Admin/SourcesAdmin.php:387
 msgid "on"
 msgstr "an"
 
@@ -458,72 +458,67 @@ msgstr ""
 msgid "Or on the server:"
 msgstr "Alternativ auf dem Server:"
 
-#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:454
-#: src/Admin/SourcesAdmin.php:800
-msgid "Import sources"
-msgstr "Quellen importieren"
-
-#: src/Admin/SourcesAdmin.php:461
+#: src/Admin/SourcesAdmin.php:464
 msgid "Feed and source details"
 msgstr "Feed und Quellenangaben"
 
-#: src/Admin/SourcesAdmin.php:488
+#: src/Admin/SourcesAdmin.php:491
 msgid "Feed URL"
 msgstr "Feed-URL"
 
-#: src/Admin/SourcesAdmin.php:489
+#: src/Admin/SourcesAdmin.php:492
 msgid "Website"
 msgstr "Website"
 
-#: src/Admin/SourcesAdmin.php:490
+#: src/Admin/SourcesAdmin.php:493
 msgid "Owner/publisher"
 msgstr "Eigentümer/Herausgeber"
 
-#: src/Admin/SourcesAdmin.php:491
+#: src/Admin/SourcesAdmin.php:494
 msgid "Country (ISO code, e.g. AT)"
 msgstr "Land (ISO-Code, z. B. AT)"
 
-#: src/Admin/SourcesAdmin.php:492
+#: src/Admin/SourcesAdmin.php:495
 msgid "Language (e.g. de)"
 msgstr "Sprache (z. B. de)"
 
-#: src/Admin/SourcesAdmin.php:498 src/Publish/Renderer.php:429
+#: src/Admin/SourcesAdmin.php:501 src/Publish/Renderer.php:429
 msgid "Funding"
 msgstr "Finanzierung"
 
-#: src/Admin/SourcesAdmin.php:500 src/Publish/Renderer.php:420
+#: src/Admin/SourcesAdmin.php:503 src/Publish/Renderer.php:420
 #: src/Publish/Renderer.php:429
 msgid "Type"
 msgstr "Gattung"
 
-#: src/Admin/SourcesAdmin.php:502
+#: src/Admin/SourcesAdmin.php:505
 msgid "Press council"
 msgstr "Presserat"
 
-#: src/Admin/SourcesAdmin.php:399 src/Admin/SourcesAdmin.php:504
+#: src/Admin/SourcesAdmin.php:402 src/Admin/SourcesAdmin.php:507
 msgid "Fetch interval (minutes)"
 msgstr "Abrufintervall (Minuten)"
 
-#: src/Admin/SourcesAdmin.php:512
+#: src/Admin/SourcesAdmin.php:515
 msgid "Options"
 msgstr "Optionen"
 
-#: src/Admin/SourcesAdmin.php:512
+#: src/Admin/SourcesAdmin.php:515
 msgid "active"
 msgstr "aktiv"
 
-#: src/Admin/SourcesAdmin.php:512
+#: src/Admin/SourcesAdmin.php:515
 msgid ""
 "Load the article text from the linked page when the feed only has teasers"
 msgstr ""
 "Artikeltext von der verlinkten Seite laden, wenn der Feed nur Anrisse "
 "liefert"
 
-#: src/Admin/SourcesAdmin.php:512
+#: src/Admin/SourcesAdmin.php:515
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Eil-Feed: jede neue Meldung daraus gilt als Eilmeldung"
 
-#: src/Admin/SourcesAdmin.php:517
+#: src/Admin/SourcesAdmin.php:520
 msgid ""
 "Owner, funding, type, country and press council are verifiable facts about "
 "the source. Factchecker uses them to show how broadly an event is covered "
@@ -534,15 +529,15 @@ msgstr ""
 "wie breit ein Ereignis belegt ist, und ordnet Quellen keinem politischen "
 "Lager zu."
 
-#: src/Admin/SourcesAdmin.php:580
+#: src/Admin/SourcesAdmin.php:583
 msgid "Reliability"
 msgstr "Verlässlichkeit"
 
-#: src/Admin/SourcesAdmin.php:580
+#: src/Admin/SourcesAdmin.php:583
 msgid "Classification"
 msgstr "Einstufung"
 
-#: src/Admin/SourcesAdmin.php:584
+#: src/Admin/SourcesAdmin.php:587
 msgid ""
 "Secured sources are official primary sources such as police, authorities, "
 "courts or statistics offices. What a secured source confirms counts as "
@@ -552,113 +547,102 @@ msgstr ""
 "Statistikämter. Was eine gesicherte Quelle bestätigt, gilt in der Prüfung "
 "als belegt; widersprechen andere Medien, wird das markiert."
 
-#: src/Admin/SourcesAdmin.php:585
+#: src/Admin/SourcesAdmin.php:588
 msgid "Reason"
 msgstr "Begründung"
 
-#: src/Admin/SourcesAdmin.php:585
+#: src/Admin/SourcesAdmin.php:588
 msgid "e.g. state police, official press releases"
 msgstr "z. B. Landespolizeidirektion, amtliche Aussendungen"
 
-#: src/Admin/SourcesAdmin.php:587
+#: src/Admin/SourcesAdmin.php:590
 msgid "Only administrators can change the classification."
 msgstr "Nur Administratoren können die Einstufung ändern."
 
-#: src/Admin/SourcesAdmin.php:591
+#: src/Admin/SourcesAdmin.php:594
 msgid "Changes"
 msgstr "Änderungen"
 
-#: src/Admin/SourcesAdmin.php:644
+#: src/Admin/SourcesAdmin.php:647
 msgid "Not fetched yet."
 msgstr "Noch nicht abgerufen."
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:651
+#: src/Admin/SourcesAdmin.php:654
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "Letzter Abruf %1$s: %2$d Einträge, davon %3$d neu."
 
-#: src/Admin/SourcesAdmin.php:656
+#: src/Admin/SourcesAdmin.php:659
 msgid "Error:"
 msgstr "Fehler:"
 
-#: src/Admin/SourcesAdmin.php:696
+#: src/Admin/SourcesAdmin.php:699
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr ""
 "Für „gesichert“ braucht es eine Begründung. Die Einstufung wurde nicht "
 "geändert."
 
-#: src/Admin/SourcesAdmin.php:718
+#: src/Admin/SourcesAdmin.php:721
 msgid "Feed"
 msgstr "Feed"
 
-#: src/Admin/SourcesAdmin.php:719
+#: src/Admin/SourcesAdmin.php:722
 msgid "Last fetch"
 msgstr "Letzter Abruf"
 
-#: src/Admin/SourcesAdmin.php:720
+#: src/Admin/SourcesAdmin.php:723
 msgid "Stored reports"
 msgstr "Gespeicherte Meldungen"
 
-#: src/Admin/SourcesAdmin.php:722
+#: src/Admin/SourcesAdmin.php:725
 msgid "Details"
 msgstr "Angaben"
 
-#: src/Admin/SourcesAdmin.php:742 src/Admin/SourcesAdmin.php:750
+#: src/Admin/SourcesAdmin.php:745 src/Admin/SourcesAdmin.php:753
 msgid "inactive"
 msgstr "inaktiv"
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:762
+#: src/Admin/SourcesAdmin.php:765
 #, php-format
 msgid "%d new"
 msgstr "%d neu"
 
-#: src/Admin/SourcesAdmin.php:781 src/Publish/Renderer.php:476
+#: src/Admin/SourcesAdmin.php:784 src/Publish/Renderer.php:476
 #: src/Publish/Renderer.php:479
 msgid "unknown"
 msgstr "unbekannt"
 
-#: src/Admin/SourcesAdmin.php:784 src/Publish/Renderer.php:339
+#: src/Admin/SourcesAdmin.php:787 src/Publish/Renderer.php:339
 #: src/Publish/Renderer.php:439
 msgid "secured"
 msgstr "gesichert"
 
-#: src/Admin/SourcesAdmin.php:805
-msgid ""
-"Paste feed addresses or normal web pages (one per line) or upload an OPML "
-"file from a feed reader. For web pages Factchecker finds the announced feed "
-"itself. Feeds that already exist are skipped. There is no limit."
-msgstr ""
-"Füge Feed-Adressen oder normale Webseiten ein (eine pro Zeile) oder lade "
-"eine OPML-Datei aus einem Feedreader hoch. Bei Webseiten sucht Factchecker "
-"den angekündigten Feed selbst. Bereits vorhandene Feeds werden übersprungen."
-" Es gibt keine Obergrenze."
-
-#: src/Admin/SourcesAdmin.php:809
+#: src/Admin/SourcesAdmin.php:813
 msgid "Addresses"
 msgstr "Adressen"
 
-#: src/Admin/SourcesAdmin.php:810
+#: src/Admin/SourcesAdmin.php:814
 msgid "OPML file"
 msgstr "OPML-Datei"
 
-#: src/Admin/SourcesAdmin.php:812
+#: src/Admin/SourcesAdmin.php:817
 msgid "Load article text from linked pages"
 msgstr "Artikeltext von verlinkten Seiten laden"
 
-#: src/Admin/SourcesAdmin.php:813
+#: src/Admin/SourcesAdmin.php:808 src/Admin/SourcesAdmin.php:818
 msgid "Import"
 msgstr "Importieren"
 
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:866
+#: src/Admin/SourcesAdmin.php:983
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "%1$d Quellen angelegt, %2$d schon vorhanden."
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:872
+#: src/Admin/SourcesAdmin.php:993
 #, php-format
 msgid "No feed found at: %s."
 msgstr "Kein Feed gefunden unter: %s."
@@ -1276,16 +1260,18 @@ msgstr "kein Presserat"
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Faktencheck-Markup (schema.org ClaimReview) in Beiträge einfügen"
 
-#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:453
+#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:456
 #: src/Sources/Folders.php:30
 msgid "Folders"
 msgstr "Ordner"
 
-#: src/Admin/SourcesAdmin.php:811 src/Sources/Folders.php:31
+#: src/Admin/SourcesAdmin.php:816 src/Admin/SourcesAdmin.php:833
+#: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Ordner"
 
-#: src/Admin/SourcesAdmin.php:86 src/Sources/Folders.php:33
+#: src/Admin/SourcesAdmin.php:89 src/Admin/SourcesAdmin.php:839
+#: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Alle Ordner"
 
@@ -1305,7 +1291,7 @@ msgstr "Ordner durchsuchen"
 msgid "No folders found."
 msgstr "Keine Ordner gefunden."
 
-#: src/Admin/SourcesAdmin.php:59
+#: src/Admin/SourcesAdmin.php:62
 msgid ""
 "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or"
 " \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". "
@@ -1323,52 +1309,52 @@ msgstr ""
 "der Feeds. (Die englischen Feldnamen keyword, section, language und age "
 "gehen ebenfalls.)"
 
-#: src/Admin/SourcesAdmin.php:316
+#: src/Admin/SourcesAdmin.php:319
 msgid "Activate"
 msgstr "Aktivieren"
 
-#: src/Admin/SourcesAdmin.php:317
+#: src/Admin/SourcesAdmin.php:320
 msgid "Deactivate"
 msgstr "Deaktivieren"
 
-#: src/Admin/SourcesAdmin.php:318
+#: src/Admin/SourcesAdmin.php:321
 msgid "Load article text: on"
 msgstr "Artikeltext laden: an"
 
-#: src/Admin/SourcesAdmin.php:319
+#: src/Admin/SourcesAdmin.php:322
 msgid "Load article text: off"
 msgstr "Artikeltext laden: aus"
 
-#: src/Admin/SourcesAdmin.php:320
+#: src/Admin/SourcesAdmin.php:323
 msgid "Fetch every 15 minutes"
 msgstr "Alle 15 Minuten abrufen"
 
-#: src/Admin/SourcesAdmin.php:322
+#: src/Admin/SourcesAdmin.php:325
 msgid "Fetch every hour"
 msgstr "Stündlich abrufen"
 
-#: src/Admin/SourcesAdmin.php:358 src/Admin/SourcesAdmin.php:370
-#: src/Admin/SourcesAdmin.php:513
+#: src/Admin/SourcesAdmin.php:361 src/Admin/SourcesAdmin.php:373
+#: src/Admin/SourcesAdmin.php:516
 msgid "Filter rules"
 msgstr "Filterregeln"
 
-#: src/Admin/SourcesAdmin.php:383
+#: src/Admin/SourcesAdmin.php:386
 msgid "– leave unchanged –"
 msgstr "– unverändert lassen –"
 
-#: src/Admin/SourcesAdmin.php:385 src/Admin/SourcesAdmin.php:767
+#: src/Admin/SourcesAdmin.php:388 src/Admin/SourcesAdmin.php:770
 msgid "off"
 msgstr "aus"
 
-#: src/Admin/SourcesAdmin.php:123 src/Admin/SourcesAdmin.php:388
+#: src/Admin/SourcesAdmin.php:126 src/Admin/SourcesAdmin.php:391
 msgid "Active"
 msgstr "Aktiv"
 
-#: src/Admin/SourcesAdmin.php:389
+#: src/Admin/SourcesAdmin.php:392
 msgid "Load article text"
 msgstr "Artikeltext laden"
 
-#: src/Admin/SourcesAdmin.php:401
+#: src/Admin/SourcesAdmin.php:404
 msgid ""
 "Values you choose here are set on all sources in this folder and its "
 "subfolders when you save. Empty or unchanged leaves them as they are."
@@ -1377,17 +1363,17 @@ msgstr ""
 "und seiner Unterordner gesetzt. Leer oder unverändert lässt sie, wie sie "
 "sind."
 
-#: src/Admin/SourcesAdmin.php:558
+#: src/Admin/SourcesAdmin.php:561
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr "Artikeltext: funktioniert (%1$d von %2$d Seiten)."
 
-#: src/Admin/SourcesAdmin.php:561
+#: src/Admin/SourcesAdmin.php:564
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr "Artikeltext: nur teilweise (%1$d von %2$d Seiten)%3$s."
 
-#: src/Admin/SourcesAdmin.php:564
+#: src/Admin/SourcesAdmin.php:567
 #, php-format
 msgid ""
 "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used "
@@ -1396,23 +1382,23 @@ msgstr ""
 "Artikeltext: funktioniert nicht (%1$d von %2$d Seiten)%3$s. Stattdessen wird"
 " der Feed-Text verwendet."
 
-#: src/Admin/SourcesAdmin.php:566
+#: src/Admin/SourcesAdmin.php:569
 msgid "Article text: not enough pages tried yet."
 msgstr "Artikeltext: noch zu wenige Seiten probiert."
 
-#: src/Admin/SourcesAdmin.php:721
+#: src/Admin/SourcesAdmin.php:724
 msgid "Article text"
 msgstr "Artikeltext"
 
-#: src/Admin/SourcesAdmin.php:811
+#: src/Admin/SourcesAdmin.php:816
 msgid "optional, e.g. Austria"
 msgstr "optional, z. B. Österreich"
 
-#: src/Admin/SourcesAdmin.php:811
+#: src/Admin/SourcesAdmin.php:816
 msgid "Folders from an OPML file are created automatically."
 msgstr "Ordner aus einer OPML-Datei werden automatisch angelegt."
 
-#: src/Admin/SourcesAdmin.php:439
+#: src/Admin/SourcesAdmin.php:442
 #, php-format
 msgid "%d source updated."
 msgid_plural "%d sources updated."
@@ -1522,7 +1508,7 @@ msgstr "durch robots.txt gesperrt"
 msgid "text and data mining reserved"
 msgstr "Text- und Data-Mining vorbehalten"
 
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:540
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr "Letzte Artikel: %1$d Volltext, %2$d nur Anreißer, %3$d nur Metadaten."
 
@@ -1576,7 +1562,7 @@ msgstr ""
 "Personen oder Ereignisse. Ein von dir gesetztes Beitragsbild wird nie "
 "ersetzt."
 
-#: src/Admin/SourcesAdmin.php:512
+#: src/Admin/SourcesAdmin.php:515
 msgid "Do not use images of this source as featured image"
 msgstr "Bilder dieser Quelle nicht als Beitragsbild verwenden"
 
@@ -1940,51 +1926,51 @@ msgstr "Einstellungen durchsuchen"
 msgid "Search settings …"
 msgstr "Einstellungen durchsuchen …"
 
-#: src/Admin/SourcesAdmin.php:124
+#: src/Admin/SourcesAdmin.php:127
 msgid "Inactive"
 msgstr "Inaktiv"
 
-#: src/Admin/SourcesAdmin.php:125
+#: src/Admin/SourcesAdmin.php:128
 msgid "With errors"
 msgstr "Mit Fehlern"
 
-#: src/Admin/SourcesAdmin.php:126
+#: src/Admin/SourcesAdmin.php:129
 msgid "Not fetched for a day"
 msgstr "Seit einem Tag nicht abgerufen"
 
-#: src/Admin/SourcesAdmin.php:227
+#: src/Admin/SourcesAdmin.php:230
 msgid "All languages"
 msgstr "Alle Sprachen"
 
-#: src/Admin/SourcesAdmin.php:228
+#: src/Admin/SourcesAdmin.php:231
 msgid "All countries"
 msgstr "Alle Länder"
 
-#: src/Admin/SourcesAdmin.php:321
+#: src/Admin/SourcesAdmin.php:324
 msgid "Fetch every 30 minutes"
 msgstr "Alle 30 Minuten abrufen"
 
-#: src/Admin/SourcesAdmin.php:323
+#: src/Admin/SourcesAdmin.php:326
 msgid "Fetch every 6 hours"
 msgstr "Alle 6 Stunden abrufen"
 
-#: src/Admin/SourcesAdmin.php:324
+#: src/Admin/SourcesAdmin.php:327
 msgid "Reset fetch errors"
 msgstr "Abruffehler zurücksetzen"
 
-#: src/Admin/SourcesAdmin.php:751
+#: src/Admin/SourcesAdmin.php:754
 msgid "not fetched yet"
 msgstr "noch nicht abgerufen"
 
-#: src/Admin/SourcesAdmin.php:752
+#: src/Admin/SourcesAdmin.php:755
 msgid "error"
 msgstr "Fehler"
 
-#: src/Admin/SourcesAdmin.php:753
+#: src/Admin/SourcesAdmin.php:756
 msgid "not fetched for a long time"
 msgstr "lange nicht abgerufen"
 
-#: src/Admin/SourcesAdmin.php:754
+#: src/Admin/SourcesAdmin.php:757
 msgid "ok"
 msgstr "in Ordnung"
 
@@ -2073,15 +2059,15 @@ msgstr ""
 "Die Standardseite ersetzt das Kategorie-Archiv des Ressorts dort, wo das "
 "Plugin darauf verlinkt."
 
-#: src/Admin/SourcesAdmin.php:505
+#: src/Admin/SourcesAdmin.php:508
 msgid "– automatic –"
 msgstr "– automatisch –"
 
-#: src/Admin/SourcesAdmin.php:509
+#: src/Admin/SourcesAdmin.php:512
 msgid "Fixed section"
 msgstr "Feste Rubrik"
 
-#: src/Admin/SourcesAdmin.php:511
+#: src/Admin/SourcesAdmin.php:514
 msgid ""
 "Posts from events in which this source reports go to this section. "
 "\"Automatic\" lets the feed categories, the address and the AI decide."
@@ -2101,3 +2087,93 @@ msgstr "Ereignisse prüfen"
 #: src/Publish/Rights.php:39
 msgid "Publish posts"
 msgstr "Beiträge veröffentlichen"
+
+#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:457
+msgid "Import / export"
+msgstr "Import / Export"
+
+#: src/Admin/SourcesAdmin.php:457 src/Admin/SourcesAdmin.php:803
+msgid "Import and export sources"
+msgstr "Quellen importieren und exportieren"
+
+#: src/Admin/SourcesAdmin.php:809
+msgid ""
+"Paste feed addresses or normal web pages (one per line) or upload an OPML "
+"file from a feed reader or a Factchecker export (OPML or JSON, with all "
+"settings). For web pages Factchecker finds the announced feed itself. Feeds "
+"that already exist are skipped unless you choose to overwrite them. There is"
+" no limit."
+msgstr ""
+"Fügen Sie Feed-Adressen oder normale Webseiten ein (eine pro Zeile) oder "
+"laden Sie eine OPML-Datei aus einem Feedreader oder einen Factchecker-Export"
+" (OPML oder JSON, mit allen Einstellungen) hoch. Bei Webseiten findet "
+"Factchecker den angekündigten Feed selbst. Vorhandene Feeds werden "
+"übersprungen, außer Sie wählen das Überschreiben. Es gibt keine Obergrenze."
+
+#: src/Admin/SourcesAdmin.php:815
+msgid ""
+"Overwrite existing sources with the settings from the file (only for "
+"Factchecker exports)"
+msgstr ""
+"Vorhandene Quellen mit den Einstellungen aus der Datei überschreiben (nur "
+"bei Factchecker-Exporten)"
+
+#: src/Admin/SourcesAdmin.php:828 src/Admin/SourcesAdmin.php:907
+msgid "Export"
+msgstr "Export"
+
+#: src/Admin/SourcesAdmin.php:828
+msgid ""
+"Downloads all sources with their settings, folders and classification, "
+"without keys, plugin options or fetch state. Import the file on another site"
+" to restore them unchanged."
+msgstr ""
+"Lädt alle Quellen mit Einstellungen, Ordnern und Einstufung herunter, ohne "
+"Schlüssel, Plugin-Optionen oder Abrufstand. Die Datei lässt sich auf einer "
+"anderen Seite importieren und stellt die Quellen unverändert wieder her."
+
+#: src/Admin/SourcesAdmin.php:832
+msgid "JSON (all settings)"
+msgstr "JSON (alle Einstellungen)"
+
+#: src/Admin/SourcesAdmin.php:832
+msgid ""
+"OPML with folders (usable in any feed reader, settings in an extra "
+"namespace)"
+msgstr ""
+"OPML mit Ordnern (in jedem Feedreader nutzbar, Einstellungen in einem "
+"eigenen Namensraum)"
+
+#: src/Admin/SourcesAdmin.php:845
+msgid "Download export"
+msgstr "Export herunterladen"
+
+#: src/Admin/SourcesAdmin.php:857
+msgid "Export sources"
+msgstr "Quellen exportieren"
+
+#: src/Admin/SourcesAdmin.php:902
+msgid "Addresses with credentials"
+msgstr "Adressen mit Zugangsdaten"
+
+#: src/Admin/SourcesAdmin.php:902
+msgid ""
+"Some feed addresses contain a user name, a password or an access token. In a"
+" shared file these would give others access to your accounts. Should they be"
+" exported anyway?"
+msgstr ""
+"Einige Feed-Adressen enthalten einen Benutzernamen, ein Passwort oder ein "
+"Zugangstoken. In einer weitergegebenen Datei würden sie anderen Zugriff auf "
+"Ihre Konten geben. Sollen sie trotzdem exportiert werden?"
+
+#: src/Admin/SourcesAdmin.php:903
+msgid "Export without credentials (recommended)"
+msgstr "Ohne Zugangsdaten exportieren (empfohlen)"
+
+#: src/Admin/SourcesAdmin.php:904
+msgid "Include credentials"
+msgstr "Zugangsdaten einschließen"
+
+#: src/Admin/SourcesAdmin.php:989
+msgid "%d existing sources updated."
+msgstr "%d vorhandene Quellen aktualisiert."
