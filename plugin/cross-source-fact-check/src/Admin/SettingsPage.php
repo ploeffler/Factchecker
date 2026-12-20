@@ -14,6 +14,7 @@ use Factchecker\Breaking\BreakingStage;
 use Factchecker\Breaking\Detector;
 use Factchecker\Check\CheckStage;
 use Factchecker\Check\Length;
+use Factchecker\Grouping\Grouper;
 use Factchecker\Publish\Categories;
 use Factchecker\Publish\Images;
 use Factchecker\Publish\ClaimReview;
@@ -72,6 +73,7 @@ final class SettingsPage {
 		return array(
 			'factchecker_trigger_on_visit' => array( true, __( 'Page views in frontend and admin start a due run', 'cross-source-fact-check' ) ),
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
+			Grouper::CROSS_OPTION          => array( true, __( 'Merge reports in different languages about the same event', 'cross-source-fact-check' ) ),
 			Sections::BACKFILL_OPTION      => array( true, __( 'Assign sub-sections to existing posts in the background', 'cross-source-fact-check' ) ),
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 		);
@@ -304,6 +306,7 @@ final class SettingsPage {
 			Sections::BACKFILL_OPTION          => array( __( 'A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched.', 'cross-source-fact-check' ), '', true ),
 			Publisher::THRESHOLD_OPTION        => array( __( 'Events with fewer outlets wait until more report; officially confirmed events are always posted.', 'cross-source-fact-check' ), __( 'outlets', 'cross-source-fact-check' ), false ),
 			'factchecker_trigger_on_visit'     => array( __( 'Without a system cron this keeps the plugin running. With an external cron you can switch it off.', 'cross-source-fact-check' ), '', false ),
+			Grouper::CROSS_OPTION              => array( __( 'Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls.', 'cross-source-fact-check' ), '', false ),
 			'factchecker_pair_judge'           => array( __( 'Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart.', 'cross-source-fact-check' ), '', false ),
 			ClaimReview::OPTION                => array( __( 'Helps search engines show the rating. Does not change what visitors see.', 'cross-source-fact-check' ), '', true ),
 		);
@@ -324,6 +327,7 @@ final class SettingsPage {
 			'factchecker_group_window_hours'   => 'check',
 			'factchecker_pair_max'             => 'check',
 			'factchecker_pair_judge'           => 'check',
+			Grouper::CROSS_OPTION              => 'check',
 			'factchecker_check_min_publishers' => 'check',
 			'factchecker_check_per_run'        => 'check',
 			'factchecker_check_daily_limit'    => 'check',

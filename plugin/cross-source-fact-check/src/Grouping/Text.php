@@ -48,6 +48,37 @@ final class Text {
 	}
 
 	/**
+	 * Words that survive translation: capitalized words of four or more letters
+	 * (names, places) and numbers, folded. Stop words and years are left out.
+	 *
+	 * @param string $text Headline and opening sentence.
+	 * @param string $lang Language code of the text.
+	 * @return array{names:array<string,true>,numbers:array<string,true>}
+	 */
+	public static function anchors( string $text, string $lang = Profile::DEFAULT ): array {
+		$names   = array();
+		$numbers = array();
+		preg_match_all( '/\p{Lu}[\p{L}\p{M}\-]{3,}/u', $text, $m );
+		foreach ( $m[0] as $word ) {
+			$key = self::fold( rtrim( $word, '-' ) );
+			if ( ! Stemmer::is_stop_word( $key, $lang ) ) {
+				$names[ $key ] = true;
+			}
+		}
+		preg_match_all( '/(?<![\d.,])\d[\d.,]*\d(?![\d])/u', $text, $n );
+		foreach ( $n[0] as $number ) {
+			$digits = (string) preg_replace( '/\D/', '', $number );
+			if ( strlen( $digits ) >= 2 && ! preg_match( '/^(?:19|20)\d\d$/', $digits ) ) {
+				$numbers[ $digits ] = true;
+			}
+		}
+		return array(
+			'names'   => $names,
+			'numbers' => $numbers,
+		);
+	}
+
+	/**
 	 * Sentences of a text. Dates, decimals, ordinals, regnal numbers and common
 	 * abbreviations do not end a sentence; a German sentence never starts lowercase.
 	 *

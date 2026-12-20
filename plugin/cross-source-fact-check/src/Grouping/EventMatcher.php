@@ -30,6 +30,13 @@ final class EventMatcher {
 	private array $decisions;
 
 	/**
+	 * Whether reports in different languages may be put to the model.
+	 *
+	 * @var bool
+	 */
+	private bool $cross_language;
+
+	/**
 	 * Per-article cache of stems and places, keyed by id.
 	 *
 	 * @var array<string,array<string,mixed>>
@@ -39,14 +46,16 @@ final class EventMatcher {
 	/**
 	 * Creates a matcher.
 	 *
-	 * @param array<string,mixed> $decisions Stored model decisions; non-boolean values are ignored.
+	 * @param array<string,mixed> $decisions      Stored model decisions; non-boolean values are ignored.
+	 * @param bool                $cross_language Let the model compare reports in different languages.
 	 */
-	public function __construct( array $decisions = array() ) {
-		$this->decisions = array_filter( $decisions, 'is_bool' );
+	public function __construct( array $decisions = array(), bool $cross_language = true ) {
+		$this->decisions      = array_filter( $decisions, 'is_bool' );
+		$this->cross_language = $cross_language;
 	}
 
 	/**
-	 * Articles in different languages are not compared by word stems (matching across languages is a later feature).
+	 * Articles in different languages are not compared by word stems; cross_candidate() finds them by names and numbers.
 	 *
 	 * @param array<string,mixed> $first  Article.
 	 * @param array<string,mixed> $second Article.
@@ -115,8 +124,8 @@ final class EventMatcher {
 	 * Cached per-article value.
 	 *
 	 * @param array<string,mixed> $article Article.
-	 * @param string              $kind    title, title_lead or places.
-	 * @return array<string,true>
+	 * @param string              $kind    title, title_lead, places or anchors.
+	 * @return array<string,mixed>
 	 */
 	private function cached( array $article, string $kind ): array {
 		$id = (string) $article['id'] . "\0" . md5( (string) $article['title'] . "\0" . (string) ( $article['text'] ?? '' ) );
@@ -127,6 +136,9 @@ final class EventMatcher {
 			switch ( $kind ) {
 				case 'title':
 					$value = Stemmer::stems( $title, $lang );
+					break;
+				case 'anchors':
+					$value = Text::anchors( $title . '. ' . self::lead( $article ), $lang );
 					break;
 				case 'title_lead':
 					$value = Stemmer::stems( $title . ' ' . self::lead( $article ), $lang );
@@ -170,15 +182,40 @@ final class EventMatcher {
 
 	/**
 	 * Pairs the rules keep apart although the headlines share two or more stems
-	 * and were first reported within PAIR_MAX_HOURS_APART hours of each other.
+	 * (or, in different languages, names and numbers) and were first reported
+	 * within PAIR_MAX_HOURS_APART hours of each other.
 	 *
 	 * @param array<string,mixed> $first  Article.
 	 * @param array<string,mixed> $second Article.
 	 */
 	public function borderline( array $first, array $second ): bool {
-		return self::same_language( $first, $second ) && count( array_intersect_key( $this->cached( $first, 'title' ), $this->cached( $second, 'title' ) ) ) >= 2
-			&& ! $this->title_match( $first, $second )
-			&& abs( self::age( $first ) - self::age( $second ) ) <= self::PAIR_MAX_HOURS_APART * HOUR_IN_SECONDS;
+		if ( abs( self::age( $first ) - self::age( $second ) ) > self::PAIR_MAX_HOURS_APART * HOUR_IN_SECONDS ) {
+			return false;
+		}
+		if ( ! self::same_language( $first, $second ) ) {
+			return $this->cross_candidate( $first, $second );
+		}
+		return count( array_intersect_key( $this->cached( $first, 'title' ), $this->cached( $second, 'title' ) ) ) >= 2
+			&& ! $this->title_match( $first, $second );
+	}
+
+	/**
+	 * Reports in different languages that name the same things: two shared
+	 * names, or one shared name and one shared number (not a year). Only a
+	 * candidate; the model decides.
+	 *
+	 * @param array<string,mixed> $first  Article.
+	 * @param array<string,mixed> $second Article.
+	 */
+	public function cross_candidate( array $first, array $second ): bool {
+		if ( ! $this->cross_language || self::same_language( $first, $second ) ) {
+			return false;
+		}
+		$a      = $this->cached( $first, 'anchors' );
+		$b      = $this->cached( $second, 'anchors' );
+		$names  = count( array_intersect_key( $a['names'], $b['names'] ) );
+		$number = count( array_intersect_key( $a['numbers'], $b['numbers'] ) );
+		return $names >= 2 || ( $names >= 1 && $number >= 1 );
 	}
 
 	/**
@@ -188,6 +225,9 @@ final class EventMatcher {
 	 * @param array<string,mixed> $second Article.
 	 */
 	public function places_compatible( array $first, array $second ): bool {
+		if ( ! self::same_language( $first, $second ) ) {
+			return true; // Place names differ between languages (Wien, Vienna); the model decides.
+		}
 		$pa = $this->cached( $first, 'places' );
 		$pb = $this->cached( $second, 'places' );
 		return ! ( $pa && $pb && ! array_intersect_key( $pa, $pb ) );
