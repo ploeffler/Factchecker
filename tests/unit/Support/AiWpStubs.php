@@ -16,8 +16,8 @@ if ( ! function_exists( 'is_wp_error' ) ) {
 if ( ! function_exists( 'wp_remote_request' ) ) {
 	function wp_remote_request( $url, $args = array() ) {
 		$GLOBALS['fc_ai_calls'][] = array( 'url' => $url, 'args' => $args );
-		list( $code, $body ) = ( $GLOBALS['fc_ai_http'] )( $url, $args );
-		return array( 'code' => $code, 'body' => is_string( $body ) ? $body : json_encode( $body ) );
+		$reply = ( $GLOBALS['fc_ai_http'] )( $url, $args );
+		return array( 'code' => $reply[0], 'body' => is_string( $reply[1] ) ? $reply[1] : json_encode( $reply[1] ), 'headers' => $reply[2] ?? array() );
 	}
 }
 if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {

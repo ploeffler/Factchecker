@@ -38,7 +38,7 @@ final class Http {
 	 * @param array<string,string> $headers Headers.
 	 * @param array<mixed>|null   $body    JSON body.
 	 * @param int                 $timeout Seconds.
-	 * @return array{0:int,1:mixed,2:array<string,string>}
+	 * @return array{0:int,1:mixed,2:array<string,string>,3:string} Status, decoded body, headers, raw body.
 	 * @throws AiException On network errors.
 	 */
 	public static function request_full( string $method, string $url, array $headers = array(), ?array $body = null, int $timeout = 120 ): array {
@@ -61,7 +61,8 @@ final class Http {
 				$received[ strtolower( (string) $name ) ] = is_array( $value ) ? implode( ', ', $value ) : (string) $value;
 			}
 		}
-		return array( (int) wp_remote_retrieve_response_code( $response ), json_decode( wp_remote_retrieve_body( $response ), true ), $received );
+		$raw = (string) wp_remote_retrieve_body( $response );
+		return array( (int) wp_remote_retrieve_response_code( $response ), json_decode( $raw, true ), $received, $raw );
 	}
 
 	/**
