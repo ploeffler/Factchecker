@@ -14,6 +14,8 @@ use Factchecker\AI\Anthropic;
 use Factchecker\AI\Checks;
 use Factchecker\AI\Connectors;
 use Factchecker\AI\OpenHands;
+use Factchecker\Mirror\Display;
+use Factchecker\Mirror\Queue;
 use Factchecker\AI\Registry;
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Currency;
@@ -43,7 +45,7 @@ final class ConnectionsPage {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
 		add_action( 'admin_init', array( self::class, 'redirect_old_slug' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights', 'check_connectors' ) as $action ) {
+		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights', 'check_connectors', 'mirror' ) as $action ) {
 			add_action( 'admin_post_factchecker_connection_' . $action, array( self::class, 'action_' . $action ) );
 		}
 		add_action( 'wp_ajax_factchecker_connection_status', array( self::class, 'ajax_status' ) );
@@ -104,6 +106,7 @@ final class ConnectionsPage {
 			'image'  => __( 'Image services', 'cross-source-fact-check' ),
 			'search' => __( 'News search', 'cross-source-fact-check' ),
 			'fetch'  => __( 'Page text', 'cross-source-fact-check' ),
+			'mirror' => __( 'Display instances', 'cross-source-fact-check' ),
 		);
 	}
 
@@ -308,7 +311,8 @@ final class ConnectionsPage {
 					if ( ! empty( $post['clear'][ $key ] ) ) {
 						unset( $settings[ $key ] );
 					} elseif ( '' !== $posted ) {
-						$settings[ $key ] = sanitize_text_field( $posted );
+						$value            = sanitize_text_field( $posted );
+						$settings[ $key ] = method_exists( $class, 'protect_secret' ) ? $class::protect_secret( $key, $value ) : $value;
 					}
 					continue;
 				}
@@ -520,6 +524,81 @@ final class ConnectionsPage {
 		}
 		Checks::put( $c->id, Connectors::KIND, $result );
 		self::back( true, __( 'Connectors checked.', 'cross-source-fact-check' ), $c->id );
+	}
+
+	/**
+	 * Buttons of a display instance: send now, retry failed entries, queue all posts.
+	 */
+	public static function action_mirror(): void {
+		self::guard( 'factchecker_connection_mirror' );
+		$c = Repository::get( self::posted_id() );
+		if ( ! $c || Display::id() !== $c->driver ) {
+			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() ran.
+		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		if ( 'retry' === $do ) {
+			/* translators: %d: number of entries */
+			self::back( true, sprintf( __( '%d entries are tried again.', 'cross-source-fact-check' ), Queue::retry( $c->id ) ), $c->id );
+		}
+		if ( 'all' === $do ) {
+			/* translators: %d: number of posts */
+			self::back( true, sprintf( __( '%d posts are queued for transfer.', 'cross-source-fact-check' ), Queue::enqueue_all( $c->id ) ), $c->id );
+		}
+		$result = Queue::run();
+		/* translators: 1: sent, 2: failed */
+		self::back( 0 === $result['failed'], sprintf( __( 'Sent: %1$d, failed: %2$d.', 'cross-source-fact-check' ), $result['done'], $result['failed'] ), $c->id );
+	}
+
+	/**
+	 * Text lines for the state of a display instance.
+	 *
+	 * @param array<string,mixed> $s Result of Queue::summary().
+	 * @return array<int,array{0:string,1:string}> [kind ok|warn|bad|info, text].
+	 */
+	public static function mirror_lines( array $s ): array {
+		$lines = array();
+		if ( $s['degraded'] ) {
+			/* translators: %d: failures in a row */
+			$lines[] = array( 'bad', sprintf( __( 'Error: the last %d transfers in a row failed.', 'cross-source-fact-check' ), (int) $s['fails'] ) );
+		} elseif ( $s['warning'] ) {
+			$lines[] = array( 'warn', __( 'Warning: a transfer failed; it is tried again automatically.', 'cross-source-fact-check' ) );
+		}
+		if ( '' !== (string) $s['last_error'] && $s['warning'] ) {
+			$lines[] = array( 'info', (string) $s['last_error'] );
+		}
+		/* translators: 1: queued, 2: waiting for retry */
+		$lines[] = array( 'info', sprintf( __( 'In the queue: %1$d. Stopped after too many tries: %2$d.', 'cross-source-fact-check' ), (int) $s['queued'], (int) $s['failed'] ) );
+		if ( $s['last_ok'] > 0 ) {
+			/* translators: %s: date and time */
+			$lines[] = array( 'ok', sprintf( __( 'Last successful transfer: %s.', 'cross-source-fact-check' ), self::time( (int) $s['last_ok'] ) ) );
+		}
+		return $lines;
+	}
+
+	/**
+	 * Queue state and buttons of a display instance.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function render_mirror( Connection $c ): void {
+		?>
+		<h4><?php esc_html_e( 'Transfer', 'cross-source-fact-check' ); ?></h4>
+		<ul class="fc-rights">
+			<?php foreach ( self::mirror_lines( Queue::summary( $c->id ) ) as $line ) : ?>
+				<li class="fc-rights-<?php echo esc_attr( $line[0] ); ?>"><?php echo esc_html( ( 'ok' === $line[0] ? '✓ ' : ( 'bad' === $line[0] ? '✗ ' : ( 'warn' === $line[0] ? '⚠ ' : '' ) ) ) . $line[1] ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+			<input type="hidden" name="action" value="factchecker_connection_mirror">
+			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+			<?php wp_nonce_field( 'factchecker_connection_mirror' ); ?>
+			<button type="submit" name="do" value="run" class="button"><?php esc_html_e( 'Send now', 'cross-source-fact-check' ); ?></button>
+			<button type="submit" name="do" value="retry" class="button"><?php esc_html_e( 'Retry', 'cross-source-fact-check' ); ?></button>
+			<button type="submit" name="do" value="all" class="button"><?php esc_html_e( 'Queue all posts', 'cross-source-fact-check' ); ?></button>
+		</form>
+		<p class="description"><?php esc_html_e( 'Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten.', 'cross-source-fact-check' ); ?></p>
+		<?php
 	}
 
 	/**
@@ -912,6 +991,9 @@ final class ConnectionsPage {
 			}
 			if ( Anthropic::id() === $c->driver ) {
 				self::render_rights( $c );
+			}
+			if ( Display::id() === $c->driver ) {
+				self::render_mirror( $c );
 			}
 			if ( in_array( $c->driver, array( Anthropic::id(), OpenHands::id() ), true ) ) {
 				self::render_connectors( $c );
