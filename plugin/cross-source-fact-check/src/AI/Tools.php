@@ -12,6 +12,7 @@
 namespace Factchecker\AI;
 
 use Factchecker\Connections\Connection;
+use Factchecker\Connections\Currency;
 use Factchecker\Connections\Secrets;
 
 defined( 'ABSPATH' ) || exit;
@@ -30,7 +31,7 @@ final class Tools {
 	 */
 	public static function fields(): array {
 		return array(
-			'mcp_enabled' => array(
+			'mcp_enabled'    => array(
 				__( 'Tools (MCP): let the provider use a connector', 'cross-source-fact-check' ),
 				'select',
 				'0',
@@ -39,11 +40,14 @@ final class Tools {
 					'1' => __( 'On', 'cross-source-fact-check' ),
 				),
 			),
-			'mcp_url'     => array( __( 'Tools (MCP): server address (https)', 'cross-source-fact-check' ), 'url', '' ),
-			'mcp_name'    => array( __( 'Tools (MCP): name of the server', 'cross-source-fact-check' ), 'text', 'tools' ),
-			'mcp_token'   => array( __( 'Tools (MCP): bearer token (no OAuth)', 'cross-source-fact-check' ), 'password', '' ),
-			'mcp_tools'   => array( __( 'Tools (MCP): allowed tools, comma separated (only these can run)', 'cross-source-fact-check' ), 'text', '' ),
-			'mcp_per_day' => array( __( 'Tools (MCP): checks with tools per day (0 = off)', 'cross-source-fact-check' ), 'text', '0' ),
+			'mcp_url'        => array( __( 'Tools (MCP): server address (https)', 'cross-source-fact-check' ), 'url', '' ),
+			'mcp_name'       => array( __( 'Tools (MCP): name of the server', 'cross-source-fact-check' ), 'text', 'tools' ),
+			'mcp_token'      => array( __( 'Tools (MCP): bearer token (no OAuth)', 'cross-source-fact-check' ), 'password', '' ),
+			'mcp_tools'      => array( __( 'Tools (MCP): allowed tools, comma separated (only these can run)', 'cross-source-fact-check' ), 'text', '' ),
+			'mcp_per_day'    => array( __( 'Tools (MCP): checks with tools per day (0 = off)', 'cross-source-fact-check' ), 'text', '0' ),
+			'mcp_max_calls'  => array( __( 'Tools (MCP): most tool calls in one check (0 = off)', 'cross-source-fact-check' ), 'text', '5' ),
+			'mcp_cost_limit' => array( __( 'Tools (MCP): cost limit per day in the currency of this site (checks with tools; 0 or empty = tools stay off)', 'cross-source-fact-check' ), 'text', '' ),
+			'mcp_run_cap'    => array( __( 'Tools (MCP): highest price of one service run in US dollars (told to the model; Apify: maxTotalChargeUsd)', 'cross-source-fact-check' ), 'text', '0.5' ),
 		);
 	}
 
@@ -62,7 +66,7 @@ final class Tools {
 	 * Complete tool settings of a connection, or null when tools must not run.
 	 *
 	 * @param Connection $c Connection.
-	 * @return array{url:string,name:string,token:string,tools:string[],per_day:int}|null
+	 * @return array{url:string,name:string,token:string,tools:string[],per_day:int,max_calls:int,cost_limit_usd:float,run_cap:float}|null
 	 */
 	public static function config( Connection $c ): ?array {
 		if ( '1' !== $c->get( 'mcp_enabled' ) ) {
@@ -72,17 +76,85 @@ final class Tools {
 		$token = $c->get( 'mcp_token' );
 		$tools = self::allowed( $c->get( 'mcp_tools' ) );
 		$limit = max( 0, (int) $c->get( 'mcp_per_day' ) );
-		if ( 'https' !== strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ) || '' === $token || ! $tools || $limit < 1 ) {
-			return null;
+		$max   = max( 0, (int) $c->get( 'mcp_max_calls', '5' ) );
+		$cost  = self::cost_limit_usd( $c );
+		if ( 'https' !== strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ) || '' === $token || ! $tools || $limit < 1 || $max < 1 || $cost <= 0 ) {
+			return null; // Without all limits (checks, calls, cost) the service stays off.
 		}
 		$name = (string) preg_replace( '/[^A-Za-z0-9_-]/', '', $c->get( 'mcp_name', 'tools' ) );
 		return array(
-			'url'     => $url,
-			'name'    => '' !== $name ? $name : 'tools',
-			'token'   => $token,
-			'tools'   => $tools,
-			'per_day' => $limit,
+			'url'            => $url,
+			'name'           => '' !== $name ? $name : 'tools',
+			'token'          => $token,
+			'tools'          => $tools,
+			'per_day'        => $limit,
+			'max_calls'      => $max,
+			'cost_limit_usd' => $cost,
+			'run_cap'        => max( 0.0, (float) str_replace( ',', '.', $c->get( 'mcp_run_cap', '0.5' ) ) ),
 		);
+	}
+
+	/**
+	 * Daily cost limit of the tools in US dollars, from the amount entered in the site currency (an approximation).
+	 *
+	 * @param Connection $c Connection.
+	 */
+	public static function cost_limit_usd( Connection $c ): float {
+		$amount = (float) str_replace( ',', '.', $c->get( 'mcp_cost_limit' ) );
+		return $amount > 0 ? Currency::to_usd( $amount, Currency::code(), Currency::rate() ) : 0.0;
+	}
+
+	/**
+	 * Cost of checks with tools today in US dollars.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	public static function cost_today( Connection $c ): float {
+		$data = (array) get_option( self::USAGE_OPTION, array() );
+		return ( $data['day'] ?? '' ) === gmdate( 'Y-m-d' ) ? (float) ( $data['usd'][ $c->id ] ?? 0 ) : 0.0;
+	}
+
+	/**
+	 * Adds the cost of one check with tools.
+	 *
+	 * @param Connection $c   Connection.
+	 * @param float      $usd Cost in US dollars.
+	 */
+	public static function add_cost( Connection $c, float $usd ): void {
+		$data = (array) get_option( self::USAGE_OPTION, array() );
+		if ( ( $data['day'] ?? '' ) !== gmdate( 'Y-m-d' ) ) {
+			$data = array( 'day' => gmdate( 'Y-m-d' ) );
+		}
+		$data['usd'][ $c->id ] = (float) ( $data['usd'][ $c->id ] ?? 0 ) + max( 0.0, $usd );
+		update_option( self::USAGE_OPTION, $data, false );
+	}
+
+	/**
+	 * Instruction added to the prompt of a check with tools: the limits the model should keep.
+	 *
+	 * @param array<string,mixed> $config Result of config().
+	 */
+	public static function rules( array $config ): string {
+		$text = sprintf( 'You may call tools at most %d times. ', (int) $config['max_calls'] );
+		if ( $config['run_cap'] > 0 ) {
+			$text .= sprintf( 'When a tool starts a paid service run, limit its price to %s US dollars (for Apify actors set callOptions.maxTotalChargeUsd to that value, not in the actor input). ', rtrim( rtrim( number_format( (float) $config['run_cap'], 4, '.', '' ), '0' ), '.' ) );
+		}
+		return trim( $text );
+	}
+
+	/**
+	 * Today's use as text lines for the backend: checks, calls and cost in the site currency (an approximation).
+	 *
+	 * @param Connection $c Connection.
+	 * @return string
+	 */
+	public static function usage_line( Connection $c ): string {
+		$config = self::config( $c );
+		if ( null === $config ) {
+			return __( 'Tools are off or not complete: they need https address, token, allowed tools, checks per day, calls per check and a cost limit.', 'cross-source-fact-check' );
+		}
+		/* translators: 1: checks today, 2: checks allowed, 3: cost so far (approx.), 4: cost limit (approx.) */
+		return sprintf( __( 'Today: %1$d of %2$d checks with tools, %3$s of %4$s (approximate, converted from US dollars).', 'cross-source-fact-check' ), self::used_today( $c ), $config['per_day'], Currency::format_usd( self::cost_today( $c ) ), Currency::format_usd( $config['cost_limit_usd'] ) );
 	}
 
 	/**
@@ -116,7 +188,7 @@ final class Tools {
 	 */
 	public static function ready( Connection $c ): bool {
 		$config = self::config( $c );
-		return null !== $config && self::used_today( $c ) < $config['per_day'];
+		return null !== $config && self::used_today( $c ) < $config['per_day'] && self::cost_today( $c ) < $config['cost_limit_usd'];
 	}
 
 	/**

@@ -53,12 +53,14 @@ final class OpenAI extends OpenAICompatible implements ToolCapable {
 		$log    = array();
 		$answer = $this->guarded(
 			function () use ( $system, $user, $schema, $config, &$log ): array {
-				$data = $this->respond( $system, $user, $schema, $config );
+				$data = $this->respond( $system . "\n\n" . Tools::rules( $config ), $user, $schema, $config );
 				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
 				$log  = is_array( $data ) ? Tools::log_from_responses( (array) ( $data['output'] ?? array() ), $this->connection ) : array();
 				$in   = (int) ( $use['input_tokens'] ?? 0 );
 				$out  = (int) ( $use['output_tokens'] ?? 0 );
-				return array( self::parse_response( $data ), $this->cost( $in, $out ), array( $in, $out, (int) ( $use['output_tokens_details']['reasoning_tokens'] ?? 0 ) ) );
+				$cost = $this->cost( $in, $out );
+				Tools::add_cost( $this->connection, $cost );
+				return array( self::parse_response( $data ), $cost, array( $in, $out, (int) ( $use['output_tokens_details']['reasoning_tokens'] ?? 0 ) ) );
 			},
 			$this->estimate( $system, $user )
 		);
@@ -108,6 +110,9 @@ final class OpenAI extends OpenAICompatible implements ToolCapable {
 		}
 		if ( $max > 0 ) {
 			$body['max_output_tokens'] = $max;
+		}
+		if ( ! empty( $config['max_calls'] ) ) {
+			$body['max_tool_calls'] = (int) $config['max_calls']; // Hard cap of the Responses API.
 		}
 		return $body;
 	}
