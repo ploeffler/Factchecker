@@ -77,7 +77,7 @@ final class TranslationTest extends TestCase {
 		$this->assertSame( array_keys( $pot ), array_keys( array_intersect_key( $po, $pot ) ), "$locale has the same order and no extra strings" );
 		$this->assertCount( count( $pot ), $po, "$locale has strings the template does not" );
 		$this->assertFileExists( self::DIR . "cross-source-fact-check-$locale.mo" );
-		$this->assertCount( 2, glob( self::DIR . "cross-source-fact-check-$locale-*.json" ), "$locale needs a JSON file per block script" );
+		$this->assertCount( 3, glob( self::DIR . "cross-source-fact-check-$locale-*.json" ), "$locale needs a JSON file per block script" );
 		$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
 		$this->assertStringContainsString( 'nplurals=' . $forms, $header );
 	}
