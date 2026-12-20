@@ -13,6 +13,7 @@ use Factchecker\Fetch\FullText;
 use Factchecker\Fetch\Tier;
 use Factchecker\Fetch\Url;
 use Factchecker\Sources\Discovery;
+use Factchecker\Sources\Exporter;
 use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
 
@@ -36,6 +37,8 @@ final class SourcesAdmin {
 		add_action( 'manage_' . SourcePostType::NAME . '_posts_custom_column', array( self::class, 'column' ), 10, 2 );
 		add_action( 'admin_menu', array( self::class, 'menu' ), 15 );
 		add_action( 'admin_post_factchecker_import', array( self::class, 'action_import' ) );
+		add_action( 'admin_post_factchecker_export', array( self::class, 'action_export' ) );
+		add_action( 'manage_posts_extra_tablenav', array( self::class, 'export_link' ) );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
 		add_filter( 'parent_file', array( self::class, 'parent_file' ) );
 		add_action( 'restrict_manage_posts', array( self::class, 'folder_filter' ) );
@@ -451,7 +454,7 @@ final class SourcesAdmin {
 	 */
 	public static function menu(): void {
 		add_submenu_page( EventsPage::SLUG, __( 'Folders', 'cross-source-fact-check' ), __( 'Folders', 'cross-source-fact-check' ), 'manage_options', 'edit-tags.php?taxonomy=' . Folders::TAXONOMY . '&post_type=' . SourcePostType::NAME );
-		add_submenu_page( EventsPage::SLUG, __( 'Import sources', 'cross-source-fact-check' ), __( 'Import sources', 'cross-source-fact-check' ), 'manage_options', self::IMPORT_SLUG, array( self::class, 'render_import' ) );
+		add_submenu_page( EventsPage::SLUG, __( 'Import and export sources', 'cross-source-fact-check' ), __( 'Import / export', 'cross-source-fact-check' ), 'manage_options', self::IMPORT_SLUG, array( self::class, 'render_import' ) );
 	}
 
 	/**
@@ -797,21 +800,116 @@ final class SourcesAdmin {
 		$notice = get_transient( self::NOTICE );
 		delete_transient( self::NOTICE );
 		echo '<div class="wrap">';
-		Branding::heading( __( 'Import sources', 'cross-source-fact-check' ) );
+		Branding::heading( __( 'Import and export sources', 'cross-source-fact-check' ) );
 		Branding::nav( self::IMPORT_SLUG );
 		if ( $notice ) {
 			echo '<div class="notice notice-info"><p>' . esc_html( $notice ) . '</p></div>';
 		}
-		echo '<p>' . esc_html__( 'Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader. For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped. There is no limit.', 'cross-source-fact-check' ) . '</p>';
+		echo '<h2>' . esc_html__( 'Import', 'cross-source-fact-check' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit.', 'cross-source-fact-check' ) . '</p>';
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'factchecker_import' );
 		echo '<input type="hidden" name="action" value="factchecker_import">';
 		echo '<p><label for="fc_urls"><strong>' . esc_html__( 'Addresses', 'cross-source-fact-check' ) . '</strong></label><br><textarea id="fc_urls" name="urls" rows="8" class="large-text code" placeholder="https://rss.orf.at/news.xml&#10;https://www.derstandard.at"></textarea></p>';
-		echo '<p><label for="fc_opml"><strong>' . esc_html__( 'OPML file', 'cross-source-fact-check' ) . '</strong></label><br><input type="file" id="fc_opml" name="opml" accept=".opml,.xml,text/xml,application/xml"></p>';
+		echo '<p><label for="fc_opml"><strong>' . esc_html__( 'OPML file', 'cross-source-fact-check' ) . '</strong></label><br><input type="file" id="fc_opml" name="opml" accept=".opml,.xml,.json,text/xml,application/xml,application/json"></p>';
+		echo '<p><label><input type="checkbox" name="overwrite" value="1"> ' . esc_html__( 'Overwrite existing sources with the settings from the file (only for Factchecker exports)', 'cross-source-fact-check' ) . '</label></p>';
 		echo '<p><label for="fc_import_folder"><strong>' . esc_html__( 'Folder', 'cross-source-fact-check' ) . '</strong></label><br><input type="text" id="fc_import_folder" name="folder" class="regular-text" placeholder="' . esc_attr__( 'optional, e.g. Austria', 'cross-source-fact-check' ) . '"><span class="description"> ' . esc_html__( 'Folders from an OPML file are created automatically.', 'cross-source-fact-check' ) . '</span></p>';
 		echo '<p><label><input type="checkbox" name="fulltext" value="1"> ' . esc_html__( 'Load article text from linked pages', 'cross-source-fact-check' ) . '</label></p>';
 		submit_button( __( 'Import', 'cross-source-fact-check' ) );
-		echo '</form></div>';
+		echo '</form>';
+		self::render_export_form();
+		echo '</div>';
+	}
+
+	/**
+	 * Export form on the import page.
+	 */
+	private static function render_export_form(): void {
+		echo '<h2 id="export">' . esc_html__( 'Export', 'cross-source-fact-check' ) . '</h2><p>' . esc_html__( 'Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged.', 'cross-source-fact-check' ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'factchecker_export' );
+		echo '<input type="hidden" name="action" value="factchecker_export">';
+		echo '<p><label><input type="radio" name="format" value="json" checked> ' . esc_html__( 'JSON (all settings)', 'cross-source-fact-check' ) . '</label><br><label><input type="radio" name="format" value="opml"> ' . esc_html__( 'OPML with folders (usable in any feed reader, settings in an extra namespace)', 'cross-source-fact-check' ) . '</label></p>';
+		echo '<p><label for="fc_export_folder">' . esc_html__( 'Folder', 'cross-source-fact-check' ) . '</label> ';
+		wp_dropdown_categories(
+			array(
+				'taxonomy'        => Folders::TAXONOMY,
+				'name'            => 'folder',
+				'id'              => 'fc_export_folder',
+				'show_option_all' => __( 'All folders', 'cross-source-fact-check' ),
+				'hide_empty'      => false,
+				'hierarchical'    => true,
+			)
+		);
+		echo '</p>';
+		submit_button( __( 'Download export', 'cross-source-fact-check' ), 'secondary' );
+		echo '</form>';
+	}
+
+	/**
+	 * Link above the source list to the export.
+	 *
+	 * @param string $which top or bottom.
+	 */
+	public static function export_link( string $which ): void {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( 'top' === $which && $screen && SourcePostType::NAME === $screen->post_type && current_user_can( 'manage_options' ) ) {
+			echo '<div class="alignleft actions"><a class="button" href="' . esc_url( admin_url( 'admin.php?page=' . self::IMPORT_SLUG . '#export' ) ) . '">' . esc_html__( 'Export sources', 'cross-source-fact-check' ) . '</a></div>';
+		}
+	}
+
+	/**
+	 * Delivers the export as a download. Addresses with credentials are only
+	 * included when the administrator confirmed it for this export.
+	 */
+	public static function action_export(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
+		}
+		check_admin_referer( 'factchecker_export' );
+		$format  = isset( $_POST['format'] ) && 'opml' === $_POST['format'] ? 'opml' : 'json';
+		$folder  = isset( $_POST['folder'] ) ? absint( $_POST['folder'] ) : 0;
+		$choice  = isset( $_POST['credentials'] ) ? sanitize_key( wp_unslash( $_POST['credentials'] ) ) : '';
+		$sources = Exporter::collect( $folder );
+		if ( 'keep' !== $choice && Exporter::any_sensitive( $sources ) ) {
+			if ( 'remove' !== $choice ) {
+				self::ask_credentials( $format, $folder );
+			}
+			$sources = Exporter::without_credentials( $sources );
+		}
+		$content = 'opml' === $format ? Exporter::to_opml( $sources, FACTCHECKER_VERSION, time() ) : Exporter::to_json( $sources, FACTCHECKER_VERSION, time() );
+		nocache_headers();
+		header( 'Content-Type: ' . ( 'opml' === $format ? 'text/x-opml' : 'application/json' ) . '; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="factchecker-sources-' . gmdate( 'Y-m-d' ) . ( 'opml' === $format ? '.opml' : '.json' ) . '"' );
+		header( 'X-Content-Type-Options: nosniff' );
+		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- file download, no HTML.
+		exit;
+	}
+
+	/**
+	 * Asks whether addresses with credentials may be exported (each time).
+	 *
+	 * @param string $format Format.
+	 * @param int    $folder Folder id.
+	 */
+	private static function ask_credentials( string $format, int $folder ): void {
+		$form = static function ( string $choice, string $label, string $class_name ) use ( $format, $folder ): string {
+			return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline-block;margin-right:1em">'
+				. wp_nonce_field( 'factchecker_export', '_wpnonce', true, false )
+				. '<input type="hidden" name="action" value="factchecker_export"><input type="hidden" name="format" value="' . esc_attr( $format ) . '"><input type="hidden" name="folder" value="' . (int) $folder . '"><input type="hidden" name="credentials" value="' . esc_attr( $choice ) . '">'
+				. '<button type="submit" class="button ' . esc_attr( $class_name ) . '">' . esc_html( $label ) . '</button></form>';
+		};
+		$body = '<h1>' . esc_html__( 'Addresses with credentials', 'cross-source-fact-check' ) . '</h1><p>' . esc_html__( 'Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?', 'cross-source-fact-check' ) . '</p><p>'
+				. $form( 'remove', __( 'Export without credentials (recommended)', 'cross-source-fact-check' ), 'button-primary' )
+				. $form( 'keep', __( 'Include credentials', 'cross-source-fact-check' ), '' ) . '</p>';
+		wp_die(
+			$body, // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+			esc_html__( 'Export', 'cross-source-fact-check' ),
+			array(
+				'response'  => 200,
+				'back_link' => true,
+			)
+		);
 	}
 
 	/**
@@ -822,12 +920,11 @@ final class SourcesAdmin {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
 		}
 		check_admin_referer( 'factchecker_import' );
-		$candidates = array();
+		$candidates   = array();
+		$file_entries = array();
 		if ( ! empty( $_FILES['opml']['tmp_name'] ) && is_uploaded_file( $_FILES['opml']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- temp path from PHP.
-			$xml = (string) file_get_contents( $_FILES['opml']['tmp_name'], false, null, 0, 5000000 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local upload.
-			foreach ( Discovery::opml( $xml ) as $feed ) {
-				$candidates[] = $feed + array( 'checked' => true );
-			}
+			$xml          = (string) file_get_contents( $_FILES['opml']['tmp_name'], false, null, 0, 5000000 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local upload.
+			$file_entries = Exporter::parse( $xml );
 		}
 		$text = isset( $_POST['urls'] ) ? sanitize_textarea_field( wp_unslash( $_POST['urls'] ) ) : '';
 		foreach ( Discovery::urls( $text ) as $url ) {
@@ -844,7 +941,27 @@ final class SourcesAdmin {
 		$known          = self::known_feeds();
 		$added          = 0;
 		$skipped        = 0;
+		$updated        = 0;
 		$failed         = array();
+		$overwrite      = ! empty( $_POST['overwrite'] );
+		$existing       = $file_entries ? Exporter::existing() : array();
+		foreach ( $file_entries as $entry ) {
+			if ( '' !== $default_folder && ! $entry['folders'] ) {
+				$entry['folders'] = array( $default_folder );
+			}
+			if ( $fulltext && ! isset( $entry['settings']['fulltext'] ) ) {
+				$entry['settings']['fulltext'] = true;
+			}
+			$result = Exporter::apply( $entry, (int) ( $existing[ $entry['feed_url'] ] ?? 0 ), $overwrite );
+			if ( 'created' === $result ) {
+				++$added;
+				$known[ $entry['feed_url'] ] = true;
+			} elseif ( 'updated' === $result ) {
+				++$updated;
+			} else {
+				++$skipped;
+			}
+		}
 		foreach ( $candidates as $candidate ) {
 			$feeds = $candidate['checked'] ? array( $candidate ) : self::discover( $candidate['feed_url'] );
 			if ( ! $feeds ) {
@@ -867,6 +984,10 @@ final class SourcesAdmin {
 			$added,
 			$skipped
 		);
+		if ( $updated ) {
+			/* translators: %d: number of sources */
+			$message .= ' ' . sprintf( __( '%d existing sources updated.', 'cross-source-fact-check' ), $updated );
+		}
 		if ( $failed ) {
 			/* translators: %s: hosts */
 			$message .= ' ' . sprintf( __( 'No feed found at: %s.', 'cross-source-fact-check' ), implode( ', ', array_unique( $failed ) ) );
