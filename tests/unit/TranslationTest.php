@@ -50,6 +50,8 @@ final class TranslationTest extends TestCase {
 			'de_DE' => array( 'de_DE', 2 ),
 			'fr_FR' => array( 'fr_FR', 2 ),
 			'hu_HU' => array( 'hu_HU', 2 ),
+			'pl_PL' => array( 'pl_PL', 3 ),
+			'sk_SK' => array( 'sk_SK', 3 ),
 		);
 	}
 
@@ -62,7 +64,7 @@ final class TranslationTest extends TestCase {
 		$this->assertNotEmpty( $pot );
 		foreach ( array_keys( $pot ) as $msgid ) {
 			$this->assertArrayHasKey( $msgid, $po, "$locale missing: $msgid" );
-			$this->assertCount( count( $pot[ $msgid ] ), $po[ $msgid ], "$locale plural forms: $msgid" );
+			$this->assertCount( count( $pot[ $msgid ] ) > 1 ? $forms : 1, $po[ $msgid ], "$locale plural forms: $msgid" );
 			foreach ( $po[ $msgid ] as $translation ) {
 				$this->assertNotSame( '', $translation, "$locale untranslated: $msgid" );
 				preg_match_all( '/%(\d\$)?[sd]/', $msgid, $a );

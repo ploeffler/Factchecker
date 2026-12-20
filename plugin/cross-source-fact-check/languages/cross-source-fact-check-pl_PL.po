@@ -1,0 +1,2061 @@
+# Machine translation, not reviewed by a native speaker. Corrections are welcome: https://github.com/ploeffler/Factchecker/issues
+msgid ""
+msgstr ""
+"Language: pl_PL\n"
+"Project-Id-Version: Cross-Source Fact Check 1.6.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
+"POT-Creation-Date: 2026-12-19T17:57:24+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
+"Language-Team: Polish (machine translation)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: cross-source-fact-check\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: cross-source-fact-check.php:3
+msgid "Cross-Source Fact Check"
+msgstr "Cross-Source Fact Check"
+
+#. Plugin URI of the plugin
+#: cross-source-fact-check.php:4
+msgid "https://github.com/ploeffler/Factchecker"
+msgstr "https://github.com/ploeffler/Factchecker"
+
+#. Description of the plugin
+#: cross-source-fact-check.php:5
+msgid "Collects news from any number of RSS feeds, groups the reports into events and checks each event across sources with AI."
+msgstr "Zbiera wiadomości z dowolnej liczby kanałów RSS, grupuje doniesienia w wydarzenia i sprawdza każde wydarzenie na podstawie wielu źródeł za pomocą AI."
+
+#. Author of the plugin
+#: cross-source-fact-check.php:9
+msgid "ploeffler"
+msgstr "ploeffler"
+
+#: src/Admin/AiSettingsPage.php:41 src/Admin/AiSettingsPage.php:92 src/Admin/Branding.php:51
+msgid "AI provider"
+msgstr "Dostawca AI"
+
+#: src/Admin/AiSettingsPage.php:103
+msgid "Provider"
+msgstr "Dostawca"
+
+#: src/Admin/AiSettingsPage.php:128 src/Admin/WebSourcesAdmin.php:281
+msgid "saved – leave empty to keep it"
+msgstr "zapisano – pozostaw puste, aby zachować"
+
+#: src/Admin/AiSettingsPage.php:142
+msgid "Connection"
+msgstr "Połączenie"
+
+#: src/Admin/AiSettingsPage.php:146
+msgid "Test saved provider"
+msgstr "Przetestuj zapisanego dostawcę"
+
+#: src/Admin/AiSettingsPage.php:150
+msgid "OpenHands: sandbox and anchor conversation"
+msgstr "OpenHands: piaskownica i rozmowa kotwicząca"
+
+#: src/Admin/AiSettingsPage.php:157
+msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
+msgstr "Jeszcze nie zainicjowano. Inicjalizacja tworzy piaskownicę i uruchamia w niej rozmowę kotwiczącą, która odbiera wszystkie zlecenia sprawdzenia."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/AiSettingsPage.php:161
+#, php-format
+msgid "Sandbox %1$s, anchor conversation %2$s."
+msgstr "Piaskownica %1$s, rozmowa kotwicząca %2$s."
+
+#: src/Admin/AiSettingsPage.php:164
+msgid "Open in OpenHands"
+msgstr "Otwórz w OpenHands"
+
+#: src/Admin/AiSettingsPage.php:171
+msgid "Initialize"
+msgstr "Zainicjuj"
+
+#: src/Admin/AiSettingsPage.php:171
+msgid "Initialize again"
+msgstr "Zainicjuj ponownie"
+
+#: src/Admin/AiSettingsPage.php:207 src/Admin/AiSettingsPage.php:222 src/Admin/EventsPage.php:168
+msgid "You are not allowed to do this."
+msgstr "Nie masz uprawnień do tej czynności."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/AiSettingsPage.php:228
+#, php-format
+msgid "Created sandbox %1$s and anchor conversation %2$s."
+msgstr "Utworzono piaskownicę %1$s i rozmowę kotwiczącą %2$s."
+
+#: src/Admin/Branding.php:46 src/Admin/EventsPage.php:38 src/Admin/EventsPage.php:195
+msgid "Events"
+msgstr "Wydarzenia"
+
+#: src/Admin/EventsPage.php:70 src/Publish/Renderer.php:326 src/Publish/Renderer.php:394
+msgid "supports"
+msgstr "potwierdza"
+
+#: src/Admin/EventsPage.php:71 src/Publish/Renderer.php:327 src/Publish/Renderer.php:394
+msgid "contradicts"
+msgstr "zaprzecza"
+
+#: src/Admin/EventsPage.php:74 src/Publish/Renderer.php:143
+msgid "other media contradict the secured source"
+msgstr "inne media zaprzeczają zabezpieczonemu źródłu"
+
+#: src/Admin/EventsPage.php:75 src/Publish/Renderer.php:144
+msgid "a secured source contradicts"
+msgstr "zabezpieczone źródło zaprzecza"
+
+#. translators: %s: quoted text
+#: src/Admin/EventsPage.php:86
+#, php-format
+msgid "\"%s\""
+msgstr "„%s”"
+
+#. translators: %d: number of media
+#: src/Admin/EventsPage.php:104 src/Publish/Renderer.php:113
+#, php-format
+msgid "%d outlet"
+msgid_plural "%d outlets"
+msgstr[0] "%d medium"
+msgstr[1] "%d media"
+msgstr[2] "%d mediów"
+
+#. translators: %d: number of secured sources
+#: src/Admin/EventsPage.php:108 src/Publish/Renderer.php:120
+#, php-format
+msgid "%d secured source"
+msgid_plural "%d secured sources"
+msgstr[0] "%d zabezpieczone źródło"
+msgstr[1] "%d zabezpieczone źródła"
+msgstr[2] "%d zabezpieczonych źródeł"
+
+#. translators: %s: owners
+#: src/Admin/EventsPage.php:112 src/Publish/Renderer.php:124
+#, php-format
+msgid "Owners: %s"
+msgstr "Właściciele: %s"
+
+#. translators: %s: countries
+#: src/Admin/EventsPage.php:116 src/Publish/Renderer.php:128
+#, php-format
+msgid "Countries: %s"
+msgstr "Kraje: %s"
+
+#. translators: %d: independent texts
+#: src/Admin/EventsPage.php:121
+#, php-format
+msgid "of which %d independent texts (reused agency copy counts once)"
+msgstr "w tym %d niezależnych tekstów (powielony tekst agencyjny liczy się raz)"
+
+#: src/Admin/EventsPage.php:131 src/Publish/Publisher.php:215
+msgid "injured"
+msgstr "ranni"
+
+#: src/Admin/EventsPage.php:131 src/Publish/Publisher.php:215
+msgid "dead"
+msgstr "zabici"
+
+#. translators: 1: metric, 2: values
+#: src/Admin/EventsPage.php:132
+#, php-format
+msgid "Different number of %1$s: %2$s"
+msgstr "Różna liczba (%1$s): %2$s"
+
+#: src/Admin/EventsPage.php:134
+msgid "negation"
+msgstr "zaprzeczenie"
+
+#: src/Admin/EventsPage.php:134
+msgid "uncertainty"
+msgstr "niepewność"
+
+#. translators: 1: kind, 2: quote, 3: quote
+#: src/Admin/EventsPage.php:135
+#, php-format
+msgid "Difference (%1$s): \"%2$s\" versus \"%3$s\""
+msgstr "Różnica (%1$s): „%2$s” kontra „%3$s”"
+
+#. translators: %s: rating
+#: src/Admin/EventsPage.php:173
+#, php-format
+msgid "Checked: %s."
+msgstr "Sprawdzono: %s."
+
+#. translators: %s: rating
+#: src/Admin/EventsPage.php:174
+msgid "Held: the AI cited evidence that does not appear verbatim in the sources."
+msgstr "Wstrzymano: AI przytoczyła dowody, które nie pojawiają się dosłownie w źródłach."
+
+#: src/Admin/EventsPage.php:175
+msgid "Check failed:"
+msgstr "Sprawdzenie nie powiodło się:"
+
+#. translators: 1: time, 2: sources, 3: new articles, 4: article texts
+#: src/Admin/EventsPage.php:201
+#, php-format
+msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
+msgstr "Ostatnie pobranie %1$s: %2$d źródeł, %3$d nowych doniesień, %4$d załadowanych tekstów artykułów."
+
+#. translators: 1: articles, 2: events, 3: pairs decided by the model
+#: src/Admin/EventsPage.php:212
+#, php-format
+msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
+msgstr "Grupowanie: %1$d doniesień w %2$d wydarzeniach, %3$d przypadków granicznych rozstrzygniętych przez AI."
+
+#: src/Admin/EventsPage.php:218
+msgid "AI not reachable, only the rules applied:"
+msgstr "AI niedostępna, zastosowano tylko reguły:"
+
+#. translators: 1: checked events, 2: held events
+#: src/Admin/EventsPage.php:226
+#, php-format
+msgid "Check: %1$d events checked, %2$d held."
+msgstr "Sprawdzenie: sprawdzono %1$d wydarzeń, wstrzymano %2$d."
+
+#: src/Admin/EventsPage.php:231
+msgid "Daily limit reached."
+msgstr "Osiągnięto dzienny limit."
+
+#: src/Admin/EventsPage.php:234
+msgid "AI error:"
+msgstr "Błąd AI:"
+
+#: src/Admin/EventsPage.php:247
+msgid "Fetch now (runs in the background)"
+msgstr "Pobierz teraz (działa w tle)"
+
+#: src/Admin/EventsPage.php:251
+msgid "No events yet. Add sources or import an OPML list."
+msgstr "Brak wydarzeń. Dodaj źródła lub zaimportuj listę OPML."
+
+#: src/Admin/EventsPage.php:254 src/Display/EventList.php:211
+msgid "Event"
+msgstr "Wydarzenie"
+
+#: src/Admin/EventsPage.php:254 src/Display/EventList.php:211 src/Display/EventList.php:263
+msgid "Rating"
+msgstr "Ocena"
+
+#: src/Admin/EventsPage.php:254 src/Display/EventList.php:211
+msgid "Outlets"
+msgstr "Media"
+
+#: src/Admin/EventsPage.php:254
+msgid "Reports"
+msgstr "Doniesienia"
+
+#: src/Admin/EventsPage.php:254
+msgid "First"
+msgstr "Pierwsze"
+
+#: src/Admin/EventsPage.php:254
+msgid "Last"
+msgstr "Ostatnie"
+
+#: src/Admin/EventsPage.php:276
+msgid "Check again"
+msgstr "Sprawdź ponownie"
+
+#: src/Admin/EventsPage.php:276
+msgid "Check now"
+msgstr "Sprawdź teraz"
+
+#: src/Admin/SettingsPage.php:54
+msgid "Run every this many minutes (page-view trigger and Docker cron)"
+msgstr "Uruchamiaj co tyle minut (wyzwalacz odsłony strony i cron Dockera)"
+
+#: src/Admin/SettingsPage.php:55
+msgid "At most this many feeds per run"
+msgstr "Najwyżej tyle kanałów na przebieg"
+
+#: src/Admin/SettingsPage.php:56
+msgid "Load at most this many article pages per run"
+msgstr "Załaduj najwyżej tyle stron artykułów na przebieg"
+
+#: src/Admin/SettingsPage.php:57
+msgid "Grouping window in hours"
+msgstr "Okno grupowania w godzinach"
+
+#: src/Admin/SettingsPage.php:58
+msgid "At most this many AI borderline cases per run"
+msgstr "Najwyżej tyle przypadków granicznych dla AI na przebieg"
+
+#: src/Admin/SettingsPage.php:59
+msgid "Delete reports without a post after this many days"
+msgstr "Usuń doniesienia bez wpisu po tylu dniach"
+
+#: src/Admin/SettingsPage.php:63
+msgid "Post from this many outlets (officially confirmed events always)"
+msgstr "Publikuj od tylu mediów (wydarzenia oficjalnie potwierdzone zawsze)"
+
+#: src/Admin/SettingsPage.php:74
+msgid "Page views in frontend and admin start a due run"
+msgstr "Odsłony strony w witrynie i panelu uruchamiają zaległy przebieg"
+
+#: src/Admin/SettingsPage.php:75
+msgid "Let the language model decide borderline grouping cases"
+msgstr "Pozwól modelowi językowemu rozstrzygać graniczne przypadki grupowania"
+
+#: src/Admin/Branding.php:50 src/Admin/SettingsPage.php:86 src/Admin/SettingsPage.php:793
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: src/Admin/SettingsPage.php:726
+msgid "Newest report at most this many minutes old"
+msgstr "Najnowsze doniesienie ma najwyżej tyle minut"
+
+#: src/Admin/SettingsPage.php:727
+msgid "Second source within this many minutes"
+msgstr "Drugie źródło w ciągu tylu minut"
+
+#: src/Admin/SettingsPage.php:730
+msgid "At least this many outlets (except when marked)"
+msgstr "Co najmniej tyle mediów (chyba że oznaczono)"
+
+#: src/Admin/SettingsPage.php:731
+msgid "At most this many breaking news per day"
+msgstr "Najwyżej tyle pilnych wiadomości dziennie"
+
+#: src/Admin/SettingsPage.php:732
+msgid "At least this many minutes apart"
+msgstr "Co najmniej tyle minut odstępu"
+
+#: src/Breaking/Banner.php:123
+msgid "Breaking news alerts"
+msgstr "Pilne wiadomości"
+
+#: src/Admin/SettingsPage.php:761
+msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
+msgstr "Pilne wiadomości są publikowane od razu jako wpis z adnotacją „Sprawdzanie w toku”, w kategorii „Pilne wiadomości” i w banerze. Najpierw odbywa się ich sprawdzenie przez AI. Oznaczenie wygasa po ustawionej liczbie godzin, wpis pozostaje. Liczą się tylko wydarzenia, które niedawno się rozpoczęły. Oznacz pilne kanały przy źródle."
+
+#: src/Admin/SettingsPage.php:763
+msgid "Detection"
+msgstr "Wykrywanie"
+
+#: src/Admin/SettingsPage.php:434 src/Admin/SettingsPage.php:764 src/Admin/SourcesAdmin.php:387
+msgid "on"
+msgstr "włączone"
+
+#: src/Admin/SettingsPage.php:766
+msgid "Region"
+msgstr "Region"
+
+#: src/Admin/SettingsPage.php:768
+msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
+msgstr "Miejscowości, kraje i instytucje Twojego regionu, po jednej w wierszu; końcowa * pasuje do dowolnej końcówki. Pilne wydarzenia tam (burze, przerwy w dostawie prądu, poważne zagrożenia…) stają się pilnymi wiadomościami już od minimalnej liczby mediów. Puste wyłącza regułę."
+
+#: src/Admin/SettingsPage.php:769
+msgid "Banner"
+msgstr "Baner"
+
+#: src/Admin/SettingsPage.php:770
+msgid "show at the top of every page"
+msgstr "pokaż na górze każdej strony"
+
+#: src/Admin/SettingsPage.php:771
+msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]."
+msgstr "W przeciwnym razie w dowolnym miejscu za pomocą bloku „Pilne wiadomości” lub shortcode’u [factchecker_breaking]."
+
+#: src/Admin/SettingsPage.php:270
+msgid "Posts"
+msgstr "Wpisy"
+
+#: src/Admin/SettingsPage.php:529
+msgid "Publishing"
+msgstr "Publikowanie"
+
+#: src/Admin/SettingsPage.php:595
+msgid "Parent category"
+msgstr "Kategoria nadrzędna"
+
+#: src/Admin/SettingsPage.php:603 src/Admin/SettingsPage.php:655
+msgid "– none –"
+msgstr "– brak –"
+
+#: src/Admin/SettingsPage.php:607
+msgid "All sections are children of this category."
+msgstr "Wszystkie działy są podkategoriami tej kategorii."
+
+#: src/Admin/SettingsPage.php:271
+msgid "Sections"
+msgstr "Działy"
+
+#: src/Admin/SettingsPage.php:542
+msgid "Author of posts"
+msgstr "Autor wpisów"
+
+#: src/Admin/SettingsPage.php:548
+msgid "first administrator"
+msgstr "pierwszy administrator"
+
+#: src/Admin/SettingsPage.php:495
+msgid "External cron"
+msgstr "Zewnętrzny cron"
+
+#: src/Admin/SettingsPage.php:495
+msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
+msgstr "Ten adres uruchamia przebieg, na przykład z crona systemowego lub usługi monitorującej. Zawiera tajny klucz."
+
+#: src/Admin/SettingsPage.php:497
+msgid "Or on the server:"
+msgstr "Lub na serwerze:"
+
+#: src/Admin/SourcesAdmin.php:464
+msgid "Feed and source details"
+msgstr "Kanał i szczegóły źródła"
+
+#: src/Admin/SourcesAdmin.php:492
+msgid "Website"
+msgstr "Strona internetowa"
+
+#: src/Admin/SourcesAdmin.php:493
+msgid "Owner/publisher"
+msgstr "Właściciel/wydawca"
+
+#: src/Admin/SourcesAdmin.php:494
+msgid "Country (ISO code, e.g. AT)"
+msgstr "Kraj (kod ISO, np. AT)"
+
+#: src/Admin/SourcesAdmin.php:495
+msgid "Language (e.g. de)"
+msgstr "Język (np. de)"
+
+#: src/Admin/SourcesAdmin.php:502 src/Publish/Renderer.php:429
+msgid "Funding"
+msgstr "Finansowanie"
+
+#: src/Admin/SourcesAdmin.php:504 src/Publish/Renderer.php:420 src/Publish/Renderer.php:429
+msgid "Type"
+msgstr "Rodzaj"
+
+#: src/Admin/SourcesAdmin.php:506
+msgid "Press council"
+msgstr "Rada prasowa"
+
+#: src/Admin/SourcesAdmin.php:402 src/Admin/SourcesAdmin.php:508
+msgid "Fetch interval (minutes)"
+msgstr "Interwał pobierania (minuty)"
+
+#: src/Admin/SourcesAdmin.php:516
+msgid "Options"
+msgstr "Opcje"
+
+#: src/Admin/SourcesAdmin.php:516
+msgid "active"
+msgstr "aktywne"
+
+#: src/Admin/SourcesAdmin.php:516
+msgid "Load the article text from the linked page when the feed only has teasers"
+msgstr "Załaduj tekst artykułu z linkowanej strony, gdy kanał zawiera tylko zapowiedzi"
+
+#: src/Admin/SourcesAdmin.php:516
+msgid "Breaking feed: every new report from it counts as breaking news"
+msgstr "Kanał pilnych wiadomości: każde nowe doniesienie z niego liczy się jako pilna wiadomość"
+
+#: src/Admin/SourcesAdmin.php:521
+msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
+msgstr "Właściciel, finansowanie, rodzaj, kraj i rada prasowa to weryfikowalne fakty o źródle. Factchecker wykorzystuje je, by pokazać, jak szeroko wydarzenie jest relacjonowane, i nie przypisuje źródeł do obozów politycznych."
+
+#: src/Admin/SourcesAdmin.php:584
+msgid "Reliability"
+msgstr "Wiarygodność"
+
+#: src/Admin/SourcesAdmin.php:584
+msgid "Classification"
+msgstr "Klasyfikacja"
+
+#: src/Admin/SourcesAdmin.php:588
+msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
+msgstr "Zabezpieczone źródła to oficjalne źródła pierwotne, takie jak policja, urzędy, sądy lub urzędy statystyczne. To, co potwierdza zabezpieczone źródło, liczy się w sprawdzeniu jako udowodnione; jeśli inne media temu zaprzeczają, jest to oznaczone."
+
+#: src/Admin/SourcesAdmin.php:589
+msgid "Reason"
+msgstr "Powód"
+
+#: src/Admin/SourcesAdmin.php:589
+msgid "e.g. state police, official press releases"
+msgstr "np. policja krajowa, oficjalne komunikaty prasowe"
+
+#: src/Admin/SourcesAdmin.php:591
+msgid "Only administrators can change the classification."
+msgstr "Klasyfikację mogą zmieniać tylko administratorzy."
+
+#: src/Admin/SourcesAdmin.php:595
+msgid "Changes"
+msgstr "Zmiany"
+
+#: src/Admin/SourcesAdmin.php:648
+msgid "Not fetched yet."
+msgstr "Jeszcze nie pobrano."
+
+#. translators: 1: time, 2: items in feed, 3: new items
+#: src/Admin/SourcesAdmin.php:655
+#, php-format
+msgid "Last fetch %1$s: %2$d items, %3$d of them new."
+msgstr "Ostatnie pobranie %1$s: %2$d pozycji, w tym %3$d nowych."
+
+#: src/Admin/SourcesAdmin.php:660
+msgid "Error:"
+msgstr "Błąd:"
+
+#: src/Admin/SourcesAdmin.php:701
+msgid "\"Secured\" needs a reason. The classification was not changed."
+msgstr "„Zabezpieczone” wymaga uzasadnienia. Klasyfikacji nie zmieniono."
+
+#: src/Admin/SourcesAdmin.php:723
+msgid "Feed"
+msgstr "Kanał"
+
+#: src/Admin/SourcesAdmin.php:724
+msgid "Last fetch"
+msgstr "Ostatnie pobranie"
+
+#: src/Admin/SourcesAdmin.php:725
+msgid "Stored reports"
+msgstr "Zapisane doniesienia"
+
+#: src/Admin/SourcesAdmin.php:727
+msgid "Details"
+msgstr "Szczegóły"
+
+#: src/Admin/SourcesAdmin.php:747 src/Admin/SourcesAdmin.php:755
+msgid "inactive"
+msgstr "nieaktywne"
+
+#. translators: %d: new items
+#: src/Admin/SourcesAdmin.php:767
+#, php-format
+msgid "%d new"
+msgstr "%d nowych"
+
+#: src/Admin/SourcesAdmin.php:786 src/Publish/Renderer.php:476 src/Publish/Renderer.php:479
+msgid "unknown"
+msgstr "nieznane"
+
+#: src/Admin/SourcesAdmin.php:789 src/Publish/Renderer.php:339 src/Publish/Renderer.php:439
+msgid "secured"
+msgstr "zabezpieczone"
+
+#: src/Admin/SourcesAdmin.php:815 src/Admin/WebSourcesAdmin.php:114
+msgid "Addresses"
+msgstr "Adresy"
+
+#: src/Admin/SourcesAdmin.php:816
+msgid "OPML file"
+msgstr "Plik OPML"
+
+#: src/Admin/SourcesAdmin.php:819
+msgid "Load article text from linked pages"
+msgstr "Załaduj tekst artykułu z linkowanych stron"
+
+#: src/Admin/SourcesAdmin.php:810 src/Admin/SourcesAdmin.php:820
+msgid "Import"
+msgstr "Importuj"
+
+#. translators: 1: added, 2: skipped
+#: src/Admin/SourcesAdmin.php:986
+#, php-format
+msgid "%1$d sources created, %2$d already existed."
+msgstr "Utworzono źródeł: %1$d, już istniało: %2$d."
+
+#. translators: %s: hosts
+#: src/Admin/SourcesAdmin.php:996
+#, php-format
+msgid "No feed found at: %s."
+msgstr "Nie znaleziono kanału pod adresem: %s."
+
+#: src/AI/Anthropic.php:36 src/AI/OpenAI.php:30 src/AI/OpenHands.php:43
+msgid "API key"
+msgstr "Klucz API"
+
+#: src/AI/Anthropic.php:37 src/AI/Ollama.php:32 src/AI/OpenAI.php:31
+msgid "Model"
+msgstr "Model"
+
+#: src/AI/Anthropic.php:38
+msgid "Effort (low, medium, high)"
+msgstr "Wysiłek (niski, średni, wysoki)"
+
+#: src/AI/Anthropic.php:112
+msgid "Claude: empty answer."
+msgstr "Claude: pusta odpowiedź."
+
+#. translators: %s: refusal category
+#: src/AI/Anthropic.php:117
+#, php-format
+msgid "Claude declined: %s"
+msgstr "Claude odmówił: %s"
+
+#: src/AI/Anthropic.php:120
+msgid "Claude: answer cut off (max_tokens)."
+msgstr "Claude: odpowiedź została ucięta (max_tokens)."
+
+#: src/AI/Anthropic.php:127
+msgid "Claude: no text block in the answer."
+msgstr "Claude: brak bloku tekstowego w odpowiedzi."
+
+#. translators: %s: model name
+#: src/AI/Anthropic.php:135
+#, php-format
+msgid "Key valid, model %s available."
+msgstr "Klucz prawidłowy, model %s dostępny."
+
+#: src/AI/Http.php:86
+msgid "The answer contains no valid JSON."
+msgstr "Odpowiedź nie zawiera prawidłowego JSON-a."
+
+#: src/AI/Ollama.php:25
+msgid "Ollama (local)"
+msgstr "Ollama (lokalna)"
+
+#: src/AI/Ollama.php:31 src/AI/OpenHands.php:42
+msgid "Server URL"
+msgstr "Adres serwera"
+
+#: src/AI/Ollama.php:81
+msgid "Ollama: empty answer."
+msgstr "Ollama: pusta odpowiedź."
+
+#. translators: %s: model name
+#: src/AI/Ollama.php:93
+#, php-format
+msgid "Ollama is reachable, but model %s is not loaded."
+msgstr "Ollama jest dostępna, ale model %s nie jest załadowany."
+
+#. translators: %s: model name
+#: src/AI/Ollama.php:96
+#, php-format
+msgid "Ollama is reachable, model %s is loaded."
+msgstr "Ollama jest dostępna, model %s jest załadowany."
+
+#: src/AI/OpenAICompatible.php:25
+msgid "OpenAI-compatible"
+msgstr "Zgodny z OpenAI"
+
+#: src/AI/OpenAICompatible.php:31
+msgid "Base URL (ends with /v1)"
+msgstr "Adres bazowy (kończy się na /v1)"
+
+#: src/AI/OpenAICompatible.php:32
+msgid "API key (if needed)"
+msgstr "Klucz API (jeśli potrzebny)"
+
+#: src/AI/OpenAICompatible.php:99
+msgid "Empty answer."
+msgstr "Pusta odpowiedź."
+
+#. translators: %s: refusal message
+#: src/AI/OpenAICompatible.php:103
+#, php-format
+msgid "Declined: %s"
+msgstr "Odmówiono: %s"
+
+#. translators: %d: number of models
+#: src/AI/OpenAICompatible.php:112
+#, php-format
+msgid "Connected, %d models available."
+msgstr "Połączono, dostępnych modeli: %d."
+
+#: src/AI/OpenHands.php:44
+msgid "Model as provider/model (empty = account default)"
+msgstr "Model w formacie dostawca/model (puste = domyślny dla konta)"
+
+#: src/AI/OpenHands.php:84
+msgid "OpenHands: the sandbox was created without an ID."
+msgstr "OpenHands: piaskownica została utworzona bez identyfikatora."
+
+#. translators: %s: error detail
+#: src/AI/OpenHands.php:135
+#, php-format
+msgid "OpenHands: start failed. %s"
+msgstr "OpenHands: uruchomienie nie powiodło się. %s"
+
+#: src/AI/OpenHands.php:138
+msgid "OpenHands: the anchor conversation does not start."
+msgstr "OpenHands: rozmowa kotwicząca się nie uruchamia."
+
+#: src/AI/OpenHands.php:179
+msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
+msgstr "OpenHands nie jest jeszcze zainicjowany (brak piaskownicy i rozmowy kotwiczącej)."
+
+#: src/AI/OpenHands.php:186
+msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
+msgstr "OpenHands: rozmowa kotwicząca już nie istnieje. Zainicjuj ponownie."
+
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:194
+#, php-format
+msgid "OpenHands: sandbox is in state %s. Please initialize again."
+msgstr "OpenHands: piaskownica jest w stanie %s. Zainicjuj ponownie."
+
+#: src/AI/OpenHands.php:202
+msgid "OpenHands: the sandbox does not become ready."
+msgstr "OpenHands: piaskownica nie staje się gotowa."
+
+#: src/AI/OpenHands.php:232
+msgid "OpenHands: the anchor conversation is gone. Please initialize again."
+msgstr "OpenHands: rozmowa kotwicząca zniknęła. Zainicjuj ponownie."
+
+#. translators: %d: HTTP status
+#: src/AI/OpenHands.php:236
+#, php-format
+msgid "OpenHands: sending failed (HTTP %d)."
+msgstr "OpenHands: wysyłanie nie powiodło się (HTTP %d)."
+
+#: src/AI/OpenHands.php:248
+msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
+msgstr "OpenHands: przebieg zakończył się błędem (ConversationErrorEvent)."
+
+#: src/AI/OpenHands.php:251
+msgid "OpenHands: no answer within the time limit."
+msgstr "OpenHands: brak odpowiedzi w limicie czasu."
+
+#: src/AI/OpenHands.php:356
+msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
+msgstr "Klucz prawidłowy. Brakuje jeszcze piaskownicy i rozmowy kotwiczącej: kliknij „Zainicjuj”."
+
+#: src/AI/OpenHands.php:360
+msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
+msgstr "Klucz prawidłowy, ale rozmowa kotwicząca już nie istnieje. Zainicjuj ponownie."
+
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:361
+#, php-format
+msgid "Key valid, anchor conversation exists, sandbox %s."
+msgstr "Klucz prawidłowy, rozmowa kotwicząca istnieje, piaskownica %s."
+
+#: src/Breaking/Banner.php:111 src/Publish/Renderer.php:174
+msgid "Check in progress"
+msgstr "Sprawdzanie w toku"
+
+#: src/Admin/SettingsPage.php:274 src/Breaking/Banner.php:123 src/Publish/Categories.php:366
+msgid "Breaking news"
+msgstr "Pilne wiadomości"
+
+#: src/Breaking/Detector.php:45
+msgid "Marked"
+msgstr "Oznaczone"
+
+#: src/Breaking/Detector.php:46
+msgid "Severity"
+msgstr "Waga"
+
+#: src/Breaking/Detector.php:47
+msgid "Top office"
+msgstr "Najwyższy urząd"
+
+#: src/Breaking/Detector.php:48
+msgid "Regional relevance"
+msgstr "Znaczenie regionalne"
+
+#: src/Check/CheckStage.php:43
+msgid "Check from this many outlets (secured sources are always checked)"
+msgstr "Sprawdzaj od tylu mediów (zabezpieczone źródła są zawsze sprawdzane)"
+
+#: src/Check/CheckStage.php:44
+msgid "At most this many checks per run"
+msgstr "Najwyżej tyle sprawdzeń na przebieg"
+
+#: src/Check/CheckStage.php:45
+msgid "At most this many checks in 24 hours"
+msgstr "Najwyżej tyle sprawdzeń w ciągu 24 godzin"
+
+#: src/Check/CheckStage.php:240
+msgid "Event not found."
+msgstr "Nie znaleziono wydarzenia."
+
+#: src/Check/Rating.php:29
+msgid "Confirmed by several outlets"
+msgstr "Potwierdzone przez kilka mediów"
+
+#: src/Check/Rating.php:30
+msgid "Officially confirmed"
+msgstr "Potwierdzone oficjalnie"
+
+#: src/Check/Rating.php:31
+msgid "Single source"
+msgstr "Jedno źródło"
+
+#: src/Check/Rating.php:32
+msgid "Contradictory"
+msgstr "Sprzeczne"
+
+#: src/Check/Rating.php:33
+msgid "Not verifiable"
+msgstr "Nie do zweryfikowania"
+
+#: src/Check/Rating.php:34
+msgid "Held"
+msgstr "Wstrzymane"
+
+#: src/Display/EventList.php:203
+msgid "No checked events match."
+msgstr "Brak pasujących sprawdzonych wydarzeń."
+
+#: src/Display/EventList.php:211
+msgid "Claims backed"
+msgstr "Poparte twierdzenia"
+
+#: src/Admin/WebSourcesAdmin.php:168 src/Display/EventList.php:211
+msgid "Time"
+msgstr "Czas"
+
+#: src/Display/EventList.php:228 src/Publish/Renderer.php:57
+msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Automatyczne sprawdzenie spójności i dowodów w wymienionych źródłach, a nie niezależne ustalenie prawdy."
+
+#: src/Admin/SettingsPage.php:631 src/Display/EventList.php:260
+msgid "Section"
+msgstr "Dział"
+
+#: src/Display/EventList.php:266 src/Publish/Categories.php:200 src/Publish/Renderer.php:421
+msgid "Country"
+msgstr "Kraj"
+
+#: src/Display/EventList.php:268
+msgid "Filter events"
+msgstr "Filtruj wydarzenia"
+
+#: src/Display/EventList.php:271
+msgid "All"
+msgstr "Wszystkie"
+
+#: src/Display/EventList.php:277
+msgid "Filter"
+msgstr "Filtruj"
+
+#: src/Display/EventsWidget.php:23 src/Display/EventsWidget.php:38 src/Display/EventsWidget.php:59
+msgid "Checked events"
+msgstr "Sprawdzone wydarzenia"
+
+#: src/Display/EventsWidget.php:25
+msgid "Latest events with rating, claims and outlets."
+msgstr "Najnowsze wydarzenia z oceną, twierdzeniami i mediami."
+
+#: src/Display/EventsWidget.php:65
+msgid "Title"
+msgstr "Tytuł"
+
+#: src/Display/EventsWidget.php:72
+msgid "Number of events"
+msgstr "Liczba wydarzeń"
+
+#: src/Display/EventsWidget.php:81
+msgid "Let visitors filter by section, rating and country"
+msgstr "Pozwól odwiedzającym filtrować według działu, oceny i kraju"
+
+#: src/Publish/Categories.php:39
+msgid "Other"
+msgstr "Inne"
+
+#: src/Publish/Categories.php:49
+msgid "Politics"
+msgstr "Polityka"
+
+#: src/Publish/Categories.php:50
+msgid "Business"
+msgstr "Gospodarka"
+
+#: src/Publish/Categories.php:51
+msgid "Local & crime"
+msgstr "Lokalne i kryminalne"
+
+#: src/Publish/Categories.php:52
+msgid "World"
+msgstr "Świat"
+
+#: src/Publish/Categories.php:53
+msgid "Science"
+msgstr "Nauka"
+
+#: src/Publish/Categories.php:54
+msgid "Culture"
+msgstr "Kultura"
+
+#: src/Publish/Categories.php:55
+msgid "Sports"
+msgstr "Sport"
+
+#: src/Publish/Categories.php:56
+msgid "Regional"
+msgstr "Regionalne"
+
+#: src/Publish/Categories.php:184
+msgid "Ratings"
+msgstr "Oceny"
+
+#: src/Publish/Categories.php:199
+msgid "Countries"
+msgstr "Kraje"
+
+#: src/Publish/Categories.php:217
+msgid "News"
+msgstr "Wiadomości"
+
+#: src/Publish/Publisher.php:37
+msgid "publish only after the AI check"
+msgstr "publikuj dopiero po sprawdzeniu przez AI"
+
+#: src/Publish/Publisher.php:38
+msgid "publish at once, the check is added later"
+msgstr "publikuj od razu, sprawdzenie zostanie dodane później"
+
+#: src/Publish/Publisher.php:39
+msgid "create as draft, editors publish"
+msgstr "utwórz jako szkic, redaktorzy publikują"
+
+#. translators: 1: Verletzte/Tote, 2: values per medium
+#: src/Publish/Publisher.php:215
+#, php-format
+msgid "The outlets give different numbers (%1$s): %2$s."
+msgstr "Media podają różne liczby (%1$s): %2$s."
+
+#. translators: 1: quote, 2: quote
+#: src/Publish/Publisher.php:218
+#, php-format
+msgid "Different account: \"%1$s\" versus \"%2$s\""
+msgstr "Inna relacja: „%1$s” kontra „%2$s”"
+
+#: src/Publish/Renderer.php:41
+msgid "Continued from:"
+msgstr "Ciąg dalszy:"
+
+#: src/Publish/Renderer.php:94
+msgid "Check held: the evidence could not be found verbatim in the sources."
+msgstr "Sprawdzenie wstrzymane: nie znaleziono dowodów dosłownie w źródłach."
+
+#: src/Publish/Renderer.php:97
+msgid "Check in progress."
+msgstr "Sprawdzanie w toku."
+
+#. translators: %s: rating
+#: src/Publish/Renderer.php:100
+#, php-format
+msgid "Rating: %s"
+msgstr "Ocena: %s"
+
+#. translators: %d: number of independent texts
+#: src/Publish/Renderer.php:116
+#, php-format
+msgid "%d independent texts"
+msgstr "%d niezależnych tekstów"
+
+#: src/Publish/Renderer.php:131
+msgid "all sources belong to one owner"
+msgstr "wszystkie źródła należą do jednego właściciela"
+
+#: src/Publish/Renderer.php:263
+msgid "Overall rating"
+msgstr "Ocena ogólna"
+
+#: src/Publish/Renderer.php:275
+msgid "Claims"
+msgstr "Twierdzenia"
+
+#: src/Publish/Renderer.php:281
+msgid "Outlets / independent texts"
+msgstr "Media / niezależne teksty"
+
+#: src/Publish/Renderer.php:282
+msgid "Secured sources · countries"
+msgstr "Zabezpieczone źródła · kraje"
+
+#: src/Publish/Renderer.php:300
+msgid "Reported differently"
+msgstr "Przedstawione inaczej"
+
+#: src/Publish/Renderer.php:328
+msgid "does not mention it"
+msgstr "nie wspomina o tym"
+
+#: src/Publish/Renderer.php:330 src/Publish/Renderer.php:337
+msgid "Evidence matrix"
+msgstr "Macierz dowodów"
+
+#: src/Publish/Renderer.php:331
+msgid "Which source supports or contradicts which claim."
+msgstr "Które źródło popiera lub podważa które twierdzenie."
+
+#: src/Publish/Renderer.php:337
+msgid "Claim"
+msgstr "Twierdzenie"
+
+#. translators: %d: number of further sources
+#: src/Publish/Renderer.php:343
+#, php-format
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] "+%d więcej"
+msgstr[1] "+%d więcej"
+msgstr[2] "+%d więcej"
+
+#: src/Admin/WebSourcesAdmin.php:168 src/Publish/Renderer.php:396
+msgid "Article"
+msgstr "Artykuł"
+
+#. translators: 1: claim number, 2: number of quotes
+#: src/Publish/Renderer.php:401
+#, php-format
+msgid "Evidence for claim %1$d (%2$d)"
+msgstr "Dowody dla twierdzenia %1$d (%2$d)"
+
+#: src/Publish/Renderer.php:416
+msgid "Coverage"
+msgstr "Zasięg"
+
+#: src/Publish/Renderer.php:417
+msgid "Sources are described by verifiable attributes, not by political leaning."
+msgstr "Źródła opisujemy za pomocą weryfikowalnych cech, a nie orientacji politycznej."
+
+#: src/Publish/Renderer.php:428
+msgid "Who reports"
+msgstr "Kto informuje"
+
+#: src/Publish/Renderer.php:429
+msgid "Outlet"
+msgstr "Medium"
+
+#: src/Publish/Renderer.php:429
+msgid "Owner"
+msgstr "Właściciel"
+
+#: src/Publish/Renderer.php:429
+msgid "First report"
+msgstr "Pierwsze doniesienie"
+
+#. translators: %d: number of further articles
+#: src/Publish/Renderer.php:444
+#, php-format
+msgid "+%d article"
+msgid_plural "+%d articles"
+msgstr[0] "+%d artykuł"
+msgstr[1] "+%d artykuły"
+msgstr[2] "+%d artykułów"
+
+#. translators: 1: outlets, 2: owner
+#: src/Publish/Renderer.php:458
+#, php-format
+msgid "%1$s belong to the same owner (%2$s)."
+msgstr "%1$s należą do tego samego właściciela (%2$s)."
+
+#: src/Run/Triggers.php:126
+msgid "Run finished."
+msgstr "Przebieg zakończony."
+
+#: src/Run/Triggers.php:128
+msgid "Another run is still active."
+msgstr "Inny przebieg jest nadal aktywny."
+
+#: src/Admin/Branding.php:47 src/Sources/SourcePostType.php:28 src/Sources/SourcePostType.php:32
+msgid "Sources"
+msgstr "Źródła"
+
+#: src/Sources/SourcePostType.php:29
+msgid "Source"
+msgstr "Źródło"
+
+#: src/Sources/SourcePostType.php:30
+msgid "New source"
+msgstr "Nowe źródło"
+
+#: src/Sources/SourcePostType.php:31
+msgid "Edit source"
+msgstr "Edytuj źródło"
+
+#: src/Sources/SourcePostType.php:33
+msgid "Search sources"
+msgstr "Szukaj źródeł"
+
+#: src/Sources/SourcePostType.php:34
+msgid "No sources found."
+msgstr "Nie znaleziono źródeł."
+
+#: src/Sources/SourcePostType.php:113
+msgid "normal"
+msgstr "zwykłe"
+
+#: src/Sources/SourcePostType.php:114
+msgid "secured (official or primary source)"
+msgstr "zabezpieczone (źródło oficjalne lub pierwotne)"
+
+#: src/Sources/SourcePostType.php:126
+msgid "commercial"
+msgstr "komercyjne"
+
+#: src/Sources/SourcePostType.php:127
+msgid "public service (licence fee)"
+msgstr "publiczne (abonament)"
+
+#: src/Sources/SourcePostType.php:128
+msgid "state-run"
+msgstr "państwowe"
+
+#: src/Sources/SourcePostType.php:129
+msgid "non-profit/foundation"
+msgstr "non-profit/fundacja"
+
+#: src/Sources/SourcePostType.php:130
+msgid "members/subscriptions/donations"
+msgstr "członkowie/subskrypcje/darowizny"
+
+#: src/Sources/SourcePostType.php:131
+msgid "party or association"
+msgstr "partia lub stowarzyszenie"
+
+#: src/Sources/SourcePostType.php:143
+msgid "news agency"
+msgstr "agencja prasowa"
+
+#: src/Sources/SourcePostType.php:144
+msgid "broadcaster"
+msgstr "nadawca"
+
+#: src/Sources/SourcePostType.php:145
+msgid "daily/weekly newspaper"
+msgstr "dziennik/tygodnik"
+
+#: src/Sources/SourcePostType.php:146
+msgid "tabloid"
+msgstr "tabloid"
+
+#: src/Sources/SourcePostType.php:147
+msgid "regional outlet"
+msgstr "medium regionalne"
+
+#: src/Sources/SourcePostType.php:148
+msgid "online-only outlet"
+msgstr "medium wyłącznie internetowe"
+
+#: src/Sources/SourcePostType.php:149
+msgid "trade publication"
+msgstr "pismo branżowe"
+
+#: src/Sources/SourcePostType.php:150
+msgid "authority/institution"
+msgstr "urząd/instytucja"
+
+#: src/Sources/SourcePostType.php:151
+msgid "blog/newsletter"
+msgstr "blog/newsletter"
+
+#: src/Sources/SourcePostType.php:163
+msgid "member of a press council"
+msgstr "członek rady prasowej"
+
+#: src/Sources/SourcePostType.php:164
+msgid "no press council"
+msgstr "brak rady prasowej"
+
+#: src/Admin/SettingsPage.php:78
+msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
+msgstr "Dodaj do wpisów o wydarzeniach znaczniki fact-checkingu (schema.org ClaimReview)"
+
+#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:456 src/Sources/Folders.php:30
+msgid "Folders"
+msgstr "Foldery"
+
+#: src/Admin/SourcesAdmin.php:818 src/Admin/SourcesAdmin.php:836 src/Sources/Folders.php:31
+msgid "Folder"
+msgstr "Folder"
+
+#: src/Admin/SourcesAdmin.php:89 src/Admin/SourcesAdmin.php:842 src/Sources/Folders.php:33
+msgid "All folders"
+msgstr "Wszystkie foldery"
+
+#: src/Sources/Folders.php:34
+msgid "Edit folder"
+msgstr "Edytuj folder"
+
+#: src/Sources/Folders.php:35
+msgid "Add new folder"
+msgstr "Dodaj nowy folder"
+
+#: src/Sources/Folders.php:36
+msgid "Search folders"
+msgstr "Szukaj folderów"
+
+#: src/Sources/Folders.php:37
+msgid "No folders found."
+msgstr "Nie znaleziono folderów."
+
+#: src/Admin/SourcesAdmin.php:62
+msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched."
+msgstr "Jedna reguła na wiersz: „keyword: tekst”, „section: nazwa”, „language: de” lub „age: 7d” (h, d, w). Minus na początku wyklucza: „-keyword: horoskop”. Kilka reguł włączających tego samego rodzaju to alternatywy, różne rodzaje muszą pasować wszystkie; każda reguła wykluczająca odrzuca pozycję. Pozycje bez działu, języka lub daty nie są odrzucane przez reguły dotyczące tych cech. Wiersze zaczynające się od # to komentarze. Reguły działają przy pobieraniu kanałów."
+
+#: src/Admin/SourcesAdmin.php:319
+msgid "Activate"
+msgstr "Aktywuj"
+
+#: src/Admin/SourcesAdmin.php:320
+msgid "Deactivate"
+msgstr "Dezaktywuj"
+
+#: src/Admin/SourcesAdmin.php:321
+msgid "Load article text: on"
+msgstr "Ładowanie tekstu artykułu: włączone"
+
+#: src/Admin/SourcesAdmin.php:322
+msgid "Load article text: off"
+msgstr "Ładowanie tekstu artykułu: wyłączone"
+
+#: src/Admin/SourcesAdmin.php:323
+msgid "Fetch every 15 minutes"
+msgstr "Pobieraj co 15 minut"
+
+#: src/Admin/SourcesAdmin.php:325
+msgid "Fetch every hour"
+msgstr "Pobieraj co godzinę"
+
+#: src/Admin/SourcesAdmin.php:361 src/Admin/SourcesAdmin.php:373 src/Admin/SourcesAdmin.php:517
+msgid "Filter rules"
+msgstr "Reguły filtrowania"
+
+#: src/Admin/SourcesAdmin.php:386
+msgid "– leave unchanged –"
+msgstr "– bez zmian –"
+
+#: src/Admin/SourcesAdmin.php:388 src/Admin/SourcesAdmin.php:772
+msgid "off"
+msgstr "wyłączone"
+
+#: src/Admin/SourcesAdmin.php:126 src/Admin/SourcesAdmin.php:391
+msgid "Active"
+msgstr "Aktywne"
+
+#: src/Admin/SourcesAdmin.php:392
+msgid "Load article text"
+msgstr "Ładuj tekst artykułu"
+
+#: src/Admin/SourcesAdmin.php:404
+msgid "Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are."
+msgstr "Wartości wybrane tutaj zostaną ustawione dla wszystkich źródeł w tym folderze i jego podfolderach po zapisaniu. Puste lub niezmienione pozostawia je bez zmian."
+
+#: src/Admin/SourcesAdmin.php:562
+#, php-format
+msgid "Article text: works (%1$d of %2$d pages)."
+msgstr "Tekst artykułu: działa (%1$d z %2$d stron)."
+
+#: src/Admin/SourcesAdmin.php:565
+#, php-format
+msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
+msgstr "Tekst artykułu: tylko częściowo (%1$d z %2$d stron)%3$s."
+
+#: src/Admin/SourcesAdmin.php:568
+#, php-format
+msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
+msgstr "Tekst artykułu: nie działa (%1$d z %2$d stron)%3$s. Używany jest tekst z kanału."
+
+#: src/Admin/SourcesAdmin.php:570
+msgid "Article text: not enough pages tried yet."
+msgstr "Tekst artykułu: wypróbowano jeszcze za mało stron."
+
+#: src/Admin/SourcesAdmin.php:726
+msgid "Article text"
+msgstr "Tekst artykułu"
+
+#: src/Admin/SourcesAdmin.php:818
+msgid "optional, e.g. Austria"
+msgstr "opcjonalnie, np. Austria"
+
+#: src/Admin/SourcesAdmin.php:818
+msgid "Folders from an OPML file are created automatically."
+msgstr "Foldery z pliku OPML są tworzone automatycznie."
+
+#: src/Admin/SourcesAdmin.php:442
+#, php-format
+msgid "%d source updated."
+msgid_plural "%d sources updated."
+msgstr[0] "Zaktualizowano %d źródło."
+msgstr[1] "Zaktualizowano %d źródła."
+msgstr[2] "Zaktualizowano %d źródeł."
+
+#: src/Fetch/FullText.php:104
+msgid "text loaded"
+msgstr "tekst załadowany"
+
+#: src/Fetch/FullText.php:105
+msgid "paywall"
+msgstr "paywall"
+
+#: src/Fetch/FullText.php:106
+msgid "consent or login page"
+msgstr "strona zgody lub logowania"
+
+#: src/Fetch/FullText.php:107
+msgid "page does not match the headline"
+msgstr "strona nie pasuje do nagłówka"
+
+#: src/Fetch/FullText.php:108
+msgid "no article text found"
+msgstr "nie znaleziono tekstu artykułu"
+
+#: src/Fetch/FullText.php:109
+msgid "redirect to another site"
+msgstr "przekierowanie na inną witrynę"
+
+#: src/Fetch/FullText.php:110
+msgid "canonical address on another site"
+msgstr "adres kanoniczny w innej witrynie"
+
+#: src/Fetch/FullText.php:111
+msgid "network error"
+msgstr "błąd sieci"
+
+#: src/Fetch/FullText.php:112
+msgid "server error"
+msgstr "błąd serwera"
+
+#: src/Fetch/FullText.php:113
+msgid "not a web page"
+msgstr "to nie jest strona internetowa"
+
+#: src/Check/Length.php:43
+msgid "short: summary only"
+msgstr "krótki: tylko streszczenie"
+
+#: src/Check/Length.php:45
+msgid "medium: summary and text of about %d words"
+msgstr "średni: streszczenie i tekst o długości około %d słów"
+
+#: src/Check/Length.php:47
+msgid "detailed: summary and text of about %d words"
+msgstr "szczegółowy: streszczenie i tekst o długości około %d słów"
+
+#: src/Admin/SettingsPage.php:541
+msgid "Length of posts"
+msgstr "Długość wpisów"
+
+#: src/Admin/SettingsPage.php:541
+msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
+msgstr "Liczba słów jest wskazówką dla AI, a nie sztywnym limitem. Dłuższe teksty wykorzystują wyłącznie stwierdzenia ze źródeł i oznaczają je jako [Q1], [Q2] …"
+
+#: src/Fetch/Tier.php:52
+msgid "full text"
+msgstr "pełny tekst"
+
+#: src/Fetch/Tier.php:53
+msgid "teaser only"
+msgstr "tylko zapowiedź"
+
+#: src/Fetch/Tier.php:54
+msgid "metadata only"
+msgstr "tylko metadane"
+
+#: src/Fetch/Tier.php:95
+msgid "Only a teaser was available from: %s."
+msgstr "Z tego źródła dostępna była tylko zapowiedź: %s."
+
+#: src/Fetch/Tier.php:99
+msgid "Only metadata (headline, date) was available from: %s."
+msgstr "Z tego źródła dostępne były tylko metadane (nagłówek, data): %s."
+
+#: src/Publish/Renderer.php:314
+msgid "Basis of the check:"
+msgstr "Podstawa sprawdzenia:"
+
+#: src/Publish/Renderer.php:314
+msgid "These outlets could only be compared on that basis; no paywall was bypassed."
+msgstr "Te media można było porównać tylko na tej podstawie; żaden paywall nie został obejdzony."
+
+#: src/Fetch/FullText.php:114
+msgid "blocked by robots.txt"
+msgstr "zablokowane przez robots.txt"
+
+#: src/Fetch/FullText.php:115
+msgid "text and data mining reserved"
+msgstr "zastrzeżone eksplorowanie tekstu i danych"
+
+#: src/Admin/SourcesAdmin.php:541
+msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
+msgstr "Najnowsze artykuły: %1$d pełny tekst, %2$d tylko zapowiedź, %3$d tylko metadane."
+
+#: src/Publish/Images.php:46
+msgid "image of a source, otherwise an AI illustration"
+msgstr "obraz ze źródła, w przeciwnym razie ilustracja AI"
+
+#: src/Publish/Images.php:47
+msgid "image of a source only"
+msgstr "tylko obraz ze źródła"
+
+#: src/Publish/Images.php:48
+msgid "no featured images"
+msgstr "bez obrazów wyróżniających"
+
+#: src/Publish/Images.php:136
+msgid "AI-generated illustration:"
+msgstr "Ilustracja wygenerowana przez AI:"
+
+#: src/Publish/Images.php:147
+msgid "AI-generated illustration, not a photo of the event."
+msgstr "Ilustracja wygenerowana przez AI, nie zdjęcie wydarzenia."
+
+#: src/Publish/Images.php:151
+msgid "Image: %s (source image, copyright with the owner)"
+msgstr "Obraz: %s (obraz ze źródła, prawa autorskie należą do właściciela)"
+
+#: src/Admin/SettingsPage.php:60
+msgid "At most this many AI images per day as featured image (0 = none)"
+msgstr "Najwyżej tyle obrazów AI dziennie jako obraz wyróżniający (0 = brak)"
+
+#: src/Admin/SettingsPage.php:61
+msgid "Default featured image (media ID, 0 = none)"
+msgstr "Domyślny obraz wyróżniający (ID multimediów, 0 = brak)"
+
+#: src/Admin/SettingsPage.php:691
+msgid "Featured image"
+msgstr "Obraz wyróżniający"
+
+#: src/Admin/SettingsPage.php:691
+msgid "Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an OpenAI key (AI settings), are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
+msgstr "Obrazy ze źródeł są pokazywane z podaniem autora; prawa autorskie pozostają przy właścicielu, w razie potrzeby wyłącz je przy źródle. Ilustracje AI wymagają klucza OpenAI (ustawienia AI), są oznaczone jako wygenerowane przez AI w tekście alternatywnym i podpisie i nigdy nie przedstawiają prawdziwych osób ani wydarzeń. Obraz wyróżniający ustawiony przez Ciebie nigdy nie jest zastępowany."
+
+#: src/Admin/SourcesAdmin.php:516
+msgid "Do not use images of this source as featured image"
+msgstr "Nie używaj obrazów z tego źródła jako obrazu wyróżniającego"
+
+#: src/AI/Anthropic.php:39
+msgid "Workspace ID (optional, only for keys tied to a workspace)"
+msgstr "ID obszaru roboczego (opcjonalnie, tylko dla kluczy powiązanych z obszarem roboczym)"
+
+#: src/Admin/SettingsPage.php:531
+msgid "Language of posts"
+msgstr "Język wpisów"
+
+#. translators: %s: language of the WordPress site
+#: src/Admin/SettingsPage.php:535
+msgid "Language of this site (%s)"
+msgstr "Język tej witryny (%s)"
+
+#: src/Admin/SettingsPage.php:728
+msgid "Event began at most this many hours ago"
+msgstr "Wydarzenie rozpoczęło się najwyżej tyle godzin temu"
+
+#: src/Admin/SettingsPage.php:729
+msgid "Show as breaking news for this many hours"
+msgstr "Pokazuj jako pilną wiadomość przez tyle godzin"
+
+#: src/Publish/Images.php:45
+msgid "AI illustration first, otherwise the image of a source"
+msgstr "Najpierw ilustracja AI, w przeciwnym razie obraz ze źródła"
+
+#: src/Publish/Images.php:323
+msgid "The image service returned no usable image."
+msgstr "Usługa obrazów nie zwróciła użytecznego obrazu."
+
+#: src/Admin/SettingsPage.php:686
+msgid "AI images: not possible, no OpenAI key in the AI settings."
+msgstr "Obrazy AI: niemożliwe, brak klucza OpenAI w ustawieniach AI."
+
+#: src/Admin/SettingsPage.php:686
+msgid "AI images: daily limit reached or set to 0."
+msgstr "Obrazy AI: osiągnięto dzienny limit lub ustawiono 0."
+
+#: src/Admin/SettingsPage.php:685
+msgid "AI images: ready, %d left today."
+msgstr "Obrazy AI: gotowe, dziś pozostało %d."
+
+#: src/Admin/SettingsPage.php:689
+msgid "Last error (%1$s): %2$s"
+msgstr "Ostatni błąd (%1$s): %2$s"
+
+#: src/Admin/Branding.php:61
+msgid "Factchecker"
+msgstr "Factchecker"
+
+#: src/Admin/SettingsPage.php:268
+msgid "Run"
+msgstr "Uruchom"
+
+#: src/Admin/SettingsPage.php:269
+msgid "Grouping & check"
+msgstr "Grupowanie i sprawdzanie"
+
+#: src/Admin/SettingsPage.php:272
+msgid "Images"
+msgstr "Obrazy"
+
+#: src/Admin/SettingsPage.php:273
+msgid "Filters"
+msgstr "Filtry"
+
+#: src/Admin/SettingsPage.php:293
+msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
+msgstr "Jak często startuje przebieg: pobieranie kanałów, grupowanie, sprawdzanie i publikowanie. Zalecane: 15."
+
+#: src/Admin/SettingsPage.php:293 src/Admin/SettingsPage.php:777
+msgid "minutes"
+msgstr "minut"
+
+#: src/Admin/SettingsPage.php:294
+msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
+msgstr "Ogranicza obciążenie jednego przebiegu. Kanały, do których nie dotarto, są pobierane w następnym przebiegu."
+
+#: src/Admin/SettingsPage.php:294
+msgid "feeds"
+msgstr "kanałów"
+
+#: src/Admin/SettingsPage.php:295
+msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
+msgstr "Tylko dla źródeł z opcją „Ładuj tekst artykułu”. 0 wyłącza ładowanie stron artykułów."
+
+#: src/Admin/SettingsPage.php:295
+msgid "pages"
+msgstr "stron"
+
+#: src/Admin/SettingsPage.php:296
+msgid "Reports that did not become a post are removed after this time. Posts stay."
+msgstr "Doniesienia, z których nie powstał wpis, są usuwane po tym czasie. Wpisy pozostają."
+
+#: src/Admin/SettingsPage.php:296
+msgid "days"
+msgstr "dni"
+
+#: src/Admin/SettingsPage.php:297
+msgid "Reports further apart than this are not put into one event."
+msgstr "Doniesienia oddalone od siebie bardziej niż ten czas nie są łączone w jedno wydarzenie."
+
+#: src/Admin/SettingsPage.php:297 src/Admin/SettingsPage.php:777
+msgid "hours"
+msgstr "godzin"
+
+#: src/Admin/SettingsPage.php:298
+msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
+msgstr "Ogranicza wywołania AI do grupowania w jednym przebiegu. 0 nigdy nie pyta AI."
+
+#: src/Admin/SettingsPage.php:298
+msgid "cases"
+msgstr "przypadków"
+
+#: src/Admin/SettingsPage.php:299
+msgid "Events with fewer outlets wait for more reports before the AI checks them."
+msgstr "Wydarzenia z mniejszą liczbą mediów czekają na kolejne doniesienia, zanim AI je sprawdzi."
+
+#: src/Admin/SettingsPage.php:299 src/Admin/SettingsPage.php:307
+msgid "outlets"
+msgstr "mediów"
+
+#: src/Admin/SettingsPage.php:300
+msgid "Protects your AI budget and keeps a run short."
+msgstr "Chroni budżet na AI i skraca przebieg."
+
+#: src/Admin/SettingsPage.php:300 src/Admin/SettingsPage.php:301
+msgid "checks"
+msgstr "sprawdzeń"
+
+#: src/Admin/SettingsPage.php:301
+msgid "Hard limit per 24 hours, whatever the other settings say."
+msgstr "Twardy limit na 24 godziny, niezależnie od pozostałych ustawień."
+
+#: src/Admin/SettingsPage.php:302
+msgid "0 = no AI images. Every image uses credit of your OpenAI account."
+msgstr "0 = brak obrazów AI. Każdy obraz zużywa środki z konta OpenAI."
+
+#: src/Admin/SettingsPage.php:302
+msgid "images"
+msgstr "obrazów"
+
+#: src/Admin/SettingsPage.php:303
+msgid "Used when neither the sources nor the AI supply an image."
+msgstr "Używany, gdy ani źródła, ani AI nie dostarczą obrazu."
+
+#: src/Admin/SettingsPage.php:304
+msgid "Including the parent category: 3 means parent category, section and sub-section."
+msgstr "Wraz z kategorią nadrzędną: 3 oznacza kategorię nadrzędną, dział i poddział."
+
+#: src/Admin/SettingsPage.php:304
+msgid "levels"
+msgstr "poziomów"
+
+#: src/Admin/SettingsPage.php:307
+msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
+msgstr "Wydarzenia z mniejszą liczbą mediów czekają, aż więcej z nich zacznie o nich informować; wydarzenia oficjalnie potwierdzone są zawsze publikowane."
+
+#: src/Admin/SettingsPage.php:308
+msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
+msgstr "Bez systemowego crona to utrzymuje działanie wtyczki. Przy zewnętrznym cronie można to wyłączyć."
+
+#: src/Admin/SettingsPage.php:310
+msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
+msgstr "Doniesienia, które nie są ani wyraźnie takie same, ani wyraźnie różne, rozstrzyga AI. Bez niej pozostają rozdzielone."
+
+#: src/Admin/SettingsPage.php:311
+msgid "Helps search engines show the rating. Does not change what visitors see."
+msgstr "Pomaga wyszukiwarkom pokazać ocenę. Nie zmienia tego, co widzą odwiedzający."
+
+#: src/Admin/SettingsPage.php:363
+msgid "No setting matches your search."
+msgstr "Żadne ustawienie nie pasuje do wyszukiwania."
+
+#: src/Admin/SettingsPage.php:364 src/Admin/SettingsPage.php:812
+msgid "You have unsaved changes."
+msgstr "Masz niezapisane zmiany."
+
+#: src/Admin/SettingsPage.php:365
+msgid "Copied"
+msgstr "Skopiowano"
+
+#: src/Admin/SettingsPage.php:366
+msgid "Choose default image"
+msgstr "Wybierz domyślny obraz"
+
+#: src/Admin/SettingsPage.php:367
+msgid "Use this image"
+msgstr "Użyj tego obrazu"
+
+#: src/Admin/SettingsPage.php:368 src/Admin/SettingsPage.php:697
+msgid "Remove"
+msgstr "Usuń"
+
+#: src/Admin/SettingsPage.php:369
+msgid "Move up"
+msgstr "Przesuń w górę"
+
+#: src/Admin/SettingsPage.php:370
+msgid "Move down"
+msgstr "Przesuń w dół"
+
+#: src/Admin/SettingsPage.php:371
+msgid "Make a sub-section"
+msgstr "Utwórz poddział"
+
+#: src/Admin/SettingsPage.php:372
+msgid "Move out of the sub-section"
+msgstr "Wyprowadź z poddziału"
+
+#: src/Admin/SettingsPage.php:373
+msgid "Add section"
+msgstr "Dodaj dział"
+
+#: src/Admin/SettingsPage.php:374
+msgid "Section name"
+msgstr "Nazwa działu"
+
+#: src/Admin/SettingsPage.php:375
+msgid "Drag to reorder"
+msgstr "Przeciągnij, aby zmienić kolejność"
+
+#: src/Admin/SettingsPage.php:422
+msgid "Default: %1$d (allowed: %2$d to %3$d)."
+msgstr "Domyślnie: %1$d (dozwolone: od %2$d do %3$d)."
+
+#: src/Admin/SettingsPage.php:445
+msgid "Advanced settings"
+msgstr "Ustawienia zaawansowane"
+
+#: src/Admin/SettingsPage.php:445
+msgid "Reset these fields to their defaults"
+msgstr "Przywróć wartości domyślne tych pól"
+
+#: src/Admin/SettingsPage.php:496
+msgid "Copy"
+msgstr "Kopiuj"
+
+#: src/Admin/SettingsPage.php:555
+msgid "Different length per language"
+msgstr "Różna długość dla każdego języka"
+
+#: src/Admin/SettingsPage.php:557
+msgid "Overrides the length above for posts in that language."
+msgstr "Zastępuje powyższą długość dla wpisów w tym języku."
+
+#: src/Admin/SettingsPage.php:574
+msgid "Language"
+msgstr "Język"
+
+#: src/Admin/SettingsPage.php:574
+msgid "– language –"
+msgstr "– język –"
+
+#: src/Admin/SettingsPage.php:578
+msgid "Length"
+msgstr "Długość"
+
+#: src/Admin/SettingsPage.php:584
+msgid "Add language"
+msgstr "Dodaj język"
+
+#: src/Admin/SettingsPage.php:591
+msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
+msgstr "AI przypisuje każde wydarzenie do jednego z tych działów i, jeśli któryś pasuje, do poddziału. „Inne” jest zawsze uwzględnione. Przeciągaj wiersze, aby zmienić kolejność, strzałkami zmienisz wiersz w poddział."
+
+#: src/Admin/SettingsPage.php:593
+msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
+msgstr "Bez skryptu: jeden dział w wierszu, poddział jako „Polityka > Kraj”."
+
+#: src/Admin/SettingsPage.php:610
+msgid "Category levels"
+msgstr "Poziomy kategorii"
+
+#: src/Admin/SettingsPage.php:696
+msgid "Default featured image"
+msgstr "Domyślny obraz wyróżniający"
+
+#: src/Admin/SettingsPage.php:697
+msgid "Choose image"
+msgstr "Wybierz obraz"
+
+#: src/Admin/SettingsPage.php:707
+msgid "Rules for all sources"
+msgstr "Reguły dla wszystkich źródeł"
+
+#: src/Admin/SettingsPage.php:796
+msgid "Search settings"
+msgstr "Szukaj w ustawieniach"
+
+#: src/Admin/SettingsPage.php:796
+msgid "Search settings …"
+msgstr "Szukaj w ustawieniach …"
+
+#: src/Admin/SourcesAdmin.php:127
+msgid "Inactive"
+msgstr "Nieaktywne"
+
+#: src/Admin/SourcesAdmin.php:128
+msgid "With errors"
+msgstr "Z błędami"
+
+#: src/Admin/SourcesAdmin.php:129
+msgid "Not fetched for a day"
+msgstr "Nie pobrano od doby"
+
+#: src/Admin/SourcesAdmin.php:230
+msgid "All languages"
+msgstr "Wszystkie języki"
+
+#: src/Admin/SourcesAdmin.php:231
+msgid "All countries"
+msgstr "Wszystkie kraje"
+
+#: src/Admin/SourcesAdmin.php:324
+msgid "Fetch every 30 minutes"
+msgstr "Pobieraj co 30 minut"
+
+#: src/Admin/SourcesAdmin.php:326
+msgid "Fetch every 6 hours"
+msgstr "Pobieraj co 6 godzin"
+
+#: src/Admin/SourcesAdmin.php:327
+msgid "Reset fetch errors"
+msgstr "Zresetuj błędy pobierania"
+
+#: src/Admin/SourcesAdmin.php:756
+msgid "not fetched yet"
+msgstr "jeszcze nie pobrano"
+
+#: src/Admin/SourcesAdmin.php:757
+msgid "error"
+msgstr "błąd"
+
+#: src/Admin/SourcesAdmin.php:758
+msgid "not fetched for a long time"
+msgstr "od dawna nie pobrano"
+
+#: src/Admin/SourcesAdmin.php:759
+msgid "ok"
+msgstr "ok"
+
+#: src/Admin/SettingsPage.php:62
+msgid "At most this many new sub-sections per day"
+msgstr "Najwyżej tyle nowych poddziałów dziennie"
+
+#: src/Admin/SettingsPage.php:77
+msgid "Assign sub-sections to existing posts in the background"
+msgstr "Przypisuj poddziały istniejącym wpisom w tle"
+
+#: src/Admin/SettingsPage.php:305
+msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
+msgstr "Po osiągnięciu limitu kolejne wpisy trafiają tylko do działu. 0 nie tworzy nowych poddziałów."
+
+#: src/Admin/SettingsPage.php:305
+msgid "per day"
+msgstr "dziennie"
+
+#: src/Admin/SettingsPage.php:306
+msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
+msgstr "Kilka wpisów na przebieg, zaczynając od najstarszych. Wpisy, których kategorie zmieniono ręcznie, pozostają nietknięte."
+
+#: src/Admin/SettingsPage.php:612
+msgid "Never use as section"
+msgstr "Nigdy nie używaj jako działu"
+
+#: src/Admin/SettingsPage.php:614
+msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
+msgstr "Jedna nazwa w wierszu, „*” pasuje do dowolnej końcówki. Kategorie kanałów, nazwy z adresów i propozycje AI o tych nazwach nigdy nie stają się poddziałem."
+
+#: src/Admin/SettingsPage.php:617
+msgid "Progress"
+msgstr "Postęp"
+
+#: src/Admin/SettingsPage.php:617
+msgid "%1$d of %2$d posts assigned."
+msgstr "Przypisano %1$d z %2$d wpisów."
+
+#: src/Admin/SettingsPage.php:629
+msgid "Groups, rights and default pages"
+msgstr "Grupy, uprawnienia i strony domyślne"
+
+#: src/Admin/SettingsPage.php:630
+msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list above apply here after saving."
+msgstr "Dla każdego działu możesz ograniczyć, które grupy (role użytkowników) widzą jego wydarzenia, sprawdzają je i publikują jego wpisy. Dział bez wpisu dziedziczy po dziale nadrzędnym; bez żadnego wpisu wszyscy z dostępem do wtyczki widzą wydarzenia, sprawdzają tylko administratorzy, a publikowanie podlega zasadom WordPressa. Administratorzy zawsze mogą wszystko. Zmiany na powyższej liście działów obowiązują tutaj po zapisaniu."
+
+#: src/Admin/SettingsPage.php:635
+msgid "Default page"
+msgstr "Strona domyślna"
+
+#: src/Admin/SettingsPage.php:672
+msgid "Create page with the events of this section"
+msgstr "Utwórz stronę z wydarzeniami tego działu"
+
+#: src/Admin/SettingsPage.php:676
+msgid "The default page replaces the category archive of the section where the plugin links to it."
+msgstr "Strona domyślna zastępuje archiwum kategorii działu tam, gdzie wtyczka na nią linkuje."
+
+#: src/Admin/SourcesAdmin.php:509
+msgid "– automatic –"
+msgstr "– automatycznie –"
+
+#: src/Admin/SourcesAdmin.php:513
+msgid "Fixed section"
+msgstr "Stały dział"
+
+#: src/Admin/SourcesAdmin.php:515
+msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
+msgstr "Wpisy z wydarzeń, o których informuje to źródło, trafiają do tego działu. „Automatycznie” pozostawia decyzję kategoriom kanału, adresowi i AI."
+
+#: src/Publish/Rights.php:37
+msgid "See events"
+msgstr "Zobacz wydarzenia"
+
+#: src/Publish/Rights.php:38
+msgid "Check events"
+msgstr "Sprawdzaj wydarzenia"
+
+#: src/Publish/Rights.php:39
+msgid "Publish posts"
+msgstr "Publikuj wpisy"
+
+#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:457
+msgid "Import / export"
+msgstr "Import / eksport"
+
+#: src/Admin/SourcesAdmin.php:457 src/Admin/SourcesAdmin.php:805
+msgid "Import and export sources"
+msgstr "Import i eksport źródeł"
+
+#: src/Admin/SourcesAdmin.php:811
+msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
+msgstr "Wklej adresy kanałów lub zwykłych stron (po jednym w wierszu) albo wgraj plik OPML z czytnika kanałów lub z eksportu Factcheckera (OPML lub JSON, ze wszystkimi ustawieniami). Dla stron internetowych Factchecker sam znajduje zapowiedziany kanał. Istniejące kanały są pomijane, chyba że wybierzesz ich nadpisanie. Nie ma limitu."
+
+#: src/Admin/SourcesAdmin.php:817
+msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
+msgstr "Nadpisz istniejące źródła ustawieniami z pliku (tylko dla eksportów Factcheckera)"
+
+#: src/Admin/SourcesAdmin.php:831 src/Admin/SourcesAdmin.php:910
+msgid "Export"
+msgstr "Eksportuj"
+
+#: src/Admin/SourcesAdmin.php:831
+msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
+msgstr "Pobiera wszystkie źródła z ustawieniami, folderami i klasyfikacją, bez kluczy, opcji wtyczki i stanu pobierania. Zaimportuj plik w innej witrynie, aby przywrócić je bez zmian."
+
+#: src/Admin/SourcesAdmin.php:835
+msgid "JSON (all settings)"
+msgstr "JSON (wszystkie ustawienia)"
+
+#: src/Admin/SourcesAdmin.php:835
+msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
+msgstr "OPML z folderami (do użycia w dowolnym czytniku kanałów, ustawienia w osobnej przestrzeni nazw)"
+
+#: src/Admin/SourcesAdmin.php:848
+msgid "Download export"
+msgstr "Pobierz eksport"
+
+#: src/Admin/SourcesAdmin.php:860
+msgid "Export sources"
+msgstr "Eksportuj źródła"
+
+#: src/Admin/SourcesAdmin.php:905
+msgid "Addresses with credentials"
+msgstr "Adresy z danymi uwierzytelniającymi"
+
+#: src/Admin/SourcesAdmin.php:905
+msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
+msgstr "Niektóre adresy kanałów zawierają nazwę użytkownika, hasło lub token dostępu. We wspólnym pliku dałyby innym dostęp do Twoich kont. Czy mimo to wyeksportować je?"
+
+#: src/Admin/SourcesAdmin.php:906
+msgid "Export without credentials (recommended)"
+msgstr "Eksportuj bez danych uwierzytelniających (zalecane)"
+
+#: src/Admin/SourcesAdmin.php:907
+msgid "Include credentials"
+msgstr "Dołącz dane uwierzytelniające"
+
+#: src/Admin/SourcesAdmin.php:992
+msgid "%d existing sources updated."
+msgstr "Zaktualizowano istniejących źródeł: %d."
+
+#: src/Admin/SettingsPage.php:540
+msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French and Hungarian); the AI text follows any language."
+msgstr "Streszczenie, twierdzenia, nazwy działów i etykiety wpisów są pisane w tym języku, niezależnie od języka źródeł. Cytaty pozostają w oryginale. Etykiety, takie jak oceny, są tłumaczone tylko dla języków z tłumaczeniem tej wtyczki (angielski, niemiecki, francuski i węgierski); tekst AI podąża za dowolnym językiem."
+
+#: src/Admin/SettingsPage.php:713
+msgid "External services (optional)"
+msgstr "Usługi zewnętrzne (opcjonalnie)"
+
+#: src/Admin/SettingsPage.php:715
+msgid "Enter - to remove a saved key."
+msgstr "Wpisz -, aby usunąć zapisany klucz."
+
+#: src/Admin/SourcesAdmin.php:491
+msgid "Feed URL or address"
+msgstr "Adres URL kanału lub adres"
+
+#: src/Admin/SourcesAdmin.php:996
+msgid "For a page without a feed use \"Source without a feed\" below."
+msgstr "Dla strony bez kanału użyj poniżej „Źródło bez kanału”."
+
+#: src/Admin/WebSourcesAdmin.php:44
+msgid "Feed (RSS or Atom)"
+msgstr "Kanał (RSS lub Atom)"
+
+#: src/Admin/WebSourcesAdmin.php:45
+msgid "Sitemap or news sitemap"
+msgstr "Mapa witryny lub mapa witryny wiadomości"
+
+#: src/Admin/WebSourcesAdmin.php:46
+msgid "Links from a web page (no feed)"
+msgstr "Linki ze strony internetowej (bez kanału)"
+
+#: src/Admin/WebSourcesAdmin.php:47
+msgid "News search (Yep, needs a key)"
+msgstr "Wyszukiwarka wiadomości (Yep, wymaga klucza)"
+
+#: src/Admin/WebSourcesAdmin.php:58 src/Admin/WebSourcesAdmin.php:115
+msgid "Source type"
+msgstr "Rodzaj źródła"
+
+#: src/Admin/WebSourcesAdmin.php:62
+msgid "Without a feed the address is a sitemap or a front page. robots.txt is respected, the minimum interval is 60 minutes."
+msgstr "Bez kanału adres to mapa witryny lub strona główna. robots.txt jest przestrzegany, minimalny odstęp to 60 minut."
+
+#: src/Admin/WebSourcesAdmin.php:63 src/Admin/WebSourcesAdmin.php:120
+msgid "Selection rules"
+msgstr "Reguły wyboru"
+
+#: src/Admin/WebSourcesAdmin.php:65 src/Admin/WebSourcesAdmin.php:121
+msgid "Search terms"
+msgstr "Szukane hasła"
+
+#: src/Admin/WebSourcesAdmin.php:65
+msgid "Only for the news search."
+msgstr "Tylko dla wyszukiwarki wiadomości."
+
+#: src/Admin/WebSourcesAdmin.php:68
+msgid "Preview: which articles would be fetched?"
+msgstr "Podgląd: które artykuły zostałyby pobrane?"
+
+#: src/Admin/WebSourcesAdmin.php:76
+msgid "One rule per line: \"pattern: /news/\" (the address must contain it, * matches anything; for the news search these are allowed domains), \"exclude: /tag/\", \"selector: main a\" (tag, .class, #id, descendants) and \"min_title: 30\" (shortest headline in characters)."
+msgstr "Jedna reguła na wiersz: „pattern: /news/” (adres musi to zawierać, * pasuje do wszystkiego; w wyszukiwarce wiadomości to dozwolone domeny), „exclude: /tag/”, „selector: main a” (znacznik, .klasa, #id, potomkowie) i „min_title: 30” (najkrótszy nagłówek w znakach)."
+
+#: src/Admin/WebSourcesAdmin.php:109
+msgid "Source without a feed"
+msgstr "Źródło bez kanału"
+
+#: src/Admin/WebSourcesAdmin.php:110
+msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You see which articles would be fetched before the source is saved. Pages built with JavaScript are not supported."
+msgstr "Dla witryn bez RSS: mapa witryny, mapa witryny wiadomości lub strona główna. Przed zapisaniem źródła zobaczysz, które artykuły zostałyby pobrane. Strony budowane w JavaScripcie nie są obsługiwane."
+
+#: src/Admin/WebSourcesAdmin.php:122 src/Admin/WebSourcesAdmin.php:162
+msgid "Preview"
+msgstr "Podgląd"
+
+#: src/Admin/WebSourcesAdmin.php:170
+msgid "new"
+msgstr "nowe"
+
+#: src/Admin/WebSourcesAdmin.php:173
+msgid "The list shows candidates. Article pages are checked when fetching: only pages that announce themselves as articles are kept, and paywalls are never bypassed."
+msgstr "Lista pokazuje kandydatów. Strony artykułów są sprawdzane przy pobieraniu: zostają tylko strony, które same zapowiadają się jako artykuły, a paywalle nigdy nie są omijane."
+
+#: src/Admin/WebSourcesAdmin.php:182
+msgid "Create source"
+msgstr "Utwórz źródło"
+
+#: src/Admin/WebSourcesAdmin.php:185
+msgid "Back"
+msgstr "Wstecz"
+
+#: src/Admin/WebSourcesAdmin.php:273
+msgid "Optional paid services next to the built-in fetching. Off without your own key; every request counts against the daily limit. Yep receives search terms, Tavily receives addresses of pages. See \"External services\" in readme.txt."
+msgstr "Opcjonalne płatne usługi obok wbudowanego pobierania. Wyłączone bez własnego klucza; każde zapytanie wlicza się do dziennego limitu. Yep otrzymuje szukane hasła, Tavily otrzymuje adresy stron. Zobacz „External services” w readme.txt."
+
+#: src/Admin/WebSourcesAdmin.php:275
+msgid "News search"
+msgstr "Wyszukiwarka wiadomości"
+
+#: src/Admin/WebSourcesAdmin.php:276
+msgid "Article text and link finding"
+msgstr "Tekst artykułu i wyszukiwanie linków"
+
+#: src/Admin/WebSourcesAdmin.php:282
+msgid "At most this many requests per day"
+msgstr "Najwyżej tyle zapytań dziennie"
+
+#: src/Admin/WebSourcesAdmin.php:284
+msgid "Today: %d"
+msgstr "Dziś: %d"
+
+#: src/Fetch/WebSource.php:143
+msgid "This address cannot be fetched (not public)."
+msgstr "Tego adresu nie można pobrać (nie jest publiczny)."
+
+#: src/Fetch/WebSource.php:168
+msgid "The site asks for a crawl delay that is too long."
+msgstr "Witryna żąda zbyt długiego opóźnienia między żądaniami."
+
+#: src/Fetch/WebSource.php:195
+msgid "The file is not a sitemap."
+msgstr "Plik nie jest mapą witryny."
+
+#: src/Fetch/WebSource.php:210
+msgid "No articles found in the sitemap."
+msgstr "W mapie witryny nie znaleziono artykułów."
+
+#: src/Fetch/WebSource.php:253
+msgid "The page is built with JavaScript, which is not supported. Use a sitemap or a feed."
+msgstr "Strona jest zbudowana w JavaScripcie, co nie jest obsługiwane. Użyj mapy witryny lub kanału."
+
+#: src/Fetch/WebSource.php:253
+msgid "No article links found. Adjust the rules."
+msgstr "Nie znaleziono linków do artykułów. Dostosuj reguły."
+
+#: src/Fetch/WebSource.php:266
+msgid "Enter search terms."
+msgstr "Wpisz szukane hasła."
+
+#: src/Fetch/WebSource.php:269
+msgid "Search is not available: no Yep key or the daily limit is reached."
+msgstr "Wyszukiwanie niedostępne: brak klucza Yep lub osiągnięto dzienny limit."
+
+#: src/Fetch/WebSource.php:281
+msgid "The search service did not answer."
+msgstr "Usługa wyszukiwania nie odpowiedziała."
+
+#: src/Fetch/WebSource.php:291
+msgid "The search found nothing."
+msgstr "Wyszukiwanie nic nie znalazło."
+
+#: src/Admin/SettingsPage.php:76
+msgid "Merge reports in different languages about the same event"
+msgstr "Łącz doniesienia w różnych językach o tym samym wydarzeniu"
+
+#: src/Admin/SettingsPage.php:309
+msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
+msgstr "Kandydaci są znajdowani po wspólnych nazwach i liczbach; decyduje AI, więc działa to tylko wtedy, gdy AI rozstrzyga przypadki graniczne. Każda para kosztuje dwa wywołania AI."
