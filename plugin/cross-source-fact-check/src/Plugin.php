@@ -37,6 +37,7 @@ final class Plugin {
 			Update\GitHubUpdater::register();
 		}
 		if ( is_admin() ) {
+			Admin\Branding::register();
 			Admin\EventsPage::register();
 			Admin\SourcesAdmin::register();
 			Admin\AiSettingsPage::register();

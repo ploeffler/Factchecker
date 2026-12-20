@@ -36,85 +36,86 @@ msgstr ""
 msgid "ploeffler"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:41 src/Admin/AiSettingsPage.php:91
+#: src/Admin/AiSettingsPage.php:41 src/Admin/AiSettingsPage.php:92
+#: src/Admin/Branding.php:51
 msgid "AI provider"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:100
+#: src/Admin/AiSettingsPage.php:103
 msgid "Provider"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:125
+#: src/Admin/AiSettingsPage.php:128
 msgid "saved – leave empty to keep it"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:139
+#: src/Admin/AiSettingsPage.php:142
 msgid "Connection"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:143
+#: src/Admin/AiSettingsPage.php:146
 msgid "Test saved provider"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:147
+#: src/Admin/AiSettingsPage.php:150
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:154
+#: src/Admin/AiSettingsPage.php:157
 msgid ""
 "Not initialized yet. Initializing creates a sandbox and starts an anchor "
 "conversation on it that receives all check requests."
 msgstr ""
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/AiSettingsPage.php:158
+#: src/Admin/AiSettingsPage.php:161
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:161
+#: src/Admin/AiSettingsPage.php:164
 msgid "Open in OpenHands"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:168
+#: src/Admin/AiSettingsPage.php:171
 msgid "Initialize"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:168
+#: src/Admin/AiSettingsPage.php:171
 msgid "Initialize again"
 msgstr ""
 
-#: src/Admin/AiSettingsPage.php:204 src/Admin/AiSettingsPage.php:219
-#: src/Admin/EventsPage.php:145 src/Admin/SourcesAdmin.php:343
-#: src/Run/Triggers.php:104
+#: src/Admin/AiSettingsPage.php:207 src/Admin/AiSettingsPage.php:222
+#: src/Admin/EventsPage.php:145
 msgid "You are not allowed to do this."
 msgstr ""
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/AiSettingsPage.php:225
+#: src/Admin/AiSettingsPage.php:228
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr ""
 
-#: src/Admin/EventsPage.php:37 src/Admin/EventsPage.php:170
+#: src/Admin/Branding.php:46 src/Admin/EventsPage.php:37
+#: src/Admin/EventsPage.php:171
 msgid "Events"
 msgstr ""
 
-#: src/Admin/EventsPage.php:69 src/Publish/Renderer.php:289
-#: src/Publish/Renderer.php:357
+#: src/Admin/EventsPage.php:69 src/Publish/Renderer.php:326
+#: src/Publish/Renderer.php:394
 msgid "supports"
 msgstr ""
 
-#: src/Admin/EventsPage.php:70 src/Publish/Renderer.php:290
-#: src/Publish/Renderer.php:357
+#: src/Admin/EventsPage.php:70 src/Publish/Renderer.php:327
+#: src/Publish/Renderer.php:394
 msgid "contradicts"
 msgstr ""
 
-#: src/Admin/EventsPage.php:73 src/Publish/Renderer.php:116
+#: src/Admin/EventsPage.php:73 src/Publish/Renderer.php:143
 msgid "other media contradict the secured source"
 msgstr ""
 
-#: src/Admin/EventsPage.php:74 src/Publish/Renderer.php:117
+#: src/Admin/EventsPage.php:74 src/Publish/Renderer.php:144
 msgid "a secured source contradicts"
 msgstr ""
 
@@ -125,7 +126,7 @@ msgid "\"%s\""
 msgstr ""
 
 #. translators: %d: number of media
-#: src/Admin/EventsPage.php:103 src/Publish/Renderer.php:86
+#: src/Admin/EventsPage.php:103 src/Publish/Renderer.php:113
 #, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
@@ -133,7 +134,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of secured sources
-#: src/Admin/EventsPage.php:107 src/Publish/Renderer.php:93
+#: src/Admin/EventsPage.php:107 src/Publish/Renderer.php:120
 #, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
@@ -141,13 +142,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: owners
-#: src/Admin/EventsPage.php:111 src/Publish/Renderer.php:97
+#: src/Admin/EventsPage.php:111 src/Publish/Renderer.php:124
 #, php-format
 msgid "Owners: %s"
 msgstr ""
 
 #. translators: %s: countries
-#: src/Admin/EventsPage.php:115 src/Publish/Renderer.php:101
+#: src/Admin/EventsPage.php:115 src/Publish/Renderer.php:128
 #, php-format
 msgid "Countries: %s"
 msgstr ""
@@ -158,11 +159,11 @@ msgstr ""
 msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr ""
 
-#: src/Admin/EventsPage.php:130 src/Publish/Publisher.php:212
+#: src/Admin/EventsPage.php:130 src/Publish/Publisher.php:215
 msgid "injured"
 msgstr ""
 
-#: src/Admin/EventsPage.php:130 src/Publish/Publisher.php:212
+#: src/Admin/EventsPage.php:130 src/Publish/Publisher.php:215
 msgid "dead"
 msgstr ""
 
@@ -203,147 +204,145 @@ msgid "Check failed:"
 msgstr ""
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:175
+#: src/Admin/EventsPage.php:177
 #, php-format
 msgid ""
 "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr ""
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:186
+#: src/Admin/EventsPage.php:188
 #, php-format
 msgid ""
 "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the "
 "AI."
 msgstr ""
 
-#: src/Admin/EventsPage.php:192
+#: src/Admin/EventsPage.php:194
 msgid "AI not reachable, only the rules applied:"
 msgstr ""
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:200
+#: src/Admin/EventsPage.php:202
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr ""
 
-#: src/Admin/EventsPage.php:205
+#: src/Admin/EventsPage.php:207
 msgid "Daily limit reached."
 msgstr ""
 
-#: src/Admin/EventsPage.php:208
+#: src/Admin/EventsPage.php:210
 msgid "AI error:"
 msgstr ""
 
-#: src/Admin/EventsPage.php:221
+#: src/Admin/EventsPage.php:223
 msgid "Fetch now (runs in the background)"
 msgstr ""
 
-#: src/Admin/EventsPage.php:225
+#: src/Admin/EventsPage.php:227
 msgid "No events yet. Add sources or import an OPML list."
 msgstr ""
 
-#: src/Admin/EventsPage.php:228 src/Display/EventList.php:211
+#: src/Admin/EventsPage.php:230 src/Display/EventList.php:211
 msgid "Event"
 msgstr ""
 
-#: src/Admin/EventsPage.php:228 src/Display/EventList.php:211
-#: src/Display/EventList.php:263 src/Publish/Categories.php:92
-#: src/Publish/Renderer.php:300
+#: src/Admin/EventsPage.php:230 src/Display/EventList.php:211
+#: src/Display/EventList.php:263
 msgid "Rating"
 msgstr ""
 
-#: src/Admin/EventsPage.php:228 src/Display/EventList.php:211
+#: src/Admin/EventsPage.php:230 src/Display/EventList.php:211
 msgid "Outlets"
 msgstr ""
 
-#: src/Admin/EventsPage.php:228
+#: src/Admin/EventsPage.php:230
 msgid "Reports"
 msgstr ""
 
-#: src/Admin/EventsPage.php:228
+#: src/Admin/EventsPage.php:230
 msgid "First"
 msgstr ""
 
-#: src/Admin/EventsPage.php:228
+#: src/Admin/EventsPage.php:230
 msgid "Last"
 msgstr ""
 
-#: src/Admin/EventsPage.php:250
+#: src/Admin/EventsPage.php:252
 msgid "Check again"
 msgstr ""
 
-#: src/Admin/EventsPage.php:250
+#: src/Admin/EventsPage.php:252
 msgid "Check now"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:44
+#: src/Admin/SettingsPage.php:50
 msgid "Run every this many minutes (page-view trigger and Docker cron)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:45
+#: src/Admin/SettingsPage.php:51
 msgid "At most this many feeds per run"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:46
+#: src/Admin/SettingsPage.php:52
 msgid "Load at most this many article pages per run"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:47
+#: src/Admin/SettingsPage.php:53
 msgid "Grouping window in hours"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:48
+#: src/Admin/SettingsPage.php:54
 msgid "At most this many AI borderline cases per run"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:49
+#: src/Admin/SettingsPage.php:55
 msgid "Delete reports without a post after this many days"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:50
+#: src/Admin/SettingsPage.php:58
 msgid "Post from this many outlets (officially confirmed events always)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:61
+#: src/Admin/SettingsPage.php:69
 msgid "Page views in frontend and admin start a due run"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:62
+#: src/Admin/SettingsPage.php:70
 msgid "Let the language model decide borderline grouping cases"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:70 src/Admin/SettingsPage.php:206
-#: assets/events-block.js:22
+#: src/Admin/Branding.php:50 src/Admin/SettingsPage.php:79
+#: src/Admin/SettingsPage.php:668
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:158
+#: src/Admin/SettingsPage.php:601
 msgid "Newest report at most this many minutes old"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:159
+#: src/Admin/SettingsPage.php:602
 msgid "Second source within this many minutes"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:160
+#: src/Admin/SettingsPage.php:605
 msgid "At least this many outlets (except when marked)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:161
+#: src/Admin/SettingsPage.php:606
 msgid "At most this many breaking news per day"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:162
+#: src/Admin/SettingsPage.php:607
 msgid "At least this many minutes apart"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:191 src/Breaking/Banner.php:112
-#: assets/banner-block.js:3
+#: src/Breaking/Banner.php:123
 msgid "Breaking news alerts"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:191
+#: src/Admin/SettingsPage.php:636
 msgid ""
 "Breaking news is published at once as a post with the note \"Check in "
 "progress\", in the category \"Breaking news\" and in the banner. Its AI "
@@ -352,19 +351,20 @@ msgid ""
 "source."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:192
+#: src/Admin/SettingsPage.php:638
 msgid "Detection"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:192 src/Admin/SettingsPage.php:213
+#: src/Admin/SettingsPage.php:379 src/Admin/SettingsPage.php:639
+#: src/Admin/SourcesAdmin.php:381
 msgid "on"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:198
+#: src/Admin/SettingsPage.php:641
 msgid "Region"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:198
+#: src/Admin/SettingsPage.php:643
 msgid ""
 "Places, countries and institutions of your region, one per line; a trailing "
 "* matches any ending. Urgent events there (storms, power cuts, major "
@@ -372,258 +372,252 @@ msgid ""
 "Empty turns the rule off."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:199
+#: src/Admin/SettingsPage.php:644
 msgid "Banner"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:199
+#: src/Admin/SettingsPage.php:645
 msgid "show at the top of every page"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:199
+#: src/Admin/SettingsPage.php:646
 msgid ""
 "Otherwise anywhere with the block \"Breaking news\" or the shortcode "
 "[factchecker_breaking]."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:215
+#: src/Admin/SettingsPage.php:222
 msgid "Posts"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:216
+#: src/Admin/SettingsPage.php:474
 msgid "Publishing"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:220
+#: src/Admin/SettingsPage.php:540
 msgid "Parent category"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:228
+#: src/Admin/SettingsPage.php:548
 msgid "– none –"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:232
+#: src/Admin/SettingsPage.php:552
 msgid "All sections are children of this category."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:233
+#: src/Admin/SettingsPage.php:223
 msgid "Sections"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:233
-msgid ""
-"One per line. The AI assigns each event to one of them and never adds new "
-"ones; \"Other\" is always included."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:234
+#: src/Admin/SettingsPage.php:487
 msgid "Author of posts"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:240
+#: src/Admin/SettingsPage.php:493
 msgid "first administrator"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:247
+#: src/Admin/SettingsPage.php:440
 msgid "External cron"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:247
+#: src/Admin/SettingsPage.php:440
 msgid ""
 "This address starts a run, for example from a system cron or an uptime "
 "service. It contains a secret key."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:249
+#: src/Admin/SettingsPage.php:442
 msgid "Or on the server:"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:55 src/Admin/SourcesAdmin.php:323
+#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:451
+#: src/Admin/SourcesAdmin.php:788
 msgid "Import sources"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:62
+#: src/Admin/SourcesAdmin.php:458
 msgid "Feed and source details"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:89
+#: src/Admin/SourcesAdmin.php:485
 msgid "Feed URL"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:90
+#: src/Admin/SourcesAdmin.php:486
 msgid "Website"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:91
+#: src/Admin/SourcesAdmin.php:487
 msgid "Owner/publisher"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:92
+#: src/Admin/SourcesAdmin.php:488
 msgid "Country (ISO code, e.g. AT)"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:93
+#: src/Admin/SourcesAdmin.php:489
 msgid "Language (e.g. de)"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:99 src/Publish/Renderer.php:392
+#: src/Admin/SourcesAdmin.php:495 src/Publish/Renderer.php:429
 msgid "Funding"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:101 src/Publish/Renderer.php:383
-#: src/Publish/Renderer.php:392
+#: src/Admin/SourcesAdmin.php:497 src/Publish/Renderer.php:420
+#: src/Publish/Renderer.php:429
 msgid "Type"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:103
+#: src/Admin/SourcesAdmin.php:499
 msgid "Press council"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:105
+#: src/Admin/SourcesAdmin.php:396 src/Admin/SourcesAdmin.php:501
 msgid "Fetch interval (minutes)"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:106
+#: src/Admin/SourcesAdmin.php:502
 msgid "Options"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:106
+#: src/Admin/SourcesAdmin.php:502
 msgid "active"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:106
+#: src/Admin/SourcesAdmin.php:502
 msgid ""
 "Load the article text from the linked page when the feed only has teasers"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:106
+#: src/Admin/SourcesAdmin.php:502
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:109
+#: src/Admin/SourcesAdmin.php:507
 msgid ""
 "Owner, funding, type, country and press council are verifiable facts about "
 "the source. Factchecker uses them to show how broadly an event is covered "
 "and does not assign sources to a political camp."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:123
+#: src/Admin/SourcesAdmin.php:570
 msgid "Reliability"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:123
+#: src/Admin/SourcesAdmin.php:570
 msgid "Classification"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:127
+#: src/Admin/SourcesAdmin.php:574
 msgid ""
 "Secured sources are official primary sources such as police, authorities, "
 "courts or statistics offices. What a secured source confirms counts as "
 "proven in the check; if other media contradict it, this is marked."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:128
+#: src/Admin/SourcesAdmin.php:575
 msgid "Reason"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:128
+#: src/Admin/SourcesAdmin.php:575
 msgid "e.g. state police, official press releases"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:130
+#: src/Admin/SourcesAdmin.php:577
 msgid "Only administrators can change the classification."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:134
+#: src/Admin/SourcesAdmin.php:581
 msgid "Changes"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:187
+#: src/Admin/SourcesAdmin.php:634
 msgid "Not fetched yet."
 msgstr ""
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:194
+#: src/Admin/SourcesAdmin.php:641
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:199
+#: src/Admin/SourcesAdmin.php:646
 msgid "Error:"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:235
+#: src/Admin/SourcesAdmin.php:684
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:257
+#: src/Admin/SourcesAdmin.php:706
 msgid "Feed"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:258
+#: src/Admin/SourcesAdmin.php:707
 msgid "Last fetch"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:259
+#: src/Admin/SourcesAdmin.php:708
 msgid "Stored reports"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:260
+#: src/Admin/SourcesAdmin.php:710
 msgid "Details"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:280
+#: src/Admin/SourcesAdmin.php:730 src/Admin/SourcesAdmin.php:738
 msgid "inactive"
 msgstr ""
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:291
+#: src/Admin/SourcesAdmin.php:750
 #, php-format
 msgid "%d new"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:305 src/Publish/Renderer.php:439
-#: src/Publish/Renderer.php:442 src/Sources/SourcePostType.php:121
-#: src/Sources/SourcePostType.php:138 src/Sources/SourcePostType.php:158
+#: src/Admin/SourcesAdmin.php:769 src/Publish/Renderer.php:476
+#: src/Publish/Renderer.php:479
 msgid "unknown"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:308 src/Publish/Renderer.php:302
-#: src/Publish/Renderer.php:402
+#: src/Admin/SourcesAdmin.php:772 src/Publish/Renderer.php:339
+#: src/Publish/Renderer.php:439
 msgid "secured"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:327
+#: src/Admin/SourcesAdmin.php:793
 msgid ""
 "Paste feed addresses or normal web pages (one per line) or upload an OPML "
 "file from a feed reader. For web pages Factchecker finds the announced feed "
 "itself. Feeds that already exist are skipped. There is no limit."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:331
+#: src/Admin/SourcesAdmin.php:797
 msgid "Addresses"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:332
+#: src/Admin/SourcesAdmin.php:798
 msgid "OPML file"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:333
+#: src/Admin/SourcesAdmin.php:800
 msgid "Load article text from linked pages"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php:334
+#: src/Admin/SourcesAdmin.php:801
 msgid "Import"
 msgstr ""
 
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:385
+#: src/Admin/SourcesAdmin.php:854
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr ""
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:391
+#: src/Admin/SourcesAdmin.php:860
 #, php-format
 msgid "No feed found at: %s."
 msgstr ""
@@ -633,7 +627,6 @@ msgid "API key"
 msgstr ""
 
 #: src/AI/Anthropic.php:37 src/AI/Ollama.php:32 src/AI/OpenAI.php:31
-#: src/AI/OpenAICompatible.php:33
 msgid "Model"
 msgstr ""
 
@@ -641,26 +634,26 @@ msgstr ""
 msgid "Effort (low, medium, high)"
 msgstr ""
 
-#: src/AI/Anthropic.php:95
+#: src/AI/Anthropic.php:112
 msgid "Claude: empty answer."
 msgstr ""
 
 #. translators: %s: refusal category
-#: src/AI/Anthropic.php:100
+#: src/AI/Anthropic.php:117
 #, php-format
 msgid "Claude declined: %s"
 msgstr ""
 
-#: src/AI/Anthropic.php:103
+#: src/AI/Anthropic.php:120
 msgid "Claude: answer cut off (max_tokens)."
 msgstr ""
 
-#: src/AI/Anthropic.php:110
+#: src/AI/Anthropic.php:127
 msgid "Claude: no text block in the answer."
 msgstr ""
 
 #. translators: %s: model name
-#: src/AI/Anthropic.php:118
+#: src/AI/Anthropic.php:135
 #, php-format
 msgid "Key valid, model %s available."
 msgstr ""
@@ -797,11 +790,12 @@ msgstr ""
 msgid "Key valid, anchor conversation exists, sandbox %s."
 msgstr ""
 
-#: src/Breaking/Banner.php:100 src/Publish/Renderer.php:147
+#: src/Breaking/Banner.php:111 src/Publish/Renderer.php:174
 msgid "Check in progress"
 msgstr ""
 
-#: src/Breaking/Banner.php:112 src/Publish/Categories.php:165
+#: src/Admin/SettingsPage.php:226 src/Breaking/Banner.php:123
+#: src/Publish/Categories.php:258
 msgid "Breaking news"
 msgstr ""
 
@@ -821,19 +815,19 @@ msgstr ""
 msgid "Regional relevance"
 msgstr ""
 
-#: src/Check/CheckStage.php:40
+#: src/Check/CheckStage.php:41
 msgid "Check from this many outlets (secured sources are always checked)"
 msgstr ""
 
-#: src/Check/CheckStage.php:41
+#: src/Check/CheckStage.php:42
 msgid "At most this many checks per run"
 msgstr ""
 
-#: src/Check/CheckStage.php:42
+#: src/Check/CheckStage.php:43
 msgid "At most this many checks in 24 hours"
 msgstr ""
 
-#: src/Check/CheckStage.php:191
+#: src/Check/CheckStage.php:203
 msgid "Event not found."
 msgstr ""
 
@@ -873,7 +867,7 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: src/Display/EventList.php:228 src/Publish/Renderer.php:54
+#: src/Display/EventList.php:228 src/Publish/Renderer.php:57
 msgid ""
 "Automatic consistency and evidence check across the sources listed, not an "
 "independent determination of truth."
@@ -883,8 +877,8 @@ msgstr ""
 msgid "Section"
 msgstr ""
 
-#: src/Display/EventList.php:266 src/Publish/Categories.php:107
-#: src/Publish/Renderer.php:384 src/Publish/Renderer.php:392
+#: src/Display/EventList.php:266 src/Publish/Categories.php:200
+#: src/Publish/Renderer.php:421
 msgid "Country"
 msgstr ""
 
@@ -901,11 +895,11 @@ msgid "Filter"
 msgstr ""
 
 #: src/Display/EventsWidget.php:23 src/Display/EventsWidget.php:38
-#: src/Display/EventsWidget.php:59 assets/events-block.js:5
+#: src/Display/EventsWidget.php:59
 msgid "Checked events"
 msgstr ""
 
-#: src/Display/EventsWidget.php:25 assets/events-block.js:6
+#: src/Display/EventsWidget.php:25
 msgid "Latest events with rating, claims and outlets."
 msgstr ""
 
@@ -913,195 +907,195 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: src/Display/EventsWidget.php:72 assets/events-block.js:24
+#: src/Display/EventsWidget.php:72
 msgid "Number of events"
 msgstr ""
 
-#: src/Display/EventsWidget.php:81 assets/events-block.js:33
+#: src/Display/EventsWidget.php:81
 msgid "Let visitors filter by section, rating and country"
 msgstr ""
 
-#: src/Publish/Categories.php:29
+#: src/Publish/Categories.php:39
 msgid "Other"
 msgstr ""
 
-#: src/Publish/Categories.php:39
+#: src/Publish/Categories.php:49
 msgid "Politics"
 msgstr ""
 
-#: src/Publish/Categories.php:40
+#: src/Publish/Categories.php:50
 msgid "Business"
 msgstr ""
 
-#: src/Publish/Categories.php:41
+#: src/Publish/Categories.php:51
 msgid "Local & crime"
 msgstr ""
 
-#: src/Publish/Categories.php:42
+#: src/Publish/Categories.php:52
 msgid "World"
 msgstr ""
 
-#: src/Publish/Categories.php:43
+#: src/Publish/Categories.php:53
 msgid "Science"
 msgstr ""
 
-#: src/Publish/Categories.php:44
+#: src/Publish/Categories.php:54
 msgid "Culture"
 msgstr ""
 
-#: src/Publish/Categories.php:45
+#: src/Publish/Categories.php:55
 msgid "Sports"
 msgstr ""
 
-#: src/Publish/Categories.php:46
+#: src/Publish/Categories.php:56
 msgid "Regional"
 msgstr ""
 
-#: src/Publish/Categories.php:91
+#: src/Publish/Categories.php:184
 msgid "Ratings"
 msgstr ""
 
-#: src/Publish/Categories.php:106
+#: src/Publish/Categories.php:199
 msgid "Countries"
 msgstr ""
 
-#: src/Publish/Categories.php:124
+#: src/Publish/Categories.php:217
 msgid "News"
 msgstr ""
 
-#: src/Publish/Publisher.php:36
+#: src/Publish/Publisher.php:37
 msgid "publish only after the AI check"
 msgstr ""
 
-#: src/Publish/Publisher.php:37
+#: src/Publish/Publisher.php:38
 msgid "publish at once, the check is added later"
 msgstr ""
 
-#: src/Publish/Publisher.php:38
+#: src/Publish/Publisher.php:39
 msgid "create as draft, editors publish"
 msgstr ""
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:212
+#: src/Publish/Publisher.php:215
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr ""
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:215
+#: src/Publish/Publisher.php:218
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr ""
 
-#: src/Publish/Renderer.php:40
+#: src/Publish/Renderer.php:41
 msgid "Continued from:"
 msgstr ""
 
-#: src/Publish/Renderer.php:67
+#: src/Publish/Renderer.php:94
 msgid "Check held: the evidence could not be found verbatim in the sources."
 msgstr ""
 
-#: src/Publish/Renderer.php:70
+#: src/Publish/Renderer.php:97
 msgid "Check in progress."
 msgstr ""
 
 #. translators: %s: rating
-#: src/Publish/Renderer.php:73
+#: src/Publish/Renderer.php:100
 #, php-format
 msgid "Rating: %s"
 msgstr ""
 
 #. translators: %d: number of independent texts
-#: src/Publish/Renderer.php:89
+#: src/Publish/Renderer.php:116
 #, php-format
 msgid "%d independent texts"
 msgstr ""
 
-#: src/Publish/Renderer.php:104
+#: src/Publish/Renderer.php:131
 msgid "all sources belong to one owner"
 msgstr ""
 
-#: src/Publish/Renderer.php:236
+#: src/Publish/Renderer.php:263
 msgid "Overall rating"
 msgstr ""
 
-#: src/Publish/Renderer.php:248
+#: src/Publish/Renderer.php:275
 msgid "Claims"
 msgstr ""
 
-#: src/Publish/Renderer.php:254
+#: src/Publish/Renderer.php:281
 msgid "Outlets / independent texts"
 msgstr ""
 
-#: src/Publish/Renderer.php:255
+#: src/Publish/Renderer.php:282
 msgid "Secured sources · countries"
 msgstr ""
 
-#: src/Publish/Renderer.php:273
+#: src/Publish/Renderer.php:300
 msgid "Reported differently"
 msgstr ""
 
-#: src/Publish/Renderer.php:291
+#: src/Publish/Renderer.php:328
 msgid "does not mention it"
 msgstr ""
 
-#: src/Publish/Renderer.php:293 src/Publish/Renderer.php:300
+#: src/Publish/Renderer.php:330 src/Publish/Renderer.php:337
 msgid "Evidence matrix"
 msgstr ""
 
-#: src/Publish/Renderer.php:294
+#: src/Publish/Renderer.php:331
 msgid "Which source supports or contradicts which claim."
 msgstr ""
 
-#: src/Publish/Renderer.php:300
+#: src/Publish/Renderer.php:337
 msgid "Claim"
 msgstr ""
 
 #. translators: %d: number of further sources
-#: src/Publish/Renderer.php:306
+#: src/Publish/Renderer.php:343
 #, php-format
 msgid "+%d more"
 msgid_plural "+%d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Publish/Renderer.php:359
+#: src/Publish/Renderer.php:396
 msgid "Article"
 msgstr ""
 
 #. translators: 1: claim number, 2: number of quotes
-#: src/Publish/Renderer.php:364
+#: src/Publish/Renderer.php:401
 #, php-format
 msgid "Evidence for claim %1$d (%2$d)"
 msgstr ""
 
-#: src/Publish/Renderer.php:379
+#: src/Publish/Renderer.php:416
 msgid "Coverage"
 msgstr ""
 
-#: src/Publish/Renderer.php:380
+#: src/Publish/Renderer.php:417
 msgid ""
 "Sources are described by verifiable attributes, not by political leaning."
 msgstr ""
 
-#: src/Publish/Renderer.php:391
+#: src/Publish/Renderer.php:428
 msgid "Who reports"
 msgstr ""
 
-#: src/Publish/Renderer.php:392
+#: src/Publish/Renderer.php:429
 msgid "Outlet"
 msgstr ""
 
-#: src/Publish/Renderer.php:392
+#: src/Publish/Renderer.php:429
 msgid "Owner"
 msgstr ""
 
-#: src/Publish/Renderer.php:392
+#: src/Publish/Renderer.php:429
 msgid "First report"
 msgstr ""
 
 #. translators: %d: number of further articles
-#: src/Publish/Renderer.php:407
+#: src/Publish/Renderer.php:444
 #, php-format
 msgid "+%d article"
 msgid_plural "+%d articles"
@@ -1109,7 +1103,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: outlets, 2: owner
-#: src/Publish/Renderer.php:421
+#: src/Publish/Renderer.php:458
 #, php-format
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr ""
@@ -1122,7 +1116,8 @@ msgstr ""
 msgid "Another run is still active."
 msgstr ""
 
-#: src/Sources/SourcePostType.php:28 src/Sources/SourcePostType.php:32
+#: src/Admin/Branding.php:47 src/Sources/SourcePostType.php:28
+#: src/Sources/SourcePostType.php:32
 msgid "Sources"
 msgstr ""
 
@@ -1146,115 +1141,116 @@ msgstr ""
 msgid "No sources found."
 msgstr ""
 
-#: src/Sources/SourcePostType.php:109
+#: src/Sources/SourcePostType.php:110
 msgid "normal"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:110
+#: src/Sources/SourcePostType.php:111
 msgid "secured (official or primary source)"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:122
+#: src/Sources/SourcePostType.php:123
 msgid "commercial"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:123
+#: src/Sources/SourcePostType.php:124
 msgid "public service (licence fee)"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:124
+#: src/Sources/SourcePostType.php:125
 msgid "state-run"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:125
+#: src/Sources/SourcePostType.php:126
 msgid "non-profit/foundation"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:126
+#: src/Sources/SourcePostType.php:127
 msgid "members/subscriptions/donations"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:127
+#: src/Sources/SourcePostType.php:128
 msgid "party or association"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:139
+#: src/Sources/SourcePostType.php:140
 msgid "news agency"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:140
+#: src/Sources/SourcePostType.php:141
 msgid "broadcaster"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:141
+#: src/Sources/SourcePostType.php:142
 msgid "daily/weekly newspaper"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:142
+#: src/Sources/SourcePostType.php:143
 msgid "tabloid"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:143
+#: src/Sources/SourcePostType.php:144
 msgid "regional outlet"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:144
+#: src/Sources/SourcePostType.php:145
 msgid "online-only outlet"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:145
+#: src/Sources/SourcePostType.php:146
 msgid "trade publication"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:146
+#: src/Sources/SourcePostType.php:147
 msgid "authority/institution"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:147
+#: src/Sources/SourcePostType.php:148
 msgid "blog/newsletter"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:159
+#: src/Sources/SourcePostType.php:160
 msgid "member of a press council"
 msgstr ""
 
-#: src/Sources/SourcePostType.php:160
+#: src/Sources/SourcePostType.php:161
 msgid "no press council"
 msgstr ""
 
-#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php:71
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr ""
 
-#: src/Sources/Folders.php
+#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:450
+#: src/Sources/Folders.php:30
 msgid "Folders"
 msgstr ""
 
-#: src/Sources/Folders.php
+#: src/Admin/SourcesAdmin.php:799 src/Sources/Folders.php:31
 msgid "Folder"
 msgstr ""
 
-#: src/Sources/Folders.php
+#: src/Admin/SourcesAdmin.php:86 src/Sources/Folders.php:33
 msgid "All folders"
 msgstr ""
 
-#: src/Sources/Folders.php
+#: src/Sources/Folders.php:34
 msgid "Edit folder"
 msgstr ""
 
-#: src/Sources/Folders.php
+#: src/Sources/Folders.php:35
 msgid "Add new folder"
 msgstr ""
 
-#: src/Sources/Folders.php
+#: src/Sources/Folders.php:36
 msgid "Search folders"
 msgstr ""
 
-#: src/Sources/Folders.php
+#: src/Sources/Folders.php:37
 msgid "No folders found."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:59
 msgid ""
 "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or"
 " \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". "
@@ -1264,222 +1260,237 @@ msgid ""
 "are comments. Rules apply when feeds are fetched."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:313
 msgid "Activate"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:314
 msgid "Deactivate"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:315
 msgid "Load article text: on"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:316
 msgid "Load article text: off"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:317
 msgid "Fetch every 15 minutes"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:319
 msgid "Fetch every hour"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:355 src/Admin/SourcesAdmin.php:367
+#: src/Admin/SourcesAdmin.php:503
 msgid "Filter rules"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:380
 msgid "– leave unchanged –"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:382 src/Admin/SourcesAdmin.php:755
 msgid "off"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:123 src/Admin/SourcesAdmin.php:385
 msgid "Active"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:386
 msgid "Load article text"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:398
 msgid ""
 "Values you choose here are set on all sources in this folder and its "
 "subfolders when you save. Empty or unchanged leaves them as they are."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:548
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:551
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:554
 #, php-format
 msgid ""
 "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used "
 "instead."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:556
 msgid "Article text: not enough pages tried yet."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:709
 msgid "Article text"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:799
 msgid "optional, e.g. Austria"
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:799
 msgid "Folders from an OPML file are created automatically."
 msgstr ""
 
-#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php:436
 #, php-format
 msgid "%d source updated."
 msgid_plural "%d sources updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php
-msgid "Filters for all sources"
-msgstr ""
-
-#: src/Admin/SettingsPage.php
-msgid "Rules"
-msgstr ""
-
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:104
 msgid "text loaded"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:105
 msgid "paywall"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:106
 msgid "consent or login page"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:107
 msgid "page does not match the headline"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:108
 msgid "no article text found"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:109
 msgid "redirect to another site"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:110
 msgid "canonical address on another site"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:111
 msgid "network error"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:112
 msgid "server error"
 msgstr ""
 
-#: src/Fetch/FullText.php
+#: src/Fetch/FullText.php:113
 msgid "not a web page"
 msgstr ""
 
+#: src/Check/Length.php:43
 msgid "short: summary only"
 msgstr ""
 
+#: src/Check/Length.php:45
 msgid "medium: summary and text of about %d words"
 msgstr ""
 
+#: src/Check/Length.php:47
 msgid "detailed: summary and text of about %d words"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:486
 msgid "Length of posts"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:486
 msgid ""
 "The word count is a guideline for the AI, not a hard limit. Longer texts "
 "only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr ""
 
-msgid "Different length per language (one \"code=level\" per line, e.g. en=long)"
-msgstr ""
-
+#: src/Fetch/Tier.php:52
 msgid "full text"
 msgstr ""
 
+#: src/Fetch/Tier.php:53
 msgid "teaser only"
 msgstr ""
 
+#: src/Fetch/Tier.php:54
 msgid "metadata only"
 msgstr ""
 
+#: src/Fetch/Tier.php:95
 msgid "Only a teaser was available from: %s."
 msgstr ""
 
+#: src/Fetch/Tier.php:99
 msgid "Only metadata (headline, date) was available from: %s."
 msgstr ""
 
+#: src/Publish/Renderer.php:314
 msgid "Basis of the check:"
 msgstr ""
 
+#: src/Publish/Renderer.php:314
 msgid ""
 "These outlets could only be compared on that basis; no paywall was bypassed."
 msgstr ""
 
+#: src/Fetch/FullText.php:114
 msgid "blocked by robots.txt"
 msgstr ""
 
+#: src/Fetch/FullText.php:115
 msgid "text and data mining reserved"
 msgstr ""
 
+#: src/Admin/SourcesAdmin.php:527
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr ""
 
+#: src/Publish/Images.php:46
 msgid "image of a source, otherwise an AI illustration"
 msgstr ""
 
+#: src/Publish/Images.php:47
 msgid "image of a source only"
 msgstr ""
 
+#: src/Publish/Images.php:48
 msgid "no featured images"
 msgstr ""
 
+#: src/Publish/Images.php:136
 msgid "AI-generated illustration:"
 msgstr ""
 
+#: src/Publish/Images.php:147
 msgid "AI-generated illustration, not a photo of the event."
 msgstr ""
 
+#: src/Publish/Images.php:151
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:56
 msgid "At most this many AI images per day as featured image (0 = none)"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:57
 msgid "Default featured image (media ID, 0 = none)"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:571
 msgid "Featured image"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:571
 msgid ""
 "Source images are shown with credit; copyright stays with the owner, switch "
 "it off per source if needed. AI illustrations need an OpenAI key (AI "
@@ -1487,19 +1498,24 @@ msgid ""
 " real people or events. A featured image you set yourself is never replaced."
 msgstr ""
 
+#: src/Admin/SourcesAdmin.php:502
 msgid "Do not use images of this source as featured image"
 msgstr ""
 
+#: src/AI/Anthropic.php:39
 msgid "Workspace ID (optional, only for keys tied to a workspace)"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:476
 msgid "Language of posts"
 msgstr ""
 
 #. translators: %s: language of the WordPress site
+#: src/Admin/SettingsPage.php:480
 msgid "Language of this site (%s)"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:485
 msgid ""
 "Summary, claims, section names and labels of the posts are written in this "
 "language, whatever language the sources use. Quotes stay in their original "
@@ -1508,26 +1524,351 @@ msgid ""
 "language."
 msgstr ""
 
+#: src/Admin/SettingsPage.php:603
 msgid "Event began at most this many hours ago"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:604
 msgid "Show as breaking news for this many hours"
 msgstr ""
 
+#: src/Publish/Images.php:45
 msgid "AI illustration first, otherwise the image of a source"
 msgstr ""
 
+#: src/Publish/Images.php:323
 msgid "The image service returned no usable image."
 msgstr ""
 
+#: src/Admin/SettingsPage.php:566
 msgid "AI images: not possible, no OpenAI key in the AI settings."
 msgstr ""
 
+#: src/Admin/SettingsPage.php:566
 msgid "AI images: daily limit reached or set to 0."
 msgstr ""
 
+#: src/Admin/SettingsPage.php:565
 msgid "AI images: ready, %d left today."
 msgstr ""
 
+#: src/Admin/SettingsPage.php:569
 msgid "Last error (%1$s): %2$s"
+msgstr ""
+
+#: src/Admin/Branding.php:61
+msgid "Factchecker"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:220
+msgid "Run"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:221
+msgid "Grouping & check"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:224
+msgid "Images"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:225
+msgid "Filters"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:245
+msgid ""
+"How often a run starts: fetching feeds, grouping, checking and publishing. "
+"Recommended: 15."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:245 src/Admin/SettingsPage.php:652
+msgid "minutes"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:246
+msgid ""
+"Limits the load of one run. Feeds not reached are fetched in the next run."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:246
+msgid "feeds"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:247
+msgid ""
+"Only for sources with \"load article text\". 0 turns loading article pages "
+"off."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:247
+msgid "pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:248
+msgid ""
+"Reports that did not become a post are removed after this time. Posts stay."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:248
+msgid "days"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:249
+msgid "Reports further apart than this are not put into one event."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:249 src/Admin/SettingsPage.php:652
+msgid "hours"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:250
+msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:250
+msgid "cases"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:251
+msgid ""
+"Events with fewer outlets wait for more reports before the AI checks them."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:251 src/Admin/SettingsPage.php:257
+msgid "outlets"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:252
+msgid "Protects your AI budget and keeps a run short."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:252 src/Admin/SettingsPage.php:253
+msgid "checks"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:253
+msgid "Hard limit per 24 hours, whatever the other settings say."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:254
+msgid "0 = no AI images. Every image uses credit of your OpenAI account."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:254
+msgid "images"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:255
+msgid "Used when neither the sources nor the AI supply an image."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:256
+msgid ""
+"Including the parent category: 3 means parent category, section and sub-"
+"section."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:256
+msgid "levels"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:257
+msgid ""
+"Events with fewer outlets wait until more report; officially confirmed "
+"events are always posted."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:258
+msgid ""
+"Without a system cron this keeps the plugin running. With an external cron "
+"you can switch it off."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:259
+msgid ""
+"Reports that are neither clearly the same nor clearly different are decided "
+"by the AI. Without it they stay apart."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:260
+msgid ""
+"Helps search engines show the rating. Does not change what visitors see."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:308
+msgid "No setting matches your search."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:309 src/Admin/SettingsPage.php:687
+msgid "You have unsaved changes."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:310
+msgid "Copied"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:311
+msgid "Choose default image"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:312
+msgid "Use this image"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:313 src/Admin/SettingsPage.php:577
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:314
+msgid "Move up"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:315
+msgid "Move down"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:316
+msgid "Make a sub-section"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:317
+msgid "Move out of the sub-section"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:318
+msgid "Add section"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:319
+msgid "Section name"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:320
+msgid "Drag to reorder"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:367
+msgid "Default: %1$d (allowed: %2$d to %3$d)."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:390
+msgid "Advanced settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:390
+msgid "Reset these fields to their defaults"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:441
+msgid "Copy"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:500
+msgid "Different length per language"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:502
+msgid "Overrides the length above for posts in that language."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:519
+msgid "Language"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:519
+msgid "– language –"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:523
+msgid "Length"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:529
+msgid "Add language"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:536
+msgid ""
+"The AI assigns each event to one of these sections and, where one fits, to a"
+" sub-section. \"Other\" is always included. Drag rows to reorder them, use "
+"the arrows to make a row a sub-section."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:538
+msgid ""
+"Without the script: one section per line, a sub-section as \"Politics > "
+"Domestic\"."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:555
+msgid "Category levels"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:576
+msgid "Default featured image"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:577
+msgid "Choose image"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:587
+msgid "Rules for all sources"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:671
+msgid "Search settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:671
+msgid "Search settings …"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:124
+msgid "Inactive"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:125
+msgid "With errors"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:126
+msgid "Not fetched for a day"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:224
+msgid "All languages"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:225
+msgid "All countries"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:318
+msgid "Fetch every 30 minutes"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:320
+msgid "Fetch every 6 hours"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:321
+msgid "Reset fetch errors"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:739
+msgid "not fetched yet"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:740
+msgid "error"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:741
+msgid "not fetched for a long time"
+msgstr ""
+
+#: src/Admin/SourcesAdmin.php:742
+msgid "ok"
 msgstr ""

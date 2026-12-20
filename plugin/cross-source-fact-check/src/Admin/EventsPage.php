@@ -169,6 +169,7 @@ final class EventsPage {
 		$group    = (array) get_option( 'factchecker_last_group_summary', array() );
 		echo '<div class="wrap">';
 		Branding::heading( __( 'Events', 'cross-source-fact-check' ) );
+		Branding::nav( self::SLUG );
 		echo '<p>';
 		if ( $fetch ) {
 			printf(

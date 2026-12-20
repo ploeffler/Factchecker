@@ -39,6 +39,11 @@ final class SourcesAdmin {
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
 		add_filter( 'parent_file', array( self::class, 'parent_file' ) );
 		add_action( 'restrict_manage_posts', array( self::class, 'folder_filter' ) );
+		add_action( 'restrict_manage_posts', array( self::class, 'attribute_filters' ), 11 );
+		add_filter( 'views_edit-' . SourcePostType::NAME, array( self::class, 'views' ) );
+		add_action( 'pre_get_posts', array( self::class, 'filter_query' ) );
+		add_filter( 'posts_search', array( self::class, 'search_feed_url' ), 10, 2 );
+		add_filter( 'manage_edit-' . SourcePostType::NAME . '_sortable_columns', array( self::class, 'sortable' ) );
 		add_filter( 'bulk_actions-edit-' . SourcePostType::NAME, array( self::class, 'bulk_actions' ) );
 		add_filter( 'handle_bulk_actions-edit-' . SourcePostType::NAME, array( self::class, 'handle_bulk' ), 10, 3 );
 		add_action( Folders::TAXONOMY . '_add_form_fields', array( self::class, 'folder_add_fields' ) );
@@ -87,6 +92,217 @@ final class SourcesAdmin {
 	}
 
 	/**
+	 * Status of a source for the list: inactive, new, error, stale (active, but
+	 * not fetched for more than a day) or ok.
+	 *
+	 * @param bool   $active Active.
+	 * @param int    $last   Time of the last fetch, 0 = never.
+	 * @param string $error  Last error.
+	 * @param int    $now    Current time.
+	 */
+	public static function state( bool $active, int $last, string $error, int $now ): string {
+		if ( ! $active ) {
+			return 'inactive';
+		}
+		if ( ! $last ) {
+			return 'new';
+		}
+		if ( '' !== $error ) {
+			return 'error';
+		}
+		return $now - $last > DAY_IN_SECONDS ? 'stale' : 'ok';
+	}
+
+	/**
+	 * Views of the list: key => label.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function view_labels(): array {
+		return array(
+			'active'   => __( 'Active', 'cross-source-fact-check' ),
+			'inactive' => __( 'Inactive', 'cross-source-fact-check' ),
+			'error'    => __( 'With errors', 'cross-source-fact-check' ),
+			'stale'    => __( 'Not fetched for a day', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Meta query of a view; empty for unknown views.
+	 *
+	 * @param string $view Key from view_labels().
+	 * @param int    $now  Current time.
+	 * @return array<int|string,mixed>
+	 */
+	public static function view_meta_query( string $view, int $now ): array {
+		$active = array(
+			'key'   => 'fc_active',
+			'value' => '1',
+		);
+		switch ( $view ) {
+			case 'active':
+				return array( $active );
+			case 'inactive':
+				return array(
+					'relation' => 'OR',
+					array(
+						'key'     => 'fc_active',
+						'compare' => 'NOT EXISTS',
+					),
+					array(
+						'key'     => 'fc_active',
+						'value'   => array( '', '0' ),
+						'compare' => 'IN',
+					),
+				);
+			case 'error':
+				return array(
+					$active,
+					array(
+						'key'     => 'fc_last_error',
+						'value'   => '',
+						'compare' => '!=',
+					),
+				);
+			case 'stale':
+				return array(
+					$active,
+					array(
+						'relation' => 'OR',
+						array(
+							'key'     => 'fc_last_fetch',
+							'compare' => 'NOT EXISTS',
+						),
+						array(
+							'key'     => 'fc_last_fetch',
+							'value'   => $now - DAY_IN_SECONDS,
+							'type'    => 'NUMERIC',
+							'compare' => '<',
+						),
+					),
+				);
+		}
+		return array();
+	}
+
+	/**
+	 * Adds the status views with counts ("All | Active (290) | With errors (7)").
+	 *
+	 * @param array<string,string> $views Views.
+	 * @return array<string,string>
+	 */
+	public static function views( array $views ): array {
+		$current = isset( $_GET['fc_view'] ) ? sanitize_key( wp_unslash( $_GET['fc_view'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		foreach ( self::view_labels() as $key => $label ) {
+			$query                 = new \WP_Query(
+				array(
+					'post_type'              => SourcePostType::NAME,
+					'post_status'            => 'any',
+					'fields'                 => 'ids',
+					'posts_per_page'         => 1,
+					'update_post_term_cache' => false,
+					'update_post_meta_cache' => false,
+					'meta_query'             => self::view_meta_query( $key, time() ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- counts for the list views.
+				)
+			);
+			$views[ 'fc_' . $key ] = '<a href="' . esc_url( add_query_arg( 'fc_view', $key, admin_url( 'edit.php?post_type=' . SourcePostType::NAME ) ) ) . '"' . ( $current === $key ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . ' <span class="count">(' . (int) $query->found_posts . ')</span></a>';
+		}
+		return $views;
+	}
+
+	/**
+	 * Language and country filters above the list.
+	 *
+	 * @param string $post_type Post type of the list.
+	 */
+	public static function attribute_filters( string $post_type ): void {
+		if ( SourcePostType::NAME !== $post_type ) {
+			return;
+		}
+		global $wpdb;
+		foreach ( array(
+			'fc_language' => __( 'All languages', 'cross-source-fact-check' ),
+			'fc_country'  => __( 'All countries', 'cross-source-fact-check' ),
+		) as $key => $all ) {
+			$values = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> '' ORDER BY meta_value LIMIT 200", $key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- distinct values for a filter.
+			if ( ! $values ) {
+				continue;
+			}
+			$chosen = isset( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filter.
+			echo '<select name="' . esc_attr( $key ) . '" aria-label="' . esc_attr( $all ) . '"><option value="">' . esc_html( $all ) . '</option>';
+			foreach ( $values as $value ) {
+				echo '<option value="' . esc_attr( $value ) . '"' . selected( $chosen, $value, false ) . '>' . esc_html( $value ) . '</option>';
+			}
+			echo '</select>';
+		}
+	}
+
+	/**
+	 * Applies view, language, country and sorting to the source list.
+	 *
+	 * @param \WP_Query $query Query.
+	 */
+	public static function filter_query( \WP_Query $query ): void {
+		if ( ! is_admin() || ! $query->is_main_query() || SourcePostType::NAME !== $query->get( 'post_type' ) ) {
+			return;
+		}
+		$meta = (array) $query->get( 'meta_query' );
+		$view = isset( $_GET['fc_view'] ) ? sanitize_key( wp_unslash( $_GET['fc_view'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filter.
+		if ( isset( self::view_labels()[ $view ] ) ) {
+			$meta[] = self::view_meta_query( $view, time() );
+		}
+		foreach ( array( 'fc_language', 'fc_country' ) as $key ) {
+			$value = isset( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filter.
+			if ( '' !== $value ) {
+				$meta[] = array(
+					'key'   => $key,
+					'value' => $value,
+				);
+			}
+		}
+		if ( $meta ) {
+			$query->set( 'meta_query', $meta ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- admin list filter.
+		}
+		$sorts = array(
+			'fc_status'  => array( 'fc_last_fetch', 'meta_value_num' ),
+			'fc_country' => array( 'fc_country', 'meta_value' ),
+		);
+		$order = (string) $query->get( 'orderby' );
+		if ( isset( $sorts[ $order ] ) ) {
+			$query->set( 'meta_key', $sorts[ $order ][0] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- admin list sorting.
+			$query->set( 'orderby', $sorts[ $order ][1] );
+		}
+	}
+
+	/**
+	 * Also finds sources by the address of their feed.
+	 *
+	 * @param string    $search Search clause.
+	 * @param \WP_Query $query  Query.
+	 */
+	public static function search_feed_url( string $search, \WP_Query $query ): string {
+		global $wpdb;
+		if ( '' === $search || ! is_admin() || ! $query->is_main_query() || SourcePostType::NAME !== $query->get( 'post_type' ) || '' === (string) $query->get( 's' ) ) {
+			return $search;
+		}
+		$like = '%' . $wpdb->esc_like( (string) $query->get( 's' ) ) . '%';
+		$sub  = $wpdb->prepare( "{$wpdb->posts}.ID IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key IN ('fc_feed_url','fc_site_url') AND meta_value LIKE %s)", $like ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names only.
+		return preg_replace( '/^\s*AND\s*\(/', ' AND ( ' . $sub . ' OR ', $search, 1 );
+	}
+
+	/**
+	 * Sortable columns.
+	 *
+	 * @param array<string,string> $columns Columns.
+	 * @return array<string,string>
+	 */
+	public static function sortable( array $columns ): array {
+		$columns['fc_status'] = 'fc_status';
+		$columns['fc_attrs']  = 'fc_country';
+		return $columns;
+	}
+
+	/**
 	 * Bulk actions for the source list.
 	 *
 	 * @param array<string,string> $actions Actions.
@@ -99,7 +315,10 @@ final class SourcesAdmin {
 			'fc_fulltext_on'  => __( 'Load article text: on', 'cross-source-fact-check' ),
 			'fc_fulltext_off' => __( 'Load article text: off', 'cross-source-fact-check' ),
 			'fc_interval_15'  => __( 'Fetch every 15 minutes', 'cross-source-fact-check' ),
+			'fc_interval_30'  => __( 'Fetch every 30 minutes', 'cross-source-fact-check' ),
 			'fc_interval_60'  => __( 'Fetch every hour', 'cross-source-fact-check' ),
+			'fc_interval_360' => __( 'Fetch every 6 hours', 'cross-source-fact-check' ),
+			'fc_clear_errors' => __( 'Reset fetch errors', 'cross-source-fact-check' ),
 		);
 	}
 
@@ -117,7 +336,10 @@ final class SourcesAdmin {
 			'fc_fulltext_on'  => array( 'fulltext' => true ),
 			'fc_fulltext_off' => array( 'fulltext' => false ),
 			'fc_interval_15'  => array( 'interval' => 15 ),
+			'fc_interval_30'  => array( 'interval' => 30 ),
 			'fc_interval_60'  => array( 'interval' => 60 ),
+			'fc_interval_360' => array( 'interval' => 360 ),
+			'fc_clear_errors' => array( 'clear_errors' => true ),
 		)[ $action ] ?? null;
 		if ( null === $settings || ! current_user_can( 'manage_options' ) ) {
 			return $redirect;
@@ -511,6 +733,15 @@ final class SourcesAdmin {
 			case 'fc_status':
 				$last  = (int) get_post_meta( $post_id, 'fc_last_fetch', true );
 				$error = (string) get_post_meta( $post_id, 'fc_last_error', true );
+				$state = self::state( (bool) get_post_meta( $post_id, 'fc_active', true ), $last, $error, time() );
+				$dots  = array(
+					'inactive' => array( '#a7aaad', __( 'inactive', 'cross-source-fact-check' ) ),
+					'new'      => array( '#a7aaad', __( 'not fetched yet', 'cross-source-fact-check' ) ),
+					'error'    => array( '#b32d2e', __( 'error', 'cross-source-fact-check' ) ),
+					'stale'    => array( '#dba617', __( 'not fetched for a long time', 'cross-source-fact-check' ) ),
+					'ok'       => array( '#00a32a', __( 'ok', 'cross-source-fact-check' ) ),
+				);
+				echo '<span title="' . esc_attr( $dots[ $state ][1] ) . '" style="display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.4em;background:' . esc_attr( $dots[ $state ][0] ) . '"></span><span class="screen-reader-text">' . esc_html( $dots[ $state ][1] ) . '</span>';
 				if ( ! $last ) {
 					echo '–';
 				} elseif ( '' !== $error ) {
@@ -555,6 +786,7 @@ final class SourcesAdmin {
 		delete_transient( self::NOTICE );
 		echo '<div class="wrap">';
 		Branding::heading( __( 'Import sources', 'cross-source-fact-check' ) );
+		Branding::nav( self::IMPORT_SLUG );
 		if ( $notice ) {
 			echo '<div class="notice notice-info"><p>' . esc_html( $notice ) . '</p></div>';
 		}

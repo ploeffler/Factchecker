@@ -21,6 +21,16 @@ final class Categories {
 	public const RATING_TAX      = 'fc_rating';
 	public const REGION_TAX      = 'fc_region';
 	public const BREAKING_OPTION = 'factchecker_breaking_category';
+	public const SEPARATOR       = ' > ';
+	public const DEPTH_OPTION    = 'factchecker_category_depth';
+
+	/**
+	 * Levels of the category hierarchy including the parent category, 2 to 5.
+	 * With 3 (default): News, section, sub-section.
+	 */
+	public static function max_depth(): int {
+		return min( 5, max( 2, (int) get_option( self::DEPTH_OPTION, 3 ) ) );
+	}
 
 	/**
 	 * Section for everything else; always part of the list.
@@ -49,13 +59,13 @@ final class Categories {
 	}
 
 	/**
-	 * Configured ressorts, one per line; always contains the fallback.
+	 * Top-level ressorts, one per line; always contains the fallback. Sub-sections
+	 * ("Politics > Domestic") are not part of this list, see paths().
 	 *
 	 * @return string[]
 	 */
 	public static function ressorts(): array {
-		$raw  = get_option( self::RESSORTS_OPTION, '' );
-		$list = '' === trim( (string) $raw ) ? self::defaults() : self::parse( (string) $raw );
+		$list = array_keys( self::tree() );
 		if ( ! in_array( self::fallback(), $list, true ) ) {
 			$list[] = self::fallback();
 		}
@@ -63,20 +73,103 @@ final class Categories {
 	}
 
 	/**
-	 * Ressort names from text, one per line, without duplicates.
+	 * Configured sections as tree: name => children (same shape, recursive).
+	 *
+	 * @return array<string,array>
+	 */
+	public static function tree(): array {
+		$raw = get_option( self::RESSORTS_OPTION, '' );
+		return '' === trim( (string) $raw ) ? array_fill_keys( self::defaults(), array() ) : self::parse_tree( (string) $raw );
+	}
+
+	/**
+	 * All section paths in order, e.g. "Politics", "Politics > Domestic".
+	 *
+	 * @param array<string,array>|null $tree   Tree, default the configured one.
+	 * @param string                   $prefix Path so far.
+	 * @return string[]
+	 */
+	public static function paths( ?array $tree = null, string $prefix = '' ): array {
+		$out = array();
+		foreach ( $tree ?? self::tree() as $name => $children ) {
+			$path  = $prefix . $name;
+			$out[] = $path;
+			$out   = array_merge( $out, self::paths( $children, $path . self::SEPARATOR ) );
+		}
+		return $out;
+	}
+
+	/**
+	 * Section tree from text. A line is "Name", a path "Parent > Child" or a
+	 * child indented below its parent (tab or at least two spaces per level).
+	 * Duplicates (ignoring case) are merged, missing parents are added.
+	 *
+	 * @param string $text Text.
+	 * @return array<string,array>
+	 */
+	public static function parse_tree( string $text ): array {
+		$tree  = array();
+		$stack = array(); // indent width => path array.
+		foreach ( preg_split( '/\R/u', $text ) as $line ) {
+			if ( '' === trim( $line ) ) {
+				continue;
+			}
+			preg_match( '/^[ \t]*/', $line, $m );
+			$indent = strlen( str_replace( "\t", '  ', $m[0] ) );
+			$parts  = array();
+			foreach ( explode( '>', $line ) as $part ) {
+				$part = trim( preg_replace( '/\s+/u', ' ', $part ) );
+				if ( '' !== $part && mb_strlen( $part ) <= 60 ) {
+					$parts[] = $part;
+				}
+			}
+			if ( ! $parts ) {
+				continue;
+			}
+			while ( $stack && array_key_last( $stack ) >= $indent ) {
+				array_pop( $stack );
+			}
+			$base             = $stack ? end( $stack ) : array();
+			$path             = array_merge( $base, $parts );
+			$stack[ $indent ] = $path;
+			$node             = &$tree;
+			foreach ( $path as $name ) {
+				$existing = null;
+				foreach ( array_keys( $node ) as $key ) {
+					if ( 0 === strcasecmp( (string) $key, $name ) ) {
+						$existing = $key;
+						break;
+					}
+				}
+				$key = $existing ?? $name;
+				if ( null === $existing ) {
+					$node[ $key ] = array();
+				}
+				$node = &$node[ $key ];
+			}
+			unset( $node );
+		}
+		return $tree;
+	}
+
+	/**
+	 * Tree as normalized text: one path per line, parents before children.
+	 *
+	 * @param array<string,array> $tree Tree.
+	 */
+	public static function tree_text( array $tree ): string {
+		return implode( "\n", self::paths( $tree ) );
+	}
+
+	/**
+	 * Ressort names from text, one per line, without duplicates; sub-sections
+	 * are ignored.
 	 *
 	 * @param string $text Text.
 	 * @return string[]
 	 */
 	public static function parse( string $text ): array {
-		$names = array();
-		foreach ( preg_split( '/\R/u', $text ) as $line ) {
-			$line = trim( preg_replace( '/\s+/u', ' ', $line ) );
-			if ( '' !== $line && mb_strlen( $line ) <= 60 ) {
-				$names[ mb_strtolower( $line ) ] = $names[ mb_strtolower( $line ) ] ?? $line;
-			}
-		}
-		return array_values( $names );
+		return array_keys( self::parse_tree( $text ) );
 	}
 
 	/**

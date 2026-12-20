@@ -137,7 +137,19 @@ final class PublishTest extends TestCase {
 	}
 
 	public function test_ressort_list_parsing(): void {
-		$this->assertSame( array( 'Politik', 'Lokales Graz' ), Categories::parse( "Politik\n\n  Lokales   Graz \npolitik\n" ) );
+		$this->assertSame( array( 'Politik', 'Lokales Graz' ), Categories::parse( "Politik\n\nLokales   Graz \npolitik\n" ) );
+	}
+
+	public function test_ressort_tree_from_indentation_and_paths(): void {
+		$text = "Politik\n  Inland\n    Wahl\n  Ausland\nPolitik > Wahlen\nsport > Fußball\nSport\nWirtschaft";
+		$tree = Categories::parse_tree( $text );
+		$this->assertSame( array( 'Politik', 'sport', 'Wirtschaft' ), array_keys( $tree ) );
+		$this->assertSame(
+			array( 'Politik', 'Politik > Inland', 'Politik > Inland > Wahl', 'Politik > Ausland', 'Politik > Wahlen', 'sport', 'sport > Fußball', 'Wirtschaft' ),
+			Categories::paths( $tree )
+		);
+		$this->assertSame( $tree, Categories::parse_tree( Categories::tree_text( $tree ) ), 'text form round-trips' );
+		$this->assertSame( array( 'Politik', 'sport', 'Wirtschaft' ), Categories::parse( $text ), 'sub-sections are not top-level ressorts' );
 	}
 
 	public function test_checker_returns_only_allowed_ressort_and_clean_tags(): void {
