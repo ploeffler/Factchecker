@@ -230,8 +230,8 @@ final class WebSource {
 			),
 			Listing::links( $page['body'], $page['final'], $rules )
 		);
-		if ( ! $items && Providers::available( 'tavily' ) ) {
-			foreach ( (array) Providers::tavily_map( $address ) as $url ) {
+		if ( ! $items && Providers::available( 'fetch' ) ) {
+			foreach ( (array) Providers::map( $address ) as $url ) {
 				if ( Url::same_site( $address, $url ) ) {
 					$items[] = array(
 						'url'       => $url,
@@ -265,10 +265,10 @@ final class WebSource {
 		if ( '' === $query ) {
 			return self::failed( __( 'Enter search terms.', 'cross-source-fact-check' ) );
 		}
-		if ( ! Providers::available( 'yep' ) ) {
+		if ( ! Providers::available( 'search' ) ) {
 			return self::failed( __( 'Search is not available: no Yep key or the daily limit is reached.', 'cross-source-fact-check' ) );
 		}
-		$result = Providers::yep_search(
+		$result = Providers::search(
 			$query,
 			array(
 				'language'        => (string) ( $config['language'] ?? '' ),
@@ -447,9 +447,9 @@ final class WebSource {
 				$page['status'] = 'tdm_reserved';
 			}
 			if ( 'ok' !== $page['status'] ) {
-				$status = $page['status'];
-				$tavily = in_array( $status, array( 'network_error', 'http_error' ), true ) && Providers::available( 'tavily' ) && Robots::url_allowed( $item['url'] );
-				$remote = $tavily ? Providers::tavily_extract( $item['url'] ) : null;
+				$status    = $page['status'];
+				$remote_ok = in_array( $status, array( 'network_error', 'http_error' ), true ) && Providers::available( 'fetch' ) && Robots::url_allowed( $item['url'] );
+				$remote    = $remote_ok ? Providers::extract( $item['url'] ) : null;
 				if ( null === $remote || '' === $title ) {
 					return null;
 				}

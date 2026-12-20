@@ -161,8 +161,8 @@ final class WebSourceTest extends TestCase {
 		$this->assertSame( strtotime( '2026-12-19' ), $search[0]['published'] );
 		$this->assertSame( array(), Providers::parse_search( array( 'foo' => 1 ) ) );
 		$this->assertCount( 1, Providers::parse_search( array( 'data' => array( 'results' => array( array( 'link' => 'https://e.org/x-y', 'title' => 'T', 'snippet' => 'S' ) ) ) ) ) );
-		$this->assertSame( 'Text', Providers::parse_extract( array( 'results' => array( array( 'raw_content' => ' Text ' ) ) ) ) );
-		$this->assertNull( Providers::parse_extract( array( 'results' => array() ) ) );
-		$this->assertSame( array( 'https://e.org/a', 'https://e.org/b' ), Providers::parse_map( array( 'results' => array( 'https://e.org/a', array( 'url' => 'https://e.org/b' ), 'nope' ) ) ) );
+		$this->assertSame( 'Text', \Factchecker\Fetch\Drivers\Tavily::parse_extract( array( 'results' => array( array( 'raw_content' => ' Text ' ) ) ) ) );
+		$this->assertNull( \Factchecker\Fetch\Drivers\Tavily::parse_extract( array( 'results' => array() ) ) );
+		$this->assertSame( array( 'https://e.org/a', 'https://e.org/b' ), \Factchecker\Fetch\Drivers\Tavily::parse_map( array( 'results' => array( 'https://e.org/a', array( 'url' => 'https://e.org/b' ), 'nope' ) ) ) );
 	}
 }

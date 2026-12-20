@@ -221,30 +221,6 @@ final class SettingsPage {
 				'sanitize_callback' => 'sanitize_textarea_field',
 			)
 		);
-		foreach ( \Factchecker\Fetch\Providers::services() as $service ) {
-			$key = $service['key'];
-			register_setting(
-				self::GROUP,
-				$key,
-				array(
-					'type'              => 'string',
-					'default'           => '',
-					'sanitize_callback' => static function ( $value ) use ( $key ): string {
-						$value = trim( sanitize_text_field( (string) $value ) );
-						return '' === $value ? (string) get_option( $key, '' ) : ( '-' === $value ? '' : $value );
-					},
-				)
-			);
-			register_setting(
-				self::GROUP,
-				$service['limit'],
-				array(
-					'type'              => 'integer',
-					'default'           => $service['default'],
-					'sanitize_callback' => static fn( $value ): int => min( 10000, max( 0, (int) $value ) ),
-				)
-			);
-		}
 		foreach ( self::switches() as $option => [ $default ] ) {
 			register_setting(
 				self::GROUP,
