@@ -35,7 +35,8 @@ final class Secrets {
 				}
 			}
 		}
-		$text = (string) preg_replace( '/\b(Bearer|Key|Basic)\s+[A-Za-z0-9._~+\/=-]{8,}/i', '$1 ***', $text );
+		$text = (string) preg_replace( '/\bBearer\s+[A-Za-z0-9._~+\/=-]{8,}/i', 'Bearer ***', $text );
+		$text = (string) preg_replace( '/\b(Key|Basic)\s+(?=[A-Za-z0-9._~+\/=-]*\d)[A-Za-z0-9._~+\/=-]{8,}/', '$1 ***', $text ); // Only tokens with a digit: "Key rejected" stays readable.
 		$text = (string) preg_replace( '/\b(?:sk|pk|rk)-[A-Za-z0-9_-]{8,}/', '***', $text );
 		$text = (string) preg_replace( '/\b(api_?key|token|key)=[^&\s"\']+/i', '$1=***', $text );
 		return $text;

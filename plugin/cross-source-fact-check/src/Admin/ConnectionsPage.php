@@ -1,0 +1,928 @@
+<?php
+/**
+ * Backend page "Factchecker › Connections": all connections to AI providers,
+ * image services, search and page-text services with status, limits and currency.
+ *
+ * @package Factchecker
+ */
+
+namespace Factchecker\Admin;
+
+use Factchecker\AI\AiException;
+use Factchecker\AI\Base;
+use Factchecker\AI\OpenHands;
+use Factchecker\AI\Registry;
+use Factchecker\Connections\Connection;
+use Factchecker\Connections\Currency;
+use Factchecker\Connections\Gate;
+use Factchecker\Connections\Quota;
+use Factchecker\Connections\Repository;
+use Factchecker\Connections\Secrets;
+use Factchecker\Connections\Status;
+use Factchecker\Connections\StatusStore;
+use Factchecker\Connections\Usage;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Overview, tabs per connection, limits and currency. Keys are never printed.
+ */
+final class ConnectionsPage {
+
+	public const SLUG     = 'factchecker-connections';
+	public const OLD_SLUG = 'factchecker-ai';
+	private const NOTICE  = 'factchecker_connections_notice';
+
+	/**
+	 * Registers menu, actions, the status request and the assets.
+	 */
+	public static function register(): void {
+		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
+		add_action( 'admin_init', array( self::class, 'redirect_old_slug' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
+		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init' ) as $action ) {
+			add_action( 'admin_post_factchecker_connection_' . $action, array( self::class, 'action_' . $action ) );
+		}
+		add_action( 'wp_ajax_factchecker_connection_status', array( self::class, 'ajax_status' ) );
+	}
+
+	/**
+	 * Adds this page below the Factchecker menu.
+	 */
+	public static function menu(): void {
+		add_submenu_page( EventsPage::SLUG, __( 'Connections', 'cross-source-fact-check' ), __( 'Connections', 'cross-source-fact-check' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+	}
+
+	/**
+	 * Bookmarks of the old "AI provider" page keep working.
+	 */
+	public static function redirect_old_slug(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only compares a page name.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( self::OLD_SLUG === $page && current_user_can( 'manage_options' ) ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+			exit;
+		}
+	}
+
+	/**
+	 * Loads script and style on this page only.
+	 *
+	 * @param string $hook Admin page hook.
+	 */
+	public static function enqueue( $hook ): void {
+		if ( false === strpos( (string) $hook, self::SLUG ) ) {
+			return;
+		}
+		wp_enqueue_style( 'factchecker-connections', plugins_url( 'assets/admin-connections.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
+		wp_enqueue_script( 'factchecker-connections', plugins_url( 'assets/admin-connections.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
+		wp_localize_script(
+			'factchecker-connections',
+			'factcheckerConnections',
+			array(
+				'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+				'nonce'    => wp_create_nonce( 'factchecker_connection_status' ),
+				'checking' => __( 'Checking …', 'cross-source-fact-check' ),
+				'failed'   => __( 'The check did not answer.', 'cross-source-fact-check' ),
+			)
+		);
+	}
+
+	// ---------------------------------------------------------------- display data (no WordPress output).
+
+	/**
+	 * Titles of the groups of connections.
+	 *
+	 * @return array<string,string> Type => title.
+	 */
+	public static function type_labels(): array {
+		return array(
+			'ai'     => __( 'AI providers', 'cross-source-fact-check' ),
+			'image'  => __( 'Image services', 'cross-source-fact-check' ),
+			'search' => __( 'News search', 'cross-source-fact-check' ),
+			'fetch'  => __( 'Page text', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Label of a connection state.
+	 *
+	 * @param string $state ok|error|unchecked|not_configured|off.
+	 */
+	public static function state_text( string $state ): string {
+		switch ( $state ) {
+			case Status::OK:
+				return __( 'OK', 'cross-source-fact-check' );
+			case Status::ERROR:
+				return __( 'Error', 'cross-source-fact-check' );
+			case Status::NOT_CONFIGURED:
+				return __( 'Not set up', 'cross-source-fact-check' );
+			case 'off':
+				return __( 'Off', 'cross-source-fact-check' );
+		}
+		return __( 'Not checked', 'cross-source-fact-check' );
+	}
+
+	/**
+	 * Symbol of a connection state (the text next to it carries the meaning, not the colour).
+	 *
+	 * @param string $state State.
+	 */
+	public static function state_symbol( string $state ): string {
+		return array(
+			Status::OK    => '✓',
+			Status::ERROR => '✕',
+			'off'         => '–',
+		)[ $state ] ?? '○';
+	}
+
+	/**
+	 * Number in the site's style.
+	 *
+	 * @param float $n        Number.
+	 * @param int   $decimals Decimals.
+	 */
+	private static function num( float $n, int $decimals = 0 ): string {
+		return function_exists( 'number_format_i18n' ) ? number_format_i18n( $n, $decimals ) : number_format( $n, $decimals );
+	}
+
+	/**
+	 * Text and bar for a quota: percent of the limit, unlimited, free or not queryable.
+	 *
+	 * @param Quota           $q Quota.
+	 * @param Connection|null $c Connection, to show an own amount limit in the currency it was entered in.
+	 * @return array{kind:string,text:string,percent:float|null}
+	 */
+	public static function quota_view( Quota $q, ?Connection $c = null ): array {
+		if ( Quota::UNLIMITED === $q->kind ) {
+			return array(
+				'kind'    => 'unlimited',
+				'text'    => __( 'unlimited', 'cross-source-fact-check' ),
+				'percent' => null,
+			);
+		}
+		if ( Quota::FREE === $q->kind ) {
+			return array(
+				'kind'    => 'free',
+				'text'    => __( 'free', 'cross-source-fact-check' ),
+				'percent' => null,
+			);
+		}
+		$percent = $q->percent();
+		if ( null === $percent ) {
+			$text = __( 'not queryable', 'cross-source-fact-check' );
+			if ( 'own' === $q->source && null !== $q->used ) {
+				/* translators: %s: number of calls */
+				$text .= ' · ' . sprintf( __( '%s calls today (own counter)', 'cross-source-fact-check' ), self::num( $q->used ) );
+			}
+			return array(
+				'kind'    => 'unknown',
+				'text'    => $text,
+				'percent' => null,
+			);
+		}
+		$shown = self::num( $percent );
+		if ( 'usd' === $q->unit ) {
+			$amount = $c && is_array( $c->limit_amount ) && 'own' === $q->source
+				? Currency::format( (float) $c->limit_amount['amount'], (string) $c->limit_amount['currency'] )
+				: Currency::format_usd( (float) $q->limit );
+			/* translators: 1: percent, 2: limit amount */
+			$text = sprintf( __( '%1$s %% of %2$s used', 'cross-source-fact-check' ), $shown, $amount );
+		} elseif ( 'credits' === $q->unit ) {
+			/* translators: 1: percent, 2: credits */
+			$text = sprintf( __( '%1$s %% of %2$s credits used', 'cross-source-fact-check' ), $shown, self::num( (float) $q->limit ) );
+		} else {
+			/* translators: 1: calls used, 2: calls allowed, 3: percent */
+			$text = sprintf( __( '%1$s of %2$s calls today (%3$s %%)', 'cross-source-fact-check' ), self::num( (float) $q->used ), self::num( (float) $q->limit ), $shown );
+		}
+		if ( 'own' === $q->source ) {
+			$text .= ' · ' . __( 'own counter', 'cross-source-fact-check' );
+		}
+		return array(
+			'kind'    => $percent >= 100 ? 'full' : ( $percent >= 80 ? 'high' : 'percent' ),
+			'text'    => $text,
+			'percent' => min( 100.0, $percent ),
+		);
+	}
+
+	/**
+	 * What to show as "state of balance or limit": the provider's figure when there is one,
+	 * else the own counter against the set limit, else unlimited (free services) or "limit missing".
+	 *
+	 * @param Connection  $c Connection.
+	 * @param Status|null $s Last status.
+	 * @return array{kind:string,text:string,percent:float|null}
+	 */
+	public static function standing( Connection $c, ?Status $s ): array {
+		$class = Repository::drivers()[ $c->driver ] ?? null;
+		$paid  = ( $class ? $class::paid() : true ) && '1' !== $c->get( 'free' );
+		if ( $s && $s->quota && 'provider' === $s->quota->source && Quota::UNKNOWN !== $s->quota->kind ) {
+			return self::quota_view( $s->quota, $c );
+		}
+		if ( $c->has_limit() ) {
+			return self::quota_view( Usage::quota( $c ), $c );
+		}
+		if ( ! $paid ) {
+			return self::quota_view( new Quota( Quota::UNLIMITED ), $c );
+		}
+		return array(
+			'kind'    => 'missing',
+			'text'    => __( 'Limit missing', 'cross-source-fact-check' ),
+			'percent' => null,
+		);
+	}
+
+	/**
+	 * Everything one row needs; also the answer of the status request.
+	 *
+	 * @param Connection  $c Connection.
+	 * @param Status|null $s Last status.
+	 * @return array<string,mixed>
+	 */
+	public static function row_data( Connection $c, ?Status $s ): array {
+		$state = ! $c->enabled ? 'off' : ( $s ? $s->state : Status::UNCHECKED );
+		$bits  = array();
+		if ( $s && $c->enabled ) {
+			foreach ( array( $s->account, $s->model ) as $bit ) {
+				if ( null !== $bit && '' !== $bit ) {
+					$bits[] = $bit;
+				}
+			}
+			if ( null !== $s->latency_ms ) {
+				/* translators: %d: milliseconds */
+				$bits[] = sprintf( __( '%d ms', 'cross-source-fact-check' ), $s->latency_ms );
+			}
+		}
+		$blocked = '';
+		$code    = $c->enabled ? Gate::check( $c, 0.0 ) : null;
+		if ( null !== $code ) {
+			$blocked = Gate::reason_text( $code, $c );
+		}
+		$error = '';
+		if ( $s && null !== $s->error && '' !== $s->error ) {
+			$error = Secrets::mask( $s->error, $c ); // Defence in depth: stored text is already masked.
+			if ( $s->error_at ) {
+				$error .= ' (' . self::time( $s->error_at ) . ')';
+			}
+		}
+		return array(
+			'id'       => $c->id,
+			'state'    => $state,
+			'symbol'   => self::state_symbol( $state ),
+			'label'    => self::state_text( $state ),
+			'detail'   => implode( ' · ', $bits ),
+			'standing' => self::standing( $c, $s ),
+			'blocked'  => $blocked,
+			'error'    => $error,
+			'adopted'  => $c->limit_adopted ? __( 'Limit taken over from the update, please review.', 'cross-source-fact-check' ) : '',
+		);
+	}
+
+	/**
+	 * Date and time for display.
+	 *
+	 * @param int $t Timestamp.
+	 */
+	private static function time( int $t ): string {
+		return function_exists( 'wp_date' ) ? wp_date( 'Y-m-d H:i', $t ) : gmdate( 'Y-m-d H:i', $t ) . ' UTC';
+	}
+
+	// ---------------------------------------------------------------- saving (pure part).
+
+	/**
+	 * Applies a submitted form to a connection. Empty key fields keep the stored key.
+	 *
+	 * @param Connection          $c    Connection.
+	 * @param array<string,mixed> $post Unslashed form data.
+	 */
+	public static function apply_post( Connection $c, array $post ): Connection {
+		$class    = Repository::drivers()[ $c->driver ] ?? null;
+		$settings = $c->settings;
+		if ( $class ) {
+			foreach ( $class::fields() as $key => $spec ) {
+				$posted = isset( $post['f'][ $key ] ) ? trim( (string) $post['f'][ $key ] ) : '';
+				if ( 'password' === $spec[1] ) {
+					if ( ! empty( $post['clear'][ $key ] ) ) {
+						unset( $settings[ $key ] );
+					} elseif ( '' !== $posted ) {
+						$settings[ $key ] = sanitize_text_field( $posted );
+					}
+					continue;
+				}
+				if ( 'select' === $spec[1] ) {
+					$posted = isset( $spec[3] ) && array_key_exists( $posted, (array) $spec[3] ) ? $posted : (string) $spec[2];
+				} else {
+					$posted = 'url' === $spec[1] ? esc_url_raw( $posted ) : sanitize_text_field( $posted );
+				}
+				if ( '' === $posted ) {
+					unset( $settings[ $key ] );
+				} else {
+					$settings[ $key ] = $posted;
+				}
+			}
+		}
+		$label = isset( $post['label'] ) ? sanitize_text_field( (string) $post['label'] ) : '';
+
+		$calls = isset( $post['limit_calls'] ) ? (int) $post['limit_calls'] : 0;
+		$sum   = isset( $post['limit_amount'] ) ? (float) str_replace( ',', '.', (string) $post['limit_amount'] ) : 0.0;
+		$code  = strtoupper( sanitize_text_field( (string) ( $post['limit_currency'] ?? Currency::code() ) ) );
+		$code  = in_array( $code, Currency::supported(), true ) ? $code : Currency::code();
+		$old   = $c->limit_amount;
+		if ( $sum > 0 && is_array( $old ) && (float) $old['amount'] === $sum && $old['currency'] === $code ) {
+			$amount = $old; // Unchanged: keep the rate it was saved with.
+		} else {
+			$amount = $sum > 0 ? Currency::limit( $sum, $code ) : null;
+		}
+
+		return $c->with(
+			array(
+				'label'         => '' !== $label ? $label : $c->label,
+				'enabled'       => ! empty( $post['enabled'] ),
+				'settings'      => $settings,
+				'limit_calls'   => $calls > 0 ? $calls : null,
+				'limit_amount'  => $amount,
+				'order'         => isset( $post['order'] ) ? (int) $post['order'] : $c->order,
+				'limit_adopted' => false, // Saving the form confirms a taken-over limit.
+			)
+		);
+	}
+
+	/**
+	 * A new connection of a driver with the driver's usual purposes.
+	 *
+	 * @param string $driver Driver id.
+	 * @param string $label  Name; empty = the driver's name.
+	 */
+	public static function new_connection( string $driver, string $label = '' ): ?Connection {
+		$class = Repository::drivers()[ $driver ] ?? null;
+		if ( ! $class ) {
+			return null;
+		}
+		$label = '' !== trim( $label ) ? trim( $label ) : $class::label();
+		return new Connection( '', $driver, $label, true, 'ai' === $class::type() ? Base::PURPOSES : array( $class::type() ) );
+	}
+
+	// ---------------------------------------------------------------- actions.
+
+	/**
+	 * Stops without the right or a valid nonce.
+	 *
+	 * @param string $action Nonce action.
+	 */
+	private static function guard( string $action ): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
+		}
+		check_admin_referer( $action );
+	}
+
+	/**
+	 * Stores a one-time notice and returns to the page.
+	 *
+	 * @param bool   $ok   Success.
+	 * @param string $text Message.
+	 * @param string $tab  Connection to show.
+	 */
+	private static function back( bool $ok, string $text, string $tab = '' ): void {
+		set_transient(
+			self::NOTICE,
+			array(
+				'ok'   => $ok,
+				'text' => Secrets::mask( $text ),
+			),
+			60
+		);
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG . ( '' !== $tab ? '&tab=' . rawurlencode( $tab ) : '' ) ) );
+		exit;
+	}
+
+	/**
+	 * Posted connection id.
+	 */
+	private static function posted_id(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- called after guard().
+		return isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+	}
+
+	/**
+	 * Saves one connection.
+	 */
+	public static function action_save(): void {
+		self::guard( 'factchecker_connection_save' );
+		$c = Repository::get( self::posted_id() );
+		if ( ! $c ) {
+			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() ran; apply_post() sanitizes every field.
+		$saved = Repository::save( self::apply_post( $c, wp_unslash( $_POST ) ) );
+		StatusStore::forget( $saved->id );
+		self::back( true, __( 'Saved.', 'cross-source-fact-check' ), $saved->id );
+	}
+
+	/**
+	 * Adds a connection.
+	 */
+	public static function action_add(): void {
+		self::guard( 'factchecker_connection_add' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- guard() ran.
+		$driver = isset( $_POST['driver'] ) ? sanitize_key( wp_unslash( $_POST['driver'] ) ) : '';
+		$label  = isset( $_POST['label'] ) ? sanitize_text_field( wp_unslash( $_POST['label'] ) ) : '';
+		// phpcs:enable
+		$c = self::new_connection( $driver, $label );
+		if ( ! $c ) {
+			self::back( false, __( 'Unknown kind of connection.', 'cross-source-fact-check' ) );
+		}
+		$saved = Repository::save( $c );
+		self::back( true, __( 'Connection added. Enter the key and set a limit.', 'cross-source-fact-check' ), $saved->id );
+	}
+
+	/**
+	 * Removes a connection.
+	 */
+	public static function action_delete(): void {
+		self::guard( 'factchecker_connection_delete' );
+		Repository::delete( self::posted_id() );
+		self::back( true, __( 'Connection removed.', 'cross-source-fact-check' ) );
+	}
+
+	/**
+	 * Makes an AI connection the one in use.
+	 */
+	public static function action_activate(): void {
+		self::guard( 'factchecker_connection_activate' );
+		$id = self::posted_id();
+		$c  = Repository::get( $id );
+		if ( ! $c || ! isset( Registry::providers()[ $c->driver ] ) ) {
+			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
+		}
+		Registry::set_active( $id );
+		self::back( true, __( 'This connection is now in use.', 'cross-source-fact-check' ), $id );
+	}
+
+	/**
+	 * Saves the currency and its rate.
+	 */
+	public static function action_currency(): void {
+		self::guard( 'factchecker_connection_currency' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- guard() ran.
+		$code = isset( $_POST['currency'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_POST['currency'] ) ) ) : '';
+		$rate = isset( $_POST['rate'] ) ? (float) str_replace( ',', '.', sanitize_text_field( wp_unslash( $_POST['rate'] ) ) ) : 0.0;
+		// phpcs:enable
+		if ( ! in_array( $code, Currency::supported(), true ) ) {
+			self::back( false, __( 'Unknown currency.', 'cross-source-fact-check' ) );
+		}
+		update_option( Currency::CODE_OPTION, $code, false );
+		Currency::set_rate( $code, $rate );
+		self::back( true, __( 'Currency saved.', 'cross-source-fact-check' ) );
+	}
+
+	/**
+	 * "Initialize" for OpenHands: sandbox plus anchor conversation.
+	 */
+	public static function action_openhands_init(): void {
+		self::guard( 'factchecker_connection_openhands_init' );
+		$id = self::posted_id();
+		try {
+			$c      = Repository::get( $id );
+			$result = ( new OpenHands( $c ) )->initialize();
+			/* translators: 1: sandbox id, 2: conversation id */
+			self::back( true, sprintf( __( 'Created sandbox %1$s and anchor conversation %2$s.', 'cross-source-fact-check' ), $result['sandbox_id'], $result['conversation_id'] ), $id );
+		} catch ( AiException $e ) {
+			self::back( false, $e->getMessage(), $id );
+		}
+	}
+
+	/**
+	 * Answers the status request of the page: one connection per request, free check, 8 s at most.
+	 */
+	public static function ajax_status(): void {
+		check_ajax_referer( 'factchecker_connection_status', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$id = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+		$c  = Repository::get( $id );
+		if ( ! $c ) {
+			wp_send_json_error( null, 404 );
+		}
+		$force  = ! empty( $_POST['force'] );
+		$status = $force ? null : StatusStore::fresh( $id );
+		$class  = Repository::drivers()[ $c->driver ] ?? null;
+		if ( ! $status && $class && $c->enabled ) {
+			try {
+				$status = ( new $class( $c ) )->status( $c );
+			} catch ( \Throwable $e ) {
+				$status = new Status( Status::ERROR, null, null, null, null, null, $e->getMessage(), time(), null, time() );
+			}
+			$row = $status->to_array();
+			if ( null !== $row['error'] ) {
+				$row['error'] = Secrets::mask( (string) $row['error'], $c );
+			}
+			$status = Status::from_array( $row );
+			StatusStore::put( $id, $status );
+			$status = StatusStore::get( $id );
+		}
+		wp_send_json_success( self::row_data( $c, $status ?? StatusStore::get( $id ) ) );
+	}
+
+	// ---------------------------------------------------------------- output.
+
+	/**
+	 * Renders the page.
+	 */
+	public static function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$notice = get_transient( self::NOTICE );
+		delete_transient( self::NOTICE );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a tab only.
+		$tab   = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		$types = self::type_labels();
+		$all   = Repository::all();
+		?>
+		<div class="wrap fc-connections">
+			<?php
+			Branding::heading( __( 'Connections', 'cross-source-fact-check' ) );
+			Branding::nav( self::SLUG );
+			?>
+			<?php if ( is_array( $notice ) ) : ?>
+				<div class="notice notice-<?php echo esc_attr( $notice['ok'] ? 'success' : 'error' ); ?>"><p><?php echo esc_html( $notice['text'] ); ?></p></div>
+			<?php endif; ?>
+			<p class="description"><?php esc_html_e( 'Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving.', 'cross-source-fact-check' ); ?></p>
+
+			<h2><?php esc_html_e( 'Overview', 'cross-source-fact-check' ); ?></h2>
+			<?php self::render_overview( $all, $types ); ?>
+
+			<?php foreach ( $types as $type => $title ) : ?>
+				<?php self::render_group( $type, $title, $all, $tab ); ?>
+			<?php endforeach; ?>
+
+			<?php self::render_currency(); ?>
+			<?php self::render_services(); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Overview table, one row per connection.
+	 *
+	 * @param Connection[]        $all   Connections.
+	 * @param array<string,string> $types Type labels.
+	 */
+	private static function render_overview( array $all, array $types ): void {
+		$active = Registry::active_connection_id();
+		if ( ! $all ) :
+			?>
+			<p><?php esc_html_e( 'No connection yet. Add one below.', 'cross-source-fact-check' ); ?></p>
+			<?php
+			return;
+		endif;
+		?>
+		<table class="widefat striped fc-conn-table">
+			<thead><tr>
+				<th scope="col"><?php esc_html_e( 'Connection', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Status', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Account, model, response time', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Balance or limit', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Last error', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'cross-source-fact-check' ); ?></span></th>
+			</tr></thead>
+			<tbody>
+			<?php
+			foreach ( $all as $c ) :
+				$class = Repository::drivers()[ $c->driver ] ?? null;
+				$row   = self::row_data( $c, StatusStore::get( $c->id ) );
+				?>
+				<tr data-fc-conn="<?php echo esc_attr( $c->id ); ?>" data-fc-checked="<?php echo esc_attr( (string) ( StatusStore::get( $c->id )->checked_at ?? 0 ) ); ?>">
+					<th scope="row">
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=' . rawurlencode( $c->id ) . '#fc-panel-' . $c->id ) ); ?>"><?php echo esc_html( $c->label ); ?></a>
+						<br><span class="description"><?php echo esc_html( ( $class ? $types[ $class::type() ] ?? $class::type() : $c->driver ) . ( $c->id === $active ? ' · ' . __( 'in use', 'cross-source-fact-check' ) : '' ) ); ?></span>
+					</th>
+					<td><span class="fc-state fc-state-<?php echo esc_attr( $row['state'] ); ?>" data-fc="state"><span aria-hidden="true"><?php echo esc_html( $row['symbol'] ); ?></span> <?php echo esc_html( $row['label'] ); ?></span></td>
+					<td data-fc="detail"><?php echo esc_html( $row['detail'] ); ?></td>
+					<td><?php self::standing_html( $row ); ?></td>
+					<td data-fc="error"><?php echo esc_html( $row['error'] ); ?></td>
+					<td><button type="button" class="button button-small fc-check" data-id="<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Check', 'cross-source-fact-check' ); ?></button></td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		<p><button type="button" class="button" id="fc-check-all"><?php esc_html_e( 'Check all', 'cross-source-fact-check' ); ?></button> <span id="fc-check-note" class="description" aria-live="polite"></span></p>
+		<?php
+	}
+
+	/**
+	 * Balance/limit cell: bar and text, plus why a connection is blocked.
+	 *
+	 * @param array<string,mixed> $row Row data.
+	 */
+	private static function standing_html( array $row ): void {
+		$st = $row['standing'];
+		?>
+		<span data-fc="standing">
+			<?php if ( null !== $st['percent'] ) : ?>
+				<span class="fc-bar" role="img" aria-label="<?php echo esc_attr( $st['text'] ); ?>"><span class="fc-bar-fill fc-bar-<?php echo esc_attr( $st['kind'] ); ?>" style="width:<?php echo esc_attr( (string) $st['percent'] ); ?>%"></span></span><br>
+			<?php endif; ?>
+			<span class="fc-standing fc-standing-<?php echo esc_attr( $st['kind'] ); ?>"><?php echo esc_html( $st['text'] ); ?></span>
+		</span>
+		<span class="fc-blocked" data-fc="blocked"><?php echo '' !== $row['blocked'] ? '<br>' . esc_html( $row['blocked'] ) : ''; ?></span>
+		<span class="fc-adopted" data-fc="adopted"><?php echo '' !== $row['adopted'] ? '<br>' . esc_html( $row['adopted'] ) : ''; ?></span>
+		<?php
+	}
+
+	/**
+	 * One group (AI, images, search, page text): tabs plus the form to add a connection.
+	 *
+	 * @param string       $type  Type.
+	 * @param string       $title Group title.
+	 * @param Connection[] $all   All connections.
+	 * @param string       $tab   Selected connection id.
+	 */
+	private static function render_group( string $type, string $title, array $all, string $tab ): void {
+		$drivers = array_filter( Repository::drivers(), static fn( $driver_class ): bool => $driver_class::type() === $type );
+		if ( ! $drivers ) {
+			return;
+		}
+		$conns = array_values( array_filter( $all, static fn( Connection $c ): bool => isset( $drivers[ $c->driver ] ) ) );
+		$ids   = array_map( static fn( Connection $c ): string => $c->id, $conns );
+		$sel   = in_array( $tab, $ids, true ) ? $tab : ( $ids[0] ?? '' );
+		if ( 'ai' === $type ) {
+			$sel = in_array( $tab, $ids, true ) ? $tab : Registry::active_connection_id();
+		}
+		?>
+		<h2 id="fc-group-<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $title ); ?></h2>
+		<div class="fc-tabs-group" data-selected="<?php echo esc_attr( $sel ); ?>">
+			<?php if ( $conns ) : ?>
+				<ul class="fc-tablist" role="tablist" aria-label="<?php echo esc_attr( $title ); ?>">
+					<?php
+					foreach ( $conns as $c ) :
+						$row = self::row_data( $c, StatusStore::get( $c->id ) );
+						?>
+						<li role="presentation">
+							<a role="tab" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=' . rawurlencode( $c->id ) . '#fc-panel-' . $c->id ) ); ?>" id="fc-tab-<?php echo esc_attr( $c->id ); ?>" aria-controls="fc-panel-<?php echo esc_attr( $c->id ); ?>" data-id="<?php echo esc_attr( $c->id ); ?>" aria-selected="<?php echo esc_attr( $c->id === $sel ? 'true' : 'false' ); ?>">
+								<?php if ( 'ai' === $type && Registry::active_connection_id() === $c->id ) : ?>
+									<span class="fc-tab-active">✓ <?php esc_html_e( 'in use', 'cross-source-fact-check' ); ?></span>
+								<?php endif; ?>
+								<?php echo esc_html( $c->label ); ?>
+								<span class="fc-state fc-state-<?php echo esc_attr( $row['state'] ); ?>" data-fc-tabstate="<?php echo esc_attr( $c->id ); ?>" title="<?php echo esc_attr( $row['error'] ); ?>"><span aria-hidden="true"><?php echo esc_html( $row['symbol'] ); ?></span> <?php echo esc_html( $row['label'] ); ?></span>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<?php foreach ( $conns as $c ) : ?>
+					<?php self::render_panel( $c, $drivers[ $c->driver ], $c->id === $sel ); ?>
+				<?php endforeach; ?>
+			<?php else : ?>
+				<p><?php esc_html_e( 'No connection of this kind yet.', 'cross-source-fact-check' ); ?></p>
+			<?php endif; ?>
+
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-add">
+				<input type="hidden" name="action" value="factchecker_connection_add">
+				<?php wp_nonce_field( 'factchecker_connection_add' ); ?>
+				<label for="fc-add-driver-<?php echo esc_attr( $type ); ?>"><?php esc_html_e( 'Add a connection', 'cross-source-fact-check' ); ?></label>
+				<select id="fc-add-driver-<?php echo esc_attr( $type ); ?>" name="driver">
+					<?php foreach ( $drivers as $id => $class ) : ?>
+						<option value="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $class::label() ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<input type="text" name="label" placeholder="<?php esc_attr_e( 'Name (optional)', 'cross-source-fact-check' ); ?>" aria-label="<?php esc_attr_e( 'Name (optional)', 'cross-source-fact-check' ); ?>">
+				<?php submit_button( __( 'Add', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+			</form>
+		</div>
+		<?php
+	}
+
+	/**
+	 * One tab panel: the form of a connection.
+	 *
+	 * @param Connection $c        Connection.
+	 * @param string     $driver_class Driver class.
+	 * @param bool       $selected Initially visible with JavaScript.
+	 */
+	private static function render_panel( Connection $c, string $driver_class, bool $selected ): void {
+		$row    = self::row_data( $c, StatusStore::get( $c->id ) );
+		$is_ai  = 'ai' === $driver_class::type();
+		$active = $is_ai && Registry::active_connection_id() === $c->id;
+		$limit  = is_array( $c->limit_amount ) ? $c->limit_amount : array();
+		$code   = (string) ( $limit['currency'] ?? Currency::code() );
+		?>
+		<section class="fc-panel" role="tabpanel" id="fc-panel-<?php echo esc_attr( $c->id ); ?>" aria-labelledby="fc-tab-<?php echo esc_attr( $c->id ); ?>" data-id="<?php echo esc_attr( $c->id ); ?>" <?php echo $selected ? '' : 'data-fc-unselected="1"'; ?>>
+			<h3><?php echo esc_html( $c->label ); ?> <small>(<?php echo esc_html( $driver_class::label() ); ?>)</small></h3>
+			<?php if ( '' !== $row['adopted'] ) : ?>
+				<div class="notice notice-warning inline"><p><?php echo esc_html( $row['adopted'] ); ?> <?php esc_html_e( 'Saving this form confirms it.', 'cross-source-fact-check' ); ?></p></div>
+			<?php endif; ?>
+			<?php if ( '' !== $row['blocked'] ) : ?>
+				<div class="notice notice-error inline"><p><?php echo esc_html( $row['blocked'] ); ?></p></div>
+			<?php endif; ?>
+			<p>
+				<?php self::standing_html( $row ); ?>
+				<?php if ( '' !== $row['error'] ) : ?>
+					<br><?php esc_html_e( 'Last error:', 'cross-source-fact-check' ); ?> <?php echo esc_html( $row['error'] ); ?>
+				<?php endif; ?>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="factchecker_connection_save">
+				<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+				<?php wp_nonce_field( 'factchecker_connection_save' ); ?>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="fc-label-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Name', 'cross-source-fact-check' ); ?></label></th>
+						<td><input type="text" class="regular-text" id="fc-label-<?php echo esc_attr( $c->id ); ?>" name="label" value="<?php echo esc_attr( $c->label ); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Switched on', 'cross-source-fact-check' ); ?></th>
+						<td><label><input type="checkbox" name="enabled" value="1" <?php checked( $c->enabled ); ?>> <?php esc_html_e( 'Use this connection (switching off keeps the key)', 'cross-source-fact-check' ); ?></label></td>
+					</tr>
+					<?php foreach ( $driver_class::fields() as $key => $spec ) : ?>
+						<?php $fid = 'fc-' . $c->id . '-' . $key; ?>
+						<tr>
+							<th scope="row"><label for="<?php echo esc_attr( $fid ); ?>"><?php echo esc_html( $spec[0] ); ?></label></th>
+							<td>
+								<?php if ( 'password' === $spec[1] ) : ?>
+									<input type="password" class="regular-text" id="<?php echo esc_attr( $fid ); ?>" name="f[<?php echo esc_attr( $key ); ?>]" value="" autocomplete="new-password"
+										placeholder="<?php echo esc_attr( '' === $c->get( $key ) ? '' : __( 'saved – leave empty to keep it', 'cross-source-fact-check' ) ); ?>">
+									<?php if ( '' !== $c->get( $key ) ) : ?>
+										<label><input type="checkbox" name="clear[<?php echo esc_attr( $key ); ?>]" value="1"> <?php esc_html_e( 'Delete the saved key', 'cross-source-fact-check' ); ?></label>
+									<?php endif; ?>
+								<?php elseif ( 'select' === $spec[1] ) : ?>
+									<select id="<?php echo esc_attr( $fid ); ?>" name="f[<?php echo esc_attr( $key ); ?>]">
+										<?php foreach ( (array) ( $spec[3] ?? array() ) as $value => $text ) : ?>
+											<option value="<?php echo esc_attr( (string) $value ); ?>" <?php selected( $c->get( $key, (string) $spec[2] ), (string) $value ); ?>><?php echo esc_html( $text ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								<?php else : ?>
+									<input type="<?php echo esc_attr( 'url' === $spec[1] ? 'url' : 'text' ); ?>" class="regular-text" id="<?php echo esc_attr( $fid ); ?>" name="f[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $c->get( $key ) ); ?>" placeholder="<?php echo esc_attr( $spec[2] ); ?>">
+								<?php endif; ?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+					<tr>
+						<th scope="row"><label for="fc-calls-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Limit: calls per day', 'cross-source-fact-check' ); ?></label></th>
+						<td>
+							<input type="number" min="0" step="1" class="small-text" id="fc-calls-<?php echo esc_attr( $c->id ); ?>" name="limit_calls" value="<?php echo esc_attr( null === $c->limit_calls ? '' : (string) $c->limit_calls ); ?>">
+							<p class="description">
+								<?php echo $driver_class::paid() ? esc_html__( 'This service costs money and only runs once a limit (calls or amount) is set.', 'cross-source-fact-check' ) : esc_html__( 'Optional. This service runs without a limit.', 'cross-source-fact-check' ); ?>
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="fc-amount-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Limit: amount per day', 'cross-source-fact-check' ); ?></label></th>
+						<td>
+							<input type="text" inputmode="decimal" class="small-text" id="fc-amount-<?php echo esc_attr( $c->id ); ?>" name="limit_amount" value="<?php echo esc_attr( isset( $limit['amount'] ) ? (string) $limit['amount'] : '' ); ?>">
+							<label class="screen-reader-text" for="fc-cur-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Currency', 'cross-source-fact-check' ); ?></label>
+							<select id="fc-cur-<?php echo esc_attr( $c->id ); ?>" name="limit_currency">
+								<?php foreach ( Currency::supported() as $cur ) : ?>
+									<option value="<?php echo esc_attr( $cur ); ?>" <?php selected( $code, $cur ); ?>><?php echo esc_html( $cur ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description">
+								<?php
+								if ( $limit ) {
+									/* translators: 1: rate, 2: currency, 3: date */
+									printf( esc_html__( 'Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved).', 'cross-source-fact-check' ), esc_html( self::num( (float) $limit['rate'], 4 ) ), esc_html( (string) $limit['currency'] ), esc_html( (string) ( $limit['date'] ?? '' ) ) );
+								} else {
+									/* translators: 1: rate, 2: currency, 3: date */
+									printf( esc_html__( 'Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below).', 'cross-source-fact-check' ), esc_html( self::num( Currency::rate( $code ), 4 ) ), esc_html( $code ), esc_html( Currency::rate_date( $code ) ) );
+								}
+								?>
+							</p>
+						</td>
+					</tr>
+					<?php if ( ! $is_ai ) : ?>
+						<tr>
+							<th scope="row"><label for="fc-order-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Position', 'cross-source-fact-check' ); ?></label></th>
+							<td><input type="number" step="1" class="small-text" id="fc-order-<?php echo esc_attr( $c->id ); ?>" name="order" value="<?php echo esc_attr( (string) $c->order ); ?>">
+								<p class="description"><?php esc_html_e( 'Lowest number is tried first, the others serve as fallback.', 'cross-source-fact-check' ); ?></p></td>
+						</tr>
+					<?php endif; ?>
+				</table>
+				<?php submit_button( __( 'Save', 'cross-source-fact-check' ), 'primary', 'submit', false ); ?>
+				<button type="button" class="button fc-check" data-id="<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Check', 'cross-source-fact-check' ); ?></button>
+			</form>
+
+			<?php if ( $is_ai ) : ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+					<input type="hidden" name="action" value="factchecker_connection_activate">
+					<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+					<?php wp_nonce_field( 'factchecker_connection_activate' ); ?>
+					<?php if ( $active ) : ?>
+						<span class="fc-tab-active">✓ <?php esc_html_e( 'This connection is in use.', 'cross-source-fact-check' ); ?></span>
+					<?php else : ?>
+						<?php submit_button( __( 'Use as the connection in use', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+					<?php endif; ?>
+				</form>
+			<?php endif; ?>
+
+			<?php
+			if ( OpenHands::id() === $c->driver ) {
+				self::render_openhands( $c );
+			}
+			?>
+
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+				<input type="hidden" name="action" value="factchecker_connection_delete">
+				<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+				<?php wp_nonce_field( 'factchecker_connection_delete' ); ?>
+				<?php submit_button( __( 'Remove this connection', 'cross-source-fact-check' ), 'delete', 'submit', false ); ?>
+			</form>
+		</section>
+		<?php
+	}
+
+	/**
+	 * OpenHands: sandbox and anchor conversation.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function render_openhands( Connection $c ): void {
+		$conversation = (string) get_option( OpenHands::OPT_CONVERSATION, '' );
+		$ui_url       = (string) get_option( OpenHands::OPT_UI_URL, '' );
+		?>
+		<h4><?php esc_html_e( 'OpenHands: sandbox and anchor conversation', 'cross-source-fact-check' ); ?></h4>
+		<p>
+			<?php if ( '' === $conversation ) : ?>
+				<?php esc_html_e( 'Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests.', 'cross-source-fact-check' ); ?>
+			<?php else : ?>
+				<?php
+				/* translators: 1: sandbox id, 2: conversation id */
+				echo esc_html( sprintf( __( 'Sandbox %1$s, anchor conversation %2$s.', 'cross-source-fact-check' ), (string) get_option( OpenHands::OPT_SANDBOX, '' ), $conversation ) );
+				?>
+				<?php if ( '' !== $ui_url ) : ?>
+					<a href="<?php echo esc_url( $ui_url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open in OpenHands', 'cross-source-fact-check' ); ?></a>
+				<?php endif; ?>
+			<?php endif; ?>
+		</p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+			<input type="hidden" name="action" value="factchecker_connection_openhands_init">
+			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+			<?php wp_nonce_field( 'factchecker_connection_openhands_init' ); ?>
+			<?php submit_button( '' === $conversation ? __( 'Initialize', 'cross-source-fact-check' ) : __( 'Initialize again', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Currency and rate.
+	 */
+	private static function render_currency(): void {
+		$code = Currency::code();
+		?>
+		<h2 id="fc-currency"><?php esc_html_e( 'Currency', 'cross-source-fact-check' ); ?></h2>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="factchecker_connection_currency">
+			<?php wp_nonce_field( 'factchecker_connection_currency' ); ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="fc-currency-code"><?php esc_html_e( 'Currency of limits', 'cross-source-fact-check' ); ?></label></th>
+					<td>
+						<select id="fc-currency-code" name="currency">
+							<?php foreach ( Currency::supported() as $cur ) : ?>
+								<option value="<?php echo esc_attr( $cur ); ?>" <?php selected( $code, $cur ); ?>><?php echo esc_html( $cur ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<p class="description"><?php esc_html_e( 'Preset from the language of the site. Providers bill in US dollars.', 'cross-source-fact-check' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="fc-currency-rate"><?php esc_html_e( 'Rate (units per 1 USD)', 'cross-source-fact-check' ); ?></label></th>
+					<td>
+						<input type="text" inputmode="decimal" class="small-text" id="fc-currency-rate" name="rate" value="<?php echo esc_attr( (string) Currency::rate( $code ) ); ?>">
+						<p class="description">
+							<?php
+							/* translators: 1: currency, 2: rate, 3: date */
+							printf( esc_html__( 'Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈).', 'cross-source-fact-check' ), esc_html( $code ), esc_html( self::num( Currency::rate( $code ), 4 ) ), esc_html( Currency::rate_date( $code ) ) );
+							?>
+						</p>
+					</td>
+				</tr>
+			</table>
+			<?php submit_button( __( 'Save currency', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * What each kind of connection sends where (mirrors "External services" in readme.txt).
+	 */
+	private static function render_services(): void {
+		?>
+		<h2 id="fc-services"><?php esc_html_e( 'External services', 'cross-source-fact-check' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'Nothing is sent before you enter a key and switch a connection on.', 'cross-source-fact-check' ); ?></p>
+		<?php foreach ( Repository::drivers() as $class ) : ?>
+			<?php $info = $class::external_service(); ?>
+			<details class="fc-service">
+				<summary><?php echo esc_html( $info['name'] ); ?></summary>
+				<p><?php echo esc_html( $info['purpose'] ); ?> <?php echo esc_html( $info['data'] ); ?>
+					<?php if ( '' !== $info['terms_url'] ) : ?>
+						<a href="<?php echo esc_url( $info['terms_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Terms', 'cross-source-fact-check' ); ?></a>
+					<?php endif; ?>
+					<?php if ( '' !== $info['privacy_url'] ) : ?>
+						<a href="<?php echo esc_url( $info['privacy_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy', 'cross-source-fact-check' ); ?></a>
+					<?php endif; ?>
+				</p>
+			</details>
+		<?php endforeach; ?>
+		<?php
+	}
+}
