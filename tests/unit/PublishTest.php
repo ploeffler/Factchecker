@@ -163,4 +163,29 @@ final class PublishTest extends TestCase {
 		$this->assertSame( array( 'Chronik', 'Sonstiges' ), $schema['properties']['section']['enum'] );
 		$this->assertArrayNotHasKey( 'section', Checker::schema()['properties'] );
 	}
+
+	public function test_heading_directly_above_its_text_is_a_heading(): void {
+		$body   = "## Das Ereignis\nIn Waterford brannte ein Haus [Q1].\n\n## Was die Quellen sagen\nZwei Medien berichten.";
+		$blocks = Renderer::body( $body );
+		$this->assertCount( 4, $blocks );
+		$this->assertStringContainsString( '<h3 class="wp-block-heading">Das Ereignis</h3>', $blocks[0] );
+		$this->assertStringContainsString( '<p>In Waterford brannte ein Haus [Q1].</p>', $blocks[1] );
+		$this->assertStringContainsString( 'Was die Quellen sagen</h3>', $blocks[2] );
+		$this->assertStringNotContainsString( '##', implode( '', $blocks ) );
+	}
+
+	public function test_clean_body_separates_headings(): void {
+		$this->assertSame( "## A\n\nText\n\n## B\n\nText", \Factchecker\Check\Length::clean_body( "## A\nText\n\n## B\nText", 0 ) );
+		$this->assertSame( "Intro\n\n## A\n\nText", \Factchecker\Check\Length::clean_body( "Intro\n## A\nText", 0 ) );
+	}
+
+	public function test_old_posts_with_raw_headings_are_repaired_once(): void {
+		$old   = "<!-- wp:paragraph -->\n<p>## Das Ereignis<br>\nIn Waterford brannte ein Haus.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Normaler Absatz.<br>\nZweite Zeile.</p>\n<!-- /wp:paragraph -->";
+		$fixed = Renderer::repair_headings( $old );
+		$this->assertStringContainsString( '<h3 class="wp-block-heading">Das Ereignis</h3>', $fixed );
+		$this->assertStringContainsString( '<p>In Waterford brannte ein Haus.</p>', $fixed );
+		$this->assertStringContainsString( '<p>Normaler Absatz.<br>', $fixed, 'other paragraphs stay' );
+		$this->assertStringNotContainsString( '## ', $fixed );
+		$this->assertSame( $fixed, Renderer::repair_headings( $fixed ), 'idempotent' );
+	}
 }

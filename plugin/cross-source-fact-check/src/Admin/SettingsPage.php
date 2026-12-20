@@ -589,6 +589,7 @@ final class SettingsPage {
 		$progress = Backfill::progress();
 		echo '<tr class="fc-field"><th scope="row">' . esc_html__( 'Progress', 'cross-source-fact-check' ) . '</th><td>' . esc_html( sprintf( /* translators: 1: posts done, 2: all posts */ __( '%1$d of %2$d posts assigned.', 'cross-source-fact-check' ), $progress['done'], $progress['total'] ) ) . '</td></tr>';
 		self::part_end( true );
+		echo \Factchecker\Publish\Repair::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		self::rights_table();
 	}
 

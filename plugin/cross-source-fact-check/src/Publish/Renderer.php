@@ -9,6 +9,7 @@
 
 namespace Factchecker\Publish;
 
+use Factchecker\Check\Length;
 use Factchecker\Check\Rating;
 use Factchecker\Fetch\Tier;
 
@@ -68,19 +69,64 @@ final class Renderer {
 	 */
 	public static function body( string $body ): array {
 		$blocks = array();
-		foreach ( preg_split( '/\n{2,}/', trim( $body ) ) ?: array() as $part ) {
+		foreach ( preg_split( '/\n{2,}/', Length::separate_headings( $body ) ) ?: array() as $part ) {
 			$part = trim( $part );
 			if ( '' === $part ) {
 				continue;
 			}
 			if ( str_starts_with( $part, '## ' ) && ! str_contains( $part, "\n" ) ) {
-				$text     = trim( substr( $part, 3 ) );
-				$blocks[] = "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . esc_html( $text ) . "</h3>\n<!-- /wp:heading -->";
+				$blocks[] = self::heading( esc_html( trim( substr( $part, 3 ) ) ) );
 				continue;
 			}
 			$blocks[] = self::paragraph( nl2br( esc_html( $part ) ) );
 		}
 		return $blocks;
+	}
+
+	/**
+	 * A third-level heading block.
+	 *
+	 * @param string $html Escaped heading text.
+	 */
+	public static function heading( string $html ): string {
+		return "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . $html . "</h3>\n<!-- /wp:heading -->";
+	}
+
+	/**
+	 * Turns "## Heading" lines that ended up inside a paragraph block into
+	 * heading blocks, for posts written before the text was split correctly.
+	 *
+	 * @param string $content Post content.
+	 */
+	public static function repair_headings( string $content ): string {
+		return (string) preg_replace_callback(
+			'~<!-- wp:paragraph -->\s*<p>(.*?)</p>\s*<!-- /wp:paragraph -->~su',
+			static function ( array $m ): string {
+				if ( ! preg_match( '~(?:^|<br\s*/?>\s*)## ~u', $m[1] ) ) {
+					return $m[0];
+				}
+				$out = array();
+				$buf = array();
+				$cut = static function () use ( &$out, &$buf ): void {
+					if ( $buf ) {
+						$out[] = self::paragraph( implode( '<br>', $buf ) );
+						$buf   = array();
+					}
+				};
+				foreach ( preg_split( '~\s*<br\s*/?>\s*~u', trim( $m[1] ) ) ?: array() as $line ) {
+					$line = trim( $line );
+					if ( str_starts_with( $line, '## ' ) ) {
+						$cut();
+						$out[] = self::heading( trim( substr( $line, 3 ) ) );
+					} elseif ( '' !== $line ) {
+						$buf[] = $line;
+					}
+				}
+				$cut();
+				return implode( "\n\n", $out );
+			},
+			$content
+		);
 	}
 
 	/**

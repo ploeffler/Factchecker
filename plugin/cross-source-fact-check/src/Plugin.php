@@ -33,6 +33,7 @@ final class Plugin {
 		Breaking\Banner::register();
 		Publish\Publisher::register();
 		Publish\Backfill::register();
+		Publish\Repair::register();
 		Publish\Rights::register();
 		Display\Frontend::register();
 		Display\EventList::register();

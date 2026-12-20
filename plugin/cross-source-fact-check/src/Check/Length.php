@@ -133,7 +133,7 @@ final class Length {
 		return ' Additionally write, in the field "body", a coherent text of about ' . $target . ' words (a guideline, not a hard limit) that tells the event, '
 			. 'the state of the sources and the result of the check in context. It may only contain statements that appear in the sources; after every '
 			. 'factual claim name the source in the text as [Q1], [Q2] … and write nothing without evidence. Put verbatim evidence in quotation marks. '
-			. 'Structure longer texts with subheadings on their own line prefixed with "## ". '
+			. 'Structure longer texts with subheadings on their own line prefixed with "## ", followed by an empty line. '
 			. 'Write plain text: no other Markdown (no bold, italics, lists, links or other heading levels).';
 	}
 
@@ -174,6 +174,17 @@ final class Length {
 		}
 		$text = implode( "\n", $lines );
 		$text = (string) preg_replace( '/[ \t]+\n/', "\n", $text );
+		return self::separate_headings( $text );
+	}
+
+	/**
+	 * Puts an empty line before and after every "## " heading line, so a heading
+	 * the model wrote directly above its text is still a heading of its own.
+	 *
+	 * @param string $text Text with "## " headings.
+	 */
+	public static function separate_headings( string $text ): string {
+		$text = (string) preg_replace( '/\n*^([ \t]*## [^\n]*)\n*/mu', "\n\n$1\n\n", str_replace( array( "\r\n", "\r" ), "\n", $text ) );
 		return trim( (string) preg_replace( '/\n{3,}/', "\n\n", $text ) );
 	}
 }
