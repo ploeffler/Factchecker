@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -42,7 +42,7 @@ Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted mod
 
 = Which languages are supported? =
 
-The admin is in English with German, French, Hungarian, Polish and Slovak translations. The French, Hungarian, Polish and Slovak translations are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
+The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian and Czech translations. The French, Hungarian, Polish, Slovak, Croatian and Czech translations are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
 
 = Does the plugin decide what is true? =
 
@@ -61,6 +61,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * **Anthropic API** (`https://api.anthropic.com`), only if selected as provider: receives titles and texts of the reports of an event and the check instructions. If you switch on "Tools (MCP)" for it, Anthropic also connects to the MCP server address you enter (with the bearer token you enter) and calls its allowed tools; this is off by default, results only count as hints, and the connector is not available for zero data retention. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy](https://www.anthropic.com/legal/privacy).
 * **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
 * **OpenAI image API** (`https://api.openai.com/v1/images`), only if you set up an OpenAI Images connection with a key and a limit: receives a prompt built from the headline (no names of readers or site data). [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
+* **Display instance** (the WordPress site whose address you enter under a "Display" connection), only if you add one: receives your posts, section names, tags, featured images and the deletions of posts, sent with the application password you enter, over HTTPS only. Nothing is sent without a configured display. The terms of the operator of that site apply.
+* **Anthropic key check** (`https://api.anthropic.com`): the "Check" button also lists models and reads (never writes) the Managed Agents and environments of your account to show what the key may do. No texts are sent.
+* **MCP server address you enter** (connector check): the check asks it for its list of tools (no texts are sent).
 * **Exchange rates:** limits can be shown in your currency. The rates are built into the plugin and entered by hand; there is no online lookup and nothing is sent.
 * **GitHub** (`https://api.github.com`), only in the GitHub and Docker builds, never in the WordPress.org package: asks for the latest release to offer updates; the link "Check for updates" in the plugin list asks right away. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [Privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 * **Images of your sources**: if a source provides an image, the plugin downloads it from the publisher's server into your media library and shows credit below it.
@@ -73,6 +76,21 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.8.0 =
+* Change: the rating is stricter. "Confirmed by several outlets" now needs at least two independent outlets with full text; teasers and metadata only never count as independent confirmation (the post says "Only a teaser evaluated" instead). Reports that copy one another (similar leads, numbers, names, agency marks) count once. A check mode in the settings shows the similarity values per pair; thresholds are adjustable.
+* New: posts based on teasers or metadata stay published but are marked in the post header, the excerpt and the event list. Setting "Publish from" (default: as before, marked). Full texts are fetched first for events with teaser sources, free sources before paywalled ones.
+* New: breaking news. Commemorations and anniversaries ("two years ago") are no breaking news; the provisional headline is chosen by the weightiest fact (deaths before consequences) and marked as provisional until the check is done.
+* New: AI cover images. The image prompt no longer contains the headline: the AI describes a neutral scene without names or people, with a hint of the place. Topics about people, scandals, violence or victims get the default image. Every AI image carries a mark (logo and "AI") in the top left corner of the picture file.
+* New: front page cards. Titles are shorter (default at most 70 characters), the excerpt is always set from the summary, optional card styles keep the grid even (switchable).
+* New: language fallback. Regional variants and missing translations fall back to the base language of the site (de_AT to de_DE, fr_CA to fr_FR, pt_BR and pt_PT). Default sections, the parent category and breaking news follow the post language; sub-sections matching a known section name are assigned to it instead of creating a duplicate (Sport = Sports). Admin buttons with a preview merge existing duplicate sections and repair Markdown headings in existing posts; nothing runs automatically.
+* Fix: Markdown headings ("## ...") no longer appear as raw text in posts.
+* New: OpenHands: more patient. Time to start and idle time while waiting for the answer are adjustable (answers are monitored instead of aborted), a robust JSON reader with a correction round and automatic re-initialisation.
+* New: Connections page with tabs: overview, one tab per AI provider, images, news search, page text and currency. The Anthropic check detects the key type (admin keys are rejected), shows models and their abilities, retirement dates and, read-only, access to Managed Agents. The provider check shows which services are linked as connectors (MCP) per provider.
+* New: display instance (first step). A connection of type "Display" pushes posts, sections, images and deletions to another WordPress site (REST with an application password, HTTPS only) with a queue, retries and status. Off by default; without a configured display nothing changes. Pull, reconciliation and clean-up plans follow later.
+* New: sources page with a side panel for quick edits. A source only counts as faulty after 3 failed fetches in a row.
+* New: Croatian and Czech interface (machine-translated, not reviewed by native speakers; corrections are welcome). The fixed labels in posts are translated as well.
+* New options: Publish from, title length, thresholds for common origin, check mode, error threshold of sources, card styles, budget for priority full-text fetches. Existing values are kept.
 
 = 1.7.0 =
 * New: page "Connections" replaces "AI provider". Every service (AI providers, image services, search and fetch services) is a connection with its own settings, status check (free of charge), response time, last error, balance or usage, daily limit and order (main provider, then fallbacks). AI providers are tabs; several connections of the same kind are possible. The old address redirects.
@@ -133,6 +151,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+The rating is stricter: "Confirmed by several outlets" now needs two independent outlets with full text, so some posts will show a weaker rating after their next check. Posts based on teasers only are marked. Nothing is changed in existing posts automatically; duplicate sections and old Markdown headings are repaired with buttons that show a preview first. No database changes.
 
 = 1.7.0 =
 The page "AI provider" is now "Connections". Services that cost money only run once a limit is set: your current AI connection gets a one-time limit of 200 calls per day (marked, please review and change it if needed), Yep, Tavily and AI images keep their daily limits. Your old settings stay in the database. New optional services: Apify, fal.ai, tools (MCP); all off until you enter a key.

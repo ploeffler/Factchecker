@@ -56,6 +56,8 @@ Für Portainer gibt es [`docker/portainer/docker-compose.yml`](docker/portainer/
 - **Gesicherte Quellen:** Administratoren können Quellen wie Polizei oder Behörden mit Begründung als „gesichert“ einstufen (mit Änderungsprotokoll). Was eine gesicherte Quelle bestätigt, gilt als belegt; Widerspruch anderer Medien wird markiert. Ereignisse mit gesicherter Quelle werden auch mit nur einem Medium geprüft.
 - **Kostenbremse:** geprüft wird ab 2 Medien (einstellbar), erneut nur bei neuen Meldungen, mit Grenzen je Lauf und je 24 Stunden.
 
+- **Strengere Bewertung (1.8):** „Bestätigt von mehreren Medien“ gilt erst bei mindestens zwei unabhängigen Medien mit Volltext. Teaser und reine Metadaten zählen nicht als Bestätigung und werden im Beitrag gekennzeichnet („Nur Teaser ausgewertet“). Berichte mit gemeinsamer Vorlage (ähnlicher Anfang, gleiche Zahlen und Namen, Agenturkennung) zählen als eine Quelle; ein Prüfmodus in den Einstellungen zeigt die Ähnlichkeitswerte je Medienpaar, die Schwellen sind einstellbar. Die Agenturliste und die Entsprechungstabelle der Ressorts sind Startwerte.
+
 ## Verbindungen
 
 Alle Dienste, mit denen das Plugin spricht, stehen unter Factchecker › Connections (früher „AI provider“, die alte Adresse leitet um): KI-Anbieter als Reiter (Ollama, Anthropic, OpenAI, OpenAI-kompatibel, OpenHands), Bilddienste (fal.ai, OpenAI Images) sowie Such- und Abrufdienste (Yep, Tavily, Apify). Je Verbindung gibt es eine kostenlose Statusprüfung (Erreichbarkeit, Schlüssel, Konto, Antwortzeit, Verbrauch in Prozent, unlimitiert, kostenlos oder „nicht abfragbar“ mit eigenem Zähler), den letzten Fehler im Klartext, eine Reihenfolge (Hauptanbieter, dann Rückfälle) und ein Limit.
@@ -64,6 +66,8 @@ Alle Dienste, mit denen das Plugin spricht, stehen unter Factchecker › Connect
 - **Update von 1.6:** Deine bisherigen Einstellungen werden einmalig übernommen und bleiben in der Datenbank stehen. Die bisher aktive bezahlte KI-Verbindung bekommt ein Übernahmelimit von 200 Aufrufen pro Tag (markiert „bitte prüfen“; ändern oder per Filter `factchecker_adopted_call_limit` setzen). Yep, Tavily und KI-Bilder behalten ihre bisherigen Tageslimits (50, 50, 5).
 - **Apify** (optional, aus): Artikeltext über den Actor Website Content Crawler, wenn der eigene Abruf scheitert; API-Token (Bearer), Kostendeckel je Lauf, `robots.txt` wird vorher geprüft. OAuth gibt es im Plugin nicht (ein Konzept für 1.8 ist offen).
 - **Werkzeuge (MCP)** für Anthropic und OpenHands (optional, aus): Server-Adresse, Bearer-Token, Erlaubnisliste, Tageslimit. Funde aus Werkzeugen sind nur Hinweise; Belege gelten nur aus Texten, die das Plugin selbst gespeichert hat. Der Live-Test mit allen Anbietern steht noch aus (`tests/live/mcp-pruefstand.php`, braucht eigene Schlüssel).
+- **Reiter (1.8):** Die Seite hat Reiter für die Übersicht, je einen KI-Anbieter, Bilder, Nachrichtensuche, Seitentext und Währung. Der Anthropic-Check erkennt den Schlüsseltyp (Admin-Schlüssel werden abgewiesen), zeigt Modelle, Ablaufdaten und lesend den Zugriff auf Managed Agents; der Anbieter-Check zeigt die verknüpften Connectors (MCP). OpenHands wartet geduldiger: Startzeit und Leerlaufzeit sind einstellbar, die Antwort wird überwacht statt abgebrochen.
+- **Anzeige-Instanz (1.8, erster Schritt):** Ein Verbindungstyp „Anzeige“ überträgt Beiträge, Ressorts, Bilder und Löschungen per REST (Anwendungspasswort, nur HTTPS) mit Warteschlange und Wiederholung auf ein anderes WordPress. Standardmäßig aus; Pull, Abgleich und Aufräumpläne folgen in 1.9.
 
 ## Veröffentlichung
 
@@ -110,7 +114,7 @@ Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-U
 
 ## Sprachen
 
-Die Oberfläche ist auf Englisch geschrieben; die Übersetzungen (Deutsch, Französisch, Ungarisch, Polnisch, Slowakisch) liegen in `plugin/cross-source-fact-check/languages`. **Französisch, Ungarisch, Polnisch und Slowakisch sind maschinell übersetzt und nicht von Muttersprachlern geprüft**; Korrekturen sind willkommen (Issue oder Pull Request mit geänderter `.po`-Datei). Nach Textänderungen `composer i18n` ausführen (braucht WP-CLI; baut `.pot`, aktualisiert alle `.po`, erzeugt `.mo` und die JSON-Dateien für Blöcke) und neue Einträge in allen `.po`-Dateien übersetzen; ein Test prüft je Sprache, dass jede Zeichenkette übersetzt ist, die Platzhalter und die Zahl der Pluralformen stimmen. WordPress lädt immer nur die Dateien der aktiven Sprache.
+Die Oberfläche ist auf Englisch geschrieben; die Übersetzungen (Deutsch, Französisch, Ungarisch, Polnisch, Slowakisch, Kroatisch, Tschechisch) liegen in `plugin/cross-source-fact-check/languages`. **Französisch, Ungarisch, Polnisch, Slowakisch, Kroatisch und Tschechisch sind maschinell übersetzt und nicht von Muttersprachlern geprüft**; Korrekturen sind willkommen (Issue oder Pull Request mit geänderter `.po`-Datei). Nach Textänderungen `composer i18n` ausführen (braucht WP-CLI; baut `.pot`, aktualisiert alle `.po`, erzeugt `.mo` und die JSON-Dateien für Blöcke) und neue Einträge in allen `.po`-Dateien übersetzen; ein Test prüft je Sprache, dass jede Zeichenkette übersetzt ist, die Platzhalter und die Zahl der Pluralformen stimmen. WordPress lädt immer nur die Dateien der aktiven Sprache.
 
 ### Mehrsprachige Quellen und Zielsprache
 

@@ -25,6 +25,8 @@ delete_option( 'factchecker_image_mode' );
 delete_option( 'factchecker_image_ai_per_day' );
 delete_option( 'factchecker_image_default' );
 delete_option( 'factchecker_image_ai_count' );
-foreach ( array( 'factchecker_ai_active', 'factchecker_mcp_usage', 'factchecker_connections', 'factchecker_connections_migrated', 'factchecker_connection_usage', 'factchecker_connection_status', 'factchecker_currency', 'factchecker_currency_rates' ) as $factchecker_connection_option ) {
+foreach ( array( 'factchecker_ai_active', 'factchecker_mcp_usage', 'factchecker_connections', 'factchecker_connections_migrated', 'factchecker_connection_usage', 'factchecker_connection_status', 'factchecker_currency', 'factchecker_currency_rates', 'factchecker_openhands_pending', 'factchecker_provider_checks', 'factchecker_mirror_queue', 'factchecker_mirror_state', 'factchecker_mirror_terms', 'factchecker_mirror_plugin', 'factchecker_repair', 'factchecker_repair_tasks' ) as $factchecker_connection_option ) {
 	delete_option( $factchecker_connection_option );
 }
+wp_clear_scheduled_hook( 'factchecker_mirror_run' );
+$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_fc\\_mirror\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- fixed key prefix of the display instance links.
