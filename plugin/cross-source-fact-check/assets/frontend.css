@@ -401,3 +401,109 @@
 		color: var(--fc-muted);
 	}
 }
+
+/* Sidebar building blocks of the single view (rating, sources, basis, state, topics). */
+.fc-side {
+	--fc-line: color-mix(in srgb, currentColor 18%, transparent);
+	--fc-muted: color-mix(in srgb, currentColor 68%, transparent);
+	--fc-multiple: #1d5bbf;
+	--fc-multiple-bg: #e7effb;
+	--fc-official: #0a6b58;
+	--fc-official-bg: #e3f4ef;
+	--fc-single: #7a5200;
+	--fc-single-bg: #fbf0d6;
+	--fc-contradictory: #a83a12;
+	--fc-contradictory-bg: #fbe9e1;
+	--fc-neutral: #555a61;
+	--fc-neutral-bg: #eceef1;
+	margin: 0 0 1.25em;
+	overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+	.fc-side {
+		--fc-multiple: #9cc0f5;
+		--fc-multiple-bg: #1c2b46;
+		--fc-official: #7fd6c0;
+		--fc-official-bg: #14342d;
+		--fc-single: #e8c066;
+		--fc-single-bg: #382c0e;
+		--fc-contradictory: #f0a58a;
+		--fc-contradictory-bg: #3d2017;
+		--fc-neutral: #c4c8ce;
+		--fc-neutral-bg: #2a2d32;
+	}
+}
+
+.is-dark-theme .fc-side {
+	--fc-multiple: #9cc0f5;
+	--fc-multiple-bg: #1c2b46;
+	--fc-official: #7fd6c0;
+	--fc-official-bg: #14342d;
+	--fc-single: #e8c066;
+	--fc-single-bg: #382c0e;
+	--fc-contradictory: #f0a58a;
+	--fc-contradictory-bg: #3d2017;
+	--fc-neutral: #c4c8ce;
+	--fc-neutral-bg: #2a2d32;
+}
+
+.fc-side .fc-side-title {
+	font-size: 1.1em;
+	margin: 0 0 .5em;
+}
+
+.fc-side p {
+	margin: 0 0 .5em;
+}
+
+.fc-side .fc-muted {
+	color: var(--fc-muted);
+	font-size: .9em;
+}
+
+.fc-side-label {
+	font-size: .85em;
+	color: var(--fc-muted);
+	margin: .75em 0 .25em;
+}
+
+.fc-side-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.fc-side-list li {
+	padding: .25em 0;
+	border-bottom: 1px solid var(--fc-line);
+}
+
+.fc-side-list li:last-child {
+	border-bottom: 0;
+}
+
+.fc-side-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .35em;
+}
+
+.fc-side-tags li {
+	border: 1px solid var(--fc-line);
+	border-radius: 999px;
+	padding: .1em .65em;
+}
+
+.fc-side-compact {
+	font-size: .9em;
+}
+
+.fc-side-compact .fc-side-list li {
+	padding: .1em 0;
+}
+
+.fc-side-hint {
+	font-style: italic;
+	opacity: .7;
+}
