@@ -55,6 +55,7 @@ final class Plugin {
 		Display\Frontend::register();
 		Display\EventList::register();
 		Display\Sidebar::register();
+		Help\View::register();
 		// The GitHub and Docker builds update themselves from GitHub releases;
 		// the WordPress.org build ships without this class and updates from there.
 		if ( class_exists( Update\GitHubUpdater::class ) ) {
@@ -69,6 +70,7 @@ final class Plugin {
 			Admin\WebSourcesAdmin::register();
 			Admin\ConnectionsPage::register();
 			Admin\SettingsPage::register();
+			Admin\HelpPage::register();
 		}
 	}
 
