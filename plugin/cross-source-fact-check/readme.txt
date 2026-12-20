@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,6 +21,11 @@ Cross-Source Fact Check (short: Factchecker) reads any number of RSS feeds and w
 * **Posts:** every event with enough outlets becomes a normal WordPress post laid out as a check report: result overview, evidence matrix (which source supports or contradicts which claim), verbatim quotes to expand, coverage bars by type and country and a table of the sources with owner, funding, type and country. In a section below a parent category, with tags, rating and country.
 * **Event list for visitors:** block "Checked events", widget and shortcode `[factchecker_events]` with rating, backed claims and outlets; visitors filter by section, rating and country. Theme-neutral styles with CSS custom properties and dark mode.
 * **Breaking news:** detected from markers, severity, top-office changes or urgent events in your region; published at once with a banner, block and shortcode.
+* **Ticker, top keywords, related reports:** breaking news as a running ticker above the header, a "Top keywords" block and shortcode `[factchecker_keywords]` with aliases, "Related reports" as block, widget and shortcode `[factchecker_related]`.
+* **Focus topics:** long-running topics with their own archive page, a "Focus" block, `[factchecker_focus]` and `[factchecker_focus_running]`; the AI can suggest a topic for a post, you confirm it.
+* **Front page limits and source archive:** limit how many posts of one source or section show up in a row (also in blocks, widgets and shortcodes: `per_source`, `per_ressort`, `mix`) and a page with all posts of a source.
+* **Approval:** per section, posts can wait for approval by an editor; breaking news is never held back.
+* **Source statistics** (nightly), a "How it works" page, tool log and cost limits for tools (MCP).
 * **Connections:** one page for every service the plugin talks to. AI providers (Ollama local, Anthropic, OpenAI, any OpenAI-compatible server, OpenHands), image services (fal.ai, OpenAI Images) and optional fetch and search services (Yep, Tavily, Apify), each with status, daily limit and last error. Services that cost money only run once you set a limit.
 
 The rating is an automatic consistency and evidence check across the sources collected. It is not an independent determination of truth.
@@ -61,6 +66,8 @@ This plugin connects to the following services. Nothing is sent before you confi
 * **Anthropic API** (`https://api.anthropic.com`), only if selected as provider: receives titles and texts of the reports of an event and the check instructions. If you switch on "Tools (MCP)" for it, Anthropic also connects to the MCP server address you enter (with the bearer token you enter) and calls its allowed tools; this is off by default, results only count as hints, and the connector is not available for zero data retention. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy](https://www.anthropic.com/legal/privacy).
 * **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
 * **OpenAI image API** (`https://api.openai.com/v1/images`), only if you set up an OpenAI Images connection with a key and a limit: receives a prompt built from the headline (no names of readers or site data). [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
+* **OpenAI MCP** (`https://api.openai.com/v1/responses`), only if you switch on "Tools (MCP)" for an OpenAI connection: OpenAI receives the address, the token and the allow-list of the MCP server you enter and calls that server itself; texts of the reports are sent as with any check. Needs a cost limit. Not tested live yet.
+* **Display instance, pull** (a "Display (pull)" connection): the plugin fetches posts from the address you enter and offers a pickup route (`/wp-json/factchecker/v1/mirror/pickup`) protected by a key. Nothing is fetched without a configured connection.
 * **Display instance** (the WordPress site whose address you enter under a "Display" connection), only if you add one: receives your posts, section names, tags, featured images and the deletions of posts, sent with the application password you enter, over HTTPS only. Nothing is sent without a configured display. The terms of the operator of that site apply.
 * **OpenAI and OpenHands key check** (the address of your OpenAI, OpenAI-compatible or OpenHands connection): the "Check key and rights" button reads the model list and account data (never writes). No texts are sent.
 * **Anthropic key check** (`https://api.anthropic.com`): the "Check" button also lists models and reads (never writes) the Managed Agents and environments of your account to show what the key may do. No texts are sent.
@@ -77,6 +84,20 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.9.0 =
+* New: the table of rights moved to its own tab "Rights & pages". The old address `tab=sections` now shows the Sections tab. Settings tabs: Run, Grouping & check, Posts, Sections, Rights & pages, Images, Focus topics, Filters, Breaking news.
+* New: breaking news can run as a ticker above the header (setting "Ticker" replaces the top banner; hooks `factchecker_ticker_hook`, `_text`, `_speed`). The Blocksy hook is not tested yet.
+* New: "Top keywords" block and shortcode, keyword aliases and merge of duplicate tags.
+* New: front page limits per source and section, mixed order, source archive `/quelle/<slug>/`; `per_source`, `per_ressort` and `mix` in block, widget and shortcode.
+* New: approval per section with mail to the editors; breaking news is never held back.
+* New: focus topics (archive page, blocks, shortcodes; `[factchecker_events]` gets `tag`, `days`, `focus`) and AI suggestion of a focus topic.
+* New: related reports ("Continued with:" line, block, widget, shortcode) and repair tasks (tags, front page source, focus topics, related reports, source archive).
+* New: source statistics (nightly, database schema 7: tables `fc_stats`, `fc_stat_pairs`), page "How it works" (block and `[factchecker_how]`), tool log and limits.
+* New: OpenAI MCP tools; routine, check and hard models per provider (OpenAI luna/terra/sol, Anthropic haiku-5-5/sonnet-5-5/opus-5-5).
+* New: display instance: pull, nightly reconcile, clean-up plans, section mapping and author mode.
+* Change: tools (MCP) need a cost limit. The earlier default model opus-5-5 for everything is gone.
+* Not yet: translation linkage (#77) comes in 1.10. The A/B model comparison and live tests of the AI, MCP and display functions are still open; this release is not tested live.
 
 = 1.8.2 =
 * New: titles are no longer cut with "...". The AI writes a short title and a full one-sentence headline; the headline becomes the excerpt and the lead of the post (the summary is no longer repeated as a near-identical paragraph). Source headlines of breaking news stay complete; cards limit them by CSS only (up to four lines). New setting "Title length" (default 90, 40 to 160).
@@ -162,6 +183,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Adds database schema 7 (two statistics tables, created on update). The table of rights is now in the tab "Rights & pages". Tools (MCP) need a cost limit. Models are chosen per provider; the old single default is gone. The top banner is replaced by a ticker. New features are off or appear only where you add them. Not tested live yet.
 
 = 1.8.2 =
 Titles are no longer cut with "..."; new posts get a full headline as excerpt and lead. Existing posts are not changed. New optional settings: title length and display style (default: as before). New sidebar blocks and widgets appear only where you add them. No database changes.
