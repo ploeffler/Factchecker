@@ -38,7 +38,22 @@ final class ImageDriversTest extends TestCase {
 	private function generate(): ?array {
 		$m = new \ReflectionMethod( Images::class, 'generate' );
 		$m->setAccessible( true );
-		return $m->invoke( null, 'Sturm in Wien', 'Wetter' );
+		return $m->invoke( null, 'Empty street in the rain', 'Wien' );
+	}
+
+	private static function png(): string {
+		$img = imagecreatetruecolor( 1024, 640 );
+		imagefill( $img, 0, 0, imagecolorallocate( $img, 240, 240, 240 ) );
+		ob_start();
+		imagepng( $img );
+		return (string) ob_get_clean();
+	}
+
+	public function test_no_ai_image_without_its_mark(): void {
+		$this->add( 'openai-image', array( 'key' => 'sk-openai' ), 5, 1 );
+		$this->reply( 200, array( 'data' => array( array( 'b64_json' => base64_encode( 'not an image' ) ) ) ) );
+		$this->assertNull( $this->generate(), 'a file that cannot get the mark is discarded' );
+		$this->assertStringContainsString( 'mark', (string) ( get_option( Images::ERROR_OPTION )['message'] ?? '' ) );
 	}
 
 	private const PRICING = array( 'prices' => array( array( 'endpoint_id' => 'fal-ai/flux/schnell', 'unit_price' => 0.003, 'unit' => 'megapixels', 'currency' => 'USD' ) ) );
@@ -128,11 +143,12 @@ final class ImageDriversTest extends TestCase {
 		$oai = $this->add( 'openai-image', array( 'key' => 'sk-openai' ), 5, 2 );
 		$this->reply( 200, self::PRICING );
 		$this->reply( 500, array( 'error' => 'boom fal-secret' ) );
-		$this->reply( 200, array( 'data' => array( array( 'b64_json' => base64_encode( 'PNGDATA' ) ) ) ) );
+		$this->reply( 200, array( 'data' => array( array( 'b64_json' => base64_encode( self::png() ) ) ) ) );
 		$out = $this->generate();
 		$this->assertSame( 'openai-image', $out['provider'] );
 		$this->assertSame( 'gpt-image-1', $out['model'] );
-		$this->assertSame( 'PNGDATA', file_get_contents( $out['file'] ) );
+		$dark = imagecolorsforindex( imagecreatefrompng( $out['file'] ), imagecolorat( imagecreatefrompng( $out['file'] ), 20, 20 ) );
+		$this->assertLessThan( 120, $dark['red'], 'the AI mark is in the file' );
 		unlink( $out['file'] );
 		$this->assertSame( 1, Usage::today( $oai )['calls'] );
 		$this->assertSame( 1, Usage::today( $fal )['calls'], 'a failed call is counted too' );
