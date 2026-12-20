@@ -31,9 +31,19 @@ abstract class Base implements Provider, Driver {
 	public const PURPOSES = array( 'check', 'group', 'translate', 'categorize' );
 
 	/**
+	 * Tasks with their own model: routine (small, frequent), check (default), hard (retries).
+	 */
+	public const TIERS = array( 'routine', 'check', 'hard' );
+
+	/**
 	 * The connection this provider works for.
 	 */
 	protected Connection $connection;
+
+	/**
+	 * Task tier this instance works for (see model()).
+	 */
+	protected string $tier = 'check';
 
 	/**
 	 * Creates the provider for a connection. Without one, the active connection of this
@@ -83,15 +93,64 @@ abstract class Base implements Provider, Driver {
 	}
 
 	/**
-	 * Configured model, for the log.
+	 * Copy of this provider that uses the model of a task tier.
+	 *
+	 * @param string $tier routine|check|hard.
+	 */
+	public function for_tier( string $tier ): static {
+		$copy       = clone $this;
+		$copy->tier = in_array( $tier, self::TIERS, true ) ? $tier : 'check';
+		return $copy;
+	}
+
+	/**
+	 * Provider of a task tier; other providers (fakes, filters) are returned unchanged.
+	 *
+	 * @param Provider $provider Provider.
+	 * @param string   $tier     routine|check|hard.
+	 */
+	public static function tiered( Provider $provider, string $tier ): Provider {
+		return $provider instanceof self ? $provider->for_tier( $tier ) : $provider;
+	}
+
+	/**
+	 * The tier of this instance.
+	 */
+	public function tier(): string {
+		return $this->tier;
+	}
+
+	/**
+	 * Configured model for the tier of this instance, for calls and the log.
+	 *
+	 * Order: model set for the tier; else the model set for checks (so nothing changes
+	 * for connections that already name a model); else the recommended model of the tier;
+	 * else the default of the check field.
 	 */
 	public function model(): string {
-		foreach ( array( 'model', 'llm_model' ) as $field ) {
-			if ( isset( static::fields()[ $field ] ) ) {
-				return $this->setting( $field );
+		$fields = static::fields();
+		$main   = isset( $fields['model'] ) ? 'model' : ( isset( $fields['llm_model'] ) ? 'llm_model' : '' );
+		if ( '' === $main ) {
+			return '';
+		}
+		$extra = array(
+			'routine' => 'model_routine',
+			'hard'    => 'model_hard',
+		)[ $this->tier ] ?? '';
+		if ( '' !== $extra && isset( $fields[ $extra ] ) ) {
+			$own = $this->connection->get( $extra );
+			if ( '' !== $own ) {
+				return $own;
+			}
+			$explicit = $this->connection->get( $main );
+			if ( '' !== $explicit ) {
+				return $explicit;
+			}
+			if ( '' !== (string) $fields[ $extra ][2] ) {
+				return (string) $fields[ $extra ][2];
 			}
 		}
-		return '';
+		return $this->setting( $main );
 	}
 
 	/**
@@ -141,6 +200,9 @@ abstract class Base implements Provider, Driver {
 			$result = Gate::call( $this->connection, $call, $estimate_usd, static fn( $r ): float => (float) $r[1] );
 		} catch ( LimitException $e ) {
 			throw new AiException( esc_html( $this->connection->label . ': ' . $e->getMessage() ) );
+		}
+		if ( isset( $result[2] ) && is_array( $result[2] ) ) {
+			TokenLog::record( $this->connection, $this->model(), (int) ( $result[2][0] ?? 0 ), (int) ( $result[2][1] ?? 0 ), (int) ( $result[2][2] ?? 0 ) );
 		}
 		return $result[0];
 	}

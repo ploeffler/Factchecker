@@ -120,6 +120,7 @@ final class Repository {
 	public static function delete( string $id ): void {
 		self::write( array_values( array_filter( self::all(), static fn( Connection $c ): bool => $c->id !== $id ) ) );
 		Usage::forget( $id );
+		\Factchecker\AI\TokenLog::forget( $id );
 		StatusStore::forget( $id );
 	}
 

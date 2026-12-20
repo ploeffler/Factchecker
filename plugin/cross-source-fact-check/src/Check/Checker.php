@@ -14,6 +14,7 @@
 namespace Factchecker\Check;
 
 use Factchecker\AI\AiException;
+use Factchecker\AI\Base;
 use Factchecker\AI\Provider;
 use Factchecker\AI\ToolCapable;
 use Factchecker\AI\Tools;
@@ -374,13 +375,23 @@ final class Checker {
 			$answer = self::first_answer( $provider, $system, $prompt, $schema, $tools );
 			++$rounds;
 			$result = self::verify( $answer, $sources, $ressorts );
-			if ( $result['failed'] ) {
-				$fix    = "\n\nThese quotes do not appear verbatim in the given source:\n"
+			$hard   = Base::tiered( $provider, 'hard' );
+			// A stronger model is worth a second look at held checks and conflicting sources, but only when it is another model.
+			$better = $hard !== $provider && $hard instanceof Base && $provider instanceof Base && $hard->model() !== $provider->model();
+			if ( $result['failed'] || ( $better && ( ! $result['claims'] || $conflicts ) ) ) {
+				$fix = "\n\nThese quotes do not appear verbatim in the given source:\n"
 					. implode( "\n", array_map( static fn( array $f ): string => $f['source'] . ': ' . $f['quote'], $result['failed'] ) )
 					. "\n\nAnswer the task again. Copy quotes character by character from the respective source or use not_mentioned.";
-				$answer = $provider->complete( $system, $prompt . $fix, $schema );
+				if ( ! $result['failed'] ) {
+					$fix = '';
+				}
+				$first  = $result;
+				$answer = $hard->complete( $system, $prompt . $fix, $schema );
 				++$rounds;
 				$result = self::verify( $answer, $sources, $ressorts );
+				if ( ! $first['failed'] && ( $result['failed'] || ! $result['claims'] ) ) {
+					$result = $first; // The second look was only for comfort: keep the clean first answer.
+				}
 			}
 		} catch ( AiException $e ) {
 			return array(

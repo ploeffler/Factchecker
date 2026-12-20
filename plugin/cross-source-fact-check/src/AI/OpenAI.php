@@ -29,8 +29,10 @@ final class OpenAI extends OpenAICompatible {
 	/** {@inheritDoc} */
 	public static function fields(): array {
 		return array(
-			'api_key' => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
-			'model'   => array( __( 'Model', 'cross-source-fact-check' ), 'text', '' ),
+			'api_key'       => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
+			'model'         => array( __( 'Model for checks', 'cross-source-fact-check' ), 'text', 'gpt-6.1-terra' ),
+			'model_routine' => array( __( 'Model for routine tasks (grouping borderline cases, names)', 'cross-source-fact-check' ), 'text', 'gpt-6-luna' ),
+			'model_hard'    => array( __( 'Model for hard cases (second look at conflicts and held checks)', 'cross-source-fact-check' ), 'text', 'gpt-6.2-sol' ),
 		);
 	}
 

@@ -39,10 +39,12 @@ final class Anthropic extends Base implements ToolCapable {
 	/** {@inheritDoc} */
 	public static function fields(): array {
 		return array(
-			'api_key'      => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
-			'model'        => array( __( 'Model', 'cross-source-fact-check' ), 'text', 'claude-opus-5-5' ),
-			'effort'       => array( __( 'Effort (low, medium, high)', 'cross-source-fact-check' ), 'text', 'medium' ),
-			'workspace_id' => array( __( 'Workspace ID (optional, only for keys tied to a workspace)', 'cross-source-fact-check' ), 'text', '' ),
+			'api_key'       => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
+			'model'         => array( __( 'Model for checks', 'cross-source-fact-check' ), 'text', 'claude-sonnet-5-5' ),
+			'model_routine' => array( __( 'Model for routine tasks (grouping borderline cases, names)', 'cross-source-fact-check' ), 'text', 'claude-haiku-5-5' ),
+			'model_hard'    => array( __( 'Model for hard cases (second look at conflicts and held checks)', 'cross-source-fact-check' ), 'text', 'claude-opus-5-5' ),
+			'effort'        => array( __( 'Effort (low, medium, high)', 'cross-source-fact-check' ), 'text', 'medium' ),
+			'workspace_id'  => array( __( 'Workspace ID (optional, only for keys tied to a workspace)', 'cross-source-fact-check' ), 'text', '' ),
 		) + Tools::fields();
 	}
 
@@ -73,7 +75,7 @@ final class Anthropic extends Base implements ToolCapable {
 				$data = $this->request( $system, $user, $schema, $config );
 				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
 				$log  = is_array( $data ) ? Tools::log_from_blocks( (array) ( $data['content'] ?? array() ), $this->connection ) : array();
-				return array( self::parse( $data ), $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) ) );
+				return array( self::parse( $data ), $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) ), array( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ), 0 ) );
 			},
 			$this->estimate( $system, $user )
 		);
@@ -279,7 +281,7 @@ final class Anthropic extends Base implements ToolCapable {
 			function () use ( $system, $user, $schema ): array {
 				$data = $this->request( $system, $user, $schema );
 				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
-				return array( self::parse( $data ), $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) ) );
+				return array( self::parse( $data ), $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) ), array( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ), 0 ) );
 			},
 			$this->estimate( $system, $user )
 		);
@@ -324,7 +326,7 @@ final class Anthropic extends Base implements ToolCapable {
 			self::ENDPOINT,
 			$headers,
 			$extra + array(
-				'model'         => $this->setting( 'model' ),
+				'model'         => $this->model(),
 				'max_tokens'    => 16000,
 				'system'        => $system,
 				'messages'      => array(

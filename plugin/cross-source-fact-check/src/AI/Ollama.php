@@ -31,8 +31,10 @@ final class Ollama extends Base {
 	/** {@inheritDoc} */
 	public static function fields(): array {
 		return array(
-			'base_url' => array( __( 'Server URL', 'cross-source-fact-check' ), 'url', 'http://ollama:11434' ),
-			'model'    => array( __( 'Model', 'cross-source-fact-check' ), 'text', 'qwen3.5:4b' ),
+			'base_url'      => array( __( 'Server URL', 'cross-source-fact-check' ), 'url', 'http://ollama:11434' ),
+			'model'         => array( __( 'Model for checks', 'cross-source-fact-check' ), 'text', 'qwen3.5:4b' ),
+			'model_routine' => array( __( 'Model for routine tasks (empty = same as checks)', 'cross-source-fact-check' ), 'text', '' ),
+			'model_hard'    => array( __( 'Model for hard cases (empty = same as checks)', 'cross-source-fact-check' ), 'text', '' ),
 		);
 	}
 
@@ -87,7 +89,10 @@ final class Ollama extends Base {
 	/** {@inheritDoc} */
 	public function complete( string $system, string $user, array $schema ): array {
 		return $this->guarded(
-			fn(): array => array( self::parse( $this->chat( $system, $user, $schema ) ), 0.0 ),
+			function () use ( $system, $user, $schema ): array {
+				$data = $this->chat( $system, $user, $schema );
+				return array( self::parse( $data ), 0.0, array( (int) ( is_array( $data ) ? ( $data['prompt_eval_count'] ?? 0 ) : 0 ), (int) ( is_array( $data ) ? ( $data['eval_count'] ?? 0 ) : 0 ), 0 ) );
+			},
 			0.0
 		);
 	}
@@ -107,7 +112,7 @@ final class Ollama extends Base {
 			$this->base() . '/api/chat',
 			array(),
 			array(
-				'model'    => $this->setting( 'model' ),
+				'model'    => $this->model(),
 				'stream'   => false,
 				'think'    => false,
 				'format'   => $schema,

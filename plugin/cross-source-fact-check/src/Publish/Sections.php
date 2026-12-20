@@ -368,12 +368,13 @@ final class Sections {
 		if ( '' === $language ) {
 			return $name;
 		}
-		$schema = array(
+		$schema   = array(
 			'type'                 => 'object',
 			'additionalProperties' => false,
 			'required'             => array( 'name' ),
 			'properties'           => array( 'name' => array( 'type' => 'string' ) ),
 		);
+		$provider = $provider instanceof \Factchecker\AI\Provider ? \Factchecker\AI\Base::tiered( $provider, 'routine' ) : $provider;
 		try {
 			$answer = $provider->complete(
 				'You translate the name of a news section into ' . $language . '. Use the short name a newsroom would use. If it already is ' . $language . ', return it unchanged. Answer only as JSON following the schema.',
