@@ -10,6 +10,8 @@ namespace Factchecker\Admin;
 
 use Factchecker\Check\CheckStage;
 use Factchecker\Check\Rating;
+use Factchecker\Connections\Repository;
+use Factchecker\Connections\Secrets;
 use Factchecker\Data\Store;
 use Factchecker\Publish\Rights;
 
@@ -122,6 +124,9 @@ final class EventsPage {
 			}
 			echo '<p class="description">' . esc_html( implode( ' · ', $parts ) ) . '</p>';
 		}
+		if ( ! empty( $details['tools'] ) && is_array( $details['tools'] ) ) {
+			echo wp_kses_post( self::tools_html( $details['tools'] ) );
+		}
 		foreach ( (array) ( $details['conflicts'] ?? array() ) as $conflict ) {
 			if ( isset( $conflict['metric'] ) ) {
 				$values = array();
@@ -135,6 +140,57 @@ final class EventsPage {
 				echo '<p style="color:#b32d2e">' . esc_html( sprintf( /* translators: 1: kind, 2: quote, 3: quote */ __( 'Difference (%1$s): "%2$s" versus "%3$s"', 'cross-source-fact-check' ), $label, $conflict['quotes'][0] ?? '', $conflict['quotes'][1] ?? '' ) ) . '</p>';
 			}
 		}
+	}
+
+	/**
+	 * Masks every secret of every connection and the usual key patterns.
+	 *
+	 * @param string $text Text.
+	 */
+	public static function mask_all( string $text ): string {
+		foreach ( Repository::all() as $c ) {
+			$text = Secrets::mask( $text, $c );
+		}
+		return Secrets::mask( $text );
+	}
+
+	/**
+	 * Read-only view of the tool log and the hints of a check. Hints are sources to look at, never evidence.
+	 *
+	 * @param array<string,mixed> $tools Stored report: calls, hints, error.
+	 * @return string HTML (escaped); empty when there is nothing to show.
+	 */
+	public static function tools_html( array $tools ): string {
+		$calls = (array) ( $tools['calls'] ?? array() );
+		$hints = (array) ( $tools['hints'] ?? array() );
+		$error = trim( (string) ( $tools['error'] ?? '' ) );
+		if ( ! $calls && ! $hints && '' === $error ) {
+			return '';
+		}
+		$out = '<h4>' . esc_html__( 'Tools in this check', 'cross-source-fact-check' ) . '</h4>';
+		if ( '' !== $error ) {
+			/* translators: %s: error message */
+			$out .= '<p style="color:#b32d2e">' . esc_html( sprintf( __( 'Tools were tried and failed, the check went on without them: %s', 'cross-source-fact-check' ), self::mask_all( $error ) ) ) . '</p>';
+		}
+		if ( $calls ) {
+			$out .= '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Tool', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Server', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Request', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Result', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+			foreach ( $calls as $call ) {
+				$call = (array) $call;
+				$out .= '<tr><td>' . esc_html( self::mask_all( (string) ( $call['tool'] ?? '' ) ) ) . '</td><td>' . esc_html( self::mask_all( (string) ( $call['server'] ?? '' ) ) ) . '</td><td><code>' . esc_html( self::mask_all( (string) ( $call['input'] ?? '' ) ) ) . '</code></td><td>'
+					. ( empty( $call['ok'] ) ? esc_html__( 'Error', 'cross-source-fact-check' ) . ': ' : '' )
+					. esc_html( self::mask_all( (string) ( $call['excerpt'] ?? '' ) ) ) . '</td></tr>';
+			}
+			$out .= '</tbody></table>';
+		}
+		if ( $hints ) {
+			$out .= '<p>' . esc_html__( 'Sources to check (found by tools, not evidence):', 'cross-source-fact-check' ) . '</p><ul>';
+			foreach ( $hints as $url ) {
+				$url  = self::mask_all( (string) $url );
+				$out .= '<li>' . ( preg_match( '#^https?://#i', $url ) ? '<a href="' . esc_url( $url ) . '" rel="nofollow noopener noreferrer" target="_blank">' . esc_html( $url ) . '</a>' : esc_html( $url ) ) . '</li>';
+			}
+			$out .= '</ul>';
+		}
+		return $out;
 	}
 
 	/**
