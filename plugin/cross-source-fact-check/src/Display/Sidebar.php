@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Sidebar {
 
-	public const SLUGS = array( 'rating', 'sources', 'basis', 'status', 'topics' );
+	public const SLUGS = array( 'rating', 'sources', 'basis', 'status', 'topics', 'related' );
 
 	/** @var array<int,array<string,mixed>|null> Context by post id, per request. */
 	private static array $cache = array();
@@ -71,6 +71,12 @@ final class Sidebar {
 				'description' => __( 'Section and top keywords of the shown event as links.', 'cross-source-fact-check' ),
 				'icon'        => 'tag',
 				'count'       => 8,
+			),
+			'related' => array(
+				'title'       => __( 'Related reports', 'cross-source-fact-check' ),
+				'description' => __( 'Focus topic, course of the story and similar reports of the shown event.', 'cross-source-fact-check' ),
+				'icon'        => 'randomize',
+				'count'       => 3,
 			),
 		);
 		return $parts[ $slug ];
@@ -234,6 +240,7 @@ final class Sidebar {
 			'checked_text'  => (int) $event->checked_at ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $event->checked_at ) : '',
 			'checked_iso'   => (int) $event->checked_at ? wp_date( 'c', (int) $event->checked_at ) : '',
 			'check_count'   => (int) $event->checked_count,
+			'post_id'       => $post_id,
 			'categories'    => $terms( get_the_category( $post_id ) ),
 			'tags'          => $terms( get_the_tags( $post_id ) ),
 			'focus'         => $terms( get_the_terms( $post_id, \Factchecker\Focus\Focus::TAXONOMY ) ),
@@ -284,6 +291,8 @@ final class Sidebar {
 				return self::basis( $ctx );
 			case 'status':
 				return self::status( $ctx );
+			case 'related':
+				return \Factchecker\Related\Related::html( (int) $ctx['post_id'], $count );
 			default:
 				return self::topics( $ctx, $count );
 		}

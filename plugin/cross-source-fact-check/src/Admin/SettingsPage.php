@@ -227,6 +227,14 @@ final class SettingsPage {
 		);
 		register_setting(
 			self::GROUP,
+			\Factchecker\Related\Related::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( \Factchecker\Related\Related::class, 'sanitize' ),
+			)
+		);
+		register_setting(
+			self::GROUP,
 			Sections::BLOCKLIST_OPTION,
 			array(
 				'type'              => 'string',
@@ -574,6 +582,7 @@ final class SettingsPage {
 		self::number_row( Publisher::TITLE_MAX_OPTION, self::numbers()[ Publisher::TITLE_MAX_OPTION ], self::numbers()[ Publisher::TITLE_MAX_OPTION ][3] );
 		self::radio_row( __( 'Publish from', 'cross-source-fact-check' ), Publisher::BASIS_OPTION, Publisher::bases(), Publisher::basis_setting(), __( 'Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back.', 'cross-source-fact-check' ) );
 		self::limits_rows();
+		self::related_rows();
 		self::row_start( __( 'Keyword aliases', 'cross-source-fact-check' ), 'fc_keyword_aliases' );
 		echo '<textarea id="fc_keyword_aliases" name="' . esc_attr( \Factchecker\Keywords\Tags::ALIAS_OPTION ) . '" rows="5" cols="40" placeholder="GTA 6 = GTA VI">' . esc_textarea( (string) get_option( \Factchecker\Keywords\Tags::ALIAS_OPTION, '' ) ) . '</textarea>';
 		self::row_end( __( 'One line per keyword: the spelling that stays first, then the variants, separated by "=" (for example "USA = United States = Vereinigte Staaten"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates.', 'cross-source-fact-check' ) );
@@ -658,6 +667,20 @@ final class SettingsPage {
 		}
 		echo '<br><label><input type="checkbox" name="' . esc_attr( $name ) . '[mix]" value="1"' . checked( $s['mix'], true, false ) . '> ' . esc_html__( 'mix sources so that posts of one source do not follow each other', 'cross-source-fact-check' ) . '</label>';
 		self::row_end( __( 'Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values.', 'cross-source-fact-check' ) );
+	}
+
+	/**
+	 * Rows for the related reports.
+	 */
+	private static function related_rows(): void {
+		$name = \Factchecker\Related\Related::OPTION;
+		$s    = \Factchecker\Related\Related::settings();
+		self::row_start( __( 'Related reports', 'cross-source-fact-check' ) );
+		echo '<label><input type="checkbox" name="' . esc_attr( $name ) . '[auto]" value="1"' . checked( $s['auto'], true, false ) . '> ' . esc_html__( 'show related reports at the end of each report', 'cross-source-fact-check' ) . '</label><br>';
+		echo '<label>' . esc_html__( 'Number', 'cross-source-fact-check' ) . ' <input type="number" min="1" max="10" name="' . esc_attr( $name ) . '[count]" value="' . esc_attr( (string) $s['count'] ) . '" style="width:5em"></label> ';
+		echo '<label>' . esc_html__( 'Look back (days, 0 = all)', 'cross-source-fact-check' ) . ' <input type="number" min="0" max="3650" name="' . esc_attr( $name ) . '[days]" value="' . esc_attr( (string) $s['days'] ) . '" style="width:6em"></label> ';
+		echo '<label>' . esc_html__( 'Minimum points', 'cross-source-fact-check' ) . ' <input type="number" min="1" max="50" step="0.5" name="' . esc_attr( $name ) . '[min]" value="' . esc_attr( (string) $s['min'] ) . '" style="width:5em"></label>';
+		self::row_end( __( 'Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget "Related reports".', 'cross-source-fact-check' ) );
 	}
 
 	/**
