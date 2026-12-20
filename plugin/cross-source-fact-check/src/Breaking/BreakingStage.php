@@ -66,13 +66,15 @@ final class BreakingStage {
 		if ( $settings['enabled'] ) {
 			$chosen = self::detect( $settings, $now );
 			if ( $chosen ) {
-				Store::save_event(
-					$chosen['id'],
-					array(
-						'breaking_at'     => $now,
-						'breaking_reason' => $chosen['reason'],
-					)
+				$row      = array(
+					'breaking_at'     => $now,
+					'breaking_reason' => $chosen['reason'],
 				);
+				$headline = Headline::pick( array_map( static fn( array $a ): string => (string) $a['title'], Store::event_articles( $chosen['id'] ) ), (string) $chosen['headline'] );
+				if ( '' !== $headline ) {
+					$row['headline'] = mb_substr( $headline, 0, 1000 );
+				}
+				Store::save_event( $chosen['id'], $row );
 				Publisher::publish_event( $chosen['id'] );
 				$event = Store::event( $chosen['id'] );
 				if ( $event && (int) $event->post_id ) {

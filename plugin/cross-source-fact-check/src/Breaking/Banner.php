@@ -108,7 +108,7 @@ final class Banner {
 		$items = '';
 		foreach ( $posts as $post ) {
 			$event  = Store::event( (int) get_post_meta( $post->ID, '_fc_event_id', true ) );
-			$status = __( 'Check in progress', 'cross-source-fact-check' );
+			$status = __( 'Preliminary headline, check in progress', 'cross-source-fact-check' );
 			if ( $event && 'checked' === $event->status && '' !== (string) $event->rating ) {
 				$status = Rating::label( (string) $event->rating );
 			}
