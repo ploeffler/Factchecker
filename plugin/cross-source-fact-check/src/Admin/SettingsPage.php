@@ -747,12 +747,13 @@ final class SettingsPage {
 		$config = Rights::config();
 		$roles  = wp_roles()->get_names();
 		echo '<h2>' . esc_html__( 'Groups, rights and default pages', 'cross-source-fact-check' ) . '</h2>';
+		echo '<p class="description">' . esc_html__( 'Publishing: with "manual approval" new posts of the section wait as "Pending"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section.', 'cross-source-fact-check' ) . '</p>';
 		echo '<p class="description">' . esc_html__( 'Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving.', 'cross-source-fact-check' ) . '</p>';
 		echo '<table class="widefat striped fc-rights"><thead><tr><th>' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th>';
 		foreach ( Rights::actions() as $label ) {
 			echo '<th>' . esc_html( $label ) . '</th>';
 		}
-		echo '<th>' . esc_html__( 'Default page', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		echo '<th>' . esc_html__( 'Publishing', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Default page', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
 		foreach ( $paths as $i => $path ) {
 			$entry = (array) ( $config[ $path ] ?? array() );
 			$name  = Rights::OPTION . '[' . $i . ']';
@@ -766,7 +767,15 @@ final class SettingsPage {
 				}
 				echo '</select></td>';
 			}
-			echo '<td>';
+			echo '<td><select name="' . esc_attr( $name . '[mode]' ) . '" aria-label="' . esc_attr__( 'Publishing', 'cross-source-fact-check' ) . ': ' . esc_attr( $path ) . '">';
+			foreach ( array(
+				''       => __( '– as parent section –', 'cross-source-fact-check' ),
+				'auto'   => __( 'automatic', 'cross-source-fact-check' ),
+				'manual' => __( 'manual approval', 'cross-source-fact-check' ),
+			) as $key => $label ) {
+				echo '<option value="' . esc_attr( $key ) . '"' . selected( (string) ( $entry['mode'] ?? '' ), $key, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select></td><td>';
 			// phpcs:disable WordPress.Security.EscapeOutput -- the arguments are escaped or integers; WordPress prints the select.
 			wp_dropdown_pages(
 				array(

@@ -426,17 +426,18 @@ final class Publisher {
 			$content  = Renderer::render( $data );
 			$post_id  = 0;
 		}
-		$postarr = array(
+		$postarr       = array(
 			'post_title'   => self::title( self::event_title( $event ) ),
 			'post_content' => $content,
 			'post_excerpt' => self::excerpt( (string) $data['headline_long'] ?: (string) $event->summary, (string) $data['lead'], (string) $data['basis'] ),
 			'post_type'    => 'post',
 		);
+		$existing_post = (bool) $post_id;
 		if ( $post_id ) {
 			$postarr['ID'] = $post_id;
 			$result        = wp_update_post( wp_slash( $postarr ), true );
 		} else {
-			$postarr['post_status'] = 'draft' === self::mode() ? 'draft' : 'publish';
+			$postarr['post_status'] = Approvals::status_for( 'draft' === self::mode() ? 'draft' : 'publish', implode( Categories::SEPARATOR, $data['section_path'] ), $breaking );
 			$postarr['post_author'] = self::author();
 			$result                 = wp_insert_post( wp_slash( $postarr ), true );
 		}
@@ -447,6 +448,9 @@ final class Publisher {
 		wp_set_post_categories( $post_id, Categories::path_ids( $data['section_path'] ) );
 		update_post_meta( $post_id, '_fc_section_path', implode( Categories::SEPARATOR, $data['section_path'] ) );
 		update_post_meta( $post_id, '_fc_section_v', Sections::VERSION );
+		if ( ! $existing_post && 'pending' === get_post_status( $post_id ) ) {
+			Approvals::queue( $post_id );
+		}
 		if ( $breaking && 'follow_up' !== $action ) {
 			self::mark_breaking( $post_id, self::breaking_until( $event ) );
 		}

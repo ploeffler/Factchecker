@@ -48,6 +48,7 @@ final class Plugin {
 		Publish\Backfill::register();
 		Publish\Repair::register();
 		Publish\Rights::register();
+		Publish\Approvals::register();
 		Display\Frontend::register();
 		Display\EventList::register();
 		Display\Sidebar::register();
