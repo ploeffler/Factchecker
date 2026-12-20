@@ -451,7 +451,7 @@ final class Publisher {
 			self::mark_breaking( $post_id, self::breaking_until( $event ) );
 		}
 		if ( $data['tags'] ) {
-			wp_set_post_tags( $post_id, $data['tags'] );
+			wp_set_post_tags( $post_id, \Factchecker\Keywords\Tags::normalize( (array) $data['tags'] ) );
 		}
 		wp_set_object_terms( $post_id, '' !== (string) $event->rating ? array( Categories::rating_term( (string) $event->rating ) ) : array(), Categories::RATING_TAX );
 		wp_set_object_terms( $post_id, (array) ( $data['coverage']['countries'] ?? array() ), Categories::REGION_TAX );

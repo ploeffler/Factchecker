@@ -210,6 +210,15 @@ final class SettingsPage {
 		);
 		register_setting(
 			self::GROUP,
+			\Factchecker\Keywords\Tags::ALIAS_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_textarea_field',
+			)
+		);
+		register_setting(
+			self::GROUP,
 			Sections::BLOCKLIST_OPTION,
 			array(
 				'type'              => 'string',
@@ -555,6 +564,9 @@ final class SettingsPage {
 		self::number_row( Publisher::THRESHOLD_OPTION, self::numbers()[ Publisher::THRESHOLD_OPTION ], self::numbers()[ Publisher::THRESHOLD_OPTION ][3] );
 		self::number_row( Publisher::TITLE_MAX_OPTION, self::numbers()[ Publisher::TITLE_MAX_OPTION ], self::numbers()[ Publisher::TITLE_MAX_OPTION ][3] );
 		self::radio_row( __( 'Publish from', 'cross-source-fact-check' ), Publisher::BASIS_OPTION, Publisher::bases(), Publisher::basis_setting(), __( 'Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back.', 'cross-source-fact-check' ) );
+		self::row_start( __( 'Keyword aliases', 'cross-source-fact-check' ), 'fc_keyword_aliases' );
+		echo '<textarea id="fc_keyword_aliases" name="' . esc_attr( \Factchecker\Keywords\Tags::ALIAS_OPTION ) . '" rows="5" cols="40" placeholder="GTA 6 = GTA VI">' . esc_textarea( (string) get_option( \Factchecker\Keywords\Tags::ALIAS_OPTION, '' ) ) . '</textarea>';
+		self::row_end( __( 'One line per keyword: the spelling that stays first, then the variants, separated by "=" (for example "USA = United States = Vereinigte Staaten"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates.', 'cross-source-fact-check' ) );
 		self::row_start( __( 'Language of posts', 'cross-source-fact-check' ), 'fc_target_language' );
 		echo '<select id="fc_target_language" name="' . esc_attr( Target::OPTION ) . '">';
 		$chosen = Target::sanitize( get_option( Target::OPTION, '' ) );
