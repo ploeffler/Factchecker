@@ -3,110 +3,427 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cross-Source Fact Check 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
-"POT-Creation-Date: 2026-12-19T17:57:24+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "Language-Team: Hungarian (machine translation)\n"
-"Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-19T17:57:24+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: hu_HU\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: cross-source-fact-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
-
-#: cross-source-fact-check.php:3
+#. Plugin Name of the plugin
+#: cross-source-fact-check.php
 msgid "Cross-Source Fact Check"
 msgstr "Cross-Source Fact Check"
 
-#: cross-source-fact-check.php:4
+#. Plugin Name of the plugin
+#: cross-source-fact-check.php
+msgid "Cross-Source Fact Check"
+msgstr "Cross-Source Fact Check"
+
+#. Plugin URI of the plugin
+#: cross-source-fact-check.php
 msgid "https://github.com/ploeffler/Factchecker"
 msgstr "https://github.com/ploeffler/Factchecker"
 
-#: cross-source-fact-check.php:5
-msgid ""
-"Collects news from any number of RSS feeds, groups the reports into events "
-"and checks each event across sources with AI."
-msgstr ""
-"Tetszőleges számú RSS-hírforrásból gyűjt híreket, eseményekbe csoportosítja "
-"a jelentéseket, és MI segítségével forrásokon átívelően ellenőrzi az egyes "
-"eseményeket."
+#. Description of the plugin
+#: cross-source-fact-check.php
+msgid "Collects news from any number of RSS feeds, groups the reports into events and checks each event across sources with AI."
+msgstr "Tetszőleges számú RSS-hírforrásból gyűjt híreket, eseményekbe csoportosítja a jelentéseket, és MI segítségével forrásokon átívelően ellenőrzi az egyes eseményeket."
 
-#: cross-source-fact-check.php:9
+#. Author of the plugin
+#: cross-source-fact-check.php
 msgid "ploeffler"
 msgstr "ploeffler"
 
-#: src/Admin/AiSettingsPage.php:41 src/Admin/AiSettingsPage.php:92
-#: src/Admin/Branding.php:51
-msgid "AI provider"
-msgstr "MI-szolgáltató"
-
-#: src/Admin/AiSettingsPage.php:103
-msgid "Provider"
-msgstr "Szolgáltató"
-
-#: src/Admin/AiSettingsPage.php:128 src/Admin/WebSourcesAdmin.php:281
-msgid "saved – leave empty to keep it"
-msgstr "mentve – hagyja üresen a megtartásához"
-
-#: src/Admin/AiSettingsPage.php:142
-msgid "Connection"
-msgstr "Kapcsolat"
-
-#: src/Admin/AiSettingsPage.php:146
-msgid "Test saved provider"
-msgstr "Mentett szolgáltató tesztelése"
-
-#: src/Admin/AiSettingsPage.php:150
-msgid "OpenHands: sandbox and anchor conversation"
-msgstr "OpenHands: homokozó és horgony-beszélgetés"
-
-#: src/Admin/AiSettingsPage.php:157
-msgid ""
-"Not initialized yet. Initializing creates a sandbox and starts an anchor "
-"conversation on it that receives all check requests."
-msgstr ""
-"Még nincs inicializálva. Az inicializálás létrehoz egy homokozót, és elindít"
-" rajta egy horgony-beszélgetést, amely az összes ellenőrzési kérést "
-"megkapja."
-
-#: src/Admin/AiSettingsPage.php:161
-msgid "Sandbox %1$s, anchor conversation %2$s."
-msgstr "Homokozó: %1$s, horgony-beszélgetés: %2$s."
-
-#: src/Admin/AiSettingsPage.php:164
-msgid "Open in OpenHands"
-msgstr "Megnyitás az OpenHandsben"
-
-#: src/Admin/AiSettingsPage.php:171
-msgid "Initialize"
-msgstr "Inicializálás"
-
-#: src/Admin/AiSettingsPage.php:171
-msgid "Initialize again"
-msgstr "Újrainicializálás"
-
-#: src/Admin/AiSettingsPage.php:207 src/Admin/AiSettingsPage.php:222
-#: src/Admin/EventsPage.php:168
-msgid "You are not allowed to do this."
-msgstr "Ehhez nincs jogosultsága."
-
-#: src/Admin/AiSettingsPage.php:228
-msgid "Created sandbox %1$s and anchor conversation %2$s."
-msgstr "Létrejött a(z) %1$s homokozó és a(z) %2$s horgony-beszélgetés."
-
-#: src/Admin/Branding.php:46 src/Admin/EventsPage.php:38
-#: src/Admin/EventsPage.php:195
+#: src/Admin/Branding.php:46 src/Admin/EventsPage.php:38 src/Admin/EventsPage.php:195
 msgid "Events"
 msgstr "Események"
 
-#: src/Admin/EventsPage.php:70 src/Publish/Renderer.php:326
-#: src/Publish/Renderer.php:394
+#: src/Admin/Branding.php:47 src/Sources/SourcePostType.php:28 src/Sources/SourcePostType.php:32
+msgid "Sources"
+msgstr "Források"
+
+#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:456 src/Sources/Folders.php:30 src/Sources/Folders.php:32
+msgid "Folders"
+msgstr "Mappák"
+
+#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:457
+msgid "Import / export"
+msgstr "Import / export"
+
+#: src/Admin/Branding.php:50 src/Admin/SettingsPage.php:85 src/Admin/SettingsPage.php:766 assets/events-block.js:22
+msgid "Settings"
+msgstr "Beállítások"
+
+#: src/Admin/Branding.php:51 src/Admin/ConnectionsPage.php:53 src/Admin/ConnectionsPage.php:546
+msgid "Connections"
+msgstr "Kapcsolatok"
+
+#: src/Admin/Branding.php:61
+msgid "Factchecker"
+msgstr "Factchecker"
+
+#: src/Admin/ConnectionsPage.php:85
+msgid "Checking …"
+msgstr "Ellenőrzés …"
+
+#: src/Admin/ConnectionsPage.php:86
+msgid "The check did not answer."
+msgstr "Az ellenőrzés nem válaszolt."
+
+#: src/Admin/ConnectionsPage.php:100
+msgid "AI providers"
+msgstr "MI-szolgáltatók"
+
+#: src/Admin/ConnectionsPage.php:101
+msgid "Image services"
+msgstr "Képszolgáltatások"
+
+#: src/Admin/ConnectionsPage.php:102
+msgid "News search"
+msgstr "Hírkeresés"
+
+#: src/Admin/ConnectionsPage.php:103
+msgid "Page text"
+msgstr "Oldalszöveg"
+
+#: src/Admin/ConnectionsPage.php:115
+msgid "OK"
+msgstr "OK"
+
+#: src/Admin/ConnectionsPage.php:117
+msgid "Error"
+msgstr "Hiba"
+
+#: src/Admin/ConnectionsPage.php:119
+msgid "Not set up"
+msgstr "Nincs beállítva"
+
+#: src/Admin/ConnectionsPage.php:121 src/AI/Tools.php:38
+msgid "Off"
+msgstr "Ki"
+
+#: src/Admin/ConnectionsPage.php:123
+msgid "Not checked"
+msgstr "Nincs ellenőrizve"
+
+#: src/Admin/ConnectionsPage.php:160
+msgid "unlimited"
+msgstr "korlátlan"
+
+#: src/Admin/ConnectionsPage.php:167
+msgid "free"
+msgstr "ingyenes"
+
+#: src/Admin/ConnectionsPage.php:173
+msgid "not queryable"
+msgstr "nem lekérdezhető"
+
+#. translators: %s: number of calls
+#: src/Admin/ConnectionsPage.php:176
+#, php-format
+msgid "%s calls today (own counter)"
+msgstr "%s hívás ma (saját számláló)"
+
+#. translators: 1: percent, 2: limit amount
+#: src/Admin/ConnectionsPage.php:190
+#, php-format
+msgid "%1$s %% of %2$s used"
+msgstr "%1$s %% / %2$s felhasználva"
+
+#. translators: 1: percent, 2: credits
+#: src/Admin/ConnectionsPage.php:193
+#, php-format
+msgid "%1$s %% of %2$s credits used"
+msgstr "%1$s %% / %2$s kredit felhasználva"
+
+#. translators: 1: calls used, 2: calls allowed, 3: percent
+#: src/Admin/ConnectionsPage.php:196
+#, php-format
+msgid "%1$s of %2$s calls today (%3$s %%)"
+msgstr "%1$s / %2$s hívás ma (%3$s %%)"
+
+#: src/Admin/ConnectionsPage.php:199
+msgid "own counter"
+msgstr "saját számláló"
+
+#: src/Admin/ConnectionsPage.php:230
+msgid "Limit missing"
+msgstr "Hiányzó korlát"
+
+#. translators: %d: milliseconds
+#: src/Admin/ConnectionsPage.php:253
+#, php-format
+msgid "%d ms"
+msgstr "%d ms"
+
+#: src/Admin/ConnectionsPage.php:277
+msgid "Limit taken over from the update, please review."
+msgstr "A frissítéskor átvett korlát, kérjük, ellenőrizd."
+
+#: src/Admin/ConnectionsPage.php:374 src/Admin/EventsPage.php:168 src/Admin/SourcesAdmin.php:870 src/Admin/SourcesAdmin.php:923 src/Admin/WebSourcesAdmin.php:130 src/Admin/WebSourcesAdmin.php:192 src/Publish/Rights.php:236 src/Run/Triggers.php:104
+msgid "You are not allowed to do this."
+msgstr "Ehhez nincs jogosultsága."
+
+#: src/Admin/ConnectionsPage.php:414 src/Admin/ConnectionsPage.php:456
+msgid "Connection not found."
+msgstr "A kapcsolat nem található."
+
+#: src/Admin/ConnectionsPage.php:419
+msgid "Saved."
+msgstr "Mentve."
+
+#: src/Admin/ConnectionsPage.php:433
+msgid "Unknown kind of connection."
+msgstr "A kapcsolat típusa ismeretlen."
+
+#: src/Admin/ConnectionsPage.php:436
+msgid "Connection added. Enter the key and set a limit."
+msgstr "Kapcsolat hozzáadva. Add meg a kulcsot, és állíts be korlátot."
+
+#: src/Admin/ConnectionsPage.php:445
+msgid "Connection removed."
+msgstr "Kapcsolat eltávolítva."
+
+#: src/Admin/ConnectionsPage.php:459
+msgid "This connection is now in use."
+msgstr "Ez a kapcsolat van most használatban."
+
+#: src/Admin/ConnectionsPage.php:472
+msgid "Unknown currency."
+msgstr "Ismeretlen pénznem."
+
+#: src/Admin/ConnectionsPage.php:476
+msgid "Currency saved."
+msgstr "Pénznem mentve."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/ConnectionsPage.php:489
+#, php-format
+msgid "Created sandbox %1$s and anchor conversation %2$s."
+msgstr "Létrejött a(z) %1$s homokozó és a(z) %2$s horgony-beszélgetés."
+
+#: src/Admin/ConnectionsPage.php:552
+msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
+msgstr "A pénzbe kerülő szolgáltatások csak akkor futnak, ha be van állítva korlát. Az itteni ellenőrzések ingyenesek. A kulcsokat mentés után soha többé nem jelenítjük meg."
+
+#: src/Admin/ConnectionsPage.php:554
+msgid "Overview"
+msgstr "Áttekintés"
+
+#: src/Admin/ConnectionsPage.php:577
+msgid "No connection yet. Add one below."
+msgstr "Még nincs kapcsolat. Adj hozzá egyet lent."
+
+#: src/Admin/ConnectionsPage.php:584
+msgid "Connection"
+msgstr "Kapcsolat"
+
+#: src/Admin/ConnectionsPage.php:585
+msgid "Status"
+msgstr "Állapot"
+
+#: src/Admin/ConnectionsPage.php:586
+msgid "Account, model, response time"
+msgstr "Fiók, modell, válaszidő"
+
+#: src/Admin/ConnectionsPage.php:587
+msgid "Balance or limit"
+msgstr "Egyenleg vagy korlát"
+
+#: src/Admin/ConnectionsPage.php:588
+msgid "Last error"
+msgstr "Utolsó hiba"
+
+#: src/Admin/ConnectionsPage.php:589
+msgid "Actions"
+msgstr "Műveletek"
+
+#: src/Admin/ConnectionsPage.php:600 src/Admin/ConnectionsPage.php:666
+msgid "in use"
+msgstr "használatban"
+
+#: src/Admin/ConnectionsPage.php:606 src/Admin/ConnectionsPage.php:802
+msgid "Check"
+msgstr "Ellenőrzés"
+
+#: src/Admin/ConnectionsPage.php:611
+msgid "Check all"
+msgstr "Összes ellenőrzése"
+
+#: src/Admin/ConnectionsPage.php:678
+msgid "No connection of this kind yet."
+msgstr "Még nincs ilyen típusú kapcsolat."
+
+#: src/Admin/ConnectionsPage.php:684
+msgid "Add a connection"
+msgstr "Kapcsolat hozzáadása"
+
+#: src/Admin/ConnectionsPage.php:690
+msgid "Name (optional)"
+msgstr "Név (nem kötelező)"
+
+#: src/Admin/ConnectionsPage.php:691
+msgid "Add"
+msgstr "Hozzáadás"
+
+#: src/Admin/ConnectionsPage.php:714
+msgid "Saving this form confirms it."
+msgstr "Az űrlap mentése megerősíti."
+
+#: src/Admin/ConnectionsPage.php:722
+msgid "Last error:"
+msgstr "Utolsó hiba:"
+
+#: src/Admin/ConnectionsPage.php:731
+msgid "Name"
+msgstr "Név"
+
+#: src/Admin/ConnectionsPage.php:735
+msgid "Switched on"
+msgstr "Bekapcsolva"
+
+#: src/Admin/ConnectionsPage.php:736
+msgid "Use this connection (switching off keeps the key)"
+msgstr "Ennek a kapcsolatnak a használata (kikapcsolás esetén a kulcs megmarad)"
+
+#: src/Admin/ConnectionsPage.php:745
+msgid "saved – leave empty to keep it"
+msgstr "mentve – hagyja üresen a megtartásához"
+
+#: src/Admin/ConnectionsPage.php:747
+msgid "Delete the saved key"
+msgstr "Mentett kulcs törlése"
+
+#: src/Admin/ConnectionsPage.php:762
+msgid "Limit: calls per day"
+msgstr "Korlát: hívás naponta"
+
+#: src/Admin/ConnectionsPage.php:766
+msgid "This service costs money and only runs once a limit (calls or amount) is set."
+msgstr "Ez a szolgáltatás pénzbe kerül, és csak akkor fut, ha be van állítva korlát (hívás vagy összeg)."
+
+#: src/Admin/ConnectionsPage.php:766
+msgid "Optional. This service runs without a limit."
+msgstr "Nem kötelező. Ez a szolgáltatás korlát nélkül is fut."
+
+#: src/Admin/ConnectionsPage.php:771
+msgid "Limit: amount per day"
+msgstr "Korlát: összeg naponta"
+
+#: src/Admin/ConnectionsPage.php:774 src/Admin/ConnectionsPage.php:872
+msgid "Currency"
+msgstr "Pénznem"
+
+#. translators: 1: rate, 2: currency, 3: date
+#: src/Admin/ConnectionsPage.php:784
+#, php-format
+msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
+msgstr "Közelítés: 1 USD = %1$s %2$s, %3$s állapot szerint (a mentéskori árfolyam)."
+
+#. translators: 1: rate, 2: currency, 3: date
+#: src/Admin/ConnectionsPage.php:787
+#, php-format
+msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
+msgstr "A szolgáltatók amerikai dollárban számláznak. Közelítés: 1 USD = %1$s %2$s, %3$s állapot szerint (lásd lent: Pénznem)."
+
+#: src/Admin/ConnectionsPage.php:795
+msgid "Position"
+msgstr "Sorrend"
+
+#: src/Admin/ConnectionsPage.php:797
+msgid "Lowest number is tried first, the others serve as fallback."
+msgstr "A legkisebb szám próbálkozik először, a többi tartalékként szolgál."
+
+#: src/Admin/ConnectionsPage.php:801
+msgid "Save"
+msgstr "Mentés"
+
+#: src/Admin/ConnectionsPage.php:811
+msgid "This connection is in use."
+msgstr "Ez a kapcsolat van használatban."
+
+#: src/Admin/ConnectionsPage.php:813
+msgid "Use as the connection in use"
+msgstr "Beállítás használt kapcsolatként"
+
+#: src/Admin/ConnectionsPage.php:828
+msgid "Remove this connection"
+msgstr "Kapcsolat eltávolítása"
+
+#: src/Admin/ConnectionsPage.php:843
+msgid "OpenHands: sandbox and anchor conversation"
+msgstr "OpenHands: homokozó és horgony-beszélgetés"
+
+#: src/Admin/ConnectionsPage.php:846
+msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
+msgstr "Még nincs inicializálva. Az inicializálás létrehoz egy homokozót, és elindít rajta egy horgony-beszélgetést, amely az összes ellenőrzési kérést megkapja."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/ConnectionsPage.php:850
+#, php-format
+msgid "Sandbox %1$s, anchor conversation %2$s."
+msgstr "Homokozó: %1$s, horgony-beszélgetés: %2$s."
+
+#: src/Admin/ConnectionsPage.php:853
+msgid "Open in OpenHands"
+msgstr "Megnyitás az OpenHandsben"
+
+#: src/Admin/ConnectionsPage.php:861
+msgid "Initialize"
+msgstr "Inicializálás"
+
+#: src/Admin/ConnectionsPage.php:861
+msgid "Initialize again"
+msgstr "Újrainicializálás"
+
+#: src/Admin/ConnectionsPage.php:878
+msgid "Currency of limits"
+msgstr "A korlátok pénzneme"
+
+#: src/Admin/ConnectionsPage.php:885
+msgid "Preset from the language of the site. Providers bill in US dollars."
+msgstr "Az oldal nyelve alapján előre beállítva. A szolgáltatók amerikai dollárban számláznak."
+
+#: src/Admin/ConnectionsPage.php:889
+msgid "Rate (units per 1 USD)"
+msgstr "Árfolyam (egység 1 USD-re)"
+
+#. translators: 1: currency, 2: rate, 3: date
+#: src/Admin/ConnectionsPage.php:895
+#, php-format
+msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
+msgstr "Jelenleg: 1 USD = %2$s %1$s, %3$s állapot szerint. A beépített közelítő értékek nem frissülnek automatikusan; élő lekérdezés nincs. Add meg magad az aktuális árfolyamot. Az áttekintésben szereplő összegek közelítések (≈)."
+
+#: src/Admin/ConnectionsPage.php:901
+msgid "Save currency"
+msgstr "Pénznem mentése"
+
+#: src/Admin/ConnectionsPage.php:911
+msgid "External services"
+msgstr "Külső szolgáltatások"
+
+#: src/Admin/ConnectionsPage.php:912
+msgid "Nothing is sent before you enter a key and switch a connection on."
+msgstr "Semmi sem kerül elküldésre, amíg nem adsz meg kulcsot és nem kapcsolsz be egy kapcsolatot."
+
+#: src/Admin/ConnectionsPage.php:919
+msgid "Terms"
+msgstr "Feltételek"
+
+#: src/Admin/ConnectionsPage.php:922
+msgid "Privacy"
+msgstr "Adatvédelem"
+
+#: src/Admin/EventsPage.php:70 src/Publish/Renderer.php:326 src/Publish/Renderer.php:394
 msgid "supports"
 msgstr "alátámasztja"
 
-#: src/Admin/EventsPage.php:71 src/Publish/Renderer.php:327
-#: src/Publish/Renderer.php:394
+#: src/Admin/EventsPage.php:71 src/Publish/Renderer.php:327 src/Publish/Renderer.php:394
 msgid "contradicts"
 msgstr "ellentmond"
 
@@ -118,43 +435,59 @@ msgstr "más médiumok ellentmondanak a biztosított forrásnak"
 msgid "a secured source contradicts"
 msgstr "egy biztosított forrás ellentmond"
 
+#. translators: %s: quoted text
 #: src/Admin/EventsPage.php:86
+#, php-format
 msgid "\"%s\""
 msgstr "„%s”"
 
+#. translators: %d: number of media
 #: src/Admin/EventsPage.php:104 src/Publish/Renderer.php:113
+#, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
 msgstr[0] "%d médium"
 msgstr[1] "%d médium"
 
+#. translators: %d: number of secured sources
 #: src/Admin/EventsPage.php:108 src/Publish/Renderer.php:120
+#, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
 msgstr[0] "%d biztosított forrás"
 msgstr[1] "%d biztosított forrás"
 
+#. translators: %s: owners
 #: src/Admin/EventsPage.php:112 src/Publish/Renderer.php:124
+#, php-format
 msgid "Owners: %s"
 msgstr "Tulajdonosok: %s"
 
+#. translators: %s: countries
 #: src/Admin/EventsPage.php:116 src/Publish/Renderer.php:128
+#, php-format
 msgid "Countries: %s"
 msgstr "Országok: %s"
 
+#. translators: %d: independent texts
 #: src/Admin/EventsPage.php:121
+#, php-format
 msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr "ebből %d független szöveg (az átvett ügynökségi anyag egyszer számít)"
 
+#. translators: 1: Verletzte/Tote, 2: values per medium
 #: src/Admin/EventsPage.php:131 src/Publish/Publisher.php:215
 msgid "injured"
 msgstr "sebesült"
 
+#. translators: 1: Verletzte/Tote, 2: values per medium
 #: src/Admin/EventsPage.php:131 src/Publish/Publisher.php:215
 msgid "dead"
 msgstr "halott"
 
+#. translators: 1: metric, 2: values
 #: src/Admin/EventsPage.php:132
+#, php-format
 msgid "Different number of %1$s: %2$s"
 msgstr "Eltérő %1$s szám: %2$s"
 
@@ -166,45 +499,46 @@ msgstr "tagadás"
 msgid "uncertainty"
 msgstr "bizonytalanság"
 
+#. translators: 1: kind, 2: quote, 3: quote
 #: src/Admin/EventsPage.php:135
+#, php-format
 msgid "Difference (%1$s): \"%2$s\" versus \"%3$s\""
 msgstr "Eltérés (%1$s): „%2$s” kontra „%3$s”"
 
+#. translators: %s: rating
 #: src/Admin/EventsPage.php:173
+#, php-format
 msgid "Checked: %s."
 msgstr "Ellenőrizve: %s."
 
+#. translators: %s: rating
 #: src/Admin/EventsPage.php:174
-msgid ""
-"Held: the AI cited evidence that does not appear verbatim in the sources."
-msgstr ""
-"Visszatartva: az MI olyan bizonyítékot idézett, amely nem szerepel szó "
-"szerint a forrásokban."
+msgid "Held: the AI cited evidence that does not appear verbatim in the sources."
+msgstr "Visszatartva: az MI olyan bizonyítékot idézett, amely nem szerepel szó szerint a forrásokban."
 
 #: src/Admin/EventsPage.php:175
 msgid "Check failed:"
 msgstr "Az ellenőrzés sikertelen:"
 
+#. translators: 1: time, 2: sources, 3: new articles, 4: article texts
 #: src/Admin/EventsPage.php:201
-msgid ""
-"Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
-msgstr ""
-"Utolsó lekérés %1$s: %2$d forrás, %3$d új jelentés, %4$d cikkszöveg "
-"betöltve."
+#, php-format
+msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
+msgstr "Utolsó lekérés %1$s: %2$d forrás, %3$d új jelentés, %4$d cikkszöveg betöltve."
 
+#. translators: 1: articles, 2: events, 3: pairs decided by the model
 #: src/Admin/EventsPage.php:212
-msgid ""
-"Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the "
-"AI."
-msgstr ""
-"Csoportosítás: %1$d jelentés %2$d eseményben, %3$d határesetet az MI döntött"
-" el."
+#, php-format
+msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
+msgstr "Csoportosítás: %1$d jelentés %2$d eseményben, %3$d határesetet az MI döntött el."
 
 #: src/Admin/EventsPage.php:218
 msgid "AI not reachable, only the rules applied:"
 msgstr "Az MI nem érhető el, csak a szabályok lettek alkalmazva:"
 
+#. translators: 1: checked events, 2: held events
 #: src/Admin/EventsPage.php:226
+#, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Ellenőrzés: %1$d esemény ellenőrizve, %2$d visszatartva."
 
@@ -222,15 +556,13 @@ msgstr "Lekérés most (a háttérben fut)"
 
 #: src/Admin/EventsPage.php:251
 msgid "No events yet. Add sources or import an OPML list."
-msgstr ""
-"Még nincs esemény. Adjon hozzá forrásokat, vagy importáljon OPML-listát."
+msgstr "Még nincs esemény. Adjon hozzá forrásokat, vagy importáljon OPML-listát."
 
 #: src/Admin/EventsPage.php:254 src/Display/EventList.php:211
 msgid "Event"
 msgstr "Esemény"
 
-#: src/Admin/EventsPage.php:254 src/Display/EventList.php:211
-#: src/Display/EventList.php:263
+#: src/Admin/EventsPage.php:254 src/Display/EventList.php:211 src/Display/EventList.php:263 src/Publish/Categories.php:185
 msgid "Rating"
 msgstr "Értékelés"
 
@@ -282,155 +614,608 @@ msgstr "Futásonként legfeljebb ennyi határeset az MI-nek"
 msgid "Delete reports without a post after this many days"
 msgstr "Bejegyzés nélküli jelentések törlése ennyi nap után"
 
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:60
+msgid "Default featured image (media ID, 0 = none)"
+msgstr "Alapértelmezett kiemelt kép (médiaazonosító, 0 = nincs)"
+
+#: src/Admin/SettingsPage.php:61
+msgid "At most this many new sub-sections per day"
+msgstr "Naponta legfeljebb ennyi új alrovat"
+
+#: src/Admin/SettingsPage.php:62
 msgid "Post from this many outlets (officially confirmed events always)"
-msgstr ""
-"Bejegyzés ennyi médiumtól (hivatalosan megerősített eseményeknél mindig)"
+msgstr "Bejegyzés ennyi médiumtól (hivatalosan megerősített eseményeknél mindig)"
+
+#: src/Admin/SettingsPage.php:73
+msgid "Page views in frontend and admin start a due run"
+msgstr "A látogatói és az admin oldalmegtekintések elindítják az esedékes futást"
 
 #: src/Admin/SettingsPage.php:74
-msgid "Page views in frontend and admin start a due run"
-msgstr ""
-"A látogatói és az admin oldalmegtekintések elindítják az esedékes futást"
-
-#: src/Admin/SettingsPage.php:75
 msgid "Let the language model decide borderline grouping cases"
 msgstr "A nyelvi modell döntsön a csoportosítás határeseteiben"
 
-#: src/Admin/Branding.php:50 src/Admin/SettingsPage.php:86
-#: src/Admin/SettingsPage.php:793
-msgid "Settings"
-msgstr "Beállítások"
+#: src/Admin/SettingsPage.php:75
+msgid "Merge reports in different languages about the same event"
+msgstr "Ugyanarról az eseményről szóló, különböző nyelvű jelentések összevonása"
 
-#: src/Admin/SettingsPage.php:726
-msgid "Newest report at most this many minutes old"
-msgstr "A legújabb jelentés legfeljebb ennyi perces"
+#: src/Admin/SettingsPage.php:76
+msgid "Assign sub-sections to existing posts in the background"
+msgstr "Alrovatok hozzárendelése a meglévő bejegyzésekhez a háttérben"
 
-#: src/Admin/SettingsPage.php:727
-msgid "Second source within this many minutes"
-msgstr "Második forrás ennyi percen belül"
+#: src/Admin/SettingsPage.php:77
+msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
+msgstr "Tényellenőrzési jelölés (schema.org ClaimReview) hozzáadása az eseménybejegyzésekhez"
 
-#: src/Admin/SettingsPage.php:730
-msgid "At least this many outlets (except when marked)"
-msgstr "Legalább ennyi médium (kivéve jelölt esetben)"
+#: src/Admin/SettingsPage.php:243
+msgid "Run"
+msgstr "Futtatás"
 
-#: src/Admin/SettingsPage.php:731
-msgid "At most this many breaking news per day"
-msgstr "Naponta legfeljebb ennyi friss hír"
+#: src/Admin/SettingsPage.php:244
+msgid "Grouping & check"
+msgstr "Csoportosítás és ellenőrzés"
 
-#: src/Admin/SettingsPage.php:732
-msgid "At least this many minutes apart"
-msgstr "Legalább ennyi perc különbséggel"
-
-#: src/Breaking/Banner.php:123
-msgid "Breaking news alerts"
-msgstr "Friss hír értesítések"
-
-#: src/Admin/SettingsPage.php:761
-msgid ""
-"Breaking news is published at once as a post with the note \"Check in "
-"progress\", in the category \"Breaking news\" and in the banner. Its AI "
-"check comes first. The mark ends after the set number of hours, the post "
-"stays. Only events that began recently count. Mark breaking feeds on the "
-"source."
-msgstr ""
-"A friss hír azonnal megjelenik bejegyzésként az „Ellenőrzés folyamatban” "
-"megjegyzéssel, a „Friss hír” kategóriában és a szalagcímben. Az MI-"
-"ellenőrzése az első. A jelölés a megadott óraszám után megszűnik, a "
-"bejegyzés marad. Csak a nemrég kezdődött események számítanak. Jelölje meg a"
-" friss hír hírforrásokat a forrásnál."
-
-#: src/Admin/SettingsPage.php:763
-msgid "Detection"
-msgstr "Észlelés"
-
-#: src/Admin/SettingsPage.php:434 src/Admin/SettingsPage.php:764
-#: src/Admin/SourcesAdmin.php:387
-msgid "on"
-msgstr "be"
-
-#: src/Admin/SettingsPage.php:766
-msgid "Region"
-msgstr "Régió"
-
-#: src/Admin/SettingsPage.php:768
-msgid ""
-"Places, countries and institutions of your region, one per line; a trailing "
-"* matches any ending. Urgent events there (storms, power cuts, major "
-"emergencies …) become breaking news from the minimum number of outlets. "
-"Empty turns the rule off."
-msgstr ""
-"A régió helyei, országai és intézményei soronként egy; a záró * bármilyen "
-"végződést helyettesít. Az itteni sürgős események (viharok, áramszünetek, "
-"súlyos vészhelyzetek …) a minimális médiumszámtól friss hírré válnak. Üresen"
-" a szabály ki van kapcsolva."
-
-#: src/Admin/SettingsPage.php:769
-msgid "Banner"
-msgstr "Szalagcím"
-
-#: src/Admin/SettingsPage.php:770
-msgid "show at the top of every page"
-msgstr "megjelenítés minden oldal tetején"
-
-#: src/Admin/SettingsPage.php:771
-msgid ""
-"Otherwise anywhere with the block \"Breaking news\" or the shortcode "
-"[factchecker_breaking]."
-msgstr ""
-"Egyébként bárhol a „Friss hír” blokkal vagy a [factchecker_breaking] "
-"shortcode-dal."
-
-#: src/Admin/SettingsPage.php:270
+#: src/Admin/SettingsPage.php:245
 msgid "Posts"
 msgstr "Bejegyzések"
 
-#: src/Admin/SettingsPage.php:529
-msgid "Publishing"
-msgstr "Közzététel"
-
-#: src/Admin/SettingsPage.php:595
-msgid "Parent category"
-msgstr "Szülőkategória"
-
-#: src/Admin/SettingsPage.php:603 src/Admin/SettingsPage.php:655
-msgid "– none –"
-msgstr "– nincs –"
-
-#: src/Admin/SettingsPage.php:607
-msgid "All sections are children of this category."
-msgstr "Minden rovat ennek a kategóriának a gyermeke."
-
-#: src/Admin/SettingsPage.php:271
+#: src/Admin/SettingsPage.php:246
 msgid "Sections"
 msgstr "Rovatok"
 
-#: src/Admin/SettingsPage.php:542
-msgid "Author of posts"
-msgstr "A bejegyzések szerzője"
+#: src/Admin/SettingsPage.php:247
+msgid "Images"
+msgstr "Képek"
 
-#: src/Admin/SettingsPage.php:548
-msgid "first administrator"
-msgstr "első adminisztrátor"
+#: src/Admin/SettingsPage.php:248
+msgid "Filters"
+msgstr "Szűrők"
 
-#: src/Admin/SettingsPage.php:495
+#: src/Admin/SettingsPage.php:249 src/Breaking/Banner.php:123 src/Publish/Categories.php:366
+msgid "Breaking news"
+msgstr "Friss hír"
+
+#: src/Admin/SettingsPage.php:268
+msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
+msgstr "Milyen gyakran indul futás: hírforrások lekérése, csoportosítás, ellenőrzés és közzététel. Ajánlott: 15."
+
+#: src/Admin/SettingsPage.php:268 src/Admin/SettingsPage.php:750
+msgid "minutes"
+msgstr "perc"
+
+#: src/Admin/SettingsPage.php:269
+msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
+msgstr "Korlátozza egy futás terhelését. A nem elért hírforrások a következő futásban kerülnek lekérésre."
+
+#: src/Admin/SettingsPage.php:269
+msgid "feeds"
+msgstr "hírforrás"
+
+#: src/Admin/SettingsPage.php:270
+msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
+msgstr "Csak a „cikkszöveg betöltése” beállítású forrásoknál. A 0 kikapcsolja a cikkoldalak betöltését."
+
+#: src/Admin/SettingsPage.php:270
+msgid "pages"
+msgstr "oldal"
+
+#: src/Admin/SettingsPage.php:271
+msgid "Reports that did not become a post are removed after this time. Posts stay."
+msgstr "Az ennyi idő után bejegyzéssé nem vált jelentések törlődnek. A bejegyzések maradnak."
+
+#: src/Admin/SettingsPage.php:271
+msgid "days"
+msgstr "nap"
+
+#: src/Admin/SettingsPage.php:272
+msgid "Reports further apart than this are not put into one event."
+msgstr "Az ennél távolabbi jelentések nem kerülnek egy eseménybe."
+
+#: src/Admin/SettingsPage.php:272 src/Admin/SettingsPage.php:750
+msgid "hours"
+msgstr "óra"
+
+#: src/Admin/SettingsPage.php:273
+msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
+msgstr "Korlátozza a csoportosításhoz használt MI-hívásokat egy futásban. A 0 soha nem kérdezi az MI-t."
+
+#: src/Admin/SettingsPage.php:273
+msgid "cases"
+msgstr "eset"
+
+#: src/Admin/SettingsPage.php:274
+msgid "Events with fewer outlets wait for more reports before the AI checks them."
+msgstr "A kevesebb médiummal rendelkező események további jelentésekre várnak, mielőtt az MI ellenőrzi őket."
+
+#: src/Admin/SettingsPage.php:274 src/Admin/SettingsPage.php:281
+msgid "outlets"
+msgstr "médium"
+
+#: src/Admin/SettingsPage.php:275
+msgid "Protects your AI budget and keeps a run short."
+msgstr "Védi az MI-keretét, és rövidre fogja a futást."
+
+#: src/Admin/SettingsPage.php:275 src/Admin/SettingsPage.php:276
+msgid "checks"
+msgstr "ellenőrzés"
+
+#: src/Admin/SettingsPage.php:276
+msgid "Hard limit per 24 hours, whatever the other settings say."
+msgstr "Kemény korlát 24 óránként, függetlenül a többi beállítástól."
+
+#: src/Admin/SettingsPage.php:277
+msgid "Used when neither the sources nor the AI supply an image."
+msgstr "Akkor használatos, ha sem a források, sem az MI nem ad képet."
+
+#: src/Admin/SettingsPage.php:278
+msgid "Including the parent category: 3 means parent category, section and sub-section."
+msgstr "A szülőkategóriával együtt: a 3 szülőkategóriát, rovatot és alrovatot jelent."
+
+#: src/Admin/SettingsPage.php:278
+msgid "levels"
+msgstr "szint"
+
+#: src/Admin/SettingsPage.php:279
+msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
+msgstr "A korlát elérésekor a további bejegyzések csak a rovatba kerülnek. A 0 nem hoz létre új alrovatot."
+
+#: src/Admin/SettingsPage.php:279
+msgid "per day"
+msgstr "naponta"
+
+#: src/Admin/SettingsPage.php:280
+msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
+msgstr "Futásonként néhány bejegyzés, a legrégebbivel kezdve. Azokhoz a bejegyzésekhez, amelyek kategóriáit kézzel módosította, nem nyúl."
+
+#: src/Admin/SettingsPage.php:281
+msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
+msgstr "A kevesebb médiummal rendelkező események megvárják, amíg többen beszámolnak róluk; a hivatalosan megerősített eseményeket mindig közzéteszi."
+
+#: src/Admin/SettingsPage.php:282
+msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
+msgstr "Rendszer-cron nélkül ez tartja működésben a bővítményt. Külső cron mellett kikapcsolható."
+
+#: src/Admin/SettingsPage.php:283
+msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
+msgstr "A jelölteket a közös nevek és számok alapján találja meg, az MI dönt; ez csak addig működik, amíg az MI dönt a határesetekben. Minden pár két MI-hívásba kerül."
+
+#: src/Admin/SettingsPage.php:284
+msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
+msgstr "Azokat a jelentéseket, amelyek sem egyértelműen azonosak, sem egyértelműen különbözők, az MI dönti el. Nélküle különállóak maradnak."
+
+#: src/Admin/SettingsPage.php:285
+msgid "Helps search engines show the rating. Does not change what visitors see."
+msgstr "Segít a keresőmotoroknak az értékelés megjelenítésében. A látogatók számára semmit nem változtat."
+
+#: src/Admin/SettingsPage.php:336
+msgid "No setting matches your search."
+msgstr "Egyetlen beállítás sem felel meg a keresésnek."
+
+#: src/Admin/SettingsPage.php:337 src/Admin/SettingsPage.php:785
+msgid "You have unsaved changes."
+msgstr "Mentetlen módosításai vannak."
+
+#: src/Admin/SettingsPage.php:338
+msgid "Copied"
+msgstr "Másolva"
+
+#: src/Admin/SettingsPage.php:339
+msgid "Choose default image"
+msgstr "Alapértelmezett kép kiválasztása"
+
+#: src/Admin/SettingsPage.php:340
+msgid "Use this image"
+msgstr "Kép használata"
+
+#: src/Admin/SettingsPage.php:341 src/Admin/SettingsPage.php:670
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: src/Admin/SettingsPage.php:342
+msgid "Move up"
+msgstr "Feljebb"
+
+#: src/Admin/SettingsPage.php:343
+msgid "Move down"
+msgstr "Lejjebb"
+
+#: src/Admin/SettingsPage.php:344
+msgid "Make a sub-section"
+msgstr "Alrovattá tétel"
+
+#: src/Admin/SettingsPage.php:345
+msgid "Move out of the sub-section"
+msgstr "Kivétel az alrovatból"
+
+#: src/Admin/SettingsPage.php:346
+msgid "Add section"
+msgstr "Rovat hozzáadása"
+
+#: src/Admin/SettingsPage.php:347
+msgid "Section name"
+msgstr "Rovat neve"
+
+#: src/Admin/SettingsPage.php:348
+msgid "Drag to reorder"
+msgstr "Húzza az átrendezéshez"
+
+#. translators: 1: default value, 2: smallest value, 3: largest value
+#: src/Admin/SettingsPage.php:395
+#, php-format
+msgid "Default: %1$d (allowed: %2$d to %3$d)."
+msgstr "Alapértelmezett: %1$d (megengedett: %2$d–%3$d)."
+
+#: src/Admin/SettingsPage.php:407 src/Admin/SettingsPage.php:737 src/Admin/SourcesAdmin.php:387
+msgid "on"
+msgstr "be"
+
+#: src/Admin/SettingsPage.php:418
+msgid "Advanced settings"
+msgstr "Speciális beállítások"
+
+#: src/Admin/SettingsPage.php:418
+msgid "Reset these fields to their defaults"
+msgstr "Ezen mezők visszaállítása az alapértékekre"
+
+#: src/Admin/SettingsPage.php:468
 msgid "External cron"
 msgstr "Külső cron"
 
-#: src/Admin/SettingsPage.php:495
-msgid ""
-"This address starts a run, for example from a system cron or an uptime "
-"service. It contains a secret key."
-msgstr ""
-"Ez a cím elindít egy futást, például rendszer-cronból vagy üzemidő-figyelő "
-"szolgáltatásból. Titkos kulcsot tartalmaz."
+#: src/Admin/SettingsPage.php:468
+msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
+msgstr "Ez a cím elindít egy futást, például rendszer-cronból vagy üzemidő-figyelő szolgáltatásból. Titkos kulcsot tartalmaz."
 
-#: src/Admin/SettingsPage.php:497
+#: src/Admin/SettingsPage.php:469
+msgid "Copy"
+msgstr "Másolás"
+
+#: src/Admin/SettingsPage.php:470
 msgid "Or on the server:"
 msgstr "Vagy a szerveren:"
+
+#: src/Admin/SettingsPage.php:502
+msgid "Publishing"
+msgstr "Közzététel"
+
+#: src/Admin/SettingsPage.php:504
+msgid "Language of posts"
+msgstr "A bejegyzések nyelve"
+
+#. translators: %s: language of the WordPress site
+#: src/Admin/SettingsPage.php:508
+#, php-format
+msgid "Language of this site (%s)"
+msgstr "A webhely nyelve (%s)"
+
+#: src/Admin/SettingsPage.php:513
+msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Hungarian, Polish and Slovak); the AI text follows any language."
+msgstr "A bejegyzések összefoglalóját, állításait, rovatneveit és címkéit ezen a nyelven írjuk, függetlenül a források nyelvétől. Az idézetek eredeti nyelvükön maradnak. Az olyan címkéket, mint az értékelések, csak a bővítmény fordításával rendelkező nyelvekre fordítjuk (angol, német, francia, magyar, lengyel és szlovák); az MI-szöveg bármely nyelvet követi."
+
+#: src/Admin/SettingsPage.php:514
+msgid "Length of posts"
+msgstr "Bejegyzések hossza"
+
+#: src/Admin/SettingsPage.php:514
+msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
+msgstr "A szószám az MI számára útmutató, nem kemény korlát. A hosszabb szövegek csak a forrásokból származó állításokat használják, és [Q1], [Q2] … jelzéssel látják el őket."
+
+#: src/Admin/SettingsPage.php:515
+msgid "Author of posts"
+msgstr "A bejegyzések szerzője"
+
+#: src/Admin/SettingsPage.php:521
+msgid "first administrator"
+msgstr "első adminisztrátor"
+
+#: src/Admin/SettingsPage.php:528
+msgid "Different length per language"
+msgstr "Nyelvenként eltérő hossz"
+
+#: src/Admin/SettingsPage.php:530
+msgid "Overrides the length above for posts in that language."
+msgstr "Felülírja a fenti hosszt az adott nyelvű bejegyzéseknél."
+
+#: src/Admin/SettingsPage.php:547
+msgid "Language"
+msgstr "Nyelv"
+
+#: src/Admin/SettingsPage.php:547
+msgid "– language –"
+msgstr "– nyelv –"
+
+#: src/Admin/SettingsPage.php:551
+msgid "Length"
+msgstr "Hossz"
+
+#: src/Admin/SettingsPage.php:557
+msgid "Add language"
+msgstr "Nyelv hozzáadása"
+
+#: src/Admin/SettingsPage.php:564
+msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
+msgstr "Az MI minden eseményt hozzárendel e rovatok egyikéhez, és ahol illik, egy alrovathoz. Az „Egyéb” mindig benne van. Húzza a sorokat az átrendezéshez, a nyilakkal tehet egy sort alrovattá."
+
+#: src/Admin/SettingsPage.php:566
+msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
+msgstr "Szkript nélkül: soronként egy rovat, az alrovat „Politika > Belföld” formában."
+
+#: src/Admin/SettingsPage.php:568
+msgid "Parent category"
+msgstr "Szülőkategória"
+
+#: src/Admin/SettingsPage.php:576 src/Admin/SettingsPage.php:628
+msgid "– none –"
+msgstr "– nincs –"
+
+#: src/Admin/SettingsPage.php:580
+msgid "All sections are children of this category."
+msgstr "Minden rovat ennek a kategóriának a gyermeke."
+
+#: src/Admin/SettingsPage.php:583
+msgid "Category levels"
+msgstr "Kategóriaszintek"
+
+#: src/Admin/SettingsPage.php:585
+msgid "Never use as section"
+msgstr "Soha ne használja rovatként"
+
+#: src/Admin/SettingsPage.php:587
+msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
+msgstr "Soronként egy név, a „*” bármilyen végződést helyettesít. Az ilyen nevű hírforrás-kategóriák, címnevek és MI-javaslatok soha nem lesznek alrovat."
+
+#: src/Admin/SettingsPage.php:590
+msgid "Progress"
+msgstr "Haladás"
+
+#. translators: 1: posts done, 2: all posts
+#: src/Admin/SettingsPage.php:590
+#, php-format
+msgid "%1$d of %2$d posts assigned."
+msgstr "%1$d/%2$d bejegyzés hozzárendelve."
+
+#: src/Admin/SettingsPage.php:602
+msgid "Groups, rights and default pages"
+msgstr "Csoportok, jogosultságok és alapértelmezett oldalak"
+
+#: src/Admin/SettingsPage.php:603
+msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list above apply here after saving."
+msgstr "Rovatonként korlátozhatja, mely csoportok (felhasználói szerepkörök) láthatják az eseményeit, ellenőrizhetik őket és tehetik közzé a bejegyzéseit. A bejegyzés nélküli rovat a szülőrovatát követi; ha egyáltalán nincs bejegyzés, a bővítményhez hozzáférő mindenki látja az eseményeket, csak az adminisztrátorok ellenőriznek, a közzététel pedig a WordPress szabályait követi. Az adminisztrátorok mindig mindent megtehetnek. A fenti rovatlista módosításai mentés után érvényesek itt."
+
+#: src/Admin/SettingsPage.php:604 src/Display/EventList.php:260
+msgid "Section"
+msgstr "Rovat"
+
+#: src/Admin/SettingsPage.php:608
+msgid "Default page"
+msgstr "Alapértelmezett oldal"
+
+#: src/Admin/SettingsPage.php:645
+msgid "Create page with the events of this section"
+msgstr "Oldal létrehozása e rovat eseményeivel"
+
+#: src/Admin/SettingsPage.php:649
+msgid "The default page replaces the category archive of the section where the plugin links to it."
+msgstr "Az alapértelmezett oldal helyettesíti a rovat kategóriaarchívumát ott, ahová a bővítmény hivatkozik."
+
+#. translators: %s: connection name
+#: src/Admin/SettingsPage.php:659
+#, php-format
+msgid "AI images: ready, main provider %s."
+msgstr "MI-képek: kész, fő szolgáltató: %s."
+
+#. translators: %s: connection name
+#: src/Admin/SettingsPage.php:660
+msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
+msgstr "MI-képek: nem lehetséges. Állíts be a Kapcsolatok alatt egy képkapcsolatot (fal.ai vagy OpenAI Images) kulccsal és korláttal."
+
+#. translators: 1: time, 2: message
+#: src/Admin/SettingsPage.php:663
+#, php-format
+msgid "Last error (%1$s): %2$s"
+msgstr "Utolsó hiba (%1$s): %2$s"
+
+#: src/Admin/SettingsPage.php:665
+msgid "Featured image"
+msgstr "Kiemelt kép"
+
+#: src/Admin/SettingsPage.php:665
+msgid "Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
+msgstr "A forrásképek forrásmegjelöléssel jelennek meg; a szerzői jog a tulajdonosnál marad, szükség esetén forrásonként kikapcsolható. Az MI-illusztrációkhoz kulccsal és korláttal rendelkező képkapcsolat kell, az alt szövegben és a képaláírásban MI-generáltként vannak jelölve, és soha nem mutatnak valódi személyeket vagy eseményeket. A saját magad által beállított kiemelt képet soha nem cseréljük le."
+
+#: src/Admin/SettingsPage.php:669
+msgid "Default featured image"
+msgstr "Alapértelmezett kiemelt kép"
+
+#: src/Admin/SettingsPage.php:670
+msgid "Choose image"
+msgstr "Kép kiválasztása"
+
+#: src/Admin/SettingsPage.php:680
+msgid "Rules for all sources"
+msgstr "Szabályok minden forráshoz"
+
+#: src/Admin/SettingsPage.php:686
+msgid "External services (optional)"
+msgstr "Külső szolgáltatások (opcionális)"
+
+#: src/Admin/SettingsPage.php:688
+msgid "Enter - to remove a saved key."
+msgstr "Írjon be - jelet egy mentett kulcs eltávolításához."
+
+#: src/Admin/SettingsPage.php:699
+msgid "Newest report at most this many minutes old"
+msgstr "A legújabb jelentés legfeljebb ennyi perces"
+
+#: src/Admin/SettingsPage.php:700
+msgid "Second source within this many minutes"
+msgstr "Második forrás ennyi percen belül"
+
+#: src/Admin/SettingsPage.php:701
+msgid "Event began at most this many hours ago"
+msgstr "Az esemény legfeljebb ennyi órája kezdődött"
+
+#: src/Admin/SettingsPage.php:702
+msgid "Show as breaking news for this many hours"
+msgstr "Megjelenítés friss hírként ennyi óráig"
+
+#: src/Admin/SettingsPage.php:703
+msgid "At least this many outlets (except when marked)"
+msgstr "Legalább ennyi médium (kivéve jelölt esetben)"
+
+#: src/Admin/SettingsPage.php:704
+msgid "At most this many breaking news per day"
+msgstr "Naponta legfeljebb ennyi friss hír"
+
+#: src/Admin/SettingsPage.php:705
+msgid "At least this many minutes apart"
+msgstr "Legalább ennyi perc különbséggel"
+
+#: src/Admin/SettingsPage.php:734
+msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
+msgstr "A friss hír azonnal megjelenik bejegyzésként az „Ellenőrzés folyamatban” megjegyzéssel, a „Friss hír” kategóriában és a szalagcímben. Az MI-ellenőrzése az első. A jelölés a megadott óraszám után megszűnik, a bejegyzés marad. Csak a nemrég kezdődött események számítanak. Jelölje meg a friss hír hírforrásokat a forrásnál."
+
+#: src/Admin/SettingsPage.php:736
+msgid "Detection"
+msgstr "Észlelés"
+
+#: src/Admin/SettingsPage.php:739
+msgid "Region"
+msgstr "Régió"
+
+#: src/Admin/SettingsPage.php:741
+msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
+msgstr "A régió helyei, országai és intézményei soronként egy; a záró * bármilyen végződést helyettesít. Az itteni sürgős események (viharok, áramszünetek, súlyos vészhelyzetek …) a minimális médiumszámtól friss hírré válnak. Üresen a szabály ki van kapcsolva."
+
+#: src/Admin/SettingsPage.php:742
+msgid "Banner"
+msgstr "Szalagcím"
+
+#: src/Admin/SettingsPage.php:743
+msgid "show at the top of every page"
+msgstr "megjelenítés minden oldal tetején"
+
+#: src/Admin/SettingsPage.php:744
+msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]."
+msgstr "Egyébként bárhol a „Friss hír” blokkal vagy a [factchecker_breaking] shortcode-dal."
+
+#: src/Admin/SettingsPage.php:769
+msgid "Search settings"
+msgstr "Beállítások keresése"
+
+#: src/Admin/SettingsPage.php:769
+msgid "Search settings …"
+msgstr "Beállítások keresése …"
+
+#: src/Admin/SourcesAdmin.php:62
+msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched."
+msgstr "Soronként egy szabály: „keyword: szöveg”, „section: név”, „language: de” vagy „age: 7d” (h, d, w). Az elöl álló mínusz kizár: „-keyword: horoszkóp”. Az azonos típusú befoglaló szabályok alternatívák, a különböző típusoknak mind egyezniük kell; bármely kizáró szabály elveti az elemet. A rovat, nyelv vagy dátum nélküli elemeket az ezekre vonatkozó szabályok nem vetik el. A #-tel kezdődő sorok megjegyzések. A szabályok a hírforrások lekérésekor érvényesek."
+
+#: src/Admin/SourcesAdmin.php:89 src/Admin/SourcesAdmin.php:842 src/Sources/Folders.php:33
+msgid "All folders"
+msgstr "Minden mappa"
+
+#: src/Admin/SourcesAdmin.php:126 src/Admin/SourcesAdmin.php:391
+msgid "Active"
+msgstr "Aktív"
+
+#: src/Admin/SourcesAdmin.php:127
+msgid "Inactive"
+msgstr "Inaktív"
+
+#: src/Admin/SourcesAdmin.php:128
+msgid "With errors"
+msgstr "Hibásak"
+
+#: src/Admin/SourcesAdmin.php:129
+msgid "Not fetched for a day"
+msgstr "Egy napja nem lekérve"
+
+#: src/Admin/SourcesAdmin.php:230
+msgid "All languages"
+msgstr "Minden nyelv"
+
+#: src/Admin/SourcesAdmin.php:231
+msgid "All countries"
+msgstr "Minden ország"
+
+#: src/Admin/SourcesAdmin.php:319
+msgid "Activate"
+msgstr "Aktiválás"
+
+#: src/Admin/SourcesAdmin.php:320
+msgid "Deactivate"
+msgstr "Deaktiválás"
+
+#: src/Admin/SourcesAdmin.php:321
+msgid "Load article text: on"
+msgstr "Cikkszöveg betöltése: be"
+
+#: src/Admin/SourcesAdmin.php:322
+msgid "Load article text: off"
+msgstr "Cikkszöveg betöltése: ki"
+
+#: src/Admin/SourcesAdmin.php:323
+msgid "Fetch every 15 minutes"
+msgstr "Lekérés 15 percenként"
+
+#: src/Admin/SourcesAdmin.php:324
+msgid "Fetch every 30 minutes"
+msgstr "Lekérés 30 percenként"
+
+#: src/Admin/SourcesAdmin.php:325
+msgid "Fetch every hour"
+msgstr "Lekérés óránként"
+
+#: src/Admin/SourcesAdmin.php:326
+msgid "Fetch every 6 hours"
+msgstr "Lekérés 6 óránként"
+
+#: src/Admin/SourcesAdmin.php:327
+msgid "Reset fetch errors"
+msgstr "Lekérési hibák törlése"
+
+#: src/Admin/SourcesAdmin.php:361 src/Admin/SourcesAdmin.php:373 src/Admin/SourcesAdmin.php:517
+msgid "Filter rules"
+msgstr "Szűrési szabályok"
+
+#: src/Admin/SourcesAdmin.php:386
+msgid "– leave unchanged –"
+msgstr "– változatlanul hagyás –"
+
+#: src/Admin/SourcesAdmin.php:388 src/Admin/SourcesAdmin.php:772
+msgid "off"
+msgstr "ki"
+
+#: src/Admin/SourcesAdmin.php:392
+msgid "Load article text"
+msgstr "Cikkszöveg betöltése"
+
+#: src/Admin/SourcesAdmin.php:402 src/Admin/SourcesAdmin.php:508
+msgid "Fetch interval (minutes)"
+msgstr "Lekérési időköz (perc)"
+
+#: src/Admin/SourcesAdmin.php:404
+msgid "Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are."
+msgstr "Az itt választott értékek mentéskor beállításra kerülnek a mappa és almappái összes forrásán. Üresen vagy változatlanul hagyva a források maradnak, ahogy vannak."
+
+#. translators: %d: number of sources
+#: src/Admin/SourcesAdmin.php:442
+#, php-format
+msgid "%d source updated."
+msgid_plural "%d sources updated."
+msgstr[0] "%d forrás frissítve."
+msgstr[1] "%d forrás frissítve."
+
+#: src/Admin/SourcesAdmin.php:457 src/Admin/SourcesAdmin.php:805
+msgid "Import and export sources"
+msgstr "Források importálása és exportálása"
 
 #: src/Admin/SourcesAdmin.php:464
 msgid "Feed and source details"
 msgstr "Hírforrás és forrás részletei"
+
+#: src/Admin/SourcesAdmin.php:491
+msgid "Feed URL or address"
+msgstr "Hírforrás URL-je vagy címe"
 
 #: src/Admin/SourcesAdmin.php:492
 msgid "Website"
@@ -452,8 +1237,7 @@ msgstr "Nyelv (pl. de)"
 msgid "Funding"
 msgstr "Finanszírozás"
 
-#: src/Admin/SourcesAdmin.php:504 src/Publish/Renderer.php:420
-#: src/Publish/Renderer.php:429
+#: src/Admin/SourcesAdmin.php:504 src/Publish/Renderer.php:420 src/Publish/Renderer.php:429
 msgid "Type"
 msgstr "Típus"
 
@@ -461,9 +1245,17 @@ msgstr "Típus"
 msgid "Press council"
 msgstr "Sajtótanács"
 
-#: src/Admin/SourcesAdmin.php:402 src/Admin/SourcesAdmin.php:508
-msgid "Fetch interval (minutes)"
-msgstr "Lekérési időköz (perc)"
+#: src/Admin/SourcesAdmin.php:509
+msgid "– automatic –"
+msgstr "– automatikus –"
+
+#: src/Admin/SourcesAdmin.php:513
+msgid "Fixed section"
+msgstr "Rögzített rovat"
+
+#: src/Admin/SourcesAdmin.php:515
+msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
+msgstr "Azok a bejegyzések, amelyek olyan eseményekből származnak, amelyekről ez a forrás is beszámol, ebbe a rovatba kerülnek. Az „Automatikus” a hírforrás-kategóriákra, a címre és az MI-re bízza a döntést."
 
 #: src/Admin/SourcesAdmin.php:516
 msgid "Options"
@@ -474,26 +1266,48 @@ msgid "active"
 msgstr "aktív"
 
 #: src/Admin/SourcesAdmin.php:516
-msgid ""
-"Load the article text from the linked page when the feed only has teasers"
-msgstr ""
-"A cikk szövegének betöltése a hivatkozott oldalról, ha a hírforrás csak "
-"beharangozót tartalmaz"
+msgid "Load the article text from the linked page when the feed only has teasers"
+msgstr "A cikk szövegének betöltése a hivatkozott oldalról, ha a hírforrás csak beharangozót tartalmaz"
+
+#: src/Admin/SourcesAdmin.php:516
+msgid "Do not use images of this source as featured image"
+msgstr "Ennek a forrásnak a képeit ne használja kiemelt képként"
 
 #: src/Admin/SourcesAdmin.php:516
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Friss hír hírforrás: minden új jelentése friss hírnek számít"
 
 #: src/Admin/SourcesAdmin.php:521
-msgid ""
-"Owner, funding, type, country and press council are verifiable facts about "
-"the source. Factchecker uses them to show how broadly an event is covered "
-"and does not assign sources to a political camp."
-msgstr ""
-"A tulajdonos, a finanszírozás, a típus, az ország és a sajtótanács "
-"ellenőrizhető tények a forrásról. A Factchecker ezek alapján mutatja meg, "
-"mennyire széles körben számolnak be egy eseményről, és nem sorol forrásokat "
-"politikai táborba."
+msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
+msgstr "A tulajdonos, a finanszírozás, a típus, az ország és a sajtótanács ellenőrizhető tények a forrásról. A Factchecker ezek alapján mutatja meg, mennyire széles körben számolnak be egy eseményről, és nem sorol forrásokat politikai táborba."
+
+#. translators: 1: articles with full text, 2: only teaser, 3: only metadata
+#: src/Admin/SourcesAdmin.php:541
+#, php-format
+msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
+msgstr "Legfrissebb cikkek: %1$d teljes szöveg, %2$d csak beharangozó, %3$d csak metaadat."
+
+#. translators: 1: successful downloads, 2: all downloads
+#: src/Admin/SourcesAdmin.php:562
+#, php-format
+msgid "Article text: works (%1$d of %2$d pages)."
+msgstr "Cikkszöveg: működik (%1$d/%2$d oldal)."
+
+#. translators: 1: successful downloads, 2: all downloads, 3: main reason
+#: src/Admin/SourcesAdmin.php:565
+#, php-format
+msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
+msgstr "Cikkszöveg: csak részben (%1$d/%2$d oldal)%3$s."
+
+#. translators: 1: successful downloads, 2: all downloads, 3: main reason
+#: src/Admin/SourcesAdmin.php:568
+#, php-format
+msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
+msgstr "Cikkszöveg: nem működik (%1$d/%2$d oldal)%3$s. Helyette a hírforrás szövegét használja."
+
+#: src/Admin/SourcesAdmin.php:570
+msgid "Article text: not enough pages tried yet."
+msgstr "Cikkszöveg: még nem próbáltak ki elég oldalt."
 
 #: src/Admin/SourcesAdmin.php:584
 msgid "Reliability"
@@ -504,15 +1318,8 @@ msgid "Classification"
 msgstr "Besorolás"
 
 #: src/Admin/SourcesAdmin.php:588
-msgid ""
-"Secured sources are official primary sources such as police, authorities, "
-"courts or statistics offices. What a secured source confirms counts as "
-"proven in the check; if other media contradict it, this is marked."
-msgstr ""
-"A biztosított források hivatalos elsődleges források, például a rendőrség, "
-"hatóságok, bíróságok vagy statisztikai hivatalok. Amit egy biztosított "
-"forrás megerősít, azt az ellenőrzés bizonyítottnak tekinti; ha más médiumok "
-"ellentmondanak, ezt jelöli."
+msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
+msgstr "A biztosított források hivatalos elsődleges források, például a rendőrség, hatóságok, bíróságok vagy statisztikai hivatalok. Amit egy biztosított forrás megerősít, azt az ellenőrzés bizonyítottnak tekinti; ha más médiumok ellentmondanak, ezt jelöli."
 
 #: src/Admin/SourcesAdmin.php:589
 msgid "Reason"
@@ -534,7 +1341,9 @@ msgstr "Módosítások"
 msgid "Not fetched yet."
 msgstr "Még nincs lekérve."
 
+#. translators: 1: time, 2: items in feed, 3: new items
 #: src/Admin/SourcesAdmin.php:655
+#, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "Utolsó lekérés %1$s: %2$d elem, ebből %3$d új."
 
@@ -544,8 +1353,7 @@ msgstr "Hiba:"
 
 #: src/Admin/SourcesAdmin.php:701
 msgid "\"Secured\" needs a reason. The classification was not changed."
-msgstr ""
-"A „Biztosított” besorolás indoklást igényel. A besorolás nem változott."
+msgstr "A „Biztosított” besorolás indoklást igényel. A besorolás nem változott."
 
 #: src/Admin/SourcesAdmin.php:723
 msgid "Feed"
@@ -559,6 +1367,10 @@ msgstr "Utolsó lekérés"
 msgid "Stored reports"
 msgstr "Tárolt jelentések"
 
+#: src/Admin/SourcesAdmin.php:726
+msgid "Article text"
+msgstr "Cikkszöveg"
+
 #: src/Admin/SourcesAdmin.php:727
 msgid "Details"
 msgstr "Részletek"
@@ -567,21 +1379,45 @@ msgstr "Részletek"
 msgid "inactive"
 msgstr "inaktív"
 
+#: src/Admin/SourcesAdmin.php:756
+msgid "not fetched yet"
+msgstr "még nincs lekérve"
+
+#: src/Admin/SourcesAdmin.php:757
+msgid "error"
+msgstr "hiba"
+
+#: src/Admin/SourcesAdmin.php:758
+msgid "not fetched for a long time"
+msgstr "régóta nincs lekérve"
+
+#: src/Admin/SourcesAdmin.php:759
+msgid "ok"
+msgstr "rendben"
+
+#. translators: %d: new items
 #: src/Admin/SourcesAdmin.php:767
+#, php-format
 msgid "%d new"
 msgstr "%d új"
 
-#: src/Admin/SourcesAdmin.php:786 src/Publish/Renderer.php:476
-#: src/Publish/Renderer.php:479
+#: src/Admin/SourcesAdmin.php:786 src/Publish/Renderer.php:476 src/Publish/Renderer.php:479 src/Sources/SourcePostType.php:125 src/Sources/SourcePostType.php:142 src/Sources/SourcePostType.php:162
 msgid "unknown"
 msgstr "ismeretlen"
 
-#: src/Admin/SourcesAdmin.php:789 src/Publish/Renderer.php:339
-#: src/Publish/Renderer.php:439
+#: src/Admin/SourcesAdmin.php:789 src/Publish/Renderer.php:339 src/Publish/Renderer.php:439
 msgid "secured"
 msgstr "biztosított"
 
-#: src/Admin/SourcesAdmin.php:815 src/Admin/WebSourcesAdmin.php:114
+#: src/Admin/SourcesAdmin.php:810 src/Admin/SourcesAdmin.php:820
+msgid "Import"
+msgstr "Importálás"
+
+#: src/Admin/SourcesAdmin.php:811
+msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
+msgstr "Illesszen be hírforrás-címeket vagy hagyományos weboldalakat (soronként egyet), vagy töltsön fel egy OPML-fájlt egy hírolvasóból vagy egy Factchecker-exportból (OPML vagy JSON, minden beállítással). Weboldalaknál a Factchecker maga megtalálja a meghirdetett hírforrást. A már létező hírforrásokat kihagyja, hacsak nem választja a felülírást. Nincs korlát."
+
+#: src/Admin/SourcesAdmin.php:815 src/Admin/WebSourcesAdmin.php:113
 msgid "Addresses"
 msgstr "Címek"
 
@@ -589,186 +1425,490 @@ msgstr "Címek"
 msgid "OPML file"
 msgstr "OPML-fájl"
 
+#: src/Admin/SourcesAdmin.php:817
+msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
+msgstr "A meglévő források felülírása a fájlban lévő beállításokkal (csak Factchecker-exportoknál)"
+
+#: src/Admin/SourcesAdmin.php:818 src/Admin/SourcesAdmin.php:836 src/Sources/Folders.php:31
+msgid "Folder"
+msgstr "Mappa"
+
+#: src/Admin/SourcesAdmin.php:818
+msgid "optional, e.g. Austria"
+msgstr "opcionális, pl. Ausztria"
+
+#: src/Admin/SourcesAdmin.php:818
+msgid "Folders from an OPML file are created automatically."
+msgstr "Az OPML-fájlban lévő mappák automatikusan létrejönnek."
+
 #: src/Admin/SourcesAdmin.php:819
 msgid "Load article text from linked pages"
 msgstr "Cikkszöveg betöltése a hivatkozott oldalakról"
 
-#: src/Admin/SourcesAdmin.php:810 src/Admin/SourcesAdmin.php:820
-msgid "Import"
-msgstr "Importálás"
+#: src/Admin/SourcesAdmin.php:831 src/Admin/SourcesAdmin.php:910
+msgid "Export"
+msgstr "Exportálás"
 
+#: src/Admin/SourcesAdmin.php:831
+msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
+msgstr "Letölti az összes forrást beállításaikkal, mappáikkal és besorolásukkal, kulcsok, bővítménybeállítások és lekérési állapot nélkül. Importálja a fájlt egy másik webhelyen a változatlan visszaállításhoz."
+
+#: src/Admin/SourcesAdmin.php:835
+msgid "JSON (all settings)"
+msgstr "JSON (minden beállítás)"
+
+#: src/Admin/SourcesAdmin.php:835
+msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
+msgstr "OPML mappákkal (bármely hírolvasóban használható, a beállítások külön névtérben)"
+
+#: src/Admin/SourcesAdmin.php:848
+msgid "Download export"
+msgstr "Export letöltése"
+
+#: src/Admin/SourcesAdmin.php:860
+msgid "Export sources"
+msgstr "Források exportálása"
+
+#: src/Admin/SourcesAdmin.php:905
+msgid "Addresses with credentials"
+msgstr "Hitelesítő adatot tartalmazó címek"
+
+#: src/Admin/SourcesAdmin.php:905
+msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
+msgstr "Egyes hírforrás-címek felhasználónevet, jelszót vagy hozzáférési tokent tartalmaznak. Megosztott fájlban ezek hozzáférést adnának másoknak a fiókjaihoz. Mégis exportálja őket?"
+
+#: src/Admin/SourcesAdmin.php:906
+msgid "Export without credentials (recommended)"
+msgstr "Exportálás hitelesítő adatok nélkül (ajánlott)"
+
+#: src/Admin/SourcesAdmin.php:907
+msgid "Include credentials"
+msgstr "Hitelesítő adatok belefoglalása"
+
+#. translators: 1: added, 2: skipped
 #: src/Admin/SourcesAdmin.php:986
+#, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "%1$d forrás létrehozva, %2$d már létezett."
 
+#. translators: %d: number of sources
+#: src/Admin/SourcesAdmin.php:992
+#, php-format
+msgid "%d existing sources updated."
+msgstr "%d meglévő forrás frissítve."
+
+#. translators: %s: hosts
 #: src/Admin/SourcesAdmin.php:996
+#, php-format
 msgid "No feed found at: %s."
 msgstr "Nem található hírforrás itt: %s."
 
-#: src/AI/Anthropic.php:36 src/AI/OpenAI.php:30 src/AI/OpenHands.php:43
+#. translators: %s: hosts
+#: src/Admin/SourcesAdmin.php:996
+msgid "For a page without a feed use \"Source without a feed\" below."
+msgstr "Hírforrás nélküli oldalhoz használja lent a „Hírforrás nélküli forrás” részt."
+
+#: src/Admin/WebSourcesAdmin.php:43
+msgid "Feed (RSS or Atom)"
+msgstr "Hírforrás (RSS vagy Atom)"
+
+#: src/Admin/WebSourcesAdmin.php:44
+msgid "Sitemap or news sitemap"
+msgstr "Oldaltérkép vagy hír-oldaltérkép"
+
+#: src/Admin/WebSourcesAdmin.php:45
+msgid "Links from a web page (no feed)"
+msgstr "Hivatkozások egy weboldalról (hírforrás nélkül)"
+
+#: src/Admin/WebSourcesAdmin.php:46
+msgid "News search (Yep, needs a key)"
+msgstr "Hírkeresés (Yep, kulcs szükséges)"
+
+#: src/Admin/WebSourcesAdmin.php:57 src/Admin/WebSourcesAdmin.php:114
+msgid "Source type"
+msgstr "Forrás típusa"
+
+#: src/Admin/WebSourcesAdmin.php:61
+msgid "Without a feed the address is a sitemap or a front page. robots.txt is respected, the minimum interval is 60 minutes."
+msgstr "Hírforrás nélkül a cím egy oldaltérkép vagy egy főoldal. A robots.txt-t betartja, a minimális időköz 60 perc."
+
+#: src/Admin/WebSourcesAdmin.php:62 src/Admin/WebSourcesAdmin.php:119
+msgid "Selection rules"
+msgstr "Kiválasztási szabályok"
+
+#: src/Admin/WebSourcesAdmin.php:64 src/Admin/WebSourcesAdmin.php:120
+msgid "Search terms"
+msgstr "Keresőkifejezések"
+
+#: src/Admin/WebSourcesAdmin.php:64
+msgid "Only for the news search."
+msgstr "Csak a hírkereséshez."
+
+#: src/Admin/WebSourcesAdmin.php:67
+msgid "Preview: which articles would be fetched?"
+msgstr "Előnézet: mely cikkeket kérné le?"
+
+#: src/Admin/WebSourcesAdmin.php:75
+msgid "One rule per line: \"pattern: /news/\" (the address must contain it, * matches anything; for the news search these are allowed domains), \"exclude: /tag/\", \"selector: main a\" (tag, .class, #id, descendants) and \"min_title: 30\" (shortest headline in characters)."
+msgstr "Soronként egy szabály: „pattern: /news/” (a címnek tartalmaznia kell, a * bármit helyettesít; a hírkeresésnél ezek az engedélyezett domainek), „exclude: /tag/”, „selector: main a” (címke, .osztály, #id, leszármazottak) és „min_title: 30” (a legrövidebb címsor karakterben)."
+
+#: src/Admin/WebSourcesAdmin.php:108
+msgid "Source without a feed"
+msgstr "Hírforrás nélküli forrás"
+
+#: src/Admin/WebSourcesAdmin.php:109
+msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You see which articles would be fetched before the source is saved. Pages built with JavaScript are not supported."
+msgstr "RSS nélküli oldalakhoz: oldaltérkép, hír-oldaltérkép vagy a főoldal. Mentés előtt látja, mely cikkeket kérné le. A JavaScripttel épített oldalak nem támogatottak."
+
+#: src/Admin/WebSourcesAdmin.php:121 src/Admin/WebSourcesAdmin.php:161
+msgid "Preview"
+msgstr "Előnézet"
+
+#: src/Admin/WebSourcesAdmin.php:167 src/Publish/Renderer.php:396
+msgid "Article"
+msgstr "Cikk"
+
+#: src/Admin/WebSourcesAdmin.php:167 src/Display/EventList.php:211
+msgid "Time"
+msgstr "Idő"
+
+#: src/Admin/WebSourcesAdmin.php:169
+msgid "new"
+msgstr "új"
+
+#: src/Admin/WebSourcesAdmin.php:172
+msgid "The list shows candidates. Article pages are checked when fetching: only pages that announce themselves as articles are kept, and paywalls are never bypassed."
+msgstr "A lista jelölteket mutat. A cikkoldalakat lekéréskor ellenőrzi: csak az magát cikknek valló oldalakat tartja meg, a fizetőfalat soha nem kerüli meg."
+
+#: src/Admin/WebSourcesAdmin.php:181
+msgid "Create source"
+msgstr "Forrás létrehozása"
+
+#: src/Admin/WebSourcesAdmin.php:184
+msgid "Back"
+msgstr "Vissza"
+
+#: src/Admin/WebSourcesAdmin.php:273
+msgid "Optional paid services next to the built-in fetching (Yep, Tavily, Apify) are set up under Connections. They are off without your own key, and without a limit nothing runs."
+msgstr "A beépített letöltés melletti nem kötelező, fizetős szolgáltatásokat (Yep, Tavily, Apify) a Kapcsolatok alatt állíthatod be. Saját kulcs nélkül ki vannak kapcsolva, és korlát nélkül semmi sem fut."
+
+#: src/Admin/WebSourcesAdmin.php:273
+msgid "Open Connections"
+msgstr "Kapcsolatok megnyitása"
+
+#: src/AI/Anthropic.php:40 src/AI/OpenAI.php:32 src/AI/OpenHands.php:46 src/Fetch/Drivers/Tavily.php:58 src/Fetch/Drivers/Yep.php:56 src/Publish/Image/Fal.php:68 src/Publish/Image/OpenAIImage.php:61
 msgid "API key"
 msgstr "API-kulcs"
 
-#: src/AI/Anthropic.php:37 src/AI/Ollama.php:32 src/AI/OpenAI.php:31
+#: src/AI/Anthropic.php:41 src/AI/Ollama.php:35 src/AI/OpenAI.php:33 src/AI/OpenAICompatible.php:36 src/Publish/Image/Fal.php:69 src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Modell"
 
-#: src/AI/Anthropic.php:38
+#: src/AI/Anthropic.php:42
 msgid "Effort (low, medium, high)"
 msgstr "Erőfeszítés (low, medium, high)"
 
-#: src/AI/Anthropic.php:112
+#: src/AI/Anthropic.php:43
+msgid "Workspace ID (optional, only for keys tied to a workspace)"
+msgstr "Munkaterület-azonosító (opcionális, csak munkaterülethez kötött kulcsokhoz)"
+
+#: src/AI/Anthropic.php:65
+msgid "Tools are not set up."
+msgstr "Az eszközök nincsenek beállítva."
+
+#: src/AI/Anthropic.php:88
+msgid "Checks and grouping decisions by the Claude models."
+msgstr "Ellenőrzések és csoportosítási döntések a Claude modellekkel."
+
+#: src/AI/Anthropic.php:89 src/AI/OpenAI.php:42 src/AI/OpenAICompatible.php:54
+msgid "Titles and texts of the reports of an event and the check instructions."
+msgstr "Egy esemény jelentéseinek címei és szövegei, valamint az ellenőrzési utasítások."
+
+#: src/AI/Anthropic.php:221
 msgid "Claude: empty answer."
 msgstr "Claude: üres válasz."
 
-#: src/AI/Anthropic.php:117
+#. translators: %s: refusal category
+#: src/AI/Anthropic.php:226
+#, php-format
 msgid "Claude declined: %s"
 msgstr "Claude elutasította: %s"
 
-#: src/AI/Anthropic.php:120
+#: src/AI/Anthropic.php:229
 msgid "Claude: answer cut off (max_tokens)."
 msgstr "Claude: a válasz megszakadt (max_tokens)."
 
-#: src/AI/Anthropic.php:127
+#: src/AI/Anthropic.php:241
 msgid "Claude: no text block in the answer."
 msgstr "Claude: nincs szövegblokk a válaszban."
 
-#: src/AI/Anthropic.php:135
+#. translators: %s: model name
+#: src/AI/Anthropic.php:249
+#, php-format
 msgid "Key valid, model %s available."
 msgstr "A kulcs érvényes, a(z) %s modell elérhető."
+
+#: src/AI/Base.php:177 src/Connections/Gate.php:66
+msgid "Key is missing."
+msgstr "Hiányzik a kulcs."
+
+#. translators: %d: HTTP status
+#: src/AI/Base.php:247
+#, php-format
+msgid "Key rejected (%d)."
+msgstr "A kulcsot elutasították (%d)."
+
+#: src/AI/Base.php:250
+msgid "Not found (404): address or model is wrong."
+msgstr "Nem található (404): a cím vagy a modell hibás."
+
+#: src/AI/Base.php:253
+msgid "Too many requests or limit reached at the provider (429)."
+msgstr "Túl sok kérés, vagy elérte a korlátot a szolgáltatónál (429)."
+
+#. translators: %d: HTTP status
+#: src/AI/Base.php:257
+#, php-format
+msgid "The server reports an error (%d)."
+msgstr "A szerver hibát jelez (%d)."
+
+#: src/AI/Base.php:262
+msgid "No answer in time (timeout)."
+msgstr "Nem érkezett válasz időben (időtúllépés)."
+
+#: src/AI/Base.php:265
+msgid "Server not reachable."
+msgstr "A szerver nem érhető el."
 
 #: src/AI/Http.php:86
 msgid "The answer contains no valid JSON."
 msgstr "A válasz nem tartalmaz érvényes JSON-t."
 
-#: src/AI/Ollama.php:25
+#: src/AI/Ollama.php:28
 msgid "Ollama (local)"
 msgstr "Ollama (helyi)"
 
-#: src/AI/Ollama.php:31 src/AI/OpenHands.php:42
+#: src/AI/Ollama.php:34 src/AI/OpenHands.php:45
 msgid "Server URL"
 msgstr "Szerver URL-je"
 
-#: src/AI/Ollama.php:81
-msgid "Ollama: empty answer."
-msgstr "Ollama: üres válasz."
+#: src/AI/Ollama.php:47
+msgid "your own server"
+msgstr "saját szerver"
 
-#: src/AI/Ollama.php:93
+#: src/AI/Ollama.php:48
+msgid "Checks and grouping decisions by a local model."
+msgstr "Ellenőrzések és csoportosítási döntések helyi modellel."
+
+#: src/AI/Ollama.php:49
+msgid "Titles and texts of the reports of an event. Runs on your infrastructure."
+msgstr "Egy esemény jelentéseinek címei és szövegei. A saját infrastruktúrádon fut."
+
+#. translators: %s: model name
+#: src/AI/Ollama.php:69 src/AI/Ollama.php:152
+#, php-format
 msgid "Ollama is reachable, but model %s is not loaded."
 msgstr "Az Ollama elérhető, de a(z) %s modell nincs betöltve."
 
-#: src/AI/Ollama.php:96
+#: src/AI/Ollama.php:140
+msgid "Ollama: empty answer."
+msgstr "Ollama: üres válasz."
+
+#. translators: %s: model name
+#: src/AI/Ollama.php:155
+#, php-format
 msgid "Ollama is reachable, model %s is loaded."
 msgstr "Az Ollama elérhető, a(z) %s modell be van töltve."
 
-#: src/AI/OpenAICompatible.php:25
+#: src/AI/OpenAI.php:41
+msgid "Checks and grouping decisions by OpenAI models."
+msgstr "Ellenőrzések és csoportosítási döntések OpenAI modellekkel."
+
+#: src/AI/OpenAICompatible.php:28
 msgid "OpenAI-compatible"
 msgstr "OpenAI-kompatibilis"
 
-#: src/AI/OpenAICompatible.php:31
+#: src/AI/OpenAICompatible.php:34
 msgid "Base URL (ends with /v1)"
 msgstr "Alap-URL (/v1-re végződik)"
 
-#: src/AI/OpenAICompatible.php:32
+#: src/AI/OpenAICompatible.php:35
 msgid "API key (if needed)"
 msgstr "API-kulcs (ha szükséges)"
 
-#: src/AI/OpenAICompatible.php:99
+#: src/AI/OpenAICompatible.php:38
+msgid "Free of charge (own server): runs without a limit"
+msgstr "Ingyenes (saját szerver): korlát nélkül fut"
+
+#: src/AI/OpenAICompatible.php:42
+msgid "No, it costs money"
+msgstr "Nem, pénzbe kerül"
+
+#: src/AI/OpenAICompatible.php:43
+msgid "Yes, free or local"
+msgstr "Igen, ingyenes vagy helyi"
+
+#: src/AI/OpenAICompatible.php:52
+msgid "OpenAI-compatible server at the address you enter"
+msgstr "OpenAI-kompatibilis szerver a megadott címen"
+
+#: src/AI/OpenAICompatible.php:53
+msgid "Checks and grouping decisions."
+msgstr "Ellenőrzések és csoportosítási döntések."
+
+#. translators: %s: model name
+#: src/AI/OpenAICompatible.php:77
+#, php-format
+msgid "Server reachable, but model %s is not offered."
+msgstr "A szerver elérhető, de a(z) %s modellt nem kínálja."
+
+#: src/AI/OpenAICompatible.php:171
 msgid "Empty answer."
 msgstr "Üres válasz."
 
-#: src/AI/OpenAICompatible.php:103
+#. translators: %s: refusal message
+#: src/AI/OpenAICompatible.php:175
+#, php-format
 msgid "Declined: %s"
 msgstr "Elutasítva: %s"
 
-#: src/AI/OpenAICompatible.php:112
+#. translators: %d: number of models
+#: src/AI/OpenAICompatible.php:184
+#, php-format
 msgid "Connected, %d models available."
 msgstr "Csatlakozva, %d modell érhető el."
 
-#: src/AI/OpenHands.php:44
+#: src/AI/OpenHands.php:47
 msgid "Model as provider/model (empty = account default)"
 msgstr "Modell szolgáltató/modell formában (üres = fiókalapértelmezés)"
 
-#: src/AI/OpenHands.php:84
+#: src/AI/OpenHands.php:49
+msgid "Tools: let the agent use the connectors set up in OpenHands (applies to the next \"Initialize\")"
+msgstr "Eszközök: az ügynök használhatja az OpenHandsben beállított csatlakozókat (a következő „Inicializálástól” érvényes)"
+
+#: src/AI/OpenHands.php:53
+msgid "Off (no tools)"
+msgstr "Ki (nincs eszköz)"
+
+#: src/AI/OpenHands.php:54 src/AI/Tools.php:39
+msgid "On"
+msgstr "Be"
+
+#: src/AI/OpenHands.php:68
+msgid "or your own server"
+msgstr "vagy saját szerver"
+
+#: src/AI/OpenHands.php:69
+msgid "Checks and grouping decisions by an agent in a sandbox conversation."
+msgstr "Ellenőrzések és csoportosítási döntések egy ügynök által egy sandbox-beszélgetésben."
+
+#: src/AI/OpenHands.php:70
+msgid "Titles and texts of the reports of an event, sent to a sandbox conversation in your account."
+msgstr "Egy esemény jelentéseinek címei és szövegei, elküldve a fiókodban lévő sandbox-beszélgetésnek."
+
+#: src/AI/OpenHands.php:89
+msgid "Key valid. Sandbox and anchor conversation are missing: click \"Initialize\"."
+msgstr "A kulcs érvényes. A sandbox és a horgony-beszélgetés hiányzik: kattints az „Inicializálás” gombra."
+
+#: src/AI/OpenHands.php:93
+msgid "The anchor conversation no longer exists. Please initialize again."
+msgstr "A horgony-beszélgetés már nem létezik. Kérjük, inicializáld újra."
+
+#: src/AI/OpenHands.php:146
 msgid "OpenHands: the sandbox was created without an ID."
 msgstr "OpenHands: a homokozó azonosító nélkül jött létre."
 
-#: src/AI/OpenHands.php:135
+#. translators: %s: error detail
+#: src/AI/OpenHands.php:197
+#, php-format
 msgid "OpenHands: start failed. %s"
 msgstr "OpenHands: az indítás sikertelen. %s"
 
-#: src/AI/OpenHands.php:138
+#: src/AI/OpenHands.php:200
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: a horgony-beszélgetés nem indul el."
 
-#: src/AI/OpenHands.php:179
-msgid ""
-"OpenHands is not initialized yet (sandbox and anchor conversation are "
-"missing)."
-msgstr ""
-"Az OpenHands még nincs inicializálva (hiányzik a homokozó és a horgony-"
-"beszélgetés)."
+#: src/AI/OpenHands.php:241
+msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
+msgstr "Az OpenHands még nincs inicializálva (hiányzik a homokozó és a horgony-beszélgetés)."
 
-#: src/AI/OpenHands.php:186
-msgid ""
-"OpenHands: the anchor conversation no longer exists. Please initialize "
-"again."
-msgstr ""
-"OpenHands: a horgony-beszélgetés már nem létezik. Kérjük, inicializálja "
-"újra."
+#: src/AI/OpenHands.php:248
+msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
+msgstr "OpenHands: a horgony-beszélgetés már nem létezik. Kérjük, inicializálja újra."
 
-#: src/AI/OpenHands.php:194
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:256
+#, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr "OpenHands: a homokozó állapota: %s. Kérjük, inicializálja újra."
 
-#: src/AI/OpenHands.php:202
+#: src/AI/OpenHands.php:264
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: a homokozó nem lesz készen."
 
-#: src/AI/OpenHands.php:232
+#: src/AI/OpenHands.php:307
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr "OpenHands: a horgony-beszélgetés eltűnt. Kérjük, inicializálja újra."
 
-#: src/AI/OpenHands.php:236
+#. translators: %d: HTTP status
+#: src/AI/OpenHands.php:311
+#, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr "OpenHands: a küldés sikertelen (HTTP %d)."
 
-#: src/AI/OpenHands.php:248
+#: src/AI/OpenHands.php:323
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr "OpenHands: a futás hibával ért véget (ConversationErrorEvent)."
 
-#: src/AI/OpenHands.php:251
+#: src/AI/OpenHands.php:326
 msgid "OpenHands: no answer within the time limit."
 msgstr "OpenHands: nem érkezett válasz az időkorláton belül."
 
-#: src/AI/OpenHands.php:356
-msgid ""
-"Key valid. Sandbox and anchor conversation are still missing: click "
-"\"Initialize\"."
-msgstr ""
-"A kulcs érvényes. A homokozó és a horgony-beszélgetés még hiányzik: "
-"kattintson az „Inicializálás” gombra."
+#: src/AI/OpenHands.php:431
+msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
+msgstr "A kulcs érvényes. A homokozó és a horgony-beszélgetés még hiányzik: kattintson az „Inicializálás” gombra."
 
-#: src/AI/OpenHands.php:360
-msgid ""
-"Key valid, but the anchor conversation no longer exists. Please initialize "
-"again."
-msgstr ""
-"A kulcs érvényes, de a horgony-beszélgetés már nem létezik. Kérjük, "
-"inicializálja újra."
+#: src/AI/OpenHands.php:435
+msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
+msgstr "A kulcs érvényes, de a horgony-beszélgetés már nem létezik. Kérjük, inicializálja újra."
 
-#: src/AI/OpenHands.php:361
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:436
+#, php-format
 msgid "Key valid, anchor conversation exists, sandbox %s."
 msgstr "A kulcs érvényes, a horgony-beszélgetés létezik, homokozó: %s."
+
+#: src/AI/Tools.php:34
+msgid "Tools (MCP): let the provider use a connector"
+msgstr "Eszközök (MCP): a szolgáltató használhat egy csatlakozót"
+
+#: src/AI/Tools.php:42
+msgid "Tools (MCP): server address (https)"
+msgstr "Eszközök (MCP): szerver címe (https)"
+
+#: src/AI/Tools.php:43
+msgid "Tools (MCP): name of the server"
+msgstr "Eszközök (MCP): a szerver neve"
+
+#: src/AI/Tools.php:44
+msgid "Tools (MCP): bearer token (no OAuth)"
+msgstr "Eszközök (MCP): Bearer-token (nincs OAuth)"
+
+#: src/AI/Tools.php:45
+msgid "Tools (MCP): allowed tools, comma separated (only these can run)"
+msgstr "Eszközök (MCP): engedélyezett eszközök, vesszővel elválasztva (csak ezek futhatnak)"
+
+#: src/AI/Tools.php:46
+msgid "Tools (MCP): checks with tools per day (0 = off)"
+msgstr "Eszközök (MCP): eszközökkel végzett ellenőrzések naponta (0 = ki)"
 
 #: src/Breaking/Banner.php:111 src/Publish/Renderer.php:174
 msgid "Check in progress"
 msgstr "Ellenőrzés folyamatban"
 
-#: src/Admin/SettingsPage.php:274 src/Breaking/Banner.php:123
-#: src/Publish/Categories.php:366
-msgid "Breaking news"
-msgstr "Friss hír"
+#: src/Breaking/Banner.php:123 assets/banner-block.js:3
+msgid "Breaking news alerts"
+msgstr "Friss hír értesítések"
 
 #: src/Breaking/Detector.php:45
 msgid "Marked"
@@ -786,22 +1926,37 @@ msgstr "Legfelsőbb hivatal"
 msgid "Regional relevance"
 msgstr "Regionális jelentőség"
 
-#: src/Check/CheckStage.php:43
+#: src/Check/CheckStage.php:42
 msgid "Check from this many outlets (secured sources are always checked)"
-msgstr ""
-"Ellenőrzés ennyi médiumtól (a biztosított forrásokat mindig ellenőrzi)"
+msgstr "Ellenőrzés ennyi médiumtól (a biztosított forrásokat mindig ellenőrzi)"
 
-#: src/Check/CheckStage.php:44
+#: src/Check/CheckStage.php:43
 msgid "At most this many checks per run"
 msgstr "Futásonként legfeljebb ennyi ellenőrzés"
 
-#: src/Check/CheckStage.php:45
+#: src/Check/CheckStage.php:44
 msgid "At most this many checks in 24 hours"
 msgstr "24 óra alatt legfeljebb ennyi ellenőrzés"
 
-#: src/Check/CheckStage.php:240
+#: src/Check/CheckStage.php:233
 msgid "Event not found."
 msgstr "Az esemény nem található."
+
+#: src/Check/Length.php:43
+msgid "short: summary only"
+msgstr "rövid: csak összefoglaló"
+
+#. translators: %d: target number of words
+#: src/Check/Length.php:45
+#, php-format
+msgid "medium: summary and text of about %d words"
+msgstr "közepes: összefoglaló és körülbelül %d szavas szöveg"
+
+#. translators: %d: target number of words
+#: src/Check/Length.php:47
+#, php-format
+msgid "detailed: summary and text of about %d words"
+msgstr "részletes: összefoglaló és körülbelül %d szavas szöveg"
 
 #: src/Check/Rating.php:29
 msgid "Confirmed by several outlets"
@@ -827,6 +1982,26 @@ msgstr "Nem ellenőrizhető"
 msgid "Held"
 msgstr "Visszatartva"
 
+#: src/Connections/Gate.php:64
+msgid "Connection is switched off."
+msgstr "A kapcsolat ki van kapcsolva."
+
+#: src/Connections/Gate.php:68
+msgid "Limit missing: this paid service only runs once a limit is set."
+msgstr "Hiányzó korlát: ez a fizetős szolgáltatás csak akkor fut, ha be van állítva korlát."
+
+#: src/Connections/Gate.php:70
+msgid "Limit reached, available again from 0:00 (UTC)."
+msgstr "Korlát elérve, ismét elérhető 0:00-tól (UTC)."
+
+#: src/Connections/Gate.php:72
+msgid "Amount limit reached, available again from 0:00 (UTC)."
+msgstr "Összeghatár elérve, ismét elérhető 0:00-tól (UTC)."
+
+#: src/Connections/Gate.php:74
+msgid "Price unknown, please limit the number of calls instead."
+msgstr "Az ár ismeretlen, kérjük, inkább a hívások számát korlátozd."
+
 #: src/Display/EventList.php:203
 msgid "No checked events match."
 msgstr "Nincs egyező ellenőrzött esemény."
@@ -835,24 +2010,11 @@ msgstr "Nincs egyező ellenőrzött esemény."
 msgid "Claims backed"
 msgstr "Alátámasztott állítások"
 
-#: src/Admin/WebSourcesAdmin.php:168 src/Display/EventList.php:211
-msgid "Time"
-msgstr "Idő"
-
 #: src/Display/EventList.php:228 src/Publish/Renderer.php:57
-msgid ""
-"Automatic consistency and evidence check across the sources listed, not an "
-"independent determination of truth."
-msgstr ""
-"Automatikus következetességi és bizonyítékellenőrzés a felsorolt források "
-"között, nem a valóság független megállapítása."
+msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Automatikus következetességi és bizonyítékellenőrzés a felsorolt források között, nem a valóság független megállapítása."
 
-#: src/Admin/SettingsPage.php:631 src/Display/EventList.php:260
-msgid "Section"
-msgstr "Rovat"
-
-#: src/Display/EventList.php:266 src/Publish/Categories.php:200
-#: src/Publish/Renderer.php:421
+#: src/Display/EventList.php:266 src/Publish/Categories.php:200 src/Publish/Renderer.php:421 src/Publish/Renderer.php:429
 msgid "Country"
 msgstr "Ország"
 
@@ -868,12 +2030,11 @@ msgstr "Mind"
 msgid "Filter"
 msgstr "Szűrés"
 
-#: src/Display/EventsWidget.php:23 src/Display/EventsWidget.php:38
-#: src/Display/EventsWidget.php:59
+#: src/Display/EventsWidget.php:23 src/Display/EventsWidget.php:38 src/Display/EventsWidget.php:59 assets/events-block.js:5
 msgid "Checked events"
 msgstr "Ellenőrzött események"
 
-#: src/Display/EventsWidget.php:25
+#: src/Display/EventsWidget.php:25 assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Legfrissebb események értékeléssel, állításokkal és médiumokkal."
 
@@ -881,13 +2042,137 @@ msgstr "Legfrissebb események értékeléssel, állításokkal és médiumokkal
 msgid "Title"
 msgstr "Cím"
 
-#: src/Display/EventsWidget.php:72
+#: src/Display/EventsWidget.php:72 assets/events-block.js:24
 msgid "Number of events"
 msgstr "Események száma"
 
-#: src/Display/EventsWidget.php:81
+#: src/Display/EventsWidget.php:81 assets/events-block.js:33
 msgid "Let visitors filter by section, rating and country"
 msgstr "A látogatók szűrhessenek rovat, értékelés és ország szerint"
+
+#: src/Fetch/Drivers/Apify.php:58
+msgid "API token"
+msgstr "API-token"
+
+#: src/Fetch/Drivers/Apify.php:59
+msgid "Actor (username/name)"
+msgstr "Actor (felhasználónév/név)"
+
+#: src/Fetch/Drivers/Apify.php:60
+msgid "Cost cap per run in USD"
+msgstr "Költségplafon futásonként USD-ben"
+
+#: src/Fetch/FullText.php:104
+msgid "text loaded"
+msgstr "szöveg betöltve"
+
+#: src/Fetch/FullText.php:105
+msgid "paywall"
+msgstr "fizetőfal"
+
+#: src/Fetch/FullText.php:106
+msgid "consent or login page"
+msgstr "hozzájárulási vagy bejelentkezési oldal"
+
+#: src/Fetch/FullText.php:107
+msgid "page does not match the headline"
+msgstr "az oldal nem egyezik a címsorral"
+
+#: src/Fetch/FullText.php:108
+msgid "no article text found"
+msgstr "nem található cikkszöveg"
+
+#: src/Fetch/FullText.php:109
+msgid "redirect to another site"
+msgstr "átirányítás másik oldalra"
+
+#: src/Fetch/FullText.php:110
+msgid "canonical address on another site"
+msgstr "kanonikus cím másik oldalon"
+
+#: src/Fetch/FullText.php:111
+msgid "network error"
+msgstr "hálózati hiba"
+
+#: src/Fetch/FullText.php:112
+msgid "server error"
+msgstr "szerverhiba"
+
+#: src/Fetch/FullText.php:113
+msgid "not a web page"
+msgstr "nem weboldal"
+
+#: src/Fetch/FullText.php:114
+msgid "blocked by robots.txt"
+msgstr "a robots.txt blokkolja"
+
+#: src/Fetch/FullText.php:115
+msgid "text and data mining reserved"
+msgstr "szöveg- és adatbányászat fenntartva"
+
+#: src/Fetch/Tier.php:52
+msgid "full text"
+msgstr "teljes szöveg"
+
+#: src/Fetch/Tier.php:53
+msgid "teaser only"
+msgstr "csak beharangozó"
+
+#: src/Fetch/Tier.php:54
+msgid "metadata only"
+msgstr "csak metaadatok"
+
+#. translators: %s: list of outlets
+#: src/Fetch/Tier.php:95
+#, php-format
+msgid "Only a teaser was available from: %s."
+msgstr "Csak beharangozó volt elérhető innen: %s."
+
+#. translators: %s: list of outlets
+#: src/Fetch/Tier.php:99
+#, php-format
+msgid "Only metadata (headline, date) was available from: %s."
+msgstr "Csak metaadatok (címsor, dátum) voltak elérhetők innen: %s."
+
+#: src/Fetch/WebSource.php:143
+msgid "This address cannot be fetched (not public)."
+msgstr "Ez a cím nem kérhető le (nem nyilvános)."
+
+#: src/Fetch/WebSource.php:168
+msgid "The site asks for a crawl delay that is too long."
+msgstr "Az oldal túl hosszú várakozási időt kér a lekérések között."
+
+#: src/Fetch/WebSource.php:195
+msgid "The file is not a sitemap."
+msgstr "A fájl nem oldaltérkép."
+
+#: src/Fetch/WebSource.php:210
+msgid "No articles found in the sitemap."
+msgstr "Az oldaltérképen nem található cikk."
+
+#: src/Fetch/WebSource.php:253
+msgid "The page is built with JavaScript, which is not supported. Use a sitemap or a feed."
+msgstr "Az oldal JavaScripttel épül fel, ez nem támogatott. Használjon oldaltérképet vagy hírforrást."
+
+#: src/Fetch/WebSource.php:253
+msgid "No article links found. Adjust the rules."
+msgstr "Nem található cikkhivatkozás. Módosítsa a szabályokat."
+
+#: src/Fetch/WebSource.php:266
+msgid "Enter search terms."
+msgstr "Adjon meg keresőkifejezéseket."
+
+#: src/Fetch/WebSource.php:269
+msgid "Search is not available: no Yep key or the daily limit is reached."
+msgstr "A keresés nem érhető el: nincs Yep-kulcs, vagy a napi korlát elérve."
+
+#: src/Fetch/WebSource.php:281
+msgid "The search service did not answer."
+msgstr "A keresőszolgáltatás nem válaszolt."
+
+#: src/Fetch/WebSource.php:291
+msgid "The search found nothing."
+msgstr "A keresés nem talált semmit."
 
 #: src/Publish/Categories.php:39
 msgid "Other"
@@ -937,6 +2222,44 @@ msgstr "Országok"
 msgid "News"
 msgstr "Hírek"
 
+#: src/Publish/Image/Fal.php:70
+msgid "Image size"
+msgstr "Képméret"
+
+#: src/Publish/Images.php:45
+msgid "AI illustration first, otherwise the image of a source"
+msgstr "Először MI-illusztráció, egyébként egy forrás képe"
+
+#: src/Publish/Images.php:46
+msgid "image of a source, otherwise an AI illustration"
+msgstr "egy forrás képe, egyébként MI-illusztráció"
+
+#: src/Publish/Images.php:47
+msgid "image of a source only"
+msgstr "csak egy forrás képe"
+
+#: src/Publish/Images.php:48
+msgid "no featured images"
+msgstr "nincs kiemelt kép"
+
+#: src/Publish/Images.php:138
+msgid "AI-generated illustration:"
+msgstr "MI által generált illusztráció:"
+
+#: src/Publish/Images.php:149
+msgid "AI-generated illustration, not a photo of the event."
+msgstr "MI által generált illusztráció, nem az esemény fényképe."
+
+#. translators: %s: outlet
+#: src/Publish/Images.php:153
+#, php-format
+msgid "Image: %s (source image, copyright with the owner)"
+msgstr "Kép: %s (forrásból származó kép, a szerzői jog a tulajdonosé)"
+
+#: src/Publish/Images.php:322
+msgid "The image service returned no usable image."
+msgstr "A képszolgáltatás nem adott vissza használható képet."
+
 #: src/Publish/Publisher.php:37
 msgid "publish only after the AI check"
 msgstr "közzététel csak az MI-ellenőrzés után"
@@ -949,11 +2272,15 @@ msgstr "azonnali közzététel, az ellenőrzés később kerül hozzá"
 msgid "create as draft, editors publish"
 msgstr "piszkozatként létrehozás, a szerkesztők teszik közzé"
 
+#. translators: 1: Verletzte/Tote, 2: values per medium
 #: src/Publish/Publisher.php:215
+#, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr "A médiumok eltérő számokat adnak (%1$s): %2$s."
 
+#. translators: 1: quote, 2: quote
 #: src/Publish/Publisher.php:218
+#, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Eltérő beszámoló: „%1$s” kontra „%2$s”"
 
@@ -963,19 +2290,21 @@ msgstr "Folytatás innen:"
 
 #: src/Publish/Renderer.php:94
 msgid "Check held: the evidence could not be found verbatim in the sources."
-msgstr ""
-"Az ellenőrzés visszatartva: a bizonyítékok nem találhatók meg szó szerint a "
-"forrásokban."
+msgstr "Az ellenőrzés visszatartva: a bizonyítékok nem találhatók meg szó szerint a forrásokban."
 
 #: src/Publish/Renderer.php:97
 msgid "Check in progress."
 msgstr "Ellenőrzés folyamatban."
 
+#. translators: %s: rating
 #: src/Publish/Renderer.php:100
+#, php-format
 msgid "Rating: %s"
 msgstr "Értékelés: %s"
 
+#. translators: %d: number of independent texts
 #: src/Publish/Renderer.php:116
+#, php-format
 msgid "%d independent texts"
 msgstr "%d független szöveg"
 
@@ -1003,6 +2332,14 @@ msgstr "Biztosított források · országok"
 msgid "Reported differently"
 msgstr "Eltérően jelentették"
 
+#: src/Publish/Renderer.php:314
+msgid "Basis of the check:"
+msgstr "Az ellenőrzés alapja:"
+
+#: src/Publish/Renderer.php:314
+msgid "These outlets could only be compared on that basis; no paywall was bypassed."
+msgstr "Ezek a médiumok csak ezen az alapon voltak összehasonlíthatók; fizetőfalat nem kerültünk meg."
+
 #: src/Publish/Renderer.php:328
 msgid "does not mention it"
 msgstr "nem említi"
@@ -1019,17 +2356,17 @@ msgstr "Melyik forrás melyik állítást támasztja alá vagy cáfolja."
 msgid "Claim"
 msgstr "Állítás"
 
+#. translators: %d: number of further sources
 #: src/Publish/Renderer.php:343
+#, php-format
 msgid "+%d more"
 msgid_plural "+%d more"
 msgstr[0] "+%d további"
 msgstr[1] "+%d további"
 
-#: src/Admin/WebSourcesAdmin.php:168 src/Publish/Renderer.php:396
-msgid "Article"
-msgstr "Cikk"
-
+#. translators: 1: claim number, 2: number of quotes
 #: src/Publish/Renderer.php:401
+#, php-format
 msgid "Evidence for claim %1$d (%2$d)"
 msgstr "Bizonyítékok a(z) %1$d. állításhoz (%2$d)"
 
@@ -1038,10 +2375,8 @@ msgid "Coverage"
 msgstr "Lefedettség"
 
 #: src/Publish/Renderer.php:417
-msgid ""
-"Sources are described by verifiable attributes, not by political leaning."
-msgstr ""
-"A forrásokat ellenőrizhető jellemzők írják le, nem politikai irányultság."
+msgid "Sources are described by verifiable attributes, not by political leaning."
+msgstr "A forrásokat ellenőrizhető jellemzők írják le, nem politikai irányultság."
 
 #: src/Publish/Renderer.php:428
 msgid "Who reports"
@@ -1059,15 +2394,31 @@ msgstr "Tulajdonos"
 msgid "First report"
 msgstr "Első jelentés"
 
+#. translators: %d: number of further articles
 #: src/Publish/Renderer.php:444
+#, php-format
 msgid "+%d article"
 msgid_plural "+%d articles"
 msgstr[0] "+%d cikk"
 msgstr[1] "+%d cikk"
 
+#. translators: 1: outlets, 2: owner
 #: src/Publish/Renderer.php:458
+#, php-format
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s ugyanahhoz a tulajdonoshoz tartozik (%2$s)."
+
+#: src/Publish/Rights.php:37
+msgid "See events"
+msgstr "Események megtekintése"
+
+#: src/Publish/Rights.php:38
+msgid "Check events"
+msgstr "Események ellenőrzése"
+
+#: src/Publish/Rights.php:39
+msgid "Publish posts"
+msgstr "Bejegyzések közzététele"
 
 #: src/Run/Triggers.php:126
 msgid "Run finished."
@@ -1077,10 +2428,21 @@ msgstr "A futás befejeződött."
 msgid "Another run is still active."
 msgstr "Egy másik futás még aktív."
 
-#: src/Admin/Branding.php:47 src/Sources/SourcePostType.php:28
-#: src/Sources/SourcePostType.php:32
-msgid "Sources"
-msgstr "Források"
+#: src/Sources/Folders.php:34
+msgid "Edit folder"
+msgstr "Mappa szerkesztése"
+
+#: src/Sources/Folders.php:35
+msgid "Add new folder"
+msgstr "Új mappa hozzáadása"
+
+#: src/Sources/Folders.php:36
+msgid "Search folders"
+msgstr "Mappák keresése"
+
+#: src/Sources/Folders.php:37
+msgid "No folders found."
+msgstr "Nem található mappa."
 
 #: src/Sources/SourcePostType.php:29
 msgid "Source"
@@ -1178,1119 +2540,38 @@ msgstr "sajtótanács tagja"
 msgid "no press council"
 msgstr "nincs sajtótanács"
 
-#: src/Admin/SettingsPage.php:78
-msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
-msgstr ""
-"Tényellenőrzési jelölés (schema.org ClaimReview) hozzáadása az "
-"eseménybejegyzésekhez"
-
-#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:456
-#: src/Sources/Folders.php:30
-msgid "Folders"
-msgstr "Mappák"
-
-#: src/Admin/SourcesAdmin.php:818 src/Admin/SourcesAdmin.php:836
-#: src/Sources/Folders.php:31
-msgid "Folder"
-msgstr "Mappa"
-
-#: src/Admin/SourcesAdmin.php:89 src/Admin/SourcesAdmin.php:842
-#: src/Sources/Folders.php:33
-msgid "All folders"
-msgstr "Minden mappa"
-
-#: src/Sources/Folders.php:34
-msgid "Edit folder"
-msgstr "Mappa szerkesztése"
-
-#: src/Sources/Folders.php:35
-msgid "Add new folder"
-msgstr "Új mappa hozzáadása"
-
-#: src/Sources/Folders.php:36
-msgid "Search folders"
-msgstr "Mappák keresése"
-
-#: src/Sources/Folders.php:37
-msgid "No folders found."
-msgstr "Nem található mappa."
-
-#: src/Admin/SourcesAdmin.php:62
-msgid ""
-"One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or"
-" \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". "
-"Several include rules of the same kind are alternatives, different kinds "
-"must all match; any exclude rule drops the item. Items without section, "
-"language or date are not dropped by rules about them. Lines starting with # "
-"are comments. Rules apply when feeds are fetched."
-msgstr ""
-"Soronként egy szabály: „keyword: szöveg”, „section: név”, „language: de” "
-"vagy „age: 7d” (h, d, w). Az elöl álló mínusz kizár: „-keyword: horoszkóp”. "
-"Az azonos típusú befoglaló szabályok alternatívák, a különböző típusoknak "
-"mind egyezniük kell; bármely kizáró szabály elveti az elemet. A rovat, nyelv"
-" vagy dátum nélküli elemeket az ezekre vonatkozó szabályok nem vetik el. A "
-"#-tel kezdődő sorok megjegyzések. A szabályok a hírforrások lekérésekor "
-"érvényesek."
-
-#: src/Admin/SourcesAdmin.php:319
-msgid "Activate"
-msgstr "Aktiválás"
-
-#: src/Admin/SourcesAdmin.php:320
-msgid "Deactivate"
-msgstr "Deaktiválás"
-
-#: src/Admin/SourcesAdmin.php:321
-msgid "Load article text: on"
-msgstr "Cikkszöveg betöltése: be"
-
-#: src/Admin/SourcesAdmin.php:322
-msgid "Load article text: off"
-msgstr "Cikkszöveg betöltése: ki"
-
-#: src/Admin/SourcesAdmin.php:323
-msgid "Fetch every 15 minutes"
-msgstr "Lekérés 15 percenként"
-
-#: src/Admin/SourcesAdmin.php:325
-msgid "Fetch every hour"
-msgstr "Lekérés óránként"
-
-#: src/Admin/SourcesAdmin.php:361 src/Admin/SourcesAdmin.php:373
-#: src/Admin/SourcesAdmin.php:517
-msgid "Filter rules"
-msgstr "Szűrési szabályok"
-
-#: src/Admin/SourcesAdmin.php:386
-msgid "– leave unchanged –"
-msgstr "– változatlanul hagyás –"
-
-#: src/Admin/SourcesAdmin.php:388 src/Admin/SourcesAdmin.php:772
-msgid "off"
-msgstr "ki"
-
-#: src/Admin/SourcesAdmin.php:126 src/Admin/SourcesAdmin.php:391
-msgid "Active"
-msgstr "Aktív"
-
-#: src/Admin/SourcesAdmin.php:392
-msgid "Load article text"
-msgstr "Cikkszöveg betöltése"
-
-#: src/Admin/SourcesAdmin.php:404
-msgid ""
-"Values you choose here are set on all sources in this folder and its "
-"subfolders when you save. Empty or unchanged leaves them as they are."
-msgstr ""
-"Az itt választott értékek mentéskor beállításra kerülnek a mappa és almappái"
-" összes forrásán. Üresen vagy változatlanul hagyva a források maradnak, "
-"ahogy vannak."
-
-#: src/Admin/SourcesAdmin.php:562
-msgid "Article text: works (%1$d of %2$d pages)."
-msgstr "Cikkszöveg: működik (%1$d/%2$d oldal)."
-
-#: src/Admin/SourcesAdmin.php:565
-msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
-msgstr "Cikkszöveg: csak részben (%1$d/%2$d oldal)%3$s."
-
-#: src/Admin/SourcesAdmin.php:568
-msgid ""
-"Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used "
-"instead."
-msgstr ""
-"Cikkszöveg: nem működik (%1$d/%2$d oldal)%3$s. Helyette a hírforrás szövegét"
-" használja."
-
-#: src/Admin/SourcesAdmin.php:570
-msgid "Article text: not enough pages tried yet."
-msgstr "Cikkszöveg: még nem próbáltak ki elég oldalt."
-
-#: src/Admin/SourcesAdmin.php:726
-msgid "Article text"
-msgstr "Cikkszöveg"
-
-#: src/Admin/SourcesAdmin.php:818
-msgid "optional, e.g. Austria"
-msgstr "opcionális, pl. Ausztria"
-
-#: src/Admin/SourcesAdmin.php:818
-msgid "Folders from an OPML file are created automatically."
-msgstr "Az OPML-fájlban lévő mappák automatikusan létrejönnek."
-
-#: src/Admin/SourcesAdmin.php:442
-msgid "%d source updated."
-msgid_plural "%d sources updated."
-msgstr[0] "%d forrás frissítve."
-msgstr[1] "%d forrás frissítve."
-
-#: src/Fetch/FullText.php:104
-msgid "text loaded"
-msgstr "szöveg betöltve"
-
-#: src/Fetch/FullText.php:105
-msgid "paywall"
-msgstr "fizetőfal"
-
-#: src/Fetch/FullText.php:106
-msgid "consent or login page"
-msgstr "hozzájárulási vagy bejelentkezési oldal"
-
-#: src/Fetch/FullText.php:107
-msgid "page does not match the headline"
-msgstr "az oldal nem egyezik a címsorral"
-
-#: src/Fetch/FullText.php:108
-msgid "no article text found"
-msgstr "nem található cikkszöveg"
-
-#: src/Fetch/FullText.php:109
-msgid "redirect to another site"
-msgstr "átirányítás másik oldalra"
-
-#: src/Fetch/FullText.php:110
-msgid "canonical address on another site"
-msgstr "kanonikus cím másik oldalon"
-
-#: src/Fetch/FullText.php:111
-msgid "network error"
-msgstr "hálózati hiba"
-
-#: src/Fetch/FullText.php:112
-msgid "server error"
-msgstr "szerverhiba"
-
-#: src/Fetch/FullText.php:113
-msgid "not a web page"
-msgstr "nem weboldal"
-
-#: src/Check/Length.php:43
-msgid "short: summary only"
-msgstr "rövid: csak összefoglaló"
-
-#: src/Check/Length.php:45
-msgid "medium: summary and text of about %d words"
-msgstr "közepes: összefoglaló és körülbelül %d szavas szöveg"
-
-#: src/Check/Length.php:47
-msgid "detailed: summary and text of about %d words"
-msgstr "részletes: összefoglaló és körülbelül %d szavas szöveg"
-
-#: src/Admin/SettingsPage.php:541
-msgid "Length of posts"
-msgstr "Bejegyzések hossza"
-
-#: src/Admin/SettingsPage.php:541
-msgid ""
-"The word count is a guideline for the AI, not a hard limit. Longer texts "
-"only use statements from the sources and mark them with [Q1], [Q2] …"
-msgstr ""
-"A szószám az MI számára útmutató, nem kemény korlát. A hosszabb szövegek "
-"csak a forrásokból származó állításokat használják, és [Q1], [Q2] … "
-"jelzéssel látják el őket."
-
-#: src/Fetch/Tier.php:52
-msgid "full text"
-msgstr "teljes szöveg"
-
-#: src/Fetch/Tier.php:53
-msgid "teaser only"
-msgstr "csak beharangozó"
-
-#: src/Fetch/Tier.php:54
-msgid "metadata only"
-msgstr "csak metaadatok"
-
-#: src/Fetch/Tier.php:95
-msgid "Only a teaser was available from: %s."
-msgstr "Csak beharangozó volt elérhető innen: %s."
-
-#: src/Fetch/Tier.php:99
-msgid "Only metadata (headline, date) was available from: %s."
-msgstr "Csak metaadatok (címsor, dátum) voltak elérhetők innen: %s."
-
-#: src/Publish/Renderer.php:314
-msgid "Basis of the check:"
-msgstr "Az ellenőrzés alapja:"
-
-#: src/Publish/Renderer.php:314
-msgid ""
-"These outlets could only be compared on that basis; no paywall was bypassed."
-msgstr ""
-"Ezek a médiumok csak ezen az alapon voltak összehasonlíthatók; fizetőfalat "
-"nem kerültünk meg."
-
-#: src/Fetch/FullText.php:114
-msgid "blocked by robots.txt"
-msgstr "a robots.txt blokkolja"
-
-#: src/Fetch/FullText.php:115
-msgid "text and data mining reserved"
-msgstr "szöveg- és adatbányászat fenntartva"
-
-#: src/Admin/SourcesAdmin.php:541
-msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
-msgstr ""
-"Legfrissebb cikkek: %1$d teljes szöveg, %2$d csak beharangozó, %3$d csak "
-"metaadat."
-
-#: src/Publish/Images.php:46
-msgid "image of a source, otherwise an AI illustration"
-msgstr "egy forrás képe, egyébként MI-illusztráció"
-
-#: src/Publish/Images.php:47
-msgid "image of a source only"
-msgstr "csak egy forrás képe"
-
-#: src/Publish/Images.php:48
-msgid "no featured images"
-msgstr "nincs kiemelt kép"
-
-#: src/Publish/Images.php:136
-msgid "AI-generated illustration:"
-msgstr "MI által generált illusztráció:"
-
-#: src/Publish/Images.php:147
-msgid "AI-generated illustration, not a photo of the event."
-msgstr "MI által generált illusztráció, nem az esemény fényképe."
-
-#: src/Publish/Images.php:151
-msgid "Image: %s (source image, copyright with the owner)"
-msgstr "Kép: %s (forrásból származó kép, a szerzői jog a tulajdonosé)"
-
-#: src/Admin/SettingsPage.php:60
-msgid "At most this many AI images per day as featured image (0 = none)"
-msgstr "Naponta legfeljebb ennyi MI-kép kiemelt képként (0 = nincs)"
-
-#: src/Admin/SettingsPage.php:61
-msgid "Default featured image (media ID, 0 = none)"
-msgstr "Alapértelmezett kiemelt kép (médiaazonosító, 0 = nincs)"
-
-#: src/Admin/SettingsPage.php:691
-msgid "Featured image"
-msgstr "Kiemelt kép"
-
-#: src/Admin/SettingsPage.php:691
-msgid ""
-"Source images are shown with credit; copyright stays with the owner, switch "
-"it off per source if needed. AI illustrations need an OpenAI key (AI "
-"settings), are marked as AI-generated in alt text and caption and never show"
-" real people or events. A featured image you set yourself is never replaced."
-msgstr ""
-"A forrásból származó képek forrásmegjelöléssel jelennek meg; a szerzői jog a"
-" tulajdonosnál marad, szükség esetén forrásonként kapcsolja ki. Az MI-"
-"illusztrációkhoz OpenAI-kulcs szükséges (MI-beállítások), az alt szövegben "
-"és a képaláírásban MI által generáltként vannak jelölve, és soha nem "
-"ábrázolnak valós személyeket vagy eseményeket. Az Ön által beállított "
-"kiemelt képet soha nem cseréli le."
-
-#: src/Admin/SourcesAdmin.php:516
-msgid "Do not use images of this source as featured image"
-msgstr "Ennek a forrásnak a képeit ne használja kiemelt képként"
-
-#: src/AI/Anthropic.php:39
-msgid "Workspace ID (optional, only for keys tied to a workspace)"
-msgstr ""
-"Munkaterület-azonosító (opcionális, csak munkaterülethez kötött kulcsokhoz)"
-
-#: src/Admin/SettingsPage.php:531
-msgid "Language of posts"
-msgstr "A bejegyzések nyelve"
-
-#: src/Admin/SettingsPage.php:535
-msgid "Language of this site (%s)"
-msgstr "A webhely nyelve (%s)"
-
-#: src/Admin/SettingsPage.php:728
-msgid "Event began at most this many hours ago"
-msgstr "Az esemény legfeljebb ennyi órája kezdődött"
-
-#: src/Admin/SettingsPage.php:729
-msgid "Show as breaking news for this many hours"
-msgstr "Megjelenítés friss hírként ennyi óráig"
-
-#: src/Publish/Images.php:45
-msgid "AI illustration first, otherwise the image of a source"
-msgstr "Először MI-illusztráció, egyébként egy forrás képe"
-
-#: src/Publish/Images.php:323
-msgid "The image service returned no usable image."
-msgstr "A képszolgáltatás nem adott vissza használható képet."
-
-#: src/Admin/SettingsPage.php:686
-msgid "AI images: not possible, no OpenAI key in the AI settings."
-msgstr "MI-képek: nem lehetséges, nincs OpenAI-kulcs az MI-beállításokban."
-
-#: src/Admin/SettingsPage.php:686
-msgid "AI images: daily limit reached or set to 0."
-msgstr "MI-képek: a napi korlát elérve vagy 0-ra állítva."
-
-#: src/Admin/SettingsPage.php:685
-msgid "AI images: ready, %d left today."
-msgstr "MI-képek: kész, ma még %d van hátra."
-
-#: src/Admin/SettingsPage.php:689
-msgid "Last error (%1$s): %2$s"
-msgstr "Utolsó hiba (%1$s): %2$s"
-
-#: src/Admin/Branding.php:61
-msgid "Factchecker"
-msgstr "Factchecker"
-
-#: src/Admin/SettingsPage.php:268
-msgid "Run"
-msgstr "Futtatás"
-
-#: src/Admin/SettingsPage.php:269
-msgid "Grouping & check"
-msgstr "Csoportosítás és ellenőrzés"
-
-#: src/Admin/SettingsPage.php:272
-msgid "Images"
-msgstr "Képek"
-
-#: src/Admin/SettingsPage.php:273
-msgid "Filters"
-msgstr "Szűrők"
-
-#: src/Admin/SettingsPage.php:293
-msgid ""
-"How often a run starts: fetching feeds, grouping, checking and publishing. "
-"Recommended: 15."
-msgstr ""
-"Milyen gyakran indul futás: hírforrások lekérése, csoportosítás, ellenőrzés "
-"és közzététel. Ajánlott: 15."
-
-#: src/Admin/SettingsPage.php:293 src/Admin/SettingsPage.php:777
-msgid "minutes"
-msgstr "perc"
-
-#: src/Admin/SettingsPage.php:294
-msgid ""
-"Limits the load of one run. Feeds not reached are fetched in the next run."
-msgstr ""
-"Korlátozza egy futás terhelését. A nem elért hírforrások a következő "
-"futásban kerülnek lekérésre."
-
-#: src/Admin/SettingsPage.php:294
-msgid "feeds"
-msgstr "hírforrás"
-
-#: src/Admin/SettingsPage.php:295
-msgid ""
-"Only for sources with \"load article text\". 0 turns loading article pages "
-"off."
-msgstr ""
-"Csak a „cikkszöveg betöltése” beállítású forrásoknál. A 0 kikapcsolja a "
-"cikkoldalak betöltését."
-
-#: src/Admin/SettingsPage.php:295
-msgid "pages"
-msgstr "oldal"
-
-#: src/Admin/SettingsPage.php:296
-msgid ""
-"Reports that did not become a post are removed after this time. Posts stay."
-msgstr ""
-"Az ennyi idő után bejegyzéssé nem vált jelentések törlődnek. A bejegyzések "
-"maradnak."
-
-#: src/Admin/SettingsPage.php:296
-msgid "days"
-msgstr "nap"
-
-#: src/Admin/SettingsPage.php:297
-msgid "Reports further apart than this are not put into one event."
-msgstr "Az ennél távolabbi jelentések nem kerülnek egy eseménybe."
-
-#: src/Admin/SettingsPage.php:297 src/Admin/SettingsPage.php:777
-msgid "hours"
-msgstr "óra"
-
-#: src/Admin/SettingsPage.php:298
-msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
-msgstr ""
-"Korlátozza a csoportosításhoz használt MI-hívásokat egy futásban. A 0 soha "
-"nem kérdezi az MI-t."
-
-#: src/Admin/SettingsPage.php:298
-msgid "cases"
-msgstr "eset"
-
-#: src/Admin/SettingsPage.php:299
-msgid ""
-"Events with fewer outlets wait for more reports before the AI checks them."
-msgstr ""
-"A kevesebb médiummal rendelkező események további jelentésekre várnak, "
-"mielőtt az MI ellenőrzi őket."
-
-#: src/Admin/SettingsPage.php:299 src/Admin/SettingsPage.php:307
-msgid "outlets"
-msgstr "médium"
-
-#: src/Admin/SettingsPage.php:300
-msgid "Protects your AI budget and keeps a run short."
-msgstr "Védi az MI-keretét, és rövidre fogja a futást."
-
-#: src/Admin/SettingsPage.php:300 src/Admin/SettingsPage.php:301
-msgid "checks"
-msgstr "ellenőrzés"
-
-#: src/Admin/SettingsPage.php:301
-msgid "Hard limit per 24 hours, whatever the other settings say."
-msgstr "Kemény korlát 24 óránként, függetlenül a többi beállítástól."
-
-#: src/Admin/SettingsPage.php:302
-msgid "0 = no AI images. Every image uses credit of your OpenAI account."
-msgstr "0 = nincs MI-kép. Minden kép az OpenAI-fiókja egyenlegét használja."
-
-#: src/Admin/SettingsPage.php:302
-msgid "images"
-msgstr "kép"
-
-#: src/Admin/SettingsPage.php:303
-msgid "Used when neither the sources nor the AI supply an image."
-msgstr "Akkor használatos, ha sem a források, sem az MI nem ad képet."
-
-#: src/Admin/SettingsPage.php:304
-msgid ""
-"Including the parent category: 3 means parent category, section and sub-"
-"section."
-msgstr ""
-"A szülőkategóriával együtt: a 3 szülőkategóriát, rovatot és alrovatot "
-"jelent."
-
-#: src/Admin/SettingsPage.php:304
-msgid "levels"
-msgstr "szint"
-
-#: src/Admin/SettingsPage.php:307
-msgid ""
-"Events with fewer outlets wait until more report; officially confirmed "
-"events are always posted."
-msgstr ""
-"A kevesebb médiummal rendelkező események megvárják, amíg többen beszámolnak"
-" róluk; a hivatalosan megerősített eseményeket mindig közzéteszi."
-
-#: src/Admin/SettingsPage.php:308
-msgid ""
-"Without a system cron this keeps the plugin running. With an external cron "
-"you can switch it off."
-msgstr ""
-"Rendszer-cron nélkül ez tartja működésben a bővítményt. Külső cron mellett "
-"kikapcsolható."
-
-#: src/Admin/SettingsPage.php:310
-msgid ""
-"Reports that are neither clearly the same nor clearly different are decided "
-"by the AI. Without it they stay apart."
-msgstr ""
-"Azokat a jelentéseket, amelyek sem egyértelműen azonosak, sem egyértelműen "
-"különbözők, az MI dönti el. Nélküle különállóak maradnak."
-
-#: src/Admin/SettingsPage.php:311
-msgid ""
-"Helps search engines show the rating. Does not change what visitors see."
-msgstr ""
-"Segít a keresőmotoroknak az értékelés megjelenítésében. A látogatók számára "
-"semmit nem változtat."
-
-#: src/Admin/SettingsPage.php:363
-msgid "No setting matches your search."
-msgstr "Egyetlen beállítás sem felel meg a keresésnek."
-
-#: src/Admin/SettingsPage.php:364 src/Admin/SettingsPage.php:812
-msgid "You have unsaved changes."
-msgstr "Mentetlen módosításai vannak."
-
-#: src/Admin/SettingsPage.php:365
-msgid "Copied"
-msgstr "Másolva"
-
-#: src/Admin/SettingsPage.php:366
-msgid "Choose default image"
-msgstr "Alapértelmezett kép kiválasztása"
-
-#: src/Admin/SettingsPage.php:367
-msgid "Use this image"
-msgstr "Kép használata"
-
-#: src/Admin/SettingsPage.php:368 src/Admin/SettingsPage.php:697
-msgid "Remove"
-msgstr "Eltávolítás"
-
-#: src/Admin/SettingsPage.php:369
-msgid "Move up"
-msgstr "Feljebb"
-
-#: src/Admin/SettingsPage.php:370
-msgid "Move down"
-msgstr "Lejjebb"
-
-#: src/Admin/SettingsPage.php:371
-msgid "Make a sub-section"
-msgstr "Alrovattá tétel"
-
-#: src/Admin/SettingsPage.php:372
-msgid "Move out of the sub-section"
-msgstr "Kivétel az alrovatból"
-
-#: src/Admin/SettingsPage.php:373
-msgid "Add section"
-msgstr "Rovat hozzáadása"
-
-#: src/Admin/SettingsPage.php:374
-msgid "Section name"
-msgstr "Rovat neve"
-
-#: src/Admin/SettingsPage.php:375
-msgid "Drag to reorder"
-msgstr "Húzza az átrendezéshez"
-
-#: src/Admin/SettingsPage.php:422
-msgid "Default: %1$d (allowed: %2$d to %3$d)."
-msgstr "Alapértelmezett: %1$d (megengedett: %2$d–%3$d)."
-
-#: src/Admin/SettingsPage.php:445
-msgid "Advanced settings"
-msgstr "Speciális beállítások"
-
-#: src/Admin/SettingsPage.php:445
-msgid "Reset these fields to their defaults"
-msgstr "Ezen mezők visszaállítása az alapértékekre"
-
-#: src/Admin/SettingsPage.php:496
-msgid "Copy"
-msgstr "Másolás"
-
-#: src/Admin/SettingsPage.php:555
-msgid "Different length per language"
-msgstr "Nyelvenként eltérő hossz"
-
-#: src/Admin/SettingsPage.php:557
-msgid "Overrides the length above for posts in that language."
-msgstr "Felülírja a fenti hosszt az adott nyelvű bejegyzéseknél."
-
-#: src/Admin/SettingsPage.php:574
-msgid "Language"
-msgstr "Nyelv"
-
-#: src/Admin/SettingsPage.php:574
-msgid "– language –"
-msgstr "– nyelv –"
-
-#: src/Admin/SettingsPage.php:578
-msgid "Length"
-msgstr "Hossz"
-
-#: src/Admin/SettingsPage.php:584
-msgid "Add language"
-msgstr "Nyelv hozzáadása"
-
-#: src/Admin/SettingsPage.php:591
-msgid ""
-"The AI assigns each event to one of these sections and, where one fits, to a"
-" sub-section. \"Other\" is always included. Drag rows to reorder them, use "
-"the arrows to make a row a sub-section."
-msgstr ""
-"Az MI minden eseményt hozzárendel e rovatok egyikéhez, és ahol illik, egy "
-"alrovathoz. Az „Egyéb” mindig benne van. Húzza a sorokat az átrendezéshez, a"
-" nyilakkal tehet egy sort alrovattá."
-
-#: src/Admin/SettingsPage.php:593
-msgid ""
-"Without the script: one section per line, a sub-section as \"Politics > "
-"Domestic\"."
-msgstr ""
-"Szkript nélkül: soronként egy rovat, az alrovat „Politika > Belföld” "
-"formában."
-
-#: src/Admin/SettingsPage.php:610
-msgid "Category levels"
-msgstr "Kategóriaszintek"
-
-#: src/Admin/SettingsPage.php:696
-msgid "Default featured image"
-msgstr "Alapértelmezett kiemelt kép"
-
-#: src/Admin/SettingsPage.php:697
-msgid "Choose image"
-msgstr "Kép kiválasztása"
-
-#: src/Admin/SettingsPage.php:707
-msgid "Rules for all sources"
-msgstr "Szabályok minden forráshoz"
-
-#: src/Admin/SettingsPage.php:796
-msgid "Search settings"
-msgstr "Beállítások keresése"
-
-#: src/Admin/SettingsPage.php:796
-msgid "Search settings …"
-msgstr "Beállítások keresése …"
-
-#: src/Admin/SourcesAdmin.php:127
-msgid "Inactive"
-msgstr "Inaktív"
-
-#: src/Admin/SourcesAdmin.php:128
-msgid "With errors"
-msgstr "Hibásak"
-
-#: src/Admin/SourcesAdmin.php:129
-msgid "Not fetched for a day"
-msgstr "Egy napja nem lekérve"
-
-#: src/Admin/SourcesAdmin.php:230
-msgid "All languages"
-msgstr "Minden nyelv"
-
-#: src/Admin/SourcesAdmin.php:231
-msgid "All countries"
-msgstr "Minden ország"
-
-#: src/Admin/SourcesAdmin.php:324
-msgid "Fetch every 30 minutes"
-msgstr "Lekérés 30 percenként"
-
-#: src/Admin/SourcesAdmin.php:326
-msgid "Fetch every 6 hours"
-msgstr "Lekérés 6 óránként"
-
-#: src/Admin/SourcesAdmin.php:327
-msgid "Reset fetch errors"
-msgstr "Lekérési hibák törlése"
-
-#: src/Admin/SourcesAdmin.php:756
-msgid "not fetched yet"
-msgstr "még nincs lekérve"
-
-#: src/Admin/SourcesAdmin.php:757
-msgid "error"
-msgstr "hiba"
-
-#: src/Admin/SourcesAdmin.php:758
-msgid "not fetched for a long time"
-msgstr "régóta nincs lekérve"
-
-#: src/Admin/SourcesAdmin.php:759
-msgid "ok"
-msgstr "rendben"
-
-#: src/Admin/SettingsPage.php:62
-msgid "At most this many new sub-sections per day"
-msgstr "Naponta legfeljebb ennyi új alrovat"
-
-#: src/Admin/SettingsPage.php:77
-msgid "Assign sub-sections to existing posts in the background"
-msgstr "Alrovatok hozzárendelése a meglévő bejegyzésekhez a háttérben"
-
-#: src/Admin/SettingsPage.php:305
-msgid ""
-"When the limit is reached, further posts go into the section only. 0 creates"
-" no new sub-sections."
-msgstr ""
-"A korlát elérésekor a további bejegyzések csak a rovatba kerülnek. A 0 nem "
-"hoz létre új alrovatot."
-
-#: src/Admin/SettingsPage.php:305
-msgid "per day"
-msgstr "naponta"
-
-#: src/Admin/SettingsPage.php:306
-msgid ""
-"A few posts per run, starting with the oldest. Posts whose categories you "
-"changed by hand are not touched."
-msgstr ""
-"Futásonként néhány bejegyzés, a legrégebbivel kezdve. Azokhoz a "
-"bejegyzésekhez, amelyek kategóriáit kézzel módosította, nem nyúl."
-
-#: src/Admin/SettingsPage.php:612
-msgid "Never use as section"
-msgstr "Soha ne használja rovatként"
-
-#: src/Admin/SettingsPage.php:614
-msgid ""
-"One name per line, \"*\" matches any ending. Feed categories, address names "
-"and AI suggestions with these names never become a sub-section."
-msgstr ""
-"Soronként egy név, a „*” bármilyen végződést helyettesít. Az ilyen nevű "
-"hírforrás-kategóriák, címnevek és MI-javaslatok soha nem lesznek alrovat."
-
-#: src/Admin/SettingsPage.php:617
-msgid "Progress"
-msgstr "Haladás"
-
-#: src/Admin/SettingsPage.php:617
-msgid "%1$d of %2$d posts assigned."
-msgstr "%1$d/%2$d bejegyzés hozzárendelve."
-
-#: src/Admin/SettingsPage.php:629
-msgid "Groups, rights and default pages"
-msgstr "Csoportok, jogosultságok és alapértelmezett oldalak"
-
-#: src/Admin/SettingsPage.php:630
-msgid ""
-"Per section you can limit which groups (user roles) see its events, check "
-"them and publish its posts. A section without entry follows its parent "
-"section; without any entry everyone with access to the plugin sees the "
-"events, only administrators check, and publishing follows WordPress. "
-"Administrators may always do everything. Changes to the section list above "
-"apply here after saving."
-msgstr ""
-"Rovatonként korlátozhatja, mely csoportok (felhasználói szerepkörök) "
-"láthatják az eseményeit, ellenőrizhetik őket és tehetik közzé a "
-"bejegyzéseit. A bejegyzés nélküli rovat a szülőrovatát követi; ha egyáltalán"
-" nincs bejegyzés, a bővítményhez hozzáférő mindenki látja az eseményeket, "
-"csak az adminisztrátorok ellenőriznek, a közzététel pedig a WordPress "
-"szabályait követi. Az adminisztrátorok mindig mindent megtehetnek. A fenti "
-"rovatlista módosításai mentés után érvényesek itt."
-
-#: src/Admin/SettingsPage.php:635
-msgid "Default page"
-msgstr "Alapértelmezett oldal"
-
-#: src/Admin/SettingsPage.php:672
-msgid "Create page with the events of this section"
-msgstr "Oldal létrehozása e rovat eseményeivel"
-
-#: src/Admin/SettingsPage.php:676
-msgid ""
-"The default page replaces the category archive of the section where the "
-"plugin links to it."
-msgstr ""
-"Az alapértelmezett oldal helyettesíti a rovat kategóriaarchívumát ott, ahová"
-" a bővítmény hivatkozik."
-
-#: src/Admin/SourcesAdmin.php:509
-msgid "– automatic –"
-msgstr "– automatikus –"
-
-#: src/Admin/SourcesAdmin.php:513
-msgid "Fixed section"
-msgstr "Rögzített rovat"
-
-#: src/Admin/SourcesAdmin.php:515
-msgid ""
-"Posts from events in which this source reports go to this section. "
-"\"Automatic\" lets the feed categories, the address and the AI decide."
-msgstr ""
-"Azok a bejegyzések, amelyek olyan eseményekből származnak, amelyekről ez a "
-"forrás is beszámol, ebbe a rovatba kerülnek. Az „Automatikus” a hírforrás-"
-"kategóriákra, a címre és az MI-re bízza a döntést."
-
-#: src/Publish/Rights.php:37
-msgid "See events"
-msgstr "Események megtekintése"
-
-#: src/Publish/Rights.php:38
-msgid "Check events"
-msgstr "Események ellenőrzése"
-
-#: src/Publish/Rights.php:39
-msgid "Publish posts"
-msgstr "Bejegyzések közzététele"
-
-#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:457
-msgid "Import / export"
-msgstr "Import / export"
-
-#: src/Admin/SourcesAdmin.php:457 src/Admin/SourcesAdmin.php:805
-msgid "Import and export sources"
-msgstr "Források importálása és exportálása"
-
-#: src/Admin/SourcesAdmin.php:811
-msgid ""
-"Paste feed addresses or normal web pages (one per line) or upload an OPML "
-"file from a feed reader or a Factchecker export (OPML or JSON, with all "
-"settings). For web pages Factchecker finds the announced feed itself. Feeds "
-"that already exist are skipped unless you choose to overwrite them. There is"
-" no limit."
-msgstr ""
-"Illesszen be hírforrás-címeket vagy hagyományos weboldalakat (soronként "
-"egyet), vagy töltsön fel egy OPML-fájlt egy hírolvasóból vagy egy "
-"Factchecker-exportból (OPML vagy JSON, minden beállítással). Weboldalaknál a"
-" Factchecker maga megtalálja a meghirdetett hírforrást. A már létező "
-"hírforrásokat kihagyja, hacsak nem választja a felülírást. Nincs korlát."
-
-#: src/Admin/SourcesAdmin.php:817
-msgid ""
-"Overwrite existing sources with the settings from the file (only for "
-"Factchecker exports)"
-msgstr ""
-"A meglévő források felülírása a fájlban lévő beállításokkal (csak "
-"Factchecker-exportoknál)"
-
-#: src/Admin/SourcesAdmin.php:831 src/Admin/SourcesAdmin.php:910
-msgid "Export"
-msgstr "Exportálás"
-
-#: src/Admin/SourcesAdmin.php:831
-msgid ""
-"Downloads all sources with their settings, folders and classification, "
-"without keys, plugin options or fetch state. Import the file on another site"
-" to restore them unchanged."
-msgstr ""
-"Letölti az összes forrást beállításaikkal, mappáikkal és besorolásukkal, "
-"kulcsok, bővítménybeállítások és lekérési állapot nélkül. Importálja a fájlt"
-" egy másik webhelyen a változatlan visszaállításhoz."
-
-#: src/Admin/SourcesAdmin.php:835
-msgid "JSON (all settings)"
-msgstr "JSON (minden beállítás)"
-
-#: src/Admin/SourcesAdmin.php:835
-msgid ""
-"OPML with folders (usable in any feed reader, settings in an extra "
-"namespace)"
-msgstr ""
-"OPML mappákkal (bármely hírolvasóban használható, a beállítások külön "
-"névtérben)"
-
-#: src/Admin/SourcesAdmin.php:848
-msgid "Download export"
-msgstr "Export letöltése"
-
-#: src/Admin/SourcesAdmin.php:860
-msgid "Export sources"
-msgstr "Források exportálása"
-
-#: src/Admin/SourcesAdmin.php:905
-msgid "Addresses with credentials"
-msgstr "Hitelesítő adatot tartalmazó címek"
-
-#: src/Admin/SourcesAdmin.php:905
-msgid ""
-"Some feed addresses contain a user name, a password or an access token. In a"
-" shared file these would give others access to your accounts. Should they be"
-" exported anyway?"
-msgstr ""
-"Egyes hírforrás-címek felhasználónevet, jelszót vagy hozzáférési tokent "
-"tartalmaznak. Megosztott fájlban ezek hozzáférést adnának másoknak a "
-"fiókjaihoz. Mégis exportálja őket?"
-
-#: src/Admin/SourcesAdmin.php:906
-msgid "Export without credentials (recommended)"
-msgstr "Exportálás hitelesítő adatok nélkül (ajánlott)"
-
-#: src/Admin/SourcesAdmin.php:907
-msgid "Include credentials"
-msgstr "Hitelesítő adatok belefoglalása"
-
-#: src/Admin/SourcesAdmin.php:992
-msgid "%d existing sources updated."
-msgstr "%d meglévő forrás frissítve."
-
-#: src/Admin/SettingsPage.php:540
-msgid ""
-"Summary, claims, section names and labels of the posts are written in this "
-"language, whatever language the sources use. Quotes stay in their original "
-"language. Labels such as ratings are translated only for languages with a "
-"translation of this plugin (English, German, French and Hungarian); the AI "
-"text follows any language."
-msgstr ""
-"A bejegyzések összefoglalója, állításai, rovatnevei és címkéi ezen a nyelven"
-" készülnek, függetlenül a források nyelvétől. Az idézetek az eredeti nyelven"
-" maradnak. Az olyan címkéket, mint az értékelések, csak azokra a nyelvekre "
-"fordítja le, amelyekhez van a bővítménynek fordítása (angol, német, francia "
-"és magyar); az MI szövege bármely nyelvet követi."
-
-#: src/Admin/SettingsPage.php:713
-msgid "External services (optional)"
-msgstr "Külső szolgáltatások (opcionális)"
-
-#: src/Admin/SettingsPage.php:715
-msgid "Enter - to remove a saved key."
-msgstr "Írjon be - jelet egy mentett kulcs eltávolításához."
-
-#: src/Admin/SourcesAdmin.php:491
-msgid "Feed URL or address"
-msgstr "Hírforrás URL-je vagy címe"
-
-#: src/Admin/SourcesAdmin.php:996
-msgid "For a page without a feed use \"Source without a feed\" below."
-msgstr ""
-"Hírforrás nélküli oldalhoz használja lent a „Hírforrás nélküli forrás” "
-"részt."
-
-#: src/Admin/WebSourcesAdmin.php:44
-msgid "Feed (RSS or Atom)"
-msgstr "Hírforrás (RSS vagy Atom)"
-
-#: src/Admin/WebSourcesAdmin.php:45
-msgid "Sitemap or news sitemap"
-msgstr "Oldaltérkép vagy hír-oldaltérkép"
-
-#: src/Admin/WebSourcesAdmin.php:46
-msgid "Links from a web page (no feed)"
-msgstr "Hivatkozások egy weboldalról (hírforrás nélkül)"
-
-#: src/Admin/WebSourcesAdmin.php:47
-msgid "News search (Yep, needs a key)"
-msgstr "Hírkeresés (Yep, kulcs szükséges)"
-
-#: src/Admin/WebSourcesAdmin.php:58 src/Admin/WebSourcesAdmin.php:115
-msgid "Source type"
-msgstr "Forrás típusa"
-
-#: src/Admin/WebSourcesAdmin.php:62
-msgid ""
-"Without a feed the address is a sitemap or a front page. robots.txt is "
-"respected, the minimum interval is 60 minutes."
-msgstr ""
-"Hírforrás nélkül a cím egy oldaltérkép vagy egy főoldal. A robots.txt-t "
-"betartja, a minimális időköz 60 perc."
-
-#: src/Admin/WebSourcesAdmin.php:63 src/Admin/WebSourcesAdmin.php:120
-msgid "Selection rules"
-msgstr "Kiválasztási szabályok"
-
-#: src/Admin/WebSourcesAdmin.php:65 src/Admin/WebSourcesAdmin.php:121
-msgid "Search terms"
-msgstr "Keresőkifejezések"
-
-#: src/Admin/WebSourcesAdmin.php:65
-msgid "Only for the news search."
-msgstr "Csak a hírkereséshez."
-
-#: src/Admin/WebSourcesAdmin.php:68
-msgid "Preview: which articles would be fetched?"
-msgstr "Előnézet: mely cikkeket kérné le?"
-
-#: src/Admin/WebSourcesAdmin.php:76
-msgid ""
-"One rule per line: \"pattern: /news/\" (the address must contain it, * "
-"matches anything; for the news search these are allowed domains), \"exclude:"
-" /tag/\", \"selector: main a\" (tag, .class, #id, descendants) and "
-"\"min_title: 30\" (shortest headline in characters)."
-msgstr ""
-"Soronként egy szabály: „pattern: /news/” (a címnek tartalmaznia kell, a * "
-"bármit helyettesít; a hírkeresésnél ezek az engedélyezett domainek), "
-"„exclude: /tag/”, „selector: main a” (címke, .osztály, #id, leszármazottak) "
-"és „min_title: 30” (a legrövidebb címsor karakterben)."
-
-#: src/Admin/WebSourcesAdmin.php:109
-msgid "Source without a feed"
-msgstr "Hírforrás nélküli forrás"
-
-#: src/Admin/WebSourcesAdmin.php:110
-msgid ""
-"For sites without RSS: a sitemap, a news sitemap or the front page. You see "
-"which articles would be fetched before the source is saved. Pages built with"
-" JavaScript are not supported."
-msgstr ""
-"RSS nélküli oldalakhoz: oldaltérkép, hír-oldaltérkép vagy a főoldal. Mentés "
-"előtt látja, mely cikkeket kérné le. A JavaScripttel épített oldalak nem "
-"támogatottak."
-
-#: src/Admin/WebSourcesAdmin.php:122 src/Admin/WebSourcesAdmin.php:162
-msgid "Preview"
-msgstr "Előnézet"
-
-#: src/Admin/WebSourcesAdmin.php:170
-msgid "new"
-msgstr "új"
-
-#: src/Admin/WebSourcesAdmin.php:173
-msgid ""
-"The list shows candidates. Article pages are checked when fetching: only "
-"pages that announce themselves as articles are kept, and paywalls are never "
-"bypassed."
-msgstr ""
-"A lista jelölteket mutat. A cikkoldalakat lekéréskor ellenőrzi: csak az "
-"magát cikknek valló oldalakat tartja meg, a fizetőfalat soha nem kerüli meg."
-
-#: src/Admin/WebSourcesAdmin.php:182
-msgid "Create source"
-msgstr "Forrás létrehozása"
-
-#: src/Admin/WebSourcesAdmin.php:185
-msgid "Back"
-msgstr "Vissza"
-
-#: src/Admin/WebSourcesAdmin.php:273
-msgid ""
-"Optional paid services next to the built-in fetching. Off without your own "
-"key; every request counts against the daily limit. Yep receives search "
-"terms, Tavily receives addresses of pages. See \"External services\" in "
-"readme.txt."
-msgstr ""
-"Opcionális fizetős szolgáltatások a beépített lekérés mellett. Saját kulcs "
-"nélkül ki vannak kapcsolva; minden kérés számít a napi korlátba. A Yep a "
-"keresőkifejezéseket, a Tavily az oldalak címeit kapja. Lásd az „External "
-"services” részt a readme.txt-ben."
-
-#: src/Admin/WebSourcesAdmin.php:275
-msgid "News search"
-msgstr "Hírkeresés"
-
-#: src/Admin/WebSourcesAdmin.php:276
-msgid "Article text and link finding"
-msgstr "Cikkszöveg és hivatkozások keresése"
-
-#: src/Admin/WebSourcesAdmin.php:282
-msgid "At most this many requests per day"
-msgstr "Naponta legfeljebb ennyi kérés"
-
-#: src/Admin/WebSourcesAdmin.php:284
-msgid "Today: %d"
-msgstr "Ma: %d"
-
-#: src/Fetch/WebSource.php:143
-msgid "This address cannot be fetched (not public)."
-msgstr "Ez a cím nem kérhető le (nem nyilvános)."
-
-#: src/Fetch/WebSource.php:168
-msgid "The site asks for a crawl delay that is too long."
-msgstr "Az oldal túl hosszú várakozási időt kér a lekérések között."
-
-#: src/Fetch/WebSource.php:195
-msgid "The file is not a sitemap."
-msgstr "A fájl nem oldaltérkép."
-
-#: src/Fetch/WebSource.php:210
-msgid "No articles found in the sitemap."
-msgstr "Az oldaltérképen nem található cikk."
-
-#: src/Fetch/WebSource.php:253
-msgid ""
-"The page is built with JavaScript, which is not supported. Use a sitemap or "
-"a feed."
-msgstr ""
-"Az oldal JavaScripttel épül fel, ez nem támogatott. Használjon oldaltérképet"
-" vagy hírforrást."
-
-#: src/Fetch/WebSource.php:253
-msgid "No article links found. Adjust the rules."
-msgstr "Nem található cikkhivatkozás. Módosítsa a szabályokat."
-
-#: src/Fetch/WebSource.php:266
-msgid "Enter search terms."
-msgstr "Adjon meg keresőkifejezéseket."
-
-#: src/Fetch/WebSource.php:269
-msgid "Search is not available: no Yep key or the daily limit is reached."
-msgstr "A keresés nem érhető el: nincs Yep-kulcs, vagy a napi korlát elérve."
-
-#: src/Fetch/WebSource.php:281
-msgid "The search service did not answer."
-msgstr "A keresőszolgáltatás nem válaszolt."
-
-#: src/Fetch/WebSource.php:291
-msgid "The search found nothing."
-msgstr "A keresés nem talált semmit."
-
-#: src/Admin/SettingsPage.php:76
-msgid "Merge reports in different languages about the same event"
-msgstr ""
-"Ugyanarról az eseményről szóló, különböző nyelvű jelentések összevonása"
-
-#: src/Admin/SettingsPage.php:309
-msgid ""
-"Candidates are found by shared names and numbers; the AI decides, so this "
-"only works while the AI decides borderline cases. Each pair costs two AI "
-"calls."
-msgstr ""
-"A jelölteket a közös nevek és számok alapján találja meg, az MI dönt; ez "
-"csak addig működik, amíg az MI dönt a határesetekben. Minden pár két MI-"
-"hívásba kerül."
+#: src/Update/GitHubUpdater.php:162
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+#: src/Update/GitHubUpdater.php:171
+msgid "You are not allowed to update plugins."
+msgstr "Nincs jogosultságod a bővítmények frissítésére."
+
+#. translators: %s: version number.
+#: src/Update/GitHubUpdater.php:207
+#, php-format
+msgid "Factchecker: version %s is available. You can update it in the plugin list."
+msgstr "Factchecker: a(z) %s verzió elérhető. A bővítménylistában frissítheted."
+
+#. translators: %s: version number.
+#: src/Update/GitHubUpdater.php:210
+#, php-format
+msgid "Factchecker is up to date (version %s)."
+msgstr "A Factchecker naprakész (%s verzió)."
+
+#: src/Update/GitHubUpdater.php:212
+msgid "Please wait a moment before checking again."
+msgstr "Kérjük, várj egy pillanatot az újabb ellenőrzés előtt."
+
+#: src/Update/GitHubUpdater.php:215
+msgid "GitHub rate limit reached, please try again later."
+msgstr "A GitHub kérésszám-korlátja elérve, kérjük, próbáld újra később."
+
+#: src/Update/GitHubUpdater.php:216
+msgid "No matching release found."
+msgstr "Nem található megfelelő kiadás."
+
+#: src/Update/GitHubUpdater.php:218
+msgid "GitHub cannot be reached."
+msgstr "A GitHub nem érhető el."
