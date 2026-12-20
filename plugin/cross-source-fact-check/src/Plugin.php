@@ -25,6 +25,9 @@ final class Plugin {
 		AI\Registry::register();
 		Connections\Repository::register();
 		Fetch\Providers::register();
+		Mirror\Display::register();
+		Mirror\Queue::register();
+		Mirror\Receiver::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
 		Grouping\Grouper::register();
