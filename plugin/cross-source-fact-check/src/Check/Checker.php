@@ -58,7 +58,7 @@ final class Checker {
 		. 'that source, copied character by character in the source\'s original language and never translated, at most one sentence. '
 		. 'Invent nothing and add no outside knowledge. For sources marked "teaser only" or "metadata only" you may only support what is '
 		. 'literally there; what is missing is not contradicted but not_mentioned. The sources may be in different languages; compare their content regardless of language. '
-		. 'Also give the event a short, neutral headline of at most 120 characters (field "title"), naming first what happened (the event and its victims) and only then its consequences, and summarize it in at most two factual sentences. Assign it to exactly one of the given sections '
+		. 'Also give the event a short, neutral headline of at most 70 characters (field "title"), naming first what happened (the event and its victims) and only then its consequences, and summarize it in at most two factual sentences. Assign it to exactly one of the given sections '
 		. 'and name up to eight keywords (people, places, organisations) as they appear in the reports. '
 		. 'Use plain text in all fields, without Markdown. Answer only as JSON following the schema.';
 

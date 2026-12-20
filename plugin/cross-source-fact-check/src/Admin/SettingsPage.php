@@ -15,6 +15,7 @@ use Factchecker\Breaking\Detector;
 use Factchecker\Check\CheckStage;
 use Factchecker\Check\Independence;
 use Factchecker\Check\Length;
+use Factchecker\Display\Frontend;
 use Factchecker\Grouping\Grouper;
 use Factchecker\Publish\Categories;
 use Factchecker\Publish\Images;
@@ -80,6 +81,7 @@ final class SettingsPage {
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
 			Grouper::CROSS_OPTION          => array( true, __( 'Merge reports in different languages about the same event', 'cross-source-fact-check' ) ),
 			Sections::BACKFILL_OPTION      => array( true, __( 'Assign sub-sections to existing posts in the background', 'cross-source-fact-check' ) ),
+			Frontend::CARDS_OPTION         => array( true, __( 'Tidy event cards on the home page and in archives (titles on three lines, credit on one line)', 'cross-source-fact-check' ) ),
 			Independence::OPTION_DEBUG     => array( false, __( 'Show the similarity values of the reports in the events list (diagnostic, administrators only)', 'cross-source-fact-check' ) ),
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 		);

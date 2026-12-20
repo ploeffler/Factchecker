@@ -158,6 +158,23 @@ final class Images {
 	}
 
 	/**
+	 * Short credit for cards and lists.
+	 *
+	 * @param string $kind      source, ai or default.
+	 * @param string $publisher Publisher of a source image.
+	 */
+	public static function caption_short( string $kind, string $publisher ): string {
+		if ( 'ai' === $kind ) {
+			return __( 'AI illustration', 'cross-source-fact-check' );
+		}
+		if ( 'source' === $kind ) {
+			/* translators: %s: outlet */
+			return sprintf( __( 'Image: %s', 'cross-source-fact-check' ), $publisher );
+		}
+		return '';
+	}
+
+	/**
 	 * Prompt for the AI image: only the neutral scene the language model described
 	 * (never the headline, so names cannot pull the picture towards a person), the
 	 * place as a typical but unspecific setting, and positive instructions.
@@ -467,7 +484,7 @@ final class Images {
 		if ( '' === $html || '' === $kind ) {
 			return $html;
 		}
-		$caption = self::caption( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) );
+		$caption = is_singular() ? self::caption( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) ) : self::caption_short( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) );
 		return '' === $caption ? $html : $html . '<span class="fc-image-credit" style="display:block;font-size:.8em;opacity:.8">' . esc_html( $caption ) . '</span>';
 	}
 

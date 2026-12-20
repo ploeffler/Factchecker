@@ -14,7 +14,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Frontend {
 
-	public const STYLE = 'factchecker-frontend';
+	public const STYLE        = 'factchecker-frontend';
+	public const CARDS_STYLE  = 'factchecker-cards';
+	public const CARDS_OPTION = 'factchecker_card_styles';
 
 	/**
 	 * Hooks the style.
@@ -23,6 +25,7 @@ final class Frontend {
 		add_action( 'init', array( self::class, 'style' ), 5 );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'maybe_enqueue' ) );
 		add_filter( 'the_content', array( self::class, 'on_content' ), 5 );
+		add_filter( 'post_class', array( self::class, 'post_class' ), 10, 3 );
 	}
 
 	/**
@@ -46,6 +49,24 @@ final class Frontend {
 		if ( is_singular( 'post' ) && get_post_meta( (int) get_queried_object_id(), '_fc_event_id', true ) ) {
 			self::enqueue();
 		}
+		if ( ( is_home() || is_front_page() || is_archive() || is_search() ) && get_option( self::CARDS_OPTION, true ) ) {
+			wp_enqueue_style( self::CARDS_STYLE, plugins_url( 'assets/cards.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
+		}
+	}
+
+	/**
+	 * Marks the posts of events, so the card styles reach only them.
+	 *
+	 * @param string[] $classes Classes.
+	 * @param string[] $extra   Extra classes.
+	 * @param int      $post_id Post id.
+	 * @return string[]
+	 */
+	public static function post_class( $classes, $extra = array(), $post_id = 0 ) {
+		if ( is_array( $classes ) && $post_id && get_post_meta( (int) $post_id, '_fc_event_id', true ) ) {
+			$classes[] = 'fc-event-post';
+		}
+		return $classes;
 	}
 
 	/**
