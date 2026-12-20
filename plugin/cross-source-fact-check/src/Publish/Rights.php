@@ -99,7 +99,11 @@ final class Rights {
 			foreach ( array_keys( self::actions() ) as $action ) {
 				$entry[ $action ] = array_values( array_intersect( array_map( 'strval', (array) ( $row[ $action ] ?? array() ) ), $roles ) );
 			}
-			if ( $entry['page'] || $entry['view'] || $entry['check'] || $entry['publish'] ) {
+			$mode = (string) ( $row['mode'] ?? '' );
+			if ( in_array( $mode, array( 'auto', 'manual' ), true ) ) {
+				$entry['mode'] = $mode;
+			}
+			if ( $entry['page'] || $entry['view'] || $entry['check'] || $entry['publish'] || ! empty( $entry['mode'] ) ) {
 				$clean[ $path ] = $entry;
 			}
 		}
@@ -137,6 +141,29 @@ final class Rights {
 			array_pop( $parts );
 		}
 		return 'check' !== $action;
+	}
+
+	/**
+	 * Publishing mode of a section: "manual" (an editor approves) or "auto" (default).
+	 * The setting of the nearest section that has one applies, so sub-sections inherit.
+	 *
+	 * @param array<string,array<string,mixed>> $config Stored rights.
+	 * @param string                            $path   Section path.
+	 */
+	public static function mode( array $config, string $path ): string {
+		$by_key = array();
+		foreach ( $config as $key => $entry ) {
+			$by_key[ Sections::key( (string) $key ) ] = (array) $entry;
+		}
+		$parts = array_map( 'trim', explode( '>', $path ) );
+		while ( $parts ) {
+			$entry = $by_key[ Sections::key( implode( Categories::SEPARATOR, $parts ) ) ] ?? null;
+			if ( $entry && ! empty( $entry['mode'] ) ) {
+				return 'manual' === $entry['mode'] ? 'manual' : 'auto';
+			}
+			array_pop( $parts );
+		}
+		return 'auto';
 	}
 
 	/**
