@@ -692,6 +692,48 @@ final class OpenHands extends Base {
 		return false;
 	}
 
+	/**
+	 * Asks the agent which connectors (MCP servers) it has. The REST API offers no way to
+	 * read them, so the answer is the agent's own report, marked as not verified.
+	 * Uses the same waiting and monitoring as a check; the question itself calls no tool.
+	 *
+	 * @return array<string,mixed> Result for Checks and Connectors::lines().
+	 * @throws AiException When the agent does not answer.
+	 */
+	public function connectors(): array {
+		if ( '1' !== $this->setting( 'tools' ) ) {
+			return array(
+				'checked' => self::now(),
+				'mode'    => 'none',
+				'servers' => array(),
+			);
+		}
+		$answer = $this->ask(
+			'This is a set-up question of the Factchecker plugin, not a checking task.',
+			'List the connected MCP servers you can use in this conversation, with the names of their tools. Do not call any tool, create no files and look nothing up. Answer {"servers":[]} when there are none.',
+			array(
+				'type'       => 'object',
+				'properties' => array(
+					'servers' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'name'  => array( 'type' => 'string' ),
+								'tools' => array(
+									'type'  => 'array',
+									'items' => array( 'type' => 'string' ),
+								),
+							),
+						),
+					),
+				),
+			),
+			180
+		);
+		return Connectors::from_agent_report( $answer );
+	}
+
 	/** {@inheritDoc} */
 	public function test(): string {
 		Http::ok( 'GET', $this->base() . '/api/v1/users/me', $this->headers(), null, 15 );

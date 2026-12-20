@@ -12,6 +12,7 @@ use Factchecker\AI\AiException;
 use Factchecker\AI\Base;
 use Factchecker\AI\Anthropic;
 use Factchecker\AI\Checks;
+use Factchecker\AI\Connectors;
 use Factchecker\AI\OpenHands;
 use Factchecker\AI\Registry;
 use Factchecker\Connections\Connection;
@@ -42,7 +43,7 @@ final class ConnectionsPage {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
 		add_action( 'admin_init', array( self::class, 'redirect_old_slug' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights' ) as $action ) {
+		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights', 'check_connectors' ) as $action ) {
 			add_action( 'admin_post_factchecker_connection_' . $action, array( self::class, 'action_' . $action ) );
 		}
 		add_action( 'wp_ajax_factchecker_connection_status', array( self::class, 'ajax_status' ) );
@@ -493,6 +494,35 @@ final class ConnectionsPage {
 	}
 
 	/**
+	 * "Check connectors" for a provider tab: reads which services hang on it as MCP connectors.
+	 */
+	public static function action_check_connectors(): void {
+		self::guard( 'factchecker_connection_check_connectors' );
+		$c = Repository::get( self::posted_id() );
+		if ( ! $c ) {
+			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
+		}
+		try {
+			if ( Anthropic::id() === $c->driver ) {
+				$result = Connectors::inspect_tools( $c );
+			} elseif ( OpenHands::id() === $c->driver ) {
+				$result = ( new OpenHands( $c ) )->connectors();
+			} else {
+				$result = array(
+					'checked' => time(),
+					'mode'    => 'unsupported',
+					'servers' => array(),
+				);
+			}
+		} catch ( \Throwable $e ) {
+			self::back( false, $e->getMessage(), $c->id );
+			return;
+		}
+		Checks::put( $c->id, Connectors::KIND, $result );
+		self::back( true, __( 'Connectors checked.', 'cross-source-fact-check' ), $c->id );
+	}
+
+	/**
 	 * "Initialize" for OpenHands: sandbox plus anchor conversation.
 	 */
 	public static function action_openhands_init(): void {
@@ -655,6 +685,10 @@ final class ConnectionsPage {
 					<th scope="row">
 						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=' . rawurlencode( $c->id ) . '#fc-panel-' . $c->id ) ); ?>"><?php echo esc_html( $c->label ); ?></a>
 						<br><span class="description"><?php echo esc_html( ( $class ? $types[ $class::type() ] ?? $class::type() : $c->driver ) . ( $c->id === $active ? ' · ' . __( 'in use', 'cross-source-fact-check' ) : '' ) ); ?></span>
+						<?php $linked = Connectors::summary( Checks::get( $c->id, Connectors::KIND ) ); ?>
+						<?php if ( '' !== $linked ) : ?>
+							<br><span class="description"><?php echo esc_html( sprintf( /* translators: %s: names of services */ __( 'Linked: %s', 'cross-source-fact-check' ), $linked ) ); ?></span>
+						<?php endif; ?>
 					</th>
 					<td><span class="fc-state fc-state-<?php echo esc_attr( $row['state'] ); ?>" data-fc="state"><span aria-hidden="true"><?php echo esc_html( $row['symbol'] ); ?></span> <?php echo esc_html( $row['label'] ); ?></span></td>
 					<td data-fc="detail"><?php echo esc_html( $row['detail'] ); ?></td>
@@ -879,6 +913,9 @@ final class ConnectionsPage {
 			if ( Anthropic::id() === $c->driver ) {
 				self::render_rights( $c );
 			}
+			if ( in_array( $c->driver, array( Anthropic::id(), OpenHands::id() ), true ) ) {
+				self::render_connectors( $c );
+			}
 			?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
@@ -1015,6 +1052,39 @@ final class ConnectionsPage {
 			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
 			<?php wp_nonce_field( 'factchecker_connection_check_rights' ); ?>
 			<?php submit_button( __( 'Check key and rights', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * "Linked connectors (MCP)" of a provider tab, from the last stored check.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function render_connectors( Connection $c ): void {
+		$result = Checks::get( $c->id, Connectors::KIND );
+		?>
+		<h4><?php esc_html_e( 'Linked connectors (MCP)', 'cross-source-fact-check' ); ?></h4>
+		<?php if ( null === $result ) : ?>
+			<p class="description"><?php esc_html_e( 'Not checked yet. The check only lists tools; it makes no model call and costs nothing.', 'cross-source-fact-check' ); ?></p>
+		<?php else : ?>
+			<ul class="fc-rights">
+				<?php foreach ( Connectors::lines( $result ) as $line ) : ?>
+					<li class="fc-rights-<?php echo esc_attr( $line[0] ); ?>"><?php echo esc_html( ( 'ok' === $line[0] ? '✓ ' : ( 'bad' === $line[0] ? '✗ ' : ( 'warn' === $line[0] ? '⚠ ' : '' ) ) ) . $line[1] ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="description">
+				<?php
+				/* translators: %s: date and time */
+				echo esc_html( sprintf( __( 'Checked %s.', 'cross-source-fact-check' ), self::time( (int) ( $result['checked'] ?? 0 ) ) ) );
+				?>
+			</p>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+			<input type="hidden" name="action" value="factchecker_connection_check_connectors">
+			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+			<?php wp_nonce_field( 'factchecker_connection_check_connectors' ); ?>
+			<?php submit_button( __( 'Check connectors', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
 		</form>
 		<?php
 	}
