@@ -1,7 +1,7 @@
 <?php
 /**
- * Breaking-news banner in the frontend: block, shortcode and optionally
- * shown automatically at the top of every page.
+ * Breaking-news list in the frontend: block and shortcode. The automatic
+ * display below the header is the ticker (see Ticker).
  *
  * @package Factchecker
  */
@@ -27,7 +27,6 @@ final class Banner {
 	 */
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'init' ) );
-		add_action( 'wp_body_open', array( self::class, 'auto' ) );
 	}
 
 	/**
@@ -37,24 +36,21 @@ final class Banner {
 		add_shortcode( 'factchecker_breaking', array( self::class, 'render' ) );
 		wp_register_style( 'factchecker-banner', false, array(), FACTCHECKER_VERSION );
 		wp_add_inline_style( 'factchecker-banner', self::css() );
-		wp_register_script( 'factchecker-banner-block', plugins_url( 'assets/banner-block.js', FACTCHECKER_FILE ), array( 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-server-side-render' ), FACTCHECKER_VERSION, true );
+		wp_register_script( 'factchecker-banner-block', plugins_url( 'assets/banner-block.js', FACTCHECKER_FILE ), array( 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-server-side-render', 'wp-components', 'wp-block-editor' ), FACTCHECKER_VERSION, true );
 		wp_set_script_translations( 'factchecker-banner-block', 'cross-source-fact-check', FACTCHECKER_DIR . 'languages' );
 		register_block_type(
 			'factchecker/breaking',
 			array(
+				'attributes'      => array(
+					'style' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
 				'editor_script'   => 'factchecker-banner-block',
 				'render_callback' => array( self::class, 'render' ),
 			)
 		);
-	}
-
-	/**
-	 * Shows the banner at the top of each frontend page when enabled.
-	 */
-	public static function auto(): void {
-		if ( '1' === (string) get_option( self::AUTO_OPTION, '1' ) && ! is_admin() ) {
-			echo self::render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
-		}
 	}
 
 	/**
@@ -97,9 +93,14 @@ final class Banner {
 	}
 
 	/**
-	 * Banner markup, empty when there is no current breaking news.
+	 * Banner markup (list, or the ticker with style="ticker"), empty when there is no current breaking news.
+	 *
+	 * @param array|string $atts Shortcode or block attributes.
 	 */
-	public static function render(): string {
+	public static function render( $atts = array() ): string {
+		if ( 'ticker' === ( is_array( $atts ) ? (string) ( $atts['style'] ?? '' ) : '' ) ) {
+			return Ticker::render();
+		}
 		$posts = self::posts();
 		if ( ! $posts ) {
 			return '';
