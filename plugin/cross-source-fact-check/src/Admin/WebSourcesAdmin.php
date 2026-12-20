@@ -8,7 +8,6 @@
 
 namespace Factchecker\Admin;
 
-use Factchecker\Fetch\Providers;
 use Factchecker\Fetch\Url;
 use Factchecker\Fetch\WebSource;
 use Factchecker\Sources\Discovery;
@@ -267,21 +266,10 @@ final class WebSourcesAdmin {
 	}
 
 	/**
-	 * Settings fields for the optional services.
+	 * Hint for the optional services, which are connections now.
 	 */
 	public static function render_providers(): void {
-		echo '<p class="description">' . esc_html__( 'Optional paid services next to the built-in fetching. Off without your own key; every request counts against the daily limit. Yep receives search terms, Tavily receives addresses of pages. See "External services" in readme.txt.', 'cross-source-fact-check' ) . '</p>';
-		$labels = array(
-			'yep'    => array( 'Yep', __( 'News search', 'cross-source-fact-check' ) ),
-			'tavily' => array( 'Tavily', __( 'Article text and link finding', 'cross-source-fact-check' ) ),
-		);
-		foreach ( Providers::services() as $service => $spec ) {
-			$stored = (string) get_option( $spec['key'], '' );
-			echo '<p><label for="fc_' . esc_attr( $service ) . '_key"><strong>' . esc_html( $labels[ $service ][0] . ' – ' . $labels[ $service ][1] ) . '</strong></label><br>';
-			echo '<input type="password" autocomplete="new-password" class="regular-text" id="fc_' . esc_attr( $service ) . '_key" name="' . esc_attr( $spec['key'] ) . '" value="" placeholder="' . esc_attr( '' === $stored ? '' : __( 'saved – leave empty to keep it', 'cross-source-fact-check' ) ) . '"> ';
-			echo '<label>' . esc_html__( 'At most this many requests per day', 'cross-source-fact-check' ) . ' <input type="number" min="0" max="10000" name="' . esc_attr( $spec['limit'] ) . '" value="' . esc_attr( (string) (int) get_option( $spec['limit'], $spec['default'] ) ) . '" class="small-text"></label>';
-			/* translators: %d: requests today */
-			echo ' <span class="description">' . esc_html( sprintf( __( 'Today: %d', 'cross-source-fact-check' ), Providers::used( $service ) ) ) . '</span></p>';
-		}
+		$url = admin_url( 'admin.php?page=factchecker-connections' );
+		echo '<p class="description">' . esc_html__( 'Optional paid services next to the built-in fetching (Yep, Tavily, Apify) are set up under Connections. They are off without your own key, and without a limit nothing runs.', 'cross-source-fact-check' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Open Connections', 'cross-source-fact-check' ) . '</a></p>';
 	}
 }

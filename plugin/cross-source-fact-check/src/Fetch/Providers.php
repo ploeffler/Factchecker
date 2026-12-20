@@ -1,168 +1,134 @@
 <?php
 /**
  * Optional paid services next to the plugin's own fetching: Yep for the news
- * search, Tavily for text extraction and link finding. Both are off without
- * the user's own API key and have a daily limit; the plugin works without them.
+ * search, Tavily and Apify for article text, Tavily also for link finding.
+ * They are connections (see Connections): off without the user's own key,
+ * and without a limit nothing runs. The plugin works without them.
  *
  * @package Factchecker
  */
 
 namespace Factchecker\Fetch;
 
+use Factchecker\Connections\Connection;
+use Factchecker\Connections\Gate;
+use Factchecker\Connections\Repository;
+use Factchecker\Fetch\Drivers\Apify;
+use Factchecker\Fetch\Drivers\Tavily;
+use Factchecker\Fetch\Drivers\Yep;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Requests, daily limits and response parsing of the optional services.
+ * Picks the connections of a purpose in order and calls them through the gate.
  */
 final class Providers {
 
-	public const USAGE_OPTION = 'factchecker_provider_usage';
-	public const YEP_URL      = 'https://platform.yep.com/api/search';
-	public const TAVILY_URL   = 'https://api.tavily.com/';
-
 	/**
-	 * Option names and defaults: key option => [limit option, default limit].
-	 *
-	 * @return array<string,array{key:string,limit:string,default:int}>
+	 * Registers the drivers.
 	 */
-	public static function services(): array {
-		return array(
-			'yep'    => array(
-				'key'     => 'factchecker_yep_key',
-				'limit'   => 'factchecker_yep_per_day',
-				'default' => 50,
-			),
-			'tavily' => array(
-				'key'     => 'factchecker_tavily_key',
-				'limit'   => 'factchecker_tavily_per_day',
-				'default' => 50,
-			),
-		);
+	public static function register(): void {
+		Yep::register();
+		Tavily::register();
+		Apify::register();
 	}
 
 	/**
-	 * Whether a service has a key and has requests left today.
+	 * Connections of a purpose that may run now (active, key, limit not reached), in order.
 	 *
-	 * @param string $service yep or tavily.
+	 * @param string $purpose search or fetch.
+	 * @return Connection[]
 	 */
-	public static function available( string $service ): bool {
-		$spec = self::services()[ $service ] ?? null;
-		if ( ! $spec || '' === (string) get_option( $spec['key'], '' ) ) {
-			return false;
-		}
-		$limit = (int) get_option( $spec['limit'], $spec['default'] );
-		return self::used( $service ) < $limit;
+	public static function usable( string $purpose ): array {
+		return array_values( array_filter( Repository::for_purpose( $purpose ), static fn( Connection $c ): bool => null === Gate::check( $c, 0.0 ) ) );
 	}
 
 	/**
-	 * Requests made today.
+	 * Whether any connection of the purpose may run now.
 	 *
-	 * @param string $service yep or tavily.
+	 * @param string $purpose search or fetch.
 	 */
-	public static function used( string $service ): int {
-		$usage = (array) get_option( self::USAGE_OPTION, array() );
-		return ( $usage['day'] ?? '' ) === gmdate( 'Y-m-d' ) ? (int) ( $usage[ $service ] ?? 0 ) : 0;
+	public static function available( string $purpose ): bool {
+		return (bool) self::usable( $purpose );
 	}
 
 	/**
-	 * Counts one request.
+	 * Runs a call through the gate; null on a closed gate or any failure.
 	 *
-	 * @param string $service yep or tavily.
+	 * @param Connection    $c        Connection.
+	 * @param callable      $callback Receives the connection.
+	 * @param float|null    $estimate Expected cost in USD.
+	 * @param callable|null $actual   Real cost from the result.
+	 * @return mixed
 	 */
-	private static function count( string $service ): void {
-		$usage = (array) get_option( self::USAGE_OPTION, array() );
-		$today = gmdate( 'Y-m-d' );
-		if ( ( $usage['day'] ?? '' ) !== $today ) {
-			$usage = array( 'day' => $today );
-		}
-		$usage[ $service ] = (int) ( $usage[ $service ] ?? 0 ) + 1;
-		update_option( self::USAGE_OPTION, $usage, false );
-	}
-
-	/**
-	 * Posts JSON to a service with the user's key.
-	 *
-	 * @param string              $service yep or tavily.
-	 * @param string              $url     Endpoint.
-	 * @param array<string,mixed> $body    Request.
-	 * @return array<string,mixed>|null Decoded answer, null on any failure.
-	 */
-	private static function post( string $service, string $url, array $body ): ?array {
-		if ( ! self::available( $service ) ) {
+	private static function run( Connection $c, callable $callback, ?float $estimate, ?callable $actual = null ) {
+		try {
+			return Gate::call( $c, $callback, $estimate, $actual );
+		} catch ( \Throwable $e ) {
 			return null;
 		}
-		self::count( $service );
-		$response = wp_safe_remote_post(
-			$url,
-			array(
-				'timeout' => 25,
-				'headers' => array(
-					'Authorization' => 'Bearer ' . (string) get_option( self::services()[ $service ]['key'], '' ),
-					'Content-Type'  => 'application/json',
-					'Accept'        => 'application/json',
-				),
-				'body'    => (string) wp_json_encode( $body ),
-			)
-		);
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return null;
-		}
-		$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-		return is_array( $data ) ? $data : null;
 	}
 
 	/**
-	 * News search at Yep.
+	 * News search with the first connection that answers.
 	 *
 	 * @param string              $query   Search terms.
 	 * @param array<string,mixed> $options language, country, include_domains, since (timestamp).
 	 * @return array<int,array{url:string,title:string,text:string,published:int}>|null Null when unavailable or failed.
 	 */
-	public static function yep_search( string $query, array $options = array() ): ?array {
-		$body = array(
-			'query'                => $query,
-			'start_published_date' => gmdate( 'Y-m-d', (int) ( $options['since'] ?? time() - 3 * DAY_IN_SECONDS ) ),
-		);
-		foreach ( array( 'language', 'country' ) as $key ) {
-			if ( ! empty( $options[ $key ] ) ) {
-				$body[ $key ] = (string) $options[ $key ];
+	public static function search( string $query, array $options = array() ): ?array {
+		foreach ( self::usable( 'search' ) as $c ) {
+			if ( Yep::id() !== $c->driver ) {
+				continue;
+			}
+			$data = self::run( $c, static fn( Connection $x ): array => Yep::search( $x, $query, $options ), 0.001, array( Yep::class, 'cost' ) );
+			if ( is_array( $data ) ) {
+				return self::parse_search( $data );
 			}
 		}
-		if ( ! empty( $options['include_domains'] ) ) {
-			$body['include_domains'] = array_values( (array) $options['include_domains'] );
-		}
-		$data = self::post( 'yep', self::YEP_URL, $body );
-		return null === $data ? null : self::parse_search( $data );
+		return null;
 	}
 
 	/**
-	 * Article text for an address from Tavily.
+	 * Article text of an address; tries the connections in their order.
 	 *
-	 * @param string $url Address.
+	 * @param string $url Address (robots.txt must have been checked).
 	 * @return string|null Text, null when unavailable or empty.
 	 */
-	public static function tavily_extract( string $url ): ?string {
-		$data = self::post( 'tavily', self::TAVILY_URL . 'extract', array( 'urls' => array( $url ) ) );
-		return null === $data ? null : self::parse_extract( $data );
+	public static function extract( string $url ): ?string {
+		foreach ( self::usable( 'fetch' ) as $c ) {
+			if ( Tavily::id() === $c->driver ) {
+				$text = self::run( $c, static fn( Connection $x ): ?string => Tavily::extract( $x, $url ), Tavily::PRICE );
+			} elseif ( Apify::id() === $c->driver ) {
+				$text = self::run( $c, static fn( Connection $x ): ?string => Apify::extract( $x, $url ), Apify::cap( $c ) );
+			} else {
+				continue;
+			}
+			if ( is_string( $text ) && '' !== $text ) {
+				return $text;
+			}
+		}
+		return null;
 	}
 
 	/**
-	 * Article addresses of a site from Tavily.
+	 * Article addresses of a site from the first connection that can map.
 	 *
 	 * @param string $url   Front page.
 	 * @param int    $limit Most addresses.
 	 * @return string[]|null
 	 */
-	public static function tavily_map( string $url, int $limit = 40 ): ?array {
-		$data = self::post(
-			'tavily',
-			self::TAVILY_URL . 'map',
-			array(
-				'url'   => $url,
-				'limit' => $limit,
-			)
-		);
-		return null === $data ? null : self::parse_map( $data );
+	public static function map( string $url, int $limit = 40 ): ?array {
+		foreach ( self::usable( 'fetch' ) as $c ) {
+			if ( Tavily::id() !== $c->driver ) {
+				continue;
+			}
+			$urls = self::run( $c, static fn( Connection $x ): array => Tavily::map( $x, $url, $limit ), Tavily::PRICE );
+			if ( is_array( $urls ) ) {
+				return $urls;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -197,33 +163,6 @@ final class Providers {
 				'text'      => mb_substr( trim( wp_strip_all_tags( (string) ( $row['description'] ?? $row['snippet'] ?? $row['summary'] ?? $row['content'] ?? '' ) ) ), 0, 1000 ),
 				'published' => is_numeric( $date ) ? (int) $date : (int) strtotime( (string) $date ),
 			);
-		}
-		return array_values( $out );
-	}
-
-	/**
-	 * Text of a Tavily extract answer.
-	 *
-	 * @param array<string,mixed> $data Decoded answer.
-	 */
-	public static function parse_extract( array $data ): ?string {
-		$text = trim( (string) ( $data['results'][0]['raw_content'] ?? '' ) );
-		return '' === $text ? null : mb_substr( $text, 0, 24000 );
-	}
-
-	/**
-	 * Addresses of a Tavily map answer.
-	 *
-	 * @param array<string,mixed> $data Decoded answer.
-	 * @return string[]
-	 */
-	public static function parse_map( array $data ): array {
-		$out = array();
-		foreach ( (array) ( $data['results'] ?? array() ) as $row ) {
-			$url = is_array( $row ) ? (string) ( $row['url'] ?? '' ) : (string) $row;
-			if ( preg_match( '#^https?://#i', $url ) ) {
-				$out[ $url ] = $url;
-			}
 		}
 		return array_values( $out );
 	}

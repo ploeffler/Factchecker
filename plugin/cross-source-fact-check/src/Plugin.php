@@ -24,6 +24,7 @@ final class Plugin {
 		Data\Schema::maybe_install();
 		AI\Registry::register();
 		Connections\Repository::register();
+		Fetch\Providers::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
 		Grouping\Grouper::register();
