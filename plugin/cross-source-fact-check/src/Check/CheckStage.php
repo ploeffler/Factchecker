@@ -273,6 +273,7 @@ final class CheckStage {
 					'ressort'       => $section[0] ?? '',
 					'section_path'  => $section,
 					'tags'          => $result['tags'] ?? array(),
+					'focus'         => $result['focus'] ?? array(),
 					'place'         => $result['place'] ?? '',
 					'image_scene'   => $result['image_scene'] ?? '',
 					'image_ok'      => ! empty( $result['image_ok'] ),

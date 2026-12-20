@@ -315,6 +315,7 @@ final class Publisher {
 			'ressort'       => (string) ( $details['ressort'] ?? '' ),
 			'section_path'  => array_values( array_filter( array_map( 'strval', (array) ( $details['section_path'] ?? array( $details['ressort'] ?? '' ) ) ), static fn( string $n ): bool => '' !== $n ) ),
 			'tags'          => (array) ( $details['tags'] ?? array() ),
+			'focus'         => (array) ( $details['focus'] ?? array() ),
 		);
 		if ( $previous ) {
 			$data['previous'] = array(
@@ -462,6 +463,7 @@ final class Publisher {
 		update_post_meta( $post_id, '_fc_event_id', $event_id );
 		\Factchecker\Display\Limits::tag_post( $post_id, $event_id );
 		\Factchecker\Focus\Focus::assign( $post_id );
+		\Factchecker\Focus\Suggest::handle( $post_id, (array) $data['focus'] );
 		// Recalculated at the first view (a calculation here would slow every publishing run).
 		delete_post_meta( $post_id, '_fc_related' );
 		update_post_meta( $post_id, '_fc_basis', $data['basis'] );

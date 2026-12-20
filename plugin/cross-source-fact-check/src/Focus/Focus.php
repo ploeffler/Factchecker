@@ -76,6 +76,7 @@ final class Focus {
 			'fc_to'        => 'string',
 			'fc_status'    => 'string',
 			'fc_rules'     => 'string',
+			'fc_auto'      => 'string',
 		) as $key => $type ) {
 			register_term_meta(
 				self::TAXONOMY,
@@ -106,6 +107,7 @@ final class Focus {
 			'fc_to'        => __( 'To', 'cross-source-fact-check' ),
 			'fc_status'    => __( 'Status', 'cross-source-fact-check' ),
 			'fc_rules'     => __( 'Keyword rules', 'cross-source-fact-check' ),
+			'fc_auto'      => __( 'AI assignment', 'cross-source-fact-check' ),
 		);
 	}
 
@@ -124,6 +126,8 @@ final class Focus {
 				return '<select name="fc_status"><option value="running"' . selected( $value, 'running', false ) . '>' . esc_html__( 'running', 'cross-source-fact-check' ) . '</option><option value="closed"' . selected( $value, 'closed', false ) . '>' . esc_html__( 'closed', 'cross-source-fact-check' ) . '</option></select>';
 			case 'fc_rules':
 				return '<textarea name="fc_rules" rows="5" class="large-text">' . esc_textarea( $value ) . '</textarea><p class="description">' . esc_html__( 'One keyword per line. Posts with one of these keywords (or an alias from the keyword aliases) join this focus topic when they are published, within the period. Existing posts: see the tab Focus topics in the settings.', 'cross-source-fact-check' ) . '</p>';
+			case 'fc_auto':
+				return '<label><input type="checkbox" name="fc_auto" value="1"' . checked( '1', $value, false ) . '> ' . esc_html__( 'assign automatically', 'cross-source-fact-check' ) . '</label><p class="description">' . esc_html__( 'The AI suggests posts for a running focus topic while it checks them (no extra AI call). By default suggestions wait for your confirmation in the settings tab Focus topics; with this option they are assigned at once.', 'cross-source-fact-check' ) . '</p>';
 			default:
 				return '<input type="url" class="large-text" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
 		}
@@ -168,6 +172,7 @@ final class Focus {
 		}
 		update_term_meta( $term_id, 'fc_status', 'closed' === $text( 'fc_status' ) ? 'closed' : 'running' );
 		update_term_meta( $term_id, 'fc_rules', sanitize_textarea_field( $text( 'fc_rules' ) ) );
+		update_term_meta( $term_id, 'fc_auto', '1' === $text( 'fc_auto' ) ? '1' : '0' );
 		// phpcs:enable
 		delete_transient( 'fc_focus_stats_' . $term_id );
 	}
