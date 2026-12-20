@@ -873,7 +873,7 @@ final class SourcesAdmin {
 	public static function export_link( string $which ): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( 'top' === $which && $screen && SourcePostType::NAME === $screen->post_type && current_user_can( 'manage_options' ) ) {
-			echo '<div class="alignleft actions"><a class="button" href="' . esc_url( admin_url( 'admin.php?page=' . self::IMPORT_SLUG . '#export' ) ) . '">' . esc_html__( 'Export sources', 'cross-source-fact-check' ) . '</a></div>';
+			echo '<div class="alignleft actions"><a class="button" href="' . esc_url( admin_url( 'admin.php?page=' . self::IMPORT_SLUG . '#export' ) ) . '">' . esc_html__( 'Export sources', 'cross-source-fact-check' ) . '</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=' . self::IMPORT_SLUG ) ) . '">' . esc_html__( 'Import sources', 'cross-source-fact-check' ) . '</a></div>';
 		}
 	}
 
