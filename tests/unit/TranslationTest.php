@@ -52,6 +52,8 @@ final class TranslationTest extends TestCase {
 			'hu_HU' => array( 'hu_HU', 2 ),
 			'pl_PL' => array( 'pl_PL', 3 ),
 			'sk_SK' => array( 'sk_SK', 3 ),
+			'cs_CZ' => array( 'cs_CZ', 3 ),
+			'hr'    => array( 'hr', 3 ),
 		);
 	}
 
@@ -81,7 +83,7 @@ final class TranslationTest extends TestCase {
 	}
 
 	public function test_machine_translations_carry_a_notice(): void {
-		foreach ( array( 'fr_FR', 'hu_HU' ) as $locale ) {
+		foreach ( array( 'fr_FR', 'hu_HU', 'pl_PL', 'sk_SK', 'cs_CZ', 'hr' ) as $locale ) {
 			$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
 			$this->assertStringContainsString( 'Machine translation', $header );
 		}
