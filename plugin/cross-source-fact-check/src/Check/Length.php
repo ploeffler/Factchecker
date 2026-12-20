@@ -155,15 +155,15 @@ final class Length {
 	 * @param int    $sources Number of sources in the prompt.
 	 */
 	public static function clean_body( string $text, int $sources ): string {
-		$text = str_replace( array( "\r\n", "\r" ), "\n", wp_strip_all_tags( $text ) );
-		$text = (string) preg_replace_callback(
+		$text  = str_replace( array( "\r\n", "\r" ), "\n", wp_strip_all_tags( $text ) );
+		$text  = (string) preg_replace_callback(
 			'/\s*\[Q(\d+)\]/u',
 			static fn( array $m ): string => ( (int) $m[1] >= 1 && (int) $m[1] <= $sources ) ? ' [Q' . (int) $m[1] . ']' : '',
 			$text
 		);
-		$text = (string) preg_replace( '/^#{1,6}[ \t]+/mu', '## ', $text );
-		$text = (string) preg_replace( '/^[ \t]*[-*+•][ \t]+/mu', '', $text );
-		$text = (string) preg_replace( '/^[ \t]*\d+[.)][ \t]+/mu', '', $text );
+		$text  = (string) preg_replace( '/^#{1,6}[ \t]+/mu', '## ', $text );
+		$text  = (string) preg_replace( '/^[ \t]*[-*+•][ \t]+/mu', '', $text );
+		$text  = (string) preg_replace( '/^[ \t]*\d+[.)][ \t]+/mu', '', $text );
 		$lines = array();
 		foreach ( explode( "\n", $text ) as $line ) {
 			$lines[] = str_starts_with( $line, '## ' ) ? '## ' . self::plain( substr( $line, 3 ) ) : self::plain( $line );
