@@ -36,6 +36,7 @@ final class Plugin {
 		Check\CheckStage::register();
 		Breaking\BreakingStage::register();
 		Breaking\Banner::register();
+		Breaking\Ticker::register();
 		Publish\Publisher::register();
 		Publish\Backfill::register();
 		Publish\Repair::register();

@@ -852,9 +852,9 @@ final class SettingsPage {
 		self::row_start( __( 'Region', 'cross-source-fact-check' ), 'fc_breaking_region' );
 		echo '<textarea id="fc_breaking_region" name="' . esc_attr( $name ) . '[region]" rows="8" cols="30">' . esc_textarea( $s['region'] ) . '</textarea>';
 		self::row_end( __( 'Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off.', 'cross-source-fact-check' ) );
-		self::row_start( __( 'Banner', 'cross-source-fact-check' ) );
-		echo '<input type="hidden" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="1"' . checked( (string) get_option( Banner::AUTO_OPTION, '1' ), '1', false ) . '> ' . esc_html__( 'show at the top of every page', 'cross-source-fact-check' ) . '</label>';
-		self::row_end( __( 'Otherwise anywhere with the block "Breaking news" or the shortcode [factchecker_breaking].', 'cross-source-fact-check' ) );
+		self::row_start( __( 'Ticker', 'cross-source-fact-check' ) );
+		echo '<input type="hidden" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="1"' . checked( (string) get_option( Banner::AUTO_OPTION, '1' ), '1', false ) . '> ' . esc_html__( 'show as a scrolling line below the header of every page', 'cross-source-fact-check' ) . '</label>';
+		self::row_end( __( 'Otherwise anywhere with the block "Breaking news" or the shortcode [factchecker_breaking]; add style="ticker" to show the scrolling line there.', 'cross-source-fact-check' ) );
 		self::part_end( false );
 		self::part_start( true );
 		foreach ( self::breaking_numbers() as $key => $label ) {
