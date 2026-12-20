@@ -89,6 +89,7 @@ final class SourcePostType {
 			'fc_reliability_note' => array( 'string', '' ),
 			'fc_last_fetch'       => array( 'integer', 0 ),
 			'fc_last_error'       => array( 'string', '' ),
+			'fc_fail_count'       => array( 'integer', 0 ),
 			'fc_last_count'       => array( 'integer', 0 ),
 			'fc_last_new'         => array( 'integer', 0 ),
 		);
