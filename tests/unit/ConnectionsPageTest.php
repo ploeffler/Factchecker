@@ -1,0 +1,171 @@
+<?php
+
+namespace Factchecker\Tests;
+
+use Factchecker\Admin\ConnectionsPage;
+use Factchecker\AI\Registry;
+use Factchecker\Connections\Connection;
+use Factchecker\Connections\Quota;
+use Factchecker\Connections\Repository;
+use Factchecker\Connections\Status;
+use Factchecker\Connections\StatusStore;
+use Factchecker\Connections\Usage;
+use PHPUnit\Framework\TestCase;
+
+require_once __DIR__ . '/Support/AdminWpStubs.php';
+
+final class ConnectionsPageTest extends TestCase {
+
+	private const KEY = 'sk-ant-supersecret-0123456789';
+
+	protected function setUp(): void {
+		factchecker_test_reset();
+		if ( isset( $GLOBALS['fc_wp'] ) ) {
+			$GLOBALS['fc_wp']['can'] = true;
+		}
+		Registry::register();
+	}
+
+	private function claude( array $over = array() ): Connection {
+		return Connection::from_array( array_merge( array( 'id' => 'anthropic-1', 'driver' => 'anthropic', 'label' => 'Claude', 'purposes' => array( 'check' ), 'settings' => array( 'api_key' => self::KEY, 'model' => 'claude-opus-5-5' ), 'limit_calls' => 10 ), $over ) );
+	}
+
+	public function test_quota_views(): void {
+		$v = ConnectionsPage::quota_view( new Quota( Quota::UNLIMITED ) );
+		$this->assertSame( array( 'unlimited', 'unlimited', null ), array( $v['kind'], $v['text'], $v['percent'] ) );
+		$this->assertSame( 'free', ConnectionsPage::quota_view( new Quota( Quota::FREE ) )['text'] );
+
+		$own = ConnectionsPage::quota_view( new Quota( Quota::UNKNOWN, 12.0, null, 'calls', 'own' ) );
+		$this->assertStringContainsString( 'not queryable', $own['text'] );
+		$this->assertStringContainsString( '12', $own['text'] );
+
+		$calls = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 12.0, 50.0, 'calls', 'own' ) );
+		$this->assertSame( 24.0, $calls['percent'] );
+		$this->assertStringContainsString( '12 of 50', $calls['text'] );
+
+		$c   = $this->claude( array( 'limit_calls' => null, 'limit_amount' => array( 'amount' => 5.0, 'currency' => 'EUR', 'rate' => 0.92, 'date' => '2026-12-20' ) ) );
+		$usd = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 3.0, $c->limit_usd(), 'usd', 'own' ), $c );
+		$this->assertStringContainsString( '55 %', $usd['text'] );
+		$this->assertStringContainsString( "5,00\u{a0}€", $usd['text'] );
+		$this->assertSame( 'full', ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 7.0, 5.0, 'usd' ) )['kind'] );
+		$this->assertSame( 100.0, ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 7.0, 5.0, 'usd' ) )['percent'], 'bar is capped' );
+	}
+
+	public function test_standing_prefers_provider_figure_then_own_counter(): void {
+		$c = $this->claude();
+		Usage::record( $c );
+		$this->assertStringContainsString( '1 of 10', ConnectionsPage::standing( $c, null )['text'] );
+
+		$provider = new Status( Status::OK, true, true, null, null, new Quota( Quota::PERCENT, 63.0, 100.0, 'credits', 'provider' ) );
+		$this->assertStringContainsString( '63 %', ConnectionsPage::standing( $c, $provider )['text'] );
+
+		$tavily_free = new Status( Status::OK, true, true, null, null, new Quota( Quota::FREE, null, null, 'credits', 'provider' ) );
+		$this->assertSame( 'free', ConnectionsPage::standing( $c, $tavily_free )['text'] );
+
+		$ollama = new Connection( 'ollama-1', 'ollama', 'O', true );
+		$this->assertSame( 'unlimited', ConnectionsPage::standing( $ollama, null )['text'] );
+		$this->assertSame( 'missing', ConnectionsPage::standing( $this->claude( array( 'limit_calls' => null ) ), null )['kind'] );
+	}
+
+	public function test_row_data(): void {
+		$off = ConnectionsPage::row_data( $this->claude( array( 'enabled' => false ) ), null );
+		$this->assertSame( 'off', $off['state'] );
+
+		$none = ConnectionsPage::row_data( $this->claude( array( 'limit_calls' => null ) ), null );
+		$this->assertStringContainsString( 'Limit missing', $none['blocked'] );
+		$this->assertSame( 'unchecked', $none['state'] );
+
+		$err = new Status( Status::ERROR, true, false, 'Acme', 'm', null, 'Key rejected (401).', 1800000000, 120, 1800000000 );
+		$row = ConnectionsPage::row_data( $this->claude( array( 'limit_adopted' => true ) ), $err );
+		$this->assertSame( '✕', $row['symbol'] );
+		$this->assertSame( 'Acme · m · 120 ms', $row['detail'] );
+		$this->assertStringContainsString( 'Key rejected (401).', $row['error'] );
+		$this->assertStringContainsString( 'taken over', $row['adopted'] );
+	}
+
+	public function test_apply_post_keeps_and_replaces_keys_and_confirms_the_adopted_limit(): void {
+		$c = $this->claude( array( 'limit_adopted' => true ) );
+
+		$kept = ConnectionsPage::apply_post( $c, array( 'label' => 'Neu', 'enabled' => '1', 'f' => array( 'api_key' => '', 'model' => 'claude-sonnet-5-5', 'effort' => '', 'workspace_id' => '' ), 'limit_calls' => '25' ) );
+		$this->assertSame( self::KEY, $kept->get( 'api_key' ) );
+		$this->assertSame( 'claude-sonnet-5-5', $kept->get( 'model' ) );
+		$this->assertSame( 'Neu', $kept->label );
+		$this->assertSame( 25, $kept->limit_calls );
+		$this->assertFalse( $kept->limit_adopted );
+		$this->assertTrue( $kept->enabled );
+
+		$new = ConnectionsPage::apply_post( $kept, array( 'enabled' => '1', 'f' => array( 'api_key' => ' sk-ant-new-key ' ) ) );
+		$this->assertSame( 'sk-ant-new-key', $new->get( 'api_key' ) );
+
+		$cleared = ConnectionsPage::apply_post( $kept, array( 'f' => array( 'api_key' => '' ), 'clear' => array( 'api_key' => '1' ) ) );
+		$this->assertSame( '', $cleared->get( 'api_key' ) );
+		$this->assertFalse( $cleared->enabled, 'unchecked box switches it off' );
+		$this->assertNull( $cleared->limit_calls );
+	}
+
+	public function test_apply_post_amount_limit_keeps_its_rate_when_unchanged(): void {
+		$base = $this->claude( array( 'limit_calls' => null ) );
+		$one  = ConnectionsPage::apply_post( $base, array( 'limit_amount' => '5,50', 'limit_currency' => 'EUR' ) );
+		$this->assertSame( 5.5, $one->limit_amount['amount'] );
+		$this->assertSame( 'EUR', $one->limit_amount['currency'] );
+		$this->assertGreaterThan( 0, $one->limit_usd() );
+
+		$old = $one->with( array( 'limit_amount' => array( 'amount' => 5.5, 'currency' => 'EUR', 'rate' => 0.5, 'date' => '2026-01-01' ) ) );
+		$same = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '5.5', 'limit_currency' => 'EUR' ) );
+		$this->assertSame( 0.5, $same->limit_amount['rate'], 'saving other fields does not change the rate' );
+		$other = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '6', 'limit_currency' => 'EUR' ) );
+		$this->assertNotSame( 0.5, $other->limit_amount['rate'] );
+		$none = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '' ) );
+		$this->assertNull( $none->limit_amount );
+		$bad = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '3', 'limit_currency' => 'XXX' ) );
+		$this->assertContains( $bad->limit_amount['currency'], \Factchecker\Connections\Currency::supported() );
+	}
+
+	public function test_apply_post_validates_select_and_url_fields(): void {
+		$c = new Connection( 'openai_compatible-1', 'openai_compatible', 'LM', true );
+		$r = ConnectionsPage::apply_post( $c, array( 'enabled' => '1', 'f' => array( 'base_url' => 'javascript:alert(1)', 'free' => 'maybe', 'model' => 'm' ) ) );
+		$this->assertSame( '', $r->get( 'base_url' ) );
+		$this->assertSame( '0', $r->get( 'free', '0' ) );
+		$ok = ConnectionsPage::apply_post( $c, array( 'f' => array( 'base_url' => 'http://lm:1234/v1', 'free' => '1' ) ) );
+		$this->assertSame( '1', $ok->get( 'free' ) );
+		$this->assertSame( 'http://lm:1234/v1', $ok->get( 'base_url' ) );
+	}
+
+	public function test_new_connection(): void {
+		$ai = ConnectionsPage::new_connection( 'ollama', '' );
+		$this->assertSame( 'Ollama (local)', $ai->label );
+		$this->assertContains( 'check', $ai->purposes );
+		$this->assertNull( ConnectionsPage::new_connection( 'nope' ) );
+		$this->assertSame( 'Mein Claude', ConnectionsPage::new_connection( 'anthropic', ' Mein Claude ' )->label );
+	}
+
+	public function test_page_has_tabs_status_in_titles_and_never_prints_a_key(): void {
+		Repository::save( $this->claude() );
+		Repository::save( new Connection( '', 'ollama', 'Lokal', true, array( 'check' ), array( 'model' => 'm' ) ) );
+		Registry::set_active( 'anthropic-1' );
+		StatusStore::put( 'anthropic-1', new Status( Status::ERROR, true, false, null, null, null, 'Key rejected (401). ' . self::KEY, time(), 50, time() ) );
+
+		ob_start();
+		ConnectionsPage::render();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringNotContainsString( self::KEY, $html );
+		$this->assertStringNotContainsString( 'supersecret', $html );
+		$this->assertStringContainsString( 'role="tablist"', $html );
+		$this->assertSame( 2, substr_count( $html, 'role="tab"' ) );
+		$this->assertSame( 2, substr_count( $html, 'role="tabpanel"' ) );
+		$this->assertStringContainsString( '✓ in use', $html, 'active connection is marked in the tab title' );
+		$this->assertStringContainsString( 'fc-state-error', $html );
+		$this->assertStringContainsString( 'Error', $html );
+		$this->assertStringContainsString( 'type="password"', $html );
+		$this->assertStringContainsString( 'value=""', $html );
+		$this->assertStringContainsString( 'saved – leave empty to keep it', $html );
+		$this->assertStringContainsString( 'Overview', $html );
+		$this->assertStringContainsString( 'unlimited', $html, 'Ollama shows unlimited' );
+	}
+
+	public function test_old_page_slug_is_known(): void {
+		$this->assertSame( 'factchecker-ai', ConnectionsPage::OLD_SLUG );
+		$this->assertSame( 'factchecker-connections', ConnectionsPage::SLUG );
+	}
+}

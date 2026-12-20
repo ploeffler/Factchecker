@@ -48,7 +48,7 @@ final class Branding {
 			'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Folders', 'cross-source-fact-check' ),
 			SourcesAdmin::IMPORT_SLUG => __( 'Import / export', 'cross-source-fact-check' ),
 			SettingsPage::SLUG        => __( 'Settings', 'cross-source-fact-check' ),
-			'factchecker-ai'          => __( 'AI provider', 'cross-source-fact-check' ),
+			ConnectionsPage::SLUG     => __( 'Connections', 'cross-source-fact-check' ),
 		);
 	}
 
