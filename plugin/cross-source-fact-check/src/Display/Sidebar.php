@@ -236,6 +236,7 @@ final class Sidebar {
 			'check_count'   => (int) $event->checked_count,
 			'categories'    => $terms( get_the_category( $post_id ) ),
 			'tags'          => $terms( get_the_tags( $post_id ) ),
+			'focus'         => $terms( get_the_terms( $post_id, \Factchecker\Focus\Focus::TAXONOMY ) ),
 		);
 		return self::$cache[ $post_id ];
 	}
@@ -399,6 +400,14 @@ final class Sidebar {
 		$link = static fn( array $t ): string => '<li><a href="' . esc_url( $t[1] ) . '">' . esc_html( $t[0] ) . '</a></li>';
 		if ( $ctx['categories'] ) {
 			$html .= '<p class="fc-side-label">' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</p><ul class="fc-side-list fc-side-tags">' . implode( '', array_map( $link, (array) $ctx['categories'] ) ) . '</ul>';
+		}
+		if ( ! empty( $ctx['focus'] ) ) {
+			$html .= '<p class="fc-side-label">' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</p><ul class="fc-side-list fc-side-tags">';
+			foreach ( (array) $ctx['focus'] as $focus ) {
+				/* translators: %s: name of the focus topic */
+				$html .= '<li><a href="' . esc_url( $focus[1] ) . '">' . esc_html( sprintf( __( 'More on this focus topic: %s', 'cross-source-fact-check' ), $focus[0] ) ) . '</a></li>';
+			}
+			$html .= '</ul>';
 		}
 		if ( $ctx['tags'] ) {
 			$html .= '<p class="fc-side-label">' . esc_html__( 'Keywords', 'cross-source-fact-check' ) . '</p><ul class="fc-side-list fc-side-tags">' . implode( '', array_map( $link, array_slice( (array) $ctx['tags'], 0, max( 1, $count ) ) ) ) . '</ul>';
