@@ -1,7 +1,7 @@
 <?php
 /**
  * Featured images of event posts. Default: the image of a source, with
- * credit. Fallback: a photorealistic AI illustration, clearly marked as
+ * credit. Fallback: a photorealistic AI image, clearly marked as
  * AI-generated and never showing real people or events. A featured image set
  * by hand is never replaced.
  *
@@ -43,8 +43,8 @@ final class Images {
 	 */
 	public static function modes(): array {
 		return array(
-			'ai_first'  => __( 'AI illustration first, otherwise the image of a source', 'cross-source-fact-check' ),
-			'source_ai' => __( 'image of a source, otherwise an AI illustration', 'cross-source-fact-check' ),
+			'ai_first'  => __( 'AI image first, otherwise the image of a source', 'cross-source-fact-check' ),
+			'source_ai' => __( 'image of a source, otherwise an AI image', 'cross-source-fact-check' ),
 			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
 			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
 		);
@@ -191,13 +191,13 @@ final class Images {
 	}
 
 	/**
-	 * Words that make a topic unsuitable for an AI illustration, on top of the
+	 * Words that make a topic unsuitable for an AI image, on top of the
 	 * judgement of the language model: persons, scandals, violence, victims, minors.
 	 */
 	public const TOPIC_BLOCK = '/(*UCP)\b(skandal\w*|affäre|missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|kinder|kind|minderjährig\w*|jugendliche[rn]?|schüler\w*|prozess|angeklagt\w*|festgenommen|verhaftet|killed|dead|victims?|abuse|scandal|murder\w*|shooting|attack|child\w*|minors?|arrested|trial)\b/iu';
 
 	/**
-	 * Whether the topic may get an AI illustration at all.
+	 * Whether the topic may get an AI image at all.
 	 *
 	 * @param string $title Headline.
 	 * @param string $scene Scene the model described.
