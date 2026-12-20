@@ -6,6 +6,9 @@
  */
 
 use Factchecker\Breaking\Detector;
+use Factchecker\Breaking\Headline;
+use Factchecker\Check\Checker;
+use Factchecker\Publish\Renderer;
 use Factchecker\Publish\Publisher;
 use PHPUnit\Framework\TestCase;
 
@@ -166,5 +169,27 @@ final class BreakingTest extends TestCase {
 		$s = Detector::settings( array( 'max_age_hours' => 0, 'display_hours' => 999 ) );
 		$this->assertSame( 1, $s['max_age_hours'] );
 		$this->assertSame( 72, $s['display_hours'] );
+	}
+
+	public function test_provisional_headline_names_the_heaviest_core(): void {
+		$old   = 'Bahn rechnet nach ICE-Unfall mit tagelangen Reparaturen';
+		$dead  = 'Zwei Tote: Bahn rechnet nach ICE-Unfall mit tagelangen Reparaturen';
+		$clean = 'ICE-Unfall bei Potsdam: Zwei Tote';
+		$this->assertSame( $dead, Headline::pick( array( $old, $dead ) ), 'deaths before consequences' );
+		$this->assertSame( $clean, Headline::pick( array( $old, $dead, $clean ) ), 'fewer consequence words win a tie' );
+		$this->assertSame( 'Kurz: Tote', Headline::pick( array( 'Lange Überschrift: Tote bei Unfall', 'Kurz: Tote' ) ), 'shorter wins on a tie' );
+		$this->assertSame( 'Drei Verletzte bei Brand', Headline::pick( array( 'Brand: Sperrung der A1', 'Drei Verletzte bei Brand' ) ), 'injured before damage' );
+		$this->assertSame( 'Erste Meldung', Headline::pick( array( 'Erste Meldung', 'Zweite Meldung' ), 'Erste Meldung' ), 'no core: fallback' );
+		$this->assertSame( 'x', Headline::pick( array( 'Zwei Tauben getötet' ), 'x' ), 'animals are no core' );
+	}
+
+	public function test_prompt_asks_for_the_event_before_its_consequences(): void {
+		$this->assertStringContainsString( 'naming first what happened', Checker::SYSTEM );
+		$this->assertStringContainsString( 'the most serious first', Checker::SYSTEM );
+	}
+
+	public function test_preliminary_headline_is_marked_until_checked(): void {
+		$this->assertSame( 'Preliminary headline, check in progress.', Renderer::status_line( array( 'status' => 'new', 'rating' => '', 'breaking' => true ) ) );
+		$this->assertSame( 'Check in progress.', Renderer::status_line( array( 'status' => 'new', 'rating' => '' ) ) );
 	}
 }

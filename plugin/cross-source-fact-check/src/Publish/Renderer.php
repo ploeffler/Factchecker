@@ -94,7 +94,7 @@ final class Renderer {
 			return __( 'Check held: the evidence could not be found verbatim in the sources.', 'cross-source-fact-check' );
 		}
 		if ( 'checked' !== $status || '' === (string) ( $data['rating'] ?? '' ) ) {
-			return __( 'Check in progress.', 'cross-source-fact-check' );
+			return ! empty( $data['breaking'] ) ? __( 'Preliminary headline, check in progress.', 'cross-source-fact-check' ) : __( 'Check in progress.', 'cross-source-fact-check' );
 		}
 		/* translators: %s: rating */
 		return sprintf( __( 'Rating: %s', 'cross-source-fact-check' ), Rating::label( (string) $data['rating'] ) );

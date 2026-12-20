@@ -51,14 +51,14 @@ final class Checker {
 	 * language of the sources; the target language is added by system().
 	 */
 	public const SYSTEM = 'You fact-check news across sources. You receive several reports from different sources about one event, '
-		. 'each labelled like Q1. Name 3 to 8 checkable core claims of the event (who, what, when, where, numbers) in your own neutral words. '
+		. 'each labelled like Q1. Name 3 to 8 checkable core claims of the event (who, what, when, where, numbers) in your own neutral words, the most serious first (deaths, then injuries, then damage, then consequences). '
 		. 'Give the kind of each claim: fact, opinion, forecast or quote (a statement by a person without factual content of its own). '
 		. 'For every claim and every source say whether the source supports it, contradicts it or does not mention it '
 		. '(supports, contradicts, not_mentioned). For supports and contradicts, "quote" must be a verbatim, contiguous passage from exactly '
 		. 'that source, copied character by character in the source\'s original language and never translated, at most one sentence. '
 		. 'Invent nothing and add no outside knowledge. For sources marked "teaser only" or "metadata only" you may only support what is '
 		. 'literally there; what is missing is not contradicted but not_mentioned. The sources may be in different languages; compare their content regardless of language. '
-		. 'Also give the event a short, neutral headline of at most 120 characters (field "title") and summarize it in at most two factual sentences. Assign it to exactly one of the given sections '
+		. 'Also give the event a short, neutral headline of at most 120 characters (field "title"), naming first what happened (the event and its victims) and only then its consequences, and summarize it in at most two factual sentences. Assign it to exactly one of the given sections '
 		. 'and name up to eight keywords (people, places, organisations) as they appear in the reports. '
 		. 'Use plain text in all fields, without Markdown. Answer only as JSON following the schema.';
 

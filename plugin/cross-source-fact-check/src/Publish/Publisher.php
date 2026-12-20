@@ -223,6 +223,7 @@ final class Publisher {
 			'body'         => (string) ( $details['body'] ?? '' ),
 			'rating'       => (string) $event->rating,
 			'status'       => (string) $event->status,
+			'breaking'     => (int) ( $event->breaking_at ?? 0 ) > 0,
 			'claims'       => $claims,
 			'coverage'     => $coverage,
 			'conflicts'    => $conflicts,
