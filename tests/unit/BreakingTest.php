@@ -66,6 +66,30 @@ final class BreakingTest extends TestCase {
 		$this->assertFalse( Detector::serious( 'Energieagentur: Ölversorgung erholt sich erstmals seit Iran-Krieg' ) );
 	}
 
+	public function test_commemoration_is_not_breaking(): void {
+		$titles = array(
+			'Magdeburg gedenkt der Opfer des Weihnachtsmarkt-Anschlags vor zwei Jahren',
+			'Zweiter Jahrestag des Anschlags: Trauerfeier in Magdeburg',
+			'Zwei Jahre nach dem Attentat: Wie die Stadt sich erinnert',
+			'Magdeburg remembers victims of the Christmas market attack two years on',
+			'Anniversary of the shooting: memorial service held',
+			'Un an après l\'attentat, hommage aux victimes à Strasbourg',
+			'Il y a deux ans, l\'attentat de Nice: la ville commémore les victimes',
+		);
+		foreach ( $titles as $t ) {
+			$this->assertFalse( Detector::serious( $t ), $t );
+			$this->assertSame( '', self::reason( array( self::article( $t, 'Die Stadt gedenkt.', 'orf.at' ), self::article( $t, 'Gedenken in der Stadt.', 'derstandard.at', 10, 2 ) ) ), $t );
+		}
+		$this->assertSame( '', self::reason( array( self::article( 'Zehn Jahre nach dem Rücktritt: Kanzler tritt zurück', '', 'orf.at' ), self::article( 'Zehn Jahre nach dem Rücktritt: Kanzler tritt zurück', '', 'krone.at' ) ) ) );
+	}
+
+	public function test_current_attack_stays_breaking(): void {
+		foreach ( array( 'Weihnachtsmarkt-Anschlag: Mehrere Tote', 'Attack at Christmas market: several dead', 'Attentat à Strasbourg: plusieurs morts, explosion' ) as $t ) {
+			$this->assertTrue( Detector::serious( $t ) || preg_match( Detector::SERIOUS, $t ) === 1, $t );
+			$this->assertSame( 'severe', self::reason( array( self::article( $t, 'Es gab einen Anschlag.', 'orf.at' ), self::article( $t, 'Ein Anschlag.', 'derstandard.at', 10, 2 ) ) ), $t );
+		}
+	}
+
 	public function test_top_office_change(): void {
 		$this->assertSame( 'office', self::reason( array( self::article( 'Nvidia-Chef Huang tritt zurück', 'Jensen Huang tritt als Chef von Nvidia zurück.', 'orf.at' ), self::article( 'Nvidia-Chef Huang tritt zurück', 'Der Nvidia-Chef ist zurückgetreten.', 'krone.at' ) ) ) );
 	}

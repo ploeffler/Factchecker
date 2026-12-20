@@ -23,9 +23,11 @@ final class Detector {
 
 	public const MARKED = '/(*UCP)\b(eilmeldung|eil|breaking)\b|\+\+\+/iu';
 	// "Tote" only as a capitalised noun so "400 toten Schweinen" does not count as deaths.
-	public const DEATHS        = '/(*UCP)\bTote[nr]?\b|\bTodesopfer\b|\bgetötet\b|\bist tot\b|\btot aufgefunden\b|\btot gefunden\b|\btot in\b/u';
-	public const SERIOUS       = '/(*UCP)\b(explosion\w*|explodiert|anschlag|attentat|terror\w*|erdbeben|tsunami|evakuiert|evakuierung|geiselnahme|absturz|abgestürzt|stürzt ab|amoklauf|schüsse|erschossen|großbrand|einsturz|eingestürzt|killed|dead|earthquake|explosion|attack|shooting)\b/iu';
-	public const ANIMALS       = '/(*UCP)\b(schwein\w*|rind\w*|kühe|kuh|tier\w*|fisch\w*|vögel|vogel\w*|hühner|hund\w*|katze\w*|tauben?|wölfe?|wolf|bär\w*|hahn|pferd\w*)\b/iu';
+	public const DEATHS  = '/(*UCP)\bTote[nr]?\b|\bTodesopfer\b|\bgetötet\b|\bist tot\b|\btot aufgefunden\b|\btot gefunden\b|\btot in\b/u';
+	public const SERIOUS = '/(*UCP)\b(explosion\w*|explodiert|anschlag|attentat|terror\w*|erdbeben|tsunami|evakuiert|evakuierung|geiselnahme|absturz|abgestürzt|stürzt ab|amoklauf|schüsse|erschossen|großbrand|einsturz|eingestürzt|killed|dead|earthquake|explosion|attack|shooting)\b/iu';
+	public const ANIMALS = '/(*UCP)\b(schwein\w*|rind\w*|kühe|kuh|tier\w*|fisch\w*|vögel|vogel\w*|hühner|hund\w*|katze\w*|tauben?|wölfe?|wolf|bär\w*|hahn|pferd\w*)\b/iu';
+	// Looking back (commemoration, anniversary): never breaking news, even when the headline names an attack.
+	public const RETROSPECT    = '/(*UCP)\b(gedenk\w*|gedenkminute|erinner\w*|jahrestag\w*|jährt|jähren|trauerfeier\w*|trauergottesdienst\w*|mahnwache\w*|jahre[n]? (nach|danach|später)|vor (\w+ )?(jahren|monaten)|(\w+ )?jahre[n]? (her|zurück)|anniversar\w*|years? (after|ago|since|on)|remember\w*|commemorat\w*|memorial|tribute|anniversaire|commémor\w*|hommage|souvenir|il y a (\w+ )?(ans|années|mois)|ans après|ans plus tard)\b/iu';
 	public const TOP_OFFICE    = '/(*UCP)\b(kanzler\w*|präsident\w*|minister\w*|regierung\w*|ceo|chef\w*|papst|bürgermeister\w*|landeshauptm\w*|president|prime minister)\b/iu';
 	public const OFFICE_CHANGE = '/(*UCP)\b(rücktritt|tritt zurück|zurückgetreten|entlassen|abgesetzt|gestorben|verstorben|festgenommen|resigns|resigned|fired|dies|died)\b/iu';
 	public const URGENT        = '/(*UCP)\b(droht|drohung|warnt|warnung|alarm|notstand|neuwahl\w*|regierungskrise|koalitionsbruch|misstrauen\w*|ausweis\w*|vergeltung|unwetter\w*|hochwasser|überflutung\w*|lawine\w*|stromausfall|blackout|streik\w*|großeinsatz|vermisst\w*|festgenommen|razzia)\b/iu';
@@ -115,7 +117,20 @@ final class Detector {
 	 * @param string $title Headline.
 	 */
 	public static function serious( string $title ): bool {
+		if ( self::retrospect( $title ) ) {
+			return false;
+		}
 		return ( preg_match( self::DEATHS, $title ) || preg_match( self::SERIOUS, $title ) ) && ! preg_match( self::ANIMALS, $title );
+	}
+
+	/**
+	 * Whether a headline looks back (commemoration, anniversary, "two years ago")
+	 * instead of reporting a current event.
+	 *
+	 * @param string $title Headline.
+	 */
+	public static function retrospect( string $title ): bool {
+		return (bool) preg_match( self::RETROSPECT, $title );
 	}
 
 	/**
@@ -172,7 +187,7 @@ final class Detector {
 			}
 		}
 		foreach ( $titles as $t ) {
-			if ( preg_match( self::TOP_OFFICE, $t ) && preg_match( self::OFFICE_CHANGE, $t ) ) {
+			if ( ! self::retrospect( $t ) && preg_match( self::TOP_OFFICE, $t ) && preg_match( self::OFFICE_CHANGE, $t ) ) {
 				return array( 'office', $count );
 			}
 		}
@@ -185,7 +200,7 @@ final class Detector {
 			}
 			if ( preg_match( $region, $context ) ) {
 				foreach ( $titles as $t ) {
-					if ( preg_match( self::URGENT, $t ) ) {
+					if ( ! self::retrospect( $t ) && preg_match( self::URGENT, $t ) ) {
 						return array( 'regional', $count );
 					}
 				}
