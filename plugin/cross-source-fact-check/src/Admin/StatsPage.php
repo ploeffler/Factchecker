@@ -8,6 +8,8 @@
 
 namespace Factchecker\Admin;
 
+use Factchecker\Check\Rating;
+use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
 use Factchecker\Stats\Report;
 use Factchecker\Stats\Table;
@@ -128,6 +130,28 @@ final class StatsPage {
 			/* translators: 1: last counted day, 2: date and time */
 			echo '<p class="description">' . esc_html( sprintf( __( 'Counted up to %1$s (updated %2$s).', 'cross-source-fact-check' ), (string) ( $state['last'] ?? '' ), wp_date( 'Y-m-d H:i', (int) $state['at'] ) ) ) . '</p>';
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab.
+		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'sources';
+		$tabs = array(
+			'sources'  => __( 'Sources', 'cross-source-fact-check' ),
+			'cost'     => __( 'AI cost', 'cross-source-fact-check' ),
+			'breaking' => __( 'Breaking news', 'cross-source-fact-check' ),
+		);
+		echo '<h2 class="nav-tab-wrapper">';
+		foreach ( $tabs as $key => $label ) {
+			echo '<a class="nav-tab' . ( $tab === $key ? ' nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=' . $key ) ) . '">' . esc_html( $label ) . '</a>';
+		}
+		echo '</h2>';
+		if ( 'cost' === $tab ) {
+			self::render_cost();
+			echo '</div>';
+			return;
+		}
+		if ( 'breaking' === $tab ) {
+			self::render_breaking( $days );
+			echo '</div>';
+			return;
+		}
 		if ( $source > 0 ) {
 			self::render_source( $source, $from, $to, $rows );
 		}
@@ -210,5 +234,45 @@ final class StatsPage {
 			echo $parts ? implode( ', ', $parts ) : '–'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			echo '</p>';
 		}
+	}
+
+	/**
+	 * Tab "AI cost": measured token use and cost per connection and model, and per finished check.
+	 */
+	private static function render_cost(): void {
+		$rows = Extra::cost_report();
+		echo '<p class="description">' . esc_html__( 'Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both.', 'cross-source-fact-check' ) . '</p>';
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Connection', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Model', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Calls', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Tokens', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Cost (USD)', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Checks', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Per check (USD)', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		if ( ! $rows ) {
+			echo '<tr><td colspan="7">' . esc_html__( 'No token use measured yet.', 'cross-source-fact-check' ) . '</td></tr>';
+		}
+		foreach ( $rows as $r ) {
+			echo '<tr><td>' . esc_html( (string) $r['connection'] ) . '</td><td>' . esc_html( (string) $r['model'] ) . '</td><td>' . (int) $r['calls'] . '</td><td>' . esc_html( number_format_i18n( (int) $r['tokens'] ) ) . '</td><td>' . ( null === $r['usd'] ? '–' : esc_html( number_format_i18n( (float) $r['usd'], 2 ) ) ) . '</td><td>' . (int) $r['checks'] . '</td><td>' . ( null === $r['per_check'] ? '–' : esc_html( number_format_i18n( (float) $r['per_check'], 3 ) ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Tab "Breaking news": how many, by reason, and how many were not confirmed by the check.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_breaking( int $days ): void {
+		list( $from, $to ) = self::period( $days, time() );
+		$events            = Extra::breaking_events( (int) strtotime( $from . ' 00:00:00 UTC' ), (int) strtotime( $to . ' 00:00:00 UTC' ) + DAY_IN_SECONDS );
+		$sum               = Extra::breaking( $events );
+		echo '<p class="description">' . esc_html__( 'A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events.', 'cross-source-fact-check' ) . '</p>';
+		/* translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share */
+		echo '<p>' . esc_html( sprintf( __( 'Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s).', 'cross-source-fact-check' ), $sum['total'], $sum['checked'], $sum['not_confirmed'], self::pct( $sum['share'] ) ) ) . '</p>';
+		$reasons = \Factchecker\Breaking\Detector::reasons();
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Reason', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Not confirmed', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $sum['reasons'] as $reason => $n ) {
+			echo '<tr><td>' . esc_html( $reasons[ $reason ] ?? ( '' === $reason ? '–' : $reason ) ) . '</td><td>' . (int) $n['total'] . '</td><td>' . (int) $n['not_confirmed'] . '</td></tr>';
+		}
+		echo '</tbody></table><h3>' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</h3><table class="widefat striped"><tbody>';
+		foreach ( $events as $e ) {
+			echo '<tr><td>' . esc_html( wp_date( 'Y-m-d H:i', (int) $e['at'] ) ) . '</td><td>' . esc_html( (string) $e['headline'] ) . '</td><td>' . esc_html( '' === $e['rating'] ? '–' : Rating::label( (string) $e['rating'] ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
 	}
 }
