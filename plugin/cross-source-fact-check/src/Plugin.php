@@ -29,6 +29,9 @@ final class Plugin {
 		Mirror\Display::register();
 		Mirror\Queue::register();
 		Mirror\Receiver::register();
+		Mirror\Pickup::register();
+		Mirror\Puller::register();
+		Mirror\Reconcile::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
 		Fetch\TextPriority::register();

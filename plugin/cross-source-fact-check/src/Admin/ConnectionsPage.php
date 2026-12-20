@@ -17,7 +17,11 @@ use Factchecker\AI\OpenAI;
 use Factchecker\AI\OpenAICompatible;
 use Factchecker\AI\OpenHands;
 use Factchecker\Mirror\Display;
+use Factchecker\Mirror\Pickup;
+use Factchecker\Mirror\Puller;
 use Factchecker\Mirror\Queue;
+use Factchecker\Mirror\Reconcile;
+use Factchecker\Mirror\WpStore;
 use Factchecker\AI\Registry;
 use Factchecker\AI\TokenLog;
 use Factchecker\Connections\Connection;
@@ -536,11 +540,33 @@ final class ConnectionsPage {
 	public static function action_mirror(): void {
 		self::guard( 'factchecker_connection_mirror' );
 		$c = Repository::get( self::posted_id() );
-		if ( ! $c || Display::id() !== $c->driver ) {
+		if ( ! $c || ! in_array( $c->driver, array( Display::id(), Puller::id() ), true ) ) {
 			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() ran.
 		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		if ( Puller::id() === $c->driver ) {
+			try {
+				$result = Puller::pull( $c, new WpStore() );
+				/* translators: %d: number of posts */
+				self::back( true, sprintf( __( 'Fetched: %d posts.', 'cross-source-fact-check' ), $result['posts'] ), $c->id );
+			} catch ( \Throwable $e ) {
+				self::back( false, $e->getMessage(), $c->id );
+			}
+		}
+		if ( 'newkey' === $do ) {
+			set_transient( 'factchecker_pickup_key_' . get_current_user_id(), Pickup::create_key( $c ), 300 );
+			self::back( true, __( 'A new pickup key was created. It is shown once below; the old key no longer works.', 'cross-source-fact-check' ), $c->id );
+		}
+		if ( 'reconcile' === $do ) {
+			try {
+				$r = Reconcile::run( $c );
+				/* translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up */
+				self::back( true, sprintf( __( 'Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued.', 'cross-source-fact-check' ), $r['missing'], $r['changed'], $r['trash'], $r['pruned'] ), $c->id );
+			} catch ( \Throwable $e ) {
+				self::back( false, ( new \Factchecker\Mirror\Client( $c ) )->mask( $e->getMessage() ), $c->id );
+			}
+		}
 		if ( 'retry' === $do ) {
 			/* translators: %d: number of entries */
 			self::back( true, sprintf( __( '%d entries are tried again.', 'cross-source-fact-check' ), Queue::retry( $c->id ) ), $c->id );
@@ -586,6 +612,16 @@ final class ConnectionsPage {
 	 * @param Connection $c Connection.
 	 */
 	private static function render_mirror( Connection $c ): void {
+		if ( Puller::id() === $c->driver ) {
+			self::render_pull( $c );
+			return;
+		}
+		$pull = 'pull' === $c->get( 'transfer', 'push' );
+		$last = Reconcile::last( $c->id );
+		$key  = (string) get_transient( 'factchecker_pickup_key_' . get_current_user_id() );
+		if ( '' !== $key ) {
+			delete_transient( 'factchecker_pickup_key_' . get_current_user_id() );
+		}
 		?>
 		<h4><?php esc_html_e( 'Transfer', 'cross-source-fact-check' ); ?></h4>
 		<ul class="fc-rights">
@@ -597,11 +633,60 @@ final class ConnectionsPage {
 			<input type="hidden" name="action" value="factchecker_connection_mirror">
 			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
 			<?php wp_nonce_field( 'factchecker_connection_mirror' ); ?>
-			<button type="submit" name="do" value="run" class="button"><?php esc_html_e( 'Send now', 'cross-source-fact-check' ); ?></button>
-			<button type="submit" name="do" value="retry" class="button"><?php esc_html_e( 'Retry', 'cross-source-fact-check' ); ?></button>
-			<button type="submit" name="do" value="all" class="button"><?php esc_html_e( 'Queue all posts', 'cross-source-fact-check' ); ?></button>
+			<?php if ( $pull ) : ?>
+				<button type="submit" name="do" value="newkey" class="button"><?php echo esc_html( '' === $c->get( 'pickup_hash' ) ? __( 'Create pickup key', 'cross-source-fact-check' ) : __( 'Create a new pickup key', 'cross-source-fact-check' ) ); ?></button>
+			<?php else : ?>
+				<button type="submit" name="do" value="run" class="button"><?php esc_html_e( 'Send now', 'cross-source-fact-check' ); ?></button>
+				<button type="submit" name="do" value="retry" class="button"><?php esc_html_e( 'Retry', 'cross-source-fact-check' ); ?></button>
+				<button type="submit" name="do" value="all" class="button"><?php esc_html_e( 'Queue all posts', 'cross-source-fact-check' ); ?></button>
+				<button type="submit" name="do" value="reconcile" class="button"><?php esc_html_e( 'Compare now', 'cross-source-fact-check' ); ?></button>
+			<?php endif; ?>
 		</form>
+		<?php if ( '' !== $key ) : ?>
+			<p><strong><?php esc_html_e( 'Pickup key (shown once, enter it on the display instance):', 'cross-source-fact-check' ); ?></strong> <code><?php echo esc_html( $key ); ?></code></p>
+		<?php endif; ?>
+		<?php if ( ! $pull && ! empty( $last['at'] ) ) : ?>
+			<p class="description">
+				<?php
+				$r = (array) ( $last['result'] ?? array() );
+				/* translators: 1: date and time, 2: missing, 3: different, 4: cleaned up */
+				printf( esc_html__( 'Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d.', 'cross-source-fact-check' ), esc_html( self::time( (int) $last['at'] ) ), (int) ( $r['missing'] ?? 0 ), (int) ( $r['changed'] ?? 0 ), (int) ( $r['pruned'] ?? 0 ) );
+				?>
+			</p>
+		<?php endif; ?>
+		<?php if ( ! $pull && ! empty( $last['error'] ) ) : ?>
+			<p class="fc-rights-bad">✗ <?php echo esc_html( (string) $last['error'] ); ?></p>
+		<?php endif; ?>
 		<p class="description"><?php esc_html_e( 'Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten.', 'cross-source-fact-check' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * State and button of a connection that pulls from the executor.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function render_pull( Connection $c ): void {
+		$all   = (array) get_option( Puller::STATE, array() );
+		$state = (array) ( $all[ $c->id ] ?? array() );
+		?>
+		<h4><?php esc_html_e( 'Transfer', 'cross-source-fact-check' ); ?></h4>
+		<ul class="fc-rights">
+			<?php if ( ! empty( $state['last_ok'] ) ) : ?>
+				<?php /* translators: %s: date and time */ ?>
+				<li class="fc-rights-ok">✓ <?php echo esc_html( sprintf( __( 'Last successful pull: %s.', 'cross-source-fact-check' ), self::time( (int) $state['last_ok'] ) ) ); ?></li>
+			<?php endif; ?>
+			<?php if ( ! empty( $state['error'] ) ) : ?>
+				<li class="fc-rights-bad">✗ <?php echo esc_html( (string) $state['error'] ); ?></li>
+			<?php endif; ?>
+			<li><?php esc_html_e( 'Posts are fetched every 15 minutes. What is changed here is overwritten by the executor.', 'cross-source-fact-check' ); ?></li>
+		</ul>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+			<input type="hidden" name="action" value="factchecker_connection_mirror">
+			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+			<?php wp_nonce_field( 'factchecker_connection_mirror' ); ?>
+			<button type="submit" name="do" value="pull" class="button"><?php esc_html_e( 'Fetch now', 'cross-source-fact-check' ); ?></button>
+		</form>
 		<?php
 	}
 
@@ -1038,7 +1123,7 @@ final class ConnectionsPage {
 			if ( self::has_rights_check( $c->driver ) ) {
 				self::render_rights( $c );
 			}
-			if ( Display::id() === $c->driver ) {
+			if ( in_array( $c->driver, array( Display::id(), Puller::id() ), true ) ) {
 				self::render_mirror( $c );
 			}
 			if ( in_array( $c->driver, array( Anthropic::id(), OpenHands::id() ), true ) ) {
