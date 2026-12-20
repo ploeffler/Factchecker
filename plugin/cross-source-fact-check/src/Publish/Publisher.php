@@ -297,23 +297,24 @@ final class Publisher {
 			}
 		}
 		$data = array(
-			'summary'      => (string) $event->summary,
-			'body'         => (string) ( $details['body'] ?? '' ),
-			'rating'       => (string) $event->rating,
-			'status'       => (string) $event->status,
-			'breaking'     => (int) ( $event->breaking_at ?? 0 ) > 0,
-			'lead'         => self::lead( $rows ),
-			'shared'       => $shared,
-			'basis'        => Tier::basis( $tiers ),
-			'full_media'   => count( array_filter( $tiers, static fn( $t ): bool => Tier::FULL === $t ) ),
-			'claims'       => $claims,
-			'coverage'     => $coverage,
-			'conflicts'    => $conflicts,
-			'articles'     => $articles,
-			'sources'      => $sources,
-			'ressort'      => (string) ( $details['ressort'] ?? '' ),
-			'section_path' => array_values( array_filter( array_map( 'strval', (array) ( $details['section_path'] ?? array( $details['ressort'] ?? '' ) ) ), static fn( string $n ): bool => '' !== $n ) ),
-			'tags'         => (array) ( $details['tags'] ?? array() ),
+			'summary'       => (string) $event->summary,
+			'headline_long' => (string) ( $details['headline_long'] ?? '' ),
+			'body'          => (string) ( $details['body'] ?? '' ),
+			'rating'        => (string) $event->rating,
+			'status'        => (string) $event->status,
+			'breaking'      => (int) ( $event->breaking_at ?? 0 ) > 0,
+			'lead'          => self::lead( $rows ),
+			'shared'        => $shared,
+			'basis'         => Tier::basis( $tiers ),
+			'full_media'    => count( array_filter( $tiers, static fn( $t ): bool => Tier::FULL === $t ) ),
+			'claims'        => $claims,
+			'coverage'      => $coverage,
+			'conflicts'     => $conflicts,
+			'articles'      => $articles,
+			'sources'       => $sources,
+			'ressort'       => (string) ( $details['ressort'] ?? '' ),
+			'section_path'  => array_values( array_filter( array_map( 'strval', (array) ( $details['section_path'] ?? array( $details['ressort'] ?? '' ) ) ), static fn( string $n ): bool => '' !== $n ) ),
+			'tags'          => (array) ( $details['tags'] ?? array() ),
 		);
 		if ( $previous ) {
 			$data['previous'] = array(
@@ -428,7 +429,7 @@ final class Publisher {
 		$postarr = array(
 			'post_title'   => self::title( self::event_title( $event ) ),
 			'post_content' => $content,
-			'post_excerpt' => self::excerpt( (string) $event->summary, (string) $data['lead'], (string) $data['basis'] ),
+			'post_excerpt' => self::excerpt( (string) $data['headline_long'] ?: (string) $event->summary, (string) $data['lead'], (string) $data['basis'] ),
 			'post_type'    => 'post',
 		);
 		if ( $post_id ) {
@@ -482,11 +483,11 @@ final class Publisher {
 	}
 
 	/**
-	 * Excerpt of a post: the summary of the check, else the opening of the first
-	 * report; teaser-only posts start with their notice. Never empty when a
+	 * Excerpt of a post: the long headline of the check (its lead), else the
+	 * summary, else the opening of the first report; teaser-only posts start with their notice. Never empty when a
 	 * report exists, so the theme does not build one from the check report.
 	 *
-	 * @param string $summary Summary of the check.
+	 * @param string $summary Long headline or summary of the check.
 	 * @param string $lead    Opening sentences of the first report.
 	 * @param string $basis   full, teaser or meta.
 	 */
@@ -520,42 +521,22 @@ final class Publisher {
 
 	/**
 	 * Post title: the headline without breaking markers such as "Eilmeldung:"
-	 * or "+++", which the category and the banner show instead.
+	 * or "+++", which the category and the banner show instead. Never cut off:
+	 * the model is asked for a short title, a source headline stays whole, and
+	 * the cards limit what they show with CSS.
 	 *
 	 * @param string $headline Headline.
 	 */
 	public static function title( string $headline ): string {
-		return self::shorten( self::clean_title( $headline ), self::title_max() );
+		return self::clean_title( $headline );
 	}
 
 	/**
-	 * Longest post title in characters (setting, 40 to 120, default 70).
+	 * Target length of the short title in characters (setting "Title length",
+	 * 40 to 160, default 90). It is told to the model; nothing is cut by it.
 	 */
 	public static function title_max(): int {
-		return min( 120, max( 40, (int) get_option( self::TITLE_MAX_OPTION, 70 ) ) );
-	}
-
-	/**
-	 * Shortens a headline to a limit: at a colon, dash or comma when the first part says enough, else at a word.
-	 *
-	 * @param string $title Headline.
-	 * @param int    $max   Limit in characters.
-	 */
-	public static function shorten( string $title, int $max ): string {
-		$title = trim( $title );
-		if ( mb_strlen( $title ) <= $max ) {
-			return $title;
-		}
-		$head = mb_substr( $title, 0, $max );
-		if ( preg_match( '/^(.{25,})(?::|\s[–—-]\s|,)\s/u', $head, $m ) && mb_strlen( $m[1] ) <= $max ) {
-			return rtrim( $m[1], ' ,;:–—-' );
-		}
-		$cut = preg_replace( '/\s+\S*$/u', '', mb_substr( $title, 0, $max - 1 ) );
-		// No dangling little words such as "auf eine" or "of the" at the end.
-		while ( preg_match( '/^(.{20,})\s+\p{Ll}{1,4}$/u', (string) $cut, $m ) ) {
-			$cut = $m[1];
-		}
-		return rtrim( (string) $cut, ' ,;:–—-' ) . '…';
+		return min( 160, max( 40, (int) get_option( self::TITLE_MAX_OPTION, 90 ) ) );
 	}
 
 	/**

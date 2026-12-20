@@ -734,6 +734,71 @@ final class OpenHands extends Base {
 		return Connectors::from_agent_report( $answer );
 	}
 
+	/**
+	 * Reads what the key and the connection can do. Only read calls: no task for the agent, no
+	 * sandbox is started or resumed, nothing is created. OpenHands names no key prefix that can be
+	 * evaluated, so the answer of the API decides; its app API offers no model list and sends no
+	 * rate-limit headers that are documented, so those show up as "not queryable" unless the server sends them.
+	 *
+	 * @return array<string,mixed> Result, also stored by the caller (see ConnectionsPage::openhands_rights_lines()).
+	 */
+	public function inspect(): array {
+		$tools  = '1' === $this->setting( 'tools' );
+		$result = array(
+			'provider'    => self::id(),
+			'checked'     => time(),
+			'kind'        => '' === trim( $this->setting( 'api_key' ) ) ? 'empty' : 'key',
+			'cloud'       => str_contains( $this->base(), 'all-hands.dev' ),
+			'valid'       => null,
+			'http'        => null,
+			'account'     => '',
+			'anchor'      => 'unknown',
+			'sandbox'     => '',
+			'model'       => $this->model(),
+			'tools'       => $tools,
+			'rate'        => array(),
+			'calls_limit' => null,
+		);
+		if ( 'empty' === $result['kind'] ) {
+			return $result;
+		}
+		try {
+			list( $status, $me, $received ) = Http::request_full( 'GET', $this->base() . '/api/v1/users/me', $this->headers(), null, 15 );
+		} catch ( AiException $e ) {
+			$result['error'] = Base::friendly( \Factchecker\Connections\Secrets::mask( $e->getMessage(), $this->connection ) );
+			return $result;
+		}
+		$result['http']  = $status;
+		$result['valid'] = $status >= 200 && $status < 300;
+		foreach ( $received as $name => $value ) {
+			if ( str_starts_with( $name, 'x-ratelimit-' ) || str_starts_with( $name, 'ratelimit-' ) ) {
+				$result['rate'][ $name ] = $value;
+			}
+		}
+		if ( ! $result['valid'] ) {
+			return $result;
+		}
+		$result['account']     = is_array( $me ) ? (string) ( $me['email'] ?? $me['login'] ?? $me['name'] ?? '' ) : '';
+		$result['calls_limit'] = $this->connection->limit_calls;
+		$id                    = (string) get_option( self::OPT_CONVERSATION, '' );
+		if ( '' === $id ) {
+			$result['anchor'] = 'missing';
+			return $result;
+		}
+		try {
+			$conversation = $this->conversation( $id );
+		} catch ( AiException $e ) {
+			return $result;
+		}
+		if ( null === $conversation ) {
+			$result['anchor'] = 'gone';
+			return $result;
+		}
+		$result['anchor']  = 'present';
+		$result['sandbox'] = strtoupper( (string) ( $conversation['sandbox_status'] ?? '' ) );
+		return $result;
+	}
+
 	/** {@inheritDoc} */
 	public function test(): string {
 		Http::ok( 'GET', $this->base() . '/api/v1/users/me', $this->headers(), null, 15 );
