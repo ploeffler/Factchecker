@@ -24,6 +24,7 @@ use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
 use Factchecker\Publish\Rights;
 use Factchecker\Sources\FailCount;
+use Factchecker\Publish\SectionNames;
 use Factchecker\Publish\Sections;
 use Factchecker\Publish\Backfill;
 use Factchecker\Lang\Target;
@@ -186,6 +187,14 @@ final class SettingsPage {
 		register_setting(
 			self::GROUP,
 			Categories::PARENT_OPTION,
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => static fn( $value ): int => max( 0, (int) $value ),
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Categories::BREAKING_OPTION,
 			array(
 				'type'              => 'integer',
 				'sanitize_callback' => static fn( $value ): int => max( 0, (int) $value ),
@@ -629,6 +638,19 @@ final class SettingsPage {
 			)
 		);
 		self::row_end( __( 'All sections are children of this category.', 'cross-source-fact-check' ) );
+		self::row_start( __( 'Breaking news category', 'cross-source-fact-check' ), 'fc_breaking_category' );
+		wp_dropdown_categories(
+			array(
+				'name'              => Categories::BREAKING_OPTION,
+				'id'                => 'fc_breaking_category',
+				'hide_empty'        => false,
+				'hierarchical'      => true,
+				'selected'          => Categories::breaking( false ),
+				'show_option_none'  => __( '– created automatically –', 'cross-source-fact-check' ),
+				'option_none_value' => 0,
+			)
+		);
+		self::row_end( __( 'Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab.', 'cross-source-fact-check' ) );
 		self::part_end( false );
 		self::part_start( true );
 		self::number_row( Categories::DEPTH_OPTION, array( 3, 2, 5 ), __( 'Category levels', 'cross-source-fact-check' ), Categories::max_depth() );
@@ -640,7 +662,32 @@ final class SettingsPage {
 		$progress = Backfill::progress();
 		echo '<tr class="fc-field"><th scope="row">' . esc_html__( 'Progress', 'cross-source-fact-check' ) . '</th><td>' . esc_html( sprintf( /* translators: 1: posts done, 2: all posts */ __( '%1$d of %2$d posts assigned.', 'cross-source-fact-check' ), $progress['done'], $progress['total'] ) ) . '</td></tr>';
 		self::part_end( true );
+		self::standard_names_table();
 		echo \Factchecker\Publish\Repair::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+	}
+
+	/**
+	 * Standard section names and the categories of the site that stand for them.
+	 */
+	private static function standard_names_table(): void {
+		$parent = Categories::parent();
+		$terms  = get_terms(
+			array(
+				'taxonomy'   => 'category',
+				'hide_empty' => false,
+				'parent'     => $parent,
+				'fields'     => 'names',
+			)
+		);
+		$found  = SectionNames::assign( is_array( $terms ) ? $terms : array() );
+		echo '<h3>' . esc_html__( 'Standard section names', 'cross-source-fact-check' ) . '</h3>';
+		echo '<p class="description">' . esc_html__( 'These names mean the same section in every language, so "Sports" and "Sport" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use "Merge duplicate sections" below.', 'cross-source-fact-check' ) . '</p>';
+		echo '<table class="widefat striped fc-standard-names"><thead><tr><th>' . esc_html__( 'Recognised names', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Your category', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( SectionNames::groups() as $group => $names ) {
+			$mine = $found[ $group ] ?? array();
+			echo '<tr class="fc-field"><td>' . esc_html( implode( ', ', array_unique( $names ) ) ) . '</td><td>' . ( $mine ? esc_html( implode( ', ', $mine ) ) : '<em>' . esc_html__( 'none yet', 'cross-source-fact-check' ) . '</em>' ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
 	}
 
 	/**
