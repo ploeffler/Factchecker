@@ -615,9 +615,10 @@ final class ConnectionsPage {
 	/**
 	 * Balance/limit cell: bar and text, plus why a connection is blocked.
 	 *
-	 * @param array<string,mixed> $row Row data.
+	 * @param array<string,mixed> $row          Row data.
+	 * @param bool                $with_adopted Show the "limit taken over" hint.
 	 */
-	private static function standing_html( array $row ): void {
+	private static function standing_html( array $row, bool $with_adopted = true ): void {
 		$st = $row['standing'];
 		?>
 		<span data-fc="standing">
@@ -627,7 +628,7 @@ final class ConnectionsPage {
 			<span class="fc-standing fc-standing-<?php echo esc_attr( $st['kind'] ); ?>"><?php echo esc_html( $st['text'] ); ?></span>
 		</span>
 		<span class="fc-blocked" data-fc="blocked"><?php echo '' !== $row['blocked'] ? '<br>' . esc_html( $row['blocked'] ) : ''; ?></span>
-		<span class="fc-adopted" data-fc="adopted"><?php echo '' !== $row['adopted'] ? '<br>' . esc_html( $row['adopted'] ) : ''; ?></span>
+		<span class="fc-adopted" data-fc="adopted"><?php echo $with_adopted && '' !== $row['adopted'] ? '<br>' . esc_html( $row['adopted'] ) : ''; ?></span>
 		<?php
 	}
 
@@ -708,7 +709,7 @@ final class ConnectionsPage {
 		$code   = (string) ( $limit['currency'] ?? Currency::code() );
 		?>
 		<section class="fc-panel" role="tabpanel" id="fc-panel-<?php echo esc_attr( $c->id ); ?>" aria-labelledby="fc-tab-<?php echo esc_attr( $c->id ); ?>" data-id="<?php echo esc_attr( $c->id ); ?>" <?php echo $selected ? '' : 'data-fc-unselected="1"'; ?>>
-			<h3><?php echo esc_html( $c->label ); ?> <small>(<?php echo esc_html( $driver_class::label() ); ?>)</small></h3>
+			<h3><?php echo esc_html( $c->label ); ?><?php echo $c->label !== $driver_class::label() ? ' <small>(' . esc_html( $driver_class::label() ) . ')</small>' : ''; ?></h3>
 			<?php if ( '' !== $row['adopted'] ) : ?>
 				<div class="notice notice-warning inline"><p><?php echo esc_html( $row['adopted'] ); ?> <?php esc_html_e( 'Saving this form confirms it.', 'cross-source-fact-check' ); ?></p></div>
 			<?php endif; ?>
@@ -716,7 +717,7 @@ final class ConnectionsPage {
 				<div class="notice notice-error inline"><p><?php echo esc_html( $row['blocked'] ); ?></p></div>
 			<?php endif; ?>
 			<p>
-				<?php self::standing_html( $row ); ?>
+				<?php self::standing_html( $row, false ); ?>
 				<?php if ( '' !== $row['error'] ) : ?>
 					<br><?php esc_html_e( 'Last error:', 'cross-source-fact-check' ); ?> <?php echo esc_html( $row['error'] ); ?>
 				<?php endif; ?>
