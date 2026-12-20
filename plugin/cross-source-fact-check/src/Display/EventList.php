@@ -62,6 +62,30 @@ final class EventList {
 						'type'    => 'string',
 						'default' => '',
 					),
+					'ressort' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'rating'  => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'country' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'tag'     => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'days'    => array(
+						'type'    => 'number',
+						'default' => 0,
+					),
+					'focus'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 				),
 			)
 		);
@@ -75,7 +99,7 @@ final class EventList {
 	}
 
 	/**
-	 * Shortcode [factchecker_events count="10" filters="1" ressort="" rating="" country="" style=""]; style is mixed, a, b or c, empty for the setting.
+	 * Shortcode [factchecker_events count="10" filters="1" ressort="" rating="" country="" style="" tag="" days="0" focus=""]; style is mixed, a, b or c, empty for the setting; tag takes keyword slugs separated by commas, days limits the period, focus is the slug of a focus topic.
 	 *
 	 * @param array<string,string>|string $atts Attributes.
 	 */
@@ -88,6 +112,9 @@ final class EventList {
 				'rating'  => '',
 				'country' => '',
 				'style'   => '',
+				'tag'     => '',
+				'days'    => 0,
+				'focus'   => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::SHORTCODE
@@ -100,6 +127,9 @@ final class EventList {
 				'rating'  => (string) $atts['rating'],
 				'country' => (string) $atts['country'],
 				'style'   => (string) $atts['style'],
+				'tag'     => (string) $atts['tag'],
+				'days'    => (int) $atts['days'],
+				'focus'   => (string) $atts['focus'],
 			)
 		);
 	}
@@ -115,6 +145,12 @@ final class EventList {
 				'count'   => (int) ( $attributes['count'] ?? 10 ),
 				'filters' => ! empty( $attributes['filters'] ),
 				'style'   => (string) ( $attributes['style'] ?? '' ),
+				'ressort' => (string) ( $attributes['ressort'] ?? '' ),
+				'rating'  => (string) ( $attributes['rating'] ?? '' ),
+				'country' => (string) ( $attributes['country'] ?? '' ),
+				'tag'     => (string) ( $attributes['tag'] ?? '' ),
+				'days'    => (int) ( $attributes['days'] ?? 0 ),
+				'focus'   => (string) ( $attributes['focus'] ?? '' ),
 			)
 		);
 	}
@@ -123,7 +159,7 @@ final class EventList {
 	 * Filter values: fixed ones from the settings win over the visitor's choice.
 	 *
 	 * @param array<string,mixed> $args Arguments.
-	 * @return array{ressort:string,rating:string,country:string}
+	 * @return array{ressort:string,rating:string,country:string,tag:string,days:int,focus:string}
 	 */
 	public static function filters( array $args ): array {
 		$values = array();
@@ -137,6 +173,10 @@ final class EventList {
 			$asked          = ! empty( $args['filters'] ) && isset( $_GET[ $param ] ) ? sanitize_title( wp_unslash( (string) $_GET[ $param ] ) ) : '';
 			$values[ $key ] = '' !== $fixed ? $fixed : $asked;
 		}
+		// Fixed by the page author only, the visitor cannot change them.
+		$values['tag']   = implode( ',', array_filter( array_map( 'sanitize_title', explode( ',', (string) ( $args['tag'] ?? '' ) ) ) ) );
+		$values['days']  = max( 0, min( 3650, (int) ( $args['days'] ?? 0 ) ) );
+		$values['focus'] = sanitize_title( (string) ( $args['focus'] ?? '' ) );
 		return $values;
 	}
 
@@ -144,7 +184,7 @@ final class EventList {
 	 * Query arguments for the posts of the list.
 	 *
 	 * @param int                                              $count   Number of events.
-	 * @param array{ressort:string,rating:string,country:string} $filters Filter slugs.
+	 * @param array<string,mixed> $filters Filter slugs: ressort, rating, country; fixed: tag (comma list), days, focus.
 	 * @return array<string,mixed>
 	 */
 	public static function query_args( int $count, array $filters ): array {
@@ -169,6 +209,24 @@ final class EventList {
 				'taxonomy' => Categories::REGION_TAX,
 				'field'    => 'slug',
 				'terms'    => $filters['country'],
+			);
+		}
+		if ( '' !== (string) ( $filters['focus'] ?? '' ) ) {
+			$tax[] = array(
+				'taxonomy' => \Factchecker\Focus\Focus::TAXONOMY,
+				'field'    => 'slug',
+				'terms'    => (string) $filters['focus'],
+			);
+		}
+		if ( '' !== (string) ( $filters['tag'] ?? '' ) ) {
+			$args['tag_slug__in'] = explode( ',', (string) $filters['tag'] );
+		}
+		if ( (int) ( $filters['days'] ?? 0 ) > 0 ) {
+			$args['date_query'] = array(
+				array(
+					'after'  => gmdate( 'Y-m-d H:i:s', time() - (int) $filters['days'] * DAY_IN_SECONDS ),
+					'column' => 'post_date_gmt',
+				),
 			);
 		}
 		if ( $tax ) {

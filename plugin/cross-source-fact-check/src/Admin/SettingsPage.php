@@ -311,6 +311,7 @@ final class SettingsPage {
 			'sections' => __( 'Sections', 'cross-source-fact-check' ),
 			'rights'   => __( 'Rights & pages', 'cross-source-fact-check' ),
 			'images'   => __( 'Images', 'cross-source-fact-check' ),
+			'focus'    => __( 'Focus topics', 'cross-source-fact-check' ),
 			'filters'  => __( 'Filters', 'cross-source-fact-check' ),
 			'breaking' => __( 'Breaking news', 'cross-source-fact-check' ),
 		);
@@ -803,6 +804,30 @@ final class SettingsPage {
 			echo '</td></tr>';
 		}
 		echo '</tbody></table><p class="description">' . esc_html__( 'The default page replaces the category archive of the section where the plugin links to it.', 'cross-source-fact-check' ) . '</p>';
+	}
+
+	/**
+	 * Tab "Focus topics": explanation and the focus topics with their numbers.
+	 */
+	private static function tab_focus(): void {
+		echo '<p class="description">' . esc_html__( 'A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug="…"], the running ones with [factchecker_focus_running].', 'cross-source-fact-check' ) . '</p>';
+		echo '<p><a class="button" href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=' . \Factchecker\Focus\Focus::TAXONOMY ) ) . '">' . esc_html__( 'Manage focus topics', 'cross-source-fact-check' ) . '</a> <a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=sections#fc-repair' ) ) . '">' . esc_html__( 'Assign existing posts by the rules (preview first)', 'cross-source-fact-check' ) . '</a></p>';
+		$terms = get_terms(
+			array(
+				'taxonomy'   => \Factchecker\Focus\Focus::TAXONOMY,
+				'hide_empty' => false,
+			)
+		);
+		if ( ! is_array( $terms ) || ! $terms ) {
+			echo '<p>' . esc_html__( 'No focus topics yet.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped" style="max-width:50em"><thead><tr><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Status', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Posts', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $terms as $term ) {
+			$status = (string) get_term_meta( $term->term_id, 'fc_status', true );
+			echo '<tr><td><a href="' . esc_url( get_edit_term_link( $term, \Factchecker\Focus\Focus::TAXONOMY ) ?: '' ) . '">' . esc_html( $term->name ) . '</a></td><td>' . esc_html( 'closed' === $status ? __( 'closed', 'cross-source-fact-check' ) : __( 'running', 'cross-source-fact-check' ) ) . '</td><td>' . (int) $term->count . '</td></tr>';
+		}
+		echo '</tbody></table>';
 	}
 
 	/**

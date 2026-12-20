@@ -10,6 +10,12 @@
 			count: { type: 'number', default: 10 },
 			filters: { type: 'boolean', default: true },
 			style: { type: 'string', default: '' },
+			ressort: { type: 'string', default: '' },
+			rating: { type: 'string', default: '' },
+			country: { type: 'string', default: '' },
+			tag: { type: 'string', default: '' },
+			days: { type: 'number', default: 0 },
+			focus: { type: 'string', default: '' },
 		},
 		edit: function ( props ) {
 			return el(
@@ -49,6 +55,32 @@
 							],
 							onChange: function ( value ) {
 								props.setAttributes( { style: value } );
+							},
+						} ),
+						[
+							[ 'ressort', __( 'Section (slug), empty for all', 'cross-source-fact-check' ) ],
+							[ 'rating', __( 'Rating (slug), empty for all', 'cross-source-fact-check' ) ],
+							[ 'country', __( 'Country (slug), empty for all', 'cross-source-fact-check' ) ],
+							[ 'tag', __( 'Keywords (slugs separated by commas)', 'cross-source-fact-check' ) ],
+							[ 'focus', __( 'Focus topic (slug)', 'cross-source-fact-check' ) ],
+						].map( function ( field ) {
+							return el( components.TextControl, {
+								key: field[ 0 ],
+								label: field[ 1 ],
+								value: props.attributes[ field[ 0 ] ],
+								onChange: function ( value ) {
+									var o = {};
+									o[ field[ 0 ] ] = value;
+									props.setAttributes( o );
+								},
+							} );
+						} ),
+						el( components.TextControl, {
+							type: 'number',
+							label: __( 'Only the last days (0 = all)', 'cross-source-fact-check' ),
+							value: props.attributes.days,
+							onChange: function ( value ) {
+								props.setAttributes( { days: parseInt( value, 10 ) || 0 } );
 							},
 						} )
 					)
