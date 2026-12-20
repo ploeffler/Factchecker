@@ -2,6 +2,7 @@
 namespace Factchecker\Tests;
 
 use Factchecker\Display\EventList;
+use Factchecker\Display\Style;
 use Factchecker\Publish\Categories;
 use PHPUnit\Framework\TestCase;
 
@@ -22,5 +23,32 @@ final class DisplayTest extends TestCase {
 		$plain = EventList::query_args( 5, array( 'ressort' => '', 'rating' => '', 'country' => '' ) );
 		$this->assertArrayNotHasKey( 'tax_query', $plain );
 		$this->assertArrayNotHasKey( 'category_name', $plain );
+	}
+
+	public function test_style_choices_are_a_b_c_and_the_current_mix(): void {
+		$this->assertSame( array( 'mixed', 'a', 'b', 'c' ), array_keys( Style::choices() ) );
+		$this->assertSame( 'b', Style::sanitize( ' B ' ) );
+		$this->assertSame( 'mixed', Style::sanitize( 'x' ) );
+		$this->assertSame( 'a', Style::sanitize( 'x', 'a' ) );
+		$this->assertSame( 'fc-style-mixed', Style::css_class() );
+		$this->assertSame( 'fc-style-c', Style::css_class( 'c' ) );
+		$this->assertSame( 'fc-style-mixed', Style::css_class( 'unknown' ), 'an unknown value falls back to the setting' );
+	}
+
+	public function test_style_class_is_added_when_shown_and_html_stays_the_same(): void {
+		$stored = '<p>x</p><div class="fc-report"><dl class="fc-overview"></dl></div>';
+		$shown  = Style::apply( $stored );
+		$this->assertStringContainsString( '<div class="fc-report fc-style-mixed">', $shown );
+		$this->assertSame( $stored, str_replace( ' fc-style-mixed', '', $shown ), 'only the class differs' );
+		$this->assertSame( '<p>none</p>', Style::apply( '<p>none</p>' ) );
+	}
+
+	public function test_preview_renders_every_style_in_light_and_dark(): void {
+		foreach ( array_keys( Style::choices() ) as $key ) {
+			$html = Style::preview( (string) $key );
+			$this->assertSame( 2, substr_count( $html, 'class="fc-report fc-style-' . $key . '"' ) );
+			$this->assertStringContainsString( 'fc-style-frame-dark is-dark-theme', $html );
+			$this->assertStringContainsString( 'fc-bars', $html );
+		}
 	}
 }

@@ -9,6 +9,7 @@
 		attributes: {
 			count: { type: 'number', default: 10 },
 			filters: { type: 'boolean', default: true },
+			style: { type: 'string', default: '' },
 		},
 		edit: function ( props ) {
 			return el(
@@ -34,6 +35,20 @@
 							checked: props.attributes.filters,
 							onChange: function ( value ) {
 								props.setAttributes( { filters: value } );
+							},
+						} ),
+						el( components.SelectControl, {
+							label: __( 'Display style', 'cross-source-fact-check' ),
+							value: props.attributes.style,
+							options: [
+								{ label: __( 'As in the settings', 'cross-source-fact-check' ), value: '' },
+								{ label: __( 'Default', 'cross-source-fact-check' ), value: 'mixed' },
+								{ label: 'A', value: 'a' },
+								{ label: 'B', value: 'b' },
+								{ label: 'C', value: 'c' },
+							],
+							onChange: function ( value ) {
+								props.setAttributes( { style: value } );
 							},
 						} )
 					)

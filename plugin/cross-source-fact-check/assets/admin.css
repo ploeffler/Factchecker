@@ -21,3 +21,11 @@
 @media (prefers-color-scheme:dark){.fc-nav a.current{border-bottom-color:#72aee6}}
 .fc-dirty[hidden],.fc-nomatch[hidden]{display:none}
 .fc-settings .fc-panel>p.description:first-child{margin-top:14px}
+
+/* Preview of the display styles in the settings. */
+.fc-style-details { margin: 0 0 .6em; }
+.fc-style-details > summary { cursor: pointer; font-weight: 600; }
+.fc-style-preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1em; margin-top: .6em; }
+.fc-style-frame { padding: 1em; border: 1px solid #c3c4c7; border-radius: 4px; background: #fff; color: #1d2327; max-height: 28em; overflow: auto; }
+.fc-style-frame-dark { background: #1d2327; color: #e6e6e6; }
+.fc-style-frame-label { margin: 0 0 .5em; font-size: 11px; text-transform: uppercase; opacity: .7; }
