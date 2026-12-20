@@ -42,9 +42,12 @@ final class EventsWidget extends \WP_Widget {
 		}
 		$list = EventList::render(
 			array(
-				'count'   => (int) ( $instance['count'] ?? 5 ),
-				'filters' => ! empty( $instance['filters'] ),
-				'style'   => (string) ( $instance['style'] ?? '' ),
+				'count'       => (int) ( $instance['count'] ?? 5 ),
+				'filters'     => ! empty( $instance['filters'] ),
+				'style'       => (string) ( $instance['style'] ?? '' ),
+				'per_source'  => (int) ( $instance['per_source'] ?? 0 ),
+				'per_ressort' => (int) ( $instance['per_ressort'] ?? 0 ),
+				'mix'         => ! empty( $instance['mix'] ),
 			)
 		);
 		echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
@@ -93,6 +96,25 @@ final class EventsWidget extends \WP_Widget {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $key ), selected( $style, $key, false ), esc_html( strtoupper( 'mixed' === $key ? __( 'default', 'cross-source-fact-check' ) : $key ) ) );
 		}
 		echo '</select></p>';
+		foreach ( array(
+			'per_source'  => __( 'At most per source (0 = no limit)', 'cross-source-fact-check' ),
+			'per_ressort' => __( 'At most per section (0 = no limit)', 'cross-source-fact-check' ),
+		) as $key => $label ) {
+			printf(
+				'<p><label for="%1$s">%2$s</label> <input class="tiny-text" id="%1$s" name="%3$s" type="number" min="0" max="50" value="%4$d"></p>',
+				esc_attr( $this->get_field_id( $key ) ),
+				esc_html( $label ),
+				esc_attr( $this->get_field_name( $key ) ),
+				(int) ( $instance[ $key ] ?? 0 )
+			);
+		}
+		printf(
+			'<p><input class="checkbox" id="%1$s" name="%2$s" type="checkbox" value="1"%3$s> <label for="%1$s">%4$s</label></p>',
+			esc_attr( $this->get_field_id( 'mix' ) ),
+			esc_attr( $this->get_field_name( 'mix' ) ),
+			checked( ! empty( $instance['mix'] ), true, false ),
+			esc_html__( 'Mix sources', 'cross-source-fact-check' )
+		);
 		return '';
 	}
 
@@ -105,10 +127,13 @@ final class EventsWidget extends \WP_Widget {
 	 */
 	public function update( $new_instance, $old_instance ) {
 		return array(
-			'title'   => sanitize_text_field( (string) ( $new_instance['title'] ?? '' ) ),
-			'count'   => max( 1, min( 50, (int) ( $new_instance['count'] ?? 5 ) ) ),
-			'filters' => ! empty( $new_instance['filters'] ),
-			'style'   => '' === (string) ( $new_instance['style'] ?? '' ) ? '' : Style::sanitize( $new_instance['style'] ),
+			'title'       => sanitize_text_field( (string) ( $new_instance['title'] ?? '' ) ),
+			'count'       => max( 1, min( 50, (int) ( $new_instance['count'] ?? 5 ) ) ),
+			'filters'     => ! empty( $new_instance['filters'] ),
+			'style'       => '' === (string) ( $new_instance['style'] ?? '' ) ? '' : Style::sanitize( $new_instance['style'] ),
+			'per_source'  => max( 0, min( 50, (int) ( $new_instance['per_source'] ?? 0 ) ) ),
+			'per_ressort' => max( 0, min( 50, (int) ( $new_instance['per_ressort'] ?? 0 ) ) ),
+			'mix'         => ! empty( $new_instance['mix'] ),
 		);
 	}
 }

@@ -50,41 +50,53 @@ final class EventList {
 				'style'           => Frontend::STYLE,
 				'render_callback' => array( self::class, 'block' ),
 				'attributes'      => array(
-					'count'   => array(
+					'count'       => array(
 						'type'    => 'number',
 						'default' => 10,
 					),
-					'filters' => array(
+					'filters'     => array(
 						'type'    => 'boolean',
 						'default' => true,
 					),
-					'style'   => array(
+					'style'       => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'ressort' => array(
+					'ressort'     => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'rating'  => array(
+					'rating'      => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'country' => array(
+					'country'     => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'tag'     => array(
+					'tag'         => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'days'    => array(
+					'days'        => array(
 						'type'    => 'number',
 						'default' => 0,
 					),
-					'focus'   => array(
+					'focus'       => array(
 						'type'    => 'string',
 						'default' => '',
+					),
+					'per_source'  => array(
+						'type'    => 'number',
+						'default' => 0,
+					),
+					'per_ressort' => array(
+						'type'    => 'number',
+						'default' => 0,
+					),
+					'mix'         => array(
+						'type'    => 'boolean',
+						'default' => false,
 					),
 				),
 			)
@@ -106,30 +118,36 @@ final class EventList {
 	public static function shortcode( $atts ): string {
 		$atts = shortcode_atts(
 			array(
-				'count'   => 10,
-				'filters' => '1',
-				'ressort' => '',
-				'rating'  => '',
-				'country' => '',
-				'style'   => '',
-				'tag'     => '',
-				'days'    => 0,
-				'focus'   => '',
+				'count'       => 10,
+				'filters'     => '1',
+				'ressort'     => '',
+				'rating'      => '',
+				'country'     => '',
+				'style'       => '',
+				'tag'         => '',
+				'days'        => 0,
+				'focus'       => '',
+				'per_source'  => 0,
+				'per_ressort' => 0,
+				'mix'         => '0',
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::SHORTCODE
 		);
 		return self::render(
 			array(
-				'count'   => (int) $atts['count'],
-				'filters' => ! in_array( strtolower( (string) $atts['filters'] ), array( '0', 'false', 'no', '' ), true ),
-				'ressort' => (string) $atts['ressort'],
-				'rating'  => (string) $atts['rating'],
-				'country' => (string) $atts['country'],
-				'style'   => (string) $atts['style'],
-				'tag'     => (string) $atts['tag'],
-				'days'    => (int) $atts['days'],
-				'focus'   => (string) $atts['focus'],
+				'count'       => (int) $atts['count'],
+				'filters'     => ! in_array( strtolower( (string) $atts['filters'] ), array( '0', 'false', 'no', '' ), true ),
+				'ressort'     => (string) $atts['ressort'],
+				'rating'      => (string) $atts['rating'],
+				'country'     => (string) $atts['country'],
+				'style'       => (string) $atts['style'],
+				'tag'         => (string) $atts['tag'],
+				'days'        => (int) $atts['days'],
+				'focus'       => (string) $atts['focus'],
+				'per_source'  => (int) $atts['per_source'],
+				'per_ressort' => (int) $atts['per_ressort'],
+				'mix'         => ! in_array( strtolower( (string) $atts['mix'] ), array( '0', 'false', 'no', '' ), true ),
 			)
 		);
 	}
@@ -142,15 +160,18 @@ final class EventList {
 	public static function block( array $attributes ): string {
 		return self::render(
 			array(
-				'count'   => (int) ( $attributes['count'] ?? 10 ),
-				'filters' => ! empty( $attributes['filters'] ),
-				'style'   => (string) ( $attributes['style'] ?? '' ),
-				'ressort' => (string) ( $attributes['ressort'] ?? '' ),
-				'rating'  => (string) ( $attributes['rating'] ?? '' ),
-				'country' => (string) ( $attributes['country'] ?? '' ),
-				'tag'     => (string) ( $attributes['tag'] ?? '' ),
-				'days'    => (int) ( $attributes['days'] ?? 0 ),
-				'focus'   => (string) ( $attributes['focus'] ?? '' ),
+				'count'       => (int) ( $attributes['count'] ?? 10 ),
+				'filters'     => ! empty( $attributes['filters'] ),
+				'style'       => (string) ( $attributes['style'] ?? '' ),
+				'ressort'     => (string) ( $attributes['ressort'] ?? '' ),
+				'rating'      => (string) ( $attributes['rating'] ?? '' ),
+				'country'     => (string) ( $attributes['country'] ?? '' ),
+				'tag'         => (string) ( $attributes['tag'] ?? '' ),
+				'days'        => (int) ( $attributes['days'] ?? 0 ),
+				'focus'       => (string) ( $attributes['focus'] ?? '' ),
+				'per_source'  => (int) ( $attributes['per_source'] ?? 0 ),
+				'per_ressort' => (int) ( $attributes['per_ressort'] ?? 0 ),
+				'mix'         => ! empty( $attributes['mix'] ),
 			)
 		);
 	}
@@ -259,8 +280,18 @@ final class EventList {
 	public static function render( array $args ): string {
 		Frontend::enqueue();
 		$filters = self::filters( $args );
-		$posts   = get_posts( self::query_args( (int) ( $args['count'] ?? 10 ), $filters ) );
-		$html    = '<div class="fc-events ' . esc_attr( Style::css_class( (string) ( $args['style'] ?? '' ) ) ) . '">';
+		$count   = (int) ( $args['count'] ?? 10 );
+		$limited = (int) ( $args['per_source'] ?? 0 ) > 0 || (int) ( $args['per_ressort'] ?? 0 ) > 0 || ! empty( $args['mix'] );
+		$posts   = get_posts( self::query_args( $limited ? min( 50, $count * 3 ) : $count, $filters ) );
+		if ( $limited && $posts ) {
+			$by_id = array();
+			foreach ( $posts as $post ) {
+				$by_id[ $post->ID ] = $post;
+			}
+			$ids   = Limits::limit_list( array_keys( $by_id ), max( 0, (int) ( $args['per_source'] ?? 0 ) ), max( 0, (int) ( $args['per_ressort'] ?? 0 ) ), ! empty( $args['mix'] ) );
+			$posts = array_map( static fn( int $id ) => $by_id[ $id ], array_slice( $ids, 0, max( 1, min( 50, $count ) ) ) );
+		}
+		$html = '<div class="fc-events ' . esc_attr( Style::css_class( (string) ( $args['style'] ?? '' ) ) ) . '">';
 		if ( ! empty( $args['filters'] ) ) {
 			$html .= self::form( $filters, $args );
 		}
