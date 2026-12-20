@@ -45,6 +45,15 @@ final class OpenHands extends Base {
 			'base_url'  => array( __( 'Server URL', 'cross-source-fact-check' ), 'url', 'https://app.all-hands.dev' ),
 			'api_key'   => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
 			'llm_model' => array( __( 'Model as provider/model (empty = account default)', 'cross-source-fact-check' ), 'text', '' ),
+			'tools'     => array(
+				__( 'Tools: let the agent use the connectors set up in OpenHands (applies to the next "Initialize")', 'cross-source-fact-check' ),
+				'select',
+				'0',
+				array(
+					'0' => __( 'Off (no tools)', 'cross-source-fact-check' ),
+					'1' => __( 'On', 'cross-source-fact-check' ),
+				),
+			),
 		);
 	}
 
@@ -96,11 +105,16 @@ final class OpenHands extends Base {
 	/**
 	 * Instructions sent once when the anchor conversation starts.
 	 */
-	public static function anchor_prompt(): string {
-		return 'You are the checking service of the WordPress plugin Factchecker. In this conversation, checking tasks arrive one after another. '
+	public static function anchor_prompt( bool $tools = false ): string {
+		$prompt = 'You are the checking service of the WordPress plugin Factchecker. In this conversation, checking tasks arrive one after another. '
 			. 'Each task starts with a task ID and contains instructions, source texts and a JSON schema. '
-			. 'Answer every task with exactly one message that contains only a JSON object following the schema. '
-			. 'Use no tools, create no files and open no web pages. Confirm these instructions now with {"ready": true}.';
+			. 'Answer every task with exactly one message that contains only a JSON object following the schema. ';
+		if ( $tools ) {
+			return $prompt . 'You may use the tools of the connected services (MCP) to look things up, but create no files and run no code. '
+				. 'Quotes in your answer must come word for word from the source texts of the task; what you find elsewhere is only a hint and never evidence. '
+				. 'Confirm these instructions now with {"ready": true}.';
+		}
+		return $prompt . 'Use no tools, create no files and open no web pages. Confirm these instructions now with {"ready": true}.';
 	}
 
 	/**
@@ -138,7 +152,7 @@ final class OpenHands extends Base {
 				'content' => array(
 					array(
 						'type' => 'text',
-						'text' => self::anchor_prompt(),
+						'text' => self::anchor_prompt( '1' === $this->setting( 'tools' ) ),
 					),
 				),
 				'run'     => true,

@@ -18,10 +18,11 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Anthropic provider with structured JSON output.
  */
-final class Anthropic extends Base {
+final class Anthropic extends Base implements ToolCapable {
 
 	private const ENDPOINT = 'https://api.anthropic.com/v1/messages';
 	private const VERSION  = '2026-10-21';
+	private const MCP_BETA = 'mcp-client-2026-11-21';
 
 	/** {@inheritDoc} */
 	public static function id(): string {
@@ -40,7 +41,7 @@ final class Anthropic extends Base {
 			'model'        => array( __( 'Model', 'cross-source-fact-check' ), 'text', 'claude-opus-5-5' ),
 			'effort'       => array( __( 'Effort (low, medium, high)', 'cross-source-fact-check' ), 'text', 'medium' ),
 			'workspace_id' => array( __( 'Workspace ID (optional, only for keys tied to a workspace)', 'cross-source-fact-check' ), 'text', '' ),
-		);
+		) + Tools::fields();
 	}
 
 	/**
@@ -50,6 +51,34 @@ final class Anthropic extends Base {
 	 */
 	private function headers(): array {
 		return self::build_headers( $this->setting( 'api_key' ), $this->setting( 'workspace_id' ) );
+	}
+
+	/** {@inheritDoc} */
+	public function tools_ready(): bool {
+		return Tools::ready( $this->connection );
+	}
+
+	/** {@inheritDoc} */
+	public function complete_with_tools( string $system, string $user, array $schema ): array {
+		$config = Tools::config( $this->connection );
+		if ( null === $config ) {
+			throw new AiException( esc_html__( 'Tools are not set up.', 'cross-source-fact-check' ) );
+		}
+		Tools::count( $this->connection );
+		$log    = array();
+		$answer = $this->guarded(
+			function () use ( $system, $user, $schema, $config, &$log ): array {
+				$data = $this->request( $system, $user, $schema, $config );
+				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
+				$log  = is_array( $data ) ? Tools::log_from_blocks( (array) ( $data['content'] ?? array() ), $this->connection ) : array();
+				return array( self::parse( $data ), $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) ) );
+			},
+			$this->estimate( $system, $user )
+		);
+		return array(
+			'answer' => $answer,
+			'tools'  => $log,
+		);
 	}
 
 	/** {@inheritDoc} */
@@ -124,15 +153,39 @@ final class Anthropic extends Base {
 	 * @param string              $system System prompt.
 	 * @param string              $user   User prompt.
 	 * @param array<string,mixed> $schema JSON schema.
+	 * @param array<string,mixed>|null $tools Tool settings (see Tools::config()) or null.
 	 * @return mixed Decoded response.
 	 * @throws AiException On failure.
 	 */
-	private function request( string $system, string $user, array $schema ) {
+	private function request( string $system, string $user, array $schema, ?array $tools = null ) {
+		$headers = $this->headers();
+		$extra   = array();
+		if ( $tools ) {
+			$headers['anthropic-beta'] .= ',' . self::MCP_BETA;
+			$extra                      = array(
+				'mcp_servers' => array(
+					array(
+						'type'                => 'url',
+						'url'                 => $tools['url'],
+						'name'                => $tools['name'],
+						'authorization_token' => $tools['token'],
+					),
+				),
+				'tools'       => array(
+					array(
+						'type'            => 'mcp_toolset',
+						'mcp_server_name' => $tools['name'],
+						'default_config'  => array( 'enabled' => false ),
+						'configs'         => array_fill_keys( $tools['tools'], array( 'enabled' => true ) ),
+					),
+				),
+			);
+		}
 		return Http::ok(
 			'POST',
 			self::ENDPOINT,
-			$this->headers(),
-			array(
+			$headers,
+			$extra + array(
 				'model'         => $this->setting( 'model' ),
 				'max_tokens'    => 16000,
 				'system'        => $system,
@@ -175,10 +228,15 @@ final class Anthropic extends Base {
 		if ( 'max_tokens' === $stop ) {
 			throw new AiException( esc_html__( 'Claude: answer cut off (max_tokens).', 'cross-source-fact-check' ) );
 		}
+		$texts = array();
 		foreach ( (array) ( $data['content'] ?? array() ) as $block ) {
 			if ( is_array( $block ) && 'text' === ( $block['type'] ?? '' ) ) {
-				return Http::json_from_text( (string) $block['text'] );
+				$texts[] = (string) $block['text'];
 			}
+		}
+		if ( $texts ) {
+			// Without tools there is one text block. With tools the model may talk before it answers: the last one is the answer.
+			return Http::json_from_text( (string) end( $texts ) );
 		}
 		throw new AiException( esc_html__( 'Claude: no text block in the answer.', 'cross-source-fact-check' ) );
 	}

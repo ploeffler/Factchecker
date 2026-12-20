@@ -221,9 +221,10 @@ abstract class Base implements Provider, Driver {
 	 * True when every password field is empty.
 	 */
 	protected function lacks_key(): bool {
-		$has = false;
-		foreach ( static::fields() as $field => $def ) {
-			if ( 'password' === $def[1] ) {
+		$has    = false;
+		$fields = static::fields();
+		foreach ( $fields as $field => $def ) {
+			if ( 'password' === $def[1] && ( 'api_key' === $field || ! isset( $fields['api_key'] ) ) ) {
 				$has = true;
 				if ( '' !== $this->setting( $field ) ) {
 					return false;

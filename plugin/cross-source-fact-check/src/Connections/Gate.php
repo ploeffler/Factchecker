@@ -116,9 +116,11 @@ final class Gate {
 		if ( ! $driver_class ) {
 			return false;
 		}
-		$has = false;
-		foreach ( $driver_class::fields() as $key => $field ) {
-			if ( 'password' === ( $field[1] ?? '' ) ) {
+		$has    = false;
+		$fields = $driver_class::fields();
+		foreach ( $fields as $key => $field ) {
+			// With an "api_key" field only that one counts (other password fields are extras such as tool tokens).
+			if ( 'password' === ( $field[1] ?? '' ) && ( 'api_key' === $key || ! isset( $fields['api_key'] ) ) ) {
 				$has = true;
 				if ( '' !== $c->get( $key, (string) ( $field[2] ?? '' ) ) ) {
 					return false;
