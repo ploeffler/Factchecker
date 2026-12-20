@@ -1,0 +1,23 @@
+/* Factchecker admin screens */
+.fc-nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid #dcdcde}
+.fc-nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.fc-nav a.current{font-weight:600;border-bottom-color:#2271b1}
+.fc-nav-wrap{padding:8px 20px 0 0}
+.fc-settings .fc-search{margin:8px 0}
+.fc-settings .fc-tabs{margin-bottom:12px}
+.fc-settings .fc-unit,.fc-settings .description{color:#50575e}
+.fc-settings .fc-advanced{margin:12px 0;padding:4px 12px;border:1px solid #dcdcde;background:#fff}
+.fc-settings .fc-advanced summary{cursor:pointer;font-weight:600;padding:6px 0}
+.fc-settings .fc-hide{display:none}
+.fc-savebar{position:sticky;bottom:0;background:#f0f0f1;padding:10px 0;border-top:1px solid #dcdcde;z-index:5}
+.fc-dirty{color:#b32d2e;margin-left:12px}
+.fc-media-preview img{vertical-align:middle;margin-right:8px}
+.fc-ressorts-list{list-style:none;margin:0 0 12px;padding:0;max-width:40em}
+.fc-ressorts-list li{display:flex;align-items:center;gap:4px;margin:0 0 4px;padding:4px 6px;background:#fff;border:1px solid #c3c4c7}
+.fc-ressorts-list li.fc-over{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1}
+.fc-ressorts-list .fc-grip{cursor:grab;color:#787c82;padding:0 4px;user-select:none}
+.fc-ressorts-list input[type=text]{flex:1;min-width:8em}
+.fc-ressorts-list button{min-width:2em}
+@media (prefers-color-scheme:dark){.fc-nav a.current{border-bottom-color:#72aee6}}
+.fc-dirty[hidden],.fc-nomatch[hidden]{display:none}
+.fc-settings .fc-panel>p.description:first-child{margin-top:14px}

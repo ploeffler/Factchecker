@@ -1,7 +1,8 @@
 <?php
 /**
- * Backend page "Factchecker › Einstellungen": run interval, triggers,
- * grouping and check limits, retention, cron URL.
+ * Backend page "Factchecker › Einstellungen": tabs for run, grouping and
+ * check, posts, sections, images, filters and breaking news; basic fields
+ * first, advanced ones folded away, searchable, with help texts.
  *
  * @package Factchecker
  */
@@ -36,6 +37,7 @@ final class SettingsPage {
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 25 );
 		add_action( 'admin_init', array( self::class, 'settings' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
 	/**
@@ -149,7 +151,16 @@ final class SettingsPage {
 			Categories::RESSORTS_OPTION,
 			array(
 				'type'              => 'string',
-				'sanitize_callback' => static fn( $value ): string => implode( "\n", Categories::parse( sanitize_textarea_field( (string) $value ) ) ),
+				'sanitize_callback' => static fn( $value ): string => Categories::tree_text( Categories::parse_tree( sanitize_textarea_field( (string) $value ) ) ),
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Categories::DEPTH_OPTION,
+			array(
+				'type'              => 'integer',
+				'default'           => 3,
+				'sanitize_callback' => static fn( $value ): int => min( 5, max( 2, (int) $value ) ),
 			)
 		);
 		register_setting(
@@ -200,6 +211,387 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Tabs: key => label.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function tabs(): array {
+		return array(
+			'run'      => __( 'Run', 'cross-source-fact-check' ),
+			'check'    => __( 'Grouping & check', 'cross-source-fact-check' ),
+			'posts'    => __( 'Posts', 'cross-source-fact-check' ),
+			'sections' => __( 'Sections', 'cross-source-fact-check' ),
+			'images'   => __( 'Images', 'cross-source-fact-check' ),
+			'filters'  => __( 'Filters', 'cross-source-fact-check' ),
+			'breaking' => __( 'Breaking news', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Currently selected tab (URL parameter "tab"), the first one by default.
+	 */
+	public static function current_tab(): string {
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		return isset( self::tabs()[ $tab ] ) ? $tab : (string) array_key_first( self::tabs() );
+	}
+
+	/**
+	 * Help text, unit and advanced flag of the settings: option => help, unit, advanced.
+	 *
+	 * @return array<string,array{0:string,1:string,2:bool}>
+	 */
+	public static function info(): array {
+		return array(
+			'factchecker_interval_minutes'     => array( __( 'How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15.', 'cross-source-fact-check' ), __( 'minutes', 'cross-source-fact-check' ), false ),
+			'factchecker_fetch_batch'          => array( __( 'Limits the load of one run. Feeds not reached are fetched in the next run.', 'cross-source-fact-check' ), __( 'feeds', 'cross-source-fact-check' ), true ),
+			'factchecker_fulltext_per_run'     => array( __( 'Only for sources with "load article text". 0 turns loading article pages off.', 'cross-source-fact-check' ), __( 'pages', 'cross-source-fact-check' ), true ),
+			'factchecker_retention_days'       => array( __( 'Reports that did not become a post are removed after this time. Posts stay.', 'cross-source-fact-check' ), __( 'days', 'cross-source-fact-check' ), true ),
+			'factchecker_group_window_hours'   => array( __( 'Reports further apart than this are not put into one event.', 'cross-source-fact-check' ), __( 'hours', 'cross-source-fact-check' ), true ),
+			'factchecker_pair_max'             => array( __( 'Limits the AI calls for grouping in one run. 0 never asks the AI.', 'cross-source-fact-check' ), __( 'cases', 'cross-source-fact-check' ), true ),
+			'factchecker_check_min_publishers' => array( __( 'Events with fewer outlets wait for more reports before the AI checks them.', 'cross-source-fact-check' ), __( 'outlets', 'cross-source-fact-check' ), false ),
+			'factchecker_check_per_run'        => array( __( 'Protects your AI budget and keeps a run short.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
+			'factchecker_check_daily_limit'    => array( __( 'Hard limit per 24 hours, whatever the other settings say.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
+			Images::AI_DAY_OPTION              => array( __( '0 = no AI images. Every image uses credit of your OpenAI account.', 'cross-source-fact-check' ), __( 'images', 'cross-source-fact-check' ), true ),
+			Images::DEFAULT_OPTION             => array( __( 'Used when neither the sources nor the AI supply an image.', 'cross-source-fact-check' ), '', true ),
+			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
+			Publisher::THRESHOLD_OPTION        => array( __( 'Events with fewer outlets wait until more report; officially confirmed events are always posted.', 'cross-source-fact-check' ), __( 'outlets', 'cross-source-fact-check' ), false ),
+			'factchecker_trigger_on_visit'     => array( __( 'Without a system cron this keeps the plugin running. With an external cron you can switch it off.', 'cross-source-fact-check' ), '', false ),
+			'factchecker_pair_judge'           => array( __( 'Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart.', 'cross-source-fact-check' ), '', false ),
+			ClaimReview::OPTION                => array( __( 'Helps search engines show the rating. Does not change what visitors see.', 'cross-source-fact-check' ), '', true ),
+		);
+	}
+
+	/**
+	 * Tab of an option.
+	 *
+	 * @param string $option Option name.
+	 */
+	private static function tab_of( string $option ): string {
+		$map = array(
+			'factchecker_interval_minutes'     => 'run',
+			'factchecker_fetch_batch'          => 'run',
+			'factchecker_fulltext_per_run'     => 'run',
+			'factchecker_retention_days'       => 'run',
+			'factchecker_trigger_on_visit'     => 'run',
+			'factchecker_group_window_hours'   => 'check',
+			'factchecker_pair_max'             => 'check',
+			'factchecker_pair_judge'           => 'check',
+			'factchecker_check_min_publishers' => 'check',
+			'factchecker_check_per_run'        => 'check',
+			'factchecker_check_daily_limit'    => 'check',
+			Images::AI_DAY_OPTION              => 'images',
+			Images::DEFAULT_OPTION             => 'images',
+			Publisher::THRESHOLD_OPTION        => 'posts',
+			ClaimReview::OPTION                => 'posts',
+		);
+		return $map[ $option ] ?? 'posts';
+	}
+
+	/**
+	 * Loads script and style on this page only.
+	 *
+	 * @param string $hook Admin page hook.
+	 */
+	public static function assets( string $hook ): void {
+		if ( false === strpos( $hook, self::SLUG ) ) {
+			return;
+		}
+		wp_enqueue_media();
+		wp_enqueue_style( 'factchecker-admin', plugins_url( 'assets/admin.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
+		wp_enqueue_script( 'factchecker-admin-settings', plugins_url( 'assets/admin-settings.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
+		wp_localize_script(
+			'factchecker-admin-settings',
+			'factcheckerSettings',
+			array(
+				'maxDepth' => Categories::max_depth() - 1,
+				'i18n'     => array(
+					'noMatch'   => __( 'No setting matches your search.', 'cross-source-fact-check' ),
+					'unsaved'   => __( 'You have unsaved changes.', 'cross-source-fact-check' ),
+					'copied'    => __( 'Copied', 'cross-source-fact-check' ),
+					'chooseImg' => __( 'Choose default image', 'cross-source-fact-check' ),
+					'useImg'    => __( 'Use this image', 'cross-source-fact-check' ),
+					'remove'    => __( 'Remove', 'cross-source-fact-check' ),
+					'up'        => __( 'Move up', 'cross-source-fact-check' ),
+					'down'      => __( 'Move down', 'cross-source-fact-check' ),
+					'indent'    => __( 'Make a sub-section', 'cross-source-fact-check' ),
+					'outdent'   => __( 'Move out of the sub-section', 'cross-source-fact-check' ),
+					'add'       => __( 'Add section', 'cross-source-fact-check' ),
+					'name'      => __( 'Section name', 'cross-source-fact-check' ),
+					'drag'      => __( 'Drag to reorder', 'cross-source-fact-check' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Starts a table row; the closing is done by row_end().
+	 *
+	 * @param string $label Label text.
+	 * @param string $field_id Id of the field the label belongs to ('' = plain heading).
+	 */
+	private static function row_start( string $label, string $field_id = '' ): void {
+		echo '<tr class="fc-field"><th scope="row">';
+		echo '' === $field_id ? esc_html( $label ) : '<label for="' . esc_attr( $field_id ) . '">' . esc_html( $label ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+		echo '</th><td>';
+	}
+
+	/**
+	 * Ends a table row, with an optional help text.
+	 *
+	 * @param string $help Help text.
+	 */
+	private static function row_end( string $help = '' ): void {
+		if ( '' !== $help ) {
+			echo '<p class="description">' . esc_html( $help ) . '</p>';
+		}
+		echo '</td></tr>';
+	}
+
+	/**
+	 * One number field with unit, default and range.
+	 *
+	 * @param string $option Option name.
+	 * @param int[]  $spec   default, min, max.
+	 * @param string $label  Label.
+	 * @param int    $value  Current value (default: the option).
+	 */
+	private static function number_row( string $option, array $spec, string $label, ?int $value = null ): void {
+		[ $default, $min, $max ] = $spec;
+		$help                    = self::info()[ $option ][0] ?? '';
+		$unit                    = self::info()[ $option ][1] ?? '';
+		$id                      = 'fc_' . sanitize_key( $option );
+		self::row_start( $label, $id );
+		echo '<input type="number" class="small-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $option ) . '" min="' . (int) $min . '" max="' . (int) $max . '" value="' . (int) ( $value ?? get_option( $option, $default ) ) . '" data-default="' . (int) $default . '">';
+		echo '' !== $unit ? ' <span class="fc-unit">' . esc_html( $unit ) . '</span>' : '';
+		/* translators: 1: default value, 2: smallest value, 3: largest value */
+		self::row_end( trim( $help . ' ' . sprintf( __( 'Default: %1$d (allowed: %2$d to %3$d).', 'cross-source-fact-check' ), $default, $min, $max ) ) );
+	}
+
+	/**
+	 * One on/off switch.
+	 *
+	 * @param string $option  Option name.
+	 * @param bool   $on_by_default Default.
+	 * @param string $label         Label.
+	 */
+	private static function switch_row( string $option, bool $on_by_default, string $label ): void {
+		self::row_start( $label );
+		echo '<input type="hidden" name="' . esc_attr( $option ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( $option ) . '" value="1" data-default="' . (int) $on_by_default . '"' . checked( (bool) get_option( $option, $on_by_default ), true, false ) . '> ' . esc_html__( 'on', 'cross-source-fact-check' ) . '</label>';
+		self::row_end( self::info()[ $option ][0] ?? '' );
+	}
+
+	/**
+	 * Opens the table of a tab part; advanced parts are folded away.
+	 *
+	 * @param bool $advanced Advanced part.
+	 */
+	private static function part_start( bool $advanced ): void {
+		if ( $advanced ) {
+			echo '<details class="fc-advanced"><summary>' . esc_html__( 'Advanced settings', 'cross-source-fact-check' ) . '</summary><p><button type="button" class="button-link fc-reset">' . esc_html__( 'Reset these fields to their defaults', 'cross-source-fact-check' ) . '</button></p>';
+		}
+		echo '<table class="form-table" role="presentation">';
+	}
+
+	/**
+	 * Closes a tab part.
+	 *
+	 * @param bool $advanced Advanced part.
+	 */
+	private static function part_end( bool $advanced ): void {
+		echo '</table>';
+		if ( $advanced ) {
+			echo '</details>';
+		}
+	}
+
+	/**
+	 * Number and switch settings of a tab, basic first, then advanced.
+	 *
+	 * @param string $tab Tab key.
+	 */
+	private static function simple_fields( string $tab ): void {
+		foreach ( array( false, true ) as $advanced ) {
+			ob_start();
+			foreach ( self::numbers() as $option => $spec ) {
+				if ( self::tab_of( $option ) === $tab && ( self::info()[ $option ][2] ?? false ) === $advanced ) {
+					self::number_row( $option, $spec, $spec[3] );
+				}
+			}
+			foreach ( self::switches() as $option => [ $default, $label ] ) {
+				if ( self::tab_of( $option ) === $tab && ( self::info()[ $option ][2] ?? false ) === $advanced ) {
+					self::switch_row( $option, $default, $label );
+				}
+			}
+			$rows = (string) ob_get_clean();
+			if ( '' !== $rows ) {
+				self::part_start( $advanced );
+				echo $rows; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped rows above.
+				self::part_end( $advanced );
+			}
+		}
+	}
+
+	/**
+	 * Tab "Run": interval, trigger, feed limits, retention and the cron address.
+	 */
+	private static function tab_run(): void {
+		self::simple_fields( 'run' );
+		$url = add_query_arg( 'key', Triggers::key(), rest_url( 'factchecker/v1/run' ) );
+		echo '<h2>' . esc_html__( 'External cron', 'cross-source-fact-check' ) . '</h2><p>' . esc_html__( 'This address starts a run, for example from a system cron or an uptime service. It contains a secret key.', 'cross-source-fact-check' ) . '</p>';
+		echo '<p><input type="text" readonly class="large-text code" id="fc_cron_url" value="' . esc_attr( $url ) . '"> <button type="button" class="button fc-copy" data-target="fc_cron_url">' . esc_html__( 'Copy', 'cross-source-fact-check' ) . '</button></p>';
+		echo '<p>' . esc_html__( 'Or on the server:', 'cross-source-fact-check' ) . ' <code>wp factchecker run</code></p>';
+	}
+
+	/**
+	 * Tab "Grouping & check".
+	 */
+	private static function tab_check(): void {
+		self::simple_fields( 'check' );
+	}
+
+	/**
+	 * Row with radio buttons.
+	 *
+	 * @param string               $label   Row label.
+	 * @param string               $name    Field name.
+	 * @param array<string,string> $choices Choices.
+	 * @param string               $current Current value.
+	 * @param string               $help    Help text.
+	 */
+	private static function radio_row( string $label, string $name, array $choices, string $current, string $help = '' ): void {
+		self::row_start( $label );
+		foreach ( $choices as $key => $text ) {
+			echo '<label><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) $key ) . '"' . checked( $current, (string) $key, false ) . '> ' . esc_html( $text ) . '</label><br>';
+		}
+		self::row_end( $help );
+	}
+
+	/**
+	 * Tab "Posts".
+	 */
+	private static function tab_posts(): void {
+		self::part_start( false );
+		self::radio_row( __( 'Publishing', 'cross-source-fact-check' ), Publisher::MODE_OPTION, Publisher::modes(), Publisher::mode() );
+		self::number_row( Publisher::THRESHOLD_OPTION, self::numbers()[ Publisher::THRESHOLD_OPTION ], self::numbers()[ Publisher::THRESHOLD_OPTION ][3] );
+		self::row_start( __( 'Language of posts', 'cross-source-fact-check' ), 'fc_target_language' );
+		echo '<select id="fc_target_language" name="' . esc_attr( Target::OPTION ) . '">';
+		$chosen = Target::sanitize( get_option( Target::OPTION, '' ) );
+		/* translators: %s: language of the WordPress site */
+		echo '<option value=""' . selected( $chosen, '', false ) . '>' . esc_html( sprintf( __( 'Language of this site (%s)', 'cross-source-fact-check' ), Target::name( (string) get_locale() ) ) ) . '</option>';
+		foreach ( Target::names() as $code => $name ) {
+			echo '<option value="' . esc_attr( $code ) . '"' . selected( $chosen, $code, false ) . '>' . esc_html( $name ) . '</option>';
+		}
+		echo '</select>';
+		self::row_end( __( 'Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English and German); the AI text follows any language.', 'cross-source-fact-check' ) );
+		self::radio_row( __( 'Length of posts', 'cross-source-fact-check' ), Length::OPTION, Length::labels(), Length::level(), __( 'The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …', 'cross-source-fact-check' ) );
+		self::row_start( __( 'Author of posts', 'cross-source-fact-check' ), 'fc_author' );
+		wp_dropdown_users(
+			array(
+				'name'             => Publisher::AUTHOR_OPTION,
+				'id'               => 'fc_author',
+				'selected'         => (int) get_option( Publisher::AUTHOR_OPTION, 0 ),
+				'show_option_none' => __( 'first administrator', 'cross-source-fact-check' ),
+				'capability'       => array( 'edit_posts' ),
+			)
+		);
+		self::row_end();
+		self::part_end( false );
+		self::part_start( true );
+		self::row_start( __( 'Different length per language', 'cross-source-fact-check' ) );
+		self::length_table();
+		self::row_end( __( 'Overrides the length above for posts in that language.', 'cross-source-fact-check' ) );
+		self::switch_row( ClaimReview::OPTION, true, self::switches()[ ClaimReview::OPTION ][1] );
+		self::part_end( true );
+	}
+
+	/**
+	 * Table "language → length"; further rows are added by the script.
+	 */
+	private static function length_table(): void {
+		$name = Length::LANGUAGES_OPTION;
+		$rows = array();
+		foreach ( (array) get_option( $name, array() ) as $code => $level ) {
+			$rows[] = array( (string) $code, (string) $level );
+		}
+		$rows[] = array( '', Length::DEFAULT_LEVEL );
+		echo '<table class="widefat fc-lang-table" style="max-width:34em"><tbody>';
+		foreach ( $rows as $i => [ $code, $level ] ) {
+			echo '<tr><td><select name="' . esc_attr( $name . '[' . $i . '][code]' ) . '" aria-label="' . esc_attr__( 'Language', 'cross-source-fact-check' ) . '"><option value="">' . esc_html__( '– language –', 'cross-source-fact-check' ) . '</option>';
+			foreach ( Target::names() as $key => $label ) {
+				echo '<option value="' . esc_attr( $key ) . '"' . selected( $code, $key, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select></td><td><select name="' . esc_attr( $name . '[' . $i . '][level]' ) . '" aria-label="' . esc_attr__( 'Length', 'cross-source-fact-check' ) . '">';
+			foreach ( Length::labels() as $key => $label ) {
+				echo '<option value="' . esc_attr( $key ) . '"' . selected( $level, $key, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select></td></tr>';
+		}
+		echo '</tbody></table><p><button type="button" class="button fc-add-lang">' . esc_html__( 'Add language', 'cross-source-fact-check' ) . '</button></p>';
+	}
+
+	/**
+	 * Tab "Sections": editable list with sub-sections.
+	 */
+	private static function tab_sections(): void {
+		echo '<p class="description">' . esc_html__( 'The AI assigns each event to one of these sections and, where one fits, to a sub-section. "Other" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section.', 'cross-source-fact-check' ) . '</p>';
+		echo '<div class="fc-ressorts" data-max-depth="' . (int) ( Categories::max_depth() - 1 ) . '"><textarea id="fc_ressorts" class="fc-ressorts-text large-text code" name="' . esc_attr( Categories::RESSORTS_OPTION ) . '" rows="10">' . esc_textarea( Categories::tree_text( Categories::tree() ) ) . '</textarea></div>';
+		echo '<p class="description fc-ressorts-nojs">' . esc_html__( 'Without the script: one section per line, a sub-section as "Politics > Domestic".', 'cross-source-fact-check' ) . '</p>';
+		self::part_start( false );
+		self::row_start( __( 'Parent category', 'cross-source-fact-check' ), 'fc_parent' );
+		wp_dropdown_categories(
+			array(
+				'name'              => Categories::PARENT_OPTION,
+				'id'                => 'fc_parent',
+				'hide_empty'        => false,
+				'hierarchical'      => true,
+				'selected'          => Categories::parent(),
+				'show_option_none'  => __( '– none –', 'cross-source-fact-check' ),
+				'option_none_value' => 0,
+			)
+		);
+		self::row_end( __( 'All sections are children of this category.', 'cross-source-fact-check' ) );
+		self::part_end( false );
+		self::part_start( true );
+		self::number_row( Categories::DEPTH_OPTION, array( 3, 2, 5 ), __( 'Category levels', 'cross-source-fact-check' ), Categories::max_depth() );
+		self::part_end( true );
+	}
+
+	/**
+	 * Tab "Images".
+	 */
+	private static function tab_images(): void {
+		self::part_start( false );
+		$state = Images::ai_ready()
+			? sprintf( /* translators: %d: number */ __( 'AI images: ready, %d left today.', 'cross-source-fact-check' ), Images::ai_left() )
+			: ( '' === \Factchecker\AI\Settings::get( \Factchecker\AI\OpenAI::class, 'api_key' ) ? __( 'AI images: not possible, no OpenAI key in the AI settings.', 'cross-source-fact-check' ) : __( 'AI images: daily limit reached or set to 0.', 'cross-source-fact-check' ) );
+		$error = (array) get_option( Images::ERROR_OPTION, array() );
+		if ( ! empty( $error['message'] ) ) {
+			$state .= ' ' . sprintf( /* translators: 1: time, 2: message */ __( 'Last error (%1$s): %2$s', 'cross-source-fact-check' ), wp_date( 'j.n. H:i', (int) $error['at'] ), $error['message'] );
+		}
+		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( 'Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an OpenAI key (AI settings), are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
+		self::part_end( false );
+		self::part_start( true );
+		self::number_row( Images::AI_DAY_OPTION, self::numbers()[ Images::AI_DAY_OPTION ], self::numbers()[ Images::AI_DAY_OPTION ][3] );
+		$id = (int) get_option( Images::DEFAULT_OPTION, 0 );
+		self::row_start( __( 'Default featured image', 'cross-source-fact-check' ), 'fc_default_image' );
+		echo '<div class="fc-media"><span class="fc-media-preview">' . ( $id ? wp_get_attachment_image( $id, array( 96, 96 ) ) : '' ) . '</span> <input type="hidden" id="fc_default_image" name="' . esc_attr( Images::DEFAULT_OPTION ) . '" value="' . (int) $id . '" data-default="0"> <button type="button" class="button fc-media-pick">' . esc_html__( 'Choose image', 'cross-source-fact-check' ) . '</button> <button type="button" class="button-link fc-media-clear">' . esc_html__( 'Remove', 'cross-source-fact-check' ) . '</button></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- image tag from WordPress.
+		self::row_end( self::info()[ Images::DEFAULT_OPTION ][0] );
+		self::part_end( true );
+	}
+
+	/**
+	 * Tab "Filters".
+	 */
+	private static function tab_filters(): void {
+		self::part_start( false );
+		self::row_start( __( 'Rules for all sources', 'cross-source-fact-check' ), 'fc_filter_rules' );
+		echo '<textarea id="fc_filter_rules" name="factchecker_filter_rules" class="large-text code" rows="8">' . esc_textarea( (string) get_option( 'factchecker_filter_rules', '' ) ) . '</textarea>';
+		SourcesAdmin::rules_help();
+		self::row_end();
+		self::part_end( false );
+	}
+
+	/**
 	 * Breaking-news numbers: key => label, with bounds from Detector::settings().
 	 *
 	 * @return array<string,string>
@@ -236,105 +628,63 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Renders the breaking-news section.
+	 * Tab "Breaking news".
 	 */
-	private static function render_breaking(): void {
+	private static function tab_breaking(): void {
 		$s    = BreakingStage::settings();
 		$name = BreakingStage::OPTION;
-		echo '<h2>' . esc_html__( 'Breaking news alerts', 'cross-source-fact-check' ) . '</h2><p>' . esc_html__( 'Breaking news is published at once as a post with the note "Check in progress", in the category "Breaking news" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source.', 'cross-source-fact-check' ) . '</p><table class="form-table" role="presentation">';
-		echo '<tr><th>' . esc_html__( 'Detection', 'cross-source-fact-check' ) . '</th><td><label><input type="checkbox" name="' . esc_attr( $name ) . '[enabled]" value="1"' . checked( $s['enabled'], true, false ) . '> ' . esc_html__( 'on', 'cross-source-fact-check' ) . '</label></td></tr>';
+		echo '<p class="description">' . esc_html__( 'Breaking news is published at once as a post with the note "Check in progress", in the category "Breaking news" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source.', 'cross-source-fact-check' ) . '</p>';
+		self::part_start( false );
+		self::row_start( __( 'Detection', 'cross-source-fact-check' ) );
+		echo '<label><input type="checkbox" name="' . esc_attr( $name ) . '[enabled]" value="1"' . checked( $s['enabled'], true, false ) . '> ' . esc_html__( 'on', 'cross-source-fact-check' ) . '</label>';
+		self::row_end();
+		self::row_start( __( 'Region', 'cross-source-fact-check' ), 'fc_breaking_region' );
+		echo '<textarea id="fc_breaking_region" name="' . esc_attr( $name ) . '[region]" rows="8" cols="30">' . esc_textarea( $s['region'] ) . '</textarea>';
+		self::row_end( __( 'Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off.', 'cross-source-fact-check' ) );
+		self::row_start( __( 'Banner', 'cross-source-fact-check' ) );
+		echo '<input type="hidden" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="1"' . checked( (string) get_option( Banner::AUTO_OPTION, '1' ), '1', false ) . '> ' . esc_html__( 'show at the top of every page', 'cross-source-fact-check' ) . '</label>';
+		self::row_end( __( 'Otherwise anywhere with the block "Breaking news" or the shortcode [factchecker_breaking].', 'cross-source-fact-check' ) );
+		self::part_end( false );
+		self::part_start( true );
 		foreach ( self::breaking_numbers() as $key => $label ) {
-			$min = Detector::settings( array( $key => PHP_INT_MIN ) )[ $key ];
-			$max = Detector::settings( array( $key => PHP_INT_MAX ) )[ $key ];
-			echo '<tr><th><label for="fc_breaking_' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><input type="number" id="fc_breaking_' . esc_attr( $key ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" min="' . (int) $min . '" max="' . (int) $max . '" value="' . (int) $s[ $key ] . '"></td></tr>';
+			$min  = Detector::settings( array( $key => PHP_INT_MIN ) )[ $key ];
+			$max  = Detector::settings( array( $key => PHP_INT_MAX ) )[ $key ];
+			$unit = str_ends_with( $key, '_minutes' ) ? __( 'minutes', 'cross-source-fact-check' ) : ( str_ends_with( $key, '_hours' ) ? __( 'hours', 'cross-source-fact-check' ) : '' );
+			$id   = 'fc_breaking_' . $key;
+			self::row_start( $label, $id );
+			echo '<input type="number" class="small-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" min="' . (int) $min . '" max="' . (int) $max . '" value="' . (int) $s[ $key ] . '" data-default="' . (int) Detector::settings( array() )[ $key ] . '">';
+			echo '' !== $unit ? ' <span class="fc-unit">' . esc_html( $unit ) . '</span>' : '';
+			self::row_end();
 		}
-		echo '<tr><th><label for="fc_breaking_region">' . esc_html__( 'Region', 'cross-source-fact-check' ) . '</label></th><td><textarea id="fc_breaking_region" name="' . esc_attr( $name ) . '[region]" rows="8" cols="30">' . esc_textarea( $s['region'] ) . '</textarea><p class="description">' . esc_html__( 'Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off.', 'cross-source-fact-check' ) . '</p></td></tr>';
-		echo '<tr><th>' . esc_html__( 'Banner', 'cross-source-fact-check' ) . '</th><td><input type="hidden" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( Banner::AUTO_OPTION ) . '" value="1"' . checked( (string) get_option( Banner::AUTO_OPTION, '1' ), '1', false ) . '> ' . esc_html__( 'show at the top of every page', 'cross-source-fact-check' ) . '</label><p class="description">' . esc_html__( 'Otherwise anywhere with the block "Breaking news" or the shortcode [factchecker_breaking].', 'cross-source-fact-check' ) . '</p></td></tr></table>';
+		self::part_end( true );
 	}
 
 	/**
 	 * Renders the page.
 	 */
 	public static function render(): void {
-		echo '<div class="wrap">';
+		$active = self::current_tab();
+		echo '<div class="wrap fc-settings">';
 		Branding::heading( __( 'Settings', 'cross-source-fact-check' ) );
-		echo '<form method="post" action="options.php">';
+		Branding::nav( self::SLUG );
+		settings_errors();
+		echo '<p class="fc-search"><label class="screen-reader-text" for="fc-settings-search">' . esc_html__( 'Search settings', 'cross-source-fact-check' ) . '</label><input type="search" id="fc-settings-search" class="regular-text" placeholder="' . esc_attr__( 'Search settings …', 'cross-source-fact-check' ) . '"></p>';
+		echo '<form method="post" action="options.php" id="fc-settings-form">';
 		settings_fields( self::GROUP );
-		echo '<table class="form-table" role="presentation">';
-		foreach ( self::numbers() as $option => [ $default, $min, $max, $label ] ) {
-			echo '<tr><th><label for="' . esc_attr( $option ) . '">' . esc_html( $label ) . '</label></th><td><input type="number" id="' . esc_attr( $option ) . '" name="' . esc_attr( $option ) . '" min="' . (int) $min . '" max="' . (int) $max . '" value="' . (int) get_option( $option, $default ) . '"></td></tr>';
+		echo '<h2 class="nav-tab-wrapper fc-tabs" role="tablist">';
+		foreach ( self::tabs() as $key => $label ) {
+			echo '<a href="' . esc_url( add_query_arg( 'tab', $key, admin_url( 'admin.php?page=' . self::SLUG ) ) ) . '" class="nav-tab' . ( $key === $active ? ' nav-tab-active' : '' ) . '" role="tab" id="fc-tab-' . esc_attr( $key ) . '" data-tab="' . esc_attr( $key ) . '" aria-controls="fc-panel-' . esc_attr( $key ) . '" aria-selected="' . ( $key === $active ? 'true' : 'false' ) . '">' . esc_html( $label ) . '</a>';
 		}
-		foreach ( self::switches() as $option => [ $default, $label ] ) {
-			echo '<tr><th>' . esc_html( $label ) . '</th><td><input type="hidden" name="' . esc_attr( $option ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( $option ) . '" value="1"' . checked( (bool) get_option( $option, $default ), true, false ) . '> ' . esc_html__( 'on', 'cross-source-fact-check' ) . '</label></td></tr>';
+		echo '</h2>';
+		foreach ( array_keys( self::tabs() ) as $key ) {
+			echo '<div class="fc-panel" role="tabpanel" id="fc-panel-' . esc_attr( $key ) . '" data-tab="' . esc_attr( $key ) . '" aria-labelledby="fc-tab-' . esc_attr( $key ) . '"' . ( $key === $active ? '' : ' hidden' ) . '>';
+			self::{'tab_' . $key}();
+			echo '</div>';
 		}
-		echo '</table><h2>' . esc_html__( 'Posts', 'cross-source-fact-check' ) . '</h2><table class="form-table" role="presentation">';
-		echo '<tr><th>' . esc_html__( 'Publishing', 'cross-source-fact-check' ) . '</th><td>';
-		foreach ( Publisher::modes() as $key => $label ) {
-			echo '<label><input type="radio" name="' . esc_attr( Publisher::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Publisher::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
-		}
-		echo '</td></tr><tr><th><label for="fc_target_language">' . esc_html__( 'Language of posts', 'cross-source-fact-check' ) . '</label></th><td><select id="fc_target_language" name="' . esc_attr( Target::OPTION ) . '">';
-		$chosen = Target::sanitize( get_option( Target::OPTION, '' ) );
-		/* translators: %s: language of the WordPress site */
-		echo '<option value=""' . selected( $chosen, '', false ) . '>' . esc_html( sprintf( __( 'Language of this site (%s)', 'cross-source-fact-check' ), Target::name( (string) get_locale() ) ) ) . '</option>';
-		foreach ( Target::names() as $code => $name ) {
-			echo '<option value="' . esc_attr( $code ) . '"' . selected( $chosen, $code, false ) . '>' . esc_html( $name ) . '</option>';
-		}
-		echo '</select><p class="description">' . esc_html__( 'Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English and German); the AI text follows any language.', 'cross-source-fact-check' ) . '</p>';
-		echo '</td></tr><tr><th>' . esc_html__( 'Featured image', 'cross-source-fact-check' ) . '</th><td>';
-		foreach ( Images::modes() as $key => $label ) {
-			echo '<label><input type="radio" name="' . esc_attr( Images::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Images::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
-		}
-		$state = Images::ai_ready()
-			? sprintf( /* translators: %d: number */ __( 'AI images: ready, %d left today.', 'cross-source-fact-check' ), Images::ai_left() )
-			: ( '' === \Factchecker\AI\Settings::get( \Factchecker\AI\OpenAI::class, 'api_key' ) ? __( 'AI images: not possible, no OpenAI key in the AI settings.', 'cross-source-fact-check' ) : __( 'AI images: daily limit reached or set to 0.', 'cross-source-fact-check' ) );
-		$error = (array) get_option( Images::ERROR_OPTION, array() );
-		if ( ! empty( $error['message'] ) ) {
-			$state .= ' ' . sprintf( /* translators: 1: time, 2: message */ __( 'Last error (%1$s): %2$s', 'cross-source-fact-check' ), wp_date( 'j.n. H:i', (int) $error['at'] ), $error['message'] );
-		}
-		echo '<p><strong>' . esc_html( $state ) . '</strong></p>';
-		echo '<p class="description">' . esc_html__( 'Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an OpenAI key (AI settings), are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) . '</p>';
-		echo '</td></tr><tr><th>' . esc_html__( 'Length of posts', 'cross-source-fact-check' ) . '</th><td>';
-		foreach ( Length::labels() as $key => $label ) {
-			echo '<label><input type="radio" name="' . esc_attr( Length::OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Length::level(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
-		}
-		$overrides = '';
-		foreach ( (array) get_option( Length::LANGUAGES_OPTION, array() ) as $code => $level ) {
-			$overrides .= $code . '=' . $level . "\n";
-		}
-		echo '<p class="description">' . esc_html__( 'The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …', 'cross-source-fact-check' ) . '</p>';
-		echo '<p><label for="fc_length_languages">' . esc_html__( 'Different length per language (one "code=level" per line, e.g. en=long)', 'cross-source-fact-check' ) . '</label><br><textarea id="fc_length_languages" name="' . esc_attr( Length::LANGUAGES_OPTION ) . '" rows="3" cols="20">' . esc_textarea( $overrides ) . '</textarea></p>';
-		echo '</td></tr><tr><th><label for="fc_parent">' . esc_html__( 'Parent category', 'cross-source-fact-check' ) . '</label></th><td>';
-		wp_dropdown_categories(
-			array(
-				'name'              => Categories::PARENT_OPTION,
-				'id'                => 'fc_parent',
-				'hide_empty'        => false,
-				'hierarchical'      => true,
-				'selected'          => Categories::parent(),
-				'show_option_none'  => __( '– none –', 'cross-source-fact-check' ),
-				'option_none_value' => 0,
-			)
-		);
-		echo '<p class="description">' . esc_html__( 'All sections are children of this category.', 'cross-source-fact-check' ) . '</p></td></tr>';
-		echo '<tr><th><label for="fc_ressorts">' . esc_html__( 'Sections', 'cross-source-fact-check' ) . '</label></th><td><textarea id="fc_ressorts" name="' . esc_attr( Categories::RESSORTS_OPTION ) . '" rows="9" cols="30">' . esc_textarea( implode( "\n", Categories::ressorts() ) ) . '</textarea><p class="description">' . esc_html__( 'One per line. The AI assigns each event to one of them and never adds new ones; "Other" is always included.', 'cross-source-fact-check' ) . '</p></td></tr>';
-		echo '<tr><th><label for="fc_author">' . esc_html__( 'Author of posts', 'cross-source-fact-check' ) . '</label></th><td>';
-		wp_dropdown_users(
-			array(
-				'name'             => Publisher::AUTHOR_OPTION,
-				'id'               => 'fc_author',
-				'selected'         => (int) get_option( Publisher::AUTHOR_OPTION, 0 ),
-				'show_option_none' => __( 'first administrator', 'cross-source-fact-check' ),
-				'capability'       => array( 'edit_posts' ),
-			)
-		);
-		echo '</td></tr></table>';
-		echo '<h2>' . esc_html__( 'Filters for all sources', 'cross-source-fact-check' ) . '</h2><table class="form-table" role="presentation"><tr><th><label for="fc_filter_rules">' . esc_html__( 'Rules', 'cross-source-fact-check' ) . '</label></th><td><textarea id="fc_filter_rules" name="factchecker_filter_rules" class="large-text code" rows="5">' . esc_textarea( (string) get_option( 'factchecker_filter_rules', '' ) ) . '</textarea>';
-		SourcesAdmin::rules_help();
-		echo '</td></tr></table>';
-		self::render_breaking();
-		submit_button();
-		echo '</form><h2>' . esc_html__( 'External cron', 'cross-source-fact-check' ) . '</h2><p>' . esc_html__( 'This address starts a run, for example from a system cron or an uptime service. It contains a secret key.', 'cross-source-fact-check' ) . '</p>';
-		echo '<p><code>' . esc_html( add_query_arg( 'key', Triggers::key(), rest_url( 'factchecker/v1/run' ) ) ) . '</code></p>';
-		echo '<p>' . esc_html__( 'Or on the server:', 'cross-source-fact-check' ) . ' <code>wp factchecker run</code></p></div>';
+		echo '<p class="fc-nomatch" hidden></p>';
+		echo '<div class="fc-savebar">';
+		submit_button( '', 'primary', 'submit', false );
+		echo ' <span class="fc-dirty" hidden>' . esc_html__( 'You have unsaved changes.', 'cross-source-fact-check' ) . '</span></div>';
+		echo '</form></div>';
 	}
 }

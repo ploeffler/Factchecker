@@ -35,4 +35,65 @@ final class Branding {
 		$logo = plugins_url( 'assets/logo-mark.svg', FACTCHECKER_FILE );
 		echo '<h1 class="factchecker-title"><img src="' . esc_url( $logo ) . '" alt="" width="32" height="32" style="vertical-align:middle;margin-right:8px"> ' . esc_html( $title ) . '</h1>';
 	}
+
+	/**
+	 * Pages of the plugin: slug or admin URL => label.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function pages(): array {
+		return array(
+			EventsPage::SLUG          => __( 'Events', 'cross-source-fact-check' ),
+			'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Sources', 'cross-source-fact-check' ),
+			'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Folders', 'cross-source-fact-check' ),
+			SourcesAdmin::IMPORT_SLUG => __( 'Import sources', 'cross-source-fact-check' ),
+			SettingsPage::SLUG        => __( 'Settings', 'cross-source-fact-check' ),
+			'factchecker-ai'          => __( 'AI provider', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Link bar to all pages of the plugin, shown on each of them.
+	 *
+	 * @param string $current Key of the current page, as in pages().
+	 */
+	public static function nav( string $current ): void {
+		echo '<nav class="fc-nav" aria-label="' . esc_attr__( 'Factchecker', 'cross-source-fact-check' ) . '">';
+		foreach ( self::pages() as $key => $label ) {
+			$url = false !== strpos( $key, '.php' ) ? admin_url( $key ) : admin_url( 'admin.php?page=' . $key );
+			echo '<a href="' . esc_url( $url ) . '"' . ( $key === $current ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
+		}
+		echo '</nav>';
+	}
+
+	/**
+	 * Shows the link bar above the source list and the folder screens.
+	 */
+	public static function register(): void {
+		add_action( 'in_admin_header', array( self::class, 'screen_nav' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
+	}
+
+	/**
+	 * Style of the link bar on the plugin's screens.
+	 */
+	public static function enqueue(): void {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && ( \Factchecker\Sources\SourcePostType::NAME === $screen->post_type || false !== strpos( (string) $screen->id, 'factchecker' ) ) ) {
+			wp_enqueue_style( 'factchecker-admin', plugins_url( 'assets/admin.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
+		}
+	}
+
+	/**
+	 * Link bar on the WordPress list screens of sources and folders.
+	 */
+	public static function screen_nav(): void {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || \Factchecker\Sources\SourcePostType::NAME !== $screen->post_type || ( 'edit' !== $screen->base && 'edit-tags' !== $screen->base ) ) {
+			return;
+		}
+		echo '<div class="fc-nav-wrap">';
+		self::nav( 'edit-tags' === $screen->base ? 'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME : 'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME );
+		echo '</div>';
+	}
 }

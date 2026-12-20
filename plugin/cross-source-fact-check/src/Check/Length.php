@@ -76,6 +76,10 @@ final class Length {
 		}
 		$clean = array();
 		foreach ( (array) $value as $code => $level ) {
+			if ( is_array( $level ) ) { // Rows from the settings table: array( 'code' => 'de', 'level' => 'long' ).
+				$code  = (string) ( $level['code'] ?? '' );
+				$level = $level['level'] ?? '';
+			}
 			$code = strtolower( preg_replace( '/[^a-zA-Z_-]/', '', (string) $code ) );
 			if ( '' !== $code && isset( self::words()[ (string) $level ] ) ) {
 				$clean[ $code ] = (string) $level;

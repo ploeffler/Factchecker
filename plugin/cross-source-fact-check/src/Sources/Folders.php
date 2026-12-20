@@ -134,7 +134,7 @@ final class Folders {
 	}
 
 	/**
-	 * Sets shared values on sources. Keys: active, fulltext (bool), interval (int minutes);
+	 * Sets shared values on sources. Keys: active, fulltext, clear_errors (bool), interval (int minutes);
 	 * missing keys stay unchanged.
 	 *
 	 * @param int[]               $ids      Source ids.
@@ -148,6 +148,9 @@ final class Folders {
 			}
 			if ( isset( $settings['fulltext'] ) ) {
 				update_post_meta( $id, 'fc_fulltext', (bool) $settings['fulltext'] );
+			}
+			if ( ! empty( $settings['clear_errors'] ) ) {
+				delete_post_meta( $id, 'fc_last_error' );
 			}
 			if ( isset( $settings['interval'] ) ) {
 				update_post_meta( $id, 'fc_fetch_interval', min( 1440, max( 1, (int) $settings['interval'] ) ) );
