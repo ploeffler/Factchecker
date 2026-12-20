@@ -11,6 +11,8 @@
 
 namespace Factchecker\Grouping;
 
+use Factchecker\Lang\Profile;
+
 /**
  * Conservative, rule-based event match with optional model decisions for
  * borderline pairs.
@@ -19,8 +21,6 @@ final class EventMatcher {
 
 	/** Reports further apart than this are usually follow-ups of a running story. */
 	public const PAIR_MAX_HOURS_APART = 6;
-
-	private const GENERIC = array( 'unfall', 'zugunglück', 'erdbeben', 'angriff', 'regierung', 'polizei', 'bericht', 'meldung', 'eilmeldung', 'breaking', 'live', 'krankenhaus', 'untersuchungshaft' );
 
 	/**
 	 * Model decisions for borderline pairs, keyed by pair_key().
@@ -43,6 +43,16 @@ final class EventMatcher {
 	 */
 	public function __construct( array $decisions = array() ) {
 		$this->decisions = array_filter( $decisions, 'is_bool' );
+	}
+
+	/**
+	 * Articles in different languages are not compared by word stems (matching across languages is a later feature).
+	 *
+	 * @param array<string,mixed> $first  Article.
+	 * @param array<string,mixed> $second Article.
+	 */
+	public static function same_language( array $first, array $second ): bool {
+		return Profile::same( (string) ( $first['language'] ?? '' ), (string) ( $second['language'] ?? '' ) );
 	}
 
 	/**
@@ -72,14 +82,19 @@ final class EventMatcher {
 	 * Place names after "in", "bei", "vor" … in a headline or text.
 	 *
 	 * @param string $text Text.
+	 * @param string $lang Language code of the text.
 	 * @return array<string,true>
 	 */
-	public static function places( string $text ): array {
-		preg_match_all( '/(*UCP)\b(?:in|bei|nahe|vor|near|at|im)\s+(?:(?:der|dem|den|die|das|einem|einer)\s+)?(?:(?:Bezirk|Stadt)\s+)?([A-ZÄÖÜ][\wäöüß-]+(?:\s+[A-ZÄÖÜ][\wäöüß-]+){0,1})/u', $text, $matches );
+	public static function places( string $text, string $lang = Profile::DEFAULT ): array {
+		$p       = Profile::get( $lang );
+		$kind    = '(?!)' === $p['place_kind'] ? '' : '(?:(?:' . $p['place_kind'] . ')\\s+)?';
+		$article = '(?!)' === $p['articles'] ? '' : '(?:(?:' . $p['articles'] . ')\\s+)?';
+		$name    = '[' . $p['upper'] . '][\\w\\-]+(?:\\s+[' . $p['upper'] . '][\\w\\-]+){0,1}';
+		preg_match_all( '/(*UCP)\\b(?:' . $p['places'] . ')\\s+' . $article . $kind . '(' . $name . ')/u', $text, $matches );
 		$result = array();
 		foreach ( $matches[1] as $match ) {
 			$place = Text::fold( $match );
-			if ( ! in_array( $place, self::GENERIC, true ) && ! Stemmer::is_stop_word( $place ) ) {
+			if ( ! in_array( $place, $p['generic'], true ) && ! Stemmer::is_stop_word( $place, $lang ) ) {
 				$result[ $place ] = true;
 			}
 		}
@@ -92,7 +107,7 @@ final class EventMatcher {
 	 * @param array<string,mixed> $article Article.
 	 */
 	public static function lead( array $article ): string {
-		$units = Text::sentence_units( (string) ( $article['text'] ?? '' ) );
+		$units = Text::sentence_units( (string) ( $article['text'] ?? '' ), (string) ( $article['language'] ?? Profile::DEFAULT ) );
 		return $units[0] ?? '';
 	}
 
@@ -108,15 +123,16 @@ final class EventMatcher {
 		if ( ! isset( $this->cache[ $id ][ $kind ] ) ) {
 			$title = (string) $article['title'];
 			$text  = (string) ( $article['text'] ?? '' );
+			$lang  = (string) ( $article['language'] ?? Profile::DEFAULT );
 			switch ( $kind ) {
 				case 'title':
-					$value = Stemmer::stems( $title );
+					$value = Stemmer::stems( $title, $lang );
 					break;
 				case 'title_lead':
-					$value = Stemmer::stems( $title . ' ' . self::lead( $article ) );
+					$value = Stemmer::stems( $title . ' ' . self::lead( $article ), $lang );
 					break;
 				default:
-					$value = self::places( $title . '. ' . $text );
+					$value = self::places( $title . '. ' . $text, $lang );
 			}
 			$this->cache[ $id ][ $kind ] = $value;
 		}
@@ -131,6 +147,9 @@ final class EventMatcher {
 	 * @param array<string,mixed> $second Article.
 	 */
 	public function title_match( array $first, array $second ): bool {
+		if ( ! self::same_language( $first, $second ) ) {
+			return false;
+		}
 		$a       = $this->cached( $first, 'title' );
 		$b       = $this->cached( $second, 'title' );
 		$overlap = count( array_intersect_key( $a, $b ) );
@@ -157,7 +176,7 @@ final class EventMatcher {
 	 * @param array<string,mixed> $second Article.
 	 */
 	public function borderline( array $first, array $second ): bool {
-		return count( array_intersect_key( $this->cached( $first, 'title' ), $this->cached( $second, 'title' ) ) ) >= 2
+		return self::same_language( $first, $second ) && count( array_intersect_key( $this->cached( $first, 'title' ), $this->cached( $second, 'title' ) ) ) >= 2
 			&& ! $this->title_match( $first, $second )
 			&& abs( self::age( $first ) - self::age( $second ) ) <= self::PAIR_MAX_HOURS_APART * HOUR_IN_SECONDS;
 	}

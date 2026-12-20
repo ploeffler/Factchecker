@@ -126,10 +126,10 @@ final class Length {
 		if ( ! $target ) {
 			return '';
 		}
-		return ' Schreibe zusätzlich im Feld "fliesstext" einen zusammenhängenden Text von etwa ' . $target . ' Wörtern (Richtwert, keine harte Grenze), der Ereignis, '
-			. 'Quellenlage und Prüfergebnis im Zusammenhang erzählt. Er darf nur Aussagen enthalten, die in den Quellen stehen; nenne bei jeder '
-			. 'Tatsachenbehauptung die Quelle im Text als [Q1], [Q2] … und schreibe nichts ohne Beleg. Wörtliche Belege setzt du in Anführungszeichen. '
-			. 'Gliedere längere Texte mit Zwischenüberschriften in einer eigenen Zeile mit "## " davor. Beantworte in der Sprache der Meldungen.';
+		return ' Additionally write, in the field "body", a coherent text of about ' . $target . ' words (a guideline, not a hard limit) that tells the event, '
+			. 'the state of the sources and the result of the check in context. It may only contain statements that appear in the sources; after every '
+			. 'factual claim name the source in the text as [Q1], [Q2] … and write nothing without evidence. Put verbatim evidence in quotation marks. '
+			. 'Structure longer texts with subheadings on their own line prefixed with "## ".';
 	}
 
 	/**

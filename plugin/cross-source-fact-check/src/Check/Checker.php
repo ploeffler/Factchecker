@@ -26,19 +26,51 @@ final class Checker {
 	public const MAX_SOURCES      = 8;
 	public const MAX_CHARS_SOURCE = 2500;
 
-	public const STANCES = array( 'stuetzt', 'widerspricht', 'erwaehnt_nicht' );
-	public const KINDS   = array( 'tatsache', 'meinung', 'prognose', 'zitat' );
+	/**
+	 * Stances and kinds as the model names them. Stored values stay the
+	 * German ones used since 1.0 (see STANCE_STORED and KIND_STORED).
+	 */
+	public const STANCES = array( 'supports', 'contradicts', 'not_mentioned' );
+	public const KINDS   = array( 'fact', 'opinion', 'forecast', 'quote' );
 
-	public const SYSTEM = 'Du prüfst Nachrichten quellenübergreifend. Du bekommst mehrere Meldungen verschiedener Quellen zu einem Ereignis, '
-		. 'jede mit einer Kennung wie Q1. Nenne 3 bis 8 prüfbare Kernaussagen des Ereignisses (wer, was, wann, wo, Zahlen) in eigenen, '
-		. 'neutralen Worten. Gib für jede Aussage die Art an: tatsache, meinung, prognose oder zitat (Äußerung einer Person ohne eigenen '
-		. 'Tatsachengehalt). Gib für jede Aussage und jede Quelle an, ob die Quelle sie stützt, ihr widerspricht oder sie nicht erwähnt '
-		. '(stuetzt, widerspricht, erwaehnt_nicht). Bei stuetzt und widerspricht muss "zitat" eine wörtliche, zusammenhängende Stelle aus '
-		. 'genau dieser Quelle sein, Zeichen für Zeichen kopiert, höchstens ein Satz. Erfinde nichts und ergänze kein Wissen von außen. Bei Quellen, die als „nur Anreißer“ oder „nur Metadaten“ gekennzeichnet sind, '
-		. 'darfst du nur stützen, was dort wörtlich steht; fehlt etwas, ist es nicht widerlegt, sondern erwaehnt_nicht. '
-		. 'Fasse das Ereignis zusätzlich in höchstens zwei sachlichen Sätzen zusammen. Ordne es genau einem der vorgegebenen Ressorts zu '
-		. 'und nenne bis zu acht Schlagwörter (Personen, Orte, Organisationen) so, wie sie in den Meldungen stehen. '
-		. 'Antworte nur als JSON nach dem Schema.';
+	public const STANCE_STORED = array(
+		'supports'    => 'stuetzt',
+		'contradicts' => 'widerspricht',
+	);
+	public const KIND_STORED   = array(
+		'fact'     => 'tatsache',
+		'opinion'  => 'meinung',
+		'forecast' => 'prognose',
+		'quote'    => 'zitat',
+	);
+
+	/**
+	 * Instructions to the model. Written in English and independent of the
+	 * language of the sources; the target language is added by system().
+	 */
+	public const SYSTEM = 'You fact-check news across sources. You receive several reports from different sources about one event, '
+		. 'each labelled like Q1. Name 3 to 8 checkable core claims of the event (who, what, when, where, numbers) in your own neutral words. '
+		. 'Give the kind of each claim: fact, opinion, forecast or quote (a statement by a person without factual content of its own). '
+		. 'For every claim and every source say whether the source supports it, contradicts it or does not mention it '
+		. '(supports, contradicts, not_mentioned). For supports and contradicts, "quote" must be a verbatim, contiguous passage from exactly '
+		. 'that source, copied character by character in the source\'s original language and never translated, at most one sentence. '
+		. 'Invent nothing and add no outside knowledge. For sources marked "teaser only" or "metadata only" you may only support what is '
+		. 'literally there; what is missing is not contradicted but not_mentioned. The sources may be in different languages; compare their content regardless of language. '
+		. 'Also summarize the event in at most two factual sentences. Assign it to exactly one of the given sections '
+		. 'and name up to eight keywords (people, places, organisations) as they appear in the reports. '
+		. 'Answer only as JSON following the schema.';
+
+	/**
+	 * Instructions including the language of the answer.
+	 *
+	 * @param string $language English name of the target language, e.g. "German"; empty for the language of the reports.
+	 */
+	public static function system( string $language = '' ): string {
+		$target = '' !== $language
+			? ' Write the summary, claims and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
+			: ' Write the summary, claims and full text in the language of the reports.';
+		return self::SYSTEM . $target;
+	}
 
 	/**
 	 * JSON schema of the answer.
@@ -50,55 +82,55 @@ final class Checker {
 	public static function schema( array $ressorts = array(), bool $body = false ): array {
 		$extra = array();
 		if ( $body ) {
-			$extra['fliesstext'] = array( 'type' => 'string' );
+			$extra['body'] = array( 'type' => 'string' );
 		}
-		$required = array( 'zusammenfassung', 'aussagen' );
+		$required = array( 'summary', 'claims' );
 		if ( $body ) {
-			$required[] = 'fliesstext';
+			$required[] = 'body';
 		}
 		if ( $ressorts ) {
-			$extra['ressort']       = array(
+			$extra['section']  = array(
 				'type' => 'string',
 				'enum' => array_values( $ressorts ),
 			);
-			$extra['schlagwoerter'] = array(
+			$extra['keywords'] = array(
 				'type'  => 'array',
 				'items' => array( 'type' => 'string' ),
 			);
-			$required[]             = 'ressort';
-			$required[]             = 'schlagwoerter';
+			$required[]        = 'section';
+			$required[]        = 'keywords';
 		}
 		return array(
 			'type'                 => 'object',
 			'additionalProperties' => false,
 			'required'             => $required,
 			'properties'           => $extra + array(
-				'zusammenfassung' => array( 'type' => 'string' ),
-				'aussagen'        => array(
+				'summary' => array( 'type' => 'string' ),
+				'claims'  => array(
 					'type'  => 'array',
 					'items' => array(
 						'type'                 => 'object',
 						'additionalProperties' => false,
-						'required'             => array( 'aussage', 'art', 'belege' ),
+						'required'             => array( 'claim', 'kind', 'evidence' ),
 						'properties'           => array(
-							'aussage' => array( 'type' => 'string' ),
-							'art'     => array(
+							'claim'    => array( 'type' => 'string' ),
+							'kind'     => array(
 								'type' => 'string',
 								'enum' => self::KINDS,
 							),
-							'belege'  => array(
+							'evidence' => array(
 								'type'  => 'array',
 								'items' => array(
 									'type'                 => 'object',
 									'additionalProperties' => false,
-									'required'             => array( 'quelle', 'haltung', 'zitat' ),
+									'required'             => array( 'source', 'stance', 'quote' ),
 									'properties'           => array(
-										'quelle'  => array( 'type' => 'string' ),
-										'haltung' => array(
+										'source' => array( 'type' => 'string' ),
+										'stance' => array(
 											'type' => 'string',
 											'enum' => self::STANCES,
 										),
-										'zitat'   => array( 'type' => 'string' ),
+										'quote'  => array( 'type' => 'string' ),
 									),
 								),
 							),
@@ -119,10 +151,10 @@ final class Checker {
 		foreach ( array_values( $sources ) as $index => $source ) {
 			$text    = mb_substr( Text::prose( (string) ( $source['text'] ?? '' ) ), 0, self::MAX_CHARS_SOURCE );
 			$limited = array(
-				Tier::TEASER => ' – nur Anreißer verfügbar, kein Volltext',
-				Tier::META   => ' – nur Metadaten verfügbar, kein Text',
+				Tier::TEASER => ' – teaser only, no full text',
+				Tier::META   => ' – metadata only, no text',
 			)[ $source['tier'] ?? '' ] ?? '';
-			$parts[] = 'Q' . ( $index + 1 ) . ' (' . $source['publisher'] . $limited . ")\nÜberschrift: " . Text::prose( (string) $source['title'] ) . "\nText: " . $text;
+			$parts[] = 'Q' . ( $index + 1 ) . ' (' . $source['publisher'] . $limited . ")\nHeadline: " . Text::prose( (string) $source['title'] ) . "\nText: " . $text;
 		}
 		return implode( "\n\n", $parts );
 	}
@@ -165,30 +197,30 @@ final class Checker {
 		$sources = array_values( $sources );
 		$claims  = array();
 		$failed  = array();
-		foreach ( (array) ( $answer['aussagen'] ?? array() ) as $raw ) {
-			$text = trim( (string) ( $raw['aussage'] ?? '' ) );
+		foreach ( (array) ( $answer['claims'] ?? array() ) as $raw ) {
+			$text = trim( (string) ( $raw['claim'] ?? '' ) );
 			if ( '' === $text ) {
 				continue;
 			}
-			$kind     = in_array( $raw['art'] ?? '', self::KINDS, true ) ? $raw['art'] : 'tatsache';
+			$kind     = self::KIND_STORED[ in_array( $raw['kind'] ?? '', self::KINDS, true ) ? $raw['kind'] : 'fact' ];
 			$evidence = array();
-			foreach ( (array) ( $raw['belege'] ?? array() ) as $item ) {
-				$index  = (int) preg_replace( '/\D/', '', (string) ( $item['quelle'] ?? '' ) ) - 1;
-				$stance = (string) ( $item['haltung'] ?? '' );
-				if ( ! isset( $sources[ $index ] ) || ! in_array( $stance, self::STANCES, true ) || 'erwaehnt_nicht' === $stance ) {
+			foreach ( (array) ( $raw['evidence'] ?? array() ) as $item ) {
+				$index  = (int) preg_replace( '/\D/', '', (string) ( $item['source'] ?? '' ) ) - 1;
+				$stance = (string) ( $item['stance'] ?? '' );
+				if ( ! isset( $sources[ $index ] ) || ! in_array( $stance, self::STANCES, true ) || 'not_mentioned' === $stance ) {
 					continue;
 				}
-				$quote = trim( (string) ( $item['zitat'] ?? '' ) );
+				$quote = trim( (string) ( $item['quote'] ?? '' ) );
 				if ( ! self::quote_found( $quote, $sources[ $index ] ) ) {
 					$failed[] = array(
-						'quelle' => 'Q' . ( $index + 1 ),
-						'zitat'  => $quote,
+						'source' => 'Q' . ( $index + 1 ),
+						'quote'  => $quote,
 					);
 					continue;
 				}
 				$evidence[ $index ] = array(
 					'source_id' => $sources[ $index ]['id'],
-					'stance'    => $stance,
+					'stance'    => self::STANCE_STORED[ $stance ],
 					'quote'     => $quote,
 				);
 			}
@@ -198,17 +230,17 @@ final class Checker {
 				'evidence' => array_values( $evidence ),
 			);
 		}
-		$ressort = (string) ( $answer['ressort'] ?? '' );
+		$ressort = (string) ( $answer['section'] ?? '' );
 		$tags    = array();
-		foreach ( (array) ( $answer['schlagwoerter'] ?? array() ) as $tag ) {
+		foreach ( (array) ( $answer['keywords'] ?? array() ) as $tag ) {
 			$tag = trim( Text::prose( (string) $tag ) );
 			if ( '' !== $tag && mb_strlen( $tag ) <= 60 ) {
 				$tags[ Text::fold( $tag ) ] = $tags[ Text::fold( $tag ) ] ?? $tag;
 			}
 		}
 		return array(
-			'summary' => trim( (string) ( $answer['zusammenfassung'] ?? '' ) ),
-			'body'    => Length::clean_body( (string) ( $answer['fliesstext'] ?? '' ), count( $sources ) ),
+			'summary' => trim( (string) ( $answer['summary'] ?? '' ) ),
+			'body'    => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
 			'claims'  => array_slice( $claims, 0, 8 ),
 			'failed'  => $failed,
 			'ressort' => in_array( $ressort, $ressorts, true ) ? $ressort : '',
@@ -223,24 +255,25 @@ final class Checker {
 	 * @param array<int,array<string,mixed>> $sources  Sources (articles with publisher and secured).
 	 * @param string[]                       $ressorts Ressorts the model may choose from.
 	 * @param string                         $level    Length level (see Length).
+	 * @param string                         $language English name of the target language (empty: language of the reports).
 	 * @return array<string,mixed> status (checked, held, error), summary, claims with rating, conflicts, ressort, tags.
 	 */
-	public static function check( Provider $provider, array $sources, array $ressorts = array(), string $level = 'short' ): array {
+	public static function check( Provider $provider, array $sources, array $ressorts = array(), string $level = 'short', string $language = '' ): array {
 		$sources   = array_slice( array_values( $sources ), 0, self::MAX_SOURCES );
 		$conflicts = array_merge( Conflicts::numeric( $sources ), Conflicts::wording( $sources ) );
 		$clusters  = Conflicts::independence( $sources );
 		$schema    = self::schema( $ressorts, Length::target( $level ) > 0 );
-		$system    = self::SYSTEM . Length::instruction( $level );
-		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nRessorts: " . implode( ', ', $ressorts ) : '' );
+		$system    = self::system( $language ) . Length::instruction( $level );
+		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . implode( ', ', $ressorts ) : '' );
 		$rounds    = 0;
 		try {
 			$answer = $provider->complete( $system, $prompt, $schema );
 			++$rounds;
 			$result = self::verify( $answer, $sources, $ressorts );
 			if ( $result['failed'] ) {
-				$fix    = "\n\nDiese Zitate stehen nicht wörtlich in der angegebenen Quelle:\n"
-					. implode( "\n", array_map( static fn( array $f ): string => $f['quelle'] . ': ' . $f['zitat'], $result['failed'] ) )
-					. "\n\nBeantworte die Aufgabe erneut. Kopiere Zitate Zeichen für Zeichen aus der jeweiligen Quelle oder setze erwaehnt_nicht.";
+				$fix    = "\n\nThese quotes do not appear verbatim in the given source:\n"
+					. implode( "\n", array_map( static fn( array $f ): string => $f['source'] . ': ' . $f['quote'], $result['failed'] ) )
+					. "\n\nAnswer the task again. Copy quotes character by character from the respective source or use not_mentioned.";
 				$answer = $provider->complete( $system, $prompt . $fix, $schema );
 				++$rounds;
 				$result = self::verify( $answer, $sources, $ressorts );

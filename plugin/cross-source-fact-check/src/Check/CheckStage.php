@@ -186,6 +186,16 @@ final class CheckStage {
 	 * @return array<string,mixed> Checker result.
 	 */
 	public static function check_event( int $event_id ): array {
+		return (array) \Factchecker\Lang\Target::run( static fn(): array => self::check_event_in_language( $event_id ) );
+	}
+
+	/**
+	 * Checks one event; runs in the target language, so ressort names and labels come out in it.
+	 *
+	 * @param int $event_id Event id.
+	 * @return array<string,mixed> Checker result.
+	 */
+	private static function check_event_in_language( int $event_id ): array {
 		$event = Store::event( $event_id );
 		if ( ! $event ) {
 			return array(
@@ -196,7 +206,7 @@ final class CheckStage {
 		$sources  = self::sources( $event_id );
 		$provider = Registry::make();
 		$started  = microtime( true );
-		$result   = Checker::check( $provider, $sources, \Factchecker\Publish\Categories::ressorts(), Length::level( substr( (string) get_locale(), 0, 2 ) ) );
+		$result   = Checker::check( $provider, $sources, \Factchecker\Publish\Categories::ressorts(), Length::level( \Factchecker\Lang\Target::code() ), \Factchecker\Lang\Target::name() );
 		$coverage = self::coverage( $sources );
 		$check    = array(
 			'provider'      => $provider::id(),

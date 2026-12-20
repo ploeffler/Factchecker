@@ -19,6 +19,7 @@ delete_option( 'factchecker_last_check_summary' );
 delete_option( 'factchecker_last_publish_summary' );
 delete_option( 'factchecker_last_breaking_summary' );
 delete_option( 'factchecker_claimreview' );
+delete_option( 'factchecker_target_language' );
 delete_option( 'factchecker_filter_rules' );
 delete_option( 'factchecker_image_mode' );
 delete_option( 'factchecker_image_ai_per_day' );

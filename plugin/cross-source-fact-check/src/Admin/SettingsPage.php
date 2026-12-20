@@ -17,6 +17,7 @@ use Factchecker\Publish\Categories;
 use Factchecker\Publish\Images;
 use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
+use Factchecker\Lang\Target;
 use Factchecker\Run\Triggers;
 
 defined( 'ABSPATH' ) || exit;
@@ -107,6 +108,15 @@ final class SettingsPage {
 				'type'              => 'string',
 				'default'           => 'source_ai',
 				'sanitize_callback' => static fn( $value ): string => isset( Images::modes()[ $value ] ) ? (string) $value : 'source_ai',
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Target::OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => array( Target::class, 'sanitize' ),
 			)
 		);
 		register_setting(
@@ -258,6 +268,14 @@ final class SettingsPage {
 		foreach ( Publisher::modes() as $key => $label ) {
 			echo '<label><input type="radio" name="' . esc_attr( Publisher::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Publisher::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
 		}
+		echo '</td></tr><tr><th><label for="fc_target_language">' . esc_html__( 'Language of posts', 'cross-source-fact-check' ) . '</label></th><td><select id="fc_target_language" name="' . esc_attr( Target::OPTION ) . '">';
+		$chosen = Target::sanitize( get_option( Target::OPTION, '' ) );
+		/* translators: %s: language of the WordPress site */
+		echo '<option value=""' . selected( $chosen, '', false ) . '>' . esc_html( sprintf( __( 'Language of this site (%s)', 'cross-source-fact-check' ), Target::name( (string) get_locale() ) ) ) . '</option>';
+		foreach ( Target::names() as $code => $name ) {
+			echo '<option value="' . esc_attr( $code ) . '"' . selected( $chosen, $code, false ) . '>' . esc_html( $name ) . '</option>';
+		}
+		echo '</select><p class="description">' . esc_html__( 'Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English and German); the AI text follows any language.', 'cross-source-fact-check' ) . '</p>';
 		echo '</td></tr><tr><th>' . esc_html__( 'Featured image', 'cross-source-fact-check' ) . '</th><td>';
 		foreach ( Images::modes() as $key => $label ) {
 			echo '<label><input type="radio" name="' . esc_attr( Images::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Images::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';

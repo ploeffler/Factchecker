@@ -69,8 +69,8 @@ final class ProviderParsingTest extends TestCase {
 				// Deliberately unsorted; the parser orders by timestamp.
 				array( 'kind' => 'MessageEvent', 'source' => 'agent', 'timestamp' => '2026-12-19T10:00:05', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => '{"antwort":"neu"}' ) ) ) ),
 				array( 'kind' => 'MessageEvent', 'source' => 'agent', 'timestamp' => '2026-12-19T09:00:05', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => '{"antwort":"alt"}' ) ) ) ),
-				array( 'kind' => 'MessageEvent', 'source' => 'user', 'timestamp' => '2026-12-19T10:00:00', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => "Auftrags-ID: fc-abc\n..." ) ) ) ),
-				array( 'kind' => 'MessageEvent', 'source' => 'user', 'timestamp' => '2026-12-19T09:00:00', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => "Auftrags-ID: fc-old\n..." ) ) ) ),
+				array( 'kind' => 'MessageEvent', 'source' => 'user', 'timestamp' => '2026-12-19T10:00:00', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => "Task ID: fc-abc\n..." ) ) ) ),
+				array( 'kind' => 'MessageEvent', 'source' => 'user', 'timestamp' => '2026-12-19T09:00:00', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => "Task ID: fc-old\n..." ) ) ) ),
 			),
 		);
 		$this->assertSame( '{"antwort":"neu"}', OpenHands::reply_after_marker( $events, 'fc-abc' ) );
@@ -79,7 +79,7 @@ final class ProviderParsingTest extends TestCase {
 
 	public function test_openhands_waits_while_agent_has_not_answered(): void {
 		$events = array(
-			array( 'kind' => 'MessageEvent', 'source' => 'user', 'timestamp' => '2026-12-19T10:00:00', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => 'Auftrags-ID: fc-abc' ) ) ) ),
+			array( 'kind' => 'MessageEvent', 'source' => 'user', 'timestamp' => '2026-12-19T10:00:00', 'llm_message' => array( 'content' => array( array( 'type' => 'text', 'text' => 'Task ID: fc-abc' ) ) ) ),
 			array( 'kind' => 'ConversationStateUpdateEvent', 'source' => 'environment', 'timestamp' => '2026-12-19T10:00:01' ),
 		);
 		$this->assertNull( OpenHands::reply_after_marker( $events, 'fc-abc' ) );

@@ -165,7 +165,7 @@ final class Detector {
 		if ( '' !== $region ) {
 			$context = '';
 			foreach ( $articles as $a ) {
-				$first    = Text::sentence_units( (string) ( $a['text'] ?? '' ) );
+				$first    = Text::sentence_units( (string) ( $a['text'] ?? '' ), (string) ( $a['language'] ?? 'de' ) );
 				$context .= ' ' . $a['title'] . ' ' . ( $first[0] ?? '' );
 			}
 			if ( preg_match( $region, $context ) ) {

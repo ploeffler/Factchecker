@@ -5,7 +5,8 @@
  * sentences that differ only by negation or uncertainty. Also groups nearly
  * identical texts (copied agency reports) so they count as one source.
  *
- * Members are arrays with id, title and text.
+ * Members are arrays with id, title, text and optionally language (default
+ * German); each member is read with the word lists of its language.
  *
  * @package Factchecker
  */
@@ -14,38 +15,12 @@ namespace Factchecker\Check;
 
 use Factchecker\Grouping\Stemmer;
 use Factchecker\Grouping\Text;
+use Factchecker\Lang\Profile;
 
 /**
  * Rule-based conflict and independence checks.
  */
 final class Conflicts {
-
-	private const NUMBERS = array(
-		'kein'     => '0',
-		'keine'    => '0',
-		'keinen'   => '0',
-		'ein'      => '1',
-		'eine'     => '1',
-		'einer'    => '1',
-		'zwei'     => '2',
-		'drei'     => '3',
-		'vier'     => '4',
-		'fünf'     => '5',
-		'sechs'    => '6',
-		'sieben'   => '7',
-		'acht'     => '8',
-		'neun'     => '9',
-		'zehn'     => '10',
-		'elf'      => '11',
-		'zwölf'    => '12',
-		'dreizehn' => '13',
-		'vierzehn' => '14',
-		'fünfzehn' => '15',
-		'zwanzig'  => '20',
-	);
-
-	private const NEGATIVE  = array( 'nicht', 'kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines', 'nie', 'not', 'no' );
-	private const UNCERTAIN = array( 'möglicherweise', 'vermutlich', 'mutmaßlich', 'angeblich', 'könnte', 'könnten', 'dürfte', 'dürften', 'unbestätigt', 'possibly', 'allegedly', 'reportedly' );
 
 	/**
 	 * Sources that state different numbers of injured or dead.
@@ -54,14 +29,21 @@ final class Conflicts {
 	 * @return array<int,array{metric:string,values:array<int,array{source_id:mixed,value:string}>}>
 	 */
 	public static function numeric( array $members ): array {
-		$pattern = '/(*UCP)\b(\d+(?:[.,]\d+)*|' . implode( '|', array_keys( self::NUMBERS ) ) . ')\s+(?:(?:Menschen|Personen|Männer|Frauen|wurden|werden|sind|schwer|leicht)\s+){0,3}(Verletzt\w*|Tote\w*|getötet|gestorben)\b/iu';
 		$metrics = array();
 		foreach ( $members as $source ) {
+			$lang    = (string) ( $source['language'] ?? Profile::DEFAULT );
+			$profile = Profile::get( $lang );
+			if ( ! $profile['numbers'] && '(?!)' === $profile['injured'] ) {
+				continue;
+			}
+			$words   = implode( '|', array_map( 'preg_quote', array_keys( $profile['numbers'] ) ) );
+			$fillers = implode( '|', array_map( 'preg_quote', $profile['subjects'] ) );
+			$pattern = '/(*UCP)\b(\d+(?:[.,]\d+)*' . ( '' !== $words ? '|' . $words : '' ) . ')\s+' . ( '' !== $fillers ? '(?:(?:' . $fillers . ')\s+){0,3}' : '' ) . '(' . $profile['injured'] . '|' . $profile['dead'] . ')\b/iu';
 			preg_match_all( $pattern, $source['title'] . '. ' . ( $source['text'] ?? '' ), $matches, PREG_SET_ORDER );
 			$values = array();
 			foreach ( $matches as $m ) {
-				$key    = str_starts_with( Text::fold( $m[2] ), 'verletzt' ) ? 'injured' : 'dead';
-				$number = self::NUMBERS[ Text::fold( $m[1] ) ] ?? $m[1];
+				$key    = preg_match( '/^(?:' . $profile['injured'] . ')$/iu', $m[2] ) ? 'injured' : 'dead';
+				$number = $profile['numbers'][ Text::fold( $m[1] ) ] ?? $m[1];
 				if ( preg_match( '/^\d{1,3}(?:\.\d{3})+$/', $number ) ) {
 					$number = str_replace( '.', '', $number );
 				}
@@ -97,18 +79,23 @@ final class Conflicts {
 	public static function wording( array $members ): array {
 		$units = array();
 		foreach ( $members as $index => $member ) {
+			$lang            = (string) ( $member['language'] ?? Profile::DEFAULT );
 			$units[ $index ] = array_map(
-				static fn( string $s ): array => array( $s ) + self::signature( $s ),
-				Text::evidence_units( (string) $member['title'], (string) ( $member['text'] ?? '' ) )
+				static fn( string $s ): array => array( $s ) + self::signature( $s, $lang ),
+				Text::evidence_units( (string) $member['title'], (string) ( $member['text'] ?? '' ), $lang )
 			);
 		}
 		$result = array();
 		$count  = count( $members );
 		for ( $i = 0; $i < $count; $i++ ) {
 			for ( $j = $i + 1; $j < $count; $j++ ) {
+				if ( ! Profile::same( (string) ( $members[ $i ]['language'] ?? '' ), (string) ( $members[ $j ]['language'] ?? '' ) ) ) {
+					continue;
+				}
+				$lang = (string) ( $members[ $i ]['language'] ?? Profile::DEFAULT );
 				foreach ( $units[ $i ] as [ $a, $sa, $na, $ua ] ) {
 					foreach ( $units[ $j ] as [ $b, $sb, $nb, $ub ] ) {
-						if ( array( $na, $ua ) === array( $nb, $ub ) || count( array_intersect( Stemmer::words( $a ), Stemmer::words( $b ) ) ) < 4 ) {
+						if ( array( $na, $ua ) === array( $nb, $ub ) || count( array_intersect( Stemmer::words( $a, $lang ), Stemmer::words( $b, $lang ) ) ) < 4 ) {
 							continue;
 						}
 						if ( self::ratio( $sa, $sb ) < .88 ) {
@@ -130,16 +117,20 @@ final class Conflicts {
 	 * Sentence without negation and hedge words, plus whether it had any.
 	 *
 	 * @param string $text Sentence.
+	 * @param string $lang Language code.
 	 * @return array{1:string,2:bool,3:bool}
 	 */
-	private static function signature( string $text ): array {
+	private static function signature( string $text, string $lang ): array {
+		$profile   = Profile::get( $lang );
+		$negative  = $profile['negative'];
+		$uncertain = $profile['uncertain'];
 		preg_match_all( '/[\p{L}\p{N}\p{M}]+/u', Text::fold( $text ), $m );
 		$tokens = $m[0];
-		$base   = implode( ' ', array_diff( $tokens, self::NEGATIVE, self::UNCERTAIN, array( 'noch', 'bereits' ) ) );
+		$base   = implode( ' ', array_diff( $tokens, $negative, $uncertain, $profile['fillers'] ) );
 		return array(
 			1 => $base,
-			2 => (bool) array_intersect( $tokens, self::NEGATIVE ),
-			3 => (bool) array_intersect( $tokens, self::UNCERTAIN ),
+			2 => (bool) array_intersect( $tokens, $negative ),
+			3 => (bool) array_intersect( $tokens, $uncertain ),
 		);
 	}
 

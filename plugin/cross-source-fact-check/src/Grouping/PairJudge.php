@@ -19,18 +19,17 @@ final class PairJudge {
 	public const MAX_PAIRS     = 40;
 	public const TIME_BUDGET_S = 150;
 
-	public const SYSTEM = 'Du bist Nachrichtenredakteur. Entscheide, ob zwei Meldungen dieselbe Nachricht über denselben konkreten '
-		. 'Vorfall melden. Antworte „ja“ nur, wenn beide im Kern dasselbe berichten (zum Beispiel beide den Rücktritt, '
-		. 'beide denselben Unfall, beide dieselbe Entscheidung). Antworte „nein“, wenn eine Meldung eine Folge, '
-		. 'Reaktion, Analyse, Vorgeschichte, ein Hintergrund oder eine andere Entwicklung zum selben Thema ist – zum '
-		. 'Beispiel Rücktritt und spätere Vorladung vor einen Ausschuss, Rücktritt und Vorschlag eines Nachfolgers, '
-		. 'Vorfall und spätere Ehrung, Ereignis und Kommentar dazu. Im Zweifel „nein“. '
-		. 'Antworte als JSON-Objekt mit dem Feld "gleich": true für ja, false für nein.';
+	public const SYSTEM = 'You are a news editor. Decide whether two reports cover the same news about the same specific incident. '
+		. 'Answer yes only if both report essentially the same thing (for example both the resignation, both the same accident, both the same decision). '
+		. 'Answer no if one report is a consequence, reaction, analysis, background story or another development on the same topic - for example a '
+		. 'resignation and a later summons before a committee, a resignation and the proposal of a successor, an incident and a later commemoration, an '
+		. 'event and a comment on it. When in doubt, no. '
+		. 'Answer as a JSON object with the field "same": true for yes, false for no.';
 
 	public const SCHEMA = array(
 		'type'                 => 'object',
-		'properties'           => array( 'gleich' => array( 'type' => 'boolean' ) ),
-		'required'             => array( 'gleich' ),
+		'properties'           => array( 'same' => array( 'type' => 'boolean' ) ),
+		'required'             => array( 'same' ),
 		'additionalProperties' => false,
 	);
 
@@ -76,7 +75,7 @@ final class PairJudge {
 	 * @param array<string,mixed> $article Article.
 	 */
 	public static function brief( array $article ): string {
-		$units = array_slice( Text::evidence_units( (string) $article['title'], (string) ( $article['text'] ?? '' ) ), 0, 2 );
+		$units = array_slice( Text::evidence_units( (string) $article['title'], (string) ( $article['text'] ?? '' ), (string) ( $article['language'] ?? 'de' ) ), 0, 2 );
 		return trim( $article['title'] . ' – ' . implode( ' ', $units ), ' –' );
 	}
 
@@ -89,14 +88,16 @@ final class PairJudge {
 	 * @throws AiException When the model cannot be reached.
 	 */
 	public static function ask( Provider $provider, array $a, array $b ): ?bool {
-		$user   = 'Meldung A: ' . self::brief( $a ) . "\n\nMeldung B: " . self::brief( $b ) . "\n\nDasselbe konkrete Ereignis?";
+		$user   = 'Report A: ' . self::brief( $a ) . "\n\nReport B: " . self::brief( $b ) . "\n\nThe same specific event?";
 		$answer = $provider->complete( self::SYSTEM, $user, self::SCHEMA );
-		$value  = $answer['gleich'] ?? null;
+		$value  = $answer['same'] ?? $answer['gleich'] ?? null;
 		if ( is_string( $value ) ) {
 			$value = array(
 				'ja'    => true,
+				'yes'   => true,
 				'true'  => true,
 				'nein'  => false,
+				'no'    => false,
 				'false' => false,
 			)[ strtolower( trim( $value ) ) ] ?? null;
 		}

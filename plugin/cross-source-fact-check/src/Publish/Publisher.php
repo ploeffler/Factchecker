@@ -293,6 +293,16 @@ final class Publisher {
 	 * @return string Action taken.
 	 */
 	public static function publish_event( int $event_id ): string {
+		return (string) \Factchecker\Lang\Target::run( static fn(): string => self::publish_event_in_language( $event_id ) );
+	}
+
+	/**
+	 * Creates, updates or continues the post; runs in the target language.
+	 *
+	 * @param int $event_id Event id.
+	 * @return string Action taken.
+	 */
+	private static function publish_event_in_language( int $event_id ): string {
 		$event = Store::event( $event_id );
 		if ( ! $event ) {
 			return 'skip';

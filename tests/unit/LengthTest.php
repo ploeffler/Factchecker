@@ -14,7 +14,7 @@ final class LengthTest extends TestCase {
 
 	public function test_instruction_only_for_longer_levels(): void {
 		$this->assertSame( '', Length::instruction( 'short' ) );
-		$this->assertStringContainsString( '180 Wörtern', Length::instruction( 'medium' ) );
+		$this->assertStringContainsString( '180 words', Length::instruction( 'medium' ) );
 	}
 
 	public function test_language_overrides_are_parsed(): void {
@@ -22,8 +22,8 @@ final class LengthTest extends TestCase {
 	}
 
 	public function test_schema_asks_for_body_only_when_wanted(): void {
-		$this->assertArrayNotHasKey( 'fliesstext', Checker::schema()['properties'] );
-		$this->assertContains( 'fliesstext', Checker::schema( array(), true )['required'] );
+		$this->assertArrayNotHasKey( 'body', Checker::schema()['properties'] );
+		$this->assertContains( 'body', Checker::schema( array(), true )['required'] );
 	}
 
 	public function test_body_drops_references_to_unknown_sources(): void {
@@ -32,7 +32,7 @@ final class LengthTest extends TestCase {
 	}
 
 	public function test_verify_keeps_body(): void {
-		$result = Checker::verify( array( 'zusammenfassung' => 'Z', 'fliesstext' => 'Text [Q1]', 'aussagen' => array() ), array( array( 'id' => 1, 'title' => 'T', 'text' => 'x' ) ) );
+		$result = Checker::verify( array( 'summary' => 'Z', 'body' => 'Text [Q1]', 'claims' => array() ), array( array( 'id' => 1, 'title' => 'T', 'text' => 'x' ) ) );
 		$this->assertSame( 'Text [Q1]', $result['body'] );
 	}
 
