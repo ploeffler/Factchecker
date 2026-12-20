@@ -637,3 +637,29 @@
 	font-style: italic;
 	opacity: .7;
 }
+
+/* Top keywords: style variation "Chips" of the tag cloud (also usable on core/tag-cloud). */
+.wp-block-tag-cloud.is-style-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .4em .5em;
+	align-items: center;
+}
+.wp-block-tag-cloud.is-style-chips a {
+	display: inline-block;
+	padding: .2em .75em;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	text-decoration: none;
+	line-height: 1.5;
+	opacity: .9;
+}
+.wp-block-tag-cloud.is-style-chips a:hover,
+.wp-block-tag-cloud.is-style-chips a:focus-visible {
+	opacity: 1;
+	background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.wp-block-tag-cloud.is-style-chips .tag-link-count {
+	opacity: .7;
+	margin-inline-start: .25em;
+}
