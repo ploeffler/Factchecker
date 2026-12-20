@@ -107,6 +107,7 @@ final class GitHubUpdater {
 			'new_version' => $release ? $release['version'] : FACTCHECKER_VERSION,
 			'url'         => $release ? $release['url'] : 'https://github.com/' . self::REPO,
 			'package'     => $release ? $release['package'] : '',
+			'icons'       => self::icons(),
 		);
 		if ( $release && version_compare( $release['version'], FACTCHECKER_VERSION, '>' ) ) {
 			$transient->response[ self::basename() ] = $item;
@@ -115,6 +116,20 @@ final class GitHubUpdater {
 			$transient->no_update[ self::basename() ] = $item;
 		}
 		return $transient;
+	}
+
+	/**
+	 * Icon URLs for the plugins and updates screens.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function icons(): array {
+		$base = 'https://raw.githubusercontent.com/' . self::REPO . '/main/assets/';
+		return array(
+			'1x'  => $base . 'icon-128x128.png',
+			'2x'  => $base . 'icon-256x256.png',
+			'svg' => $base . 'icon.svg',
+		);
 	}
 
 	/**
@@ -138,6 +153,11 @@ final class GitHubUpdater {
 			'homepage'      => 'https://github.com/' . self::REPO,
 			'download_link' => $release ? $release['package'] : '',
 			'last_updated'  => $release ? $release['published'] : '',
+			'icons'         => self::icons(),
+			'banners'       => array(
+				'low'  => 'https://raw.githubusercontent.com/' . self::REPO . '/main/assets/banner-772x250.png',
+				'high' => 'https://raw.githubusercontent.com/' . self::REPO . '/main/assets/banner-1544x500.png',
+			),
 			'sections'      => array(
 				'changelog' => $release ? nl2br( esc_html( $release['notes'] ) ) : '',
 			),

@@ -58,6 +58,13 @@ jobs:
           zip -r ../cross-source-fact-check.zip cross-source-fact-check
           # WordPress.org: updates come from the directory, so no GitHub updater.
           zip -r ../cross-source-fact-check-wporg.zip cross-source-fact-check -x 'cross-source-fact-check/src/Update/*'
+      - name: Prüfen, dass keine WordPress.org-Assets im ZIP liegen
+        run: |
+          for z in cross-source-fact-check.zip cross-source-fact-check-wporg.zip; do
+            if unzip -Z1 "$z" | grep -E '/(icon(-[0-9]+x[0-9]+)?\.(png|svg)|banner-[0-9]+x[0-9]+\.(png|jpg)|screenshot-[0-9]+\.(png|jpg))$'; then
+              echo "$z enthält Verzeichnis-Assets, die nur ins SVN-Verzeichnis assets/ gehören"; exit 1
+            fi
+          done
       - name: Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}

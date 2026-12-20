@@ -256,7 +256,7 @@ final class SettingsPage {
 	 * Renders the page.
 	 */
 	public static function render(): void {
-		echo '<div class="wrap"><h1>' . esc_html__( 'Settings', 'cross-source-fact-check' ) . '</h1><form method="post" action="options.php">';
+		echo '<div class="wrap">' . Branding::title( __( 'Settings', 'cross-source-fact-check' ) ) . '<form method="post" action="options.php">';
 		settings_fields( self::GROUP );
 		echo '<table class="form-table" role="presentation">';
 		foreach ( self::numbers() as $option => [ $default, $min, $max, $label ] ) {

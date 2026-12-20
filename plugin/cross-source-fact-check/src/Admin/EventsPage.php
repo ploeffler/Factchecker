@@ -33,7 +33,7 @@ final class EventsPage {
 	 * Adds the top-level menu with this page as its first entry.
 	 */
 	public static function menu(): void {
-		add_menu_page( 'Factchecker', 'Factchecker', 'edit_posts', self::SLUG, array( self::class, 'render' ), 'dashicons-search', 58 );
+		add_menu_page( 'Factchecker', 'Factchecker', 'edit_posts', self::SLUG, array( self::class, 'render' ), Branding::menu_icon(), 58 );
 		add_submenu_page( self::SLUG, __( 'Events', 'cross-source-fact-check' ), __( 'Events', 'cross-source-fact-check' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
 	}
 
@@ -167,7 +167,7 @@ final class EventsPage {
 		$details  = Store::check_details( array_map( static fn( $e ): int => (int) $e->check_id, $events ) );
 		$fetch    = (array) get_option( 'factchecker_last_fetch_summary', array() );
 		$group    = (array) get_option( 'factchecker_last_group_summary', array() );
-		echo '<div class="wrap"><h1>' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</h1>';
+		echo '<div class="wrap">' . Branding::title( __( 'Events', 'cross-source-fact-check' ) );
 		echo '<p>';
 		if ( $fetch ) {
 			printf(

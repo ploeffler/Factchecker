@@ -12,3 +12,5 @@ Dateien für den Plugin-Eintrag auf WordPress.org. Sie gehören in den `assets/`
 Farben: Aubergine `#2D1E3E`, Gold `#E9B949`, Lavendel `#A895C4`, Text `#F5EFE6`.
 
 Screenshots kommen später als `screenshot-1.png`, `screenshot-2.png` usw. dazu, passend zu den Beschriftungen im Abschnitt `== Screenshots ==` der `readme.txt`.
+
+Im Plugin selbst liegt nur `plugin/cross-source-fact-check/assets/logo-mark.svg` (Kopf der Admin-Seiten). Das Menü-Icon ist ein einfarbiges SVG in `src/Admin/Branding.php`. Die Release-Pipeline bricht ab, wenn Icon-, Banner- oder Screenshot-Dateien im ZIP landen.
