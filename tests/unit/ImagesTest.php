@@ -3,6 +3,17 @@ use Factchecker\Fetch\FullText;
 use Factchecker\Publish\Images;
 use PHPUnit\Framework\TestCase;
 
+if ( ! function_exists( 'get_post_meta' ) ) {
+	function get_post_meta( $id, $key = '', $single = false ) {
+		return $GLOBALS['fc_test_meta'][ $id ][ $key ] ?? '';
+	}
+}
+if ( ! function_exists( 'is_admin' ) ) {
+	function is_admin() {
+		return ! empty( $GLOBALS['fc_test_admin'] );
+	}
+}
+
 final class ImagesTest extends TestCase {
 
 	public function test_plan_prefers_source_then_ai_then_default(): void {
@@ -51,5 +62,15 @@ final class ImagesTest extends TestCase {
 		$this->assertSame( 'https://example.com/img/a.jpg?x=1&y=2', FullText::image( $html, 'https://example.com/news/1' ) );
 		$this->assertSame( 'https://cdn.example.com/b.jpg', FullText::image( '<meta content="https://cdn.example.com/b.jpg" property="og:image">', 'https://example.com/' ) );
 		$this->assertSame( '', FullText::image( '<head></head>', 'https://example.com/' ) );
+	}
+
+	public function test_stored_caption_of_our_images_is_hidden_on_the_site_only(): void {
+		$GLOBALS['fc_test_meta'] = array( 7 => array( '_fc_image' => 'ai' ) );
+		$GLOBALS['fc_test_admin'] = false;
+		$this->assertSame( '', Images::hide_stored_caption( 'AI-generated illustration, not a photo of the event.', 7 ), 'the credit is printed once, by credit()' );
+		$this->assertSame( 'Foto: Max', Images::hide_stored_caption( 'Foto: Max', 8 ), 'foreign images keep their caption' );
+		$GLOBALS['fc_test_admin'] = true;
+		$this->assertSame( 'x', Images::hide_stored_caption( 'x', 7 ), 'media library keeps it' );
+		unset( $GLOBALS['fc_test_meta'], $GLOBALS['fc_test_admin'] );
 	}
 }
