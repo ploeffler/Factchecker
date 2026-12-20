@@ -17,6 +17,15 @@ if ( ! function_exists( 'is_admin' ) ) {
 
 final class ImagesTest extends TestCase {
 
+	public function test_builtin_images_ship_with_the_plugin(): void {
+		$this->assertSame( array( 'mosaic', 'network', 'converge' ), array_keys( Images::builtins() ) );
+		foreach ( array_keys( Images::builtins() ) as $slug ) {
+			$file = dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/default-images/' . $slug . '.jpg';
+			$this->assertFileExists( $file );
+			$this->assertSame( array( 1600, 900 ), array_slice( getimagesize( $file ), 0, 2 ) );
+		}
+	}
+
 	public function test_plan_prefers_source_then_ai_then_default(): void {
 		$this->assertSame( 'ai', Images::plan( 'ai_first', true, true, true ) );
 		$this->assertSame( 'source', Images::plan( 'ai_first', true, false, true ) );

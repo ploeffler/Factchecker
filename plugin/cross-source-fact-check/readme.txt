@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.8.1 =
+* New: three neutral default featured images come with the plugin (light mosaic, network, convergence; no photo, no text, no people). The light mosaic is the default; choose another one or none under Settings, Images. A default image from the media library still takes precedence. Used when neither a source nor the AI supplies an image.
 
 = 1.8.0 =
 * Change: the rating is stricter. "Confirmed by several outlets" now needs at least two independent outlets with full text; teasers and metadata only never count as independent confirmation (the post says "Only a teaser evaluated" instead). Reports that copy one another (similar leads, numbers, names, agency marks) count once. A check mode in the settings shows the similarity values per pair; thresholds are adjustable.
@@ -151,6 +154,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Posts without a source or AI image now get a neutral built-in default image (changeable or switchable off in the settings). Existing featured images are not touched. No database changes.
 
 = 1.8.0 =
 The rating is stricter: "Confirmed by several outlets" now needs two independent outlets with full text, so some posts will show a weaker rating after their next check. Posts based on teasers only are marked. Nothing is changed in existing posts automatically; duplicate sections and old Markdown headings are repaired with buttons that show a preview first. No database changes.

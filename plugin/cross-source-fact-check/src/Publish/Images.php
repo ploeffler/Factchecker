@@ -32,6 +32,8 @@ final class Images {
 	public const AI_DAY_OPTION  = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
 	public const DEFAULT_OPTION = 'factchecker_image_default';
 	public const ERROR_OPTION   = 'factchecker_image_last_error';
+	public const BUILTIN_OPTION = 'factchecker_image_builtin';
+	public const BUILTIN_META   = '_fc_builtin_image';
 	public const META           = '_fc_image';
 	private const MAX_BYTES     = 5000000;
 	private const RETRY_AFTER   = 12 * HOUR_IN_SECONDS;
@@ -48,6 +50,85 @@ final class Images {
 			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
 			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
 		);
+	}
+
+	/**
+	 * Neutral default images shipped with the plugin (no photo, no text, no people).
+	 *
+	 * @return array<string,string> Slug => name.
+	 */
+	public static function builtins(): array {
+		return array(
+			'mosaic'   => __( 'Light mosaic', 'cross-source-fact-check' ),
+			'network'  => __( 'Network (dark)', 'cross-source-fact-check' ),
+			'converge' => __( 'Convergence (dark)', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Chosen built-in default image; '' = none.
+	 */
+	public static function builtin(): string {
+		$slug = (string) get_option( self::BUILTIN_OPTION, 'mosaic' );
+		return isset( self::builtins()[ $slug ] ) ? $slug : ( '' === $slug ? '' : 'mosaic' );
+	}
+
+	/**
+	 * Address of a built-in image file.
+	 *
+	 * @param string $slug Slug from builtins().
+	 */
+	public static function builtin_url( string $slug ): string {
+		return plugins_url( 'assets/default-images/' . $slug . '.jpg', FACTCHECKER_FILE );
+	}
+
+	/**
+	 * Default image: the one chosen in the media library, otherwise the built-in one (copied into the media library once).
+	 *
+	 * @return int Attachment id or 0.
+	 */
+	public static function default_id(): int {
+		$own = (int) get_option( self::DEFAULT_OPTION, 0 );
+		if ( $own > 0 && 'attachment' === get_post_type( $own ) ) {
+			return $own;
+		}
+		$slug = self::builtin();
+		if ( '' === $slug || ! isset( self::builtins()[ $slug ] ) ) {
+			return 0;
+		}
+		$found = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => self::BUILTIN_META, // phpcs:ignore WordPress.DB.SlowDBQuery -- one lookup of our own marker.
+				'meta_value'     => $slug, // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		if ( $found ) {
+			return (int) $found[0];
+		}
+		$file = FACTCHECKER_DIR . 'assets/default-images/' . $slug . '.jpg';
+		$tmp  = is_readable( $file ) ? wp_tempnam( $slug . '.jpg' ) : '';
+		if ( '' === $tmp || ! copy( $file, $tmp ) ) {
+			return 0;
+		}
+		$id = self::sideload( $tmp, 0, $slug . '.jpg', __( 'Cross-Source Fact Check: default image', 'cross-source-fact-check' ) );
+		if ( $id ) {
+			update_post_meta( $id, self::BUILTIN_META, $slug );
+			update_post_meta( $id, '_wp_attachment_image_alt', __( 'Neutral decorative image', 'cross-source-fact-check' ) );
+		}
+		return $id;
+	}
+
+	/**
+	 * Whether an attachment is one of the default images.
+	 *
+	 * @param int $id Attachment id.
+	 */
+	public static function is_default( int $id ): bool {
+		return $id > 0 && ( (int) get_option( self::DEFAULT_OPTION, 0 ) === $id || '' !== (string) get_post_meta( $id, self::BUILTIN_META, true ) );
 	}
 
 	/**
@@ -240,7 +321,7 @@ final class Images {
 			return;
 		}
 		$current = (int) get_post_thumbnail_id( $post_id );
-		if ( $current && (int) get_option( self::DEFAULT_OPTION, 0 ) !== $current ) {
+		if ( $current && ! self::is_default( $current ) ) {
 			// Set by hand or already ours: leave it. Only the neutral default image makes room.
 			return;
 		}
@@ -264,11 +345,11 @@ final class Images {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
 		$source  = self::pick( $articles );
-		$default = (int) get_option( self::DEFAULT_OPTION, 0 );
+		$default = self::default_id();
 		$title   = (string) get_the_title( $post_id );
 		$scene   = (string) ( $details['image_scene'] ?? '' );
 		$ai_able = self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ) );
-		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 && 'attachment' === get_post_type( $default ) );
+		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 );
 		if ( $current && 'default' === $plan ) {
 			return; // Already shows the default image.
 		}
