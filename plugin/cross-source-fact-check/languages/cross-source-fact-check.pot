@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cross-Source Fact Check 1.5.0\n"
+"Project-Id-Version: Cross-Source Fact Check 1.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "POT-Creation-Date: 2026-12-19T17:57:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -347,8 +347,9 @@ msgstr ""
 msgid ""
 "Breaking news is published at once as a post with the note \"Check in "
 "progress\", in the category \"Breaking news\" and in the banner. Its AI "
-"check comes first. After 24 hours the mark ends, the post stays. Mark "
-"breaking feeds on the source."
+"check comes first. The mark ends after the set number of hours, the post "
+"stays. Only events that began recently count. Mark breaking feeds on the "
+"source."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:192
@@ -1505,4 +1506,28 @@ msgid ""
 "language. Labels such as ratings are translated only for languages with a "
 "translation of this plugin (English and German); the AI text follows any "
 "language."
+msgstr ""
+
+msgid "Event began at most this many hours ago"
+msgstr ""
+
+msgid "Show as breaking news for this many hours"
+msgstr ""
+
+msgid "AI illustration first, otherwise the image of a source"
+msgstr ""
+
+msgid "The image service returned no usable image."
+msgstr ""
+
+msgid "AI images: not possible, no OpenAI key in the AI settings."
+msgstr ""
+
+msgid "AI images: daily limit reached or set to 0."
+msgstr ""
+
+msgid "AI images: ready, %d left today."
+msgstr ""
+
+msgid "Last error (%1$s): %2$s"
 msgstr ""

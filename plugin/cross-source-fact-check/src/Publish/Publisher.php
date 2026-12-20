@@ -311,7 +311,7 @@ final class Publisher {
 		$previous = $post_id ? (int) get_post_meta( $post_id, '_fc_previous_post', true ) : 0;
 		$data     = self::data( $event, $previous );
 		$content  = Renderer::render( $data );
-		$hash     = md5( $content . '|' . $event->headline . '|' . $data['ressort'] . '|' . implode( ',', $data['tags'] ) );
+		$hash     = md5( $content . '|' . self::event_title( $event ) . '|' . $data['ressort'] . '|' . implode( ',', $data['tags'] ) );
 		$state    = self::post_state( $post_id );
 		$breaking = self::breaking_until( $event ) > time();
 		$action   = self::decide( array( 'breaking' => $breaking ) + (array) $event, $state, self::mode(), self::threshold(), $hash, time() );
@@ -331,7 +331,7 @@ final class Publisher {
 			$post_id  = 0;
 		}
 		$postarr = array(
-			'post_title'   => self::title( (string) $event->headline ),
+			'post_title'   => self::title( self::event_title( $event ) ),
 			'post_content' => $content,
 			'post_excerpt' => (string) $event->summary,
 			'post_type'    => 'post',
@@ -370,6 +370,17 @@ final class Publisher {
 		}
 		Store::save_event( $event_id, array( 'post_id' => $post_id ) );
 		return $action;
+	}
+
+	/**
+	 * Title of an event in the target language: the model's headline once the
+	 * event was checked, else the headline of the oldest report (source language).
+	 *
+	 * @param object $event Event row.
+	 */
+	public static function event_title( object $event ): string {
+		$title = trim( (string) ( $event->title ?? '' ) );
+		return '' !== $title ? $title : (string) $event->headline;
 	}
 
 	/**
@@ -439,7 +450,7 @@ final class Publisher {
 	 */
 	public static function breaking_until( object $event ): int {
 		$at = (int) ( $event->breaking_at ?? 0 );
-		return $at ? $at + DAY_IN_SECONDS : 0;
+		return $at ? $at + \Factchecker\Breaking\Detector::display_seconds() : 0;
 	}
 
 	/**

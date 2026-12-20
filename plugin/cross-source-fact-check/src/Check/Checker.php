@@ -56,7 +56,7 @@ final class Checker {
 		. 'that source, copied character by character in the source\'s original language and never translated, at most one sentence. '
 		. 'Invent nothing and add no outside knowledge. For sources marked "teaser only" or "metadata only" you may only support what is '
 		. 'literally there; what is missing is not contradicted but not_mentioned. The sources may be in different languages; compare their content regardless of language. '
-		. 'Also summarize the event in at most two factual sentences. Assign it to exactly one of the given sections '
+		. 'Also give the event a short, neutral headline of at most 120 characters (field "title") and summarize it in at most two factual sentences. Assign it to exactly one of the given sections '
 		. 'and name up to eight keywords (people, places, organisations) as they appear in the reports. '
 		. 'Answer only as JSON following the schema.';
 
@@ -67,8 +67,8 @@ final class Checker {
 	 */
 	public static function system( string $language = '' ): string {
 		$target = '' !== $language
-			? ' Write the summary, claims and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
-			: ' Write the summary, claims and full text in the language of the reports.';
+			? ' Write the headline (title), summary, claims and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
+			: ' Write the headline (title), summary, claims and full text in the language of the reports.';
 		return self::SYSTEM . $target;
 	}
 
@@ -84,7 +84,7 @@ final class Checker {
 		if ( $body ) {
 			$extra['body'] = array( 'type' => 'string' );
 		}
-		$required = array( 'summary', 'claims' );
+		$required = array( 'title', 'summary', 'claims' );
 		if ( $body ) {
 			$required[] = 'body';
 		}
@@ -105,6 +105,7 @@ final class Checker {
 			'additionalProperties' => false,
 			'required'             => $required,
 			'properties'           => $extra + array(
+				'title'   => array( 'type' => 'string' ),
 				'summary' => array( 'type' => 'string' ),
 				'claims'  => array(
 					'type'  => 'array',
@@ -191,7 +192,7 @@ final class Checker {
 	 * @param array<string,mixed>            $answer  Model answer.
 	 * @param array<int,array<string,mixed>> $sources Sources in prompt order.
 	 * @param string[]                       $ressorts Allowed ressorts.
-	 * @return array{summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,tags:string[]}
+	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,tags:string[]}
 	 */
 	public static function verify( array $answer, array $sources, array $ressorts = array() ): array {
 		$sources = array_values( $sources );
@@ -239,6 +240,7 @@ final class Checker {
 			}
 		}
 		return array(
+			'title'   => mb_substr( trim( Text::prose( (string) ( $answer['title'] ?? '' ) ) ), 0, 200 ),
 			'summary' => trim( (string) ( $answer['summary'] ?? '' ) ),
 			'body'    => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
 			'claims'  => array_slice( $claims, 0, 8 ),
@@ -286,6 +288,7 @@ final class Checker {
 			);
 		}
 		$base = array(
+			'title'     => $result['title'],
 			'summary'   => $result['summary'],
 			'body'      => $result['body'],
 			'conflicts' => $conflicts,

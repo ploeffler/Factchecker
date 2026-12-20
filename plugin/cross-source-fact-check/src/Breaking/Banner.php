@@ -67,7 +67,7 @@ final class Banner {
 		if ( ! $term ) {
 			return array();
 		}
-		return get_posts(
+		$posts = get_posts(
 			array(
 				'post_type'      => 'post',
 				'post_status'    => 'publish',
@@ -81,6 +81,17 @@ final class Banner {
 						'type'    => 'NUMERIC',
 					),
 				),
+			)
+		);
+		// Honour the current display window, also for posts marked under an older, longer one.
+		$limit = time() - Detector::display_seconds();
+		return array_values(
+			array_filter(
+				$posts,
+				static function ( \WP_Post $post ) use ( $limit ): bool {
+					$event = Store::event( (int) get_post_meta( $post->ID, '_fc_event_id', true ) );
+					return ! $event || (int) $event->breaking_at > $limit;
+				}
 			)
 		);
 	}
@@ -105,7 +116,7 @@ final class Banner {
 				'<li><a href="%1$s">%2$s</a> <span class="fc-breaking-meta">%3$s · %4$s</span></li>',
 				esc_url( get_permalink( $post ) ),
 				esc_html( get_the_title( $post ) ),
-				esc_html( get_the_time( 'H:i', $post ) ),
+				esc_html( get_the_time( wp_date( 'Y-m-d' ) === get_the_time( 'Y-m-d', $post ) ? 'H:i' : 'j.n. H:i', $post ) ),
 				esc_html( $status )
 			);
 		}

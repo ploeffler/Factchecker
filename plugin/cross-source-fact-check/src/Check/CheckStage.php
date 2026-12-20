@@ -238,6 +238,9 @@ final class CheckStage {
 			'checked_count' => (int) $event->article_count,
 			'status'        => 'held' === $result['status'] ? 'held' : 'checked',
 		);
+		if ( '' !== trim( (string) ( $result['title'] ?? '' ) ) ) {
+			$columns['title'] = mb_substr( (string) $result['title'], 0, 500 );
+		}
 		Store::save_check( $event_id, $check, 'checked' === $result['status'] ? $result['claims'] : array(), $columns );
 		/**
 		 * Fires after an event was checked (also when it was held back or failed).

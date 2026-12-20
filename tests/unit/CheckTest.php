@@ -116,6 +116,14 @@ final class CheckTest extends TestCase {
 		);
 	}
 
+	public function test_check_returns_translated_title(): void {
+		$answer          = self::answer( 'Bei dem Zugunglück wurden zehn Menschen verletzt.' );
+		$answer['title'] = 'Zugunglück mit zehn Verletzten';
+		$result          = Checker::check( new ArrayProvider( array( $answer ) ), self::members(), array(), 'short', 'German' );
+		$this->assertSame( 'Zugunglück mit zehn Verletzten', $result['title'] );
+		$this->assertContains( 'title', Checker::schema()['required'] );
+	}
+
 	public function test_check_verifies_quotes_with_one_correction_round(): void {
 		$provider = new ArrayProvider( array( self::answer( 'Zehn Personen erlitten Verletzungen.' ), self::answer( 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ) ) );
 		$result   = Checker::check( $provider, self::members() );
