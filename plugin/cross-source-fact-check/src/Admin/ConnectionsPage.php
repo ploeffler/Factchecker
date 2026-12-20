@@ -52,7 +52,7 @@ final class ConnectionsPage {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
 		add_action( 'admin_init', array( self::class, 'redirect_old_slug' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights', 'check_connectors', 'mirror' ) as $action ) {
+		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights', 'check_connectors', 'check_mcp_openai', 'mirror' ) as $action ) {
 			add_action( 'admin_post_factchecker_connection_' . $action, array( self::class, 'action_' . $action ) );
 		}
 		add_action( 'wp_ajax_factchecker_connection_status', array( self::class, 'ajax_status' ) );
@@ -506,6 +506,21 @@ final class ConnectionsPage {
 	}
 
 	/**
+	 * "Test with OpenAI" (costs a few tokens): one small call that imports the allowed tools.
+	 */
+	public static function action_check_mcp_openai(): void {
+		self::guard( 'factchecker_connection_check_mcp_openai' );
+		$c = Repository::get( self::posted_id() );
+		if ( ! $c || OpenAI::id() !== $c->driver ) {
+			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
+			return;
+		}
+		$result = ( new OpenAI( $c ) )->probe();
+		Checks::put( $c->id, OpenAI::MCP_KIND, $result );
+		self::back( 'ok' === $result['status'], __( 'Connector tested with OpenAI.', 'cross-source-fact-check' ), $c->id );
+	}
+
+	/**
 	 * "Check connectors" for a provider tab: reads which services hang on it as MCP connectors.
 	 */
 	public static function action_check_connectors(): void {
@@ -515,7 +530,7 @@ final class ConnectionsPage {
 			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
 		}
 		try {
-			if ( Anthropic::id() === $c->driver ) {
+			if ( in_array( $c->driver, array( Anthropic::id(), OpenAI::id() ), true ) ) {
 				$result = Connectors::inspect_tools( $c );
 			} elseif ( OpenHands::id() === $c->driver ) {
 				$result = ( new OpenHands( $c ) )->connectors();
@@ -1126,7 +1141,7 @@ final class ConnectionsPage {
 			if ( in_array( $c->driver, array( Display::id(), Puller::id() ), true ) ) {
 				self::render_mirror( $c );
 			}
-			if ( in_array( $c->driver, array( Anthropic::id(), OpenHands::id() ), true ) ) {
+			if ( in_array( $c->driver, array( Anthropic::id(), OpenAI::id(), OpenHands::id() ), true ) ) {
 				self::render_connectors( $c );
 			}
 			?>
@@ -1449,6 +1464,42 @@ final class ConnectionsPage {
 			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
 			<?php wp_nonce_field( 'factchecker_connection_check_connectors' ); ?>
 			<?php submit_button( __( 'Check connectors', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+		</form>
+		<?php
+		if ( OpenAI::id() === $c->driver ) {
+			self::render_mcp_openai( $c );
+		}
+	}
+
+	/**
+	 * Paid test of the connector through OpenAI, only on a button.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function render_mcp_openai( Connection $c ): void {
+		$result = Checks::get( $c->id, OpenAI::MCP_KIND );
+		?>
+		<h4><?php esc_html_e( 'Connector through OpenAI (costs a few tokens)', 'cross-source-fact-check' ); ?></h4>
+		<?php if ( null !== $result ) : ?>
+			<ul class="fc-rights">
+				<?php foreach ( OpenAI::probe_lines( $result ) as $line ) : ?>
+					<li class="fc-rights-<?php echo esc_attr( $line[0] ); ?>"><?php echo esc_html( ( 'ok' === $line[0] ? '✓ ' : ( 'bad' === $line[0] ? '✗ ' : ( 'warn' === $line[0] ? '⚠ ' : '' ) ) ) . $line[1] ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="description">
+				<?php
+				/* translators: %s: date and time */
+				echo esc_html( sprintf( __( 'Tested %s.', 'cross-source-fact-check' ), self::time( (int) ( $result['checked'] ?? 0 ) ) ) );
+				?>
+			</p>
+		<?php else : ?>
+			<p class="description"><?php esc_html_e( 'Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button.', 'cross-source-fact-check' ); ?></p>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+			<input type="hidden" name="action" value="factchecker_connection_check_mcp_openai">
+			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+			<?php wp_nonce_field( 'factchecker_connection_check_mcp_openai' ); ?>
+			<?php submit_button( __( 'Test with OpenAI', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
 		</form>
 		<?php
 	}

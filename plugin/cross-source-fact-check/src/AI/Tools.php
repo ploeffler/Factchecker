@@ -163,6 +163,32 @@ final class Tools {
 	}
 
 	/**
+	 * Log of tool calls from the output items of a Responses API answer (type mcp_call).
+	 *
+	 * @param array<int,mixed> $output Output items.
+	 * @param Connection       $c      Connection (to mask its secrets).
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function log_from_responses( array $output, Connection $c ): array {
+		$log = array();
+		foreach ( $output as $item ) {
+			if ( ! is_array( $item ) || 'mcp_call' !== ( $item['type'] ?? '' ) ) {
+				continue;
+			}
+			$text  = self::block_text( $item['output'] ?? '' );
+			$log[] = array(
+				'tool'    => (string) ( $item['name'] ?? '' ),
+				'server'  => (string) ( $item['server_label'] ?? '' ),
+				'input'   => self::short( Secrets::mask( is_string( $item['arguments'] ?? '' ) ? (string) ( $item['arguments'] ?? '' ) : (string) wp_json_encode( $item['arguments'] ), $c ), 300 ),
+				'ok'      => empty( $item['error'] ),
+				'excerpt' => self::short( Secrets::mask( '' !== $text ? $text : (string) ( is_scalar( $item['error'] ?? '' ) ? ( $item['error'] ?? '' ) : '' ), $c ), 300 ),
+				'urls'    => self::urls( $text ),
+			);
+		}
+		return $log;
+	}
+
+	/**
 	 * Web addresses found by tools that are not among the stored sources: only hints, "source to check".
 	 *
 	 * @param array<int,array<string,mixed>>  $log     Tool log.
