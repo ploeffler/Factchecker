@@ -44,8 +44,8 @@ final class ImagesTest extends TestCase {
 	}
 
 	public function test_ai_images_are_marked_everywhere(): void {
-		$this->assertStringStartsWith( 'AI-generated illustration:', Images::alt( 'Sturm in Wien', '', 'ai' ) );
-		$this->assertStringContainsString( 'not a photo', Images::caption( 'ai', '' ) );
+		$this->assertStringStartsWith( 'AI-generated image:', Images::alt( 'Sturm in Wien', '', 'ai' ) );
+		$this->assertStringContainsString( 'not a real photo', Images::caption( 'ai', '' ) );
 		$this->assertStringContainsString( 'orf.at', Images::caption( 'source', 'orf.at' ) );
 		$this->assertSame( 'Sturm in Wien', Images::alt( 'Sturm in Wien', '', 'source' ) );
 		$this->assertSame( '', Images::caption( 'default', '' ) );

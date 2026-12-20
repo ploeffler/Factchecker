@@ -137,7 +137,7 @@ final class Images {
 	 */
 	public static function alt( string $title, string $rating, string $kind ): string {
 		$text = $title . ( '' !== $rating ? ' – ' . Rating::label( $rating ) : '' );
-		return 'ai' === $kind ? __( 'AI-generated illustration:', 'cross-source-fact-check' ) . ' ' . $text : $text;
+		return 'ai' === $kind ? __( 'AI-generated image:', 'cross-source-fact-check' ) . ' ' . $text : $text;
 	}
 
 	/**
@@ -148,7 +148,7 @@ final class Images {
 	 */
 	public static function caption( string $kind, string $publisher ): string {
 		if ( 'ai' === $kind ) {
-			return __( 'AI-generated illustration, not a photo.', 'cross-source-fact-check' );
+			return __( 'AI-generated image, not a real photo.', 'cross-source-fact-check' );
 		}
 		if ( 'source' === $kind ) {
 			/* translators: %s: outlet */
@@ -165,7 +165,7 @@ final class Images {
 	 */
 	public static function caption_short( string $kind, string $publisher ): string {
 		if ( 'ai' === $kind ) {
-			return __( 'AI illustration', 'cross-source-fact-check' );
+			return __( 'AI image', 'cross-source-fact-check' );
 		}
 		if ( 'source' === $kind ) {
 			/* translators: %s: outlet */
