@@ -134,15 +134,22 @@ final class Target {
 	 */
 	public static function run( callable $callback ) {
 		$locale   = self::locale();
-		$switched = (string) get_locale() !== $locale && function_exists( 'switch_to_locale' ) && switch_to_locale( $locale );
+		$differs  = (string) get_locale() !== $locale;
+		$switched = $differs && function_exists( 'switch_to_locale' ) && switch_to_locale( $locale );
 		if ( $switched ) {
 			\Factchecker\Plugin::load_textdomain();
+		} elseif ( $differs ) {
+			// WordPress only switches to installed languages; the plugin's own file works without them.
+			\Factchecker\Plugin::load_textdomain_for( $locale );
 		}
 		try {
 			return $callback();
 		} finally {
 			if ( $switched ) {
 				restore_previous_locale();
+			}
+			if ( $differs ) {
+				unload_textdomain( 'cross-source-fact-check' );
 				\Factchecker\Plugin::load_textdomain();
 			}
 		}

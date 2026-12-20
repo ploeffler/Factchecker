@@ -40,19 +40,48 @@ final class TranslationTest extends TestCase {
 		return $out;
 	}
 
-	public function test_german_translation_is_complete_and_keeps_placeholders(): void {
+	/**
+	 * Languages shipped with the plugin.
+	 *
+	 * @return array<string,array{0:string,1:int}> Locale => number of plural forms.
+	 */
+	public static function languages(): array {
+		return array(
+			'de_DE' => array( 'de_DE', 2 ),
+			'fr_FR' => array( 'fr_FR', 2 ),
+			'hu_HU' => array( 'hu_HU', 2 ),
+		);
+	}
+
+	/**
+	 * @dataProvider languages
+	 */
+	public function test_translation_is_complete_and_keeps_placeholders( string $locale, int $forms ): void {
 		$pot = self::entries( self::DIR . 'cross-source-fact-check.pot' );
-		$po  = self::entries( self::DIR . 'cross-source-fact-check-de_DE.po' );
+		$po  = self::entries( self::DIR . "cross-source-fact-check-$locale.po" );
 		$this->assertNotEmpty( $pot );
 		foreach ( array_keys( $pot ) as $msgid ) {
-			$this->assertArrayHasKey( $msgid, $po, "missing: $msgid" );
+			$this->assertArrayHasKey( $msgid, $po, "$locale missing: $msgid" );
+			$this->assertCount( count( $pot[ $msgid ] ), $po[ $msgid ], "$locale plural forms: $msgid" );
 			foreach ( $po[ $msgid ] as $translation ) {
-				$this->assertNotSame( '', $translation, "untranslated: $msgid" );
+				$this->assertNotSame( '', $translation, "$locale untranslated: $msgid" );
 				preg_match_all( '/%(\d\$)?[sd]/', $msgid, $a );
 				preg_match_all( '/%(\d\$)?[sd]/', $translation, $b );
-				$this->assertEqualsCanonicalizing( array_unique( $a[0] ), array_unique( $b[0] ), "placeholders: $msgid" );
+				$this->assertEqualsCanonicalizing( array_unique( $a[0] ), array_unique( $b[0] ), "$locale placeholders: $msgid" );
 			}
 		}
-		$this->assertFileExists( self::DIR . 'cross-source-fact-check-de_DE.mo' );
+		$this->assertSame( array_keys( $pot ), array_keys( array_intersect_key( $po, $pot ) ), "$locale has the same order and no extra strings" );
+		$this->assertCount( count( $pot ), $po, "$locale has strings the template does not" );
+		$this->assertFileExists( self::DIR . "cross-source-fact-check-$locale.mo" );
+		$this->assertCount( 2, glob( self::DIR . "cross-source-fact-check-$locale-*.json" ), "$locale needs a JSON file per block script" );
+		$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
+		$this->assertStringContainsString( 'nplurals=' . $forms, $header );
+	}
+
+	public function test_machine_translations_carry_a_notice(): void {
+		foreach ( array( 'fr_FR', 'hu_HU' ) as $locale ) {
+			$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
+			$this->assertStringContainsString( 'Machine translation', $header );
+		}
 	}
 }

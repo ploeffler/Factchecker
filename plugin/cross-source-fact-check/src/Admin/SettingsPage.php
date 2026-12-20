@@ -509,7 +509,7 @@ final class SettingsPage {
 			echo '<option value="' . esc_attr( $code ) . '"' . selected( $chosen, $code, false ) . '>' . esc_html( $name ) . '</option>';
 		}
 		echo '</select>';
-		self::row_end( __( 'Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English and German); the AI text follows any language.', 'cross-source-fact-check' ) );
+		self::row_end( __( 'Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French and Hungarian); the AI text follows any language.', 'cross-source-fact-check' ) );
 		self::radio_row( __( 'Length of posts', 'cross-source-fact-check' ), Length::OPTION, Length::labels(), Length::level(), __( 'The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …', 'cross-source-fact-check' ) );
 		self::row_start( __( 'Author of posts', 'cross-source-fact-check' ), 'fc_author' );
 		wp_dropdown_users(

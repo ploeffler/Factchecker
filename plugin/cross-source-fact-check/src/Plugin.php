@@ -55,6 +55,19 @@ final class Plugin {
 	}
 
 	/**
+	 * Loads the plugin's translation file of a given locale, if it ships one.
+	 *
+	 * @param string $locale Locale such as fr_FR.
+	 */
+	public static function load_textdomain_for( string $locale ): void {
+		unload_textdomain( 'cross-source-fact-check' );
+		$file = FACTCHECKER_DIR . 'languages/cross-source-fact-check-' . $locale . '.mo';
+		if ( preg_match( '/^[a-z]{2,3}(_[A-Z]{2})?$/', $locale ) && is_readable( $file ) ) {
+			load_textdomain( 'cross-source-fact-check', $file );
+		}
+	}
+
+	/**
 	 * Runs on plugin activation.
 	 */
 	public static function activate(): void {
