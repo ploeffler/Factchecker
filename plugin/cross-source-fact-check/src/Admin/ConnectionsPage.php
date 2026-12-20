@@ -537,9 +537,15 @@ final class ConnectionsPage {
 		$notice = get_transient( self::NOTICE );
 		delete_transient( self::NOTICE );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a tab only.
-		$tab   = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
-		$types = self::type_labels();
-		$all   = Repository::all();
+		$tab      = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		$types    = self::type_labels();
+		$all      = Repository::all();
+		$sections = array( 'overview' => __( 'Overview', 'cross-source-fact-check' ) ) + $types + array( 'currency' => __( 'Currency', 'cross-source-fact-check' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a section only.
+		$section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
+		if ( ! isset( $sections[ $section ] ) ) {
+			$section = self::section_of_tab( $tab, $all );
+		}
 		?>
 		<div class="wrap fc-connections">
 			<?php
@@ -551,16 +557,51 @@ final class ConnectionsPage {
 			<?php endif; ?>
 			<p class="description"><?php esc_html_e( 'Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving.', 'cross-source-fact-check' ); ?></p>
 
-			<h2><?php esc_html_e( 'Overview', 'cross-source-fact-check' ); ?></h2>
-			<?php self::render_overview( $all, $types ); ?>
+			<?php self::render_sections_nav( $section, $sections ); ?>
 
-			<?php foreach ( $types as $type => $title ) : ?>
-				<?php self::render_group( $type, $title, $all, $tab ); ?>
-			<?php endforeach; ?>
-
-			<?php self::render_currency(); ?>
-			<?php self::render_services(); ?>
+			<?php if ( 'overview' === $section ) : ?>
+				<h2 class="screen-reader-text"><?php esc_html_e( 'Overview', 'cross-source-fact-check' ); ?></h2>
+				<?php self::render_overview( $all, $types ); ?>
+				<?php self::render_services(); ?>
+			<?php elseif ( 'currency' === $section ) : ?>
+				<?php self::render_currency(); ?>
+			<?php else : ?>
+				<?php self::render_group( $section, $types[ $section ], $all, $tab ); ?>
+			<?php endif; ?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Section a connection belongs to; the overview when the tab names none.
+	 *
+	 * @param string       $tab Connection id from the address.
+	 * @param Connection[] $all Connections.
+	 */
+	public static function section_of_tab( string $tab, array $all ): string {
+		foreach ( $all as $c ) {
+			if ( $c->id === $tab ) {
+				$class = Repository::drivers()[ $c->driver ] ?? null;
+				return $class ? $class::type() : 'overview';
+			}
+		}
+		return 'overview';
+	}
+
+	/**
+	 * Navigation between the sections: overview, one per kind of service, currency.
+	 * Plain links, so every section is reachable without JavaScript.
+	 *
+	 * @param string               $current  Selected section.
+	 * @param array<string,string> $sections Section => title.
+	 */
+	private static function render_sections_nav( string $current, array $sections ): void {
+		?>
+		<nav class="nav-tab-wrapper fc-sections" aria-label="<?php esc_attr_e( 'Connections', 'cross-source-fact-check' ); ?>">
+			<?php foreach ( $sections as $key => $title ) : ?>
+				<a class="nav-tab<?php echo $key === $current ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&section=' . rawurlencode( $key ) ) ); ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $title ); ?></a>
+			<?php endforeach; ?>
+		</nav>
 		<?php
 	}
 
@@ -652,7 +693,7 @@ final class ConnectionsPage {
 			$sel = in_array( $tab, $ids, true ) ? $tab : Registry::active_connection_id();
 		}
 		?>
-		<h2 id="fc-group-<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $title ); ?></h2>
+		<h2 id="fc-group-<?php echo esc_attr( $type ); ?>" class="screen-reader-text"><?php echo esc_html( $title ); ?></h2>
 		<div class="fc-tabs-group" data-selected="<?php echo esc_attr( $sel ); ?>">
 			<?php if ( $conns ) : ?>
 				<ul class="fc-tablist" role="tablist" aria-label="<?php echo esc_attr( $title ); ?>">
@@ -878,7 +919,7 @@ final class ConnectionsPage {
 	private static function render_currency(): void {
 		$code = Currency::code();
 		?>
-		<h2 id="fc-currency"><?php esc_html_e( 'Currency', 'cross-source-fact-check' ); ?></h2>
+		<h2 id="fc-currency" class="screen-reader-text"><?php esc_html_e( 'Currency', 'cross-source-fact-check' ); ?></h2>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="factchecker_connection_currency">
 			<?php wp_nonce_field( 'factchecker_connection_currency' ); ?>

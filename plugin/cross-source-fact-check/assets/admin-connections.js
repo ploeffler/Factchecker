@@ -186,5 +186,11 @@
 			stale.push( row.getAttribute( 'data-fc-conn' ) );
 		}
 	} );
+	if ( ! rows.length ) {
+		/* Not on the overview: refresh the states shown in the tab titles. */
+		each( document.querySelectorAll( '[data-fc-tabstate]' ), function ( el ) {
+			stale.push( el.getAttribute( 'data-fc-tabstate' ) );
+		} );
+	}
 	sequence( stale, false );
 }() );
