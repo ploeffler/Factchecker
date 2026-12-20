@@ -84,15 +84,16 @@ final class ImagesTest extends TestCase {
 		$this->assertTrue( Badge::apply( $file, 'KI' ) );
 		$out  = imagecreatefrompng( $file );
 		$size = Badge::size( 1024 );
+		$m    = Badge::margin( 1024 );
 		$this->assertGreaterThanOrEqual( 150, $size );
 		$this->assertLessThanOrEqual( 0.2 * 1024, $size );
-		$dark = imagecolorsforindex( $out, imagecolorat( $out, 20, 20 ) );
+		$dark = imagecolorsforindex( $out, imagecolorat( $out, $m + 10, $m + 10 ) );
 		$this->assertLessThan( 120, $dark['red'], 'dark field in the top left corner' );
 		$far = imagecolorsforindex( $out, imagecolorat( $out, 900, 600 ) );
 		$this->assertSame( 240, $far['red'], 'the rest stays untouched' );
 		$white = 0;
-		for ( $x = (int) ( $size * 0.55 ); $x < $size; $x++ ) {
-			for ( $y = 10; $y < (int) ( $size * 0.45 ); $y++ ) {
+		for ( $x = $m + (int) ( $size * 0.55 ); $x < $m + $size; $x++ ) {
+			for ( $y = $m + 10; $y < $m + (int) ( $size * 0.45 ); $y++ ) {
 				$c      = imagecolorsforindex( $out, imagecolorat( $out, $x, $y ) );
 				$white += $c['red'] > 230 && $c['green'] > 230 ? 1 : 0;
 			}
