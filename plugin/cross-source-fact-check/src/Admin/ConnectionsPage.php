@@ -19,6 +19,7 @@ use Factchecker\AI\OpenHands;
 use Factchecker\Mirror\Display;
 use Factchecker\Mirror\Queue;
 use Factchecker\AI\Registry;
+use Factchecker\AI\TokenLog;
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Currency;
 use Factchecker\Connections\Gate;
@@ -868,6 +869,43 @@ final class ConnectionsPage {
 	}
 
 	/**
+	 * Token use of a connection per model, with the average per call (measured, not estimated).
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function tokens_html( Connection $c ): void {
+		$rows = TokenLog::for_connection( $c->id );
+		if ( ! $rows ) {
+			return;
+		}
+		?>
+		<table class="widefat striped fc-tokens" style="max-width:48em">
+			<caption class="screen-reader-text"><?php esc_html_e( 'Token use per model', 'cross-source-fact-check' ); ?></caption>
+			<thead><tr>
+				<th scope="col"><?php esc_html_e( 'Model', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Calls', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Input tokens', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Output tokens', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'of which thinking', 'cross-source-fact-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Average cost per call', 'cross-source-fact-check' ); ?></th>
+			</tr></thead>
+			<tbody>
+			<?php foreach ( $rows as $model => $r ) : ?>
+				<tr>
+					<td><?php echo esc_html( (string) $model ); ?></td>
+					<td><?php echo esc_html( self::num( (float) $r['calls'] ) ); ?></td>
+					<td><?php echo esc_html( self::num( (float) $r['input'] ) ); ?></td>
+					<td><?php echo esc_html( self::num( (float) $r['output'] ) ); ?></td>
+					<td><?php echo esc_html( self::num( (float) $r['thinking'] ) ); ?></td>
+					<td><?php echo null === $r['usd'] || $r['calls'] < 1 ? '–' : esc_html( '$' . self::num( $r['usd'] / $r['calls'], 4 ) ); ?></td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		<?php
+	}
+
+	/**
 	 * One tab panel: the form of a connection.
 	 *
 	 * @param Connection $c        Connection.
@@ -895,6 +933,11 @@ final class ConnectionsPage {
 					<br><?php esc_html_e( 'Last error:', 'cross-source-fact-check' ); ?> <?php echo esc_html( $row['error'] ); ?>
 				<?php endif; ?>
 			</p>
+			<?php
+			if ( $is_ai ) {
+				self::tokens_html( $c );
+			}
+			?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="factchecker_connection_save">
 				<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">

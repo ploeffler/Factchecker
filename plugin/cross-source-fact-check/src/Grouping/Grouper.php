@@ -81,7 +81,7 @@ final class Grouper {
 			return $none;
 		}
 		try {
-			$provider = Registry::make();
+			$provider = \Factchecker\AI\Base::tiered( Registry::make(), 'routine' );
 		} catch ( AiException $e ) {
 			return array(
 				'decisions' => array(),

@@ -31,10 +31,12 @@ class OpenAICompatible extends Base {
 	/** {@inheritDoc} */
 	public static function fields(): array {
 		return array(
-			'base_url' => array( __( 'Base URL (ends with /v1)', 'cross-source-fact-check' ), 'url', 'http://localhost:1234/v1' ),
-			'api_key'  => array( __( 'API key (if needed)', 'cross-source-fact-check' ), 'password', '' ),
-			'model'    => array( __( 'Model', 'cross-source-fact-check' ), 'text', '' ),
-			'free'     => array(
+			'base_url'      => array( __( 'Base URL (ends with /v1)', 'cross-source-fact-check' ), 'url', 'http://localhost:1234/v1' ),
+			'api_key'       => array( __( 'API key (if needed)', 'cross-source-fact-check' ), 'password', '' ),
+			'model'         => array( __( 'Model for checks', 'cross-source-fact-check' ), 'text', '' ),
+			'model_routine' => array( __( 'Model for routine tasks (empty = same as checks)', 'cross-source-fact-check' ), 'text', '' ),
+			'model_hard'    => array( __( 'Model for hard cases (empty = same as checks)', 'cross-source-fact-check' ), 'text', '' ),
+			'free'          => array(
 				__( 'Free of charge (own server): runs without a limit', 'cross-source-fact-check' ),
 				'select',
 				'0',
@@ -112,7 +114,11 @@ class OpenAICompatible extends Base {
 			function () use ( $system, $user, $schema ): array {
 				$data = $this->chat( $system, $user, $schema );
 				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
-				return array( self::parse( $data ), $this->cost( (int) ( $use['prompt_tokens'] ?? 0 ), (int) ( $use['completion_tokens'] ?? 0 ) ) );
+				return array(
+					self::parse( $data ),
+					$this->cost( (int) ( $use['prompt_tokens'] ?? 0 ), (int) ( $use['completion_tokens'] ?? 0 ) ),
+					array( (int) ( $use['prompt_tokens'] ?? 0 ), (int) ( $use['completion_tokens'] ?? 0 ), (int) ( $use['completion_tokens_details']['reasoning_tokens'] ?? 0 ) ),
+				);
 			},
 			$this->estimate( $system, $user )
 		);
@@ -129,7 +135,7 @@ class OpenAICompatible extends Base {
 	 */
 	private function chat( string $system, string $user, array $schema ) {
 		$body                  = array(
-			'model'           => $this->setting( 'model' ),
+			'model'           => $this->model(),
 			'messages'        => array(
 				array(
 					'role'    => 'system',

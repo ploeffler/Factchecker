@@ -17,13 +17,21 @@ final class Pricing {
 	 * Model name prefix => [input, output] USD per 1M tokens. Longest prefix wins.
 	 */
 	private const TABLE = array(
-		'claude-opus'   => array( 5.0, 25.0 ),
-		'claude-sonnet' => array( 3.0, 15.0 ),
-		'claude-haiku'  => array( 1.0, 5.0 ),
-		'gpt-5-mini'    => array( 0.25, 2.0 ),
-		'gpt-5'         => array( 1.25, 10.0 ),
-		'gpt-4o-mini'   => array( 0.15, 0.6 ),
-		'gpt-4o'        => array( 2.5, 10.0 ),
+		'claude-opus'     => array( 5.0, 25.0 ),
+		'claude-opus-5'   => array( 4.0, 20.0 ),
+		'claude-sonnet-5' => array( 2.0, 10.0 ),
+		'claude-haiku-5'  => array( 0.1, 0.5 ),
+		'claude-fable'    => array( 8.0, 40.0 ),
+		'gpt-6-luna'      => array( 0.1, 0.5 ),
+		'gpt-6.1-terra'   => array( 1.0, 5.0 ),
+		'gpt-6.2-sol'     => array( 2.0, 10.0 ),
+		'gpt-6.3-astra'   => array( 8.0, 40.0 ),
+		'claude-sonnet'   => array( 3.0, 15.0 ),
+		'claude-haiku'    => array( 1.0, 5.0 ),
+		'gpt-5-mini'      => array( 0.25, 2.0 ),
+		'gpt-5'           => array( 1.25, 10.0 ),
+		'gpt-4o-mini'     => array( 0.15, 0.6 ),
+		'gpt-4o'          => array( 2.5, 10.0 ),
 	);
 
 	/**
