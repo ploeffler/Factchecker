@@ -30,3 +30,9 @@ if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
 		return $r['body'];
 	}
 }
+if ( ! function_exists( 'wp_generate_password' ) ) {
+	function wp_generate_password( $n = 12, $special = true ) {
+		static $i = 0;
+		return substr( str_pad( 'm' . ++$i, $n, 'x' ), 0, $n );
+	}
+}
