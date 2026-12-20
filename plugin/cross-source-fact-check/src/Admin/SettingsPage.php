@@ -130,6 +130,15 @@ final class SettingsPage {
 		);
 		register_setting(
 			self::GROUP,
+			Images::BUILTIN_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => 'mosaic',
+				'sanitize_callback' => static fn( $value ): string => isset( Images::builtins()[ $value ] ) ? (string) $value : ( '' === $value ? '' : 'mosaic' ),
+			)
+		);
+		register_setting(
+			self::GROUP,
 			Images::MODE_OPTION,
 			array(
 				'type'              => 'string',
@@ -690,6 +699,14 @@ final class SettingsPage {
 		self::row_start( __( 'Default featured image', 'cross-source-fact-check' ), 'fc_default_image' );
 		echo '<div class="fc-media"><span class="fc-media-preview">' . ( $id ? wp_get_attachment_image( $id, array( 96, 96 ) ) : '' ) . '</span> <input type="hidden" id="fc_default_image" name="' . esc_attr( Images::DEFAULT_OPTION ) . '" value="' . (int) $id . '" data-default="0"> <button type="button" class="button fc-media-pick">' . esc_html__( 'Choose image', 'cross-source-fact-check' ) . '</button> <button type="button" class="button-link fc-media-clear">' . esc_html__( 'Remove', 'cross-source-fact-check' ) . '</button></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- image tag from WordPress.
 		self::row_end( self::info()[ Images::DEFAULT_OPTION ][0] );
+		self::row_start( __( 'Built-in default image', 'cross-source-fact-check' ) );
+		$builtin = Images::builtin();
+		echo '<div class="fc-builtin">';
+		foreach ( Images::builtins() as $slug => $name ) {
+			echo '<label style="display:inline-block;margin:0 12px 8px 0;vertical-align:top"><input type="radio" name="' . esc_attr( Images::BUILTIN_OPTION ) . '" value="' . esc_attr( $slug ) . '"' . checked( $builtin, $slug, false ) . '><br><img src="' . esc_url( Images::builtin_url( $slug ) ) . '" alt="" width="160" height="90" style="border:1px solid #c3c4c7"><br>' . esc_html( $name ) . '</label>';
+		}
+		echo '<label style="display:inline-block;vertical-align:top"><input type="radio" name="' . esc_attr( Images::BUILTIN_OPTION ) . '" value=""' . checked( $builtin, '', false ) . '> ' . esc_html__( 'None', 'cross-source-fact-check' ) . '</label></div>';
+		self::row_end( __( 'Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above.', 'cross-source-fact-check' ) );
 		self::part_end( true );
 	}
 
