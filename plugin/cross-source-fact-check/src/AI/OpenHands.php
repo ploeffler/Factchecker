@@ -26,8 +26,28 @@ final class OpenHands extends Base {
 	public const OPT_CONVERSATION = 'factchecker_openhands_conversation_id';
 	public const OPT_UI_URL       = 'factchecker_openhands_ui_url';
 
-	private const REPLY_TIMEOUT = 300;
-	private const WAKE_TIMEOUT  = 120;
+	public const OPT_PENDING = 'factchecker_openhands_pending';
+
+	/** Seconds the agent may stay silent after a non-JSON message before a correction is requested. */
+	private const GRACE = 60;
+	/** Poll intervals in seconds; the last one repeats. */
+	private const INTERVALS = array( 5, 10, 30, 60 );
+	private const START_MIN = 60;
+	private const IDLE_MIN  = 60;
+	private const IDLE_MAX  = 1800;
+
+	/**
+	 * Test hooks: replace sleeping and the clock.
+	 *
+	 * @var callable|null
+	 */
+	public static $sleeper = null;
+	/**
+	 * Test hook: clock returning a Unix time.
+	 *
+	 * @var callable|null
+	 */
+	public static $clock = null;
 
 	/** {@inheritDoc} */
 	public static function id(): string {
@@ -42,16 +62,38 @@ final class OpenHands extends Base {
 	/** {@inheritDoc} */
 	public static function fields(): array {
 		return array(
-			'base_url'  => array( __( 'Server URL', 'cross-source-fact-check' ), 'url', 'https://app.all-hands.dev' ),
-			'api_key'   => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
-			'llm_model' => array( __( 'Model as provider/model (empty = account default)', 'cross-source-fact-check' ), 'text', '' ),
-			'tools'     => array(
+			'base_url'      => array( __( 'Server URL', 'cross-source-fact-check' ), 'url', 'https://app.all-hands.dev' ),
+			'api_key'       => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
+			'llm_model'     => array( __( 'Model as provider/model (empty = account default)', 'cross-source-fact-check' ), 'text', '' ),
+			'tools'         => array(
 				__( 'Tools: let the agent use the connectors set up in OpenHands (applies to the next "Initialize")', 'cross-source-fact-check' ),
 				'select',
 				'0',
 				array(
 					'0' => __( 'Off (no tools)', 'cross-source-fact-check' ),
 					'1' => __( 'On', 'cross-source-fact-check' ),
+				),
+			),
+			'start_timeout' => array(
+				__( 'Waiting time for the start of sandbox and anchor conversation', 'cross-source-fact-check' ),
+				'select',
+				'180',
+				array(
+					'120' => __( '2 minutes', 'cross-source-fact-check' ),
+					'180' => __( '3 minutes (default)', 'cross-source-fact-check' ),
+					'300' => __( '5 minutes', 'cross-source-fact-check' ),
+					'600' => __( '10 minutes', 'cross-source-fact-check' ),
+				),
+			),
+			'idle_timeout'  => array(
+				__( 'Waiting time for an answer without any sign of life in the event log (it restarts with every new event)', 'cross-source-fact-check' ),
+				'select',
+				'600',
+				array(
+					'300'  => __( '5 minutes', 'cross-source-fact-check' ),
+					'600'  => __( '10 minutes (default)', 'cross-source-fact-check' ),
+					'900'  => __( '15 minutes', 'cross-source-fact-check' ),
+					'1800' => __( '30 minutes', 'cross-source-fact-check' ),
 				),
 			),
 		);
@@ -167,6 +209,7 @@ final class OpenHands extends Base {
 
 		update_option( self::OPT_SANDBOX, $sandbox_id, false );
 		update_option( self::OPT_CONVERSATION, $conversation_id, false );
+		self::save_pending( null );
 		$conversation = $this->conversation( $conversation_id );
 		update_option( self::OPT_UI_URL, (string) ( $conversation['conversation_ui_url'] ?? '' ), false );
 
@@ -184,7 +227,7 @@ final class OpenHands extends Base {
 	 * @throws AiException When the start fails or times out.
 	 */
 	private function await_start( array $start ): string {
-		$deadline = time() + self::WAKE_TIMEOUT;
+		$deadline = self::now() + $this->start_timeout();
 		$task     = $start;
 		while ( true ) {
 			$id = self::conversation_id_from_start( $task );
@@ -196,10 +239,10 @@ final class OpenHands extends Base {
 				/* translators: %s: error detail */
 				throw new AiException( esc_html( sprintf( __( 'OpenHands: start failed. %s', 'cross-source-fact-check' ), $task['detail'] ?? '' ) ) );
 			}
-			if ( time() > $deadline || empty( $start['id'] ) ) {
+			if ( self::now() > $deadline || empty( $start['id'] ) ) {
 				throw new AiException( esc_html__( 'OpenHands: the anchor conversation does not start.', 'cross-source-fact-check' ) );
 			}
-			sleep( 3 );
+			self::pause( 3 );
 			$tasks = Http::ok( 'GET', $this->base() . '/api/v1/app-conversations/start-tasks?ids=' . rawurlencode( (string) $start['id'] ), $this->headers(), null, 30 );
 			$task  = is_array( $tasks ) && isset( $tasks[0] ) && is_array( $tasks[0] ) ? $tasks[0] : ( is_array( $tasks ) ? $tasks : array() );
 		}
@@ -240,7 +283,7 @@ final class OpenHands extends Base {
 		if ( '' === $id ) {
 			throw new AiException( esc_html__( 'OpenHands is not initialized yet (sandbox and anchor conversation are missing).', 'cross-source-fact-check' ) );
 		}
-		$deadline = time() + self::WAKE_TIMEOUT;
+		$deadline = self::now() + $this->start_timeout();
 		$resumed  = false;
 		while ( true ) {
 			$conversation = $this->conversation( $id );
@@ -260,10 +303,10 @@ final class OpenHands extends Base {
 				Http::ok( 'POST', $this->base() . '/api/v1/sandboxes/' . rawurlencode( $sandbox ) . '/resume', $this->headers(), array(), 30 );
 				$resumed = true;
 			}
-			if ( time() > $deadline ) {
+			if ( self::now() > $deadline ) {
 				throw new AiException( esc_html__( 'OpenHands: the sandbox does not become ready.', 'cross-source-fact-check' ) );
 			}
-			sleep( 3 );
+			self::pause( 3 );
 		}
 	}
 
@@ -273,19 +316,70 @@ final class OpenHands extends Base {
 	}
 
 	/**
-	 * Sends one task to the anchor conversation and reads the answer.
+	 * Current time (replaceable in tests).
+	 */
+	private static function now(): int {
+		return null !== self::$clock ? (int) ( self::$clock )() : time();
+	}
+
+	/**
+	 * Waits (replaceable in tests).
 	 *
-	 * @param string              $system System prompt.
-	 * @param string              $user   User prompt.
-	 * @param array<string,mixed> $schema JSON schema.
-	 * @return array<mixed>
+	 * @param int $seconds Seconds.
+	 */
+	private static function pause( int $seconds ): void {
+		if ( null !== self::$sleeper ) {
+			( self::$sleeper )( $seconds );
+			return;
+		}
+		sleep( $seconds ); // phpcs:ignore WordPress.WP.AlternativeFunctions.sleep_sleep -- polling an external agent.
+	}
+
+	/**
+	 * Waiting time for the start of sandbox and anchor, in seconds.
+	 */
+	private function start_timeout(): int {
+		return max( self::START_MIN, min( 900, (int) $this->setting( 'start_timeout' ) ) );
+	}
+
+	/**
+	 * Waiting time without sign of life, in seconds (60 s to 30 min).
+	 */
+	private function idle_timeout(): int {
+		return max( self::IDLE_MIN, min( self::IDLE_MAX, (int) $this->setting( 'idle_timeout' ) ) );
+	}
+
+	/**
+	 * The task that is still waiting for its answer, if any.
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	public static function pending(): ?array {
+		$pending = get_option( self::OPT_PENDING, null );
+		return is_array( $pending ) && ! empty( $pending['marker'] ) ? $pending : null;
+	}
+
+	/**
+	 * Stores or clears the pending task.
+	 *
+	 * @param array<string,mixed>|null $pending Pending task.
+	 */
+	private static function save_pending( ?array $pending ): void {
+		if ( null === $pending ) {
+			delete_option( self::OPT_PENDING );
+			return;
+		}
+		update_option( self::OPT_PENDING, $pending, false );
+	}
+
+	/**
+	 * Sends one message to the anchor conversation.
+	 *
+	 * @param string $conversation_id Conversation.
+	 * @param string $text            Text.
 	 * @throws AiException On failure.
 	 */
-	private function ask( string $system, string $user, array $schema ): array {
-		$conversation_id = $this->ensure_running();
-		$marker          = 'fc-' . wp_generate_password( 12, false );
-		$text            = "Task ID: {$marker}\n\n{$system}\n\n{$user}\n\nJSON schema of the answer:\n" . wp_json_encode( $schema );
-
+	private function send( string $conversation_id, string $text ): void {
 		list( $status ) = Http::request(
 			'POST',
 			$this->base() . '/api/v1/app-conversations/' . rawurlencode( $conversation_id ) . '/send-message',
@@ -304,26 +398,201 @@ final class OpenHands extends Base {
 		);
 		if ( 404 === $status || 410 === $status ) {
 			delete_option( self::OPT_CONVERSATION );
+			self::save_pending( null );
 			throw new AiException( esc_html__( 'OpenHands: the anchor conversation is gone. Please initialize again.', 'cross-source-fact-check' ) );
 		}
 		if ( $status < 200 || $status >= 300 ) {
 			/* translators: %d: HTTP status */
 			throw new AiException( esc_html( sprintf( __( 'OpenHands: sending failed (HTTP %d).', 'cross-source-fact-check' ), $status ) ) );
 		}
+	}
 
-		$deadline = time() + self::REPLY_TIMEOUT;
-		while ( time() <= $deadline ) {
-			sleep( 5 );
-			$events = Http::ok( 'GET', $this->base() . '/api/v1/conversation/' . rawurlencode( $conversation_id ) . '/events/search?limit=100', $this->headers(), null, 30 );
-			$reply  = self::reply_after_marker( $events, $marker );
-			if ( null !== $reply ) {
-				return Http::json_from_text( $reply );
+	/**
+	 * Sends one task to the anchor conversation and reads the answer.
+	 *
+	 * The task is remembered while it waits. When the wait ends without an answer, the
+	 * task stays pending: a later call with the same task picks up the late answer instead
+	 * of sending a second one, and a different task is refused while the first one lives.
+	 *
+	 * @param string              $system System prompt.
+	 * @param string              $user   User prompt.
+	 * @param array<string,mixed> $schema JSON schema.
+	 * @param int|null            $idle   Idle limit in seconds (default: setting).
+	 * @return array<mixed>
+	 * @throws AiException On failure.
+	 */
+	private function ask( string $system, string $user, array $schema, ?int $idle = null ): array {
+		$idle = null !== $idle ? $idle : $this->idle_timeout();
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( $idle + $this->start_timeout() + 180 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,Squiz.PHP.DiscouragedFunctions.Discouraged -- long agent wait.
+		}
+		$hash    = md5( $system . "\n" . $user );
+		$pending = self::pending();
+		if ( null !== $pending && ( $pending['hash'] ?? '' ) !== $hash ) {
+			if ( self::now() - (int) ( $pending['activity'] ?? 0 ) <= $idle ) {
+				/* translators: %s: time of day */
+				throw new AiException( esc_html( sprintf( __( 'OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile.', 'cross-source-fact-check' ), gmdate( 'H:i', (int) ( $pending['started'] ?? 0 ) ) . ' UTC' ) ) );
+			}
+			self::save_pending( null );
+			$pending = null;
+		}
+
+		$text = null;
+		if ( null !== $pending ) {
+			$conversation_id = (string) $pending['conversation'];
+			$text            = (string) ( $pending['text'] ?? '' );
+			$resume          = true;
+		} else {
+			$conversation_id = $this->ensure_running();
+			$resume          = false;
+			$text            = "Task ID: {{MARKER}}\n\n{$system}\n\n{$user}\n\nJSON schema of the answer:\n" . wp_json_encode( $schema );
+			$pending         = $this->start_task( $conversation_id, $text, $hash );
+		}
+
+		$reinitialized = false;
+		$corrected     = false;
+		while ( true ) {
+			$answer = $this->wait( $pending, $idle, $resume );
+			$resume = false;
+			$data   = Http::try_json( $answer );
+			if ( null !== $data ) {
+				self::save_pending( null );
+				return $data;
+			}
+			if ( ! $corrected ) {
+				$corrected = true;
+				$pending   = $this->start_task( $pending['conversation'], "Task ID: {{MARKER}}\n\nYour last answer did not contain a valid JSON object. Answer the task again with exactly one message that contains only the JSON object following the schema, with no text around it.", $hash, $text );
+				continue;
+			}
+			if ( ! $reinitialized ) {
+				$reinitialized = true;
+				$corrected     = true;
+				self::save_pending( null );
+				$ids     = $this->initialize();
+				$pending = $this->start_task( $ids['conversation_id'], $text, $hash );
+				continue;
+			}
+			self::save_pending( null );
+			throw new AiException( esc_html__( 'The answer contains no valid JSON.', 'cross-source-fact-check' ) );
+		}
+	}
+
+	/**
+	 * Sends a task message and remembers it as pending.
+	 *
+	 * @param string      $conversation_id Conversation.
+	 * @param string      $template        Message with {{MARKER}} in place of the marker.
+	 * @param string      $hash            Hash of the original task.
+	 * @param string|null $original        Original message to keep for a restart.
+	 * @return array<string,mixed> Pending record.
+	 * @throws AiException On failure.
+	 */
+	private function start_task( string $conversation_id, string $template, string $hash, ?string $original = null ): array {
+		$marker = 'fc-' . wp_generate_password( 12, false );
+		$this->send( $conversation_id, str_replace( '{{MARKER}}', $marker, $template ) );
+		$now     = self::now();
+		$pending = array(
+			'marker'       => $marker,
+			'conversation' => $conversation_id,
+			'hash'         => $hash,
+			'text'         => null !== $original ? $original : $template,
+			'started'      => $now,
+			'activity'     => $now,
+			'sig'          => '',
+		);
+		self::save_pending( $pending );
+		return $pending;
+	}
+
+	/**
+	 * Polls the event log until a JSON answer arrives. The idle clock restarts with every
+	 * new event; a non-JSON message with no further activity ends the wait after a grace period.
+	 *
+	 * @param array<string,mixed> $pending Pending task.
+	 * @param int                 $idle    Idle limit in seconds.
+	 * @param bool                $first   Poll at once (a resumed task) instead of pausing first.
+	 * @return string Text of the answer message (possibly not JSON).
+	 * @throws AiException On an error event or after the idle limit.
+	 */
+	private function wait( array &$pending, int $idle, bool $first ): string {
+		$step = 0;
+		while ( true ) {
+			if ( ! $first ) {
+				self::pause( self::INTERVALS[ min( $step, count( self::INTERVALS ) - 1 ) ] );
+				++$step;
+			}
+			$first  = false;
+			$events = Http::ok( 'GET', $this->base() . '/api/v1/conversation/' . rawurlencode( (string) $pending['conversation'] ) . '/events/search?limit=100', $this->headers(), null, 30 );
+			$marker = (string) $pending['marker'];
+			$now    = self::now();
+
+			$signature = self::activity_signature( $events, $marker );
+			if ( $signature !== (string) $pending['sig'] ) {
+				$pending['sig']      = $signature;
+				$pending['activity'] = $now;
+				self::save_pending( $pending );
 			}
 			if ( self::has_error_after_marker( $events, $marker ) ) {
+				self::save_pending( null );
 				throw new AiException( esc_html__( 'OpenHands: the run ended with an error (ConversationErrorEvent).', 'cross-source-fact-check' ) );
 			}
+			$replies = self::replies_after_marker( $events, $marker );
+			foreach ( array_reverse( $replies ) as $reply ) {
+				if ( null !== Http::try_json( $reply ) ) {
+					return $reply;
+				}
+			}
+			$silent = $now - (int) $pending['activity'];
+			if ( $replies && $silent >= self::GRACE ) {
+				return (string) end( $replies );
+			}
+			if ( $silent > $idle ) {
+				/* translators: %d: minutes */
+				throw new AiException( esc_html( sprintf( __( 'OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer.', 'cross-source-fact-check' ), (int) round( $idle / 60 ) ) ) );
+			}
 		}
-		throw new AiException( esc_html__( 'OpenHands: no answer within the time limit.', 'cross-source-fact-check' ) );
+	}
+
+	/**
+	 * Cheap fingerprint of the events after the marker: changes whenever something new happens.
+	 *
+	 * @param mixed  $events Response of events/search.
+	 * @param string $marker Marker.
+	 */
+	public static function activity_signature( $events, string $marker ): string {
+		$items = self::ordered( $events );
+		$start = self::marker_index( $items, $marker );
+		if ( $start < 0 ) {
+			return '';
+		}
+		$after = array_slice( $items, $start + 1 );
+		$last  = $after ? end( $after ) : array();
+		return count( $after ) . '|' . (string) ( $last['id'] ?? '' ) . '|' . (string) ( $last['timestamp'] ?? '' );
+	}
+
+	/**
+	 * Texts of all agent messages after the marker, oldest first.
+	 *
+	 * @param mixed  $events Response of events/search.
+	 * @param string $marker Marker.
+	 * @return array<int,string>
+	 */
+	public static function replies_after_marker( $events, string $marker ): array {
+		$items = self::ordered( $events );
+		$start = self::marker_index( $items, $marker );
+		$out   = array();
+		if ( $start < 0 ) {
+			return $out;
+		}
+		foreach ( array_slice( $items, $start + 1 ) as $event ) {
+			if ( 'agent' === ( $event['source'] ?? '' ) && 'MessageEvent' === ( $event['kind'] ?? 'MessageEvent' ) ) {
+				$text = self::event_text( $event );
+				if ( '' !== trim( $text ) ) {
+					$out[] = $text;
+				}
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -431,8 +700,21 @@ final class OpenHands extends Base {
 			return __( 'Key valid. Sandbox and anchor conversation are still missing: click "Initialize".', 'cross-source-fact-check' );
 		}
 		$conversation = $this->conversation( $id );
-		return null === $conversation
-			? __( 'Key valid, but the anchor conversation no longer exists. Please initialize again.', 'cross-source-fact-check' )
-			: sprintf( /* translators: %s: sandbox state */ __( 'Key valid, anchor conversation exists, sandbox %s.', 'cross-source-fact-check' ), strtolower( (string) ( $conversation['sandbox_status'] ?? 'unknown' ) ) );
+		if ( null === $conversation ) {
+			return __( 'Key valid, but the anchor conversation no longer exists. Please initialize again.', 'cross-source-fact-check' );
+		}
+		// Same path as a real check: send a task and read the answer from the event log.
+		$start = self::now();
+		$this->ask(
+			'This is a connection test of the Factchecker plugin.',
+			'Answer with {"ok": true}.',
+			array(
+				'type'       => 'object',
+				'properties' => array( 'ok' => array( 'type' => 'boolean' ) ),
+			),
+			180
+		);
+		/* translators: 1: sandbox state, 2: seconds until the answer */
+		return sprintf( __( 'Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s.', 'cross-source-fact-check' ), strtolower( (string) ( $conversation['sandbox_status'] ?? 'unknown' ) ), max( 0, self::now() - $start ) );
 	}
 }

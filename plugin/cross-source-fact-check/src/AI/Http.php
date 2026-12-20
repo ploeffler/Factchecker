@@ -70,21 +70,90 @@ final class Http {
 	 * @throws AiException When no JSON object is found.
 	 */
 	public static function json_from_text( string $text ): array {
-		$text = trim( $text );
-		if ( preg_match( '/```(?:json)?\s*(.*?)```/s', $text, $m ) ) {
-			$text = trim( $m[1] );
-		}
-		$data = json_decode( $text, true );
-		if ( ! is_array( $data ) ) {
-			$start = strpos( $text, '{' );
-			$end   = strrpos( $text, '}' );
-			if ( false !== $start && false !== $end && $end > $start ) {
-				$data = json_decode( substr( $text, $start, $end - $start + 1 ), true );
-			}
-		}
-		if ( ! is_array( $data ) ) {
+		$data = self::try_json( $text );
+		if ( null === $data ) {
 			throw new AiException( esc_html__( 'The answer contains no valid JSON.', 'cross-source-fact-check' ) );
 		}
 		return $data;
+	}
+
+	/**
+	 * Like json_from_text(), but returns null instead of throwing. Accepts the plain
+	 * text, a ```json fence, or prose around one or several objects; with several
+	 * objects the last one wins (an agent's final answer comes after its working notes).
+	 *
+	 * @param string $text Model output.
+	 * @return array<mixed>|null
+	 */
+	public static function try_json( string $text ): ?array {
+		$text = trim( $text );
+		$data = json_decode( $text, true );
+		if ( is_array( $data ) ) {
+			return $data;
+		}
+		if ( preg_match_all( '/```(?:json)?\s*(.*?)```/s', $text, $fences ) ) {
+			foreach ( array_reverse( $fences[1] ) as $block ) {
+				$data = json_decode( trim( $block ), true );
+				if ( is_array( $data ) ) {
+					return $data;
+				}
+			}
+		}
+		$found = null;
+		$len   = strlen( $text );
+		$pos   = 0;
+		while ( $pos < $len ) {
+			$start = strpos( $text, '{', $pos );
+			if ( false === $start ) {
+				break;
+			}
+			$end = self::object_end( $text, $start );
+			if ( null === $end ) {
+				$pos = $start + 1;
+				continue;
+			}
+			$candidate = json_decode( substr( $text, $start, $end - $start + 1 ), true );
+			if ( is_array( $candidate ) ) {
+				$found = $candidate;
+				$pos   = $end + 1;
+			} else {
+				$pos = $start + 1;
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * Position of the brace that closes the object opened at $start, ignoring braces in strings.
+	 *
+	 * @param string $text  Text.
+	 * @param int    $start Position of the opening brace.
+	 */
+	private static function object_end( string $text, int $start ): ?int {
+		$depth  = 0;
+		$string = false;
+		$len    = strlen( $text );
+		for ( $i = $start; $i < $len; $i++ ) {
+			$ch = $text[ $i ];
+			if ( $string ) {
+				if ( '\\' === $ch ) {
+					++$i;
+				} elseif ( '"' === $ch ) {
+					$string = false;
+				}
+				continue;
+			}
+			if ( '"' === $ch ) {
+				$string = true;
+			} elseif ( '{' === $ch ) {
+				++$depth;
+			} elseif ( '}' === $ch ) {
+				--$depth;
+				if ( 0 === $depth ) {
+					return $i;
+				}
+			}
+		}
+		return null;
 	}
 }

@@ -854,6 +854,15 @@ final class ConnectionsPage {
 				<?php endif; ?>
 			<?php endif; ?>
 		</p>
+		<?php $pending = OpenHands::pending(); ?>
+		<?php if ( null !== $pending ) : ?>
+			<p class="fc-note">
+				<?php
+				/* translators: %s: time of day (UTC) */
+				echo esc_html( sprintf( __( 'Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run.', 'cross-source-fact-check' ), gmdate( 'H:i', (int) ( $pending['started'] ?? 0 ) ) ) );
+				?>
+			</p>
+		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
 			<input type="hidden" name="action" value="factchecker_connection_openhands_init">
 			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
