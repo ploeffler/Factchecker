@@ -88,7 +88,7 @@ final class AiSettingsPage {
 		delete_transient( self::NOTICE );
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'AI provider', 'cross-source-fact-check' ); ?></h1>
+			<?php Branding::heading( __( 'AI provider', 'cross-source-fact-check' ) ); ?>
 			<?php if ( is_array( $notice ) ) : ?>
 				<div class="notice notice-<?php echo esc_attr( $notice['ok'] ? 'success' : 'error' ); ?>"><p><?php echo esc_html( $notice['text'] ); ?></p></div>
 			<?php endif; ?>

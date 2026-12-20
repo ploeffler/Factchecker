@@ -553,7 +553,8 @@ final class SourcesAdmin {
 	public static function render_import(): void {
 		$notice = get_transient( self::NOTICE );
 		delete_transient( self::NOTICE );
-		echo '<div class="wrap"><h1>' . esc_html__( 'Import sources', 'cross-source-fact-check' ) . '</h1>';
+		echo '<div class="wrap">';
+		Branding::heading( __( 'Import sources', 'cross-source-fact-check' ) );
 		if ( $notice ) {
 			echo '<div class="notice notice-info"><p>' . esc_html( $notice ) . '</p></div>';
 		}
