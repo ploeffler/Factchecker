@@ -1,0 +1,3415 @@
+# Machine translation, not reviewed by a native speaker. Corrections are welcome: https://github.com/ploeffler/Factchecker/issues
+msgid ""
+msgstr ""
+"Project-Id-Version: Cross-Source Fact Check 1.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
+"Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
+"Language-Team: Croatian (machine translation)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-20T19:34:49+00:00\n"
+"PO-Revision-Date: 2026-12-20T19:34:49+00:00\n"
+"Language: hr\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: cross-source-fact-check\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: cross-source-fact-check.php
+msgid "Cross-Source Fact Check"
+msgstr "Cross-Source Fact Check"
+
+#. Plugin URI of the plugin
+#: cross-source-fact-check.php
+msgid "https://github.com/ploeffler/Factchecker"
+msgstr "https://github.com/ploeffler/Factchecker"
+
+#. Description of the plugin
+#: cross-source-fact-check.php
+msgid "Collects news from any number of RSS feeds, groups the reports into events and checks each event across sources with AI."
+msgstr "Prikuplja vijesti iz proizvoljnog broja RSS feedova, grupira izvješća u događaje i provjerava svaki događaj među izvorima pomoću umjetne inteligencije."
+
+#. Author of the plugin
+#: cross-source-fact-check.php
+msgid "ploeffler"
+msgstr "ploeffler"
+
+#: src/Admin/Branding.php
+#: src/Admin/EventsPage.php
+#: src/Admin/EventsPage.php
+msgid "Events"
+msgstr "Događaji"
+
+#: src/Admin/Branding.php
+#: src/Sources/SourcePostType.php
+#: src/Sources/SourcePostType.php
+msgid "Sources"
+msgstr "Izvori"
+
+#: src/Admin/Branding.php
+#: src/Admin/SourcesAdmin.php
+#: src/Sources/Folders.php
+#: src/Sources/Folders.php
+msgid "Folders"
+msgstr "Mape"
+
+#: src/Admin/Branding.php
+#: src/Admin/SourcesAdmin.php
+msgid "Import / export"
+msgstr "Uvoz / izvoz"
+
+#: src/Admin/Branding.php
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+#: assets/events-block.js:22
+msgid "Settings"
+msgstr "Postavke"
+
+#: src/Admin/Branding.php
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+msgid "Connections"
+msgstr "Veze"
+
+#: src/Admin/Branding.php
+msgid "Factchecker"
+msgstr "Factchecker"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Checking …"
+msgstr "Provjera u tijeku …"
+
+#: src/Admin/ConnectionsPage.php
+msgid "The check did not answer."
+msgstr "Provjera nije odgovorila."
+
+#: src/Admin/ConnectionsPage.php
+msgid "AI providers"
+msgstr "Pružatelji umjetne inteligencije"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Image services"
+msgstr "Usluge za slike"
+
+#: src/Admin/ConnectionsPage.php
+msgid "News search"
+msgstr "Pretraga vijesti"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Page text"
+msgstr "Tekst stranice"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Display instances"
+msgstr "Instance za prikaz"
+
+#: src/Admin/ConnectionsPage.php
+msgid "OK"
+msgstr "U redu"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Error"
+msgstr "Pogreška"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Not set up"
+msgstr "Nije postavljeno"
+
+#: src/Admin/ConnectionsPage.php
+#: src/AI/Tools.php
+msgid "Off"
+msgstr "Isključeno"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Not checked"
+msgstr "Nije provjereno"
+
+#: src/Admin/ConnectionsPage.php
+msgid "unlimited"
+msgstr "neograničeno"
+
+#: src/Admin/ConnectionsPage.php
+msgid "free"
+msgstr "besplatno"
+
+#: src/Admin/ConnectionsPage.php
+msgid "not queryable"
+msgstr "ne može se upitati"
+
+#. translators: %s: number of calls
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%s calls today (own counter)"
+msgstr "%s poziva danas (vlastito brojilo)"
+
+#. translators: 1: percent, 2: limit amount
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%1$s %% of %2$s used"
+msgstr "Iskorišteno %1$s %% od %2$s"
+
+#. translators: 1: percent, 2: credits
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%1$s %% of %2$s credits used"
+msgstr "Iskorišteno %1$s %% od %2$s kredita"
+
+#. translators: 1: calls used, 2: calls allowed, 3: percent
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%1$s of %2$s calls today (%3$s %%)"
+msgstr "%1$s od %2$s poziva danas (%3$s %%)"
+
+#: src/Admin/ConnectionsPage.php
+msgid "own counter"
+msgstr "vlastito brojilo"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Limit missing"
+msgstr "Nedostaje ograničenje"
+
+#. translators: %d: milliseconds
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%d ms"
+msgstr "%d ms"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Limit taken over from the update, please review."
+msgstr "Ograničenje preuzeto iz ažuriranja, molimo provjerite ga."
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/EventsPage.php
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesDrawer.php
+#: src/Admin/WebSourcesAdmin.php
+#: src/Admin/WebSourcesAdmin.php
+#: src/Publish/Repair.php
+#: src/Publish/Rights.php
+#: src/Run/Triggers.php
+msgid "You are not allowed to do this."
+msgstr "Nemate dopuštenje za ovu radnju."
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+msgid "Connection not found."
+msgstr "Veza nije pronađena."
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/SourcesDrawer.php
+msgid "Saved."
+msgstr "Spremljeno."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Unknown kind of connection."
+msgstr "Nepoznata vrsta veze."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Connection added. Enter the key and set a limit."
+msgstr "Veza je dodana. Unesite ključ i postavite ograničenje."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Connection removed."
+msgstr "Veza je uklonjena."
+
+#: src/Admin/ConnectionsPage.php
+msgid "This connection is now in use."
+msgstr "Ova se veza sada koristi."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Unknown currency."
+msgstr "Nepoznata valuta."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Currency saved."
+msgstr "Valuta je spremljena."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Key and rights checked."
+msgstr "Ključ i prava provjereni."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Connectors checked."
+msgstr "Konektori provjereni."
+
+#. translators: %d: number of entries
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%d entries are tried again."
+msgstr "Broj unosa koji će se ponovno pokušati: %d."
+
+#. translators: %d: number of posts
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%d posts are queued for transfer."
+msgstr "Broj objava u redu za prijenos: %d."
+
+#. translators: 1: sent, 2: failed
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Sent: %1$d, failed: %2$d."
+msgstr "Poslano: %1$d, neuspjelo: %2$d."
+
+#. translators: %d: failures in a row
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Error: the last %d transfers in a row failed."
+msgstr "Pogreška: posljednja %d prijenosa zaredom nisu uspjela."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Warning: a transfer failed; it is tried again automatically."
+msgstr "Upozorenje: prijenos nije uspio; automatski će se ponovno pokušati."
+
+#. translators: 1: queued, 2: waiting for retry
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
+msgstr "U redu čekanja: %1$d. Zaustavljeno nakon previše pokušaja: %2$d."
+
+#. translators: %s: date and time
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Last successful transfer: %s."
+msgstr "Zadnji uspješan prijenos: %s."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Transfer"
+msgstr "Prijenos"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Send now"
+msgstr "Pošalji sada"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Retry"
+msgstr "Pokušaj ponovno"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Queue all posts"
+msgstr "Stavi sve objave u red čekanja"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
+msgstr "Promjene se šalju otprilike minutu nakon što su napravljene. Brisanjem objave ovdje ona se premješta u smeće na instanci za prikaz. Ono što se promijeni na instanci za prikaz bit će prepisano."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Created sandbox %1$s and anchor conversation %2$s."
+msgstr "Izrađen je sandbox %1$s i sidrni razgovor %2$s."
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+msgid "Overview"
+msgstr "Pregled"
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+msgid "Currency"
+msgstr "Valuta"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
+msgstr "Usluge koje se naplaćuju pokreću se tek kad je postavljeno ograničenje. Provjere ovdje su besplatne. Ključevi se nakon spremanja više nikad ne prikazuju."
+
+#: src/Admin/ConnectionsPage.php
+msgid "No connection yet. Add one below."
+msgstr "Još nema veze. Dodajte je ispod."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Connection"
+msgstr "Veza"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Status"
+msgstr "Status"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Account, model, response time"
+msgstr "Račun, model, vrijeme odgovora"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Balance or limit"
+msgstr "Stanje ili ograničenje"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Last error"
+msgstr "Zadnja pogreška"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Actions"
+msgstr "Radnje"
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+msgid "in use"
+msgstr "u uporabi"
+
+#. translators: %s: names of services
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Linked: %s"
+msgstr "Povezano: %s"
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+msgid "Check"
+msgstr "Provjeri"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Check all"
+msgstr "Provjeri sve"
+
+#: src/Admin/ConnectionsPage.php
+msgid "No connection of this kind yet."
+msgstr "Još nema veze ove vrste."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Add a connection"
+msgstr "Dodaj vezu"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Name (optional)"
+msgstr "Naziv (neobavezno)"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Add"
+msgstr "Dodaj"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Saving this form confirms it."
+msgstr "Spremanjem ovog obrasca potvrđujete ga."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Last error:"
+msgstr "Zadnja pogreška:"
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/SourcesDrawer.php
+msgid "Name"
+msgstr "Naziv"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Switched on"
+msgstr "Uključeno"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Use this connection (switching off keeps the key)"
+msgstr "Koristi ovu vezu (isključivanjem se ključ zadržava)"
+
+#: src/Admin/ConnectionsPage.php
+msgid "saved – leave empty to keep it"
+msgstr "spremljeno – ostavite prazno da se zadrži"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Delete the saved key"
+msgstr "Izbriši spremljeni ključ"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Limit: calls per day"
+msgstr "Ograničenje: poziva dnevno"
+
+#: src/Admin/ConnectionsPage.php
+msgid "This service costs money and only runs once a limit (calls or amount) is set."
+msgstr "Ova usluga košta novac i pokreće se tek kad je postavljeno ograničenje (pozivi ili iznos)."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Optional. This service runs without a limit."
+msgstr "Neobavezno. Ova usluga radi bez ograničenja."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Limit: amount per day"
+msgstr "Ograničenje: iznos dnevno"
+
+#. translators: 1: rate, 2: currency, 3: date
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
+msgstr "Približno: 1 USD = %1$s %2$s na dan %3$s (tečaj u trenutku spremanja)."
+
+#. translators: 1: rate, 2: currency, 3: date
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
+msgstr "Pružatelji naplaćuju u američkim dolarima. Približno: 1 USD = %1$s %2$s na dan %3$s (vidi Valuta u nastavku)."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Position"
+msgstr "Položaj"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Lowest number is tried first, the others serve as fallback."
+msgstr "Najmanji broj isprobava se prvi, ostali služe kao rezerva."
+
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/SourcesDrawer.php
+msgid "Save"
+msgstr "Spremi"
+
+#: src/Admin/ConnectionsPage.php
+msgid "This connection is in use."
+msgstr "Ova se veza koristi."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Use as the connection in use"
+msgstr "Koristi kao vezu u uporabi"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Remove this connection"
+msgstr "Ukloni ovu vezu"
+
+#: src/Admin/ConnectionsPage.php
+msgid "OpenHands: sandbox and anchor conversation"
+msgstr "OpenHands: sandbox i sidrni razgovor"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
+msgstr "Još nije inicijalizirano. Inicijalizacija izrađuje sandbox i na njemu pokreće sidrni razgovor koji prima sve zahtjeve za provjeru."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Sandbox %1$s, anchor conversation %2$s."
+msgstr "Sandbox %1$s, sidrni razgovor %2$s."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Open in OpenHands"
+msgstr "Otvori u OpenHandsu"
+
+#. translators: %s: time of day (UTC)
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
+msgstr "Odgovor čeka od %s UTC. Dok čeka, drugi se zadatak ne šalje; zakašnjeli odgovor preuzima se pri sljedećem pokretanju."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Initialize"
+msgstr "Inicijaliziraj"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Initialize again"
+msgstr "Ponovno inicijaliziraj"
+
+#: src/Admin/ConnectionsPage.php
+msgid "No key entered."
+msgstr "Nije unesen ključ."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
+msgstr "Administratorski ključ: upravlja organizacijom, ali ne može pozivati Claude. Unesite običan API ključ iz Consolea."
+
+#: src/Admin/ConnectionsPage.php
+msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
+msgstr "Ovo izgleda kao token za prijavu pretplate, a ne API ključ. Unesite API ključ iz Consolea."
+
+#. translators: %d: HTTP status
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Key rejected (HTTP %d)."
+msgstr "Ključ odbijen (HTTP %d)."
+
+#: src/Admin/ConnectionsPage.php
+msgid "API key accepted: it can call Claude."
+msgstr "API ključ prihvaćen: može pozivati Claude."
+
+#. translators: %d: number of models
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%d model available."
+msgid_plural "%d models available."
+msgstr[0] "Dostupan je %d model."
+msgstr[1] "Dostupna su %d modela."
+msgstr[2] "Dostupno je %d modela."
+
+#. translators: %s: model
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "The set model %s is not in the list of this key."
+msgstr "Postavljeni model %s nije na popisu ovog ključa."
+
+#. translators: 1: model, 2: list of capabilities
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "%1$s can: %2$s."
+msgstr "%1$s može: %2$s."
+
+#. translators: %s: date
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "The set model is retired on %s. Switch to a newer one in time."
+msgstr "Postavljeni model povlači se %s. Na vrijeme prijeđite na noviji."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
+msgstr "Managed Agents (beta): pristup je dostupan (provjereno samo čitanje; ništa se ne izrađuje)."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Managed Agents (beta): not enabled for this key."
+msgstr "Managed Agents (beta): nije omogućeno za ovaj ključ."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Managed Agents (beta): could not be determined."
+msgstr "Managed Agents (beta): nije se moglo utvrditi."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Key and rights"
+msgstr "Ključ i prava"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Not checked yet. The check only reads (models, access to Managed Agents) and costs nothing."
+msgstr "Još nije provjereno. Provjera samo čita (modele, pristup Managed Agents) i ne košta ništa."
+
+#. translators: %s: date and time
+#: src/Admin/ConnectionsPage.php
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Checked %s."
+msgstr "Provjereno %s."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Check key and rights"
+msgstr "Provjeri ključ i prava"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Linked connectors (MCP)"
+msgstr "Povezani konektori (MCP)"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
+msgstr "Još nije provjereno. Provjera samo ispisuje alate; ne poziva nijedan model i ne košta ništa."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Check connectors"
+msgstr "Provjeri konektore"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Currency of limits"
+msgstr "Valuta ograničenja"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Preset from the language of the site. Providers bill in US dollars."
+msgstr "Unaprijed postavljeno prema jeziku web-mjesta. Pružatelji naplaćuju u američkim dolarima."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Rate (units per 1 USD)"
+msgstr "Tečaj (jedinica za 1 USD)"
+
+#. translators: 1: currency, 2: rate, 3: date
+#: src/Admin/ConnectionsPage.php
+#, php-format
+msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
+msgstr "Sada: 1 USD = %2$s %1$s na dan %3$s. Ugrađene približne vrijednosti ne ažuriraju se automatski; nema pretrage uživo. Unesite aktualni tečaj sami. Iznosi u pregledu su približni (≈)."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Save currency"
+msgstr "Spremi valutu"
+
+#: src/Admin/ConnectionsPage.php
+msgid "External services"
+msgstr "Vanjske usluge"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Nothing is sent before you enter a key and switch a connection on."
+msgstr "Ništa se ne šalje dok ne unesete ključ i ne uključite vezu."
+
+#: src/Admin/ConnectionsPage.php
+msgid "Terms"
+msgstr "Uvjeti"
+
+#: src/Admin/ConnectionsPage.php
+msgid "Privacy"
+msgstr "Privatnost"
+
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+#: src/Publish/Renderer.php
+msgid "supports"
+msgstr "potvrđuje"
+
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+#: src/Publish/Renderer.php
+msgid "contradicts"
+msgstr "proturječi"
+
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+msgid "other media contradict the secured source"
+msgstr "druge medijske kuće proturječe osiguranom izvoru"
+
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+msgid "a secured source contradicts"
+msgstr "osigurani izvor proturječi"
+
+#. translators: %s: quoted text
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "\"%s\""
+msgstr "„%s”"
+
+#. translators: %d: number of media
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+#, php-format
+msgid "%d outlet"
+msgid_plural "%d outlets"
+msgstr[0] "%d medij"
+msgstr[1] "%d medija"
+msgstr[2] "%d medija"
+
+#. translators: %d: number of secured sources
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+#, php-format
+msgid "%d secured source"
+msgid_plural "%d secured sources"
+msgstr[0] "%d osigurani izvor"
+msgstr[1] "%d osigurana izvora"
+msgstr[2] "%d osiguranih izvora"
+
+#. translators: %s: owners
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+#, php-format
+msgid "Owners: %s"
+msgstr "Vlasnici: %s"
+
+#. translators: %s: countries
+#: src/Admin/EventsPage.php
+#: src/Publish/Renderer.php
+#, php-format
+msgid "Countries: %s"
+msgstr "Zemlje: %s"
+
+#. translators: %d: independent texts
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "of which %d independent texts (reused agency copy counts once)"
+msgstr "od toga %d neovisnih tekstova (ponovno korištena agencijska kopija računa se jednom)"
+
+#: src/Admin/EventsPage.php
+#: src/Publish/Publisher.php
+msgid "injured"
+msgstr "ozlijeđeni"
+
+#: src/Admin/EventsPage.php
+#: src/Publish/Publisher.php
+msgid "dead"
+msgstr "poginuli"
+
+#. translators: 1: metric, 2: values
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "Different number of %1$s: %2$s"
+msgstr "Različit broj (%1$s): %2$s"
+
+#: src/Admin/EventsPage.php
+msgid "negation"
+msgstr "negacija"
+
+#: src/Admin/EventsPage.php
+msgid "uncertainty"
+msgstr "nesigurnost"
+
+#. translators: 1: kind, 2: quote, 3: quote
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "Difference (%1$s): \"%2$s\" versus \"%3$s\""
+msgstr "Razlika (%1$s): „%2$s” naspram „%3$s”"
+
+#: src/Admin/EventsPage.php
+msgid "Similarity of the reports (percent)"
+msgstr "Sličnost izvješća (postotak)"
+
+#: src/Admin/EventsPage.php
+msgid "Pair"
+msgstr "Par"
+
+#: src/Admin/EventsPage.php
+msgid "Text"
+msgstr "Tekst"
+
+#: src/Admin/EventsPage.php
+msgid "Opening"
+msgstr "Uvod"
+
+#: src/Admin/EventsPage.php
+msgid "Facts"
+msgstr "Činjenice"
+
+#: src/Admin/EventsPage.php
+msgid "Agency"
+msgstr "Agencija"
+
+#: src/Admin/EventsPage.php
+msgid "Same origin"
+msgstr "Isto podrijetlo"
+
+#: src/Admin/EventsPage.php
+msgid "yes"
+msgstr "da"
+
+#: src/Admin/EventsPage.php
+msgid "no"
+msgstr "ne"
+
+#. translators: %s: rating
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "Checked: %s."
+msgstr "Provjereno: %s."
+
+#: src/Admin/EventsPage.php
+msgid "Held: the AI cited evidence that does not appear verbatim in the sources."
+msgstr "Zadržano: umjetna inteligencija navela je dokaze koji se doslovno ne pojavljuju u izvorima."
+
+#: src/Admin/EventsPage.php
+msgid "Check failed:"
+msgstr "Provjera nije uspjela:"
+
+#. translators: 1: time, 2: sources, 3: new articles, 4: article texts
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
+msgstr "Zadnje dohvaćanje %1$s: %2$d izvora, %3$d novih izvješća, %4$d učitanih tekstova članaka."
+
+#. translators: 1: articles, 2: events, 3: pairs decided by the model
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
+msgstr "Grupiranje: %1$d izvješća u %2$d događaja, %3$d graničnih slučajeva odlučila je umjetna inteligencija."
+
+#: src/Admin/EventsPage.php
+msgid "AI not reachable, only the rules applied:"
+msgstr "Umjetna inteligencija nije dostupna, primijenjena su samo pravila:"
+
+#. translators: 1: checked events, 2: held events
+#: src/Admin/EventsPage.php
+#, php-format
+msgid "Check: %1$d events checked, %2$d held."
+msgstr "Provjera: provjereno %1$d događaja, zadržano %2$d."
+
+#: src/Admin/EventsPage.php
+msgid "Daily limit reached."
+msgstr "Dosegnuto je dnevno ograničenje."
+
+#: src/Admin/EventsPage.php
+msgid "AI error:"
+msgstr "Pogreška umjetne inteligencije:"
+
+#: src/Admin/EventsPage.php
+msgid "Fetch now (runs in the background)"
+msgstr "Dohvati sada (radi u pozadini)"
+
+#: src/Admin/EventsPage.php
+msgid "No events yet. Add sources or import an OPML list."
+msgstr "Još nema događaja. Dodajte izvore ili uvezite OPML popis."
+
+#: src/Admin/EventsPage.php
+#: src/Display/EventList.php
+msgid "Event"
+msgstr "Događaj"
+
+#: src/Admin/EventsPage.php
+#: src/Display/EventList.php
+#: src/Display/EventList.php
+#: src/Publish/Categories.php
+msgid "Rating"
+msgstr "Ocjena"
+
+#: src/Admin/EventsPage.php
+#: src/Display/EventList.php
+msgid "Outlets"
+msgstr "Medijske kuće"
+
+#: src/Admin/EventsPage.php
+msgid "Reports"
+msgstr "Izvješća"
+
+#: src/Admin/EventsPage.php
+msgid "First"
+msgstr "Prvo"
+
+#: src/Admin/EventsPage.php
+msgid "Last"
+msgstr "Zadnje"
+
+#: src/Admin/EventsPage.php
+msgid "Check again"
+msgstr "Provjeri ponovno"
+
+#: src/Admin/EventsPage.php
+msgid "Check now"
+msgstr "Provjeri sada"
+
+#: src/Admin/SettingsPage.php
+msgid "Run every this many minutes (page-view trigger and Docker cron)"
+msgstr "Pokreni svakih toliko minuta (okidač prikazom stranice i Docker cron)"
+
+#: src/Admin/SettingsPage.php
+msgid "At most this many feeds per run"
+msgstr "Najviše toliko feedova po pokretanju"
+
+#: src/Admin/SettingsPage.php
+msgid "Load at most this many article pages per run"
+msgstr "Učitaj najviše toliko stranica članaka po pokretanju"
+
+#: src/Admin/SettingsPage.php
+msgid "Grouping window in hours"
+msgstr "Prozor grupiranja u satima"
+
+#: src/Admin/SettingsPage.php
+msgid "At most this many AI borderline cases per run"
+msgstr "Najviše toliko graničnih slučajeva za umjetnu inteligenciju po pokretanju"
+
+#: src/Admin/SettingsPage.php
+msgid "Delete reports without a post after this many days"
+msgstr "Izbriši izvješća bez objave nakon toliko dana"
+
+#: src/Admin/SettingsPage.php
+msgid "Default featured image (media ID, 0 = none)"
+msgstr "Zadana istaknuta slika (ID medija, 0 = nema)"
+
+#: src/Admin/SettingsPage.php
+msgid "At most this many new sub-sections per day"
+msgstr "Najviše toliko novih podrubrika dnevno"
+
+#: src/Admin/SettingsPage.php
+msgid "Post from this many outlets (officially confirmed events always)"
+msgstr "Objavi od toliko medijskih kuća (službeno potvrđeni događaji uvijek)"
+
+#: src/Admin/SettingsPage.php
+msgid "Load at most this many pages of events with several outlets first"
+msgstr "Prvo učitaj najviše toliko stranica događaja s više medijskih kuća"
+
+#: src/Admin/SettingsPage.php
+msgid "Same origin: identical text at least (percent)"
+msgstr "Isto podrijetlo: identičan tekst najmanje (postotak)"
+
+#: src/Admin/SettingsPage.php
+msgid "Same origin: opening sentences at least (percent, together with the facts)"
+msgstr "Isto podrijetlo: uvodne rečenice najmanje (postotak, zajedno s činjenicama)"
+
+#: src/Admin/SettingsPage.php
+msgid "Same origin: shared names and numbers at least (percent)"
+msgstr "Isto podrijetlo: zajednička imena i brojevi najmanje (postotak)"
+
+#: src/Admin/SettingsPage.php
+msgid "Same origin with the same news agency: text at least (percent)"
+msgstr "Isto podrijetlo kod iste novinske agencije: tekst najmanje (postotak)"
+
+#: src/Admin/SettingsPage.php
+msgid "Page views in frontend and admin start a due run"
+msgstr "Prikazi stranica na frontendu i u administraciji pokreću dospjelo pokretanje"
+
+#: src/Admin/SettingsPage.php
+msgid "Let the language model decide borderline grouping cases"
+msgstr "Neka jezični model odlučuje o graničnim slučajevima grupiranja"
+
+#: src/Admin/SettingsPage.php
+msgid "Merge reports in different languages about the same event"
+msgstr "Spoji izvješća na različitim jezicima o istom događaju"
+
+#: src/Admin/SettingsPage.php
+msgid "Assign sub-sections to existing posts in the background"
+msgstr "Dodijeli podrubrike postojećim objavama u pozadini"
+
+#: src/Admin/SettingsPage.php
+msgid "Tidy event cards on the home page and in archives (titles on three lines, credit on one line)"
+msgstr "Urediti kartice događaja na početnoj stranici i u arhivima (naslovi u tri retka, izvor u jednom retku)"
+
+#: src/Admin/SettingsPage.php
+msgid "Show the similarity values of the reports in the events list (diagnostic, administrators only)"
+msgstr "Prikaži vrijednosti sličnosti izvješća na popisu događaja (dijagnostika, samo za administratore)"
+
+#: src/Admin/SettingsPage.php
+msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
+msgstr "Dodaj oznake za provjeru činjenica (schema.org ClaimReview) objavama o događajima"
+
+#: src/Admin/SettingsPage.php
+msgid "Run"
+msgstr "Pokretanje"
+
+#: src/Admin/SettingsPage.php
+msgid "Grouping & check"
+msgstr "Grupiranje i provjera"
+
+#: src/Admin/SettingsPage.php
+msgid "Posts"
+msgstr "Objave"
+
+#: src/Admin/SettingsPage.php
+msgid "Sections"
+msgstr "Rubrike"
+
+#: src/Admin/SettingsPage.php
+msgid "Images"
+msgstr "Slike"
+
+#: src/Admin/SettingsPage.php
+msgid "Filters"
+msgstr "Filtri"
+
+#: src/Admin/SettingsPage.php
+#: src/Breaking/Banner.php
+#: src/Publish/Categories.php
+msgid "Breaking news"
+msgstr "Aktualne vijesti"
+
+#: src/Admin/SettingsPage.php
+msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
+msgstr "Koliko se često pokreće ciklus: dohvaćanje feedova, grupiranje, provjera i objavljivanje. Preporučeno: 15."
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+msgid "minutes"
+msgstr "minuta"
+
+#: src/Admin/SettingsPage.php
+msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
+msgstr "Ograničava opterećenje jednog pokretanja. Feedovi do kojih se nije stiglo dohvaćaju se pri sljedećem pokretanju."
+
+#: src/Admin/SettingsPage.php
+msgid "feeds"
+msgstr "feedova"
+
+#: src/Admin/SettingsPage.php
+msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
+msgstr "Samo za izvore s opcijom „učitaj tekst članka”. 0 isključuje učitavanje stranica članaka."
+
+#: src/Admin/SettingsPage.php
+msgid "pages"
+msgstr "stranica"
+
+#: src/Admin/SettingsPage.php
+msgid "Reports that did not become a post are removed after this time. Posts stay."
+msgstr "Izvješća koja nisu postala objava uklanjaju se nakon ovog vremena. Objave ostaju."
+
+#: src/Admin/SettingsPage.php
+msgid "days"
+msgstr "dana"
+
+#: src/Admin/SettingsPage.php
+msgid "Reports further apart than this are not put into one event."
+msgstr "Izvješća međusobno udaljenija od ovoga ne stavljaju se u isti događaj."
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+msgid "hours"
+msgstr "sati"
+
+#: src/Admin/SettingsPage.php
+msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
+msgstr "Ograničava pozive umjetnoj inteligenciji za grupiranje u jednom pokretanju. 0 nikad ne pita umjetnu inteligenciju."
+
+#: src/Admin/SettingsPage.php
+msgid "cases"
+msgstr "slučajeva"
+
+#: src/Admin/SettingsPage.php
+msgid "Events with fewer outlets wait for more reports before the AI checks them."
+msgstr "Događaji s manje medijskih kuća čekaju daljnja izvješća prije nego ih umjetna inteligencija provjeri."
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+msgid "outlets"
+msgstr "medijskih kuća"
+
+#: src/Admin/SettingsPage.php
+msgid "Protects your AI budget and keeps a run short."
+msgstr "Štiti vaš proračun za umjetnu inteligenciju i drži pokretanje kratkim."
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+msgid "checks"
+msgstr "provjera"
+
+#: src/Admin/SettingsPage.php
+msgid "Hard limit per 24 hours, whatever the other settings say."
+msgstr "Čvrsto ograničenje na 24 sata, što god govorile ostale postavke."
+
+#: src/Admin/SettingsPage.php
+msgid "Used when neither the sources nor the AI supply an image."
+msgstr "Koristi se kad ni izvori ni umjetna inteligencija ne daju sliku."
+
+#: src/Admin/SettingsPage.php
+msgid "Including the parent category: 3 means parent category, section and sub-section."
+msgstr "Uključujući nadređenu kategoriju: 3 znači nadređena kategorija, rubrika i podrubrika."
+
+#: src/Admin/SettingsPage.php
+msgid "levels"
+msgstr "razina"
+
+#: src/Admin/SettingsPage.php
+msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
+msgstr "Kad se ograničenje dosegne, daljnje objave idu samo u rubriku. 0 ne izrađuje nove podrubrike."
+
+#: src/Admin/SettingsPage.php
+msgid "per day"
+msgstr "dnevno"
+
+#: src/Admin/SettingsPage.php
+msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
+msgstr "Nekoliko objava po pokretanju, počevši od najstarijih. Objave čije ste kategorije promijenili ručno ostaju netaknute."
+
+#: src/Admin/SettingsPage.php
+msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
+msgstr "Događaji s manje medijskih kuća čekaju dok ih ne objavi više; službeno potvrđeni događaji objavljuju se uvijek."
+
+#: src/Admin/SettingsPage.php
+msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
+msgstr "Bez sustavnog crona ovo održava dodatak u radu. S vanjskim cronom to možete isključiti."
+
+#: src/Admin/SettingsPage.php
+msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
+msgstr "Kandidate pronalaze zajednička imena i brojevi; odlučuje umjetna inteligencija, pa ovo radi samo dok umjetna inteligencija odlučuje o graničnim slučajevima. Svaki par košta dva poziva umjetnoj inteligenciji."
+
+#: src/Admin/SettingsPage.php
+msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
+msgstr "O izvješćima koja nisu ni jasno ista ni jasno različita odlučuje umjetna inteligencija. Bez nje ostaju odvojena."
+
+#: src/Admin/SettingsPage.php
+msgid "Helps search engines show the rating. Does not change what visitors see."
+msgstr "Pomaže tražilicama da prikažu ocjenu. Ne mijenja ono što posjetitelji vide."
+
+#: src/Admin/SettingsPage.php
+msgid "No setting matches your search."
+msgstr "Nijedna postavka ne odgovara vašoj pretrazi."
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+msgid "You have unsaved changes."
+msgstr "Imate nespremljenih promjena."
+
+#: src/Admin/SettingsPage.php
+msgid "Copied"
+msgstr "Kopirano"
+
+#: src/Admin/SettingsPage.php
+msgid "Choose default image"
+msgstr "Odaberi zadanu sliku"
+
+#: src/Admin/SettingsPage.php
+msgid "Use this image"
+msgstr "Koristi ovu sliku"
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+msgid "Remove"
+msgstr "Ukloni"
+
+#: src/Admin/SettingsPage.php
+msgid "Move up"
+msgstr "Pomakni gore"
+
+#: src/Admin/SettingsPage.php
+msgid "Move down"
+msgstr "Pomakni dolje"
+
+#: src/Admin/SettingsPage.php
+msgid "Make a sub-section"
+msgstr "Napravi podrubriku"
+
+#: src/Admin/SettingsPage.php
+msgid "Move out of the sub-section"
+msgstr "Izdvoji iz podrubrike"
+
+#: src/Admin/SettingsPage.php
+msgid "Add section"
+msgstr "Dodaj rubriku"
+
+#: src/Admin/SettingsPage.php
+msgid "Section name"
+msgstr "Naziv rubrike"
+
+#: src/Admin/SettingsPage.php
+msgid "Drag to reorder"
+msgstr "Povucite za promjenu redoslijeda"
+
+#. translators: 1: default value, 2: smallest value, 3: largest value
+#: src/Admin/SettingsPage.php
+#, php-format
+msgid "Default: %1$d (allowed: %2$d to %3$d)."
+msgstr "Zadano: %1$d (dopušteno: od %2$d do %3$d)."
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+#: src/Admin/SourcesAdmin.php
+msgid "on"
+msgstr "uključeno"
+
+#: src/Admin/SettingsPage.php
+msgid "Advanced settings"
+msgstr "Napredne postavke"
+
+#: src/Admin/SettingsPage.php
+msgid "Reset these fields to their defaults"
+msgstr "Vrati ova polja na zadane vrijednosti"
+
+#: src/Admin/SettingsPage.php
+msgid "External cron"
+msgstr "Vanjski cron"
+
+#: src/Admin/SettingsPage.php
+msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
+msgstr "Ova adresa pokreće ciklus, na primjer iz sustavnog crona ili usluge za nadzor dostupnosti. Sadrži tajni ključ."
+
+#: src/Admin/SettingsPage.php
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: src/Admin/SettingsPage.php
+msgid "Or on the server:"
+msgstr "Ili na poslužitelju:"
+
+#: src/Admin/SettingsPage.php
+msgid "Publishing"
+msgstr "Objavljivanje"
+
+#: src/Admin/SettingsPage.php
+msgid "Publish from"
+msgstr "Objavljuj od"
+
+#: src/Admin/SettingsPage.php
+msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
+msgstr "Objave napisane samo na temelju ulomaka ili metapodataka uvijek su označene. Službeno potvrđeni događaji i aktualne vijesti ne zadržavaju se."
+
+#: src/Admin/SettingsPage.php
+msgid "Language of posts"
+msgstr "Jezik objava"
+
+#. translators: %s: language of the WordPress site
+#: src/Admin/SettingsPage.php
+#, php-format
+msgid "Language of this site (%s)"
+msgstr "Jezik ovog web-mjesta (%s)"
+
+#: src/Admin/SettingsPage.php
+msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Hungarian, Polish and Slovak); the AI text follows any language."
+msgstr "Sažetak, tvrdnje, nazivi rubrika i oznake objava pišu se na ovom jeziku, bez obzira na jezik izvora. Citati ostaju na izvornom jeziku. Oznake poput ocjena prevode se samo za jezike za koje ovaj dodatak ima prijevod (engleski, njemački, francuski, mađarski, poljski i slovački); tekst umjetne inteligencije prati bilo koji jezik."
+
+#: src/Admin/SettingsPage.php
+msgid "Length of posts"
+msgstr "Duljina objava"
+
+#: src/Admin/SettingsPage.php
+msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
+msgstr "Broj riječi je smjernica za umjetnu inteligenciju, a ne čvrsto ograničenje. Dulji tekstovi koriste samo tvrdnje iz izvora i označavaju ih s [Q1], [Q2] …"
+
+#: src/Admin/SettingsPage.php
+msgid "Author of posts"
+msgstr "Autor objava"
+
+#: src/Admin/SettingsPage.php
+msgid "first administrator"
+msgstr "prvi administrator"
+
+#: src/Admin/SettingsPage.php
+msgid "Different length per language"
+msgstr "Različita duljina po jeziku"
+
+#: src/Admin/SettingsPage.php
+msgid "Overrides the length above for posts in that language."
+msgstr "Nadjačava gornju duljinu za objave na tom jeziku."
+
+#: src/Admin/SettingsPage.php
+msgid "Language"
+msgstr "Jezik"
+
+#: src/Admin/SettingsPage.php
+msgid "– language –"
+msgstr "– jezik –"
+
+#: src/Admin/SettingsPage.php
+msgid "Length"
+msgstr "Duljina"
+
+#: src/Admin/SettingsPage.php
+msgid "Add language"
+msgstr "Dodaj jezik"
+
+#: src/Admin/SettingsPage.php
+msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
+msgstr "Umjetna inteligencija svaki događaj dodjeljuje jednoj od ovih rubrika i, gdje neka odgovara, podrubrici. „Ostalo” je uvijek uključeno. Povlačenjem redaka mijenjate redoslijed, strelicama od retka činite podrubriku."
+
+#: src/Admin/SettingsPage.php
+msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
+msgstr "Bez skripte: jedna rubrika po retku, podrubrika kao „Politika > Domaće”."
+
+#: src/Admin/SettingsPage.php
+msgid "Parent category"
+msgstr "Nadređena kategorija"
+
+#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php
+#: src/Admin/SourcesDrawer.php
+msgid "– none –"
+msgstr "– nema –"
+
+#: src/Admin/SettingsPage.php
+msgid "All sections are children of this category."
+msgstr "Sve su rubrike potomci ove kategorije."
+
+#: src/Admin/SettingsPage.php
+msgid "Category levels"
+msgstr "Razine kategorija"
+
+#: src/Admin/SettingsPage.php
+msgid "Never use as section"
+msgstr "Nikad ne koristi kao rubriku"
+
+#: src/Admin/SettingsPage.php
+msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
+msgstr "Jedno ime po retku, „*” zamjenjuje bilo koji završetak. Kategorije feedova, nazivi iz adresa i prijedlozi umjetne inteligencije s tim imenima nikad ne postaju podrubrika."
+
+#: src/Admin/SettingsPage.php
+msgid "Progress"
+msgstr "Napredak"
+
+#. translators: 1: posts done, 2: all posts
+#: src/Admin/SettingsPage.php
+#, php-format
+msgid "%1$d of %2$d posts assigned."
+msgstr "Dodijeljeno %1$d od %2$d objava."
+
+#: src/Admin/SettingsPage.php
+msgid "Groups, rights and default pages"
+msgstr "Grupe, prava i zadane stranice"
+
+#: src/Admin/SettingsPage.php
+msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list above apply here after saving."
+msgstr "Za svaku rubriku možete ograničiti koje grupe (korisničke uloge) vide njezine događaje, provjeravaju ih i objavljuju njezine objave. Rubrika bez unosa slijedi nadređenu rubriku; bez ikakvog unosa događaje vidi svatko tko ima pristup dodatku, provjeravaju samo administratori, a objavljivanje slijedi WordPress. Administratori uvijek smiju sve. Promjene popisa rubrika iznad ovdje se primjenjuju nakon spremanja."
+
+#: src/Admin/SettingsPage.php
+#: src/Display/EventList.php
+msgid "Section"
+msgstr "Rubrika"
+
+#: src/Admin/SettingsPage.php
+msgid "Default page"
+msgstr "Zadana stranica"
+
+#: src/Admin/SettingsPage.php
+msgid "Create page with the events of this section"
+msgstr "Izradi stranicu s događajima ove rubrike"
+
+#: src/Admin/SettingsPage.php
+msgid "The default page replaces the category archive of the section where the plugin links to it."
+msgstr "Zadana stranica zamjenjuje arhiv kategorije rubrike gdje dodatak vodi na nju."
+
+#. translators: %s: connection name
+#: src/Admin/SettingsPage.php
+#, php-format
+msgid "AI images: ready, main provider %s."
+msgstr "Slike umjetne inteligencije: spremno, glavni pružatelj %s."
+
+#: src/Admin/SettingsPage.php
+msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
+msgstr "Slike umjetne inteligencije: nije moguće. Postavite vezu za slike (fal.ai ili OpenAI Images) s ključem i ograničenjem u odjeljku Veze."
+
+#. translators: 1: time, 2: message
+#: src/Admin/SettingsPage.php
+#, php-format
+msgid "Last error (%1$s): %2$s"
+msgstr "Zadnja pogreška (%1$s): %2$s"
+
+#: src/Admin/SettingsPage.php
+msgid "Featured image"
+msgstr "Istaknuta slika"
+
+#: src/Admin/SettingsPage.php
+msgid "Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
+msgstr "Slike iz izvora prikazuju se uz naznaku autora; autorska prava ostaju vlasniku, po potrebi ih isključite za pojedini izvor. Ilustracije umjetne inteligencije zahtijevaju vezu za slike s ključem i ograničenjem, u alternativnom tekstu i opisu označene su kao generirane umjetnom inteligencijom i nikad ne prikazuju stvarne osobe ni događaje. Istaknuta slika koju ste sami postavili nikad se ne zamjenjuje."
+
+#: src/Admin/SettingsPage.php
+msgid "Default featured image"
+msgstr "Zadana istaknuta slika"
+
+#: src/Admin/SettingsPage.php
+msgid "Choose image"
+msgstr "Odaberi sliku"
+
+#: src/Admin/SettingsPage.php
+msgid "Rules for all sources"
+msgstr "Pravila za sve izvore"
+
+#: src/Admin/SettingsPage.php
+msgid "External services (optional)"
+msgstr "Vanjske usluge (neobavezno)"
+
+#: src/Admin/SettingsPage.php
+msgid "Enter - to remove a saved key."
+msgstr "Unesite - za uklanjanje spremljenog ključa."
+
+#: src/Admin/SettingsPage.php
+msgid "Newest report at most this many minutes old"
+msgstr "Najnovije izvješće staro najviše toliko minuta"
+
+#: src/Admin/SettingsPage.php
+msgid "Second source within this many minutes"
+msgstr "Drugi izvor unutar toliko minuta"
+
+#: src/Admin/SettingsPage.php
+msgid "Event began at most this many hours ago"
+msgstr "Događaj je počeo prije najviše toliko sati"
+
+#: src/Admin/SettingsPage.php
+msgid "Show as breaking news for this many hours"
+msgstr "Prikazuj kao aktualnu vijest toliko sati"
+
+#: src/Admin/SettingsPage.php
+msgid "At least this many outlets (except when marked)"
+msgstr "Najmanje toliko medijskih kuća (osim kad je označeno)"
+
+#: src/Admin/SettingsPage.php
+msgid "At most this many breaking news per day"
+msgstr "Najviše toliko aktualnih vijesti dnevno"
+
+#: src/Admin/SettingsPage.php
+msgid "At least this many minutes apart"
+msgstr "Najmanje toliko minuta razmaka"
+
+#: src/Admin/SettingsPage.php
+msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
+msgstr "Aktualna vijest objavljuje se odmah kao objava s napomenom „Provjera u tijeku”, u kategoriji „Aktualne vijesti” i u traci. Njezina provjera umjetnom inteligencijom ide prva. Oznaka završava nakon postavljenog broja sati, objava ostaje. Računaju se samo događaji koji su nedavno počeli. Aktualne feedove označite na izvoru."
+
+#: src/Admin/SettingsPage.php
+msgid "Detection"
+msgstr "Prepoznavanje"
+
+#: src/Admin/SettingsPage.php
+msgid "Region"
+msgstr "Regija"
+
+#: src/Admin/SettingsPage.php
+msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
+msgstr "Mjesta, zemlje i institucije vaše regije, jedno po retku; završna * zamjenjuje bilo koji završetak. Hitni događaji tamo (oluje, nestanci struje, velike izvanredne situacije …) postaju aktualne vijesti već od minimalnog broja medijskih kuća. Prazno isključuje pravilo."
+
+#: src/Admin/SettingsPage.php
+msgid "Banner"
+msgstr "Traka"
+
+#: src/Admin/SettingsPage.php
+msgid "show at the top of every page"
+msgstr "prikaži na vrhu svake stranice"
+
+#: src/Admin/SettingsPage.php
+msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]."
+msgstr "Inače bilo gdje pomoću bloka „Aktualne vijesti” ili shortcodea [factchecker_breaking]."
+
+#: src/Admin/SettingsPage.php
+msgid "Search settings"
+msgstr "Pretraži postavke"
+
+#: src/Admin/SettingsPage.php
+msgid "Search settings …"
+msgstr "Pretraži postavke …"
+
+#: src/Admin/SourcesAdmin.php
+msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched."
+msgstr "Jedno pravilo po retku: „keyword: tekst”, „section: naziv”, „language: de” ili „age: 7d” (h, d, w). Početni minus isključuje: „-keyword: horoskop”. Više pravila uključivanja iste vrste su alternative, različite vrste moraju sve vrijediti; svako pravilo isključivanja izbacuje stavku. Stavke bez rubrike, jezika ili datuma ne izbacuju se pravilima o njima. Retci koji počinju s # su komentari. Pravila se primjenjuju pri dohvaćanju feedova."
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+#: src/Sources/Folders.php
+msgid "All folders"
+msgstr "Sve mape"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesDrawer.php
+msgid "Active"
+msgstr "Aktivno"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Inactive"
+msgstr "Neaktivno"
+
+#: src/Admin/SourcesAdmin.php
+msgid "With errors"
+msgstr "S pogreškama"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Not fetched for a day"
+msgstr "Nije dohvaćeno cijeli dan"
+
+#: src/Admin/SourcesAdmin.php
+msgid "All languages"
+msgstr "Svi jezici"
+
+#: src/Admin/SourcesAdmin.php
+msgid "All countries"
+msgstr "Sve zemlje"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Activate"
+msgstr "Aktiviraj"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Deactivate"
+msgstr "Deaktiviraj"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Load article text: on"
+msgstr "Učitaj tekst članka: uključeno"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Load article text: off"
+msgstr "Učitaj tekst članka: isključeno"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch every 15 minutes"
+msgstr "Dohvaćaj svakih 15 minuta"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch every 30 minutes"
+msgstr "Dohvaćaj svakih 30 minuta"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch every hour"
+msgstr "Dohvaćaj svakog sata"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch every 6 hours"
+msgstr "Dohvaćaj svakih 6 sati"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Reset fetch errors"
+msgstr "Poništi pogreške dohvaćanja"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+msgid "Filter rules"
+msgstr "Pravila filtra"
+
+#: src/Admin/SourcesAdmin.php
+msgid "– leave unchanged –"
+msgstr "– ne mijenjaj –"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+msgid "off"
+msgstr "isključeno"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesDrawer.php
+msgid "Load article text"
+msgstr "Učitaj tekst članka"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch interval (minutes)"
+msgstr "Interval dohvaćanja (minute)"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are."
+msgstr "Vrijednosti koje ovdje odaberete postavljaju se na svim izvorima u ovoj mapi i njezinim podmapama kad spremite. Prazno ili nepromijenjeno ostavlja ih kakve jesu."
+
+#. translators: %d: number of sources
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "%d source updated."
+msgid_plural "%d sources updated."
+msgstr[0] "Ažuriran je %d izvor."
+msgstr[1] "Ažurirana su %d izvora."
+msgstr[2] "Ažurirano je %d izvora."
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+msgid "Import and export sources"
+msgstr "Uvoz i izvoz izvora"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Feed and source details"
+msgstr "Pojedinosti o feedu i izvoru"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Feed URL or address"
+msgstr "URL ili adresa feeda"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Website"
+msgstr "Web-stranica"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Owner/publisher"
+msgstr "Vlasnik/izdavač"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Country (ISO code, e.g. AT)"
+msgstr "Zemlja (ISO kod, npr. AT)"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Language (e.g. de)"
+msgstr "Jezik (npr. de)"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Publish/Renderer.php
+msgid "Funding"
+msgstr "Financiranje"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Publish/Renderer.php
+#: src/Publish/Renderer.php
+msgid "Type"
+msgstr "Vrsta"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Press council"
+msgstr "Novinarsko vijeće"
+
+#: src/Admin/SourcesAdmin.php
+msgid "– automatic –"
+msgstr "– automatski –"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fixed section"
+msgstr "Stalna rubrika"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
+msgstr "Objave iz događaja o kojima ovaj izvor izvještava idu u ovu rubriku. „Automatski” prepušta odluku kategorijama feeda, adresi i umjetnoj inteligenciji."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Options"
+msgstr "Opcije"
+
+#: src/Admin/SourcesAdmin.php
+msgid "active"
+msgstr "aktivno"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Load the article text from the linked page when the feed only has teasers"
+msgstr "Učitaj tekst članka s povezane stranice kad feed ima samo ulomke"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Do not use images of this source as featured image"
+msgstr "Ne koristi slike ovog izvora kao istaknutu sliku"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Breaking feed: every new report from it counts as breaking news"
+msgstr "Aktualni feed: svako novo izvješće iz njega računa se kao aktualna vijest"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
+msgstr "Vlasnik, financiranje, vrsta, zemlja i novinarsko vijeće provjerljive su činjenice o izvoru. Factchecker ih koristi za prikaz koliko je široko događaj pokriven i ne razvrstava izvore u političke tabore."
+
+#. translators: 1: articles with full text, 2: only teaser, 3: only metadata
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
+msgstr "Najnoviji članci: %1$d cijeli tekst, %2$d samo ulomak, %3$d samo metapodaci."
+
+#. translators: 1: successful downloads, 2: all downloads
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Article text: works (%1$d of %2$d pages)."
+msgstr "Tekst članka: radi (%1$d od %2$d stranica)."
+
+#. translators: 1: successful downloads, 2: all downloads, 3: main reason
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
+msgstr "Tekst članka: samo djelomično (%1$d od %2$d stranica)%3$s."
+
+#. translators: 1: successful downloads, 2: all downloads, 3: main reason
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
+msgstr "Tekst članka: ne radi (%1$d od %2$d stranica)%3$s. Umjesto toga koristi se tekst feeda."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Article text: not enough pages tried yet."
+msgstr "Tekst članka: još nije isprobano dovoljno stranica."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Reliability"
+msgstr "Pouzdanost"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Classification"
+msgstr "Klasifikacija"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
+msgstr "Osigurani izvori su službeni primarni izvori poput policije, tijela vlasti, sudova ili statističkih ureda. Što osigurani izvor potvrdi, u provjeri se računa kao dokazano; ako mu druge medijske kuće proturječe, to je označeno."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Reason"
+msgstr "Razlog"
+
+#: src/Admin/SourcesAdmin.php
+msgid "e.g. state police, official press releases"
+msgstr "npr. državna policija, službena priopćenja za medije"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Only administrators can change the classification."
+msgstr "Klasifikaciju mogu mijenjati samo administratori."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Changes"
+msgstr "Promjene"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesDrawer.php
+msgid "Not fetched yet."
+msgstr "Još nije dohvaćeno."
+
+#. translators: 1: time, 2: items in feed, 3: new items
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "Last fetch %1$s: %2$d items, %3$d of them new."
+msgstr "Zadnje dohvaćanje %1$s: %2$d stavki, od toga %3$d novih."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Error:"
+msgstr "Pogreška:"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch failed:"
+msgstr "Dohvaćanje nije uspjelo:"
+
+#. translators: %d: failed fetches in a row
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "%d failure in a row"
+msgid_plural "%d failures in a row"
+msgstr[0] "%d neuspjeh zaredom"
+msgstr[1] "%d neuspjeha zaredom"
+msgstr[2] "%d neuspjeha zaredom"
+
+#: src/Admin/SourcesAdmin.php
+msgid "\"Secured\" needs a reason. The classification was not changed."
+msgstr "„Osiguran” zahtijeva razlog. Klasifikacija nije promijenjena."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Feed"
+msgstr "Feed"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Last fetch"
+msgstr "Zadnje dohvaćanje"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Stored reports"
+msgstr "Spremljena izvješća"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Article text"
+msgstr "Tekst članka"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesDrawer.php
+msgid "Details"
+msgstr "Pojedinosti"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+msgid "inactive"
+msgstr "neaktivno"
+
+#: src/Admin/SourcesAdmin.php
+msgid "not fetched yet"
+msgstr "još nije dohvaćeno"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesDrawer.php
+msgid "error"
+msgstr "pogreška"
+
+#: src/Admin/SourcesAdmin.php
+msgid "last fetch failed"
+msgstr "zadnje dohvaćanje nije uspjelo"
+
+#: src/Admin/SourcesAdmin.php
+msgid "not fetched for a long time"
+msgstr "dugo nije dohvaćeno"
+
+#: src/Admin/SourcesAdmin.php
+msgid "ok"
+msgstr "u redu"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Fetch failed, trying again"
+msgstr "Dohvaćanje nije uspjelo, pokušava se ponovno"
+
+#. translators: %d: new items
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "%d new"
+msgstr "%d novih"
+
+#: src/Admin/SourcesAdmin.php
+#: src/AI/Connectors.php
+#: src/Publish/Renderer.php
+#: src/Publish/Renderer.php
+#: src/Sources/SourcePostType.php
+#: src/Sources/SourcePostType.php
+#: src/Sources/SourcePostType.php
+msgid "unknown"
+msgstr "nepoznato"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Publish/Renderer.php
+#: src/Publish/Renderer.php
+msgid "secured"
+msgstr "osiguran"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+msgid "Import"
+msgstr "Uvoz"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
+msgstr "Zalijepite adrese feedova ili običnih web-stranica (jednu po retku) ili učitajte OPML datoteku iz čitača feedova ili Factchecker izvoz (OPML ili JSON, sa svim postavkama). Za web-stranice Factchecker sam pronalazi najavljeni feed. Već postojeći feedovi se preskaču ako ne odaberete njihovo prepisivanje. Nema ograničenja."
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/WebSourcesAdmin.php
+msgid "Addresses"
+msgstr "Adrese"
+
+#: src/Admin/SourcesAdmin.php
+msgid "OPML file"
+msgstr "OPML datoteka"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
+msgstr "Prepiši postojeće izvore postavkama iz datoteke (samo za Factchecker izvoze)"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesDrawer.php
+#: src/Sources/Folders.php
+msgid "Folder"
+msgstr "Mapa"
+
+#: src/Admin/SourcesAdmin.php
+msgid "optional, e.g. Austria"
+msgstr "neobavezno, npr. Austrija"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Folders from an OPML file are created automatically."
+msgstr "Mape iz OPML datoteke izrađuju se automatski."
+
+#: src/Admin/SourcesAdmin.php
+msgid "Load article text from linked pages"
+msgstr "Učitaj tekst članka s povezanih stranica"
+
+#: src/Admin/SourcesAdmin.php
+#: src/Admin/SourcesAdmin.php
+msgid "Export"
+msgstr "Izvoz"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
+msgstr "Preuzima sve izvore s njihovim postavkama, mapama i klasifikacijom, bez ključeva, opcija dodatka i stanja dohvaćanja. Uvozom datoteke na drugom web-mjestu vraćate ih nepromijenjene."
+
+#: src/Admin/SourcesAdmin.php
+msgid "JSON (all settings)"
+msgstr "JSON (sve postavke)"
+
+#: src/Admin/SourcesAdmin.php
+msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
+msgstr "OPML s mapama (upotrebljiv u bilo kojem čitaču feedova, postavke u dodatnom imenskom prostoru)"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Download export"
+msgstr "Preuzmi izvoz"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Export sources"
+msgstr "Izvezi izvore"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Import sources"
+msgstr "Uvezi izvore"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Addresses with credentials"
+msgstr "Adrese s vjerodajnicama"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
+msgstr "Neke adrese feedova sadrže korisničko ime, lozinku ili pristupni token. U zajedničkoj datoteci one bi drugima omogućile pristup vašim računima. Treba li ih ipak izvesti?"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Export without credentials (recommended)"
+msgstr "Izvezi bez vjerodajnica (preporučeno)"
+
+#: src/Admin/SourcesAdmin.php
+msgid "Include credentials"
+msgstr "Uključi vjerodajnice"
+
+#. translators: 1: added, 2: skipped
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "%1$d sources created, %2$d already existed."
+msgstr "Izrađeno izvora: %1$d, već ih je postojalo: %2$d."
+
+#. translators: %d: number of sources
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "%d existing sources updated."
+msgstr "Ažurirano postojećih izvora: %d."
+
+#. translators: %s: hosts
+#: src/Admin/SourcesAdmin.php
+#, php-format
+msgid "No feed found at: %s."
+msgstr "Nije pronađen feed na: %s."
+
+#: src/Admin/SourcesAdmin.php
+msgid "For a page without a feed use \"Source without a feed\" below."
+msgstr "Za stranicu bez feeda koristite „Izvor bez feeda” u nastavku."
+
+#: src/Admin/SourcesDrawer.php
+msgid "Loading …"
+msgstr "Učitavanje …"
+
+#: src/Admin/SourcesDrawer.php
+msgid "Something went wrong. Please try again."
+msgstr "Nešto je pošlo po zlu. Pokušajte ponovno."
+
+#: src/Admin/SourcesDrawer.php
+msgid "Working …"
+msgstr "Radi se …"
+
+#: src/Admin/SourcesDrawer.php
+msgid "Close"
+msgstr "Zatvori"
+
+#: src/Admin/SourcesDrawer.php
+msgid "Feed address"
+msgstr "Adresa feeda"
+
+#: src/Admin/SourcesDrawer.php
+msgid "Fetch every (minutes)"
+msgstr "Dohvaćaj svakih (minuta)"
+
+#: src/Admin/SourcesDrawer.php
+msgid "Fetch now"
+msgstr "Dohvati sada"
+
+#: src/Admin/SourcesDrawer.php
+msgid "Test feed"
+msgstr "Testiraj feed"
+
+#: src/Admin/SourcesDrawer.php
+msgid "Advanced settings …"
+msgstr "Napredne postavke …"
+
+#: src/Admin/SourcesDrawer.php
+msgid "This is a web source: its address and rules are in the advanced settings."
+msgstr "Ovo je web-izvor: njegova adresa i pravila nalaze se u naprednim postavkama."
+
+#. translators: %s: date and time
+#: src/Admin/SourcesDrawer.php
+#, php-format
+msgid "Last fetch %s: ok."
+msgstr "Zadnje dohvaćanje %s: u redu."
+
+#: src/Admin/SourcesDrawer.php
+msgid "failed, trying again"
+msgstr "nije uspjelo, pokušava se ponovno"
+
+#. translators: 1: date and time, 2: error or failed, 3: message
+#: src/Admin/SourcesDrawer.php
+#, php-format
+msgid "Last fetch %1$s: %2$s – %3$s"
+msgstr "Zadnje dohvaćanje %1$s: %2$s – %3$s"
+
+#. translators: %d: new reports
+#: src/Admin/SourcesDrawer.php
+#, php-format
+msgid "%d new report."
+msgid_plural "%d new reports."
+msgstr[0] "%d novo izvješće."
+msgstr[1] "%d nova izvješća."
+msgstr[2] "%d novih izvješća."
+
+#: src/Admin/SourcesDrawer.php
+msgid "This address cannot be fetched."
+msgstr "Ova se adresa ne može dohvatiti."
+
+#. translators: %s: error
+#: src/Admin/SourcesDrawer.php
+#, php-format
+msgid "Test failed: %s"
+msgstr "Test nije uspio: %s"
+
+#. translators: %s: headline of the newest item
+#: src/Admin/SourcesDrawer.php
+#, php-format
+msgid "The feed works. Newest item: \"%s\""
+msgstr "Feed radi. Najnovija stavka: „%s”"
+
+#: src/Admin/SourcesDrawer.php
+msgid "The feed can be read but has no items."
+msgstr "Feed se može pročitati, ali nema stavki."
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Feed (RSS or Atom)"
+msgstr "Feed (RSS ili Atom)"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Sitemap or news sitemap"
+msgstr "Sitemap ili sitemap vijesti"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Links from a web page (no feed)"
+msgstr "Poveznice s web-stranice (bez feeda)"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "News search (Yep, needs a key)"
+msgstr "Pretraga vijesti (Yep, treba ključ)"
+
+#: src/Admin/WebSourcesAdmin.php
+#: src/Admin/WebSourcesAdmin.php
+msgid "Source type"
+msgstr "Vrsta izvora"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Without a feed the address is a sitemap or a front page. robots.txt is respected, the minimum interval is 60 minutes."
+msgstr "Bez feeda adresa je sitemap ili početna stranica. Datoteka robots.txt se poštuje, najmanji interval je 60 minuta."
+
+#: src/Admin/WebSourcesAdmin.php
+#: src/Admin/WebSourcesAdmin.php
+msgid "Selection rules"
+msgstr "Pravila odabira"
+
+#: src/Admin/WebSourcesAdmin.php
+#: src/Admin/WebSourcesAdmin.php
+msgid "Search terms"
+msgstr "Pojmovi za pretragu"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Only for the news search."
+msgstr "Samo za pretragu vijesti."
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Preview: which articles would be fetched?"
+msgstr "Pregled: koji bi se članci dohvatili?"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "One rule per line: \"pattern: /news/\" (the address must contain it, * matches anything; for the news search these are allowed domains), \"exclude: /tag/\", \"selector: main a\" (tag, .class, #id, descendants) and \"min_title: 30\" (shortest headline in characters)."
+msgstr "Jedno pravilo po retku: „pattern: /news/” (adresa ga mora sadržavati, * zamjenjuje bilo što; za pretragu vijesti to su dopuštene domene), „exclude: /tag/”, „selector: main a” (oznaka, .klasa, #id, potomci) i „min_title: 30” (najkraći naslov u znakovima)."
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Source without a feed"
+msgstr "Izvor bez feeda"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You see which articles would be fetched before the source is saved. Pages built with JavaScript are not supported."
+msgstr "Za web-mjesta bez RSS-a: sitemap, sitemap vijesti ili početna stranica. Prije spremanja izvora vidite koji bi se članci dohvatili. Stranice izrađene JavaScriptom nisu podržane."
+
+#: src/Admin/WebSourcesAdmin.php
+#: src/Admin/WebSourcesAdmin.php
+#: src/Publish/Repair.php
+msgid "Preview"
+msgstr "Pregled"
+
+#: src/Admin/WebSourcesAdmin.php
+#: src/Publish/Renderer.php
+msgid "Article"
+msgstr "Članak"
+
+#: src/Admin/WebSourcesAdmin.php
+#: src/Display/EventList.php
+msgid "Time"
+msgstr "Vrijeme"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "new"
+msgstr "novo"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "The list shows candidates. Article pages are checked when fetching: only pages that announce themselves as articles are kept, and paywalls are never bypassed."
+msgstr "Popis prikazuje kandidate. Stranice članaka provjeravaju se pri dohvaćanju: zadržavaju se samo stranice koje se najavljuju kao članci, a paywallovi se nikad ne zaobilaze."
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Create source"
+msgstr "Izradi izvor"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Back"
+msgstr "Natrag"
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Optional paid services next to the built-in fetching (Yep, Tavily, Apify) are set up under Connections. They are off without your own key, and without a limit nothing runs."
+msgstr "Neobavezne plaćene usluge uz ugrađeno dohvaćanje (Yep, Tavily, Apify) postavljaju se u odjeljku Veze. Bez vlastitog ključa isključene su, a bez ograničenja ništa ne radi."
+
+#: src/Admin/WebSourcesAdmin.php
+msgid "Open Connections"
+msgstr "Otvori Veze"
+
+#: src/AI/Anthropic.php
+#: src/AI/OpenAI.php
+#: src/AI/OpenHands.php
+#: src/Fetch/Drivers/Tavily.php
+#: src/Fetch/Drivers/Yep.php
+#: src/Publish/Image/Fal.php
+#: src/Publish/Image/OpenAIImage.php
+msgid "API key"
+msgstr "API ključ"
+
+#: src/AI/Anthropic.php
+#: src/AI/Ollama.php
+#: src/AI/OpenAI.php
+#: src/AI/OpenAICompatible.php
+#: src/Publish/Image/Fal.php
+#: src/Publish/Image/OpenAIImage.php
+msgid "Model"
+msgstr "Model"
+
+#: src/AI/Anthropic.php
+msgid "Effort (low, medium, high)"
+msgstr "Napor (nizak, srednji, visok)"
+
+#: src/AI/Anthropic.php
+msgid "Workspace ID (optional, only for keys tied to a workspace)"
+msgstr "ID radnog prostora (neobavezno, samo za ključeve vezane uz radni prostor)"
+
+#: src/AI/Anthropic.php
+msgid "Tools are not set up."
+msgstr "Alati nisu postavljeni."
+
+#: src/AI/Anthropic.php
+msgid "Checks and grouping decisions by the Claude models."
+msgstr "Provjere i odluke o grupiranju modela Claude."
+
+#: src/AI/Anthropic.php
+#: src/AI/OpenAI.php
+#: src/AI/OpenAICompatible.php
+msgid "Titles and texts of the reports of an event and the check instructions."
+msgstr "Naslovi i tekstovi izvješća jednog događaja te upute za provjeru."
+
+#: src/AI/Anthropic.php
+#: src/AI/Anthropic.php
+msgid "This is an Admin key. It manages the organization but cannot call Claude. Use a normal API key from the Console."
+msgstr "Ovo je administratorski ključ. Upravlja organizacijom, ali ne može pozivati Claude. Koristite običan API ključ iz Consolea."
+
+#: src/AI/Anthropic.php
+#: src/AI/Anthropic.php
+msgid "This looks like a subscription sign-in token. The plugin needs an API key from the Console."
+msgstr "Ovo izgleda kao token za prijavu pretplate. Dodatku je potreban API ključ iz Consolea."
+
+#: src/AI/Anthropic.php
+msgid "Claude: empty answer."
+msgstr "Claude: prazan odgovor."
+
+#. translators: %s: refusal category
+#: src/AI/Anthropic.php
+#, php-format
+msgid "Claude declined: %s"
+msgstr "Claude je odbio: %s"
+
+#: src/AI/Anthropic.php
+msgid "Claude: answer cut off (max_tokens)."
+msgstr "Claude: odgovor je prekinut (max_tokens)."
+
+#: src/AI/Anthropic.php
+msgid "Claude: no text block in the answer."
+msgstr "Claude: u odgovoru nema tekstualnog bloka."
+
+#. translators: %s: model name
+#: src/AI/Anthropic.php
+#, php-format
+msgid "Key valid, model %s available."
+msgstr "Ključ vrijedi, model %s je dostupan."
+
+#: src/AI/Base.php
+#: src/Connections/Gate.php
+msgid "Key is missing."
+msgstr "Nedostaje ključ."
+
+#. translators: %d: HTTP status
+#: src/AI/Base.php
+#, php-format
+msgid "Key rejected (%d)."
+msgstr "Ključ odbijen (%d)."
+
+#: src/AI/Base.php
+msgid "Not found (404): address or model is wrong."
+msgstr "Nije pronađeno (404): adresa ili model nisu ispravni."
+
+#: src/AI/Base.php
+msgid "Too many requests or limit reached at the provider (429)."
+msgstr "Previše zahtjeva ili je kod pružatelja dosegnuto ograničenje (429)."
+
+#. translators: %d: HTTP status
+#: src/AI/Base.php
+#, php-format
+msgid "The server reports an error (%d)."
+msgstr "Poslužitelj javlja pogrešku (%d)."
+
+#: src/AI/Base.php
+msgid "No answer in time (timeout)."
+msgstr "Nema odgovora na vrijeme (timeout)."
+
+#: src/AI/Base.php
+msgid "Server not reachable."
+msgstr "Poslužitelj nije dostupan."
+
+#: src/AI/Connectors.php
+msgid "This provider has no connector (MCP) support in the plugin."
+msgstr "Ovaj pružatelj nema podršku za konektore (MCP) u dodatku."
+
+#: src/AI/Connectors.php
+msgid "The connectors cannot be read."
+msgstr "Konektori se ne mogu pročitati."
+
+#: src/AI/Connectors.php
+msgid "No connector linked."
+msgstr "Nijedan konektor nije povezan."
+
+#. translators: %d: number of tools
+#: src/AI/Connectors.php
+#, php-format
+msgid "%d tool"
+msgid_plural "%d tools"
+msgstr[0] "%d alat"
+msgstr[1] "%d alata"
+msgstr[2] "%d alata"
+
+#: src/AI/Connectors.php
+msgid "reachable, tools listed"
+msgstr "dostupan, alati ispisani"
+
+#: src/AI/Connectors.php
+msgid "reachable, but no tools offered"
+msgstr "dostupan, ali ne nudi alate"
+
+#: src/AI/Connectors.php
+msgid "token rejected"
+msgstr "token odbijen"
+
+#: src/AI/Connectors.php
+msgid "server not reachable"
+msgstr "poslužitelj nije dostupan"
+
+#: src/AI/Connectors.php
+msgid "answer is no tool list"
+msgstr "odgovor nije popis alata"
+
+#: src/AI/Connectors.php
+msgid "address is not https"
+msgstr "adresa nije https"
+
+#: src/AI/Connectors.php
+msgid "token missing"
+msgstr "nedostaje token"
+
+#: src/AI/Connectors.php
+msgid "reported by the agent (not verified)"
+msgstr "prijavio agent (neprovjereno)"
+
+#: src/AI/Connectors.php
+msgid "not checked"
+msgstr "nije provjereno"
+
+#: src/AI/Connectors.php
+msgid "No daily limit is set for checks with tools: the connector will not run, or would run unlimited if one is set later. Set a limit."
+msgstr "Za provjere s alatima nije postavljeno dnevno ograničenje: konektor neće raditi ili bi radio bez ograničenja ako se ograničenje postavi kasnije. Postavite ograničenje."
+
+#: src/AI/Connectors.php
+msgid "The list of allowed tools is empty: no tool can run."
+msgstr "Popis dopuštenih alata je prazan: nijedan alat ne može raditi."
+
+#: src/AI/Connectors.php
+msgid "The address belongs to no known service. Check what it costs."
+msgstr "Adresa ne pripada nijednoj poznatoj usluzi. Provjerite koliko košta."
+
+#. translators: %s: tool names
+#: src/AI/Connectors.php
+#, php-format
+msgid "Allowed but not offered by the server: %s"
+msgstr "Dopušteno, ali poslužitelj ne nudi: %s"
+
+#: src/AI/Http.php
+#: src/AI/OpenHands.php
+msgid "The answer contains no valid JSON."
+msgstr "Odgovor ne sadrži valjan JSON."
+
+#: src/AI/Ollama.php
+msgid "Ollama (local)"
+msgstr "Ollama (lokalno)"
+
+#: src/AI/Ollama.php
+#: src/AI/OpenHands.php
+msgid "Server URL"
+msgstr "URL poslužitelja"
+
+#: src/AI/Ollama.php
+msgid "your own server"
+msgstr "vaš vlastiti poslužitelj"
+
+#: src/AI/Ollama.php
+msgid "Checks and grouping decisions by a local model."
+msgstr "Provjere i odluke o grupiranju lokalnog modela."
+
+#: src/AI/Ollama.php
+msgid "Titles and texts of the reports of an event. Runs on your infrastructure."
+msgstr "Naslovi i tekstovi izvješća jednog događaja. Radi na vašoj infrastrukturi."
+
+#. translators: %s: model name
+#: src/AI/Ollama.php
+#: src/AI/Ollama.php
+#, php-format
+msgid "Ollama is reachable, but model %s is not loaded."
+msgstr "Ollama je dostupna, ali model %s nije učitan."
+
+#: src/AI/Ollama.php
+msgid "Ollama: empty answer."
+msgstr "Ollama: prazan odgovor."
+
+#. translators: %s: model name
+#: src/AI/Ollama.php
+#, php-format
+msgid "Ollama is reachable, model %s is loaded."
+msgstr "Ollama je dostupna, model %s je učitan."
+
+#: src/AI/OpenAI.php
+msgid "Checks and grouping decisions by OpenAI models."
+msgstr "Provjere i odluke o grupiranju modela OpenAI."
+
+#: src/AI/OpenAICompatible.php
+msgid "OpenAI-compatible"
+msgstr "Kompatibilno s OpenAI-jem"
+
+#: src/AI/OpenAICompatible.php
+msgid "Base URL (ends with /v1)"
+msgstr "Osnovni URL (završava s /v1)"
+
+#: src/AI/OpenAICompatible.php
+msgid "API key (if needed)"
+msgstr "API ključ (ako je potreban)"
+
+#: src/AI/OpenAICompatible.php
+msgid "Free of charge (own server): runs without a limit"
+msgstr "Besplatno (vlastiti poslužitelj): radi bez ograničenja"
+
+#: src/AI/OpenAICompatible.php
+msgid "No, it costs money"
+msgstr "Ne, košta novac"
+
+#: src/AI/OpenAICompatible.php
+msgid "Yes, free or local"
+msgstr "Da, besplatno ili lokalno"
+
+#: src/AI/OpenAICompatible.php
+msgid "OpenAI-compatible server at the address you enter"
+msgstr "Poslužitelj kompatibilan s OpenAI-jem na adresi koju unesete"
+
+#: src/AI/OpenAICompatible.php
+msgid "Checks and grouping decisions."
+msgstr "Provjere i odluke o grupiranju."
+
+#. translators: %s: model name
+#: src/AI/OpenAICompatible.php
+#, php-format
+msgid "Server reachable, but model %s is not offered."
+msgstr "Poslužitelj je dostupan, ali ne nudi model %s."
+
+#: src/AI/OpenAICompatible.php
+msgid "Empty answer."
+msgstr "Prazan odgovor."
+
+#. translators: %s: refusal message
+#: src/AI/OpenAICompatible.php
+#, php-format
+msgid "Declined: %s"
+msgstr "Odbijeno: %s"
+
+#. translators: %d: number of models
+#: src/AI/OpenAICompatible.php
+#, php-format
+msgid "Connected, %d models available."
+msgstr "Povezano, dostupno modela: %d."
+
+#: src/AI/OpenHands.php
+msgid "Model as provider/model (empty = account default)"
+msgstr "Model kao pružatelj/model (prazno = zadano za račun)"
+
+#: src/AI/OpenHands.php
+msgid "Tools: let the agent use the connectors set up in OpenHands (applies to the next \"Initialize\")"
+msgstr "Alati: neka agent koristi konektore postavljene u OpenHandsu (vrijedi od sljedeće „Inicijalizacije”)"
+
+#: src/AI/OpenHands.php
+msgid "Off (no tools)"
+msgstr "Isključeno (bez alata)"
+
+#: src/AI/OpenHands.php
+#: src/AI/Tools.php
+msgid "On"
+msgstr "Uključeno"
+
+#: src/AI/OpenHands.php
+msgid "Waiting time for the start of sandbox and anchor conversation"
+msgstr "Vrijeme čekanja do pokretanja sandboxa i sidrnog razgovora"
+
+#: src/AI/OpenHands.php
+msgid "2 minutes"
+msgstr "2 minute"
+
+#: src/AI/OpenHands.php
+msgid "3 minutes (default)"
+msgstr "3 minute (zadano)"
+
+#: src/AI/OpenHands.php
+#: src/AI/OpenHands.php
+msgid "5 minutes"
+msgstr "5 minuta"
+
+#: src/AI/OpenHands.php
+msgid "10 minutes"
+msgstr "10 minuta"
+
+#: src/AI/OpenHands.php
+msgid "Waiting time for an answer without any sign of life in the event log (it restarts with every new event)"
+msgstr "Vrijeme čekanja na odgovor bez ikakvog znaka života u zapisniku događaja (počinje ispočetka sa svakim novim događajem)"
+
+#: src/AI/OpenHands.php
+msgid "10 minutes (default)"
+msgstr "10 minuta (zadano)"
+
+#: src/AI/OpenHands.php
+msgid "15 minutes"
+msgstr "15 minuta"
+
+#: src/AI/OpenHands.php
+msgid "30 minutes"
+msgstr "30 minuta"
+
+#: src/AI/OpenHands.php
+msgid "or your own server"
+msgstr "ili vlastiti poslužitelj"
+
+#: src/AI/OpenHands.php
+msgid "Checks and grouping decisions by an agent in a sandbox conversation."
+msgstr "Provjere i odluke o grupiranju agenta u razgovoru u sandboxu."
+
+#: src/AI/OpenHands.php
+msgid "Titles and texts of the reports of an event, sent to a sandbox conversation in your account."
+msgstr "Naslovi i tekstovi izvješća jednog događaja, poslani u razgovor u sandboxu na vašem računu."
+
+#: src/AI/OpenHands.php
+msgid "Key valid. Sandbox and anchor conversation are missing: click \"Initialize\"."
+msgstr "Ključ vrijedi. Nedostaju sandbox i sidrni razgovor: kliknite „Inicijaliziraj”."
+
+#: src/AI/OpenHands.php
+msgid "The anchor conversation no longer exists. Please initialize again."
+msgstr "Sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
+
+#: src/AI/OpenHands.php
+msgid "OpenHands: the sandbox was created without an ID."
+msgstr "OpenHands: sandbox je izrađen bez ID-a."
+
+#. translators: %s: error detail
+#: src/AI/OpenHands.php
+#, php-format
+msgid "OpenHands: start failed. %s"
+msgstr "OpenHands: pokretanje nije uspjelo. %s"
+
+#: src/AI/OpenHands.php
+msgid "OpenHands: the anchor conversation does not start."
+msgstr "OpenHands: sidrni razgovor se ne pokreće."
+
+#: src/AI/OpenHands.php
+msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
+msgstr "OpenHands još nije inicijaliziran (nedostaju sandbox i sidrni razgovor)."
+
+#: src/AI/OpenHands.php
+msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
+msgstr "OpenHands: sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
+
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php
+#, php-format
+msgid "OpenHands: sandbox is in state %s. Please initialize again."
+msgstr "OpenHands: sandbox je u stanju %s. Molimo ponovno inicijalizirajte."
+
+#: src/AI/OpenHands.php
+msgid "OpenHands: the sandbox does not become ready."
+msgstr "OpenHands: sandbox ne postaje spreman."
+
+#: src/AI/OpenHands.php
+msgid "OpenHands: the anchor conversation is gone. Please initialize again."
+msgstr "OpenHands: sidrni razgovor je nestao. Molimo ponovno inicijalizirajte."
+
+#. translators: %d: HTTP status
+#: src/AI/OpenHands.php
+#, php-format
+msgid "OpenHands: sending failed (HTTP %d)."
+msgstr "OpenHands: slanje nije uspjelo (HTTP %d)."
+
+#. translators: %s: time of day
+#: src/AI/OpenHands.php
+#, php-format
+msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
+msgstr "OpenHands: odgovor na raniji zadatak još čeka (od %s). U međuvremenu se drugi zadatak ne šalje."
+
+#: src/AI/OpenHands.php
+msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
+msgstr "OpenHands: pokretanje je završilo pogreškom (ConversationErrorEvent)."
+
+#. translators: %d: minutes
+#: src/AI/OpenHands.php
+#, php-format
+msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
+msgstr "OpenHands: nema odgovora ni znaka života već %d min. Zadatak ostaje otvoren; kasnije pokretanje preuzet će zakašnjeli odgovor."
+
+#: src/AI/OpenHands.php
+msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
+msgstr "Ključ vrijedi. Sandbox i sidrni razgovor još nedostaju: kliknite „Inicijaliziraj”."
+
+#: src/AI/OpenHands.php
+msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
+msgstr "Ključ vrijedi, ali sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
+
+#. translators: 1: sandbox state, 2: seconds until the answer
+#: src/AI/OpenHands.php
+#, php-format
+msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
+msgstr "Ključ vrijedi, sidrni razgovor postoji, sandbox %1$s, testni zadatak odgovoren nakon %2$d s."
+
+#: src/AI/Tools.php
+msgid "Tools (MCP): let the provider use a connector"
+msgstr "Alati (MCP): dopusti pružatelju korištenje konektora"
+
+#: src/AI/Tools.php
+msgid "Tools (MCP): server address (https)"
+msgstr "Alati (MCP): adresa poslužitelja (https)"
+
+#: src/AI/Tools.php
+msgid "Tools (MCP): name of the server"
+msgstr "Alati (MCP): naziv poslužitelja"
+
+#: src/AI/Tools.php
+msgid "Tools (MCP): bearer token (no OAuth)"
+msgstr "Alati (MCP): bearer token (bez OAutha)"
+
+#: src/AI/Tools.php
+msgid "Tools (MCP): allowed tools, comma separated (only these can run)"
+msgstr "Alati (MCP): dopušteni alati, odvojeni zarezom (samo oni smiju raditi)"
+
+#: src/AI/Tools.php
+msgid "Tools (MCP): checks with tools per day (0 = off)"
+msgstr "Alati (MCP): provjere s alatima dnevno (0 = isključeno)"
+
+#: src/Breaking/Banner.php
+msgid "Preliminary headline, check in progress"
+msgstr "Preliminarni naslov, provjera u tijeku"
+
+#: src/Breaking/Banner.php
+#: assets/banner-block.js:3
+msgid "Breaking news alerts"
+msgstr "Upozorenja o aktualnim vijestima"
+
+#: src/Breaking/Detector.php
+msgid "Marked"
+msgstr "Označeno"
+
+#: src/Breaking/Detector.php
+msgid "Severity"
+msgstr "Ozbiljnost"
+
+#: src/Breaking/Detector.php
+msgid "Top office"
+msgstr "Najviša instanca"
+
+#: src/Breaking/Detector.php
+msgid "Regional relevance"
+msgstr "Regionalna važnost"
+
+#: src/Check/CheckStage.php
+msgid "Check from this many outlets (secured sources are always checked)"
+msgstr "Provjeri od toliko medijskih kuća (osigurani izvori provjeravaju se uvijek)"
+
+#: src/Check/CheckStage.php
+msgid "At most this many checks per run"
+msgstr "Najviše toliko provjera po pokretanju"
+
+#: src/Check/CheckStage.php
+msgid "At most this many checks in 24 hours"
+msgstr "Najviše toliko provjera u 24 sata"
+
+#: src/Check/CheckStage.php
+msgid "Event not found."
+msgstr "Događaj nije pronađen."
+
+#: src/Check/Length.php
+msgid "short: summary only"
+msgstr "kratko: samo sažetak"
+
+#. translators: %d: target number of words
+#: src/Check/Length.php
+#, php-format
+msgid "medium: summary and text of about %d words"
+msgstr "srednje: sažetak i tekst od otprilike %d riječi"
+
+#. translators: %d: target number of words
+#: src/Check/Length.php
+#, php-format
+msgid "detailed: summary and text of about %d words"
+msgstr "detaljno: sažetak i tekst od otprilike %d riječi"
+
+#: src/Check/Rating.php
+msgid "Confirmed by several outlets"
+msgstr "Potvrđeno od više medijskih kuća"
+
+#: src/Check/Rating.php
+msgid "Officially confirmed"
+msgstr "Službeno potvrđeno"
+
+#: src/Check/Rating.php
+msgid "Single source"
+msgstr "Jedan izvor"
+
+#: src/Check/Rating.php
+msgid "Contradictory"
+msgstr "Proturječno"
+
+#: src/Check/Rating.php
+msgid "Not verifiable"
+msgstr "Neprovjerljivo"
+
+#: src/Check/Rating.php
+msgid "Held"
+msgstr "Zadržano"
+
+#: src/Connections/Gate.php
+msgid "Connection is switched off."
+msgstr "Veza je isključena."
+
+#: src/Connections/Gate.php
+msgid "Limit missing: this paid service only runs once a limit is set."
+msgstr "Nedostaje ograničenje: ova plaćena usluga pokreće se tek kad je postavljeno ograničenje."
+
+#: src/Connections/Gate.php
+msgid "Limit reached, available again from 0:00 (UTC)."
+msgstr "Ograničenje je dosegnuto, ponovno dostupno od 0:00 (UTC)."
+
+#: src/Connections/Gate.php
+msgid "Amount limit reached, available again from 0:00 (UTC)."
+msgstr "Ograničenje iznosa je dosegnuto, ponovno dostupno od 0:00 (UTC)."
+
+#: src/Connections/Gate.php
+msgid "Price unknown, please limit the number of calls instead."
+msgstr "Cijena je nepoznata, umjesto toga ograničite broj poziva."
+
+#: src/Display/EventList.php
+msgid "No checked events match."
+msgstr "Nijedan provjereni događaj ne odgovara."
+
+#: src/Display/EventList.php
+msgid "Claims backed"
+msgstr "Potkrijepljene tvrdnje"
+
+#: src/Display/EventList.php
+#: src/Publish/Renderer.php
+msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Automatska provjera dosljednosti i dokaza među navedenim izvorima, a ne neovisno utvrđivanje istine."
+
+#: src/Display/EventList.php
+#: src/Publish/Categories.php
+#: src/Publish/Renderer.php
+#: src/Publish/Renderer.php
+msgid "Country"
+msgstr "Zemlja"
+
+#: src/Display/EventList.php
+msgid "Filter events"
+msgstr "Filtriraj događaje"
+
+#: src/Display/EventList.php
+msgid "All"
+msgstr "Sve"
+
+#: src/Display/EventList.php
+msgid "Filter"
+msgstr "Filtriraj"
+
+#: src/Display/EventsWidget.php
+#: src/Display/EventsWidget.php
+#: src/Display/EventsWidget.php
+#: assets/events-block.js:5
+msgid "Checked events"
+msgstr "Provjereni događaji"
+
+#: src/Display/EventsWidget.php
+#: assets/events-block.js:6
+msgid "Latest events with rating, claims and outlets."
+msgstr "Najnoviji događaji s ocjenom, tvrdnjama i medijskim kućama."
+
+#: src/Display/EventsWidget.php
+msgid "Title"
+msgstr "Naslov"
+
+#: src/Display/EventsWidget.php
+#: assets/events-block.js:24
+msgid "Number of events"
+msgstr "Broj događaja"
+
+#: src/Display/EventsWidget.php
+#: assets/events-block.js:33
+msgid "Let visitors filter by section, rating and country"
+msgstr "Neka posjetitelji filtriraju po rubrici, ocjeni i zemlji"
+
+#: src/Fetch/Drivers/Apify.php
+msgid "API token"
+msgstr "API token"
+
+#: src/Fetch/Drivers/Apify.php
+msgid "Actor (username/name)"
+msgstr "Actor (korisničko ime/naziv)"
+
+#: src/Fetch/Drivers/Apify.php
+msgid "Cost cap per run in USD"
+msgstr "Gornja granica troška po pokretanju u USD"
+
+#: src/Fetch/FullText.php
+msgid "text loaded"
+msgstr "tekst učitan"
+
+#: src/Fetch/FullText.php
+msgid "paywall"
+msgstr "paywall"
+
+#: src/Fetch/FullText.php
+msgid "consent or login page"
+msgstr "stranica za pristanak ili prijavu"
+
+#: src/Fetch/FullText.php
+msgid "page does not match the headline"
+msgstr "stranica ne odgovara naslovu"
+
+#: src/Fetch/FullText.php
+msgid "no article text found"
+msgstr "nije pronađen tekst članka"
+
+#: src/Fetch/FullText.php
+msgid "redirect to another site"
+msgstr "preusmjeravanje na drugo web-mjesto"
+
+#: src/Fetch/FullText.php
+msgid "canonical address on another site"
+msgstr "kanonska adresa na drugom web-mjestu"
+
+#: src/Fetch/FullText.php
+msgid "network error"
+msgstr "mrežna pogreška"
+
+#: src/Fetch/FullText.php
+msgid "server error"
+msgstr "pogreška poslužitelja"
+
+#: src/Fetch/FullText.php
+msgid "not a web page"
+msgstr "nije web-stranica"
+
+#: src/Fetch/FullText.php
+msgid "blocked by robots.txt"
+msgstr "blokirano datotekom robots.txt"
+
+#: src/Fetch/FullText.php
+msgid "text and data mining reserved"
+msgstr "pridržano rudarenje tekstova i podataka"
+
+#: src/Fetch/Tier.php
+msgid "full text"
+msgstr "cijeli tekst"
+
+#: src/Fetch/Tier.php
+msgid "teaser only"
+msgstr "samo ulomak"
+
+#: src/Fetch/Tier.php
+msgid "metadata only"
+msgstr "samo metapodaci"
+
+#: src/Fetch/Tier.php
+msgid "Only teasers evaluated"
+msgstr "Ocijenjeni su samo ulomci"
+
+#: src/Fetch/Tier.php
+msgid "Only metadata evaluated"
+msgstr "Ocijenjeni su samo metapodaci"
+
+#. translators: %s: list of outlets
+#: src/Fetch/Tier.php
+#, php-format
+msgid "Only a teaser was available from: %s."
+msgstr "Od izvora %s bio je dostupan samo ulomak."
+
+#. translators: %s: list of outlets
+#: src/Fetch/Tier.php
+#, php-format
+msgid "Only metadata (headline, date) was available from: %s."
+msgstr "Od izvora %s bili su dostupni samo metapodaci (naslov, datum)."
+
+#: src/Fetch/WebSource.php
+msgid "This address cannot be fetched (not public)."
+msgstr "Ova se adresa ne može dohvatiti (nije javna)."
+
+#: src/Fetch/WebSource.php
+msgid "The site asks for a crawl delay that is too long."
+msgstr "Web-mjesto traži predugu stanku između zahtjeva."
+
+#: src/Fetch/WebSource.php
+msgid "The file is not a sitemap."
+msgstr "Datoteka nije sitemap."
+
+#: src/Fetch/WebSource.php
+msgid "No articles found in the sitemap."
+msgstr "U sitemapu nisu pronađeni članci."
+
+#: src/Fetch/WebSource.php
+msgid "The page is built with JavaScript, which is not supported. Use a sitemap or a feed."
+msgstr "Stranica je izrađena JavaScriptom, što nije podržano. Koristite sitemap ili feed."
+
+#: src/Fetch/WebSource.php
+msgid "No article links found. Adjust the rules."
+msgstr "Nisu pronađene poveznice na članke. Prilagodite pravila."
+
+#: src/Fetch/WebSource.php
+msgid "Enter search terms."
+msgstr "Unesite pojmove za pretragu."
+
+#: src/Fetch/WebSource.php
+msgid "Search is not available: no Yep key or the daily limit is reached."
+msgstr "Pretraga nije dostupna: nema Yep ključa ili je dosegnuto dnevno ograničenje."
+
+#: src/Fetch/WebSource.php
+msgid "The search service did not answer."
+msgstr "Usluga pretrage nije odgovorila."
+
+#: src/Fetch/WebSource.php
+msgid "The search found nothing."
+msgstr "Pretraga nije ništa pronašla."
+
+#: src/Mirror/Client.php
+msgid "The address of the display instance is missing."
+msgstr "Nedostaje adresa instance za prikaz."
+
+#: src/Mirror/Client.php
+msgid "The address of the display instance must use https."
+msgstr "Adresa instance za prikaz mora koristiti https."
+
+#: src/Mirror/Client.php
+msgid "User or application password of the display instance is missing."
+msgstr "Nedostaje korisnik ili lozinka aplikacije instance za prikaz."
+
+#: src/Mirror/Client.php
+msgid "The image file cannot be read."
+msgstr "Datoteka slike ne može se pročitati."
+
+#: src/Mirror/Client.php
+msgid "The display instance did not return a media id."
+msgstr "Instanca za prikaz nije vratila ID medija."
+
+#. translators: 1: HTTP status, 2: message of the display instance
+#: src/Mirror/Client.php
+#, php-format
+msgid "HTTP %1$d %2$s"
+msgstr "HTTP %1$d %2$s"
+
+#: src/Mirror/Display.php
+msgid "Display instance (push)"
+msgstr "Instanca za prikaz (push)"
+
+#: src/Mirror/Display.php
+msgid "Address of the display instance (https)"
+msgstr "Adresa instance za prikaz (https)"
+
+#: src/Mirror/Display.php
+msgid "User on the display instance (an own user with the least rights that can publish posts)"
+msgstr "Korisnik na instanci za prikaz (zaseban korisnik s najmanjim pravima koji može objavljivati objave)"
+
+#: src/Mirror/Display.php
+msgid "Application password of that user"
+msgstr "Lozinka aplikacije tog korisnika"
+
+#: src/Mirror/Display.php
+msgid "Without the plugin on the display instance"
+msgstr "Bez dodatka na instanci za prikaz"
+
+#: src/Mirror/Display.php
+msgid "Send the style of the report blocks with each post"
+msgstr "Šalji stil blokova izvješća sa svakom objavom"
+
+#: src/Mirror/Display.php
+msgid "Send the posts without style"
+msgstr "Šalji objave bez stila"
+
+#: src/Mirror/Display.php
+msgid "Display instance (a WordPress site you run)"
+msgstr "Instanca za prikaz (WordPress web-mjesto koje vi vodite)"
+
+#: src/Mirror/Display.php
+msgid "Shows the posts of this site on a second WordPress site."
+msgstr "Prikazuje objave ovog web-mjesta na drugom WordPress web-mjestu."
+
+#: src/Mirror/Display.php
+msgid "The posts (title, text, excerpt, categories, tags, status), their featured images and, if the plugin runs there too, the check data, sent to the address you enter with the application password you enter. Nothing is sent without a connection."
+msgstr "Objave (naslov, tekst, sažetak, kategorije, oznake, status), njihove istaknute slike i, ako dodatak radi i tamo, podaci provjere šalju se na adresu koju unesete, s lozinkom aplikacije koju unesete. Bez veze ništa se ne šalje."
+
+#: src/Mirror/Display.php
+msgid "Address and application password are missing."
+msgstr "Nedostaju adresa i lozinka aplikacije."
+
+#: src/Mirror/Display.php
+msgid "The REST API was not found at this address."
+msgstr "REST API nije pronađen na ovoj adresi."
+
+#: src/Mirror/Display.php
+msgid "This user cannot publish posts on the display instance."
+msgstr "Ovaj korisnik ne može objavljivati objave na instanci za prikaz."
+
+#: src/Mirror/Display.php
+msgid "Application password rejected (401)."
+msgstr "Lozinka aplikacije odbijena (401)."
+
+#: src/Mirror/Display.php
+msgid "plugin not installed there (optional)"
+msgstr "dodatak tamo nije instaliran (neobavezno)"
+
+#. translators: 1: version on the display instance, 2: version here
+#: src/Mirror/Display.php
+#, php-format
+msgid "plugin there %1$s differs from %2$s here: please update"
+msgstr "dodatak tamo %1$s razlikuje se od %2$s ovdje: molimo ažurirajte"
+
+#. translators: %s: version
+#: src/Mirror/Display.php
+#, php-format
+msgid "plugin there %s"
+msgstr "dodatak tamo %s"
+
+#: src/Mirror/Sync.php
+msgid "The display instance did not return a post id."
+msgstr "Instanca za prikaz nije vratila ID objave."
+
+#: src/Mirror/Sync.php
+msgid "The display instance did not return a term id."
+msgstr "Instanca za prikaz nije vratila ID pojma."
+
+#: src/Publish/Categories.php
+#: src/Publish/Categories.php
+msgid "Other"
+msgstr "Ostalo"
+
+#: src/Publish/Categories.php
+msgid "Politics"
+msgstr "Politika"
+
+#: src/Publish/Categories.php
+msgid "Business"
+msgstr "Gospodarstvo"
+
+#: src/Publish/Categories.php
+msgid "Local & crime"
+msgstr "Lokalno i kriminal"
+
+#: src/Publish/Categories.php
+msgid "World"
+msgstr "Svijet"
+
+#: src/Publish/Categories.php
+msgid "Science"
+msgstr "Znanost"
+
+#: src/Publish/Categories.php
+msgid "Culture"
+msgstr "Kultura"
+
+#: src/Publish/Categories.php
+msgid "Sports"
+msgstr "Sport"
+
+#: src/Publish/Categories.php
+msgid "Regional"
+msgstr "Regionalno"
+
+#: src/Publish/Categories.php
+msgid "Ratings"
+msgstr "Ocjene"
+
+#: src/Publish/Categories.php
+msgid "Countries"
+msgstr "Zemlje"
+
+#: src/Publish/Categories.php
+msgid "News"
+msgstr "Vijesti"
+
+#: src/Publish/Image/Fal.php
+msgid "Image size"
+msgstr "Veličina slike"
+
+#: src/Publish/Images.php
+msgid "AI illustration first, otherwise the image of a source"
+msgstr "prvo ilustracija umjetne inteligencije, inače slika izvora"
+
+#: src/Publish/Images.php
+msgid "image of a source, otherwise an AI illustration"
+msgstr "slika izvora, inače ilustracija umjetne inteligencije"
+
+#: src/Publish/Images.php
+msgid "image of a source only"
+msgstr "samo slika izvora"
+
+#: src/Publish/Images.php
+msgid "no featured images"
+msgstr "bez istaknutih slika"
+
+#: src/Publish/Images.php
+msgid "AI-generated illustration:"
+msgstr "Ilustracija generirana umjetnom inteligencijom:"
+
+#: src/Publish/Images.php
+msgid "AI-generated illustration, not a photo."
+msgstr "Ilustracija generirana umjetnom inteligencijom, nije fotografija."
+
+#. translators: %s: outlet
+#: src/Publish/Images.php
+#, php-format
+msgid "Image: %s (source image, copyright with the owner)"
+msgstr "Slika: %s (slika izvora, autorska prava kod vlasnika)"
+
+#: src/Publish/Images.php
+msgid "AI illustration"
+msgstr "Ilustracija umjetne inteligencije"
+
+#. translators: %s: outlet
+#: src/Publish/Images.php
+#, php-format
+msgid "Image: %s"
+msgstr "Slika: %s"
+
+#: src/Publish/Images.php
+msgid "The AI mark could not be added to the image."
+msgstr "Oznaka umjetne inteligencije nije se mogla dodati slici."
+
+#: src/Publish/Images.php
+msgid "The image service returned no usable image."
+msgstr "Usluga za slike nije vratila upotrebljivu sliku."
+
+#: src/Publish/Publisher.php
+msgid "publish only after the AI check"
+msgstr "objavi tek nakon provjere umjetnom inteligencijom"
+
+#: src/Publish/Publisher.php
+msgid "publish at once, the check is added later"
+msgstr "objavi odmah, provjera se dodaje poslije"
+
+#: src/Publish/Publisher.php
+msgid "create as draft, editors publish"
+msgstr "izradi kao skicu, urednici objavljuju"
+
+#: src/Publish/Publisher.php
+msgid "as before, with a notice when only teasers were available"
+msgstr "kao dosad, s napomenom kad su bili dostupni samo ulomci"
+
+#: src/Publish/Publisher.php
+msgid "only when at least one outlet gave its full text"
+msgstr "samo kad je najmanje jedna medijska kuća dala cijeli tekst"
+
+#: src/Publish/Publisher.php
+msgid "only when at least two outlets report and one of them gave its full text"
+msgstr "samo kad izvještavaju najmanje dvije medijske kuće i jedna od njih je dala cijeli tekst"
+
+#. translators: 1: Verletzte/Tote, 2: values per medium
+#: src/Publish/Publisher.php
+#, php-format
+msgid "The outlets give different numbers (%1$s): %2$s."
+msgstr "Medijske kuće navode različite brojeve (%1$s): %2$s."
+
+#. translators: 1: quote, 2: quote
+#: src/Publish/Publisher.php
+#, php-format
+msgid "Different account: \"%1$s\" versus \"%2$s\""
+msgstr "Drugačiji prikaz: „%1$s” naspram „%2$s”"
+
+#: src/Publish/Renderer.php
+msgid "Continued from:"
+msgstr "Nastavak od:"
+
+#: src/Publish/Renderer.php
+msgid "The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation."
+msgstr "Izvori ovog događaja bili su dostupni samo kao ulomci ili metapodaci, pa je provjera ograničena, a te medijske kuće ne računaju se kao neovisna potvrda."
+
+#: src/Publish/Renderer.php
+msgid "Check held: the evidence could not be found verbatim in the sources."
+msgstr "Provjera zadržana: dokazi nisu doslovno pronađeni u izvorima."
+
+#: src/Publish/Renderer.php
+msgid "Preliminary headline, check in progress."
+msgstr "Preliminarni naslov, provjera u tijeku."
+
+#: src/Publish/Renderer.php
+msgid "Check in progress."
+msgstr "Provjera u tijeku."
+
+#. translators: %s: rating
+#: src/Publish/Renderer.php
+#, php-format
+msgid "Rating: %s"
+msgstr "Ocjena: %s"
+
+#. translators: %d: number of independent texts
+#: src/Publish/Renderer.php
+#, php-format
+msgid "%d independent texts"
+msgstr "%d neovisnih tekstova"
+
+#: src/Publish/Renderer.php
+msgid "all sources belong to one owner"
+msgstr "svi izvori pripadaju jednom vlasniku"
+
+#: src/Publish/Renderer.php
+msgid "only teasers or metadata, no full text"
+msgstr "samo ulomci ili metapodaci, bez cijelog teksta"
+
+#: src/Publish/Renderer.php
+msgid "Check in progress"
+msgstr "Provjera u tijeku"
+
+#: src/Publish/Renderer.php
+msgid "Overall rating"
+msgstr "Ukupna ocjena"
+
+#: src/Publish/Renderer.php
+msgid "Claims"
+msgstr "Tvrdnje"
+
+#: src/Publish/Renderer.php
+msgid "Outlets / independent texts"
+msgstr "Medijske kuće / neovisni tekstovi"
+
+#. translators: 1: news agency, 2: list of outlets
+#: src/Publish/Renderer.php
+#, php-format
+msgid "Same report (%1$s): %2$s"
+msgstr "Isto izvješće (%1$s): %2$s"
+
+#. translators: %s: list of outlets
+#: src/Publish/Renderer.php
+#, php-format
+msgid "Same report or shared template: %s"
+msgstr "Isto izvješće ili zajednički predložak: %s"
+
+#: src/Publish/Renderer.php
+msgid "Common origin"
+msgstr "Zajedničko podrijetlo"
+
+#: src/Publish/Renderer.php
+msgid "Secured sources · countries"
+msgstr "Osigurani izvori · zemlje"
+
+#: src/Publish/Renderer.php
+msgid "Reported differently"
+msgstr "Drukčije izvješćeno"
+
+#: src/Publish/Renderer.php
+msgid "Basis of the check:"
+msgstr "Osnova provjere:"
+
+#: src/Publish/Renderer.php
+msgid "These outlets could only be compared on that basis; no paywall was bypassed."
+msgstr "Ove su se medijske kuće mogle usporediti samo na toj osnovi; nijedan paywall nije zaobiđen."
+
+#: src/Publish/Renderer.php
+msgid "does not mention it"
+msgstr "ne spominje to"
+
+#: src/Publish/Renderer.php
+#: src/Publish/Renderer.php
+msgid "Evidence matrix"
+msgstr "Matrica dokaza"
+
+#: src/Publish/Renderer.php
+msgid "Which source supports or contradicts which claim."
+msgstr "Koji izvor potvrđuje ili opovrgava koju tvrdnju."
+
+#: src/Publish/Renderer.php
+msgid "Claim"
+msgstr "Tvrdnja"
+
+#. translators: %d: number of further sources
+#: src/Publish/Renderer.php
+#, php-format
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] "+%d više"
+msgstr[1] "+%d više"
+msgstr[2] "+%d više"
+
+#. translators: 1: claim number, 2: number of quotes
+#: src/Publish/Renderer.php
+#, php-format
+msgid "Evidence for claim %1$d (%2$d)"
+msgstr "Dokazi za tvrdnju %1$d (%2$d)"
+
+#: src/Publish/Renderer.php
+msgid "Coverage"
+msgstr "Pokrivenost"
+
+#: src/Publish/Renderer.php
+msgid "Sources are described by verifiable attributes, not by political leaning."
+msgstr "Izvori se opisuju provjerljivim atributima, a ne političkom orijentacijom."
+
+#: src/Publish/Renderer.php
+msgid "Who reports"
+msgstr "Tko izvještava"
+
+#: src/Publish/Renderer.php
+msgid "Outlet"
+msgstr "Medij"
+
+#: src/Publish/Renderer.php
+msgid "Owner"
+msgstr "Vlasnik"
+
+#: src/Publish/Renderer.php
+msgid "First report"
+msgstr "Prvo izvješće"
+
+#. translators: %d: number of further articles
+#: src/Publish/Renderer.php
+#, php-format
+msgid "+%d article"
+msgid_plural "+%d articles"
+msgstr[0] "+%d članak"
+msgstr[1] "+%d članka"
+msgstr[2] "+%d članaka"
+
+#. translators: 1: outlets, 2: owner
+#: src/Publish/Renderer.php
+#, php-format
+msgid "%1$s belong to the same owner (%2$s)."
+msgstr "%1$s pripadaju istom vlasniku (%2$s)."
+
+#: src/Publish/Repair.php
+msgid "Fix headings in posts"
+msgstr "Popravi međunaslove u objavama"
+
+#: src/Publish/Repair.php
+msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
+msgstr "Retke poput „## Međunaslov” koji se prikazuju kao obični tekst pretvara u prave međunaslove."
+
+#: src/Publish/Repair.php
+msgid "Merge duplicate sections"
+msgstr "Spoji dvostruke rubrike"
+
+#: src/Publish/Repair.php
+msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
+msgstr "Spaja kategorije istog značenja (na primjer Sports i Sport) i premješta njihove objave u onu koja ostaje."
+
+#: src/Publish/Repair.php
+msgid "Repair existing posts"
+msgstr "Popravi postojeće objave"
+
+#: src/Publish/Repair.php
+msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
+msgstr "Ništa se ovdje ne pokreće samo od sebe. Prvo pregled, zatim primjena. Objave koje ste sami uredili preskaču se."
+
+#. translators: %d: number of posts
+#: src/Publish/Repair.php
+#, php-format
+msgid "%d post corrected."
+msgid_plural "%d posts corrected."
+msgstr[0] "Ispravljena je %d objava."
+msgstr[1] "Ispravljene su %d objave."
+msgstr[2] "Ispravljeno je %d objava."
+
+#. translators: %d: number of posts
+#: src/Publish/Repair.php
+#, php-format
+msgid "%d post would change."
+msgid_plural "%d posts would change."
+msgstr[0] "%d objava bi se promijenila."
+msgstr[1] "%d objave bi se promijenile."
+msgstr[2] "%d objava bi se promijenilo."
+
+#: src/Publish/Repair.php
+msgid "Apply"
+msgstr "Primijeni"
+
+#: src/Publish/Rights.php
+msgid "See events"
+msgstr "Prikaži događaje"
+
+#: src/Publish/Rights.php
+msgid "Check events"
+msgstr "Provjeri događaje"
+
+#: src/Publish/Rights.php
+msgid "Publish posts"
+msgstr "Objavi objave"
+
+#: src/Run/Triggers.php
+msgid "Run finished."
+msgstr "Pokretanje je završeno."
+
+#: src/Run/Triggers.php
+msgid "Another run is still active."
+msgstr "Drugo pokretanje još traje."
+
+#: src/Sources/Folders.php
+msgid "Edit folder"
+msgstr "Uredi mapu"
+
+#: src/Sources/Folders.php
+msgid "Add new folder"
+msgstr "Dodaj novu mapu"
+
+#: src/Sources/Folders.php
+msgid "Search folders"
+msgstr "Pretraži mape"
+
+#: src/Sources/Folders.php
+msgid "No folders found."
+msgstr "Nema pronađenih mapa."
+
+#: src/Sources/SourcePostType.php
+msgid "Source"
+msgstr "Izvor"
+
+#: src/Sources/SourcePostType.php
+msgid "New source"
+msgstr "Novi izvor"
+
+#: src/Sources/SourcePostType.php
+msgid "Edit source"
+msgstr "Uredi izvor"
+
+#: src/Sources/SourcePostType.php
+msgid "Search sources"
+msgstr "Pretraži izvore"
+
+#: src/Sources/SourcePostType.php
+msgid "No sources found."
+msgstr "Nema pronađenih izvora."
+
+#: src/Sources/SourcePostType.php
+msgid "normal"
+msgstr "uobičajen"
+
+#: src/Sources/SourcePostType.php
+msgid "secured (official or primary source)"
+msgstr "osiguran (službeni ili primarni izvor)"
+
+#: src/Sources/SourcePostType.php
+msgid "commercial"
+msgstr "komercijalni"
+
+#: src/Sources/SourcePostType.php
+msgid "public service (licence fee)"
+msgstr "javni servis (pristojba)"
+
+#: src/Sources/SourcePostType.php
+msgid "state-run"
+msgstr "državni"
+
+#: src/Sources/SourcePostType.php
+msgid "non-profit/foundation"
+msgstr "neprofitni/zaklada"
+
+#: src/Sources/SourcePostType.php
+msgid "members/subscriptions/donations"
+msgstr "članovi/pretplate/donacije"
+
+#: src/Sources/SourcePostType.php
+msgid "party or association"
+msgstr "stranka ili udruga"
+
+#: src/Sources/SourcePostType.php
+msgid "news agency"
+msgstr "novinska agencija"
+
+#: src/Sources/SourcePostType.php
+msgid "broadcaster"
+msgstr "radiotelevizija"
+
+#: src/Sources/SourcePostType.php
+msgid "daily/weekly newspaper"
+msgstr "dnevne/tjedne novine"
+
+#: src/Sources/SourcePostType.php
+msgid "tabloid"
+msgstr "tabloid"
+
+#: src/Sources/SourcePostType.php
+msgid "regional outlet"
+msgstr "regionalni medij"
+
+#: src/Sources/SourcePostType.php
+msgid "online-only outlet"
+msgstr "isključivo online medij"
+
+#: src/Sources/SourcePostType.php
+msgid "trade publication"
+msgstr "stručna publikacija"
+
+#: src/Sources/SourcePostType.php
+msgid "authority/institution"
+msgstr "tijelo/ustanova"
+
+#: src/Sources/SourcePostType.php
+msgid "blog/newsletter"
+msgstr "blog/newsletter"
+
+#: src/Sources/SourcePostType.php
+msgid "member of a press council"
+msgstr "član novinarskog vijeća"
+
+#: src/Sources/SourcePostType.php
+msgid "no press council"
+msgstr "bez novinarskog vijeća"
+
+#: src/Update/GitHubUpdater.php
+msgid "Check for updates"
+msgstr "Provjeri ažuriranja"
+
+#: src/Update/GitHubUpdater.php
+msgid "You are not allowed to update plugins."
+msgstr "Nemate dopuštenje za ažuriranje dodataka."
+
+#. translators: %s: version number.
+#: src/Update/GitHubUpdater.php
+#, php-format
+msgid "Factchecker: version %s is available. You can update it in the plugin list."
+msgstr "Factchecker: dostupna je verzija %s. Možete je ažurirati na popisu dodataka."
+
+#. translators: %s: version number.
+#: src/Update/GitHubUpdater.php
+#, php-format
+msgid "Factchecker is up to date (version %s)."
+msgstr "Factchecker je ažuran (verzija %s)."
+
+#: src/Update/GitHubUpdater.php
+msgid "Please wait a moment before checking again."
+msgstr "Pričekajte trenutak prije ponovne provjere."
+
+#: src/Update/GitHubUpdater.php
+msgid "GitHub rate limit reached, please try again later."
+msgstr "Dosegnuto je ograničenje GitHuba, pokušajte kasnije."
+
+#: src/Update/GitHubUpdater.php
+msgid "No matching release found."
+msgstr "Nije pronađeno odgovarajuće izdanje."
+
+#: src/Update/GitHubUpdater.php
+msgid "GitHub cannot be reached."
+msgstr "GitHub nije dostupan."
