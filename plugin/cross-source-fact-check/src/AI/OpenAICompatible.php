@@ -67,6 +67,9 @@ class OpenAICompatible extends Base {
 		$self = new static( $c );
 		return $self->run_status(
 			function () use ( $self ): array {
+				if ( 'openai' === static::id() && 'empty' === self::key_kind( $self->setting( 'api_key' ) ) ) {
+					throw new AiException( esc_html__( 'No key entered.', 'cross-source-fact-check' ) );
+				}
 				$model = $self->setting( 'model' );
 				$data  = Http::ok( 'GET', $self->base() . '/models' . ( static::id() === 'openai' && '' !== $model ? '/' . rawurlencode( $model ) : '' ), $self->headers(), null, 8 );
 				$found = null;
@@ -177,8 +180,104 @@ class OpenAICompatible extends Base {
 		return Http::json_from_text( (string) ( $message['content'] ?? '' ) );
 	}
 
+	/**
+	 * Kind of key from its prefix, checked locally. The prefix is neither stored nor shown.
+	 *
+	 * Only for OpenAI itself: project (sk-proj-), service account (sk-svcacct-) and admin (sk-admin…)
+	 * keys are named in OpenAI's key documentation; a plain sk- key is an older one. Other servers
+	 * (OpenAI-compatible) have no such scheme, so a key there is just "other".
+	 *
+	 * @param string $key API key.
+	 * @return string empty|project|service_account|admin|legacy|other.
+	 */
+	public static function key_kind( string $key ): string {
+		$key = trim( $key );
+		if ( '' === $key ) {
+			return 'empty';
+		}
+		if ( str_starts_with( $key, 'sk-proj-' ) ) {
+			return 'project';
+		}
+		if ( str_starts_with( $key, 'sk-svcacct-' ) ) {
+			return 'service_account';
+		}
+		if ( str_starts_with( $key, 'sk-admin' ) ) {
+			return 'admin';
+		}
+		return str_starts_with( $key, 'sk-' ) ? 'legacy' : 'other';
+	}
+
+	/**
+	 * Reads what the key can do. Only GET /models, no tokens used; nothing is created.
+	 *
+	 * An admin-looking key is not held back: OpenAI documents the prefix only as an example and
+	 * does not say what such a key may call, so the answer of the API decides and the result carries a hint.
+	 *
+	 * @return array<string,mixed> Result, also stored by the caller (see ConnectionsPage::openai_rights_lines()).
+	 */
+	public function inspect(): array {
+		$own    = 'openai' !== static::id();
+		$kind   = $own ? ( '' === trim( $this->setting( 'api_key' ) ) ? 'none' : 'other' ) : self::key_kind( $this->setting( 'api_key' ) );
+		$result = array(
+			'provider'    => static::id(),
+			'checked'     => time(),
+			'kind'        => $kind,
+			'valid'       => null,
+			'http'        => null,
+			'models'      => null,
+			'model'       => $this->setting( 'model' ),
+			'model_found' => null,
+			'shutdown'    => '',
+			'rate'        => array(),
+		);
+		if ( 'empty' === $kind ) {
+			return $result; // Nothing is sent without a key for OpenAI itself.
+		}
+		try {
+			list( $status, $data, $received ) = Http::request_full( 'GET', $this->base() . '/models', $this->headers(), null, 15 );
+		} catch ( AiException $e ) {
+			$result['error'] = Base::friendly( \Factchecker\Connections\Secrets::mask( $e->getMessage(), $this->connection ) );
+			return $result;
+		}
+		$result['http']  = $status;
+		$result['valid'] = $status >= 200 && $status < 300;
+		$result['rate']  = self::rate_limits( $received );
+		if ( $result['valid'] ) {
+			$list                  = is_array( $data ) ? (array) ( $data['data'] ?? array() ) : array();
+			$result['models']      = count( $list );
+			$result['model_found'] = '' === $result['model'] ? null : false;
+			foreach ( $list as $model ) {
+				if ( is_array( $model ) && '' !== $result['model'] && ( $model['id'] ?? '' ) === $result['model'] ) {
+					$result['model_found'] = true;
+					$shutdown              = $model['shutdown_date'] ?? '';
+					$result['shutdown']    = is_numeric( $shutdown ) && (int) $shutdown > 0 ? gmdate( 'Y-m-d', (int) $shutdown ) : ( is_string( $shutdown ) ? $shutdown : '' );
+				}
+			}
+		}
+		return $result;
+	}
+
+	/**
+	 * The x-ratelimit-* headers of a response.
+	 *
+	 * @param array<string,string> $headers Headers, names in lower case.
+	 * @return array<string,string>
+	 */
+	public static function rate_limits( array $headers ): array {
+		$out = array();
+		foreach ( $headers as $name => $value ) {
+			if ( str_starts_with( $name, 'x-ratelimit-' ) ) {
+				$out[ $name ] = $value;
+			}
+		}
+		return $out;
+	}
+
 	/** {@inheritDoc} */
 	public function test(): string {
+		if ( 'openai' === static::id() && 'empty' === self::key_kind( $this->setting( 'api_key' ) ) ) {
+			throw new AiException( esc_html__( 'No key entered.', 'cross-source-fact-check' ) );
+		}
 		$data = Http::ok( 'GET', $this->base() . '/models', $this->headers(), null, 15 );
 		/* translators: %d: number of models */
 		return sprintf( __( 'Connected, %d models available.', 'cross-source-fact-check' ), count( (array) ( $data['data'] ?? array() ) ) );
