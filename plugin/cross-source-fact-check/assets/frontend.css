@@ -402,6 +402,129 @@
 	}
 }
 
+/*
+ * Display styles. The HTML is the same for all of them; the class fc-style-*
+ * on .fc-report and .fc-events (set when the page is shown, see Display\Style)
+ * only changes the look. "mixed" is the default and needs no extra rules:
+ * the check protocol with elements of the card layout.
+ */
+
+/* A: quiet and typographic. Text first, hardly any frames or fills. */
+.fc-style-a .fc-overview {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em 2em;
+	border: 0;
+}
+.fc-style-a .fc-overview > div {
+	padding: 0;
+	border: 0;
+}
+.fc-style-a .fc-badge {
+	padding: 0;
+	background: none;
+	font-size: 1em;
+}
+.fc-style-a .fc-conflicts {
+	padding: 0 0 0 1em;
+	border-radius: 0;
+	border-inline-start: 3px solid var(--fc-contradictory);
+	background: none;
+}
+.fc-style-a .fc-evidence {
+	padding: 0;
+	border-radius: 0;
+	border-bottom: 1px solid var(--fc-line);
+	background: none;
+}
+.fc-style-a table,
+.fc-style-a th,
+.fc-style-a td {
+	border-color: transparent;
+}
+.fc-style-a thead th {
+	border-bottom: 1px solid var(--fc-line);
+}
+.fc-style-a .fc-bar {
+	height: 0.4em;
+}
+.fc-style-a .fc-secured {
+	padding: 0;
+	background: none;
+}
+.fc-style-a .fc-lead {
+	font-weight: 400;
+	font-size: 1.2em;
+}
+
+/* B: cards with strong coverage bars. */
+.fc-style-b .fc-overview {
+	gap: 0.75em;
+	border: 0;
+}
+.fc-style-b .fc-overview > div {
+	border: 1px solid var(--fc-line);
+	border-radius: var(--fc-radius);
+	background: var(--fc-soft);
+}
+.fc-style-b .fc-evidence {
+	padding: 0.2em 1em;
+	border: 1px solid var(--fc-line);
+	background: none;
+}
+.fc-style-b .fc-conflicts {
+	border: 1px solid currentColor;
+}
+.fc-style-b .fc-bar {
+	height: 1.5em;
+	gap: 3px;
+}
+.fc-style-b .fc-bars {
+	padding: 1em;
+	border: 1px solid var(--fc-line);
+	border-radius: var(--fc-radius);
+}
+.fc-style-b table {
+	border: 1px solid var(--fc-line);
+	border-radius: var(--fc-radius);
+}
+.fc-style-b .fc-events-title a {
+	display: block;
+}
+
+/* C: check protocol. Ruled matrix, flat evidence, slim bars. */
+.fc-style-c .fc-overview {
+	border-top: 2px solid var(--fc-line-strong);
+	border-inline-start: 0;
+}
+.fc-style-c .fc-overview > div {
+	border-inline-end: 0;
+	border-inline-start: 1px solid var(--fc-line);
+}
+.fc-style-c .fc-overview > div:first-child {
+	border-inline-start: 0;
+}
+.fc-style-c table {
+	border: 1px solid var(--fc-line-strong);
+}
+.fc-style-c th,
+.fc-style-c td {
+	border: 1px solid var(--fc-line);
+}
+.fc-style-c tbody tr:nth-child(even) {
+	background: var(--fc-soft);
+}
+.fc-style-c .fc-evidence {
+	padding: 0 0 0 1em;
+	border-radius: 0;
+	border-inline-start: 3px solid var(--fc-line-strong);
+	background: none;
+}
+.fc-style-c .fc-bar {
+	height: 0.6em;
+	border-radius: 0;
+}
+
 /* Lead of a post: the long headline of the check, once, in place of a second summary paragraph. */
 .fc-lead {
 	font-size: 1.125em;

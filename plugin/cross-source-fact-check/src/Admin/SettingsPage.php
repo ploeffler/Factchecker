@@ -17,6 +17,7 @@ use Factchecker\Check\Independence;
 use Factchecker\Check\Length;
 use Factchecker\Display\Frontend;
 use Factchecker\Grouping\Grouper;
+use Factchecker\Display\Style;
 use Factchecker\Publish\Categories;
 use Factchecker\Publish\Images;
 use Factchecker\Publish\ClaimReview;
@@ -118,6 +119,15 @@ final class SettingsPage {
 				'type'              => 'string',
 				'default'           => 'after_check',
 				'sanitize_callback' => static fn( $value ): string => isset( Publisher::modes()[ $value ] ) ? (string) $value : 'after_check',
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Style::OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => Style::DEFAULT,
+				'sanitize_callback' => static fn( $value ): string => Style::sanitize( $value ),
 			)
 		);
 		register_setting(
@@ -356,6 +366,7 @@ final class SettingsPage {
 			return;
 		}
 		wp_enqueue_media();
+		wp_enqueue_style( Frontend::STYLE, plugins_url( 'assets/frontend.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
 		wp_enqueue_style( 'factchecker-admin', plugins_url( 'assets/admin.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
 		wp_enqueue_script( 'factchecker-admin-settings', plugins_url( 'assets/admin-settings.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
 		wp_localize_script(
@@ -545,6 +556,12 @@ final class SettingsPage {
 		echo '</select>';
 		self::row_end( __( 'Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Hungarian, Polish, Slovak, Croatian and Czech); the AI text follows any language.', 'cross-source-fact-check' ) );
 		self::radio_row( __( 'Length of posts', 'cross-source-fact-check' ), Length::OPTION, Length::labels(), Length::level(), __( 'The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …', 'cross-source-fact-check' ) );
+		self::radio_row( __( 'Display style', 'cross-source-fact-check' ), Style::OPTION, Style::choices(), Style::current(), __( 'Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style="a" can use their own style.', 'cross-source-fact-check' ) );
+		self::row_start( __( 'Preview of the display styles', 'cross-source-fact-check' ) );
+		foreach ( Style::choices() as $key => $label ) {
+			echo '<details class="fc-style-details"><summary>' . esc_html( $label ) . '</summary>' . Style::preview( (string) $key ) . '</details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Style::preview().
+		}
+		self::row_end();
 		self::row_start( __( 'Author of posts', 'cross-source-fact-check' ), 'fc_author' );
 		wp_dropdown_users(
 			array(

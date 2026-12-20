@@ -44,6 +44,7 @@ final class EventsWidget extends \WP_Widget {
 			array(
 				'count'   => (int) ( $instance['count'] ?? 5 ),
 				'filters' => ! empty( $instance['filters'] ),
+				'style'   => (string) ( $instance['style'] ?? '' ),
 			)
 		);
 		echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
@@ -80,6 +81,18 @@ final class EventsWidget extends \WP_Widget {
 			checked( $filters, true, false ),
 			esc_html__( 'Let visitors filter by section, rating and country', 'cross-source-fact-check' )
 		);
+		$style = (string) ( $instance['style'] ?? '' );
+		printf(
+			'<p><label for="%1$s">%2$s</label> <select id="%1$s" name="%3$s"><option value="">%4$s</option>',
+			esc_attr( $this->get_field_id( 'style' ) ),
+			esc_html__( 'Display style', 'cross-source-fact-check' ),
+			esc_attr( $this->get_field_name( 'style' ) ),
+			esc_html__( 'As in the settings', 'cross-source-fact-check' )
+		);
+		foreach ( Style::choices() as $key => $label ) {
+			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $key ), selected( $style, $key, false ), esc_html( strtoupper( 'mixed' === $key ? __( 'default', 'cross-source-fact-check' ) : $key ) ) );
+		}
+		echo '</select></p>';
 		return '';
 	}
 
@@ -95,6 +108,7 @@ final class EventsWidget extends \WP_Widget {
 			'title'   => sanitize_text_field( (string) ( $new_instance['title'] ?? '' ) ),
 			'count'   => max( 1, min( 50, (int) ( $new_instance['count'] ?? 5 ) ) ),
 			'filters' => ! empty( $new_instance['filters'] ),
+			'style'   => '' === (string) ( $new_instance['style'] ?? '' ) ? '' : Style::sanitize( $new_instance['style'] ),
 		);
 	}
 }

@@ -58,6 +58,10 @@ final class EventList {
 						'type'    => 'boolean',
 						'default' => true,
 					),
+					'style'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 				),
 			)
 		);
@@ -71,7 +75,7 @@ final class EventList {
 	}
 
 	/**
-	 * Shortcode [factchecker_events count="10" filters="1" ressort="" rating="" country=""].
+	 * Shortcode [factchecker_events count="10" filters="1" ressort="" rating="" country="" style=""]; style is mixed, a, b or c, empty for the setting.
 	 *
 	 * @param array<string,string>|string $atts Attributes.
 	 */
@@ -83,6 +87,7 @@ final class EventList {
 				'ressort' => '',
 				'rating'  => '',
 				'country' => '',
+				'style'   => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::SHORTCODE
@@ -94,6 +99,7 @@ final class EventList {
 				'ressort' => (string) $atts['ressort'],
 				'rating'  => (string) $atts['rating'],
 				'country' => (string) $atts['country'],
+				'style'   => (string) $atts['style'],
 			)
 		);
 	}
@@ -108,6 +114,7 @@ final class EventList {
 			array(
 				'count'   => (int) ( $attributes['count'] ?? 10 ),
 				'filters' => ! empty( $attributes['filters'] ),
+				'style'   => (string) ( $attributes['style'] ?? '' ),
 			)
 		);
 	}
@@ -189,13 +196,13 @@ final class EventList {
 	/**
 	 * The list.
 	 *
-	 * @param array<string,mixed> $args count, filters, ressort, rating, country.
+	 * @param array<string,mixed> $args count, filters, ressort, rating, country, style.
 	 */
 	public static function render( array $args ): string {
 		Frontend::enqueue();
 		$filters = self::filters( $args );
 		$posts   = get_posts( self::query_args( (int) ( $args['count'] ?? 10 ), $filters ) );
-		$html    = '<div class="fc-events">';
+		$html    = '<div class="fc-events ' . esc_attr( Style::css_class( (string) ( $args['style'] ?? '' ) ) ) . '">';
 		if ( ! empty( $args['filters'] ) ) {
 			$html .= self::form( $filters, $args );
 		}

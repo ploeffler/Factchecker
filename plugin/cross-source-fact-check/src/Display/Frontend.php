@@ -77,6 +77,7 @@ final class Frontend {
 	public static function on_content( $content ) {
 		if ( is_string( $content ) && str_contains( $content, 'fc-report' ) ) {
 			self::enqueue();
+			$content = Style::apply( $content );
 		}
 		return $content;
 	}
