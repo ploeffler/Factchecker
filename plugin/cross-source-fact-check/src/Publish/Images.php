@@ -16,6 +16,7 @@ use Factchecker\Connections\Gate;
 use Factchecker\Connections\Repository;
 use Factchecker\Data\Store;
 use Factchecker\Fetch\Url;
+use Factchecker\Publish\Image\Badge;
 use Factchecker\Publish\Image\Fal;
 use Factchecker\Publish\Image\OpenAIImage;
 use Factchecker\Sources\SourcePostType;
@@ -147,7 +148,7 @@ final class Images {
 	 */
 	public static function caption( string $kind, string $publisher ): string {
 		if ( 'ai' === $kind ) {
-			return __( 'AI-generated illustration, not a photo of the event.', 'cross-source-fact-check' );
+			return __( 'AI-generated illustration, not a photo.', 'cross-source-fact-check' );
 		}
 		if ( 'source' === $kind ) {
 			/* translators: %s: outlet */
@@ -157,17 +158,42 @@ final class Images {
 	}
 
 	/**
-	 * Prompt for the AI image: a generic, realistic scene, no real people,
-	 * no recreation of the event, no text.
+	 * Prompt for the AI image: only the neutral scene the language model described
+	 * (never the headline, so names cannot pull the picture towards a person), the
+	 * place as a typical but unspecific setting, and positive instructions.
 	 *
-	 * @param string $headline Headline.
-	 * @param string $ressort  Section.
+	 * @param string $scene Neutral scene description (English).
+	 * @param string $place Place of the event, may be empty.
 	 */
-	public static function ai_prompt( string $headline, string $ressort ): string {
-		return 'Photorealistic editorial stock photo, natural light, documentary style, of a generic scene that fits this news topic: "' . wp_strip_all_tags( $headline ) . '"'
-			. ( '' !== $ressort ? ' (section: ' . $ressort . ')' : '' )
-			. '. Strict rules: no identifiable real people, no celebrities or politicians, no faces in close-up, do not recreate a specific real event or disaster, '
-			. 'no text, no logos, no flags, no weapons or injured people. Show a neutral symbolic setting such as a street, building, landscape or objects.';
+	public static function ai_prompt( string $scene, string $place = '' ): string {
+		$scene = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $scene ) ) );
+		$place = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $place ) ) );
+		return 'Photorealistic editorial photo, natural light, documentary style. Subject: ' . $scene . '. '
+			. ( '' !== $place ? 'Setting: typical surroundings of ' . $place . ', as an ordinary unspecific place without recognisable landmarks. ' : '' )
+			. 'Show only objects, buildings, vehicles or landscape in an empty scene, without any person, face or crowd, without text, logos or flags.';
+	}
+
+	/**
+	 * Words that make a topic unsuitable for an AI illustration, on top of the
+	 * judgement of the language model: persons, scandals, violence, victims, minors.
+	 */
+	public const TOPIC_BLOCK = '/(*UCP)\b(skandal\w*|affäre|missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|kinder|kind|minderjährig\w*|jugendliche[rn]?|schüler\w*|prozess|angeklagt\w*|festgenommen|verhaftet|killed|dead|victims?|abuse|scandal|murder\w*|shooting|attack|child\w*|minors?|arrested|trial)\b/iu';
+
+	/**
+	 * Whether the topic may get an AI illustration at all.
+	 *
+	 * @param string $title Headline.
+	 * @param string $scene Scene the model described.
+	 * @param bool   $ok    The model\'s own verdict (image_ok).
+	 */
+	public static function topic_suitable( string $title, string $scene, bool $ok ): bool {
+		if ( ! $ok || '' === trim( $scene ) ) {
+			return false;
+		}
+		if ( preg_match( self::TOPIC_BLOCK, $title ) || preg_match( '/(*UCP)\b(man|men|woman|women|person|people|crowd|child|children|boy|girl|face|faces|portrait|soldier|police officer|president|minister)\b/iu', $scene ) ) {
+			return false;
+		}
+		return true;
 	}
 
 	/**
@@ -197,18 +223,24 @@ final class Images {
 			return;
 		}
 		$current = (int) get_post_thumbnail_id( $post_id );
-		if ( $current ) {
-			// Set by hand or already ours: leave it.
+		if ( $current && (int) get_option( self::DEFAULT_OPTION, 0 ) !== $current ) {
+			// Set by hand or already ours: leave it. Only the neutral default image makes room.
 			return;
 		}
-		$tried = (int) get_post_meta( $post_id, '_fc_image_tried', true );
-		if ( $tried && time() - $tried < self::RETRY_AFTER ) {
-			return;
-		}
-		update_post_meta( $post_id, '_fc_image_tried', time() );
 		$event = Store::event( $event_id );
 		if ( ! $event ) {
 			return;
+		}
+		$details = Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ] ?? array();
+		$tried   = (int) get_post_meta( $post_id, '_fc_image_tried', true );
+		// A first try before the check (breaking news) does not count once the check brought the scene description.
+		$fresh = isset( $details['image_scene'] ) && ! get_post_meta( $post_id, '_fc_image_after_check', true );
+		if ( $tried && time() - $tried < self::RETRY_AFTER && ! $fresh ) {
+			return;
+		}
+		update_post_meta( $post_id, '_fc_image_tried', time() );
+		if ( isset( $details['image_scene'] ) ) {
+			update_post_meta( $post_id, '_fc_image_after_check', 1 );
 		}
 		$articles = Store::event_articles( $event_id );
 		foreach ( $articles as $i => $row ) {
@@ -216,21 +248,26 @@ final class Images {
 		}
 		$source  = self::pick( $articles );
 		$default = (int) get_option( self::DEFAULT_OPTION, 0 );
-		$plan    = self::plan( self::mode(), null !== $source, self::ai_ready(), $default > 0 && 'attachment' === get_post_type( $default ) );
 		$title   = (string) get_the_title( $post_id );
-		$id      = 0;
+		$scene   = (string) ( $details['image_scene'] ?? '' );
+		$ai_able = self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ) );
+		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 && 'attachment' === get_post_type( $default ) );
+		if ( $current && 'default' === $plan ) {
+			return; // Already shows the default image.
+		}
+		$id = 0;
 		if ( 'source' === $plan && $source ) {
 			$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
 			if ( $id ) {
 				self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
-			} elseif ( self::ai_ready() && in_array( self::mode(), array( 'source_ai', 'ai_first' ), true ) ) {
+			} elseif ( $ai_able && in_array( self::mode(), array( 'source_ai', 'ai_first' ), true ) ) {
 				$plan = 'ai';
 			} else {
 				$plan = $default ? 'default' : 'none';
 			}
 		}
 		if ( 'ai' === $plan ) {
-			$made = self::generate( $title, (string) ( Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ]['ressort'] ?? '' ) );
+			$made = self::generate( $scene, (string) ( $details['place'] ?? '' ) );
 			$id   = $made ? self::sideload( $made['file'], $post_id, 'ki-illustration.png', $title ) : 0;
 			if ( $id ) {
 				self::mark( $id, 'ai', $title, (string) $event->rating, '', '', $made['provider'], $made['model'] );
@@ -292,13 +329,13 @@ final class Images {
 	/**
 	 * Makes an AI image: the main image connection first, then the fallbacks in their order.
 	 *
-	 * @param string $headline Headline.
-	 * @param string $ressort  Section.
+	 * @param string $scene Neutral scene description.
+	 * @param string $place Place of the event.
 	 * @return array{file:string,provider:string,model:string}|null Temporary file and who made it, null when none worked.
 	 */
-	private static function generate( string $headline, string $ressort ): ?array {
+	private static function generate( string $scene, string $place ): ?array {
 		self::log_error( '' );
-		$prompt = self::ai_prompt( $headline, $ressort );
+		$prompt = self::ai_prompt( $scene, $place );
 		$errors = array();
 		foreach ( self::usable() as $c ) {
 			$class = Repository::drivers()[ $c->driver ] ?? null;
@@ -312,6 +349,11 @@ final class Images {
 			} catch ( \Throwable $e ) {
 				$errors[] = $c->label . ': ' . \Factchecker\Connections\Secrets::mask( $e->getMessage(), $c );
 				continue;
+			}
+			if ( '' !== $file && ! Badge::apply( $file, Badge::label( \Factchecker\Lang\Target::code() ) ) ) {
+				wp_delete_file( $file );
+				$errors[] = $c->label . ': ' . __( 'The AI mark could not be added to the image.', 'cross-source-fact-check' );
+				continue; // Never an AI image without its mark.
 			}
 			if ( '' !== $file ) {
 				return array(

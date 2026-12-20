@@ -1,5 +1,6 @@
 <?php
 use Factchecker\Fetch\FullText;
+use Factchecker\Publish\Image\Badge;
 use Factchecker\Publish\Images;
 use PHPUnit\Framework\TestCase;
 
@@ -50,11 +51,71 @@ final class ImagesTest extends TestCase {
 		$this->assertSame( '', Images::caption( 'default', '' ) );
 	}
 
-	public function test_ai_prompt_forbids_real_people_and_events(): void {
-		$prompt = Images::ai_prompt( 'Sturm trifft <b>Wien</b>', 'Wetter' );
+	public function test_ai_prompt_uses_only_the_scene_and_a_generic_place(): void {
+		$prompt = Images::ai_prompt( 'Empty railway platform at dusk, rain on the tracks', 'Potsdam' );
 		$this->assertStringContainsString( 'Photorealistic', $prompt );
-		$this->assertStringContainsString( 'no identifiable real people', $prompt );
-		$this->assertStringNotContainsString( '<b>', $prompt );
+		$this->assertStringContainsString( 'Empty railway platform at dusk', $prompt );
+		$this->assertStringContainsString( 'typical surroundings of Potsdam', $prompt );
+		$this->assertStringContainsString( 'without recognisable landmarks', $prompt );
+		$this->assertStringContainsString( 'without any person', $prompt );
+		$this->assertStringNotContainsString( 'Melania', Images::ai_prompt( 'Quiet street', '' ) );
+		$this->assertStringNotContainsString( 'Setting:', Images::ai_prompt( 'Quiet street', '' ) );
+		$this->assertStringNotContainsString( '<b>', Images::ai_prompt( 'A <b>bridge</b>', '' ) );
+	}
+
+	public function test_sensitive_topics_get_no_ai_image(): void {
+		$this->assertTrue( Images::topic_suitable( 'Bahn rechnet mit Reparaturen an der Strecke', 'Railway tracks in an autumn landscape', true ) );
+		$this->assertFalse( Images::topic_suitable( 'Bahn rechnet mit Reparaturen', 'Railway tracks', false ), 'the model says no' );
+		$this->assertFalse( Images::topic_suitable( 'Bahn rechnet mit Reparaturen', '', true ), 'no scene' );
+		$this->assertFalse( Images::topic_suitable( 'Zwei Tote nach ICE-Unfall', 'Railway tracks', true ), 'victims' );
+		$this->assertFalse( Images::topic_suitable( 'Prozess gegen Ex-Minister beginnt', 'Courthouse facade', true ), 'trial' );
+		$this->assertFalse( Images::topic_suitable( 'Neue Fahrpläne', 'A woman waiting at a platform', true ), 'persons in the scene' );
+	}
+
+	public function test_ai_mark_is_drawn_into_the_image(): void {
+		if ( ! Badge::available() ) {
+			$this->markTestSkipped( 'GD is not installed.' );
+		}
+		$file = tempnam( sys_get_temp_dir(), 'fcb' );
+		$img  = imagecreatetruecolor( 1024, 640 );
+		imagefill( $img, 0, 0, imagecolorallocate( $img, 240, 240, 240 ) );
+		imagepng( $img, $file );
+		imagedestroy( $img );
+		$this->assertTrue( Badge::apply( $file, 'KI' ) );
+		$out  = imagecreatefrompng( $file );
+		$size = Badge::size( 1024 );
+		$this->assertGreaterThanOrEqual( 150, $size );
+		$this->assertLessThanOrEqual( 0.2 * 1024, $size );
+		$dark = imagecolorsforindex( $out, imagecolorat( $out, 20, 20 ) );
+		$this->assertLessThan( 120, $dark['red'], 'dark field in the top left corner' );
+		$far = imagecolorsforindex( $out, imagecolorat( $out, 900, 600 ) );
+		$this->assertSame( 240, $far['red'], 'the rest stays untouched' );
+		$white = 0;
+		for ( $x = (int) ( $size * 0.55 ); $x < $size; $x++ ) {
+			for ( $y = 10; $y < (int) ( $size * 0.45 ); $y++ ) {
+				$c      = imagecolorsforindex( $out, imagecolorat( $out, $x, $y ) );
+				$white += $c['red'] > 230 && $c['green'] > 230 ? 1 : 0;
+			}
+		}
+		$this->assertGreaterThan( 40, $white, 'the letters are readable (white strokes)' );
+		imagedestroy( $out );
+		unlink( $file );
+	}
+
+	public function test_mark_text_follows_the_language(): void {
+		$this->assertSame( 'KI', Badge::label( 'de' ) );
+		$this->assertSame( 'KI', Badge::label( 'de_AT' ) );
+		$this->assertSame( 'AI', Badge::label( 'en' ) );
+		$this->assertSame( 'AI', Badge::label( 'fr' ) );
+	}
+
+	public function test_check_asks_for_scene_and_place(): void {
+		$schema = \Factchecker\Check\Checker::schema();
+		foreach ( array( 'place', 'image_scene', 'image_ok' ) as $field ) {
+			$this->assertArrayHasKey( $field, $schema['properties'] );
+			$this->assertContains( $field, $schema['required'] );
+		}
+		$this->assertStringContainsString( 'no people, no names', \Factchecker\Check\Checker::system() );
 	}
 
 	public function test_open_graph_image_is_read_and_made_absolute(): void {

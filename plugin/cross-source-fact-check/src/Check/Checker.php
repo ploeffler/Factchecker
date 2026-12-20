@@ -70,6 +70,14 @@ final class Checker {
 		. 'Leave it empty if none fits. Never use an advertising marker, a person\'s name or a whole sentence.';
 
 	/**
+	 * Added to the instructions: place and the neutral picture description for the title image.
+	 */
+	public const IMAGE_INSTRUCTION = ' Also give "place" (where it happens, as the reports name it: city, region or country; empty if unknown), '
+		. '"image_scene" (a neutral description in English of a generic photographic scene for an illustration: objects, buildings or landscape only, '
+		. 'no people, no names, no brands, no text, no flags, nothing that reproduces the event itself) and "image_ok" (false when the topic is about named persons, '
+		. 'a scandal, violence, victims, minors, crimes against persons or anything an illustration could make misleading or tasteless; true otherwise).';
+
+	/**
 	 * Instructions including the language of the answer.
 	 *
 	 * @param string $language English name of the target language, e.g. "German"; empty for the language of the reports.
@@ -78,7 +86,7 @@ final class Checker {
 		$target = '' !== $language
 			? ' Write the headline (title), summary, claims and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
 			: ' Write the headline (title), summary, claims and full text in the language of the reports.';
-		return self::SYSTEM . $target;
+		return self::SYSTEM . self::IMAGE_INSTRUCTION . $target;
 	}
 
 	/**
@@ -93,7 +101,10 @@ final class Checker {
 		if ( $body ) {
 			$extra['body'] = array( 'type' => 'string' );
 		}
-		$required = array( 'title', 'summary', 'claims' );
+		$extra['place']       = array( 'type' => 'string' );
+		$extra['image_scene'] = array( 'type' => 'string' );
+		$extra['image_ok']    = array( 'type' => 'boolean' );
+		$required             = array( 'title', 'summary', 'claims', 'place', 'image_scene', 'image_ok' );
 		if ( $body ) {
 			$required[] = 'body';
 		}
@@ -252,14 +263,17 @@ final class Checker {
 		}
 		$subsection = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['subsection'] ?? '' ) ) ) ), 0, 40 );
 		return array(
-			'subsection' => $subsection,
-			'title'      => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
-			'summary'    => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
-			'body'       => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
-			'claims'     => array_slice( $claims, 0, 8 ),
-			'failed'     => $failed,
-			'ressort'    => in_array( $ressort, $ressorts, true ) ? $ressort : '',
-			'tags'       => array_slice( array_values( $tags ), 0, 8 ),
+			'place'       => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['place'] ?? '' ) ) ) ), 0, 120 ),
+			'image_scene' => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 ),
+			'image_ok'    => ! empty( $answer['image_ok'] ),
+			'subsection'  => $subsection,
+			'title'       => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
+			'summary'     => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
+			'body'        => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
+			'claims'      => array_slice( $claims, 0, 8 ),
+			'failed'      => $failed,
+			'ressort'     => in_array( $ressort, $ressorts, true ) ? $ressort : '',
+			'tags'        => array_slice( array_values( $tags ), 0, 8 ),
 		);
 	}
 
@@ -369,16 +383,19 @@ final class Checker {
 			);
 		}
 		$base = ( $tools ? array( 'tools' => self::tools_report( $tools, $sources ) ) : array() ) + array(
-			'title'      => $result['title'],
-			'summary'    => $result['summary'],
-			'body'       => $result['body'],
-			'conflicts'  => $conflicts,
-			'clusters'   => $clusters,
-			'rounds'     => $rounds,
-			'failed'     => $result['failed'],
-			'ressort'    => $result['ressort'],
-			'subsection' => $result['subsection'],
-			'tags'       => $result['tags'],
+			'title'       => $result['title'],
+			'summary'     => $result['summary'],
+			'body'        => $result['body'],
+			'conflicts'   => $conflicts,
+			'clusters'    => $clusters,
+			'rounds'      => $rounds,
+			'failed'      => $result['failed'],
+			'ressort'     => $result['ressort'],
+			'place'       => $result['place'],
+			'image_scene' => $result['image_scene'],
+			'image_ok'    => $result['image_ok'],
+			'subsection'  => $result['subsection'],
+			'tags'        => $result['tags'],
 		);
 		if ( $result['failed'] || ! $result['claims'] ) {
 			return $base + array(

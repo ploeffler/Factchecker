@@ -10,3 +10,8 @@ if ( ! function_exists( 'wp_parse_url' ) ) {
 		return parse_url( $url, $component );
 	}
 }
+if ( ! function_exists( 'wp_delete_file' ) ) {
+	function wp_delete_file( $file ) {
+		@unlink( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- test stand-in.
+	}
+}
