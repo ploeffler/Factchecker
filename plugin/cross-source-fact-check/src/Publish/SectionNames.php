@@ -68,10 +68,10 @@ final class SectionNames {
 		if ( '' === $ka ) {
 			return false;
 		}
-		if ( $ka === Sections::key( $b ) ) {
+		if ( Sections::key( $b ) === $ka ) {
 			return true;
 		}
 		$group = self::group( $a );
-		return '' !== $group && $group === self::group( $b );
+		return '' !== $group && self::group( $b ) === $group;
 	}
 }
