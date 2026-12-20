@@ -10,13 +10,14 @@
 
 namespace Factchecker\Publish;
 
-use Factchecker\AI\AiException;
-use Factchecker\AI\Http;
-use Factchecker\AI\OpenAI;
-use Factchecker\AI\Settings;
 use Factchecker\Check\Rating;
+use Factchecker\Connections\Connection;
+use Factchecker\Connections\Gate;
+use Factchecker\Connections\Repository;
 use Factchecker\Data\Store;
 use Factchecker\Fetch\Url;
+use Factchecker\Publish\Image\Fal;
+use Factchecker\Publish\Image\OpenAIImage;
 use Factchecker\Sources\SourcePostType;
 
 defined( 'ABSPATH' ) || exit;
@@ -27,9 +28,8 @@ defined( 'ABSPATH' ) || exit;
 final class Images {
 
 	public const MODE_OPTION    = 'factchecker_image_mode';
-	public const AI_DAY_OPTION  = 'factchecker_image_ai_per_day';
+	public const AI_DAY_OPTION  = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
 	public const DEFAULT_OPTION = 'factchecker_image_default';
-	public const AI_COUNT       = 'factchecker_image_ai_count';
 	public const ERROR_OPTION   = 'factchecker_image_last_error';
 	public const META           = '_fc_image';
 	private const MAX_BYTES     = 5000000;
@@ -61,6 +61,8 @@ final class Images {
 	 * Hooks display and cleanup.
 	 */
 	public static function register(): void {
+		Fal::register();
+		OpenAIImage::register();
 		add_filter( 'post_thumbnail_html', array( self::class, 'credit' ), 10, 5 );
 		add_action( 'before_delete_post', array( self::class, 'cleanup' ) );
 	}
@@ -168,19 +170,19 @@ final class Images {
 	}
 
 	/**
-	 * Free AI images today.
+	 * Image connections that may run now (active, key, limit left), main provider first.
+	 *
+	 * @return Connection[]
 	 */
-	public static function ai_left(): int {
-		$limit = max( 0, (int) get_option( self::AI_DAY_OPTION, 5 ) );
-		$count = (array) get_option( self::AI_COUNT, array() );
-		return max( 0, $limit - (int) ( $count[ gmdate( 'Y-m-d' ) ] ?? 0 ) );
+	public static function usable(): array {
+		return array_values( array_filter( Repository::for_purpose( 'image' ), static fn( Connection $c ): bool => null === Gate::check( $c, 0.0 ) ) );
 	}
 
 	/**
-	 * Whether AI images can be made now: OpenAI key and daily limit left.
+	 * Whether AI images can be made now: an image connection with key and a limit with room left.
 	 */
 	public static function ai_ready(): bool {
-		return '' !== Settings::get( OpenAI::class, 'api_key' ) && self::ai_left() > 0;
+		return (bool) self::usable();
 	}
 
 	/**
@@ -227,9 +229,10 @@ final class Images {
 			}
 		}
 		if ( 'ai' === $plan ) {
-			$id = self::sideload( self::generate( $title, (string) ( Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ]['ressort'] ?? '' ) ), $post_id, 'ki-illustration.png', $title );
+			$made = self::generate( $title, (string) ( Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ]['ressort'] ?? '' ) );
+			$id   = $made ? self::sideload( $made['file'], $post_id, 'ki-illustration.png', $title ) : 0;
 			if ( $id ) {
-				self::mark( $id, 'ai', $title, (string) $event->rating, '', '' );
+				self::mark( $id, 'ai', $title, (string) $event->rating, '', '', $made['provider'], $made['model'] );
 			} else {
 				$plan = $default ? 'default' : 'none';
 			}
@@ -286,47 +289,58 @@ final class Images {
 	}
 
 	/**
-	 * Makes an AI image with OpenAI and stores it in a temporary file.
+	 * Makes an AI image: the main image connection first, then the fallbacks in their order.
 	 *
 	 * @param string $headline Headline.
 	 * @param string $ressort  Section.
+	 * @return array{file:string,provider:string,model:string}|null Temporary file and who made it, null when none worked.
+	 */
+	private static function generate( string $headline, string $ressort ): ?array {
+		self::log_error( '' );
+		$prompt = self::ai_prompt( $headline, $ressort );
+		$errors = array();
+		foreach ( self::usable() as $c ) {
+			$class = Repository::drivers()[ $c->driver ] ?? null;
+			if ( ! in_array( $class, array( Fal::class, OpenAIImage::class ), true ) ) {
+				continue;
+			}
+			try {
+				$estimate = Fal::class === $class ? Fal::estimate( $c ) : OpenAIImage::PRICE;
+				$result   = Gate::call( $c, static fn( Connection $x ): array => $class::generate( $x, $prompt ), $estimate );
+				$file     = self::result_file( $result );
+			} catch ( \Throwable $e ) {
+				$errors[] = $c->label . ': ' . \Factchecker\Connections\Secrets::mask( $e->getMessage(), $c );
+				continue;
+			}
+			if ( '' !== $file ) {
+				return array(
+					'file'     => $file,
+					'provider' => $c->driver,
+					'model'    => (string) ( $result['model'] ?? '' ),
+				);
+			}
+			$errors[] = $c->label . ': ' . __( 'The image service returned no usable image.', 'cross-source-fact-check' );
+		}
+		if ( $errors ) {
+			self::log_error( implode( ' | ', $errors ) );
+		}
+		return null;
+	}
+
+	/**
+	 * Turns a driver result (image address or base64 data) into a checked temporary file.
+	 *
+	 * @param array<string,string> $result url or b64.
 	 * @return string Temporary file or "".
 	 */
-	private static function generate( string $headline, string $ressort ): string {
-		if ( ! self::ai_ready() ) {
-			return '';
+	private static function result_file( array $result ): string {
+		if ( ! empty( $result['url'] ) ) {
+			return self::download( (string) $result['url'] );
 		}
-		self::log_error( '' );
-		$key   = Settings::get( OpenAI::class, 'api_key' );
-		$model = (string) apply_filters( 'factchecker_image_model', 'gpt-image-1' );
-		try {
-			$data = Http::ok(
-				'POST',
-				'https://api.openai.com/v1/images/generations',
-				array( 'Authorization' => 'Bearer ' . $key ),
-				array(
-					'model'   => $model,
-					'prompt'  => self::ai_prompt( $headline, $ressort ),
-					'size'    => '1536x1024',
-					'quality' => 'low',
-					'n'       => 1,
-				),
-				180
-			);
-		} catch ( AiException $e ) {
-			self::log_error( $e->getMessage() );
-			return '';
-		}
-		$b64 = is_array( $data ) ? (string) ( $data['data'][0]['b64_json'] ?? '' ) : '';
-		$raw = base64_decode( $b64, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- image data from the API.
+		$raw = base64_decode( (string) ( $result['b64'] ?? '' ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- image data from the API.
 		if ( false === $raw || '' === $raw || strlen( $raw ) > 15000000 ) {
-			self::log_error( __( 'The image service returned no usable image.', 'cross-source-fact-check' ) );
 			return '';
 		}
-		$count = (array) get_option( self::AI_COUNT, array() );
-		$today = gmdate( 'Y-m-d' );
-		$count = array( $today => 1 + (int) ( $count[ $today ] ?? 0 ) );
-		update_option( self::AI_COUNT, $count, false );
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		$tmp = wp_tempnam( 'fc-ai.png' );
 		if ( ! $tmp || false === file_put_contents( $tmp, $raw ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary file.
@@ -377,11 +391,17 @@ final class Images {
 	 * @param string $rating    Rating key.
 	 * @param string $publisher Publisher.
 	 * @param string $page      Page the image comes from.
+	 * @param string $provider  Image connection driver (AI images).
+	 * @param string $model     Model (AI images).
 	 */
-	private static function mark( int $id, string $kind, string $title, string $rating, string $publisher, string $page ): void {
+	private static function mark( int $id, string $kind, string $title, string $rating, string $publisher, string $page, string $provider = '', string $model = '' ): void {
 		update_post_meta( $id, self::META, $kind );
 		update_post_meta( $id, '_fc_image_publisher', $publisher );
 		update_post_meta( $id, '_fc_image_page', esc_url_raw( $page ) );
+		if ( '' !== $provider ) {
+			update_post_meta( $id, '_fc_image_provider', $provider );
+			update_post_meta( $id, '_fc_image_model', $model );
+		}
 		update_post_meta( $id, '_wp_attachment_image_alt', self::alt( $title, $rating, $kind ) );
 		wp_update_post(
 			array(

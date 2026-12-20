@@ -57,7 +57,6 @@ final class SettingsPage {
 			'factchecker_group_window_hours' => array( 48, 6, 336, __( 'Grouping window in hours', 'cross-source-fact-check' ) ),
 			'factchecker_pair_max'           => array( 40, 0, 200, __( 'At most this many AI borderline cases per run', 'cross-source-fact-check' ) ),
 			'factchecker_retention_days'     => array( 14, 1, 365, __( 'Delete reports without a post after this many days', 'cross-source-fact-check' ) ),
-			Images::AI_DAY_OPTION            => array( 5, 0, 100, __( 'At most this many AI images per day as featured image (0 = none)', 'cross-source-fact-check' ) ),
 			Images::DEFAULT_OPTION           => array( 0, 0, 999999999, __( 'Default featured image (media ID, 0 = none)', 'cross-source-fact-check' ) ),
 			Sections::PER_DAY_OPTION         => array( 5, 0, 50, __( 'At most this many new sub-sections per day', 'cross-source-fact-check' ) ),
 			Publisher::THRESHOLD_OPTION      => array( 2, 1, 10, __( 'Post from this many outlets (officially confirmed events always)', 'cross-source-fact-check' ) ),
@@ -275,7 +274,6 @@ final class SettingsPage {
 			'factchecker_check_min_publishers' => array( __( 'Events with fewer outlets wait for more reports before the AI checks them.', 'cross-source-fact-check' ), __( 'outlets', 'cross-source-fact-check' ), false ),
 			'factchecker_check_per_run'        => array( __( 'Protects your AI budget and keeps a run short.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
 			'factchecker_check_daily_limit'    => array( __( 'Hard limit per 24 hours, whatever the other settings say.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
-			Images::AI_DAY_OPTION              => array( __( '0 = no AI images. Every image uses credit of your OpenAI account.', 'cross-source-fact-check' ), __( 'images', 'cross-source-fact-check' ), true ),
 			Images::DEFAULT_OPTION             => array( __( 'Used when neither the sources nor the AI supply an image.', 'cross-source-fact-check' ), '', true ),
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
 			Sections::PER_DAY_OPTION           => array( __( 'When the limit is reached, further posts go into the section only. 0 creates no new sub-sections.', 'cross-source-fact-check' ), __( 'per day', 'cross-source-fact-check' ), true ),
@@ -307,7 +305,6 @@ final class SettingsPage {
 			'factchecker_check_min_publishers' => 'check',
 			'factchecker_check_per_run'        => 'check',
 			'factchecker_check_daily_limit'    => 'check',
-			Images::AI_DAY_OPTION              => 'images',
 			Images::DEFAULT_OPTION             => 'images',
 			Sections::PER_DAY_OPTION           => 'sections',
 			Sections::BACKFILL_OPTION          => 'sections',
@@ -657,17 +654,17 @@ final class SettingsPage {
 	 */
 	private static function tab_images(): void {
 		self::part_start( false );
-		$state = Images::ai_ready()
-			? sprintf( /* translators: %d: number */ __( 'AI images: ready, %d left today.', 'cross-source-fact-check' ), Images::ai_left() )
-			: ( '' === \Factchecker\AI\Settings::get( \Factchecker\AI\OpenAI::class, 'api_key' ) ? __( 'AI images: not possible, no OpenAI key in the AI settings.', 'cross-source-fact-check' ) : __( 'AI images: daily limit reached or set to 0.', 'cross-source-fact-check' ) );
-		$error = (array) get_option( Images::ERROR_OPTION, array() );
+		$usable = Images::usable();
+		$state  = $usable
+			? sprintf( /* translators: %s: connection name */ __( 'AI images: ready, main provider %s.', 'cross-source-fact-check' ), $usable[0]->label )
+			: __( 'AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections.', 'cross-source-fact-check' );
+		$error  = (array) get_option( Images::ERROR_OPTION, array() );
 		if ( ! empty( $error['message'] ) ) {
 			$state .= ' ' . sprintf( /* translators: 1: time, 2: message */ __( 'Last error (%1$s): %2$s', 'cross-source-fact-check' ), wp_date( 'j.n. H:i', (int) $error['at'] ), $error['message'] );
 		}
-		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( 'Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an OpenAI key (AI settings), are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
+		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( 'Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
 		self::part_end( false );
 		self::part_start( true );
-		self::number_row( Images::AI_DAY_OPTION, self::numbers()[ Images::AI_DAY_OPTION ], self::numbers()[ Images::AI_DAY_OPTION ][3] );
 		$id = (int) get_option( Images::DEFAULT_OPTION, 0 );
 		self::row_start( __( 'Default featured image', 'cross-source-fact-check' ), 'fc_default_image' );
 		echo '<div class="fc-media"><span class="fc-media-preview">' . ( $id ? wp_get_attachment_image( $id, array( 96, 96 ) ) : '' ) . '</span> <input type="hidden" id="fc_default_image" name="' . esc_attr( Images::DEFAULT_OPTION ) . '" value="' . (int) $id . '" data-default="0"> <button type="button" class="button fc-media-pick">' . esc_html__( 'Choose image', 'cross-source-fact-check' ) . '</button> <button type="button" class="button-link fc-media-clear">' . esc_html__( 'Remove', 'cross-source-fact-check' ) . '</button></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- image tag from WordPress.
