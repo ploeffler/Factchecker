@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,7 +21,7 @@ Cross-Source Fact Check (short: Factchecker) reads any number of RSS feeds and w
 * **Posts:** every event with enough outlets becomes a normal WordPress post laid out as a check report: result overview, evidence matrix (which source supports or contradicts which claim), verbatim quotes to expand, coverage bars by type and country and a table of the sources with owner, funding, type and country. In a section below a parent category, with tags, rating and country.
 * **Event list for visitors:** block "Checked events", widget and shortcode `[factchecker_events]` with rating, backed claims and outlets; visitors filter by section, rating and country. Theme-neutral styles with CSS custom properties and dark mode.
 * **Breaking news:** detected from markers, severity, top-office changes or urgent events in your region; published at once with a banner, block and shortcode.
-* **AI providers:** Ollama (local, no data leaves your server), Anthropic, OpenAI, any OpenAI-compatible server, OpenHands.
+* **Connections:** one page for every service the plugin talks to. AI providers (Ollama local, Anthropic, OpenAI, any OpenAI-compatible server, OpenHands), image services (fal.ai, OpenAI Images) and optional fetch and search services (Yep, Tavily, Apify), each with status, daily limit and last error. Services that cost money only run once you set a limit.
 
 The rating is an automatic consistency and evidence check across the sources collected. It is not an independent determination of truth.
 
@@ -30,7 +30,7 @@ Runs are started by WP-CLI (`wp factchecker run`), a secret cron URL, page views
 == Installation ==
 
 1. Install and activate the plugin.
-2. Under *Factchecker › AI provider* choose a provider and test the connection.
+2. Under *Factchecker › Connections* add an AI provider, enter the key if it needs one, set a limit if it costs money and check the connection.
 3. Under *Factchecker › Import sources* paste feed addresses or upload an OPML file.
 4. Set up a cron job for `wp factchecker run` or the cron URL shown under *Factchecker › Settings*.
 
@@ -42,7 +42,7 @@ Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted mod
 
 = Which languages are supported? =
 
-The admin is in English with German, French and Hungarian translations. The French and Hungarian translations are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
+The admin is in English with German, French, Hungarian, Polish and Slovak translations. The French, Hungarian, Polish and Slovak translations are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
 
 = Does the plugin decide what is true? =
 
@@ -53,12 +53,16 @@ No. It checks whether the sources it collected agree with each other and whether
 This plugin connects to the following services. Nothing is sent before you configure them.
 
 * **News feeds and web pages you add as sources.** The plugin downloads the feeds and, if enabled for a source, the linked article pages to read their text. Only the address is requested; no data about your site or visitors is sent. The terms of each publisher apply.
-* **Yep** (`https://platform.yep.com`), only if you enter a Yep key and create a source of type "News search": receives the search terms of that source (and its language, country and allowed domains). At most the daily limit you set. [Terms and privacy](https://yep.com/).
-* **Tavily** (`https://api.tavily.com`), only if you enter a Tavily key: receives the address of an article page (to read its text) or of a front page (to find article links) when the plugin's own fetching fails or finds nothing. robots.txt is checked first. At most the daily limit you set. [Terms](https://www.tavily.com/terms), [Privacy](https://www.tavily.com/privacy).
+* **Yep** (`https://platform.yep.com`), only if you enter a Yep key, set a limit and create a source of type "News search": receives the search terms of that source (and its language, country and allowed domains). At most the limit you set. [Terms and privacy](https://yep.com/).
+* **Tavily** (`https://api.tavily.com`), only if you enter a Tavily key and set a limit: receives the address of an article page (to read its text) or of a front page (to find article links) when the plugin's own fetching fails or finds nothing. robots.txt is checked first. [Terms](https://www.tavily.com/terms), [Privacy](https://www.tavily.com/privacy).
+* **Apify** (`https://api.apify.com`), only if you enter an Apify token and set a limit: runs the actor "Website Content Crawler" for one article page when the plugin's own fetching fails (off by default). Receives the address of that page; every run has a cost cap you set. robots.txt is checked first. [Terms](https://docs.apify.com/legal/terms-and-conditions), [Privacy](https://docs.apify.com/legal/privacy-policy).
+* **fal.ai** (`https://queue.fal.run`, `https://api.fal.ai`), only if you enter a fal.ai key and set a limit, as one of the image connections: receives a prompt built from the headline and section (no names of readers or site data) and returns an AI illustration; the price list is read from the pricing endpoint. [Terms](https://fal.ai/terms), [Privacy](https://fal.ai/privacy).
 * **Ollama** (your own server, default `http://ollama:11434`): receives the titles and texts of the reports of an event for grouping decisions and checks. Runs on your infrastructure.
-* **Anthropic API** (`https://api.anthropic.com`), only if selected as provider: receives titles and texts of the reports of an event and the check instructions. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy](https://www.anthropic.com/legal/privacy).
+* **Anthropic API** (`https://api.anthropic.com`), only if selected as provider: receives titles and texts of the reports of an event and the check instructions. If you switch on "Tools (MCP)" for it, Anthropic also connects to the MCP server address you enter (with the bearer token you enter) and calls its allowed tools; this is off by default, results only count as hints, and the connector is not available for zero data retention. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy](https://www.anthropic.com/legal/privacy).
 * **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
-* **OpenAI image API** (`https://api.openai.com/v1/images`), only if posts get an AI image as fallback and an OpenAI key is set: receives a prompt built from the headline (no names of readers or site data). At most a few images per day, adjustable. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
+* **OpenAI image API** (`https://api.openai.com/v1/images`), only if you set up an OpenAI Images connection with a key and a limit: receives a prompt built from the headline (no names of readers or site data). [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
+* **Exchange rates:** limits can be shown in your currency. The rates are built into the plugin and entered by hand; there is no online lookup and nothing is sent.
+* **GitHub** (`https://api.github.com`), only in the GitHub and Docker builds, never in the WordPress.org package: asks for the latest release to offer updates; the link "Check for updates" in the plugin list asks right away. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [Privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 * **Images of your sources**: if a source provides an image, the plugin downloads it from the publisher's server into your media library and shows credit below it.
 * **OpenAI-compatible server** at the address you enter, only if selected: same data. The terms of that server's operator apply.
 * **OpenHands** (`https://app.all-hands.dev` or your own server), only if selected: same data, sent to a sandbox conversation in your account. [Terms](https://openhands.dev/tos), [Privacy](https://openhands.dev/privacy).
@@ -69,6 +73,15 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.7.0 =
+* New: page "Connections" replaces "AI provider". Every service (AI providers, image services, search and fetch services) is a connection with its own settings, status check (free of charge), response time, last error, balance or usage, daily limit and order (main provider, then fallbacks). AI providers are tabs; several connections of the same kind are possible. The old address redirects.
+* New: services that cost money only run once you set a limit (number of calls or an amount per day). Limits can be shown in the currency of your site or another currency with an adjustable rate; amounts are approximations. Your existing AI connection gets a one-time limit of 200 calls per day, marked "please review" (change it any time or with the filter `factchecker_adopted_call_limit`). Yep, Tavily and AI images keep their old daily limits (50, 50, 5). Your old settings are kept.
+* New: Apify as an optional fetch service for article text (Website Content Crawler, cost cap per run, bearer token, off by default). Yep and Tavily are connections now.
+* New: fal.ai (FLUX schnell by default) and OpenAI Images as image connections, with fallback to the next one.
+* New: optional tools (MCP) for Anthropic and OpenHands, off by default: server address, bearer token, allowed tools, daily limit. What a tool finds only counts as a hint; evidence still has to appear in texts the plugin has stored. Not tested live yet with all providers (needs your own keys).
+* New: link "Check for updates" in the plugin list (GitHub build).
+* New: Polish and Slovak interface (machine-translated, not reviewed by native speakers; corrections are welcome). The fixed labels in posts are translated as well.
 
 = 1.6.0 =
 * New: settings are sorted into tabs (Run, Grouping & check, Posts, Sections, Images, Filters, Breaking news) with search, units, defaults and a "reset to defaults" per part. The sources list has status views, language and country filters, search in feed addresses, sortable columns and more bulk actions.
@@ -120,6 +133,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+The page "AI provider" is now "Connections". Services that cost money only run once a limit is set: your current AI connection gets a one-time limit of 200 calls per day (marked, please review and change it if needed), Yep, Tavily and AI images keep their daily limits. Your old settings stay in the database. New optional services: Apify, fal.ai, tools (MCP); all off until you enter a key.
 
 = 1.6.0 =
 Settings are reorganized into tabs; your values are kept. New: sub-sections, rights per section, export/import, French and Hungarian, sources without a feed, cross-language grouping. Adds a column to the articles table automatically. Optional paid services (Yep, Tavily) are off until you enter a key.
