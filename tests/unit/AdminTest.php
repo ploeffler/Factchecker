@@ -53,4 +53,25 @@ final class AdminTest extends TestCase {
 		$this->assertSame( array( 'de' => 'long' ), Length::sanitize_languages( $rows ) );
 		$this->assertSame( array( 'fr' => 'short' ), Length::sanitize_languages( "fr=short\nxx" ) );
 	}
+
+	public function test_rights_tab_sits_between_sections_and_images(): void {
+		$keys = array_keys( \Factchecker\Admin\SettingsPage::tabs() );
+		$pos  = array_search( 'rights', $keys, true );
+		$this->assertNotFalse( $pos );
+		$this->assertSame( 'sections', $keys[ $pos - 1 ] );
+		$this->assertSame( 'images', $keys[ $pos + 1 ] );
+		$this->assertContains( 'sections', $keys, 'the old tab key stays valid' );
+	}
+
+	public function test_default_page_creation_returns_to_the_rights_tab(): void {
+		$this->assertStringContainsString( 'tab=rights', \Factchecker\Publish\Rights::SETTINGS_QUERY );
+	}
+
+	public function test_rights_table_is_not_collapsed(): void {
+		$src = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/src/Admin/SettingsPage.php' );
+		$this->assertStringContainsString( 'function tab_rights', $src );
+		$this->assertMatchesRegularExpression( '/function rights_table.*?function tab_images/s', $src );
+		preg_match( '/function rights_table.*?function tab_images/s', $src, $m );
+		$this->assertStringNotContainsString( '<details', $m[0] );
+	}
 }

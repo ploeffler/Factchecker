@@ -21,6 +21,11 @@ final class Rights {
 	public const OPTION = 'factchecker_section_rights';
 
 	/**
+	 * Query string of the settings tab that shows the rights and default pages.
+	 */
+	public const SETTINGS_QUERY = 'page=factchecker-settings&tab=rights';
+
+	/**
 	 * True while the plugin itself writes posts (cron, a check started by an editor).
 	 *
 	 * @var bool
@@ -257,7 +262,7 @@ final class Rights {
 				update_option( self::OPTION, $config );
 			}
 		}
-		wp_safe_redirect( admin_url( 'admin.php?page=factchecker-settings&tab=sections' ) );
+		wp_safe_redirect( admin_url( 'admin.php?' . self::SETTINGS_QUERY ) );
 		exit;
 	}
 }

@@ -283,6 +283,7 @@ final class SettingsPage {
 			'check'    => __( 'Grouping & check', 'cross-source-fact-check' ),
 			'posts'    => __( 'Posts', 'cross-source-fact-check' ),
 			'sections' => __( 'Sections', 'cross-source-fact-check' ),
+			'rights'   => __( 'Rights & pages', 'cross-source-fact-check' ),
 			'images'   => __( 'Images', 'cross-source-fact-check' ),
 			'filters'  => __( 'Filters', 'cross-source-fact-check' ),
 			'breaking' => __( 'Breaking news', 'cross-source-fact-check' ),
@@ -640,6 +641,12 @@ final class SettingsPage {
 		echo '<tr class="fc-field"><th scope="row">' . esc_html__( 'Progress', 'cross-source-fact-check' ) . '</th><td>' . esc_html( sprintf( /* translators: 1: posts done, 2: all posts */ __( '%1$d of %2$d posts assigned.', 'cross-source-fact-check' ), $progress['done'], $progress['total'] ) ) . '</td></tr>';
 		self::part_end( true );
 		echo \Factchecker\Publish\Repair::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+	}
+
+	/**
+	 * Tab "Rights & pages": rights per section and group, then default pages (more kinds of default pages can follow).
+	 */
+	private static function tab_rights(): void {
 		self::rights_table();
 	}
 
@@ -650,8 +657,8 @@ final class SettingsPage {
 		$paths  = Categories::paths( Categories::tree_with_fallback() );
 		$config = Rights::config();
 		$roles  = wp_roles()->get_names();
-		echo '<details class="fc-advanced"><summary>' . esc_html__( 'Groups, rights and default pages', 'cross-source-fact-check' ) . '</summary>';
-		echo '<p class="description">' . esc_html__( 'Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list above apply here after saving.', 'cross-source-fact-check' ) . '</p>';
+		echo '<h2>' . esc_html__( 'Groups, rights and default pages', 'cross-source-fact-check' ) . '</h2>';
+		echo '<p class="description">' . esc_html__( 'Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving.', 'cross-source-fact-check' ) . '</p>';
 		echo '<table class="widefat striped fc-rights"><thead><tr><th>' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th>';
 		foreach ( Rights::actions() as $label ) {
 			echo '<th>' . esc_html( $label ) . '</th>';
@@ -697,7 +704,7 @@ final class SettingsPage {
 			}
 			echo '</td></tr>';
 		}
-		echo '</tbody></table><p class="description">' . esc_html__( 'The default page replaces the category archive of the section where the plugin links to it.', 'cross-source-fact-check' ) . '</p></details>';
+		echo '</tbody></table><p class="description">' . esc_html__( 'The default page replaces the category archive of the section where the plugin links to it.', 'cross-source-fact-check' ) . '</p>';
 	}
 
 	/**
