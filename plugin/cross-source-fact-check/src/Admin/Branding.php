@@ -31,8 +31,8 @@ final class Branding {
 	 *
 	 * @param string $title Already translated title.
 	 */
-	public static function title( string $title ): string {
+	public static function heading( string $title ): void {
 		$logo = plugins_url( 'assets/logo-mark.svg', FACTCHECKER_FILE );
-		return '<h1 class="factchecker-title"><img src="' . esc_url( $logo ) . '" alt="" width="32" height="32" style="vertical-align:middle;margin-right:8px"> ' . esc_html( $title ) . '</h1>';
+		echo '<h1 class="factchecker-title"><img src="' . esc_url( $logo ) . '" alt="" width="32" height="32" style="vertical-align:middle;margin-right:8px"> ' . esc_html( $title ) . '</h1>';
 	}
 }

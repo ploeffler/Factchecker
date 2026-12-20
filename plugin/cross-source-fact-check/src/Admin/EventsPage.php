@@ -167,7 +167,8 @@ final class EventsPage {
 		$details  = Store::check_details( array_map( static fn( $e ): int => (int) $e->check_id, $events ) );
 		$fetch    = (array) get_option( 'factchecker_last_fetch_summary', array() );
 		$group    = (array) get_option( 'factchecker_last_group_summary', array() );
-		echo '<div class="wrap">' . Branding::title( __( 'Events', 'cross-source-fact-check' ) );
+		echo '<div class="wrap">';
+		Branding::heading( __( 'Events', 'cross-source-fact-check' ) );
 		echo '<p>';
 		if ( $fetch ) {
 			printf(
