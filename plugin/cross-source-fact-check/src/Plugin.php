@@ -29,6 +29,8 @@ final class Plugin {
 		Breaking\BreakingStage::register();
 		Breaking\Banner::register();
 		Publish\Publisher::register();
+		Publish\Backfill::register();
+		Publish\Rights::register();
 		Display\Frontend::register();
 		Display\EventList::register();
 		// The GitHub and Docker builds update themselves from GitHub releases;

@@ -135,20 +135,23 @@ final class SourcesAdmin {
 	 * @return array<int|string,mixed>
 	 */
 	public static function view_meta_query( string $view, int $now ): array {
+		// A source without the field counts as active (default of the field).
 		$active = array(
-			'key'   => 'fc_active',
-			'value' => '1',
+			'relation' => 'OR',
+			array(
+				'key'     => 'fc_active',
+				'compare' => 'NOT EXISTS',
+			),
+			array(
+				'key'   => 'fc_active',
+				'value' => '1',
+			),
 		);
 		switch ( $view ) {
 			case 'active':
 				return array( $active );
 			case 'inactive':
 				return array(
-					'relation' => 'OR',
-					array(
-						'key'     => 'fc_active',
-						'compare' => 'NOT EXISTS',
-					),
 					array(
 						'key'     => 'fc_active',
 						'value'   => array( '', '0' ),
@@ -499,6 +502,13 @@ final class SourcesAdmin {
 		echo '</td></tr><tr><th><label for="fc_press_council">' . esc_html__( 'Press council', 'cross-source-fact-check' ) . '</label></th><td>';
 		self::select( 'fc_press_council', SourcePostType::press_council_options(), (string) $m( 'fc_press_council' ) );
 		echo '</td></tr><tr><th><label for="fc_fetch_interval">' . esc_html__( 'Fetch interval (minutes)', 'cross-source-fact-check' ) . '</label></th><td><input type="number" min="1" max="1440" id="fc_fetch_interval" name="fc_fetch_interval" value="' . esc_attr( (string) ( (int) $m( 'fc_fetch_interval' ) ?: 15 ) ) . '"></td></tr>';
+		$paths = array( '' => __( '– automatic –', 'cross-source-fact-check' ) );
+		foreach ( \Factchecker\Publish\Categories::paths( \Factchecker\Publish\Categories::tree_with_fallback() ) as $path ) {
+			$paths[ $path ] = str_repeat( '– ', substr_count( $path, '>' ) ) . ( substr_count( $path, '>' ) ? trim( substr( $path, (int) strrpos( $path, '>' ) + 1 ) ) : $path );
+		}
+		echo '<tr><th><label for="fc_section">' . esc_html__( 'Fixed section', 'cross-source-fact-check' ) . '</label></th><td>';
+		self::select( 'fc_section', $paths, (string) $m( 'fc_section' ) );
+		echo '<p class="description">' . esc_html__( 'Posts from events in which this source reports go to this section. "Automatic" lets the feed categories, the address and the AI decide.', 'cross-source-fact-check' ) . '</p></td></tr>';
 		echo '<tr><th>' . esc_html__( 'Options', 'cross-source-fact-check' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'active', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Load the article text from the linked page when the feed only has teasers', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_no_image" value="1"' . checked( (bool) $m( 'fc_no_image' ), true, false ) . '> ' . esc_html__( 'Do not use images of this source as featured image', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_breaking_feed" value="1"' . checked( (bool) $m( 'fc_breaking_feed' ), true, false ) . '> ' . esc_html__( 'Breaking feed: every new report from it counts as breaking news', 'cross-source-fact-check' ) . '</label></td></tr>';
 		echo '<tr><th><label for="fc_filter_rules">' . esc_html__( 'Filter rules', 'cross-source-fact-check' ) . '</label></th><td><textarea class="large-text code" rows="3" id="fc_filter_rules" name="fc_filter_rules">' . esc_textarea( (string) $m( 'fc_filter_rules' ) ) . '</textarea>';
 		self::rules_help();
@@ -675,6 +685,8 @@ final class SourcesAdmin {
 		foreach ( $choices as $key => $options ) {
 			update_post_meta( $post_id, $key, isset( $options[ $value( $key ) ] ) ? $value( $key ) : '' );
 		}
+		$section = trim( preg_replace( '/\s*>\s*/u', ' > ', $value( 'fc_section' ) ) );
+		update_post_meta( $post_id, 'fc_section', in_array( $section, \Factchecker\Publish\Categories::paths( \Factchecker\Publish\Categories::tree_with_fallback() ), true ) ? $section : '' );
 		update_post_meta( $post_id, 'fc_fetch_interval', min( 1440, max( 1, (int) $value( 'fc_fetch_interval' ) ?: 15 ) ) );
 		update_post_meta( $post_id, 'fc_active', '1' === $value( 'fc_active' ) );
 		update_post_meta( $post_id, 'fc_fulltext', '1' === $value( 'fc_fulltext' ) );

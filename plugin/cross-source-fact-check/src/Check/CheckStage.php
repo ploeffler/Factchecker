@@ -11,6 +11,8 @@ namespace Factchecker\Check;
 use Factchecker\AI\Registry;
 use Factchecker\AI\Settings;
 use Factchecker\Data\Store;
+use Factchecker\Publish\Categories;
+use Factchecker\Publish\Sections;
 use Factchecker\Fetch\Tier;
 use Factchecker\Grouping\Text;
 use Factchecker\Sources\SourcePostType;
@@ -165,6 +167,41 @@ final class CheckStage {
 	}
 
 	/**
+	 * Section path of an event: fixed source section, feed category, URL path
+	 * and AI in this order. A new sub-section name from the feed or the URL is
+	 * translated into the post language unless a category of that name exists.
+	 *
+	 * @param array<string,array>  $tree     Configured sections with fallback.
+	 * @param array<string,mixed>  $found    Hints from the articles.
+	 * @param array<string,mixed>  $result   Checker result.
+	 * @param \Factchecker\AI\Provider $provider Language model.
+	 * @return string[]
+	 */
+	private static function section( array $tree, array $found, array $result, $provider ): array {
+		$decision = Sections::decide(
+			$tree,
+			Categories::max_depth() - 1,
+			$found + array(
+				'ai'       => array(
+					'ressort' => (string) ( $result['ressort'] ?? '' ),
+					'sub'     => (string) ( $result['subsection'] ?? '' ),
+				),
+				'fallback' => Categories::fallback(),
+			),
+			(string) get_option( Sections::BLOCKLIST_OPTION, Sections::DEFAULT_BLOCKLIST )
+		);
+		$path     = $decision['path'];
+		$name     = $decision['candidate'];
+		if ( '' !== $name ) {
+			if ( in_array( $decision['origin'], array( 'feed', 'url' ), true ) && ! Categories::child_exists( $path, $name ) && Categories::new_budget_left() > 0 ) {
+				$name = Sections::translate( $provider, $name, \Factchecker\Lang\Target::name() );
+			}
+			$path[] = $name;
+		}
+		return $path;
+	}
+
+	/**
 	 * Configured model of a provider, for the log.
 	 *
 	 * @param \Factchecker\AI\Provider $provider Provider.
@@ -206,7 +243,21 @@ final class CheckStage {
 		$sources  = self::sources( $event_id );
 		$provider = Registry::make();
 		$started  = microtime( true );
-		$result   = Checker::check( $provider, $sources, \Factchecker\Publish\Categories::ressorts(), Length::level( \Factchecker\Lang\Target::code() ), \Factchecker\Lang\Target::name() );
+		$tree     = Categories::tree_with_fallback();
+		$found    = Sections::collect( $sources );
+		$result   = Checker::check(
+			$provider,
+			$sources,
+			Categories::ressorts(),
+			Length::level( \Factchecker\Lang\Target::code() ),
+			\Factchecker\Lang\Target::name(),
+			array(
+				'tree' => Sections::tree_hint( $tree ),
+				'feed' => Sections::by_frequency( $found['feed'] ),
+				'url'  => Sections::by_frequency( $found['url'] ),
+			)
+		);
+		$section  = self::section( $tree, $found, $result, $provider );
 		$coverage = self::coverage( $sources );
 		$check    = array(
 			'provider'      => $provider::id(),
@@ -219,14 +270,15 @@ final class CheckStage {
 			'article_count' => (int) $event->article_count,
 			'details'       => (string) wp_json_encode(
 				array(
-					'summary'   => $result['summary'] ?? '',
-					'body'      => $result['body'] ?? '',
-					'conflicts' => $result['conflicts'] ?? array(),
-					'clusters'  => $result['clusters'] ?? array(),
-					'failed'    => $result['failed'] ?? array(),
-					'coverage'  => $coverage,
-					'ressort'   => $result['ressort'] ?? '',
-					'tags'      => $result['tags'] ?? array(),
+					'summary'      => $result['summary'] ?? '',
+					'body'         => $result['body'] ?? '',
+					'conflicts'    => $result['conflicts'] ?? array(),
+					'clusters'     => $result['clusters'] ?? array(),
+					'failed'       => $result['failed'] ?? array(),
+					'coverage'     => $coverage,
+					'ressort'      => $section[0] ?? '',
+					'section_path' => $section,
+					'tags'         => $result['tags'] ?? array(),
 				)
 			),
 			'error'         => (string) ( $result['error'] ?? '' ),

@@ -18,6 +18,9 @@ use Factchecker\Publish\Categories;
 use Factchecker\Publish\Images;
 use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
+use Factchecker\Publish\Rights;
+use Factchecker\Publish\Sections;
+use Factchecker\Publish\Backfill;
 use Factchecker\Lang\Target;
 use Factchecker\Run\Triggers;
 
@@ -55,6 +58,7 @@ final class SettingsPage {
 			'factchecker_retention_days'     => array( 14, 1, 365, __( 'Delete reports without a post after this many days', 'cross-source-fact-check' ) ),
 			Images::AI_DAY_OPTION            => array( 5, 0, 100, __( 'At most this many AI images per day as featured image (0 = none)', 'cross-source-fact-check' ) ),
 			Images::DEFAULT_OPTION           => array( 0, 0, 999999999, __( 'Default featured image (media ID, 0 = none)', 'cross-source-fact-check' ) ),
+			Sections::PER_DAY_OPTION         => array( 5, 0, 50, __( 'At most this many new sub-sections per day', 'cross-source-fact-check' ) ),
 			Publisher::THRESHOLD_OPTION      => array( 2, 1, 10, __( 'Post from this many outlets (officially confirmed events always)', 'cross-source-fact-check' ) ),
 		) + CheckStage::settings();
 	}
@@ -68,6 +72,7 @@ final class SettingsPage {
 		return array(
 			'factchecker_trigger_on_visit' => array( true, __( 'Page views in frontend and admin start a due run', 'cross-source-fact-check' ) ),
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
+			Sections::BACKFILL_OPTION      => array( true, __( 'Assign sub-sections to existing posts in the background', 'cross-source-fact-check' ) ),
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 		);
 	}
@@ -152,6 +157,23 @@ final class SettingsPage {
 			array(
 				'type'              => 'string',
 				'sanitize_callback' => static fn( $value ): string => Categories::tree_text( Categories::parse_tree( sanitize_textarea_field( (string) $value ) ) ),
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Sections::BLOCKLIST_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => Sections::DEFAULT_BLOCKLIST,
+				'sanitize_callback' => 'sanitize_textarea_field',
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Rights::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => static fn( $value ): array => Rights::sanitize( $value, Categories::paths( Categories::tree_with_fallback() ), array_keys( wp_roles()->get_names() ) ),
 			)
 		);
 		register_setting(
@@ -254,6 +276,8 @@ final class SettingsPage {
 			Images::AI_DAY_OPTION              => array( __( '0 = no AI images. Every image uses credit of your OpenAI account.', 'cross-source-fact-check' ), __( 'images', 'cross-source-fact-check' ), true ),
 			Images::DEFAULT_OPTION             => array( __( 'Used when neither the sources nor the AI supply an image.', 'cross-source-fact-check' ), '', true ),
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
+			Sections::PER_DAY_OPTION           => array( __( 'When the limit is reached, further posts go into the section only. 0 creates no new sub-sections.', 'cross-source-fact-check' ), __( 'per day', 'cross-source-fact-check' ), true ),
+			Sections::BACKFILL_OPTION          => array( __( 'A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched.', 'cross-source-fact-check' ), '', true ),
 			Publisher::THRESHOLD_OPTION        => array( __( 'Events with fewer outlets wait until more report; officially confirmed events are always posted.', 'cross-source-fact-check' ), __( 'outlets', 'cross-source-fact-check' ), false ),
 			'factchecker_trigger_on_visit'     => array( __( 'Without a system cron this keeps the plugin running. With an external cron you can switch it off.', 'cross-source-fact-check' ), '', false ),
 			'factchecker_pair_judge'           => array( __( 'Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart.', 'cross-source-fact-check' ), '', false ),
@@ -281,6 +305,9 @@ final class SettingsPage {
 			'factchecker_check_daily_limit'    => 'check',
 			Images::AI_DAY_OPTION              => 'images',
 			Images::DEFAULT_OPTION             => 'images',
+			Sections::PER_DAY_OPTION           => 'sections',
+			Sections::BACKFILL_OPTION          => 'sections',
+			Categories::DEPTH_OPTION           => 'sections',
 			Publisher::THRESHOLD_OPTION        => 'posts',
 			ClaimReview::OPTION                => 'posts',
 		);
@@ -553,7 +580,72 @@ final class SettingsPage {
 		self::part_end( false );
 		self::part_start( true );
 		self::number_row( Categories::DEPTH_OPTION, array( 3, 2, 5 ), __( 'Category levels', 'cross-source-fact-check' ), Categories::max_depth() );
+		self::number_row( Sections::PER_DAY_OPTION, self::numbers()[ Sections::PER_DAY_OPTION ], self::numbers()[ Sections::PER_DAY_OPTION ][3] );
+		self::row_start( __( 'Never use as section', 'cross-source-fact-check' ), 'fc_section_blocklist' );
+		echo '<textarea id="fc_section_blocklist" name="' . esc_attr( Sections::BLOCKLIST_OPTION ) . '" rows="6" cols="30" data-default="' . esc_attr( Sections::DEFAULT_BLOCKLIST ) . '">' . esc_textarea( (string) get_option( Sections::BLOCKLIST_OPTION, Sections::DEFAULT_BLOCKLIST ) ) . '</textarea>';
+		self::row_end( __( 'One name per line, "*" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section.', 'cross-source-fact-check' ) );
+		self::switch_row( Sections::BACKFILL_OPTION, true, self::switches()[ Sections::BACKFILL_OPTION ][1] );
+		$progress = Backfill::progress();
+		echo '<tr class="fc-field"><th scope="row">' . esc_html__( 'Progress', 'cross-source-fact-check' ) . '</th><td>' . esc_html( sprintf( /* translators: 1: posts done, 2: all posts */ __( '%1$d of %2$d posts assigned.', 'cross-source-fact-check' ), $progress['done'], $progress['total'] ) ) . '</td></tr>';
 		self::part_end( true );
+		self::rights_table();
+	}
+
+	/**
+	 * Rights per section and group, and the default page of each section.
+	 */
+	private static function rights_table(): void {
+		$paths  = Categories::paths( Categories::tree_with_fallback() );
+		$config = Rights::config();
+		$roles  = wp_roles()->get_names();
+		echo '<details class="fc-advanced"><summary>' . esc_html__( 'Groups, rights and default pages', 'cross-source-fact-check' ) . '</summary>';
+		echo '<p class="description">' . esc_html__( 'Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list above apply here after saving.', 'cross-source-fact-check' ) . '</p>';
+		echo '<table class="widefat striped fc-rights"><thead><tr><th>' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th>';
+		foreach ( Rights::actions() as $label ) {
+			echo '<th>' . esc_html( $label ) . '</th>';
+		}
+		echo '<th>' . esc_html__( 'Default page', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $paths as $i => $path ) {
+			$entry = (array) ( $config[ $path ] ?? array() );
+			$name  = Rights::OPTION . '[' . $i . ']';
+			$depth = substr_count( $path, '>' );
+			$last  = trim( (string) preg_replace( '/^.*>/u', '', $path ) );
+			echo '<tr class="fc-field"><td><input type="hidden" name="' . esc_attr( $name ) . '[path]" value="' . esc_attr( $path ) . '">' . esc_html( str_repeat( '– ', $depth ) . $last ) . '</td>';
+			foreach ( array_keys( Rights::actions() ) as $action ) {
+				echo '<td><select multiple size="3" name="' . esc_attr( $name . '[' . $action . '][]' ) . '" aria-label="' . esc_attr( Rights::actions()[ $action ] . ': ' . $path ) . '">';
+				foreach ( $roles as $key => $label ) {
+					echo '<option value="' . esc_attr( (string) $key ) . '"' . selected( in_array( $key, (array) ( $entry[ $action ] ?? array() ), true ), true, false ) . '>' . esc_html( translate_user_role( $label ) ) . '</option>';
+				}
+				echo '</select></td>';
+			}
+			echo '<td>';
+			// phpcs:disable WordPress.Security.EscapeOutput -- the arguments are escaped or integers; WordPress prints the select.
+			wp_dropdown_pages(
+				array(
+					'name'              => esc_attr( $name . '[page]' ),
+					'selected'          => (int) ( $entry['page'] ?? 0 ),
+					'show_option_none'  => __( '– none –', 'cross-source-fact-check' ),
+					'option_none_value' => 0,
+				)
+			);
+			// phpcs:enable WordPress.Security.EscapeOutput
+			if ( empty( $entry['page'] ) ) {
+				echo '<br><a href="' . esc_url(
+					wp_nonce_url(
+						add_query_arg(
+							array(
+								'action' => 'factchecker_section_page',
+								'path'   => $path,
+							),
+							admin_url( 'admin-post.php' )
+						),
+						'factchecker_section_page'
+					)
+				) . '">' . esc_html__( 'Create page with the events of this section', 'cross-source-fact-check' ) . '</a>';
+			}
+			echo '</td></tr>';
+		}
+		echo '</tbody></table><p class="description">' . esc_html__( 'The default page replaces the category archive of the section where the plugin links to it.', 'cross-source-fact-check' ) . '</p></details>';
 	}
 
 	/**

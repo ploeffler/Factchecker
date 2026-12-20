@@ -151,13 +151,7 @@ final class Fetcher {
 	 * @return array{title:string,text:string,sections:string[],language:string,published:int}
 	 */
 	private static function filter_view( $item, array $article, string $language ): array {
-		$sections = array();
-		foreach ( (array) $item->get_categories() as $category ) {
-			$label = trim( (string) ( $category->get_label() ?: $category->get_term() ) );
-			if ( '' !== $label ) {
-				$sections[] = $label;
-			}
-		}
+		$sections = self::feed_categories( $item );
 		return array(
 			'title'     => (string) $article['title'],
 			'text'      => (string) $article['rss_text'],
@@ -165,6 +159,23 @@ final class Fetcher {
 			'language'  => $language,
 			'published' => (int) $article['published_at'],
 		);
+	}
+
+	/**
+	 * Categories of a feed item (category, dc:subject), at most 8 short names.
+	 *
+	 * @param \SimplePie_Item|\SimplePie\Item $item Feed item.
+	 * @return string[]
+	 */
+	public static function feed_categories( $item ): array {
+		$names = array();
+		foreach ( (array) $item->get_categories() as $category ) {
+			$label = trim( (string) ( $category->get_label() ?: $category->get_term() ) );
+			if ( '' !== $label && mb_strlen( $label ) <= 60 ) {
+				$names[ mb_strtolower( $label ) ] = $names[ mb_strtolower( $label ) ] ?? $label;
+			}
+		}
+		return array_slice( array_values( $names ), 0, 8 );
 	}
 
 	/**
@@ -191,6 +202,7 @@ final class Fetcher {
 			'title'         => $title,
 			'rss_text'      => mb_substr( Text::prose( (string) ( $item->get_content() ?: $item->get_description() ) ), 0, 24000 ),
 			'image_url'     => self::feed_image( $item, $url ),
+			'categories'    => (string) wp_json_encode( self::feed_categories( $item ) ),
 			'published_at'  => $published > 0 ? min( $published, $now ) : 0,
 			'first_seen_at' => $now,
 			'updated_at'    => $now,
@@ -235,6 +247,9 @@ final class Fetcher {
 				Store::insert_article( $row + array( 'text' => $row['rss_text'] ) );
 				++$new;
 				continue;
+			}
+			if ( '' === (string) ( $old->categories ?? '' ) && '[]' !== $row['categories'] ) {
+				Store::update_article( (int) $old->id, array( 'categories' => $row['categories'] ) );
 			}
 			if ( $old->title !== $row['title'] || $old->rss_text !== $row['rss_text'] ) {
 				$change = array(

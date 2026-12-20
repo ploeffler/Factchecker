@@ -61,6 +61,13 @@ final class Checker {
 		. 'Use plain text in all fields, without Markdown. Answer only as JSON following the schema.';
 
 	/**
+	 * Added to the instructions when sections are given.
+	 */
+	public const SUBSECTION_INSTRUCTION = ' Also name a sub-section ("subsection", at most 40 characters, a short topical name such as a news desk would use, written in the target language): '
+		. 'prefer one of the listed sub-sections of the section you chose; if the hints from the sources contain a fitting name, use it, translated. '
+		. 'Leave it empty if none fits. Never use an advertising marker, a person\'s name or a whole sentence.';
+
+	/**
 	 * Instructions including the language of the answer.
 	 *
 	 * @param string $language English name of the target language, e.g. "German"; empty for the language of the reports.
@@ -89,16 +96,18 @@ final class Checker {
 			$required[] = 'body';
 		}
 		if ( $ressorts ) {
-			$extra['section']  = array(
+			$extra['section']    = array(
 				'type' => 'string',
 				'enum' => array_values( $ressorts ),
 			);
-			$extra['keywords'] = array(
+			$extra['keywords']   = array(
 				'type'  => 'array',
 				'items' => array( 'type' => 'string' ),
 			);
-			$required[]        = 'section';
-			$required[]        = 'keywords';
+			$extra['subsection'] = array( 'type' => 'string' );
+			$required[]          = 'section';
+			$required[]          = 'subsection';
+			$required[]          = 'keywords';
 		}
 		return array(
 			'type'                 => 'object',
@@ -192,7 +201,7 @@ final class Checker {
 	 * @param array<string,mixed>            $answer  Model answer.
 	 * @param array<int,array<string,mixed>> $sources Sources in prompt order.
 	 * @param string[]                       $ressorts Allowed ressorts.
-	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,tags:string[]}
+	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,subsection:string,tags:string[]}
 	 */
 	public static function verify( array $answer, array $sources, array $ressorts = array() ): array {
 		$sources = array_values( $sources );
@@ -239,15 +248,36 @@ final class Checker {
 				$tags[ Text::fold( $tag ) ] = $tags[ Text::fold( $tag ) ] ?? $tag;
 			}
 		}
+		$subsection = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['subsection'] ?? '' ) ) ) ), 0, 40 );
 		return array(
-			'title'   => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
-			'summary' => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
-			'body'    => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
-			'claims'  => array_slice( $claims, 0, 8 ),
-			'failed'  => $failed,
-			'ressort' => in_array( $ressort, $ressorts, true ) ? $ressort : '',
-			'tags'    => array_slice( array_values( $tags ), 0, 8 ),
+			'subsection' => $subsection,
+			'title'      => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
+			'summary'    => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
+			'body'       => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
+			'claims'     => array_slice( $claims, 0, 8 ),
+			'failed'     => $failed,
+			'ressort'    => in_array( $ressort, $ressorts, true ) ? $ressort : '',
+			'tags'       => array_slice( array_values( $tags ), 0, 8 ),
 		);
+	}
+
+	/**
+	 * Lines with the section hints of the sources for the prompt.
+	 *
+	 * @param array<string,mixed> $hints Hints.
+	 */
+	private static function hint_lines( array $hints ): string {
+		$out = '';
+		foreach ( array(
+			'feed' => 'Feed categories of the reports',
+			'url'  => 'Path names in the addresses',
+		) as $key => $label ) {
+			$names = array_slice( array_values( array_filter( array_map( 'strval', (array) ( $hints[ $key ] ?? array() ) ) ) ), 0, 8 );
+			if ( $names ) {
+				$out .= "\n" . $label . ': ' . implode( ', ', $names );
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -258,15 +288,16 @@ final class Checker {
 	 * @param string[]                       $ressorts Ressorts the model may choose from.
 	 * @param string                         $level    Length level (see Length).
 	 * @param string                         $language English name of the target language (empty: language of the reports).
+	 * @param array<string,mixed>            $hints    Optional: "tree" (sections with their sub-sections, text), "feed" and "url" (names from the sources).
 	 * @return array<string,mixed> status (checked, held, error), summary, claims with rating, conflicts, ressort, tags.
 	 */
-	public static function check( Provider $provider, array $sources, array $ressorts = array(), string $level = 'short', string $language = '' ): array {
+	public static function check( Provider $provider, array $sources, array $ressorts = array(), string $level = 'short', string $language = '', array $hints = array() ): array {
 		$sources   = array_slice( array_values( $sources ), 0, self::MAX_SOURCES );
 		$conflicts = array_merge( Conflicts::numeric( $sources ), Conflicts::wording( $sources ) );
 		$clusters  = Conflicts::independence( $sources );
 		$schema    = self::schema( $ressorts, Length::target( $level ) > 0 );
-		$system    = self::system( $language ) . Length::instruction( $level );
-		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . implode( ', ', $ressorts ) : '' );
+		$system    = self::system( $language ) . ( $ressorts ? self::SUBSECTION_INSTRUCTION : '' ) . Length::instruction( $level );
+		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . ( '' !== (string) ( $hints['tree'] ?? '' ) ? $hints['tree'] : implode( ', ', $ressorts ) ) . self::hint_lines( $hints ) : '' );
 		$rounds    = 0;
 		try {
 			$answer = $provider->complete( $system, $prompt, $schema );
@@ -288,15 +319,16 @@ final class Checker {
 			);
 		}
 		$base = array(
-			'title'     => $result['title'],
-			'summary'   => $result['summary'],
-			'body'      => $result['body'],
-			'conflicts' => $conflicts,
-			'clusters'  => $clusters,
-			'rounds'    => $rounds,
-			'failed'    => $result['failed'],
-			'ressort'   => $result['ressort'],
-			'tags'      => $result['tags'],
+			'title'      => $result['title'],
+			'summary'    => $result['summary'],
+			'body'       => $result['body'],
+			'conflicts'  => $conflicts,
+			'clusters'   => $clusters,
+			'rounds'     => $rounds,
+			'failed'     => $result['failed'],
+			'ressort'    => $result['ressort'],
+			'subsection' => $result['subsection'],
+			'tags'       => $result['tags'],
 		);
 		if ( $result['failed'] || ! $result['claims'] ) {
 			return $base + array(

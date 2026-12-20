@@ -30,7 +30,7 @@ final class Store {
 		}
 		$table = Schema::table( 'articles' );
 		$place = implode( ',', array_fill( 0, count( $uids ), '%s' ) );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, uid, title, rss_text, text_origin FROM {$table} WHERE uid IN ({$place})", $uids ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, uid, title, rss_text, text_origin, categories FROM {$table} WHERE uid IN ({$place})", $uids ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		$found = array();
 		foreach ( (array) $rows as $row ) {
 			$found[ $row->uid ] = $row;
@@ -318,7 +318,7 @@ final class Store {
 	public static function event_articles( int $event_id ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		return self::with_language( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A ) );
+		return self::with_language( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, categories, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A ) );
 	}
 
 	/**
