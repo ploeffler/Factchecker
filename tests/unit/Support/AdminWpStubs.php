@@ -33,6 +33,7 @@ $GLOBALS['fc_admin_stubs'] = array(
 	},
 	'sanitize_text_field' => static fn( $t ) => trim( strip_tags( (string) $t ) ),
 	'esc_url_raw'       => static fn( $u ) => filter_var( trim( (string) $u ), FILTER_VALIDATE_URL ) ? trim( (string) $u ) : '',
+	'wp_unslash'        => static fn( $v ) => $v,
 	'sanitize_key'      => static fn( $k ) => preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) ),
 );
 foreach ( $GLOBALS['fc_admin_stubs'] as $fc_name => $fc_fn ) {

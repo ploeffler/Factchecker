@@ -145,11 +145,14 @@ final class ConnectionsPageTest extends TestCase {
 		Registry::set_active( 'anthropic-1' );
 		StatusStore::put( 'anthropic-1', new Status( Status::ERROR, true, false, null, null, null, 'Key rejected (401). ' . self::KEY, time(), 50, time() ) );
 
+		$_GET['section'] = 'ai';
 		ob_start();
 		ConnectionsPage::render();
 		$html = (string) ob_get_clean();
+		unset( $_GET['section'] );
 
 		$this->assertStringNotContainsString( self::KEY, $html );
+		$this->assertStringNotContainsString( 'fc-conn-table', $html, 'the overview table has its own section' );
 		$this->assertStringNotContainsString( 'supersecret', $html );
 		$this->assertStringContainsString( 'role="tablist"', $html );
 		$this->assertSame( 2, substr_count( $html, 'role="tab"' ) );
@@ -160,8 +163,55 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertStringContainsString( 'type="password"', $html );
 		$this->assertStringContainsString( 'value=""', $html );
 		$this->assertStringContainsString( 'saved – leave empty to keep it', $html );
-		$this->assertStringContainsString( 'Overview', $html );
 		$this->assertStringContainsString( 'unlimited', $html, 'Ollama shows unlimited' );
+	}
+
+	private function page( array $get ): string {
+		$_GET = $get;
+		ob_start();
+		ConnectionsPage::render();
+		$html = (string) ob_get_clean();
+		$_GET = array();
+		return $html;
+	}
+
+	public function test_overview_is_its_own_section_with_check_all(): void {
+		Repository::save( $this->claude() );
+		$html = $this->page( array() );
+		$this->assertStringContainsString( 'fc-conn-table', $html );
+		$this->assertStringContainsString( 'id="fc-check-all"', $html );
+		$this->assertStringContainsString( 'External services', $html );
+		$this->assertStringNotContainsString( 'role="tabpanel"', $html, 'no connection form beside the overview' );
+		$this->assertStringNotContainsString( 'fc-currency-code', $html );
+	}
+
+	public function test_section_navigation_has_one_tab_per_service_group_and_works_as_plain_links(): void {
+		$html = $this->page( array() );
+		foreach ( array( 'Overview', 'AI providers', 'Image services', 'News search', 'Page text', 'Currency' ) as $title ) {
+			$this->assertMatchesRegularExpression( '#<a class="nav-tab[^"]*" href="[^"]*section=[a-z]+"[^>]*>' . preg_quote( $title, '#' ) . '</a>#', $html, $title );
+		}
+		$this->assertSame( 1, substr_count( $html, 'nav-tab nav-tab-active' ) );
+	}
+
+	public function test_currency_and_group_sections_show_only_their_own_content(): void {
+		Repository::save( $this->claude() );
+		$currency = $this->page( array( 'section' => 'currency' ) );
+		$this->assertStringContainsString( 'fc-currency-code', $currency );
+		$this->assertStringNotContainsString( 'fc-conn-table', $currency );
+		$this->assertStringNotContainsString( 'role="tabpanel"', $currency );
+		$ai = $this->page( array( 'section' => 'ai' ) );
+		$this->assertStringContainsString( 'role="tabpanel"', $ai );
+		$this->assertStringNotContainsString( 'fc-currency-code', $ai );
+	}
+
+	public function test_old_tab_address_opens_the_section_of_that_connection(): void {
+		Repository::save( $this->claude() );
+		$this->assertSame( 'ai', ConnectionsPage::section_of_tab( 'anthropic-1', Repository::all() ) );
+		$this->assertSame( 'overview', ConnectionsPage::section_of_tab( 'gone', Repository::all() ) );
+		$html = $this->page( array( 'tab' => 'anthropic-1' ) );
+		$this->assertStringContainsString( 'role="tabpanel"', $html );
+		$this->assertStringNotContainsString( 'fc-conn-table', $html );
+		$this->assertStringNotContainsString( 'fc-currency-code', $this->page( array( 'section' => 'bogus' ) ), 'unknown section falls back to the overview' );
 	}
 
 	public function test_old_page_slug_is_known(): void {
