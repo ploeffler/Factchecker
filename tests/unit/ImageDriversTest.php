@@ -147,7 +147,9 @@ final class ImageDriversTest extends TestCase {
 		$out = $this->generate();
 		$this->assertSame( 'openai-image', $out['provider'] );
 		$this->assertSame( 'gpt-image-1', $out['model'] );
-		$dark = imagecolorsforindex( imagecreatefrompng( $out['file'] ), imagecolorat( imagecreatefrompng( $out['file'] ), 20, 20 ) );
+		$img  = imagecreatefrompng( $out['file'] );
+		$m    = \Factchecker\Publish\Image\Badge::margin( imagesx( $img ) ) + 10;
+		$dark = imagecolorsforindex( $img, imagecolorat( $img, $m, $m ) );
 		$this->assertLessThan( 120, $dark['red'], 'the AI mark is in the file' );
 		unlink( $out['file'] );
 		$this->assertSame( 1, Usage::today( $oai )['calls'] );

@@ -52,3 +52,10 @@
 .fc-event-post .wp-block-post-featured-image {
 	flex: 0 0 auto;
 }
+
+/* Themes crop the featured image to the card (object-fit: cover, centred). The AI mark sits in the top left
+ * corner of the picture, so crop from the right and keep the mark visible, also on images made earlier. */
+.fc-event-post .ct-media-container img,
+.fc-event-post .wp-block-post-featured-image img {
+	object-position: left center;
+}

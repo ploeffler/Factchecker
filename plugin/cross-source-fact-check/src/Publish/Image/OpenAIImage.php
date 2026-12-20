@@ -72,7 +72,7 @@ final class OpenAIImage implements Driver {
 	public static function external_service(): array {
 		return array(
 			'name'        => 'OpenAI image API (https://api.openai.com/v1/images)',
-			'purpose'     => 'Makes the AI illustration for posts without a usable source image.',
+			'purpose'     => 'Makes the AI image for posts without a usable source image.',
 			'data'        => 'A prompt built from the headline and section (no names of readers or site data).',
 			'terms_url'   => 'https://openai.com/policies/terms-of-use',
 			'privacy_url' => 'https://openai.com/policies/privacy-policy',

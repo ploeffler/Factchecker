@@ -218,7 +218,7 @@ final class PublishTest extends TestCase {
 
 	public function test_prompt_asks_for_short_titles_and_cards_are_short(): void {
 		$this->assertStringContainsString( 'at most 70 characters', \Factchecker\Check\Checker::SYSTEM );
-		$this->assertSame( 'AI illustration', \Factchecker\Publish\Images::caption_short( 'ai', '' ) );
+		$this->assertSame( 'AI image', \Factchecker\Publish\Images::caption_short( 'ai', '' ) );
 		$this->assertSame( '', \Factchecker\Publish\Images::caption_short( 'default', '' ) );
 	}
 }

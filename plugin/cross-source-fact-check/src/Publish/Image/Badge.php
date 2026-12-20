@@ -63,6 +63,17 @@ final class Badge {
 	}
 
 	/**
+	 * Distance of the mark from the top and left edge: a safe zone, because
+	 * themes crop the picture (object-fit: cover) in cards and lists, a 16:9
+	 * picture in a 4:3 card loses 12.5 % on each side.
+	 *
+	 * @param int $width Image width in pixels.
+	 */
+	public static function margin( int $width ): int {
+		return max( 8, (int) round( $width * 0.03 ) );
+	}
+
+	/**
 	 * Size of the mark for an image width.
 	 *
 	 * @param int $width Image width in pixels.
@@ -83,8 +94,8 @@ final class Badge {
 		$box  = self::size( $w );
 		$h    = (int) round( $box * 0.46 );
 		$pad  = (int) round( $box * 0.05 );
-		$x0   = $pad;
-		$y0   = $pad;
+		$x0   = self::margin( $w );
+		$y0   = self::margin( $w );
 		$dark = imagecolorallocatealpha( $img, 30, 20, 45, 12 );
 		$gold = imagecolorallocate( $img, 233, 185, 73 );
 		$lila = imagecolorallocate( $img, 168, 149, 196 );
