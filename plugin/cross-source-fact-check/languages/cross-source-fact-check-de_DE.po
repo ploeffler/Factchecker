@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Cross-Source Fact Check 1.5.0\n"
+"Project-Id-Version: Cross-Source Fact Check 1.5.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ploeffler/Factchecker/issues\n"
 "POT-Creation-Date: 2026-12-19T13:42:43+00:00\n"
 "PO-Revision-Date: 2026-12-19T17:57:24+00:00\n"
@@ -360,12 +360,14 @@ msgstr "Eilmeldungen"
 msgid ""
 "Breaking news is published at once as a post with the note \"Check in "
 "progress\", in the category \"Breaking news\" and in the banner. Its AI "
-"check comes first. After 24 hours the mark ends, the post stays. Mark "
-"breaking feeds on the source."
+"check comes first. The mark ends after the set number of hours, the post "
+"stays. Only events that began recently count. Mark breaking feeds on the "
+"source."
 msgstr ""
 "Eine Eilmeldung erscheint sofort als Beitrag mit dem Hinweis „Prüfung "
 "läuft“, in der Kategorie „Eilmeldung“ und im Banner. Die KI-Prüfung wird "
-"vorgezogen. Nach 24 Stunden endet die Kennzeichnung, der Beitrag bleibt. "
+"vorgezogen. Nach der eingestellten Stundenzahl endet die Kennzeichnung, der "
+"Beitrag bleibt. Es zählen nur Ereignisse, die erst kürzlich begonnen haben. "
 "Eil-Feeds markierst du bei der Quelle."
 
 #: src/Admin/SettingsPage.php:192
@@ -1593,3 +1595,28 @@ msgstr ""
 "berichten. Zitate bleiben in ihrer Originalsprache. Bezeichnungen wie "
 "Bewertungen sind nur für Sprachen übersetzt, für die dieses Plugin eine "
 "Übersetzung hat (Englisch und Deutsch); der KI-Text folgt jeder Sprache."
+
+msgid "Event began at most this many hours ago"
+msgstr "Ereignis hat höchstens vor so vielen Stunden begonnen"
+
+msgid "Show as breaking news for this many hours"
+msgstr "So viele Stunden als Eilmeldung anzeigen"
+
+msgid "AI illustration first, otherwise the image of a source"
+msgstr "KI-Illustration zuerst, sonst das Bild einer Quelle"
+
+msgid "The image service returned no usable image."
+msgstr "Der Bilddienst hat kein brauchbares Bild geliefert."
+
+msgid "AI images: not possible, no OpenAI key in the AI settings."
+msgstr ""
+"KI-Bilder: nicht möglich, kein OpenAI-Schlüssel in den KI-Einstellungen."
+
+msgid "AI images: daily limit reached or set to 0."
+msgstr "KI-Bilder: Tageslimit erreicht oder auf 0 gestellt."
+
+msgid "AI images: ready, %d left today."
+msgstr "KI-Bilder: bereit, heute noch %d übrig."
+
+msgid "Last error (%1$s): %2$s"
+msgstr "Letzter Fehler (%1$s): %2$s"

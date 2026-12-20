@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -68,6 +68,12 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.5.1 =
+* Fix: titles of foreign-language reports are now translated. The AI check writes the event headline in the post language; the post title uses it (until the check, the source headline is shown).
+* Fix: breaking news only for recent events. An event must have begun within the new setting "Event began at most this many hours ago" (default 12), so a new report on a two-day-old story is no longer breaking news. Marks and banner entries end after the new setting "Show as breaking news for this many hours" (default 6, was fixed 24). The banner shows the date for entries from other days.
+* New: image mode "AI illustration first"; the image settings show whether AI images are possible and the last error of the image service (previously failures were silent).
+* Database: new column "title" for events (added automatically).
+
 = 1.5.0 =
 * Multilingual: every source has a language, and grouping and the rule-based pre-check use a language profile (German, English, French; other languages run with a neutral profile). Reports in different languages are not merged yet.
 * New setting "Language of posts": summary, claims and section names are written in this language whatever language the sources use (default: the site language). Quotes stay in their original language.
@@ -101,6 +107,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Fixes untranslated titles and old events in the breaking-news banner. Adds a column to the events table automatically; new breaking-news time settings.
 
 = 1.5.0 =
 Adds language profiles and a target language for posts. Existing sources keep German as their language; set the language of English or French feeds in the source. No database changes.

@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '4';
+	public const VERSION = '5';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
@@ -76,6 +76,7 @@ final class Schema {
 CREATE TABLE {$events} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   headline text NOT NULL,
+  title text NOT NULL,
   first_at int(10) unsigned NOT NULL DEFAULT 0,
   last_at int(10) unsigned NOT NULL DEFAULT 0,
   article_count int(10) unsigned NOT NULL DEFAULT 0,

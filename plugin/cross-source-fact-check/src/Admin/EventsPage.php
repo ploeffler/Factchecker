@@ -232,7 +232,7 @@ final class EventsPage {
 			foreach ( $articles[ $id ] ?? array() as $article ) {
 				$by_art[ (int) $article->id ] = $article;
 			}
-			echo '<tr><td><details><summary><strong>' . esc_html( $event->headline ) . '</strong></summary>';
+			echo '<tr><td><details><summary><strong>' . esc_html( \Factchecker\Publish\Publisher::event_title( $event ) ) . '</strong></summary>';
 			if ( '' !== (string) $event->summary ) {
 				echo '<p><em>' . esc_html( $event->summary ) . '</em></p>';
 			}

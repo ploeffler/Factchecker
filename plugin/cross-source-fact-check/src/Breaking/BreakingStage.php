@@ -2,7 +2,7 @@
 /**
  * Stage "breaking": after grouping, finds at most one new breaking event,
  * publishes it at once with the note "Prüfung läuft" and moves it to the
- * front of the check queue. Ends the mark "Eilmeldung" after 24 hours.
+ * front of the check queue. Ends the mark "Eilmeldung" after the display window.
  *
  * @package Factchecker
  */

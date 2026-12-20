@@ -208,6 +208,8 @@ final class SettingsPage {
 		return array(
 			'freshness_minutes' => __( 'Newest report at most this many minutes old', 'cross-source-fact-check' ),
 			'window_minutes'    => __( 'Second source within this many minutes', 'cross-source-fact-check' ),
+			'max_age_hours'     => __( 'Event began at most this many hours ago', 'cross-source-fact-check' ),
+			'display_hours'     => __( 'Show as breaking news for this many hours', 'cross-source-fact-check' ),
 			'min_publishers'    => __( 'At least this many outlets (except when marked)', 'cross-source-fact-check' ),
 			'max_per_day'       => __( 'At most this many breaking news per day', 'cross-source-fact-check' ),
 			'interval_minutes'  => __( 'At least this many minutes apart', 'cross-source-fact-check' ),
@@ -239,7 +241,7 @@ final class SettingsPage {
 	private static function render_breaking(): void {
 		$s    = BreakingStage::settings();
 		$name = BreakingStage::OPTION;
-		echo '<h2>' . esc_html__( 'Breaking news alerts', 'cross-source-fact-check' ) . '</h2><p>' . esc_html__( 'Breaking news is published at once as a post with the note "Check in progress", in the category "Breaking news" and in the banner. Its AI check comes first. After 24 hours the mark ends, the post stays. Mark breaking feeds on the source.', 'cross-source-fact-check' ) . '</p><table class="form-table" role="presentation">';
+		echo '<h2>' . esc_html__( 'Breaking news alerts', 'cross-source-fact-check' ) . '</h2><p>' . esc_html__( 'Breaking news is published at once as a post with the note "Check in progress", in the category "Breaking news" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source.', 'cross-source-fact-check' ) . '</p><table class="form-table" role="presentation">';
 		echo '<tr><th>' . esc_html__( 'Detection', 'cross-source-fact-check' ) . '</th><td><label><input type="checkbox" name="' . esc_attr( $name ) . '[enabled]" value="1"' . checked( $s['enabled'], true, false ) . '> ' . esc_html__( 'on', 'cross-source-fact-check' ) . '</label></td></tr>';
 		foreach ( self::breaking_numbers() as $key => $label ) {
 			$min = Detector::settings( array( $key => PHP_INT_MIN ) )[ $key ];
@@ -280,6 +282,14 @@ final class SettingsPage {
 		foreach ( Images::modes() as $key => $label ) {
 			echo '<label><input type="radio" name="' . esc_attr( Images::MODE_OPTION ) . '" value="' . esc_attr( $key ) . '"' . checked( Images::mode(), $key, false ) . '> ' . esc_html( $label ) . '</label><br>';
 		}
+		$state = Images::ai_ready()
+			? sprintf( /* translators: %d: number */ __( 'AI images: ready, %d left today.', 'cross-source-fact-check' ), Images::ai_left() )
+			: ( '' === \Factchecker\AI\Settings::get( \Factchecker\AI\OpenAI::class, 'api_key' ) ? __( 'AI images: not possible, no OpenAI key in the AI settings.', 'cross-source-fact-check' ) : __( 'AI images: daily limit reached or set to 0.', 'cross-source-fact-check' ) );
+		$error = (array) get_option( Images::ERROR_OPTION, array() );
+		if ( ! empty( $error['message'] ) ) {
+			$state .= ' ' . sprintf( /* translators: 1: time, 2: message */ __( 'Last error (%1$s): %2$s', 'cross-source-fact-check' ), wp_date( 'j.n. H:i', (int) $error['at'] ), $error['message'] );
+		}
+		echo '<p><strong>' . esc_html( $state ) . '</strong></p>';
 		echo '<p class="description">' . esc_html__( 'Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI illustrations need an OpenAI key (AI settings), are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) . '</p>';
 		echo '</td></tr><tr><th>' . esc_html__( 'Length of posts', 'cross-source-fact-check' ) . '</th><td>';
 		foreach ( Length::labels() as $key => $label ) {

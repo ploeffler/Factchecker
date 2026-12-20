@@ -30,6 +30,7 @@ final class Images {
 	public const AI_DAY_OPTION  = 'factchecker_image_ai_per_day';
 	public const DEFAULT_OPTION = 'factchecker_image_default';
 	public const AI_COUNT       = 'factchecker_image_ai_count';
+	public const ERROR_OPTION   = 'factchecker_image_last_error';
 	public const META           = '_fc_image';
 	private const MAX_BYTES     = 5000000;
 	private const RETRY_AFTER   = 12 * HOUR_IN_SECONDS;
@@ -41,6 +42,7 @@ final class Images {
 	 */
 	public static function modes(): array {
 		return array(
+			'ai_first'  => __( 'AI illustration first, otherwise the image of a source', 'cross-source-fact-check' ),
 			'source_ai' => __( 'image of a source, otherwise an AI illustration', 'cross-source-fact-check' ),
 			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
 			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
@@ -75,6 +77,9 @@ final class Images {
 	public static function plan( string $mode, bool $has_source, bool $ai_ready, bool $has_default ): string {
 		if ( 'off' === $mode ) {
 			return 'none';
+		}
+		if ( 'ai_first' === $mode && $ai_ready ) {
+			return 'ai';
 		}
 		if ( $has_source ) {
 			return 'source';
@@ -215,7 +220,7 @@ final class Images {
 			$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
 			if ( $id ) {
 				self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
-			} elseif ( self::ai_ready() && 'source_ai' === self::mode() ) {
+			} elseif ( self::ai_ready() && in_array( self::mode(), array( 'source_ai', 'ai_first' ), true ) ) {
 				$plan = 'ai';
 			} else {
 				$plan = $default ? 'default' : 'none';
@@ -235,6 +240,26 @@ final class Images {
 		if ( $id ) {
 			set_post_thumbnail( $post_id, $id );
 		}
+	}
+
+	/**
+	 * Remembers the last failure of the AI image service (shown in the settings); '' clears it.
+	 *
+	 * @param string $message Message.
+	 */
+	public static function log_error( string $message ): void {
+		if ( '' === $message ) {
+			delete_option( self::ERROR_OPTION );
+			return;
+		}
+		update_option(
+			self::ERROR_OPTION,
+			array(
+				'at'      => time(),
+				'message' => mb_substr( $message, 0, 500 ),
+			),
+			false
+		);
 	}
 
 	/**
@@ -271,6 +296,7 @@ final class Images {
 		if ( ! self::ai_ready() ) {
 			return '';
 		}
+		self::log_error( '' );
 		$key   = Settings::get( OpenAI::class, 'api_key' );
 		$model = (string) apply_filters( 'factchecker_image_model', 'gpt-image-1' );
 		try {
@@ -288,11 +314,13 @@ final class Images {
 				180
 			);
 		} catch ( AiException $e ) {
+			self::log_error( $e->getMessage() );
 			return '';
 		}
 		$b64 = is_array( $data ) ? (string) ( $data['data'][0]['b64_json'] ?? '' ) : '';
 		$raw = base64_decode( $b64, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- image data from the API.
 		if ( false === $raw || '' === $raw || strlen( $raw ) > 15000000 ) {
+			self::log_error( __( 'The image service returned no usable image.', 'cross-source-fact-check' ) );
 			return '';
 		}
 		$count = (array) get_option( self::AI_COUNT, array() );

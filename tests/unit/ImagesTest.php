@@ -6,6 +6,8 @@ use PHPUnit\Framework\TestCase;
 final class ImagesTest extends TestCase {
 
 	public function test_plan_prefers_source_then_ai_then_default(): void {
+		$this->assertSame( 'ai', Images::plan( 'ai_first', true, true, true ) );
+		$this->assertSame( 'source', Images::plan( 'ai_first', true, false, true ) );
 		$this->assertSame( 'source', Images::plan( 'source_ai', true, true, true ) );
 		$this->assertSame( 'ai', Images::plan( 'source_ai', false, true, true ) );
 		$this->assertSame( 'default', Images::plan( 'source_ai', false, false, true ) );

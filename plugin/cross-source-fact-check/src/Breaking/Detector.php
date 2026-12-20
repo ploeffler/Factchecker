@@ -60,6 +60,8 @@ final class Detector {
 			'enabled'           => true,
 			'freshness_minutes' => 60,
 			'window_minutes'    => 180,
+			'max_age_hours'     => 12,
+			'display_hours'     => 6,
 			'min_publishers'    => 2,
 			'max_per_day'       => 6,
 			'interval_minutes'  => 15,
@@ -70,12 +72,22 @@ final class Detector {
 			'enabled'           => (bool) $s['enabled'],
 			'freshness_minutes' => min( 120, max( 5, (int) $s['freshness_minutes'] ) ),
 			'window_minutes'    => min( 720, max( 30, (int) $s['window_minutes'] ) ),
+			'max_age_hours'     => min( 72, max( 1, (int) $s['max_age_hours'] ) ),
+			'display_hours'     => min( 72, max( 1, (int) $s['display_hours'] ) ),
 			'min_publishers'    => min( 5, max( 1, (int) $s['min_publishers'] ) ),
 			'max_per_day'       => min( 48, max( 0, (int) $s['max_per_day'] ) ),
 			'interval_minutes'  => min( 1440, max( 15, (int) $s['interval_minutes'] ) ),
 			'region'            => (string) $s['region'],
 			'breaking_sources'  => array_map( 'intval', (array) $s['breaking_sources'] ),
 		);
+	}
+
+	/**
+	 * How long the mark "breaking news" and the banner entry last, in seconds.
+	 */
+	public static function display_seconds(): int {
+		$raw = (array) get_option( 'factchecker_breaking', array() );
+		return self::settings( $raw )['display_hours'] * HOUR_IN_SECONDS;
 	}
 
 	/**
@@ -142,6 +154,9 @@ final class Detector {
 		$count = count( $publishers );
 		if ( $now - max( $times ) > $settings['freshness_minutes'] * 60 ) {
 			return array( '', $count ); // No fresh report in this event.
+		}
+		if ( $now - min( $times ) > $settings['max_age_hours'] * 3600 ) {
+			return array( '', $count ); // The event began too long ago: a running story, not breaking news.
 		}
 		foreach ( $articles as $a ) {
 			if ( preg_match( self::MARKED, (string) $a['title'] ) || in_array( (int) ( $a['source_id'] ?? 0 ), $settings['breaking_sources'], true ) ) {

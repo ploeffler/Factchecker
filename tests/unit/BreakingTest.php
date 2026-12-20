@@ -130,4 +130,17 @@ final class BreakingTest extends TestCase {
 		$this->assertSame( 'Eilverfahren gestartet', Publisher::title( 'Eilverfahren gestartet' ) );
 		$this->assertSame( '+++', Publisher::title( '+++' ) );
 	}
+
+	public function test_old_event_with_one_new_report_is_not_breaking(): void {
+		$old = self::article( 'Eilmeldung: Explosion in Fabrik', 'Eine Explosion erschütterte die Fabrik.', 'orf.at', 2 * 24 * 60 );
+		$new = self::article( 'Explosion in Fabrik: neue Details', 'Neue Details zur Explosion.', 'derstandard.at', 5, 2 );
+		$this->assertSame( '', self::reason( array( $old, $new ) ) );
+		$this->assertSame( 'marked', self::reason( array( $old, $new ), array( 'max_age_hours' => 72, 'freshness_minutes' => 60 ) ) );
+	}
+
+	public function test_time_windows_are_clamped(): void {
+		$s = Detector::settings( array( 'max_age_hours' => 0, 'display_hours' => 999 ) );
+		$this->assertSame( 1, $s['max_age_hours'] );
+		$this->assertSame( 72, $s['display_hours'] );
+	}
 }
