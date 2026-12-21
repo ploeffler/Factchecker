@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
+"POT-Creation-Date: 2026-12-21T17:03:58+00:00\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "X-Domain: cross-source-fact-check\n"
@@ -205,7 +205,7 @@ msgstr ""
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
-#: src/Focus/Reassign.php:434
+#: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
 #: src/Publish/Repair.php:203
@@ -1325,7 +1325,7 @@ msgid "Run next batch"
 msgstr ""
 
 #: src/Admin/ResetPage.php:216
-#: src/Focus/Reassign.php:540
+#: src/Focus/Reassign.php:574
 msgid "Cancel"
 msgstr ""
 
@@ -2066,7 +2066,7 @@ msgstr ""
 #: src/Display/Sidebar.php:414
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
-#: src/Focus/Reassign.php:502
+#: src/Focus/Reassign.php:535
 #: assets/focus-block.js:5
 #: assets/focus-block.js:22
 msgid "Focus topic"
@@ -4365,14 +4365,14 @@ msgid "Image (address)"
 msgstr ""
 
 #: src/Focus/Focus.php:106
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:509
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:542
 msgid "From"
 msgstr ""
 
 #: src/Focus/Focus.php:107
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:510
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:543
 msgid "To"
 msgstr ""
 
@@ -4449,79 +4449,79 @@ msgstr ""
 msgid "Open the focus topic page"
 msgstr ""
 
-#: src/Focus/Reassign.php:377
+#: src/Focus/Reassign.php:384
 msgid "The focus topic no longer exists."
 msgstr ""
 
-#: src/Focus/Reassign.php:498
+#: src/Focus/Reassign.php:531
 msgid "Check existing posts with AI"
 msgstr ""
 
-#: src/Focus/Reassign.php:499
+#: src/Focus/Reassign.php:532
 msgid "Asks the AI for each existing post of the period whether it belongs to the focus topic. This costs money, so it only runs after you confirm the preview. Hits wait for your confirmation under \"Suggestions of the AI\" (or are assigned at once if the focus topic is set to assign automatically). Nothing is removed. Posts already assigned, queued, rejected or checked are skipped."
 msgstr ""
 
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:511
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:544
 msgid "Upper limit"
 msgstr ""
 
-#: src/Focus/Reassign.php:512
+#: src/Focus/Reassign.php:545
 msgid "Check existing posts with AI (preview)"
 msgstr ""
 
-#: src/Focus/Reassign.php:526
+#: src/Focus/Reassign.php:560
 msgid "running in the background"
 msgstr ""
 
-#: src/Focus/Reassign.php:527
+#: src/Focus/Reassign.php:561
 msgid "paused"
 msgstr ""
 
-#: src/Focus/Reassign.php:528
+#: src/Focus/Reassign.php:562
 msgid "cancelled"
 msgstr ""
 
-#: src/Focus/Reassign.php:529
+#: src/Focus/Reassign.php:563
 msgid "finished"
 msgstr ""
 
 #. translators: 1: focus topic slug, 2: status, 3: posts checked, 4: all posts, 5: hits
-#: src/Focus/Reassign.php:533
+#: src/Focus/Reassign.php:567
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr ""
 
-#: src/Focus/Reassign.php:543
+#: src/Focus/Reassign.php:577
 msgid "Resume"
 msgstr ""
 
-#: src/Focus/Reassign.php:546
+#: src/Focus/Reassign.php:580
 msgid "Dismiss"
 msgstr ""
 
-#: src/Focus/Reassign.php:561
+#: src/Focus/Reassign.php:595
 msgid "Nothing to check: no post of the period is left that was not assigned, queued, rejected or checked."
 msgstr ""
 
 #. translators: %s: USD
-#: src/Focus/Reassign.php:565
+#: src/Focus/Reassign.php:599
 #: src/Publish/ImageRepair.php:417
 #, php-format
 msgid "about %s USD"
 msgstr ""
 
-#: src/Focus/Reassign.php:566
+#: src/Focus/Reassign.php:600
 msgid "price of the model unknown"
 msgstr ""
 
 #. translators: 1: focus topic slug, 2: posts to check, 3: all candidates, 4: input tokens, 5: output tokens, 6: cost, 7: model
-#: src/Focus/Reassign.php:568
+#: src/Focus/Reassign.php:602
 #, php-format
 msgid "Preview for %1$s: %2$d of %3$d candidate posts would be checked (about %4$d input and %5$d output tokens, %6$s, model %7$s)."
 msgstr ""
 
-#: src/Focus/Reassign.php:572
+#: src/Focus/Reassign.php:606
 msgid "Start the check"
 msgstr ""
 
@@ -5250,11 +5250,11 @@ msgstr ""
 msgid "Image: %s"
 msgstr ""
 
-#: src/Publish/Images.php:504
+#: src/Publish/Images.php:505
 msgid "The AI mark could not be added to the image."
 msgstr ""
 
-#: src/Publish/Images.php:514
+#: src/Publish/Images.php:515
 msgid "The image service returned no usable image."
 msgstr ""
 
