@@ -384,6 +384,72 @@ final class OpenHands extends Base {
 	}
 
 	/**
+	 * Health of the connection: one of three states with a reason in one sentence.
+	 *
+	 * Pure: reads no option and sends no request. The input is the stored result of
+	 * inspect() (null when nothing was checked yet) and whether a task still waits
+	 * for its answer. The sandbox state comes from the conversation record, the
+	 * answers of the base session from the anchor lookup and the pending task.
+	 *
+	 * @param array<string,mixed>|null $probe   Stored result of inspect().
+	 * @param bool                     $pending A task waits for its answer.
+	 * @return array{state:string,reason:string} State ready, limited or broken.
+	 */
+	public static function health( ?array $probe, bool $pending = false ): array {
+		if ( null === $probe ) {
+			return self::verdict( 'limited', __( 'Not checked yet: press "Check key and rights" to read the state.', 'cross-source-fact-check' ) );
+		}
+		if ( '' !== (string) ( $probe['error'] ?? '' ) ) {
+			return self::verdict( 'broken', (string) $probe['error'] );
+		}
+		if ( 'empty' === (string) ( $probe['kind'] ?? '' ) ) {
+			return self::verdict( 'broken', __( 'No key entered.', 'cross-source-fact-check' ) );
+		}
+		if ( false === ( $probe['valid'] ?? null ) ) {
+			/* translators: %d: HTTP status */
+			return self::verdict( 'broken', sprintf( __( 'Key rejected (HTTP %d).', 'cross-source-fact-check' ), (int) ( $probe['http'] ?? 0 ) ) );
+		}
+		$anchor = (string) ( $probe['anchor'] ?? 'unknown' );
+		if ( 'missing' === $anchor ) {
+			return self::verdict( 'broken', __( 'Sandbox and anchor conversation are missing: click "Initialize".', 'cross-source-fact-check' ) );
+		}
+		if ( 'gone' === $anchor ) {
+			return self::verdict( 'broken', __( 'The base session no longer exists: press "Rebuild".', 'cross-source-fact-check' ) );
+		}
+		$sandbox = strtoupper( (string) ( $probe['sandbox'] ?? '' ) );
+		if ( in_array( $sandbox, array( 'MISSING', 'ERROR' ), true ) ) {
+			/* translators: %s: sandbox state */
+			return self::verdict( 'broken', sprintf( __( 'The sandbox is in state %s: press "Rebuild".', 'cross-source-fact-check' ), strtolower( $sandbox ) ) );
+		}
+		if ( $pending ) {
+			return self::verdict( 'limited', __( 'The base session has not answered the last task yet: a late answer is picked up by the next run.', 'cross-source-fact-check' ) );
+		}
+		if ( 'PAUSED' === $sandbox ) {
+			return self::verdict( 'limited', __( 'The sandbox is paused: "Resume" wakes it, the next check does too.', 'cross-source-fact-check' ) );
+		}
+		if ( 'RUNNING' === $sandbox ) {
+			return self::verdict( 'ready', __( 'The sandbox is running and the base session answers.', 'cross-source-fact-check' ) );
+		}
+		$state = '' !== $sandbox ? strtolower( $sandbox ) : __( 'unknown', 'cross-source-fact-check' );
+		/* translators: %s: sandbox state */
+		return self::verdict( 'limited', sprintf( __( 'The sandbox is in state %s: press "Check key and rights" to read it again.', 'cross-source-fact-check' ), $state ) );
+	}
+
+	/**
+	 * One health result.
+	 *
+	 * @param string $state  ready, limited or broken.
+	 * @param string $reason Reason in one sentence.
+	 * @return array{state:string,reason:string}
+	 */
+	private static function verdict( string $state, string $reason ): array {
+		return array(
+			'state'  => $state,
+			'reason' => $reason,
+		);
+	}
+
+	/**
 	 * Conversation record, or null when it no longer exists.
 	 *
 	 * @param string $id Conversation id.
@@ -434,6 +500,34 @@ final class OpenHands extends Base {
 			}
 			self::pause( 3 );
 		}
+	}
+
+	/**
+	 * Wakes the sandbox of the anchor conversation (POST /api/v1/sandboxes/{id}/resume).
+	 *
+	 * Only the "Resume" button calls this. Nothing is woken, created or deleted on its
+	 * own, and a running sandbox is left untouched by the caller.
+	 *
+	 * @return array{sandbox_id:string,http:int}
+	 * @throws AiException When there is no sandbox or the server refuses.
+	 */
+	public function resume(): array {
+		$sandbox = (string) get_option( self::OPT_SANDBOX, '' );
+		if ( '' === $sandbox ) {
+			throw new AiException( esc_html__( 'OpenHands: there is no sandbox yet. Press "Rebuild" to create one.', 'cross-source-fact-check' ) );
+		}
+		list( $status ) = Http::request( 'POST', $this->base() . '/api/v1/sandboxes/' . rawurlencode( $sandbox ) . '/resume', $this->headers(), array(), 30 );
+		if ( 404 === $status || 410 === $status ) {
+			throw new AiException( esc_html__( 'OpenHands: the sandbox no longer exists. Press "Rebuild".', 'cross-source-fact-check' ) );
+		}
+		if ( $status < 200 || $status >= 300 ) {
+			/* translators: %d: HTTP status */
+			throw new AiException( esc_html( sprintf( __( 'OpenHands: waking the sandbox failed (HTTP %d).', 'cross-source-fact-check' ), $status ) ) );
+		}
+		return array(
+			'sandbox_id' => $sandbox,
+			'http'       => $status,
+		);
 	}
 
 	/**

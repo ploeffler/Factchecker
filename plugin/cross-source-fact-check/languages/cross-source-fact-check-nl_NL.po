@@ -382,11 +382,17 @@ msgstr "Berichten worden elke 15 minuten opgehaald. Wat hier is gewijzigd, wordt
 msgid "Fetch now"
 msgstr "Nu ophalen"
 
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Niets opnieuw opgebouwd: bevestig eerst de nieuwe sandbox en de nieuwe basissessie."
+
 #. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:723
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Sandbox %1$s en ankergesprek %2$s aangemaakt."
+
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "Sandbox %s wordt gewekt. \"Sleutel en rechten controleren\" toont de nieuwe toestand."
 
 #: src/Admin/ConnectionsPage.php:777
 #: src/Admin/ConnectionsPage.php:800
@@ -641,9 +647,30 @@ msgstr "Antwoord in afwachting sinds %s UTC. Zolang het wacht, wordt er geen twe
 msgid "Initialize"
 msgstr "Initialiseren"
 
-#: src/Admin/ConnectionsPage.php:1216
-msgid "Initialize again"
-msgstr "Opnieuw initialiseren"
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Ja, een nieuwe sandbox en een nieuwe basissessie aanmaken. De oude sandbox blijft in OpenHands staan."
+
+msgid "Rebuild"
+msgstr "Opnieuw opbouwen"
+
+msgid "Health"
+msgstr "Toestand"
+
+#: src/Focus/Reassign.php:543
+msgid "Resume"
+msgstr "Hervatten"
+
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Gelezen uit de laatste \"Sleutel en rechten controleren\". Niets wordt automatisch gerepareerd of verwijderd: elke actie loopt alleen op klik."
+
+msgid "Ready"
+msgstr "Gereed"
+
+msgid "Limited"
+msgstr "Beperkt"
+
+msgid "Out of order"
+msgstr "Storing"
 
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Sandboxstarts vandaag: nog niet gelezen. Klik op 'Controleren' om het dagquotum te lezen."
@@ -3585,6 +3612,27 @@ msgstr "OpenHands: starten mislukt. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: het ankergesprek start niet."
 
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Nog niet gecontroleerd: klik op \"Sleutel en rechten controleren\" om de toestand te lezen."
+
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "De basissessie bestaat niet meer: klik op \"Opnieuw opbouwen\"."
+
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "De sandbox is in toestand %s: klik op \"Opnieuw opbouwen\"."
+
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "De basissessie heeft de laatste taak nog niet beantwoord: een laat antwoord wordt bij de volgende run opgepakt."
+
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "De sandbox is gepauzeerd: \"Hervatten\" wekt hem, de volgende controle ook."
+
+msgid "The sandbox is running and the base session answers."
+msgstr "De sandbox draait en de basissessie antwoordt."
+
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "De sandbox is in toestand %s: klik op \"Sleutel en rechten controleren\" om die opnieuw te lezen."
+
 #: src/AI/OpenHands.php:340
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands is nog niet geïnitialiseerd (sandbox en ankergesprek ontbreken)."
@@ -3602,6 +3650,15 @@ msgstr "OpenHands: sandbox heeft de status %s. Initialiseer opnieuw."
 #: src/AI/OpenHands.php:363
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: de sandbox wordt niet gereed."
+
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: er is nog geen sandbox. Klik op \"Opnieuw opbouwen\" om er een aan te maken."
+
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: de sandbox bestaat niet meer. Klik op \"Opnieuw opbouwen\"."
+
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: sandbox wekken mislukt (HTTP %d)."
 
 #: src/AI/OpenHands.php:458
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
@@ -4542,10 +4599,6 @@ msgstr "voltooid"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. %3$d van %4$d berichten gecontroleerd, %5$d treffers."
-
-#: src/Focus/Reassign.php:543
-msgid "Resume"
-msgstr "Hervatten"
 
 #: src/Focus/Reassign.php:546
 msgid "Dismiss"

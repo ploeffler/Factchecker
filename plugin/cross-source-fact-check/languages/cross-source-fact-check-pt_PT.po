@@ -382,11 +382,17 @@ msgstr "As publicações são obtidas a cada 15 minutos. O que for alterado aqui
 msgid "Fetch now"
 msgstr "Obter agora"
 
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Nada foi reconstruído: confirme primeiro a nova sandbox e a nova sessão base."
+
 #. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:723
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Criados a sandbox %1$s e a conversa âncora %2$s."
+
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "A sandbox %s está a acordar. «Verificar chave e permissões» mostra o novo estado."
 
 #: src/Admin/ConnectionsPage.php:777
 #: src/Admin/ConnectionsPage.php:800
@@ -641,9 +647,30 @@ msgstr "Resposta pendente desde %s UTC. Enquanto aguarda, não é enviada uma se
 msgid "Initialize"
 msgstr "Inicializar"
 
-#: src/Admin/ConnectionsPage.php:1216
-msgid "Initialize again"
-msgstr "Inicializar novamente"
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Sim, criar uma nova sandbox e uma nova sessão base. A sandbox antiga permanece no OpenHands."
+
+msgid "Rebuild"
+msgstr "Reconstruir"
+
+msgid "Health"
+msgstr "Estado"
+
+#: src/Focus/Reassign.php:543
+msgid "Resume"
+msgstr "Retomar"
+
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Lido na última «Verificar chave e permissões». Nada é reparado ou eliminado automaticamente: cada ação só é executada ao clicar."
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "Limited"
+msgstr "Limitado"
+
+msgid "Out of order"
+msgstr "Avariado"
 
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Arranques de sandbox hoje: ainda não lidos. Clique em «Verificar» para ler a quota diária."
@@ -3585,6 +3612,27 @@ msgstr "OpenHands: o arranque falhou. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: a conversa âncora não arranca."
 
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Ainda não verificado: clique em «Verificar chave e permissões» para ler o estado."
+
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "A sessão base já não existe: clique em «Reconstruir»."
+
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "A sandbox está no estado %s: clique em «Reconstruir»."
+
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "A sessão base ainda não respondeu à última tarefa: uma resposta tardia é recolhida na próxima execução."
+
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "A sandbox está em pausa: «Retomar» acorda-a, a próxima verificação também."
+
+msgid "The sandbox is running and the base session answers."
+msgstr "A sandbox está a correr e a sessão base responde."
+
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "A sandbox está no estado %s: clique em «Verificar chave e permissões» para voltar a lê-lo."
+
 #: src/AI/OpenHands.php:340
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "O OpenHands ainda não está inicializado (faltam a sandbox e a conversa âncora)."
@@ -3602,6 +3650,15 @@ msgstr "OpenHands: a sandbox está no estado %s. Inicialize novamente."
 #: src/AI/OpenHands.php:363
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: a sandbox não fica pronta."
+
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: ainda não existe uma sandbox. Clique em «Reconstruir» para criar uma."
+
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: a sandbox já não existe. Clique em «Reconstruir»."
+
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: falhou o despertar da sandbox (HTTP %d)."
 
 #: src/AI/OpenHands.php:458
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
@@ -4542,10 +4599,6 @@ msgstr "concluído"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. %3$d de %4$d publicações verificadas, %5$d resultados."
-
-#: src/Focus/Reassign.php:543
-msgid "Resume"
-msgstr "Retomar"
 
 #: src/Focus/Reassign.php:546
 msgid "Dismiss"

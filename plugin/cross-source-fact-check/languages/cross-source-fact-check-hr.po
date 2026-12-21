@@ -382,11 +382,17 @@ msgstr "Objave se dohvaćaju svakih 15 minuta. Ono što se ovdje promijeni izvr�
 msgid "Fetch now"
 msgstr "Dohvati sada"
 
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Ništa nije ponovno izgrađeno: najprije potvrdite novi sandbox i novu osnovnu sesiju."
+
 #. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:723
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Izrađen je sandbox %1$s i sidrni razgovor %2$s."
+
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "Sandbox %s se budi. „Provjeri ključ i prava” prikazuje novo stanje."
 
 #: src/Admin/ConnectionsPage.php:777
 #: src/Admin/ConnectionsPage.php:800
@@ -641,9 +647,30 @@ msgstr "Odgovor čeka od %s UTC. Dok čeka, drugi se zadatak ne šalje; zakašnj
 msgid "Initialize"
 msgstr "Inicijaliziraj"
 
-#: src/Admin/ConnectionsPage.php:1216
-msgid "Initialize again"
-msgstr "Ponovno inicijaliziraj"
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Da, stvori novi sandbox i novu osnovnu sesiju. Stari sandbox ostaje u OpenHandsu."
+
+msgid "Rebuild"
+msgstr "Ponovno izgradi"
+
+msgid "Health"
+msgstr "Stanje"
+
+#: src/Focus/Reassign.php:543
+msgid "Resume"
+msgstr "Nastavi"
+
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Pročitano iz posljednjeg „Provjeri ključ i prava”. Ništa se automatski ne popravlja ni briše: svaka radnja pokreće se samo klikom."
+
+msgid "Ready"
+msgstr "Spremno"
+
+msgid "Limited"
+msgstr "Ograničeno"
+
+msgid "Out of order"
+msgstr "Smetnja"
 
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Pokretanja sandboxa danas: još nije pročitano. Kliknite na „Provjeri“ za čitanje dnevnog ograničenja."
@@ -3595,6 +3622,27 @@ msgstr "OpenHands: pokretanje nije uspjelo. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: sidrni razgovor se ne pokreće."
 
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Još nije provjereno: kliknite „Provjeri ključ i prava” za čitanje stanja."
+
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "Osnovna sesija više ne postoji: kliknite „Ponovno izgradi”."
+
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "Sandbox je u stanju %s: kliknite „Ponovno izgradi”."
+
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "Osnovna sesija još nije odgovorila na posljednji zadatak: zakašnjeli odgovor preuzet će sljedeće pokretanje."
+
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "Sandbox je pauziran: „Nastavi” ga budi, kao i sljedeća provjera."
+
+msgid "The sandbox is running and the base session answers."
+msgstr "Sandbox radi i osnovna sesija odgovara."
+
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "Sandbox je u stanju %s: kliknite „Provjeri ključ i prava” da ga ponovno pročitate."
+
 #: src/AI/OpenHands.php:340
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands još nije inicijaliziran (nedostaju sandbox i sidrni razgovor)."
@@ -3612,6 +3660,15 @@ msgstr "OpenHands: sandbox je u stanju %s. Molimo ponovno inicijalizirajte."
 #: src/AI/OpenHands.php:363
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: sandbox ne postaje spreman."
+
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: sandbox još ne postoji. Kliknite „Ponovno izgradi” da ga stvorite."
+
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: sandbox više ne postoji. Kliknite „Ponovno izgradi”."
+
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: buđenje sandboxa nije uspjelo (HTTP %d)."
 
 #: src/AI/OpenHands.php:458
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
@@ -4555,10 +4612,6 @@ msgstr "završeno"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. Provjereno %3$d od %4$d objava, pogodaka: %5$d."
-
-#: src/Focus/Reassign.php:543
-msgid "Resume"
-msgstr "Nastavi"
 
 #: src/Focus/Reassign.php:546
 msgid "Dismiss"
