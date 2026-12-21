@@ -10,7 +10,7 @@
 
 	/* Tabs */
 	var tabs = $$('.fc-tabs [data-tab]');
-	var panels = $$('.fc-panel');
+	var panels = $$('.fc-panel', document); /* whole document: a stray form end tag must never leave a panel hidden */
 	function show(key, push) {
 		tabs.forEach(function (a) {
 			var on = a.getAttribute('data-tab') === key;
