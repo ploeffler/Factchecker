@@ -46,13 +46,20 @@ final class Grouper {
 	}
 
 	/**
+	 * Starts a run with a fresh translation budget.
+	 */
+	private static function reset_translation(): void {
+		self::$translated = 0;
+		self::$translator = null;
+	}
+
+	/**
 	 * Runs pair judging (if enabled) and grouping.
 	 *
 	 * @return array<string,mixed> Summary.
 	 */
 	public static function run(): array {
-		self::$translated = 0;
-		self::$translator = null;
+		self::reset_translation();
 		$now       = time();
 		$window    = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
 		$articles  = Store::recent_articles( $now - $window * HOUR_IN_SECONDS );
