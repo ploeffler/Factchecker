@@ -288,6 +288,7 @@ final class EventsPage {
 		$ids      = array_map( static fn( $e ): int => (int) $e->id, $events );
 		$articles = Store::articles_of( $ids );
 		$claims   = Store::claims_of( $ids );
+		$confirm  = Store::confirmations_of( $ids );
 		$fetch    = (array) get_option( 'factchecker_last_fetch_summary', array() );
 		$group    = (array) get_option( 'factchecker_last_group_summary', array() );
 		echo '<div class="wrap">';
@@ -369,6 +370,7 @@ final class EventsPage {
 				echo '<li><a href="' . esc_url( $article->url ) . '" target="_blank" rel="noopener">' . esc_html( $article->title ) . '</a> <span class="description">' . esc_html( $article->publisher . ' · ' . self::when( (int) ( $article->published_at ?: $article->first_seen_at ) ) ) . '</span></li>';
 			}
 			echo '</ul>';
+			echo wp_kses_post( \Factchecker\Display\Confirmations::html( $confirm[ $id ] ?? array() ) );
 			if ( current_user_can( 'manage_options' ) || ( current_user_can( 'edit_posts' ) && Rights::can( 'check', Rights::event_path( $details[ (int) $event->check_id ] ?? array() ) ) ) ) {
 				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 				wp_nonce_field( 'factchecker_check_event_' . $id );

@@ -124,6 +124,107 @@ final class Store {
 	}
 
 	/**
+	 * Alert articles without an event, newest first.
+	 *
+	 * @param int $since Only articles first seen after this time.
+	 * @param int $limit Most rows.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function alert_articles( int $since, int $limit = 200 ): array {
+		global $wpdb;
+		$table = Schema::table( 'articles' );
+		// Alerts are never grouped; they only confirm an event (confirm_event).
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id DESC LIMIT %d", $since, $limit ), ARRAY_A );
+		return self::with_language(
+			array_map(
+				static function ( array $row ): array {
+					foreach ( array( 'id', 'source_id', 'published_at', 'first_seen_at' ) as $key ) {
+						$row[ $key ] = (int) $row[ $key ];
+					}
+					return $row;
+				},
+				(array) $rows
+			)
+		);
+	}
+
+	/**
+	 * Events an alert may confirm, newest first.
+	 *
+	 * @param int $since Only events with a report after this time.
+	 * @param int $limit Most rows.
+	 * @return object[]
+	 */
+	public static function events_to_confirm( int $since, int $limit = 300 ): array {
+		global $wpdb;
+		$table = Schema::table( 'events' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, first_at, last_at FROM {$table} WHERE last_at > %d ORDER BY last_at DESC LIMIT %d", $since, $limit ) );
+	}
+
+	/**
+	 * Links alert articles to the event they confirm.
+	 *
+	 * @param int[] $ids      Alert article ids.
+	 * @param int   $event_id Event id.
+	 */
+	public static function confirm( array $ids, int $event_id ): void {
+		global $wpdb;
+		if ( ! $ids || ! $event_id ) {
+			return;
+		}
+		$table = Schema::table( 'articles' );
+		$list  = implode( ',', array_map( 'intval', $ids ) );
+		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET confirm_event = %d WHERE id IN ({$list}) AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' )", $event_id ) );
+	}
+
+	/**
+	 * Alert articles that confirm events, oldest first.
+	 *
+	 * @param int[] $event_ids Event ids.
+	 * @return array<int,array<int,array<string,mixed>>> By event id.
+	 */
+	public static function confirmations_of( array $event_ids ): array {
+		global $wpdb;
+		$event_ids = array_filter( array_map( 'intval', $event_ids ) );
+		if ( ! $event_ids ) {
+			return array();
+		}
+		$table  = Schema::table( 'articles' );
+		$list   = implode( ',', $event_ids );
+		$result = array();
+		foreach ( (array) $wpdb->get_results( "SELECT confirm_event, id, source_id, publisher, url, title, published_at, first_seen_at FROM {$table} WHERE confirm_event IN ({$list}) ORDER BY first_seen_at, id", ARRAY_A ) as $row ) {
+			$row['confirm_event']              = (int) $row['confirm_event'];
+			$result[ $row['confirm_event'] ][] = $row;
+		}
+		return $result;
+	}
+
+	/**
+	 * Reports of events an alert may confirm, with their language.
+	 *
+	 * @param int[] $event_ids Event ids.
+	 * @return array<int,array<int,array<string,mixed>>> By event id.
+	 */
+	public static function articles_to_confirm( array $event_ids ): array {
+		global $wpdb;
+		$event_ids = array_filter( array_map( 'intval', $event_ids ) );
+		if ( ! $event_ids ) {
+			return array();
+		}
+		$table  = Schema::table( 'articles' );
+		$list   = implode( ',', $event_ids );
+		$rows   = self::with_language( (array) $wpdb->get_results( "SELECT id, event_id, source_id, publisher, title, text, published_at, first_seen_at FROM {$table} WHERE event_id IN ({$list}) ORDER BY first_seen_at", ARRAY_A ) );
+		$result = array();
+		foreach ( $rows as $row ) {
+			foreach ( array( 'id', 'event_id', 'source_id', 'published_at', 'first_seen_at' ) as $key ) {
+				$row[ $key ] = (int) $row[ $key ];
+			}
+			$result[ $row['event_id'] ][] = $row;
+		}
+		return $result;
+	}
+
+	/**
 	 * Adds the language of each article's source (setting of the source, default German).
 	 *
 	 * @param array<int,array<string,mixed>> $rows Article rows with source_id.
@@ -264,7 +365,7 @@ final class Store {
 		$articles = Schema::table( 'articles' );
 		$events   = Schema::table( 'events' );
 		$pairs    = Schema::table( 'pairs' );
-		$deleted  = (int) $wpdb->query( $wpdb->prepare( "DELETE a FROM {$articles} a LEFT JOIN {$events} e ON e.id = a.event_id WHERE a.first_seen_at < %d AND (e.id IS NULL OR e.post_id = 0)", $cutoff ) );
+		$deleted  = (int) $wpdb->query( $wpdb->prepare( "DELETE a FROM {$articles} a LEFT JOIN {$events} e ON e.id = a.event_id LEFT JOIN {$events} c ON c.id = a.confirm_event WHERE a.first_seen_at < %d AND ( a.confirm_event = 0 OR c.id IS NULL ) AND (e.id IS NULL OR e.post_id = 0)", $cutoff ) );
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$pairs} WHERE decided_at < %d", $cutoff ) );
 		self::delete_empty_events();
 		self::delete_orphans();
