@@ -107,6 +107,26 @@
 			}
 			row.setAttribute( 'data-fc-checked', String( Math.floor( Date.now() / 1000 ) ) );
 		} );
+		var panel = document.getElementById( 'fc-panel-' + data.id );
+		if ( panel && data.starts ) {
+			var box = panel.querySelector( '[data-fc=starts]' );
+			if ( box ) {
+				box.textContent = '';
+				data.starts.forEach( function ( line ) {
+					var p = document.createElement( 'p' );
+					p.className = 'fc-starts fc-starts-' + line[0];
+					p.textContent = line[1];
+					box.appendChild( p );
+				} );
+			}
+			var hidden = panel.querySelector( 'input[name=action][value=factchecker_connection_openhands_init]' );
+			if ( hidden && hidden.form ) {
+				var submit = hidden.form.querySelector( '[type=submit]' );
+				if ( submit ) {
+					submit.disabled = !! data.starts_blocked;
+				}
+			}
+		}
 		each( document.querySelectorAll( '[data-fc-tabstate="' + data.id + '"]' ), function ( el ) {
 			el.className = 'fc-state fc-state-' + data.state;
 			el.title = data.error;

@@ -282,16 +282,19 @@ final class ConnectionsPage {
 				$error .= ' (' . self::time( $s->error_at ) . ')';
 			}
 		}
+		$starts = OpenHands::id() === $c->driver ? OpenHands::starts_stored() : null;
 		return array(
-			'id'       => $c->id,
-			'state'    => $state,
-			'symbol'   => self::state_symbol( $state ),
-			'label'    => self::state_text( $state ),
-			'detail'   => implode( ' · ', $bits ),
-			'standing' => self::standing( $c, $s ),
-			'blocked'  => $blocked,
-			'error'    => $error,
-			'adopted'  => $c->limit_adopted ? __( 'Limit taken over from the update, please review.', 'cross-source-fact-check' ) : '',
+			'id'             => $c->id,
+			'state'          => $state,
+			'symbol'         => self::state_symbol( $state ),
+			'label'          => self::state_text( $state ),
+			'detail'         => implode( ' · ', $bits ),
+			'standing'       => self::standing( $c, $s ),
+			'blocked'        => $blocked,
+			'error'          => $error,
+			'adopted'        => $c->limit_adopted ? __( 'Limit taken over from the update, please review.', 'cross-source-fact-check' ) : '',
+			'starts'         => OpenHands::id() === $c->driver ? self::openhands_starts_lines( $starts ) : array(),
+			'starts_blocked' => null !== $starts && (int) $starts['remaining'] <= 0,
 		);
 	}
 
@@ -1187,6 +1190,8 @@ final class ConnectionsPage {
 	private static function render_openhands( Connection $c ): void {
 		$conversation = (string) get_option( OpenHands::OPT_CONVERSATION, '' );
 		$ui_url       = (string) get_option( OpenHands::OPT_UI_URL, '' );
+		$starts       = OpenHands::starts_stored();
+		$blocked      = null !== $starts && (int) $starts['remaining'] <= 0;
 		?>
 		<h4><?php esc_html_e( 'OpenHands: sandbox and anchor conversation', 'cross-source-fact-check' ); ?></h4>
 		<p>
@@ -1202,6 +1207,11 @@ final class ConnectionsPage {
 				<?php endif; ?>
 			<?php endif; ?>
 		</p>
+		<div data-fc="starts">
+			<?php foreach ( self::openhands_starts_lines( $starts ) as $line ) : ?>
+				<p class="fc-starts fc-starts-<?php echo esc_attr( $line[0] ); ?>"><?php echo esc_html( $line[1] ); ?></p>
+			<?php endforeach; ?>
+		</div>
 		<?php $warm = Warmup::state(); ?>
 		<?php if ( $warm ) : ?>
 			<p class="fc-note">
@@ -1226,9 +1236,47 @@ final class ConnectionsPage {
 			<input type="hidden" name="action" value="factchecker_connection_openhands_init">
 			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
 			<?php wp_nonce_field( 'factchecker_connection_openhands_init' ); ?>
-			<?php submit_button( '' === $conversation ? __( 'Initialize', 'cross-source-fact-check' ) : __( 'Initialize again', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+			<?php submit_button( '' === $conversation ? __( 'Initialize', 'cross-source-fact-check' ) : __( 'Initialize again', 'cross-source-fact-check' ), 'secondary', 'submit', false, $blocked ? array( 'disabled' => 'disabled' ) : null ); ?>
 		</form>
 		<?php
+	}
+
+	/**
+	 * Start counter and cost hint for the OpenHands tab.
+	 *
+	 * @param array<string,mixed>|null $starts Last known answer of /api/quota/status.
+	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|bad|info, text].
+	 */
+	public static function openhands_starts_lines( ?array $starts ): array {
+		if ( null === $starts ) {
+			return array( array( 'info', __( 'Sandbox starts today: not read yet. Press "Check" to read the daily quota.', 'cross-source-fact-check' ) ) );
+		}
+		$remaining = (int) ( $starts['remaining'] ?? 0 );
+		$limit     = (int) ( $starts['daily_limit'] ?? 0 );
+		$lines     = array(
+			array(
+				$remaining <= 3 ? 'bad' : 'ok',
+				sprintf(
+					/* translators: 1: starts left, 2: daily limit */
+					_n( '%1$s of %2$s sandbox start left today', '%1$s of %2$s sandbox starts left today', $limit, 'cross-source-fact-check' ),
+					self::num( (float) $remaining ),
+					self::num( (float) $limit )
+				),
+			),
+		);
+		if ( $remaining <= 0 ) {
+			$text  = __( 'No sandbox start left today. Running sessions stay usable.', 'cross-source-fact-check' );
+			$reset = strtotime( (string) ( $starts['reset_at'] ?? '' ) );
+			if ( false !== $reset ) {
+				/* translators: %s: date and time of the reset */
+				$text .= ' ' . sprintf( __( 'A new start is possible after the reset at %s.', 'cross-source-fact-check' ), self::time( $reset ) );
+			}
+			$lines[] = array( 'bad', $text );
+		} else {
+			/* translators: %d: daily limit */
+			$lines[] = array( 'info', sprintf( __( 'A new sandbox start counts as 1 of %d starts today.', 'cross-source-fact-check' ), $limit ) );
+		}
+		return $lines;
 	}
 
 	/**

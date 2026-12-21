@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Bulgarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T20:37:44+00:00\n"
+"PO-Revision-Date: 2026-12-21T20:41:08+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -75,8 +75,8 @@ msgstr "Настройки"
 
 #: src/Admin/Branding.php:51
 #: src/Admin/ConnectionsPage.php:68
-#: src/Admin/ConnectionsPage.php:791
-#: src/Admin/ConnectionsPage.php:841
+#: src/Admin/ConnectionsPage.php:794
+#: src/Admin/ConnectionsPage.php:844
 msgid "Connections"
 msgstr "Връзки"
 
@@ -192,11 +192,11 @@ msgstr "Липсва лимит"
 msgid "%d ms"
 msgstr "%d ms"
 
-#: src/Admin/ConnectionsPage.php:294
+#: src/Admin/ConnectionsPage.php:295
 msgid "Limit taken over from the update, please review."
 msgstr "Лимитът е взет от актуализацията, моля, прегледайте го."
 
-#: src/Admin/ConnectionsPage.php:395
+#: src/Admin/ConnectionsPage.php:398
 #: src/Admin/EventsPage.php:244
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
@@ -218,278 +218,278 @@ msgstr "Лимитът е взет от актуализацията, моля, 
 msgid "You are not allowed to do this."
 msgstr "Нямате право да правите това."
 
-#: src/Admin/ConnectionsPage.php:435
-#: src/Admin/ConnectionsPage.php:478
-#: src/Admin/ConnectionsPage.php:508
-#: src/Admin/ConnectionsPage.php:522
-#: src/Admin/ConnectionsPage.php:537
-#: src/Admin/ConnectionsPage.php:566
+#: src/Admin/ConnectionsPage.php:438
+#: src/Admin/ConnectionsPage.php:481
+#: src/Admin/ConnectionsPage.php:511
+#: src/Admin/ConnectionsPage.php:525
+#: src/Admin/ConnectionsPage.php:540
+#: src/Admin/ConnectionsPage.php:569
 msgid "Connection not found."
 msgstr "Връзката не е намерена."
 
-#: src/Admin/ConnectionsPage.php:440
+#: src/Admin/ConnectionsPage.php:443
 #: src/Admin/HelpPage.php:93
 #: src/Admin/SourcesDrawer.php:67
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Запазено."
 
-#: src/Admin/ConnectionsPage.php:454
+#: src/Admin/ConnectionsPage.php:457
 msgid "Unknown kind of connection."
 msgstr "Непознат вид връзка."
 
-#: src/Admin/ConnectionsPage.php:457
+#: src/Admin/ConnectionsPage.php:460
 msgid "Connection added. Enter the key and set a limit."
 msgstr "Връзката е добавена. Въведете ключа и задайте лимит."
 
-#: src/Admin/ConnectionsPage.php:467
+#: src/Admin/ConnectionsPage.php:470
 msgid "Connection removed."
 msgstr "Връзката е премахната."
 
-#: src/Admin/ConnectionsPage.php:481
+#: src/Admin/ConnectionsPage.php:484
 msgid "This connection is now in use."
 msgstr "Тази връзка вече се използва."
 
-#: src/Admin/ConnectionsPage.php:494
+#: src/Admin/ConnectionsPage.php:497
 msgid "Unknown currency."
 msgstr "Непозната валута."
 
-#: src/Admin/ConnectionsPage.php:498
+#: src/Admin/ConnectionsPage.php:501
 msgid "Currency saved."
 msgstr "Валутата е запазена."
 
-#: src/Admin/ConnectionsPage.php:512
+#: src/Admin/ConnectionsPage.php:515
 msgid "Key and rights checked."
 msgstr "Ключът и правата са проверени."
 
-#: src/Admin/ConnectionsPage.php:527
+#: src/Admin/ConnectionsPage.php:530
 msgid "Connector tested with OpenAI."
 msgstr "Конекторът е тестван с OpenAI."
 
-#: src/Admin/ConnectionsPage.php:556
+#: src/Admin/ConnectionsPage.php:559
 msgid "Connectors checked."
 msgstr "Конекторите са проверени."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:574
+#: src/Admin/ConnectionsPage.php:577
 #, php-format
 msgid "Fetched: %d posts."
 msgstr "Изтеглени: %d публикации."
 
-#: src/Admin/ConnectionsPage.php:581
+#: src/Admin/ConnectionsPage.php:584
 msgid "A new pickup key was created. It is shown once below; the old key no longer works."
 msgstr "Създаден е нов ключ за изтегляне. Показва се само веднъж по-долу; старият ключ вече не работи."
 
 #. translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:587
+#: src/Admin/ConnectionsPage.php:590
 #, php-format
 msgid "Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued."
 msgstr "Сравнено. Липсват там: %1$d, различни: %2$d, за кошчето: %3$d, почистени: %4$d. Поправките са поставени в опашката."
 
 #. translators: %d: number of entries
-#: src/Admin/ConnectionsPage.php:594
+#: src/Admin/ConnectionsPage.php:597
 #, php-format
 msgid "%d entries are tried again."
 msgstr "%d записа се опитват отново."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:598
+#: src/Admin/ConnectionsPage.php:601
 #, php-format
 msgid "%d posts are queued for transfer."
 msgstr "%d публикации са поставени в опашката за прехвърляне."
 
 #. translators: 1: sent, 2: failed
-#: src/Admin/ConnectionsPage.php:602
+#: src/Admin/ConnectionsPage.php:605
 #, php-format
 msgid "Sent: %1$d, failed: %2$d."
 msgstr "Изпратени: %1$d, неуспешни: %2$d."
 
 #. translators: %d: failures in a row
-#: src/Admin/ConnectionsPage.php:615
+#: src/Admin/ConnectionsPage.php:618
 #, php-format
 msgid "Error: the last %d transfers in a row failed."
 msgstr "Грешка: последните %d прехвърляния поред са неуспешни."
 
-#: src/Admin/ConnectionsPage.php:617
+#: src/Admin/ConnectionsPage.php:620
 msgid "Warning: a transfer failed; it is tried again automatically."
 msgstr "Предупреждение: прехвърляне е неуспешно; ще бъде опитано отново автоматично."
 
 #. translators: 1: queued, 2: waiting for retry
-#: src/Admin/ConnectionsPage.php:623
+#: src/Admin/ConnectionsPage.php:626
 #, php-format
 msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
 msgstr "В опашката: %1$d. Спрени след твърде много опити: %2$d."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:626
+#: src/Admin/ConnectionsPage.php:629
 #, php-format
 msgid "Last successful transfer: %s."
 msgstr "Последно успешно прехвърляне: %s."
 
-#: src/Admin/ConnectionsPage.php:648
-#: src/Admin/ConnectionsPage.php:695
+#: src/Admin/ConnectionsPage.php:651
+#: src/Admin/ConnectionsPage.php:698
 #: src/Mirror/Display.php:73
 msgid "Transfer"
 msgstr "Прехвърляне"
 
-#: src/Admin/ConnectionsPage.php:659
+#: src/Admin/ConnectionsPage.php:662
 msgid "Create pickup key"
 msgstr "Създаване на ключ за изтегляне"
 
-#: src/Admin/ConnectionsPage.php:659
+#: src/Admin/ConnectionsPage.php:662
 msgid "Create a new pickup key"
 msgstr "Създаване на нов ключ за изтегляне"
 
-#: src/Admin/ConnectionsPage.php:661
+#: src/Admin/ConnectionsPage.php:664
 msgid "Send now"
 msgstr "Изпращане сега"
 
-#: src/Admin/ConnectionsPage.php:662
+#: src/Admin/ConnectionsPage.php:665
 msgid "Retry"
 msgstr "Опитай отново"
 
-#: src/Admin/ConnectionsPage.php:663
+#: src/Admin/ConnectionsPage.php:666
 msgid "Queue all posts"
 msgstr "Постави всички публикации в опашката"
 
-#: src/Admin/ConnectionsPage.php:664
+#: src/Admin/ConnectionsPage.php:667
 msgid "Compare now"
 msgstr "Сравни сега"
 
-#: src/Admin/ConnectionsPage.php:668
+#: src/Admin/ConnectionsPage.php:671
 msgid "Pickup key (shown once, enter it on the display instance):"
 msgstr "Ключ за изтегляне (показва се само веднъж, въведете го в екземпляра за показване):"
 
 #. translators: 1: date and time, 2: missing, 3: different, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:675
+#: src/Admin/ConnectionsPage.php:678
 #, php-format
 msgid "Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d."
 msgstr "Последно сравнение: %1$s. Липсват там: %2$d, различни: %3$d, почистени: %4$d."
 
-#: src/Admin/ConnectionsPage.php:682
+#: src/Admin/ConnectionsPage.php:685
 msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
 msgstr "Промените се изпращат около минута след като са направени. Изтриването на публикация тук я премества в кошчето на екземпляра за показване. Промените в екземпляра за показване се презаписват."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:699
+#: src/Admin/ConnectionsPage.php:702
 #, php-format
 msgid "Last successful pull: %s."
 msgstr "Последно успешно изтегляне: %s."
 
-#: src/Admin/ConnectionsPage.php:704
+#: src/Admin/ConnectionsPage.php:707
 msgid "Posts are fetched every 15 minutes. What is changed here is overwritten by the executor."
 msgstr "Публикациите се изтеглят на всеки 15 минути. Промените, направени тук, се презаписват от изпълнителя."
 
-#: src/Admin/ConnectionsPage.php:710
+#: src/Admin/ConnectionsPage.php:713
 #: src/Admin/SourcesDrawer.php:162
 msgid "Fetch now"
 msgstr "Изтегли сега"
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:725
+#: src/Admin/ConnectionsPage.php:728
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Създадени са пясъчникът %1$s и опорният разговор %2$s."
 
-#: src/Admin/ConnectionsPage.php:779
-#: src/Admin/ConnectionsPage.php:802
+#: src/Admin/ConnectionsPage.php:782
+#: src/Admin/ConnectionsPage.php:805
 msgid "Overview"
 msgstr "Общ преглед"
 
-#: src/Admin/ConnectionsPage.php:780
+#: src/Admin/ConnectionsPage.php:783
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Конектори"
 
-#: src/Admin/ConnectionsPage.php:781
-#: src/Admin/ConnectionsPage.php:1108
-#: src/Admin/ConnectionsPage.php:1550
+#: src/Admin/ConnectionsPage.php:784
+#: src/Admin/ConnectionsPage.php:1111
+#: src/Admin/ConnectionsPage.php:1598
 msgid "Currency"
 msgstr "Валута"
 
-#: src/Admin/ConnectionsPage.php:797
+#: src/Admin/ConnectionsPage.php:800
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "Платените услуги работят само след като е зададен лимит. Проверките тук са безплатни. Ключовете никога не се показват отново след запазване."
 
-#: src/Admin/ConnectionsPage.php:859
+#: src/Admin/ConnectionsPage.php:862
 msgid "No connection yet. Add one below."
 msgstr "Все още няма връзка. Добавете такава по-долу."
 
-#: src/Admin/ConnectionsPage.php:866
+#: src/Admin/ConnectionsPage.php:869
 #: src/Admin/StatsPage.php:254
 msgid "Connection"
 msgstr "Връзка"
 
-#: src/Admin/ConnectionsPage.php:867
+#: src/Admin/ConnectionsPage.php:870
 #: src/Admin/SettingsPage.php:886
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Състояние"
 
-#: src/Admin/ConnectionsPage.php:868
+#: src/Admin/ConnectionsPage.php:871
 msgid "Account, model, response time"
 msgstr "Акаунт, модел, време за отговор"
 
-#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:872
 msgid "Balance or limit"
 msgstr "Баланс или лимит"
 
-#: src/Admin/ConnectionsPage.php:870
+#: src/Admin/ConnectionsPage.php:873
 msgid "Last error"
 msgstr "Последна грешка"
 
-#: src/Admin/ConnectionsPage.php:871
+#: src/Admin/ConnectionsPage.php:874
 msgid "Actions"
 msgstr "Действия"
 
-#: src/Admin/ConnectionsPage.php:882
-#: src/Admin/ConnectionsPage.php:955
+#: src/Admin/ConnectionsPage.php:885
+#: src/Admin/ConnectionsPage.php:958
 msgid "in use"
 msgstr "в употреба"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:885
+#: src/Admin/ConnectionsPage.php:888
 #, php-format
 msgid "Linked: %s"
 msgstr "Свързано: %s"
 
-#: src/Admin/ConnectionsPage.php:892
-#: src/Admin/ConnectionsPage.php:1141
+#: src/Admin/ConnectionsPage.php:895
+#: src/Admin/ConnectionsPage.php:1144
 msgid "Check"
 msgstr "Проверка"
 
-#: src/Admin/ConnectionsPage.php:897
+#: src/Admin/ConnectionsPage.php:900
 msgid "Check all"
 msgstr "Провери всички"
 
-#: src/Admin/ConnectionsPage.php:943
+#: src/Admin/ConnectionsPage.php:946
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Тези директни връзки са заместителят. Приставката първо опитва конекторите (вижте Конектори) и използва тях само когато никой конектор не може да отговори. Директните връзки ще бъдат премахнати в по-късна версия."
 
-#: src/Admin/ConnectionsPage.php:967
+#: src/Admin/ConnectionsPage.php:970
 msgid "No connection of this kind yet."
 msgstr "Все още няма връзка от този вид."
 
-#: src/Admin/ConnectionsPage.php:973
+#: src/Admin/ConnectionsPage.php:976
 msgid "Add a connection"
 msgstr "Добавяне на връзка"
 
-#: src/Admin/ConnectionsPage.php:979
+#: src/Admin/ConnectionsPage.php:982
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Име (по избор)"
 
-#: src/Admin/ConnectionsPage.php:980
+#: src/Admin/ConnectionsPage.php:983
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Добави"
 
-#: src/Admin/ConnectionsPage.php:998
+#: src/Admin/ConnectionsPage.php:1001
 msgid "Token use per model"
 msgstr "Използване на токени по модел"
 
-#: src/Admin/ConnectionsPage.php:1000
+#: src/Admin/ConnectionsPage.php:1003
 #: src/Admin/StatsPage.php:254
 #: src/Admin/StatsPage.php:317
 #: src/Admin/StatsPage.php:332
@@ -498,99 +498,99 @@ msgstr "Използване на токени по модел"
 msgid "Model"
 msgstr "Модел"
 
-#: src/Admin/ConnectionsPage.php:1001
+#: src/Admin/ConnectionsPage.php:1004
 #: src/Admin/StatsPage.php:254
 msgid "Calls"
 msgstr "Заявки"
 
-#: src/Admin/ConnectionsPage.php:1002
+#: src/Admin/ConnectionsPage.php:1005
 msgid "Input tokens"
 msgstr "Входящи токени"
 
-#: src/Admin/ConnectionsPage.php:1003
+#: src/Admin/ConnectionsPage.php:1006
 msgid "Output tokens"
 msgstr "Изходящи токени"
 
-#: src/Admin/ConnectionsPage.php:1004
+#: src/Admin/ConnectionsPage.php:1007
 msgid "of which thinking"
 msgstr "от които разсъждение"
 
-#: src/Admin/ConnectionsPage.php:1005
+#: src/Admin/ConnectionsPage.php:1008
 msgid "Average cost per call"
 msgstr "Средна цена на заявка"
 
-#: src/Admin/ConnectionsPage.php:1040
+#: src/Admin/ConnectionsPage.php:1043
 msgid "Saving this form confirms it."
 msgstr "Запазването на този формуляр го потвърждава."
 
-#: src/Admin/ConnectionsPage.php:1048
+#: src/Admin/ConnectionsPage.php:1051
 msgid "Last error:"
 msgstr "Последна грешка:"
 
-#: src/Admin/ConnectionsPage.php:1065
+#: src/Admin/ConnectionsPage.php:1068
 #: src/Admin/SourcesDrawer.php:154
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
 msgstr "Име"
 
-#: src/Admin/ConnectionsPage.php:1069
+#: src/Admin/ConnectionsPage.php:1072
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Включено"
 
-#: src/Admin/ConnectionsPage.php:1070
+#: src/Admin/ConnectionsPage.php:1073
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Използвай тази връзка (изключването запазва ключа)"
 
-#: src/Admin/ConnectionsPage.php:1079
+#: src/Admin/ConnectionsPage.php:1082
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "запазен – оставете празно, за да го запазите"
 
-#: src/Admin/ConnectionsPage.php:1081
+#: src/Admin/ConnectionsPage.php:1084
 msgid "Delete the saved key"
 msgstr "Изтрий запазения ключ"
 
-#: src/Admin/ConnectionsPage.php:1096
+#: src/Admin/ConnectionsPage.php:1099
 msgid "Limit: calls per day"
 msgstr "Лимит: заявки на ден"
 
-#: src/Admin/ConnectionsPage.php:1100
+#: src/Admin/ConnectionsPage.php:1103
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Тази услуга е платена и работи само след като е зададен лимит (заявки или сума)."
 
-#: src/Admin/ConnectionsPage.php:1100
+#: src/Admin/ConnectionsPage.php:1103
 msgid "Optional. This service runs without a limit."
 msgstr "По избор. Тази услуга работи без лимит."
 
-#: src/Admin/ConnectionsPage.php:1105
+#: src/Admin/ConnectionsPage.php:1108
 msgid "Limit: amount per day"
 msgstr "Лимит: сума на ден"
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1118
+#: src/Admin/ConnectionsPage.php:1121
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Приблизително: 1 USD = %1$s %2$s към %3$s (курсът при запазване)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1121
+#: src/Admin/ConnectionsPage.php:1124
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Доставчиците таксуват в щатски долари. Приблизително: 1 USD = %1$s %2$s към %3$s (вижте Валута по-долу)."
 
-#: src/Admin/ConnectionsPage.php:1134
+#: src/Admin/ConnectionsPage.php:1137
 #: src/Admin/HelpPage.php:113
 msgid "Position"
 msgstr "Позиция"
 
-#: src/Admin/ConnectionsPage.php:1136
+#: src/Admin/ConnectionsPage.php:1139
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Най-малкото число се опитва първо, останалите служат като резерва."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1140
+#: src/Admin/ConnectionsPage.php:1143
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:161
 #: src/Connectors/Admin.php:450
@@ -598,111 +598,139 @@ msgstr "Най-малкото число се опитва първо, оста�
 msgid "Save"
 msgstr "Запази"
 
-#: src/Admin/ConnectionsPage.php:1150
+#: src/Admin/ConnectionsPage.php:1153
 msgid "This connection is in use."
 msgstr "Тази връзка се използва."
 
-#: src/Admin/ConnectionsPage.php:1152
+#: src/Admin/ConnectionsPage.php:1155
 msgid "Use as the connection in use"
 msgstr "Използвай като текуща връзка"
 
-#: src/Admin/ConnectionsPage.php:1176
+#: src/Admin/ConnectionsPage.php:1179
 msgid "Remove this connection"
 msgstr "Премахни тази връзка"
 
-#: src/Admin/ConnectionsPage.php:1191
+#: src/Admin/ConnectionsPage.php:1196
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: пясъчник и опорен разговор"
 
-#: src/Admin/ConnectionsPage.php:1194
+#: src/Admin/ConnectionsPage.php:1199
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Още не е инициализирано. Инициализирането създава пясъчник и стартира върху него опорен разговор, който получава всички заявки за проверка."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1198
+#: src/Admin/ConnectionsPage.php:1203
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Пясъчник %1$s, опорен разговор %2$s."
 
-#: src/Admin/ConnectionsPage.php:1201
+#: src/Admin/ConnectionsPage.php:1206
 msgid "Open in OpenHands"
 msgstr "Отвори в OpenHands"
 
-#: src/Admin/ConnectionsPage.php:1208
+#: src/Admin/ConnectionsPage.php:1218
 msgid "Warm-up at run start:"
 msgstr "Загряване в началото на изпълнението:"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1212
+#: src/Admin/ConnectionsPage.php:1222
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Последен опит в %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1221
+#: src/Admin/ConnectionsPage.php:1231
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Отговорът се очаква от %s UTC. Докато чака, не се изпраща втора задача; закъснял отговор се взема при следващото изпълнение."
 
-#: src/Admin/ConnectionsPage.php:1229
+#: src/Admin/ConnectionsPage.php:1239
 msgid "Initialize"
 msgstr "Инициализирай"
 
-#: src/Admin/ConnectionsPage.php:1229
+#: src/Admin/ConnectionsPage.php:1239
 msgid "Initialize again"
 msgstr "Инициализирай отново"
 
-#: src/Admin/ConnectionsPage.php:1254
-#: src/Admin/ConnectionsPage.php:1315
-#: src/Admin/ConnectionsPage.php:1395
+#: src/Admin/ConnectionsPage.php:1252
+msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
+msgstr "Стартирания на sandbox днес: още не са прочетени. Натиснете „Проверка“, за да прочетете дневния лимит."
+
+#. translators: 1: starts left, 2: daily limit
+#: src/Admin/ConnectionsPage.php:1261
+#, php-format
+msgid "%1$s of %2$s sandbox start left today"
+msgid_plural "%1$s of %2$s sandbox starts left today"
+msgstr[0] "%1$s от %2$s стартиране на sandbox остава днес"
+msgstr[1] "%1$s от %2$s стартирания на sandbox остават днес"
+
+#: src/Admin/ConnectionsPage.php:1268
+msgid "No sandbox start left today. Running sessions stay usable."
+msgstr "Днес не остава стартиране на sandbox. Активните сесии остават използваеми."
+
+#. translators: %s: date and time of the reset
+#: src/Admin/ConnectionsPage.php:1272
+#, php-format
+msgid "A new start is possible after the reset at %s."
+msgstr "Ново стартиране ще е възможно след нулирането в %s."
+
+#. translators: %d: daily limit
+#: src/Admin/ConnectionsPage.php:1277
+#, php-format
+msgid "A new sandbox start counts as 1 of %d starts today."
+msgstr "Ново стартиране на sandbox се брои като 1 от %d стартирания днес."
+
+#: src/Admin/ConnectionsPage.php:1302
+#: src/Admin/ConnectionsPage.php:1363
+#: src/Admin/ConnectionsPage.php:1443
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
 msgid "No key entered."
 msgstr "Не е въведен ключ."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1261
-#: src/Admin/ConnectionsPage.php:1324
-#: src/Admin/ConnectionsPage.php:1408
+#: src/Admin/ConnectionsPage.php:1309
+#: src/Admin/ConnectionsPage.php:1372
+#: src/Admin/ConnectionsPage.php:1456
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Ключът е отхвърлен (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1263
+#: src/Admin/ConnectionsPage.php:1311
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "Ключът изглежда като административен ключ. Административните ключове са предназначени за управление на организацията; ако OpenAI го отхвърли тук, създайте обикновен ключ за проект."
 
-#: src/Admin/ConnectionsPage.php:1267
+#: src/Admin/ConnectionsPage.php:1315
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Сървърът е достъпен, ключът (ако е необходим) е приет."
 
-#: src/Admin/ConnectionsPage.php:1267
+#: src/Admin/ConnectionsPage.php:1315
 msgid "API key accepted: it can list models."
 msgstr "API ключът е приет: може да изброява моделите."
 
-#: src/Admin/ConnectionsPage.php:1269
+#: src/Admin/ConnectionsPage.php:1317
 msgid "Key type: project key."
 msgstr "Тип ключ: ключ за проект."
 
-#: src/Admin/ConnectionsPage.php:1270
+#: src/Admin/ConnectionsPage.php:1318
 msgid "Key type: service account key."
 msgstr "Тип ключ: ключ на служебен акаунт."
 
-#: src/Admin/ConnectionsPage.php:1271
+#: src/Admin/ConnectionsPage.php:1319
 msgid "Key type: older key (usable)."
 msgstr "Тип ключ: по-стар ключ (използваем)."
 
-#: src/Admin/ConnectionsPage.php:1276
+#: src/Admin/ConnectionsPage.php:1324
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "Ключът изглежда като административен ключ. OpenAI го прие за списъка с модели, но той е предназначен за управление на организацията; използвайте обикновен ключ за проект за проверките."
 
-#: src/Admin/ConnectionsPage.php:1280
+#: src/Admin/ConnectionsPage.php:1328
 msgid "The model list is empty."
 msgstr "Списъкът с модели е празен."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1283
-#: src/Admin/ConnectionsPage.php:1412
+#: src/Admin/ConnectionsPage.php:1331
+#: src/Admin/ConnectionsPage.php:1460
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -710,87 +738,87 @@ msgstr[0] "%d наличен модел."
 msgstr[1] "%d налични модела."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1287
-#: src/Admin/ConnectionsPage.php:1415
+#: src/Admin/ConnectionsPage.php:1335
+#: src/Admin/ConnectionsPage.php:1463
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Зададеният модел %s не е в списъка на този ключ."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1290
+#: src/Admin/ConnectionsPage.php:1338
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Зададеният модел %s е в списъка."
 
-#: src/Admin/ConnectionsPage.php:1292
+#: src/Admin/ConnectionsPage.php:1340
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Възможности и размер на контекста: не могат да бъдат запитани (списъкът с модели на този API не ги предоставя)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1295
+#: src/Admin/ConnectionsPage.php:1343
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Зададеният модел се изключва на %s. Преминете навреме към по-нов."
 
-#: src/Admin/ConnectionsPage.php:1299
+#: src/Admin/ConnectionsPage.php:1347
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Ограничения на честотата: не могат да бъдат запитани (идват с отговорите на модела, не със списъка с модели)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1327
+#: src/Admin/ConnectionsPage.php:1375
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "Сървърът отговори с HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1330
+#: src/Admin/ConnectionsPage.php:1378
 msgid "Key accepted by OpenHands Cloud."
 msgstr "Ключът е приет от OpenHands Cloud."
 
-#: src/Admin/ConnectionsPage.php:1330
+#: src/Admin/ConnectionsPage.php:1378
 msgid "Key accepted by your own OpenHands server."
 msgstr "Ключът е приет от вашия собствен сървър OpenHands."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1333
+#: src/Admin/ConnectionsPage.php:1381
 #, php-format
 msgid "Account: %s"
 msgstr "Акаунт: %s"
 
-#: src/Admin/ConnectionsPage.php:1335
+#: src/Admin/ConnectionsPage.php:1383
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Тип ключ: не може да бъде запитан (ключовете на OpenHands нямат четим префикс; решава отговорът на сървъра)."
 
-#: src/Admin/ConnectionsPage.php:1338
+#: src/Admin/ConnectionsPage.php:1386
 #: src/AI/Warmup.php:119
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Пясъчникът и опорният разговор липсват: щракнете върху „Инициализирай“."
 
-#: src/Admin/ConnectionsPage.php:1340
+#: src/Admin/ConnectionsPage.php:1388
 #: src/AI/Warmup.php:113
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "Опорният разговор вече не съществува: щракнете върху „Инициализирай отново“."
 
-#: src/Admin/ConnectionsPage.php:1344
+#: src/Admin/ConnectionsPage.php:1392
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "Опорният разговор съществува, пясъчникът работи."
 
-#: src/Admin/ConnectionsPage.php:1346
+#: src/Admin/ConnectionsPage.php:1394
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "Опорният разговор съществува, пясъчникът е на пауза. Събужда се при следващата проверка; тази проверка не го събужда."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1349
+#: src/Admin/ConnectionsPage.php:1397
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "Опорният разговор съществува, но пясъчникът е в състояние %s: щракнете върху „Инициализирай отново“."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1352
+#: src/Admin/ConnectionsPage.php:1400
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Опорният разговор съществува, състояние на пясъчника: %s."
 
-#: src/Admin/ConnectionsPage.php:1352
+#: src/Admin/ConnectionsPage.php:1400
 #: src/Admin/SourcesAdmin.php:817
 #: src/AI/Connectors.php:434
 #: src/Publish/Renderer.php:541
@@ -801,167 +829,167 @@ msgstr "Опорният разговор съществува, състояни
 msgid "unknown"
 msgstr "неизвестно"
 
-#: src/Admin/ConnectionsPage.php:1355
+#: src/Admin/ConnectionsPage.php:1403
 msgid "Anchor conversation: could not be determined."
 msgstr "Опорен разговор: не можа да бъде определен."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1359
+#: src/Admin/ConnectionsPage.php:1407
 #, php-format
 msgid "Model: %s"
 msgstr "Модел: %s"
 
-#: src/Admin/ConnectionsPage.php:1359
+#: src/Admin/ConnectionsPage.php:1407
 msgid "Model: account default (set in OpenHands)."
 msgstr "Модел: по подразбиране за акаунта (задава се в OpenHands)."
 
-#: src/Admin/ConnectionsPage.php:1360
+#: src/Admin/ConnectionsPage.php:1408
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Списък с модели и възможности: не могат да бъдат запитани (API на приложението OpenHands не ги предоставя)."
 
-#: src/Admin/ConnectionsPage.php:1361
+#: src/Admin/ConnectionsPage.php:1409
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Инструментите (конекторите) са включени в настройките на тази връзка."
 
-#: src/Admin/ConnectionsPage.php:1361
+#: src/Admin/ConnectionsPage.php:1409
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Инструментите (конекторите) са изключени в настройките на тази връзка."
 
-#: src/Admin/ConnectionsPage.php:1364
+#: src/Admin/ConnectionsPage.php:1412
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Ограничения на честотата и баланс на акаунта: не могат да бъдат запитани (сървърът не изпраща такива)."
 
-#: src/Admin/ConnectionsPage.php:1370
+#: src/Admin/ConnectionsPage.php:1418
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Собствен сървър: работи без лимит на тази приставка."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1373
+#: src/Admin/ConnectionsPage.php:1421
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Лимит на тази приставка: %d заявки на ден."
 
-#: src/Admin/ConnectionsPage.php:1398
+#: src/Admin/ConnectionsPage.php:1446
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Административен ключ: управлява организацията, но не може да извиква Claude. Въведете обикновен API ключ от Console."
 
-#: src/Admin/ConnectionsPage.php:1401
+#: src/Admin/ConnectionsPage.php:1449
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Това прилича на токен за вход с абонамент, а не на API ключ. Въведете API ключ от Console."
 
-#: src/Admin/ConnectionsPage.php:1410
+#: src/Admin/ConnectionsPage.php:1458
 msgid "API key accepted: it can call Claude."
 msgstr "API ключът е приет: може да извиква Claude."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1418
+#: src/Admin/ConnectionsPage.php:1466
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s може: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1422
+#: src/Admin/ConnectionsPage.php:1470
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Зададеният модел се оттегля на %s. Преминете навреме към по-нов."
 
-#: src/Admin/ConnectionsPage.php:1427
+#: src/Admin/ConnectionsPage.php:1475
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (бета): има достъп (проверено е само четене; нищо не се създава)."
 
-#: src/Admin/ConnectionsPage.php:1429
+#: src/Admin/ConnectionsPage.php:1477
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (бета): не е включено за този ключ."
 
-#: src/Admin/ConnectionsPage.php:1431
+#: src/Admin/ConnectionsPage.php:1479
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (бета): не можа да бъде определено."
 
-#: src/Admin/ConnectionsPage.php:1447
+#: src/Admin/ConnectionsPage.php:1495
 msgid "Key and rights"
 msgstr "Ключ и права"
 
-#: src/Admin/ConnectionsPage.php:1449
+#: src/Admin/ConnectionsPage.php:1497
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Още не е проверено. Проверката само чете (ключ, модели, състояние на връзката) и не струва нищо."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1459
-#: src/Admin/ConnectionsPage.php:1492
+#: src/Admin/ConnectionsPage.php:1507
+#: src/Admin/ConnectionsPage.php:1540
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Проверено %s."
 
-#: src/Admin/ConnectionsPage.php:1467
+#: src/Admin/ConnectionsPage.php:1515
 msgid "Check key and rights"
 msgstr "Провери ключа и правата"
 
-#: src/Admin/ConnectionsPage.php:1480
+#: src/Admin/ConnectionsPage.php:1528
 msgid "Linked connectors (MCP)"
 msgstr "Свързани конектори (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1482
+#: src/Admin/ConnectionsPage.php:1530
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Още не е проверено. Проверката само изброява инструментите; не извиква модел и не струва нищо."
 
-#: src/Admin/ConnectionsPage.php:1500
+#: src/Admin/ConnectionsPage.php:1548
 msgid "Check connectors"
 msgstr "Провери конекторите"
 
-#: src/Admin/ConnectionsPage.php:1519
+#: src/Admin/ConnectionsPage.php:1567
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Конектор чрез OpenAI (струва няколко токена)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1529
+#: src/Admin/ConnectionsPage.php:1577
 #, php-format
 msgid "Tested %s."
 msgstr "Тествано %s."
 
-#: src/Admin/ConnectionsPage.php:1533
+#: src/Admin/ConnectionsPage.php:1581
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Още не е тествано. Този тест прави една малка заявка към OpenAI, която внася разрешените инструменти; използва токени, брои се като една проверка с инструменти днес и спазва лимитите на тази връзка. Изпълнява се само когато натиснете бутона."
 
-#: src/Admin/ConnectionsPage.php:1539
+#: src/Admin/ConnectionsPage.php:1587
 msgid "Test with OpenAI"
 msgstr "Тествай с OpenAI"
 
-#: src/Admin/ConnectionsPage.php:1556
+#: src/Admin/ConnectionsPage.php:1604
 msgid "Currency of limits"
 msgstr "Валута на лимитите"
 
-#: src/Admin/ConnectionsPage.php:1563
+#: src/Admin/ConnectionsPage.php:1611
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Предварително зададена според езика на сайта. Доставчиците таксуват в щатски долари."
 
-#: src/Admin/ConnectionsPage.php:1567
+#: src/Admin/ConnectionsPage.php:1615
 msgid "Rate (units per 1 USD)"
 msgstr "Курс (единици за 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1573
+#: src/Admin/ConnectionsPage.php:1621
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Сега: 1 USD = %2$s %1$s, към %3$s. Вградените приблизителни стойности не се обновяват автоматично; няма справка на живо. Въведете актуалния курс сами. Сумите в прегледа са приблизителни (≈)."
 
-#: src/Admin/ConnectionsPage.php:1579
+#: src/Admin/ConnectionsPage.php:1627
 msgid "Save currency"
 msgstr "Запази валутата"
 
-#: src/Admin/ConnectionsPage.php:1589
+#: src/Admin/ConnectionsPage.php:1637
 msgid "External services"
 msgstr "Външни услуги"
 
-#: src/Admin/ConnectionsPage.php:1590
+#: src/Admin/ConnectionsPage.php:1638
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Нищо не се изпраща, преди да въведете ключ и да включите връзка."
 
-#: src/Admin/ConnectionsPage.php:1597
+#: src/Admin/ConnectionsPage.php:1645
 msgid "Terms"
 msgstr "Условия"
 
-#: src/Admin/ConnectionsPage.php:1600
+#: src/Admin/ConnectionsPage.php:1648
 msgid "Privacy"
 msgstr "Поверителност"
 
@@ -3175,7 +3203,7 @@ msgstr "Отвори Връзки"
 
 #: src/AI/Anthropic.php:42
 #: src/AI/OpenAI.php:34
-#: src/AI/OpenHands.php:74
+#: src/AI/OpenHands.php:75
 #: src/Fetch/Drivers/Tavily.php:58
 #: src/Fetch/Drivers/Yep.php:56
 #: src/Publish/Image/Fal.php:69
@@ -3375,7 +3403,7 @@ msgid "Allowed but not offered by the server: %s"
 msgstr "Разрешени, но не предлагани от сървъра: %s"
 
 #: src/AI/Http.php:98
-#: src/AI/OpenHands.php:610
+#: src/AI/OpenHands.php:674
 msgid "The answer contains no valid JSON."
 msgstr "Отговорът не съдържа валиден JSON."
 
@@ -3384,7 +3412,7 @@ msgid "Ollama (local)"
 msgstr "Ollama (локален)"
 
 #: src/AI/Ollama.php:36
-#: src/AI/OpenHands.php:73
+#: src/AI/OpenHands.php:74
 msgid "Server URL"
 msgstr "URL на сървъра"
 
@@ -3518,147 +3546,151 @@ msgstr "Сървърът е достъпен, но моделът %s не се �
 msgid "Connected, %d models available."
 msgstr "Свързано, налични са %d модела."
 
-#: src/AI/OpenHands.php:75
+#: src/AI/OpenHands.php:76
 msgid "Model as provider/model (empty = account default)"
 msgstr "Модел във вида доставчик/модел (празно = по подразбиране за акаунта)"
 
-#: src/AI/OpenHands.php:77
+#: src/AI/OpenHands.php:78
 msgid "Tools: let the agent use the connectors set up in OpenHands (applies to the next \"Initialize\")"
 msgstr "Инструменти: позволи на агента да използва конекторите, настроени в OpenHands (прилага се при следващото „Инициализирай“)"
 
-#: src/AI/OpenHands.php:81
+#: src/AI/OpenHands.php:82
 msgid "Off (no tools)"
 msgstr "Изключено (без инструменти)"
 
-#: src/AI/OpenHands.php:82
+#: src/AI/OpenHands.php:83
 msgid "On"
 msgstr "Включено"
 
-#: src/AI/OpenHands.php:86
+#: src/AI/OpenHands.php:87
 msgid "Waiting time for the start of sandbox and anchor conversation"
 msgstr "Време за изчакване на стартирането на пясъчника и опорния разговор"
 
-#: src/AI/OpenHands.php:90
+#: src/AI/OpenHands.php:91
 msgid "2 minutes"
 msgstr "2 минути"
 
-#: src/AI/OpenHands.php:91
+#: src/AI/OpenHands.php:92
 msgid "3 minutes (default)"
 msgstr "3 минути (по подразбиране)"
 
-#: src/AI/OpenHands.php:92
-#: src/AI/OpenHands.php:101
+#: src/AI/OpenHands.php:93
+#: src/AI/OpenHands.php:102
 msgid "5 minutes"
 msgstr "5 минути"
 
-#: src/AI/OpenHands.php:93
+#: src/AI/OpenHands.php:94
 msgid "10 minutes"
 msgstr "10 минути"
 
-#: src/AI/OpenHands.php:97
+#: src/AI/OpenHands.php:98
 msgid "Waiting time for an answer without any sign of life in the event log (it restarts with every new event)"
 msgstr "Време за изчакване на отговор без никакъв признак на живот в дневника на събитията (рестартира се при всяко ново събитие)"
 
-#: src/AI/OpenHands.php:102
+#: src/AI/OpenHands.php:103
 msgid "10 minutes (default)"
 msgstr "10 минути (по подразбиране)"
 
-#: src/AI/OpenHands.php:103
+#: src/AI/OpenHands.php:104
 msgid "15 minutes"
 msgstr "15 минути"
 
-#: src/AI/OpenHands.php:104
+#: src/AI/OpenHands.php:105
 msgid "30 minutes"
 msgstr "30 минути"
 
-#: src/AI/OpenHands.php:118
+#: src/AI/OpenHands.php:119
 msgid "or your own server"
 msgstr "или вашият собствен сървър"
 
-#: src/AI/OpenHands.php:119
+#: src/AI/OpenHands.php:120
 msgid "Checks and grouping decisions by an agent in a sandbox conversation."
 msgstr "Проверки и решения за групиране от агент в разговор в пясъчник."
 
-#: src/AI/OpenHands.php:120
+#: src/AI/OpenHands.php:121
 msgid "Titles and texts of the reports of an event, sent to a sandbox conversation in your account."
 msgstr "Заглавия и текстове на съобщенията на едно събитие, изпратени към разговор в пясъчник във вашия акаунт."
 
-#: src/AI/OpenHands.php:139
+#: src/AI/OpenHands.php:140
 msgid "Key valid. Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Ключът е валиден. Пясъчникът и опорният разговор липсват: щракнете върху „Инициализирай“."
 
-#: src/AI/OpenHands.php:143
+#: src/AI/OpenHands.php:144
 msgid "The anchor conversation no longer exists. Please initialize again."
 msgstr "Опорният разговор вече не съществува. Моля, инициализирайте отново."
 
-#: src/AI/OpenHands.php:249
+#: src/AI/OpenHands.php:307
+msgid "OpenHands: no sandbox start left today. Running sessions stay usable; a new start is possible again after the reset."
+msgstr "OpenHands: днес не остава стартиране на sandbox. Активните сесии остават използваеми; ново стартиране ще е отново възможно след нулирането."
+
+#: src/AI/OpenHands.php:312
 msgid "OpenHands: the sandbox was created without an ID."
 msgstr "OpenHands: пясъчникът е създаден без ID."
 
 #. translators: %s: error detail
-#: src/AI/OpenHands.php:302
+#: src/AI/OpenHands.php:366
 #, php-format
 msgid "OpenHands: start failed. %s"
 msgstr "OpenHands: стартирането е неуспешно. %s"
 
-#: src/AI/OpenHands.php:305
+#: src/AI/OpenHands.php:369
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: опорният разговор не стартира."
 
-#: src/AI/OpenHands.php:346
+#: src/AI/OpenHands.php:410
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands още не е инициализиран (пясъчникът и опорният разговор липсват)."
 
-#: src/AI/OpenHands.php:353
+#: src/AI/OpenHands.php:417
 msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
 msgstr "OpenHands: опорният разговор вече не съществува. Моля, инициализирайте отново."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:361
+#: src/AI/OpenHands.php:425
 #, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr "OpenHands: пясъчникът е в състояние %s. Моля, инициализирайте отново."
 
-#: src/AI/OpenHands.php:369
+#: src/AI/OpenHands.php:433
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: пясъчникът не става готов."
 
-#: src/AI/OpenHands.php:536
+#: src/AI/OpenHands.php:600
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr "OpenHands: опорният разговор е изчезнал. Моля, инициализирайте отново."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:540
+#: src/AI/OpenHands.php:604
 #, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr "OpenHands: изпращането е неуспешно (HTTP %d)."
 
 #. translators: %s: time of day
-#: src/AI/OpenHands.php:568
+#: src/AI/OpenHands.php:632
 #, php-format
 msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
 msgstr "OpenHands: отговорът на по-ранна задача все още се очаква (от %s). Междувременно не се изпраща втора задача."
 
-#: src/AI/OpenHands.php:671
+#: src/AI/OpenHands.php:735
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr "OpenHands: изпълнението приключи с грешка (ConversationErrorEvent)."
 
 #. translators: %d: minutes
-#: src/AI/OpenHands.php:685
+#: src/AI/OpenHands.php:749
 #, php-format
 msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
 msgstr "OpenHands: няма отговор и признак на живот в продължение на %d минути. Задачата остава в очакване; по-късно изпълнение взема закъснял отговор."
 
-#: src/AI/OpenHands.php:941
+#: src/AI/OpenHands.php:1005
 msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
 msgstr "Ключът е валиден. Пясъчникът и опорният разговор все още липсват: щракнете върху „Инициализирай“."
 
-#: src/AI/OpenHands.php:945
+#: src/AI/OpenHands.php:1009
 msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
 msgstr "Ключът е валиден, но опорният разговор вече не съществува. Моля, инициализирайте отново."
 
 #. translators: 1: sandbox state, 2: seconds until the answer
-#: src/AI/OpenHands.php:959
+#: src/AI/OpenHands.php:1023
 #, php-format
 msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
 msgstr "Ключът е валиден, опорният разговор съществува, пясъчник %1$s, тестовата задача е отговорена след %2$d s."
