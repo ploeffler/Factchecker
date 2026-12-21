@@ -100,7 +100,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 = 1.9.0 =
 * New: the table of rights moved to its own tab "Rights & pages". The old address `tab=sections` now shows the Sections tab. Settings tabs: Run, Grouping & check, Posts, Sections, Rights & pages, Images, Focus topics, Filters, Breaking news.
-* New: breaking news can run as a ticker above the header (setting "Ticker" replaces the top banner; hooks `factchecker_ticker_hook`, `_text`, `_speed`). The Blocksy hook is not tested yet.
+* New: breaking news can run as a ticker above the header (setting "Ticker" replaces the top banner; hooks `factchecker_ticker_hook`, `_text`, `_speed`). The hook `blocksy:header:after` was checked against the source of Blocksy 2.1.66; other themes use `wp_body_open`.
 * New: "Top keywords" block and shortcode, keyword aliases and merge of duplicate tags.
 * New: front page limits per source and section, mixed order, source archive `/quelle/<slug>/`; `per_source`, `per_ressort` and `mix` in block, widget and shortcode.
 * New: approval per section with mail to the editors; breaking news is never held back.

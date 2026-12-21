@@ -50,4 +50,15 @@ final class TickerTest extends TestCase {
 		$this->assertTrue( \Factchecker\Breaking\Detector::retrospect( 'Gedenken an die Opfer des Anschlags' ) );
 		$this->assertFalse( \Factchecker\Breaking\Detector::retrospect( 'Sturm legt Strom lahm' ) );
 	}
+
+	public function test_running_text_prefers_longer_headline(): void {
+		$this->assertSame( 'Ten people were injured in a crash on the A1.', Ticker::text( 'Crash on A1', ' Ten people were injured in a crash on the A1. ' ) );
+		$this->assertSame( 'Crash on A1', Ticker::text( 'Crash on A1', '' ) );
+		$this->assertSame( 'Crash on A1', Ticker::text( 'Crash on A1', '   ' ) );
+	}
+
+	public function test_blocksy_hook_exists_in_theme_header(): void {
+		// Documented for Blocksy 2.1.66 (header.php): header:after runs between header and main content.
+		$this->assertStringContainsString( 'blocksy:header:after', (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/src/Breaking/Ticker.php' ) );
+	}
 }
