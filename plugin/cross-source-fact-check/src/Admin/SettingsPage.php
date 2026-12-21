@@ -19,6 +19,7 @@ use Factchecker\Display\Frontend;
 use Factchecker\Grouping\Grouper;
 use Factchecker\Display\Style;
 use Factchecker\Publish\Categories;
+use Factchecker\Publish\Image\Commons;
 use Factchecker\Publish\Images;
 use Factchecker\Publish\ClaimReview;
 use Factchecker\Publish\Publisher;
@@ -85,6 +86,7 @@ final class SettingsPage {
 	public static function switches(): array {
 		return array(
 			'factchecker_trigger_on_visit' => array( true, __( 'Page views in frontend and admin start a due run', 'cross-source-fact-check' ) ),
+			Commons::CC_BY_SA_OPTION       => array( true, __( 'Allow CC BY-SA images from Wikimedia Commons', 'cross-source-fact-check' ) ),
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
 			Grouper::CROSS_OPTION          => array( true, __( 'Merge reports in different languages about the same event', 'cross-source-fact-check' ) ),
 			Sections::BACKFILL_OPTION      => array( true, __( 'Assign sub-sections to existing posts in the background', 'cross-source-fact-check' ) ),
@@ -160,6 +162,15 @@ final class SettingsPage {
 				'type'              => 'string',
 				'default'           => 'source_ai',
 				'sanitize_callback' => static fn( $value ): string => isset( Images::modes()[ $value ] ) ? (string) $value : 'source_ai',
+			)
+		);
+		register_setting(
+			self::GROUP,
+			Commons::EMAIL_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => array( Commons::class, 'sanitize_email' ),
 			)
 		);
 		register_setting(
@@ -354,6 +365,8 @@ final class SettingsPage {
 			'factchecker_check_per_run'        => array( __( 'Protects your AI budget and keeps a run short.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
 			'factchecker_check_daily_limit'    => array( __( 'Hard limit per 24 hours, whatever the other settings say.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
 			Images::DEFAULT_OPTION             => array( __( 'Used when neither the sources nor the AI supply an image.', 'cross-source-fact-check' ), '', true ),
+			Commons::EMAIL_OPTION              => array( __( 'Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site.', 'cross-source-fact-check' ), '', false ),
+			Commons::CC_BY_SA_OPTION           => array( __( 'CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files.', 'cross-source-fact-check' ), '', false ),
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
 			Sections::PER_DAY_OPTION           => array( __( 'When the limit is reached, further posts go into the section only. 0 creates no new sub-sections.', 'cross-source-fact-check' ), __( 'per day', 'cross-source-fact-check' ), true ),
 			Sections::BACKFILL_OPTION          => array( __( 'A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched.', 'cross-source-fact-check' ), '', true ),
@@ -388,6 +401,8 @@ final class SettingsPage {
 			'factchecker_check_per_run'        => 'check',
 			'factchecker_check_daily_limit'    => 'check',
 			Images::DEFAULT_OPTION             => 'images',
+			Commons::EMAIL_OPTION              => 'images',
+			Commons::CC_BY_SA_OPTION           => 'images',
 			Sections::PER_DAY_OPTION           => 'sections',
 			Sections::BACKFILL_OPTION          => 'sections',
 			Categories::DEPTH_OPTION           => 'sections',
@@ -890,6 +905,14 @@ final class SettingsPage {
 			$state .= ' ' . sprintf( /* translators: 1: time, 2: message */ __( 'Last error (%1$s): %2$s', 'cross-source-fact-check' ), wp_date( 'j.n. H:i', (int) $error['at'] ), $error['message'] );
 		}
 		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( 'Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
+		$commons = Commons::usable();
+		$search  = $commons
+			? sprintf( /* translators: %s: connection name */ __( 'Wikimedia Commons: ready (%s).', 'cross-source-fact-check' ), $commons[0]->label )
+			: __( 'Wikimedia Commons: not set up. Add an "Image search" connection under Connections.', 'cross-source-fact-check' );
+		self::row_start( __( 'Free images from Wikimedia Commons', 'cross-source-fact-check' ), 'fc_image_contact_email' );
+		echo '<p>' . esc_html( $search ) . '</p><label for="fc_image_contact_email">' . esc_html__( 'Contact address', 'cross-source-fact-check' ) . '</label> <input type="email" class="regular-text" id="fc_image_contact_email" name="' . esc_attr( Commons::EMAIL_OPTION ) . '" value="' . esc_attr( (string) get_option( Commons::EMAIL_OPTION, '' ) ) . '" placeholder="' . esc_attr( (string) get_option( 'admin_email', '' ) ) . '">';
+		self::row_end( self::info()[ Commons::EMAIL_OPTION ][0] );
+		self::switch_row( Commons::CC_BY_SA_OPTION, true, self::switches()[ Commons::CC_BY_SA_OPTION ][1] );
 		self::part_end( false );
 		self::part_start( true );
 		$id = (int) get_option( Images::DEFAULT_OPTION, 0 );

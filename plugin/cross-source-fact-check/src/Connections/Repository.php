@@ -127,7 +127,7 @@ final class Repository {
 	/**
 	 * Enabled connections for a purpose, main provider first, rest as fallback.
 	 *
-	 * @param string $purpose check|group|translate|categorize|image|search|fetch.
+	 * @param string $purpose check|group|translate|categorize|image|image-search|search|fetch.
 	 * @return Connection[]
 	 */
 	public static function for_purpose( string $purpose ): array {

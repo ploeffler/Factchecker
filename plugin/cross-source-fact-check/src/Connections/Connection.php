@@ -19,7 +19,7 @@ final class Connection {
 	 * @param string               $driver        Driver id.
 	 * @param string               $label         Name chosen by the operator.
 	 * @param bool                 $enabled       Active.
-	 * @param string[]             $purposes      check|group|translate|categorize|image|search|fetch.
+	 * @param string[]             $purposes      check|group|translate|categorize|image|image-search|search|fetch.
 	 * @param array<string,string> $settings      Field values (including keys).
 	 * @param int|null             $limit_calls   Calls per day.
 	 * @param array<string,mixed>|null $limit_amount {amount, currency, rate} per day; rate = units of currency per 1 USD when saved.

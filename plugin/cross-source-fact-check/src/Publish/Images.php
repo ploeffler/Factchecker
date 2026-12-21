@@ -17,6 +17,7 @@ use Factchecker\Connections\Repository;
 use Factchecker\Data\Store;
 use Factchecker\Fetch\Url;
 use Factchecker\Publish\Image\Badge;
+use Factchecker\Publish\Image\Commons;
 use Factchecker\Publish\Image\Fal;
 use Factchecker\Publish\Image\OpenAIImage;
 use Factchecker\Sources\SourcePostType;
@@ -146,6 +147,7 @@ final class Images {
 	public static function register(): void {
 		Fal::register();
 		OpenAIImage::register();
+		Commons::register();
 		add_filter( 'post_thumbnail_html', array( self::class, 'credit' ), 10, 5 );
 		add_filter( 'wp_get_attachment_caption', array( self::class, 'hide_stored_caption' ), 10, 2 );
 		add_action( 'before_delete_post', array( self::class, 'cleanup' ) );
@@ -257,6 +259,43 @@ final class Images {
 	}
 
 	/**
+	 * Plain credit of a Commons file for the media library.
+	 *
+	 * @param string $author  Author.
+	 * @param string $license Licence.
+	 */
+	public static function commons_caption( string $author, string $license ): string {
+		/* translators: 1: author, 2: licence */
+		return sprintf( __( 'Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons', 'cross-source-fact-check' ), $author, $license );
+	}
+
+	/**
+	 * Short Commons credit for cards and lists.
+	 *
+	 * @param string $author Author.
+	 */
+	public static function commons_short( string $author ): string {
+		/* translators: %s: author */
+		return sprintf( __( 'Symbolbild: %s', 'cross-source-fact-check' ), $author );
+	}
+
+	/**
+	 * Commons credit with links to the licence and the file page.
+	 *
+	 * @param array{author:string,license:string,license_url:string,page:string} $meta Credit data.
+	 */
+	public static function commons_credit_html( array $meta ): string {
+		$author       = esc_html( (string) ( $meta['author'] ?? '' ) );
+		$license      = esc_html( (string) ( $meta['license'] ?? '' ) );
+		$license_url  = esc_url( (string) ( $meta['license_url'] ?? '' ) );
+		$page         = esc_url( (string) ( $meta['page'] ?? '' ) );
+		$license_html = '' !== $license_url ? '<a href="' . $license_url . '" rel="license noopener" target="_blank">' . $license . '</a>' : $license;
+		$page_html    = '' !== $page ? '<a href="' . $page . '" rel="noopener" target="_blank">' . esc_html__( 'Wikimedia Commons', 'cross-source-fact-check' ) . '</a>' : esc_html__( 'Wikimedia Commons', 'cross-source-fact-check' );
+		/* translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link */
+		return sprintf( __( 'Symbolbild. Foto: %1$s, %2$s, via %3$s', 'cross-source-fact-check' ), $author, $license_html, $page_html );
+	}
+
+	/**
 	 * Prompt for the AI image: only the neutral scene the language model described
 	 * (never the headline, so names cannot pull the picture towards a person), the
 	 * place as a typical but unspecific setting, and positive instructions.
@@ -360,8 +399,10 @@ final class Images {
 		$title   = (string) get_the_title( $post_id );
 		$scene   = (string) ( $details['image_scene'] ?? '' );
 		$ai_able = $allow_ai && self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
+		$queries = self::commons_queries( $details );
+		$commons = $queries && in_array( self::mode(), array( 'ai_first', 'source_ai' ), true );
 		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 );
-		self::trace( $post_id, sprintf( 'plan=%s mode=%s source=%s ai_able=%s default=%d current=%d', $plan, self::mode(), $source ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $default, $current ) );
+		self::trace( $post_id, sprintf( 'plan=%s mode=%s source=%s ai_able=%s commons=%s default=%d current=%d', $plan, self::mode(), $source ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $commons ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
 		if ( 'source' === $plan && $source ) {
 			$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
@@ -373,6 +414,33 @@ final class Images {
 			} else {
 				self::trace( $post_id, 'source image failed' );
 				$plan = $default ? 'default' : 'none';
+			}
+		}
+		if ( 0 === $id && $commons ) {
+			$hit = Commons::find( $queries );
+			if ( $hit ) {
+				$id = self::sideload( self::download( $hit['url'] ), $post_id, $hit['url'], $title );
+				if ( $id ) {
+					self::mark(
+						$id,
+						'commons',
+						$title,
+						(string) $event->rating,
+						'Wikimedia Commons',
+						$hit['page'],
+						'',
+						'',
+						array(
+							'_fc_image_author'      => $hit['author'],
+							'_fc_image_license'     => $hit['license'],
+							'_fc_image_license_url' => $hit['license_url'],
+							'_fc_image_title'       => $hit['title'],
+						)
+					);
+					$plan = 'commons';
+				} else {
+					self::trace( $post_id, 'Commons image failed' );
+				}
 			}
 		}
 		if ( 'ai' === $plan ) {
@@ -394,6 +462,26 @@ final class Images {
 		if ( isset( $details['image_scene'] ) ) {
 			update_post_meta( $post_id, '_fc_image_after_check', 1 );
 		}
+	}
+
+	/**
+	 * Search terms for Commons, or none for people and violence topics.
+	 *
+	 * @param array<string,mixed> $details Stored check details.
+	 * @return string[]
+	 */
+	public static function commons_queries( array $details ): array {
+		if ( 'none' !== (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
+			return array();
+		}
+		$queries = array();
+		foreach ( (array) ( $details['image_query'] ?? array() ) as $query ) {
+			$query = trim( (string) $query );
+			if ( '' !== $query && ! in_array( $query, $queries, true ) ) {
+				$queries[] = $query;
+			}
+		}
+		return array_slice( $queries, 0, 3 );
 	}
 
 	/**
@@ -578,19 +666,23 @@ final class Images {
 	/**
 	 * Marks an attachment as made by the plugin and sets alt text and caption.
 	 *
-	 * @param int    $id        Attachment id.
-	 * @param string $kind      source or ai.
-	 * @param string $title     Headline.
-	 * @param string $rating    Rating key.
-	 * @param string $publisher Publisher.
-	 * @param string $page      Page the image comes from.
-	 * @param string $provider  Image connection driver (AI images).
-	 * @param string $model     Model (AI images).
+	 * @param int                  $id        Attachment id.
+	 * @param string               $kind      source or ai.
+	 * @param string               $title     Headline.
+	 * @param string               $rating    Rating key.
+	 * @param string               $publisher Publisher.
+	 * @param string               $page      Page the image comes from.
+	 * @param string               $provider  Image connection driver (AI images).
+	 * @param string               $model     Model (AI images).
+	 * @param array<string,string> $extra     Further meta values (Commons author, licence and file title).
 	 */
-	private static function mark( int $id, string $kind, string $title, string $rating, string $publisher, string $page, string $provider = '', string $model = '' ): void {
+	private static function mark( int $id, string $kind, string $title, string $rating, string $publisher, string $page, string $provider = '', string $model = '', array $extra = array() ): void {
 		update_post_meta( $id, self::META, $kind );
 		update_post_meta( $id, '_fc_image_publisher', $publisher );
 		update_post_meta( $id, '_fc_image_page', esc_url_raw( $page ) );
+		foreach ( $extra as $key => $value ) {
+			update_post_meta( $id, $key, $value );
+		}
 		if ( '' !== $provider ) {
 			update_post_meta( $id, '_fc_image_provider', $provider );
 			update_post_meta( $id, '_fc_image_model', $model );
@@ -599,7 +691,7 @@ final class Images {
 		wp_update_post(
 			array(
 				'ID'           => $id,
-				'post_excerpt' => self::caption( $kind, $publisher ),
+				'post_excerpt' => 'commons' === $kind ? self::commons_caption( (string) ( $extra['_fc_image_author'] ?? '' ), (string) ( $extra['_fc_image_license'] ?? '' ) ) : self::caption( $kind, $publisher ),
 			)
 		);
 	}
@@ -617,8 +709,23 @@ final class Images {
 		if ( '' === $html || '' === $kind ) {
 			return $html;
 		}
-		$caption = is_singular() ? self::caption( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) ) : self::caption_short( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) );
-		return '' === $caption ? $html : $html . '<span class="fc-image-credit" style="display:block;font-size:.8em;opacity:.8">' . esc_html( $caption ) . '</span>';
+		if ( 'commons' === $kind ) {
+			$author  = (string) get_post_meta( $thumb_id, '_fc_image_author', true );
+			$caption = is_singular()
+				? self::commons_credit_html(
+					array(
+						'author'      => $author,
+						'license'     => (string) get_post_meta( $thumb_id, '_fc_image_license', true ),
+						'license_url' => (string) get_post_meta( $thumb_id, '_fc_image_license_url', true ),
+						'page'        => (string) get_post_meta( $thumb_id, '_fc_image_page', true ),
+					)
+				)
+				: esc_html( self::commons_short( $author ) );
+		} else {
+			$caption = is_singular() ? self::caption( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) ) : self::caption_short( $kind, (string) get_post_meta( $thumb_id, '_fc_image_publisher', true ) );
+			$caption = esc_html( $caption );
+		}
+		return '' === $caption ? $html : $html . '<span class="fc-image-credit" style="display:block;font-size:.8em;opacity:.8">' . $caption . '</span>';
 	}
 
 	/**

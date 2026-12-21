@@ -19,7 +19,7 @@ interface Driver {
 	public static function id(): string;
 
 	/**
-	 * Kind of service: ai | image | search | fetch.
+	 * Kind of service: ai | image | image-search | search | fetch.
 	 */
 	public static function type(): string;
 
