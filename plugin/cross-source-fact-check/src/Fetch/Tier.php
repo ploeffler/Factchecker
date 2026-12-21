@@ -30,7 +30,7 @@ final class Tier {
 	 */
 	public static function of( string $origin, string $title, string $text ): string {
 		$text = trim( $text );
-		if ( 'linked_article' === $origin && '' !== $text ) {
+		if ( in_array( $origin, array( 'linked_article', 'connector_article' ), true ) && '' !== $text ) {
 			return self::FULL;
 		}
 		if ( 'meta' === $origin && mb_strlen( $text ) >= self::MIN_TEASER_CHARS ) {
