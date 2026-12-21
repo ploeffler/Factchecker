@@ -13,6 +13,7 @@
 namespace Factchecker\AI;
 
 use Factchecker\Connections\Connection;
+use Factchecker\Connectors\Repository as ConnectorRepository;
 use Factchecker\Connections\Status;
 
 defined( 'ABSPATH' ) || exit;
@@ -25,6 +26,7 @@ final class OpenHands extends Base {
 	public const OPT_SANDBOX      = 'factchecker_openhands_sandbox_id';
 	public const OPT_CONVERSATION = 'factchecker_openhands_conversation_id';
 	public const OPT_UI_URL       = 'factchecker_openhands_ui_url';
+	public const OPT_ALLOWED      = 'factchecker_openhands_allowed';
 
 	public const OPT_PENDING = 'factchecker_openhands_pending';
 
@@ -146,17 +148,70 @@ final class OpenHands extends Base {
 
 	/**
 	 * Instructions sent once when the anchor conversation starts.
+	 *
+	 * @param bool                                                  $tools   Tools switched on.
+	 * @param array<int,array{name:string,tools:string[]}>|null     $allowed Connectors the agent may use (null = every one set up in OpenHands, empty = none).
 	 */
-	public static function anchor_prompt( bool $tools = false ): string {
+	public static function anchor_prompt( bool $tools = false, ?array $allowed = null ): string {
 		$prompt = 'You are the checking service of the WordPress plugin Factchecker. In this conversation, checking tasks arrive one after another. '
 			. 'Each task starts with a task ID and contains instructions, source texts and a JSON schema. '
 			. 'Answer every task with exactly one message that contains only a JSON object following the schema. ';
-		if ( $tools ) {
-			return $prompt . 'You may use the tools of the connected services (MCP) to look things up, but create no files and run no code. '
-				. 'Quotes in your answer must come word for word from the source texts of the task; what you find elsewhere is only a hint and never evidence. '
+		if ( $tools && ( null === $allowed || $allowed ) ) {
+			$prompt .= 'You may use the tools of the connected services (MCP) to look things up, but create no files and run no code. ';
+			if ( $allowed ) {
+				$names = array();
+				foreach ( $allowed as $entry ) {
+					$names[] = sprintf( '"%1$s" (tools: %2$s)', $entry['name'], implode( ', ', $entry['tools'] ) );
+				}
+				$prompt .= 'Use only these connected services and only these tools: ' . implode( '; ', $names ) . '. Use no other service or tool. ';
+			}
+			return $prompt . 'Quotes in your answer must come word for word from the source texts of the task; what you find elsewhere is only a hint and never evidence. '
 				. 'Confirm these instructions now with {"ready": true}.';
 		}
 		return $prompt . 'Use no tools, create no files and open no web pages. Confirm these instructions now with {"ready": true}.';
+	}
+
+	/**
+	 * Connectors the agent may use: the ones assigned to this connection that are switched on and allow tools.
+	 * OpenHands keeps the servers and tokens itself, so this is a permission told to the agent (and shown in the
+	 * backend), not a setting the plugin can enforce there. Null when none is assigned (the agent may use everything set up in OpenHands).
+	 *
+	 * @return array<int,array{name:string,tools:string[]}>|null
+	 */
+	public function allowed_connectors(): ?array {
+		$assigned = ConnectorRepository::assigned( $this->connection );
+		if ( ! $assigned ) {
+			return null;
+		}
+		$out = array();
+		foreach ( $assigned as $k ) {
+			if ( $k->enabled && $k->allowed() ) {
+				$out[] = array(
+					'name'  => '' !== $k->name ? $k->name : $k->label,
+					'tools' => $k->allowed(),
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether the permission changed since the last "Initialize" (the instructions are sent only once).
+	 */
+	public function permission_changed(): bool {
+		if ( '' === (string) get_option( self::OPT_CONVERSATION, '' ) ) {
+			return false;
+		}
+		return (string) get_option( self::OPT_ALLOWED, '' ) !== self::signature( $this->allowed_connectors() );
+	}
+
+	/**
+	 * Short text that identifies a permission list.
+	 *
+	 * @param array<int,array{name:string,tools:string[]}>|null $allowed Permission.
+	 */
+	private static function signature( ?array $allowed ): string {
+		return null === $allowed ? 'all' : md5( (string) wp_json_encode( $allowed ) );
 	}
 
 	/**
@@ -194,7 +249,7 @@ final class OpenHands extends Base {
 				'content' => array(
 					array(
 						'type' => 'text',
-						'text' => self::anchor_prompt( '1' === $this->setting( 'tools' ) ),
+						'text' => self::anchor_prompt( '1' === $this->setting( 'tools' ), $this->allowed_connectors() ),
 					),
 				),
 				'run'     => true,
@@ -209,6 +264,7 @@ final class OpenHands extends Base {
 
 		update_option( self::OPT_SANDBOX, $sandbox_id, false );
 		update_option( self::OPT_CONVERSATION, $conversation_id, false );
+		update_option( self::OPT_ALLOWED, self::signature( $this->allowed_connectors() ), false );
 		self::save_pending( null );
 		$conversation = $this->conversation( $conversation_id );
 		update_option( self::OPT_UI_URL, (string) ( $conversation['conversation_ui_url'] ?? '' ), false );

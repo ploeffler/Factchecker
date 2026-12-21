@@ -1487,6 +1487,9 @@ final class ConnectionsPage {
 			<?php submit_button( __( 'Check connectors', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
 		</form>
 		<?php
+		if ( OpenHands::id() === $c->driver ) {
+			\Factchecker\Connectors\Admin::render_openhands( $c, $result );
+		}
 		if ( OpenAI::id() === $c->driver ) {
 			self::render_mcp_openai( $c );
 		}

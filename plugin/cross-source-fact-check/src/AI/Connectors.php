@@ -384,6 +384,7 @@ final class Connectors {
 				'allowed'  => null,
 				'per_day'  => null,
 				'tools'    => is_array( $entry['tools'] ?? null ) ? count( $entry['tools'] ) : null,
+				'names'    => is_array( $entry['tools'] ?? null ) ? array_values( array_filter( array_map( 'strval', $entry['tools'] ) ) ) : array(),
 				'missing'  => array(),
 				'status'   => 'reported',
 				'warnings' => array(),
