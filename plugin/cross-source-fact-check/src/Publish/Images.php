@@ -37,6 +37,7 @@ final class Images {
 	public const META           = '_fc_image';
 	private const MAX_BYTES     = 5000000;
 	private const RETRY_AFTER   = 12 * HOUR_IN_SECONDS;
+	private const LOCK_FOR      = 10 * MINUTE_IN_SECONDS;
 
 	/**
 	 * Modes.
@@ -275,7 +276,7 @@ final class Images {
 	 * Words that make a topic unsuitable for an AI image, on top of the
 	 * judgement of the language model: persons, scandals, violence, victims, minors.
 	 */
-	public const TOPIC_BLOCK = '/(*UCP)\b(skandal\w*|affäre|missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|kinder|kind|minderjährig\w*|jugendliche[rn]?|schüler\w*|prozess|angeklagt\w*|festgenommen|verhaftet|killed|dead|victims?|abuse|scandal|murder\w*|shooting|attack|child\w*|minors?|arrested|trial)\b/iu';
+	public const TOPIC_BLOCK = '/(*UCP)\b(skandal\w*|affäre|missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|kinder|kind(?!\s+of\b)|minderjährig\w*|jugendliche[rn]?|schüler\w*|(?:straf|mord|gerichts|schau)prozess\w*|prozess\s+gegen|angeklagt\w*|festgenommen|verhaftet|killed|dead(?!\s+(?:end|line|heat|sea))|victims?|abuse|scandal|murder\w*|shooting|(?:armed|knife|terror\w*|gun|bomb|rocket|missile|drone|mass)\s+attacks?|attacks?\s+on\s+(?:civilians|police|soldiers|school)|child\w*|minors?|arrested|(?:murder|criminal|court)\s+trial)\b/iu';
 
 	/**
 	 * Whether the topic may get an AI image at all.
@@ -336,31 +337,38 @@ final class Images {
 		if ( $tried && time() - $tried < self::RETRY_AFTER && ! $fresh ) {
 			return;
 		}
-		update_post_meta( $post_id, '_fc_image_tried', time() );
-		if ( isset( $details['image_scene'] ) ) {
-			update_post_meta( $post_id, '_fc_image_after_check', 1 );
+		// A run that started recently and never finished (timeout, crash) blocks parallel runs only briefly.
+		$started = (int) get_post_meta( $post_id, '_fc_image_started', true );
+		if ( $started > $tried && time() - $started < self::LOCK_FOR ) {
+			return;
+		}
+		update_post_meta( $post_id, '_fc_image_started', time() );
+		$default = self::default_id();
+		// The default image comes first, so the post never stays without an image while the slow steps run.
+		if ( ! $current && $default > 0 ) {
+			set_post_thumbnail( $post_id, $default );
+			$current = $default;
 		}
 		$articles = Store::event_articles( $event_id );
 		foreach ( $articles as $i => $row ) {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
 		$source  = self::pick( $articles );
-		$default = self::default_id();
 		$title   = (string) get_the_title( $post_id );
 		$scene   = (string) ( $details['image_scene'] ?? '' );
 		$ai_able = self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ) );
 		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 );
-		if ( $current && 'default' === $plan ) {
-			return; // Already shows the default image.
-		}
+		self::trace( $post_id, sprintf( 'plan=%s mode=%s source=%s ai_able=%s default=%d current=%d', $plan, self::mode(), $source ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
 		if ( 'source' === $plan && $source ) {
 			$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
 			if ( $id ) {
 				self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
 			} elseif ( $ai_able && in_array( self::mode(), array( 'source_ai', 'ai_first' ), true ) ) {
+				self::trace( $post_id, 'source image failed, trying AI' );
 				$plan = 'ai';
 			} else {
+				self::trace( $post_id, 'source image failed' );
 				$plan = $default ? 'default' : 'none';
 			}
 		}
@@ -370,15 +378,29 @@ final class Images {
 			if ( $id ) {
 				self::mark( $id, 'ai', $title, (string) $event->rating, '', '', $made['provider'], $made['model'] );
 			} else {
+				self::trace( $post_id, 'AI image failed, keeping ' . ( $default ? 'default image' : 'no image' ) );
 				$plan = $default ? 'default' : 'none';
 			}
 		}
-		if ( 'default' === $plan ) {
-			$id = $default;
-		}
 		if ( $id ) {
-			set_post_thumbnail( $post_id, $id );
+			set_post_thumbnail( $post_id, $id ); // Replaces the default image.
+			self::trace( $post_id, 'image set: ' . $id );
 		}
+		// Noted only now: a run that died above is tried again soon instead of after 12 hours.
+		update_post_meta( $post_id, '_fc_image_tried', time() );
+		if ( isset( $details['image_scene'] ) ) {
+			update_post_meta( $post_id, '_fc_image_after_check', 1 );
+		}
+	}
+
+	/**
+	 * Writes one line about the image of a post to the server log.
+	 *
+	 * @param int    $post_id Post id.
+	 * @param string $message Message.
+	 */
+	private static function trace( int $post_id, string $message ): void {
+		error_log( 'factchecker images: post ' . $post_id . ': ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- diagnosis line for the server log.
 	}
 
 	/**
