@@ -63,7 +63,9 @@ final class CheckStage {
 	public static function run(): array {
 		$now     = time();
 		$start   = microtime( true );
-		$left    = min( self::setting( 'factchecker_check_per_run' ), self::setting( 'factchecker_check_daily_limit' ) - Store::checks_since( $now - DAY_IN_SECONDS ) );
+		$used    = Store::checks_since( $now - DAY_IN_SECONDS );
+		$daily   = self::setting( 'factchecker_check_daily_limit' );
+		$left    = min( self::setting( 'factchecker_check_per_run' ), $daily - $used );
 		$summary = array(
 			'at'      => $now,
 			'checked' => 0,
@@ -71,6 +73,8 @@ final class CheckStage {
 			'errors'  => 0,
 			'error'   => '',
 			'limited' => $left <= 0,
+			'used'    => $used,
+			'daily'   => $daily,
 		);
 		foreach ( self::due( $now ) as $event ) {
 			if ( $left <= 0 || microtime( true ) - $start > self::TIME_BUDGET_S ) {

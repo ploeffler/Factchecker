@@ -256,6 +256,29 @@ final class EventsPage {
 	}
 
 	/**
+	 * Names the limit that stopped the check run and links to its setting.
+	 *
+	 * @param array<string,mixed> $check Summary of the last check run.
+	 * @return string HTML.
+	 */
+	public static function limit_html( array $check ): string {
+		$used  = (int) ( $check['used'] ?? 0 );
+		$daily = (int) ( $check['daily'] ?? 0 );
+		$url   = admin_url( 'admin.php?page=factchecker-settings&tab=check' );
+		if ( $used < $daily ) {
+			$text = esc_html__( 'Stopped by the limit of checks per run.', 'cross-source-fact-check' );
+		} else {
+			$text = sprintf(
+				/* translators: 1: checks in the last 24 hours, 2: limit */
+				esc_html__( 'Daily limit for checks reached: %1$d of %2$d in the last 24 hours.', 'cross-source-fact-check' ),
+				$used,
+				$daily
+			);
+		}
+		return $text . ' <a href="' . esc_url( $url . ( $used < $daily ? '#fc_factchecker_check_per_run' : '#fc_factchecker_check_daily_limit' ) ) . '">' . esc_html__( 'Change in Settings, Grouping & check', 'cross-source-fact-check' ) . '</a>';
+	}
+
+	/**
 	 * Renders the page.
 	 */
 	public static function render(): void {
@@ -304,7 +327,7 @@ final class EventsPage {
 				(int) ( $check['held'] ?? 0 )
 			);
 			if ( ! empty( $check['limited'] ) ) {
-				echo ' ' . esc_html__( 'Daily limit reached.', 'cross-source-fact-check' );
+				echo ' ' . wp_kses_post( self::limit_html( $check ) );
 			}
 			if ( ! empty( $check['error'] ) ) {
 				echo ' <strong>' . esc_html__( 'AI error:', 'cross-source-fact-check' ) . '</strong> ' . esc_html( $check['error'] );
