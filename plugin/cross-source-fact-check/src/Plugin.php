@@ -58,6 +58,7 @@ final class Plugin {
 		Publish\Backfill::register();
 		Publish\Repair::register();
 		Publish\ImageRepair::register();
+		Publish\TitleRepair::register();
 		Publish\Rights::register();
 		Publish\Approvals::register();
 		Display\Frontend::register();

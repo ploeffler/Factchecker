@@ -21,6 +21,23 @@ final class Grouper {
 
 	public const CROSS_OPTION = 'factchecker_cross_language';
 
+	/** Translation calls per run (one per new event whose reports are all in another language). */
+	public const TRANSLATIONS_PER_RUN = 10;
+
+	/**
+	 * Translation calls made in this run.
+	 *
+	 * @var int
+	 */
+	private static int $translated = 0;
+
+	/**
+	 * Translator of this run (shared, so one failure or limit stops all further calls).
+	 *
+	 * @var callable|null
+	 */
+	private static $translator = null;
+
 	/**
 	 * Hooks the stage.
 	 */
@@ -34,7 +51,9 @@ final class Grouper {
 	 * @return array<string,mixed> Summary.
 	 */
 	public static function run(): array {
-		$now       = time();
+		$now              = time();
+		self::$translated = 0;
+		self::$translator = null;
 		$window    = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
 		$articles  = Store::recent_articles( $now - $window * HOUR_IN_SECONDS );
 		$decisions = Store::decisions();
@@ -99,6 +118,38 @@ final class Grouper {
 	}
 
 	/**
+	 * Headline of an event in the target language, never in a foreign one.
+	 *
+	 * A report in the target language comes first (no AI call). Otherwise an earlier
+	 * translation stays (so each event is translated once); a new event is translated
+	 * with one small call within the limits of the run. When that is not possible the
+	 * headline stays empty and the event is not published until the check gave a title.
+	 *
+	 * @param array<int,array<string,mixed>> $group    Reports of the event.
+	 * @param int                            $event_id Event id (0 if new).
+	 * @param string                         $oldest   Title of the oldest report.
+	 */
+	private static function headline( array $group, int $event_id, string $oldest ): string {
+		$target = \Factchecker\Lang\Target::code();
+		$titles = array();
+		foreach ( $group as $article ) {
+			if ( \Factchecker\Lang\Profile::code( (string) ( $article['language'] ?? '' ) ) === $target ) {
+				$titles[] = $article;
+			}
+		}
+		if ( ! $titles && $event_id ) {
+			$event = Store::event( $event_id );
+			$kept  = $event ? trim( (string) $event->headline ) : '';
+			if ( '' !== $kept && ! \Factchecker\Breaking\Headline::is_foreign( $kept, $group, $target ) ) {
+				return $kept;
+			}
+		}
+		self::$translator = self::$translator ?? \Factchecker\Breaking\Headline::translator( $target, self::TRANSLATIONS_PER_RUN, self::$translated );
+		$result           = \Factchecker\Breaking\Headline::localized( $group, $target, $oldest, self::$translator );
+		return $result['title'];
+	}
+
+	/**
 	 * Stores one group as an event. The group keeps the smallest event id
 	 * among its members, so an event and its later post stay the same.
 	 *
@@ -112,7 +163,7 @@ final class Grouper {
 		$ages     = array_map( array( EventMatcher::class, 'age' ), $group );
 		$oldest   = $group[ array_search( min( $ages ), $ages, true ) ];
 		$row      = array(
-			'headline'        => mb_substr( (string) $oldest['title'], 0, 1000 ),
+			'headline'        => mb_substr( self::headline( $group, $event_id, (string) $oldest['title'] ), 0, 1000 ),
 			'first_at'        => min( $ages ),
 			'last_at'         => max( $ages ),
 			'article_count'   => count( $group ),

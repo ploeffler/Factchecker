@@ -74,6 +74,84 @@ final class Headline {
 		return $best ? $best[1] : $fallback;
 	}
 
+	/**
+	 * Removes ticker marks from a headline: "++", "+++", "***" around it and prefixes like "LIVE:", "UPDATE:", "EILMELDUNG:".
+	 *
+	 * @param string $title Headline as reported.
+	 */
+	public static function clean( string $title ): string {
+		$title = trim( $title );
+		$orig  = $title;
+		$edge  = '/^[\s+*#=~|\x{2022}\x{25CF}\x{25B6}\x{2014}\x{2013}-]+|[\s+*#=~|\x{2022}\x{25CF}\x{2014}\x{2013}-]+$/u';
+		$label = '/^(?:(?:\+\+\s*)?(?:live|update|updated|breaking(?:\s+news)?|eilmeldung|eilmeldung\s+update|urgent|flash|dernière\s+minute|ultima\s+hora|ultim\'ora|ultime\s+notizie|última\s+hora|pilne|срочно)\s*[:\-\x{2013}\x{2014}|]\s*)+/iu';
+		for ( $i = 0; $i < 3; $i++ ) {
+			$before = $title;
+			$title  = (string) preg_replace( $edge, '', $title );
+			$title  = (string) preg_replace( $label, '', $title );
+			$title  = trim( $title );
+			if ( $before === $title ) {
+				break;
+			}
+		}
+		return '' !== $title ? $title : $orig;
+	}
+
+	/**
+	 * Whether a headline is the headline of a report in another language than the target
+	 * (and of none in the target language), so it must not be published as it is.
+	 *
+	 * @param string                         $headline Headline of the event.
+	 * @param array<int,array<string,mixed>> $articles Reports with title and language.
+	 * @param string                         $target   Two-letter code of the target language.
+	 */
+	public static function is_foreign( string $headline, array $articles, string $target ): bool {
+		$headline = self::clean( $headline );
+		if ( '' === $headline ) {
+			return false;
+		}
+		$foreign = false;
+		foreach ( $articles as $article ) {
+			if ( self::clean( (string) $article['title'] ) !== $headline ) {
+				continue;
+			}
+			if ( Profile::code( (string) ( $article['language'] ?? '' ) ) === $target ) {
+				return false;
+			}
+			$foreign = true;
+		}
+		return $foreign;
+	}
+
+	/**
+	 * Translator for localized(): builds the connection (tier "routine") on the first use,
+	 * makes at most $max calls and gives up for good at the first failure or limit.
+	 *
+	 * @param string $target Two-letter code of the target language.
+	 * @param int    $max    Highest number of calls.
+	 * @param int    $calls  Counts the calls made (by reference).
+	 */
+	public static function translator( string $target, int $max, int &$calls ): callable {
+		$provider = null;
+		$stopped  = false;
+		return static function ( string $title ) use ( $target, $max, &$calls, &$provider, &$stopped ): string {
+			if ( $stopped || $calls >= $max ) {
+				return '';
+			}
+			try {
+				$provider = $provider ?? \Factchecker\AI\Base::tiered( \Factchecker\AI\Registry::make(), 'routine' );
+			} catch ( AiException | \Factchecker\Connections\LimitException $e ) {
+				$stopped = true;
+				return '';
+			}
+			++$calls;
+			$result = self::translate( $provider, $title, \Factchecker\Lang\Target::name( $target ) );
+			if ( '' === $result ) {
+				$stopped = true;
+			}
+			return $result;
+		};
+	}
+
 	public const TRANSLATE_SYSTEM = 'You are a news editor. Translate the given news headline into the requested language. Keep names, numbers and the meaning; add nothing, and do not soften or sharpen it. '
 		. 'Answer as a JSON object with the field "title" holding only the translated headline.';
 
@@ -95,10 +173,10 @@ final class Headline {
 	public static function translate( Provider $provider, string $title, string $language ): string {
 		try {
 			$answer = $provider->complete( self::TRANSLATE_SYSTEM, 'Target language: ' . $language . "\nHeadline: " . $title, self::TRANSLATE_SCHEMA );
-		} catch ( AiException $e ) {
+		} catch ( AiException | \Factchecker\Connections\LimitException $e ) {
 			return '';
 		}
-		$translated = trim( wp_strip_all_tags( (string) ( $answer['title'] ?? '' ) ) );
+		$translated = self::clean( wp_strip_all_tags( (string) ( $answer['title'] ?? '' ) ) );
 		return mb_strlen( $translated ) > 1000 ? '' : $translated;
 	}
 
@@ -117,13 +195,24 @@ final class Headline {
 	 * @return array{title:string,translated:bool}
 	 */
 	public static function localized( array $articles, string $target, string $fallback, ?callable $translate ): array {
+		$articles = array_map(
+			static function ( array $a ): array {
+				$a['title'] = self::clean( (string) $a['title'] );
+				return $a;
+			},
+			$articles
+		);
+		$fallback = self::clean( $fallback );
+		if ( '' === $fallback && $articles ) {
+			$fallback = (string) reset( $articles )['title'];
+		}
 		$in_target = array();
 		foreach ( $articles as $article ) {
 			if ( Profile::code( (string) ( $article['language'] ?? '' ) ) === $target ) {
 				$in_target[] = (string) $article['title'];
 			}
 		}
-		$title = self::pick( $in_target );
+		$title = self::pick( $in_target, $in_target ? (string) $in_target[0] : '' );
 		if ( '' !== $title ) {
 			return array(
 				'title'      => $title,

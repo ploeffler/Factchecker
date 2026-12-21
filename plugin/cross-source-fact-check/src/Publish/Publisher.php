@@ -26,6 +26,7 @@ final class Publisher {
 	public const AUTHOR_OPTION    = 'factchecker_post_author';
 	public const BASIS_OPTION     = 'factchecker_publish_basis';
 	public const TITLE_MAX_OPTION = 'factchecker_title_max';
+	public const RETRY_OPTION     = 'factchecker_breaking_retry_hours';
 	public const FOLLOW_UP_AFTER  = DAY_IN_SECONDS;
 	private const PER_RUN         = 30;
 
@@ -151,6 +152,45 @@ final class Publisher {
 		}
 		update_option( 'factchecker_last_publish_summary', $summary + array( 'at' => $now ), false );
 		return $summary;
+	}
+
+	/**
+	 * Once republishes provisional breaking posts that got no check after some hours:
+	 * the title is brought into the target language (translation of the event headline),
+	 * and a post whose title cannot be given in the target language goes back to draft.
+	 * Each post is handled once; posts an editor changed are left alone.
+	 *
+	 * @param int $now Current time.
+	 * @return int Posts handled.
+	 */
+	public static function retry_provisional( int $now ): int {
+		$hours = min( 72, max( 1, (int) get_option( self::RETRY_OPTION, 6 ) ) );
+		$n     = 0;
+		foreach ( Store::provisional_breaking( $now - 3 * DAY_IN_SECONDS, $now - $hours * HOUR_IN_SECONDS ) as $event ) {
+			$post_id = (int) $event->post_id;
+			$post    = $post_id ? get_post( $post_id ) : null;
+			if ( ! $post || 'trash' === $post->post_status || get_post_meta( $post_id, '_fc_retry_done', true ) ) {
+				continue;
+			}
+			update_post_meta( $post_id, '_fc_retry_done', $now );
+			if ( Repair::locked( $post ) ) {
+				continue;
+			}
+			++$n;
+			if ( '' === self::post_title_of( $event ) ) {
+				if ( 'publish' === $post->post_status ) {
+					wp_update_post(
+						array(
+							'ID'          => $post_id,
+							'post_status' => 'draft',
+						)
+					);
+				}
+				continue;
+			}
+			self::publish_event( (int) $event->id );
+		}
+		return $n;
 	}
 
 	/**
@@ -415,6 +455,9 @@ final class Publisher {
 		if ( ! $event ) {
 			return 'skip';
 		}
+		if ( '' === self::post_title_of( $event ) ) {
+			return 'skip'; // Only a foreign-language headline is known: wait for the translation or the check.
+		}
 		$post_id = (int) $event->post_id;
 		if ( ! $post_id ) {
 			// A run that died after wp_insert_post() (timeout while fetching images) never saved the link.
@@ -529,7 +572,26 @@ final class Publisher {
 	 */
 	public static function event_title( object $event ): string {
 		$title = trim( (string) ( $event->title ?? '' ) );
-		return '' !== $title ? $title : (string) $event->headline;
+		return '' !== $title ? $title : \Factchecker\Breaking\Headline::clean( (string) $event->headline );
+	}
+
+	/**
+	 * Title of an event for a post: like event_title(), but empty when only a headline in
+	 * another language than the target is known. The post then waits for the check (or
+	 * for the translation), a foreign title is never published.
+	 *
+	 * @param object $event Event row.
+	 */
+	public static function post_title_of( object $event ): string {
+		if ( '' !== trim( (string) ( $event->title ?? '' ) ) ) {
+			return self::event_title( $event );
+		}
+		$headline = \Factchecker\Breaking\Headline::clean( (string) $event->headline );
+		if ( '' === $headline ) {
+			return '';
+		}
+		$articles = Store::event_articles( (int) $event->id );
+		return \Factchecker\Breaking\Headline::is_foreign( $headline, $articles, \Factchecker\Lang\Target::code() ) ? '' : $headline;
 	}
 
 	/**

@@ -231,4 +231,59 @@ final class BreakingTest extends TestCase {
 		$this->assertSame( 'Preliminary headline, check in progress.', Renderer::status_line( array( 'status' => 'new', 'rating' => '', 'breaking' => true ) ) );
 		$this->assertSame( 'Check in progress.', Renderer::status_line( array( 'status' => 'new', 'rating' => '' ) ) );
 	}
+
+	public function test_ticker_marks_are_removed(): void {
+		$this->assertSame( "Lybia Observer, 'Saddam Haftar nominato comandante supremo al posto del padre'", Headline::clean( "++ Lybia Observer, 'Saddam Haftar nominato comandante supremo al posto del padre' ++" ) );
+		$this->assertSame( 'Zwei Tote nach Unfall', Headline::clean( 'EILMELDUNG: Zwei Tote nach Unfall' ) );
+		$this->assertSame( 'Zwei Tote nach Unfall', Headline::clean( '+++ LIVE: Zwei Tote nach Unfall +++' ) );
+		$this->assertSame( 'Ein Zug – zwei Welten', Headline::clean( 'Ein Zug – zwei Welten' ) );
+		$this->assertSame( '++', Headline::clean( '++' ), 'nothing left: keep it' );
+	}
+
+	public function test_italian_ticker_is_translated_without_ticker_marks(): void {
+		$articles = array( array( 'title' => "++ Lybia Observer, 'Saddam Haftar nominato comandante supremo' ++", 'language' => 'it' ) );
+		$seen     = '';
+		$result   = Headline::localized( $articles, 'de', $articles[0]['title'], static function ( string $title ) use ( &$seen ): string {
+			$seen = $title;
+			return 'Saddam Haftar wird Oberbefehlshaber';
+		} );
+		$this->assertSame( "Lybia Observer, 'Saddam Haftar nominato comandante supremo'", $seen );
+		$this->assertSame( 'Saddam Haftar wird Oberbefehlshaber', $result['title'] );
+	}
+
+	public function test_french_title_is_translated_for_any_source_language(): void {
+		$fr       = 'En Thaïlande, une enquête ouverte pour traite d’êtres humains après la découverte de 240 migrants sur des îles au large de la province de Krabi';
+		$articles = array( array( 'title' => $fr, 'language' => 'fr' ) );
+		$result   = Headline::localized( $articles, 'de', $fr, static fn( string $t ): string => 'Thailand: Ermittlungen wegen Menschenhandels nach Fund von 240 Migranten' );
+		$this->assertTrue( $result['translated'] );
+		$this->assertStringStartsWith( 'Thailand', $result['title'] );
+		$this->assertSame( '', Headline::localized( $articles, 'de', $fr, static fn(): string => '' )['title'], 'no translation: not published' );
+	}
+
+	public function test_report_in_target_language_is_taken_even_without_a_core(): void {
+		$articles = array(
+			array( 'title' => 'Ukraine opens talks', 'language' => 'en' ),
+			array( 'title' => '++ Ukraine nimmt Gespräche auf ++', 'language' => 'de' ),
+		);
+		$result   = Headline::localized( $articles, 'de', $articles[0]['title'], static function (): string {
+			throw new RuntimeException( 'no call expected' );
+		} );
+		$this->assertSame( 'Ukraine nimmt Gespräche auf', $result['title'] );
+	}
+
+	public function test_foreign_headline_is_detected_and_never_used_for_a_post(): void {
+		$articles = array(
+			array( 'title' => 'En Thaïlande, une enquête', 'language' => 'fr' ),
+			array( 'title' => 'Thailand: Ermittlungen', 'language' => 'de' ),
+		);
+		$this->assertTrue( Headline::is_foreign( '++ En Thaïlande, une enquête ++', $articles, 'de' ) );
+		$this->assertFalse( Headline::is_foreign( 'Thailand: Ermittlungen', $articles, 'de' ) );
+		$this->assertFalse( Headline::is_foreign( 'Thailand: Menschenhandel untersucht', $articles, 'de' ), 'a translation matches no report' );
+	}
+
+	public function test_translator_stops_after_the_limit(): void {
+		$calls = 5;
+		$this->assertSame( '', ( Headline::translator( 'de', 5, $calls ) )( 'Two dead' ) );
+		$this->assertSame( 5, $calls );
+	}
 }
