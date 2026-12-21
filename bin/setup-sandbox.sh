@@ -43,11 +43,11 @@ install_tools() {
     $SUDO add-apt-repository -y ppa:ondrej/php >/dev/null 2>&1 || echo "  Warnung: ondrej/php nicht erreichbar"
     $SUDO apt-get update -qq >/dev/null 2>&1
     for v in 8.1 8.2 8.3; do
-      apt_install "php$v-cli" "php$v-mbstring" "php$v-xml" "php$v-curl" "php$v-zip" "php$v-intl" "php$v-sqlite3" \
+      apt_install "php$v-cli" "php$v-mbstring" "php$v-xml" "php$v-curl" "php$v-zip" "php$v-gd" "php$v-intl" "php$v-sqlite3" \
         || echo "  Warnung: PHP $v nicht installierbar"
     done
   elif ! have php; then
-    apt_install php-cli php-mbstring php-xml php-curl php-zip php-intl php-sqlite3 || echo "  Warnung: PHP"
+    apt_install php-cli php-mbstring php-xml php-curl php-zip php-gd php-intl php-sqlite3 || echo "  Warnung: PHP"
   fi
   if ! have composer; then
     apt_install composer 2>/dev/null || {
@@ -81,7 +81,7 @@ say "PHP-Versionen"
 if have php; then
   v=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
   if php -r 'exit(version_compare(PHP_VERSION,"8.1.0",">=")?0:1);'; then ok "Standard-PHP $v (mindestens 8.1)"; else fail "PHP $v ist älter als 8.1"; fi
-  for ext in mbstring xml curl zip intl json; do
+  for ext in mbstring xml curl zip gd intl json; do
     php -m | grep -qi "^$ext$" && ok "Erweiterung $ext" || fail "PHP-Erweiterung $ext fehlt"
   done
   for v in 8.1 8.2 8.3; do have "php$v" && ok "php$v vorhanden" || echo "  Hinweis: php$v nicht installiert (bei Bedarf --all-php)"; done
