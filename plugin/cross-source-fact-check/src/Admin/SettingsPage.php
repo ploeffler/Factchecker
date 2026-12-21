@@ -1020,6 +1020,7 @@ final class SettingsPage {
 		echo ' <span class="fc-dirty" hidden>' . esc_html__( 'You have unsaved changes.', 'cross-source-fact-check' ) . '</span></div>';
 		echo '</form>';
 		echo \Factchecker\Publish\Repair::forms(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+		echo \Factchecker\Focus\Reassign::forms(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo '</div>';
 	}
 }
