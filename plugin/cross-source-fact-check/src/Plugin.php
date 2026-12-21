@@ -74,6 +74,7 @@ final class Plugin {
 			Admin\WebSourcesAdmin::register();
 			Admin\ConnectionsPage::register();
 			Admin\SettingsPage::register();
+			Admin\ResetPage::register();
 			Admin\HelpPage::register();
 		}
 	}
