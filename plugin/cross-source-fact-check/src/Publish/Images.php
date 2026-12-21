@@ -314,10 +314,12 @@ final class Images {
 	/**
 	 * Sets the featured image of a post when it has none of its own.
 	 *
-	 * @param int $post_id  Post id.
-	 * @param int $event_id Event id.
+	 * @param int  $post_id  Post id.
+	 * @param int  $event_id Event id.
+	 * @param bool $force    Repair run: ignore the pause between tries.
+	 * @param bool $allow_ai False: no AI image (free steps only).
 	 */
-	public static function ensure( int $post_id, int $event_id ): void {
+	public static function ensure( int $post_id, int $event_id, bool $force = false, bool $allow_ai = true ): void {
 		if ( 'off' === self::mode() ) {
 			return;
 		}
@@ -334,12 +336,12 @@ final class Images {
 		$tried   = (int) get_post_meta( $post_id, '_fc_image_tried', true );
 		// A first try before the check (breaking news) does not count once the check brought the scene description.
 		$fresh = isset( $details['image_scene'] ) && ! get_post_meta( $post_id, '_fc_image_after_check', true );
-		if ( $tried && time() - $tried < self::RETRY_AFTER && ! $fresh ) {
+		if ( ! $force && $tried && time() - $tried < self::RETRY_AFTER && ! $fresh ) {
 			return;
 		}
 		// A run that started recently and never finished (timeout, crash) blocks parallel runs only briefly.
 		$started = (int) get_post_meta( $post_id, '_fc_image_started', true );
-		if ( $started > $tried && time() - $started < self::LOCK_FOR ) {
+		if ( ! $force && $started > $tried && time() - $started < self::LOCK_FOR ) {
 			return;
 		}
 		update_post_meta( $post_id, '_fc_image_started', time() );
@@ -356,7 +358,7 @@ final class Images {
 		$source  = self::pick( $articles );
 		$title   = (string) get_the_title( $post_id );
 		$scene   = (string) ( $details['image_scene'] ?? '' );
-		$ai_able = self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ) );
+		$ai_able = $allow_ai && self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ) );
 		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 );
 		self::trace( $post_id, sprintf( 'plan=%s mode=%s source=%s ai_able=%s default=%d current=%d', $plan, self::mode(), $source ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
@@ -394,12 +396,39 @@ final class Images {
 	}
 
 	/**
+	 * The way an image would be found for a post, without changing anything (preview of the repair).
+	 *
+	 * @param int $event_id Event id.
+	 * @param int $post_id  Post id.
+	 * @return array{plan:string,topic_blocked:bool}|null Plan (source, ai, default, none) and whether the topic filter ruled out an AI image; null when the event is unknown.
+	 */
+	public static function route( int $post_id, int $event_id ): ?array {
+		$event = Store::event( $event_id );
+		if ( ! $event ) {
+			return null;
+		}
+		$details  = Store::check_details( array( (int) $event->check_id ) )[ (int) $event->check_id ] ?? array();
+		$articles = Store::event_articles( $event_id );
+		foreach ( $articles as $i => $row ) {
+			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
+		}
+		$suitable = self::topic_suitable( (string) get_the_title( $post_id ), (string) ( $details['image_scene'] ?? '' ), ! empty( $details['image_ok'] ) );
+		$ai_able  = self::ai_ready() && Badge::available() && $suitable;
+		$source   = null !== self::pick( $articles );
+		$plan     = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0 );
+		return array(
+			'plan'          => $plan,
+			'topic_blocked' => ! $suitable && ! $source && in_array( self::mode(), array( 'source_ai', 'ai_first' ), true ),
+		);
+	}
+
+	/**
 	 * Writes one line about the image of a post to the server log.
 	 *
 	 * @param int    $post_id Post id.
 	 * @param string $message Message.
 	 */
-	private static function trace( int $post_id, string $message ): void {
+	public static function trace( int $post_id, string $message ): void {
 		error_log( 'factchecker images: post ' . $post_id . ': ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- diagnosis line for the server log.
 	}
 
