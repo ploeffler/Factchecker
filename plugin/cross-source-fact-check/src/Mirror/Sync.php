@@ -30,6 +30,8 @@ final class Sync {
 		'_fc_image_publisher',
 		'_fc_image_page',
 		'_fc_claimreview',
+		'_fc_lang',
+		'_fc_translation_group',
 	);
 
 	/**

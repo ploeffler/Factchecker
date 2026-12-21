@@ -71,6 +71,7 @@ final class WpStore implements Store {
 			}
 		}
 		$this->thumbnail( $id, (array) ( $post['thumb'] ?? array() ) );
+		Translations::apply( $id );
 		if ( 'trash' === $post['status'] ) {
 			wp_trash_post( $id );
 		}

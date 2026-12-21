@@ -506,6 +506,7 @@ final class Publisher {
 		delete_post_meta( $post_id, '_fc_related' );
 		update_post_meta( $post_id, '_fc_basis', $data['basis'] );
 		update_post_meta( $post_id, '_fc_summary', (string) $event->summary );
+		\Factchecker\Mirror\Translations::stamp( $post_id, $event_id, \Factchecker\Lang\Target::locale() );
 		update_post_meta( $post_id, '_fc_headline_long', (string) $data['headline_long'] );
 		update_post_meta( $post_id, '_fc_content_hash', $hash );
 		update_post_meta( $post_id, '_fc_saved_hash', md5( (string) get_post_field( 'post_content', $post_id, 'raw' ) ) );
