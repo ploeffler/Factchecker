@@ -54,6 +54,8 @@ final class TranslationTest extends TestCase {
 			'sk_SK' => array( 'sk_SK', 3 ),
 			'cs_CZ' => array( 'cs_CZ', 3 ),
 			'hr'    => array( 'hr', 3 ),
+			'es_ES' => array( 'es_ES', 2 ),
+			'it_IT' => array( 'it_IT', 2 ),
 		);
 	}
 
@@ -77,13 +79,13 @@ final class TranslationTest extends TestCase {
 		$this->assertSame( array_keys( $pot ), array_keys( array_intersect_key( $po, $pot ) ), "$locale has the same order and no extra strings" );
 		$this->assertCount( count( $pot ), $po, "$locale has strings the template does not" );
 		$this->assertFileExists( self::DIR . "cross-source-fact-check-$locale.mo" );
-		$this->assertCount( 3, glob( self::DIR . "cross-source-fact-check-$locale-*.json" ), "$locale needs a JSON file per block script" );
+		$this->assertCount( 6, glob( self::DIR . "cross-source-fact-check-$locale-*.json" ), "$locale needs a JSON file per block script" );
 		$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
 		$this->assertStringContainsString( 'nplurals=' . $forms, $header );
 	}
 
 	public function test_machine_translations_carry_a_notice(): void {
-		foreach ( array( 'fr_FR', 'hu_HU', 'pl_PL', 'sk_SK', 'cs_CZ', 'hr' ) as $locale ) {
+		foreach ( array( 'fr_FR', 'hu_HU', 'pl_PL', 'sk_SK', 'cs_CZ', 'hr', 'es_ES', 'it_IT' ) as $locale ) {
 			$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
 			$this->assertStringContainsString( 'Machine translation', $header );
 		}
