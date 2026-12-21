@@ -124,31 +124,48 @@ final class Repair {
 				'no_found_rows'  => true,
 			)
 		);
-		$seen = array();
-		$n    = 0;
+		$rows = array();
 		foreach ( $ids as $id ) {
-			$id = (int) $id;
-			if ( get_post_meta( $id, '_fc_previous_post', true ) || get_post_meta( $id, '_fc_next_post', true ) ) {
-				continue; // Follow-ups share the event on purpose.
-			}
-			$event = (int) get_post_meta( $id, '_fc_event_id', true );
-			if ( ! $event ) {
-				continue;
-			}
-			if ( ! isset( $seen[ $event ] ) ) {
-				$seen[ $event ] = $id;
-				continue;
-			}
-			$post = get_post( $id );
-			if ( ! $post || self::locked( $post ) ) {
-				continue;
-			}
-			++$n;
-			if ( $apply ) {
+			$id     = (int) $id;
+			$post   = get_post( $id );
+			$rows[] = array(
+				'id'        => $id,
+				'event'     => (int) get_post_meta( $id, '_fc_event_id', true ),
+				'follow_up' => (bool) ( get_post_meta( $id, '_fc_previous_post', true ) || get_post_meta( $id, '_fc_next_post', true ) ),
+				'locked'    => ! $post || self::locked( $post ),
+			);
+		}
+		$surplus = self::surplus( $rows );
+		if ( $apply ) {
+			foreach ( $surplus as $id ) {
 				wp_trash_post( $id );
 			}
 		}
-		return $n;
+		return count( $surplus );
+	}
+
+	/**
+	 * Picks the posts to trash: per event the oldest stays; follow-ups, posts edited by hand and posts without event stay too.
+	 *
+	 * @param array<int,array{id:int,event:int,follow_up:bool,locked:bool}> $rows Posts, oldest first.
+	 * @return int[] Post ids to trash.
+	 */
+	public static function surplus( array $rows ): array {
+		$seen = array();
+		$out  = array();
+		foreach ( $rows as $row ) {
+			if ( $row['follow_up'] || ! $row['event'] ) {
+				continue; // Follow-ups share the event on purpose.
+			}
+			if ( ! isset( $seen[ $row['event'] ] ) ) {
+				$seen[ $row['event'] ] = $row['id'];
+				continue;
+			}
+			if ( ! $row['locked'] ) {
+				$out[] = $row['id'];
+			}
+		}
+		return $out;
 	}
 
 	/**
