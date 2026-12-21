@@ -846,6 +846,7 @@ final class SettingsPage {
 			}
 			echo '</tbody></table>';
 		}
+		echo \Factchecker\Focus\Reassign::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		$terms = get_terms(
 			array(
 				'taxonomy'   => \Factchecker\Focus\Focus::TAXONOMY,

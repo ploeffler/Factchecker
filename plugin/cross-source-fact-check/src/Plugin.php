@@ -49,6 +49,7 @@ final class Plugin {
 		Related\Related::register();
 		Focus\Page::register();
 		Focus\Suggest::register();
+		Focus\Reassign::register();
 		add_filter( 'factchecker_repair_tasks', array( Keywords\Tags::class, 'add_task' ) );
 		add_filter( 'factchecker_repair_run_tags', static fn( $count, $apply ) => Keywords\Tags::run( (bool) $apply ), 10, 2 );
 		Publish\Publisher::register();
