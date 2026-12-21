@@ -125,8 +125,8 @@ final class Admin {
 			}
 		}
 		$def = Catalog::get( $k->service );
-		if ( $def && 'oauth' === ( $def['auth'] ?? '' ) ) {
-			$lines[] = __( 'This service needs a sign-in (OAuth), which the plugin cannot do yet. The connector stays off here; OpenHands can use it if it is set up there.', 'cross-source-fact-check' );
+		if ( $def && 'oauth' === ( $def['auth'] ?? '' ) && ! ( \Factchecker\OAuth\Link::linked( $k->id ) && \Factchecker\OAuth\Store::get( $k->id )['token'] ) ) {
+			$lines[] = __( 'This service needs a sign-in (OAuth). Sign in below; until then the connector stays off here (OpenHands can use it if it is set up there).', 'cross-source-fact-check' );
 		}
 		if ( $def && ! empty( $def['require_run_cap'] ) && (float) str_replace( ',', '.', $k->run_cap ) <= 0 ) {
 			$lines[] = __( 'This service costs money per run: a highest price per run is required.', 'cross-source-fact-check' );
