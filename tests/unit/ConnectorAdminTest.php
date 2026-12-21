@@ -141,6 +141,15 @@ final class ConnectorAdminTest extends TestCase {
 		$this->assertStringContainsString( 'no known service', $unknown );
 	}
 
+	public function test_oauth_hint_disappears_after_sign_in(): void {
+		$k = $this->saved( 'fal', array( 'url' => 'https://mcp.fal.ai/mcp-relay' ) );
+		$this->assertStringContainsString( 'needs a sign-in (OAuth)', implode( "\n", Admin::warning_lines( $k ) ) );
+		\Factchecker\OAuth\Store::save_client( $k->id, array( 'authorization_endpoint' => 'https://x.example/a' ), 'client-1' );
+		$this->assertStringContainsString( 'needs a sign-in (OAuth)', implode( "\n", Admin::warning_lines( $k ) ), 'Registered but no token yet.' );
+		\Factchecker\OAuth\Store::save_token( $k->id, new \Factchecker\OAuth\Token( 'ACCESS-1', 'REFRESH-1', time() + 3600 ) );
+		$this->assertStringNotContainsString( 'sign-in (OAuth)', implode( "\n", Admin::warning_lines( $k ) ) );
+	}
+
 	public function test_assignment_from_form_is_limited_to_existing_connectors_and_three(): void {
 		$ids = array();
 		foreach ( array( 'apify', 'tavily', 'yep', 'custom' ) as $service ) {
