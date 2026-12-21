@@ -122,6 +122,13 @@ final class Admin {
 				$lines[] = $line[1];
 			}
 		}
+		$def = Catalog::get( $k->service );
+		if ( $def && 'oauth' === ( $def['auth'] ?? '' ) ) {
+			$lines[] = __( 'This service needs a sign-in (OAuth), which the plugin cannot do yet. The connector stays off here; OpenHands can use it if it is set up there.', 'cross-source-fact-check' );
+		}
+		if ( $def && ! empty( $def['require_run_cap'] ) && (float) str_replace( ',', '.', $k->run_cap ) <= 0 ) {
+			$lines[] = __( 'This service costs money per run: a highest price per run is required.', 'cross-source-fact-check' );
+		}
 		if ( null === $k->config() && $k->enabled ) {
 			$lines[] = __( 'Not complete: it needs an https address, a token, allowed tools and all limits (checks per day, calls per check, cost per day). Until then it does not run.', 'cross-source-fact-check' );
 		}
