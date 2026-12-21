@@ -9,7 +9,7 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 global $wpdb;
-foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence' ) as $factchecker_table ) {
+foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'stats', 'stat_pairs' ) as $factchecker_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'fc_' . $factchecker_table ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 }
 delete_option( 'factchecker_db_version' );
@@ -25,11 +25,31 @@ delete_option( 'factchecker_image_mode' );
 delete_option( 'factchecker_image_ai_per_day' );
 delete_option( 'factchecker_image_default' );
 delete_option( 'factchecker_image_ai_count' );
-foreach ( array( 'factchecker_ai_active', 'factchecker_mcp_usage', 'factchecker_connections', 'factchecker_connections_migrated', 'factchecker_connection_usage', 'factchecker_connection_status', 'factchecker_currency', 'factchecker_currency_rates', 'factchecker_openhands_pending', 'factchecker_provider_checks', 'factchecker_mirror_queue', 'factchecker_mirror_state', 'factchecker_mirror_terms', 'factchecker_mirror_plugin', 'factchecker_repair', 'factchecker_repair_tasks', 'factchecker_title_max', 'factchecker_display_style' ) as $factchecker_connection_option ) {
+foreach ( array( 'factchecker_ai_active', 'factchecker_mcp_usage', 'factchecker_connections', 'factchecker_connections_migrated', 'factchecker_connection_usage', 'factchecker_connection_status', 'factchecker_currency', 'factchecker_currency_rates', 'factchecker_openhands_pending', 'factchecker_provider_checks', 'factchecker_mirror_queue', 'factchecker_mirror_state', 'factchecker_mirror_terms', 'factchecker_mirror_plugin', 'factchecker_repair', 'factchecker_repair_tasks', 'factchecker_title_max', 'factchecker_display_style', 'factchecker_keyword_aliases', 'factchecker_display_limits', 'factchecker_approval_queue', 'factchecker_focus_base', 'factchecker_source_base', 'factchecker_related', 'factchecker_ai_tokens', 'factchecker_mirror_pull_state', 'factchecker_mirror_reconcile', 'factchecker_stats_state', 'factchecker_how_hidden', 'factchecker_how_extra', 'factchecker_how_pos', 'factchecker_how_contact', 'factchecker_how_page', 'factchecker_breaking_category' ) as $factchecker_connection_option ) {
 	delete_option( $factchecker_connection_option );
 }
-foreach ( array( 'rating', 'sources', 'basis', 'status', 'topics' ) as $factchecker_sidebar_part ) {
+foreach ( array( 'rating', 'sources', 'basis', 'status', 'topics', 'related' ) as $factchecker_sidebar_part ) {
 	delete_option( 'widget_factchecker_' . $factchecker_sidebar_part );
 }
-wp_clear_scheduled_hook( 'factchecker_mirror_run' );
+foreach ( array( 'factchecker_mirror_run', 'factchecker_mirror_pull', 'factchecker_mirror_nightly', 'factchecker_stats_nightly', 'factchecker_approval_mail' ) as $factchecker_hook ) {
+	wp_clear_scheduled_hook( $factchecker_hook );
+}
+// Focus topics and source archive terms (the fc_source posts stay).
+foreach ( array( 'fc_focus', 'fc_source' ) as $factchecker_taxonomy ) {
+	$factchecker_term_ids = $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", $factchecker_taxonomy ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall cleanup.
+	foreach ( $factchecker_term_ids as $factchecker_term_id ) {
+		$wpdb->delete( $wpdb->termmeta, array( 'term_id' => (int) $factchecker_term_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( $wpdb->term_relationships, array( 'term_taxonomy_id' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE term_id = %d AND taxonomy = %s", (int) $factchecker_term_id, $factchecker_taxonomy ) ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+		$wpdb->delete(
+			$wpdb->term_taxonomy,
+			array(
+				'term_id'  => (int) $factchecker_term_id,
+				'taxonomy' => $factchecker_taxonomy,
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( $wpdb->terms, array( 'term_id' => (int) $factchecker_term_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+}
+$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key IN ( '_fc_lead_source', '_fc_multi', '_fc_approved_by', '_fc_related', '_fc_focus_suggest', '_fc_pulled_image', 'fc_display_limit' ) OR meta_key LIKE '\\_fc\\_pulled\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- fixed keys.
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_fc\\_kw\\_%' OR option_name LIKE '\\_transient\\_timeout\\_fc\\_kw\\_%' OR option_name LIKE '\\_transient\\_fc\\_focus\\_stats\\_%' OR option_name LIKE '\\_transient\\_timeout\\_fc\\_focus\\_stats\\_%' OR option_name LIKE '\\_transient\\_factchecker\\_pickup\\_key\\_%' OR option_name LIKE '\\_transient\\_timeout\\_factchecker\\_pickup\\_key\\_%' OR option_name IN ( '_transient_fc_limits_hidden', '_transient_timeout_fc_limits_hidden' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- fixed transient names.
 $wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_fc\\_mirror\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- fixed key prefix of the display instance links.
