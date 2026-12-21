@@ -373,6 +373,28 @@ final class Publisher {
 	}
 
 	/**
+	 * Newest post already created for an event (any status but trash), 0 if none.
+	 *
+	 * @param int $event_id Event id.
+	 */
+	private static function find_post( int $event_id ): int {
+		$ids = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+				'meta_key'       => '_fc_event_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only when the event has no post yet.
+				'meta_value'     => $event_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- see above.
+				'posts_per_page' => 1,
+				'orderby'        => 'ID',
+				'order'          => 'DESC',
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		return $ids ? (int) $ids[0] : 0;
+	}
+
+	/**
 	 * Creates, updates or continues the post of one event.
 	 *
 	 * @param int $event_id Event id.
@@ -393,7 +415,11 @@ final class Publisher {
 		if ( ! $event ) {
 			return 'skip';
 		}
-		$post_id  = (int) $event->post_id;
+		$post_id = (int) $event->post_id;
+		if ( ! $post_id ) {
+			// A run that died after wp_insert_post() (timeout while fetching images) never saved the link.
+			$post_id = self::find_post( $event_id );
+		}
 		$previous = $post_id ? (int) get_post_meta( $post_id, '_fc_previous_post', true ) : 0;
 		$data     = self::data( $event, $previous );
 		$content  = Renderer::render( $data );
@@ -446,6 +472,9 @@ final class Publisher {
 			return 'skip';
 		}
 		$post_id = (int) $result;
+		// Save the link at once: if a later step dies, the next run must find this post instead of creating another.
+		Store::save_event( $event_id, array( 'post_id' => $post_id ) );
+		update_post_meta( $post_id, '_fc_event_id', $event_id );
 		wp_set_post_categories( $post_id, Categories::path_ids( $data['section_path'] ) );
 		update_post_meta( $post_id, '_fc_section_path', implode( Categories::SEPARATOR, $data['section_path'] ) );
 		update_post_meta( $post_id, '_fc_section_v', Sections::VERSION );
