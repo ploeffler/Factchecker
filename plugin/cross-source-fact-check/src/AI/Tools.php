@@ -14,6 +14,9 @@ namespace Factchecker\AI;
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Currency;
 use Factchecker\Connections\Secrets;
+use Factchecker\Connectors\Budget;
+use Factchecker\Connectors\Connector;
+use Factchecker\Connectors\Repository as ConnectorRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,6 +34,7 @@ final class Tools {
 	 */
 	public static function fields(): array {
 		return array(
+			'connectors'     => array( __( 'Connectors of this connection (ids, comma separated, at most three)', 'cross-source-fact-check' ), 'text', '' ),
 			'mcp_enabled'    => array(
 				__( 'Tools (MCP): let the provider use a connector', 'cross-source-fact-check' ),
 				'select',
@@ -63,12 +67,86 @@ final class Tools {
 	}
 
 	/**
-	 * Complete tool settings of a connection, or null when tools must not run.
+	 * Complete settings of every connector assigned to a connection (the old mcp_* fields count as one
+	 * connector until the migration moved them). Connectors that are off or incomplete are left out.
 	 *
 	 * @param Connection $c Connection.
-	 * @return array{url:string,name:string,token:string,tools:string[],per_day:int,max_calls:int,cost_limit_usd:float,run_cap:float}|null
+	 * @return array<int,array{id:string,url:string,name:string,token:string,tools:string[],per_day:int,max_calls:int,cost_limit_usd:float,run_cap:float}>
+	 */
+	public static function configs( Connection $c ): array {
+		$list = array();
+		foreach ( ConnectorRepository::assigned( $c ) as $k ) {
+			$config = $k->config();
+			if ( null !== $config ) {
+				$list[] = $config;
+			}
+		}
+		if ( $list ) {
+			return $list;
+		}
+		$legacy = self::legacy_config( $c );
+		return null === $legacy ? array() : array( $legacy );
+	}
+
+	/**
+	 * The configs that still have room today (own limits and the total limit of all connectors).
+	 *
+	 * @param Connection $c Connection.
+	 * @return array<int,array{id:string,url:string,name:string,token:string,tools:string[],per_day:int,max_calls:int,cost_limit_usd:float,run_cap:float}>
+	 */
+	public static function usable( Connection $c ): array {
+		$configs = self::configs( $c );
+		if ( $configs && '' === $configs[0]['id'] ) { // The old mcp_* fields.
+			return self::legacy_used( $c ) < $configs[0]['per_day'] && self::legacy_cost( $c ) < $configs[0]['cost_limit_usd'] ? $configs : array();
+		}
+		$list = array();
+		foreach ( ConnectorRepository::assigned( $c ) as $k ) {
+			$config = $k->config();
+			if ( null !== $config && Budget::allows( $k ) ) {
+				$list[] = $config;
+			}
+		}
+		return $list;
+	}
+
+	/**
+	 * The first connector of a connection that is complete and has room today, else the first complete one.
+	 * Until providers use several servers (see configs()) this is the one connector they use.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function primary( Connection $c ): ?Connector {
+		$first = null;
+		foreach ( ConnectorRepository::assigned( $c ) as $k ) {
+			if ( null === $k->config() ) {
+				continue;
+			}
+			if ( Budget::allows( $k ) ) {
+				return $k;
+			}
+			$first ??= $k;
+		}
+		return $first;
+	}
+
+	/**
+	 * Complete tool settings of a connection (its first usable connector), or null when tools must not run.
+	 *
+	 * @param Connection $c Connection.
+	 * @return array{id:string,url:string,name:string,token:string,tools:string[],per_day:int,max_calls:int,cost_limit_usd:float,run_cap:float}|null
 	 */
 	public static function config( Connection $c ): ?array {
+		$k = self::primary( $c );
+		return $k ? $k->config() : self::legacy_config( $c );
+	}
+
+	/**
+	 * Settings from the mcp_* fields of the connection itself (1.9), or null.
+	 *
+	 * @param Connection $c Connection.
+	 * @return array{id:string,url:string,name:string,token:string,tools:string[],per_day:int,max_calls:int,cost_limit_usd:float,run_cap:float}|null
+	 */
+	private static function legacy_config( Connection $c ): ?array {
 		if ( '1' !== $c->get( 'mcp_enabled' ) ) {
 			return null;
 		}
@@ -83,6 +161,7 @@ final class Tools {
 		}
 		$name = (string) preg_replace( '/[^A-Za-z0-9_-]/', '', $c->get( 'mcp_name', 'tools' ) );
 		return array(
+			'id'             => '',
 			'url'            => $url,
 			'name'           => '' !== $name ? $name : 'tools',
 			'token'          => $token,
@@ -110,6 +189,16 @@ final class Tools {
 	 * @param Connection $c Connection.
 	 */
 	public static function cost_today( Connection $c ): float {
+		$k = self::primary( $c );
+		return $k ? Budget::cost_today( $k ) : self::legacy_cost( $c );
+	}
+
+	/**
+	 * Cost of checks with the old mcp_* fields today in US dollars.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function legacy_cost( Connection $c ): float {
 		$data = (array) get_option( self::USAGE_OPTION, array() );
 		return ( $data['day'] ?? '' ) === gmdate( 'Y-m-d' ) ? (float) ( $data['usd'][ $c->id ] ?? 0 ) : 0.0;
 	}
@@ -121,6 +210,11 @@ final class Tools {
 	 * @param float      $usd Cost in US dollars.
 	 */
 	public static function add_cost( Connection $c, float $usd ): void {
+		$k = self::primary( $c );
+		if ( $k ) {
+			Budget::add_cost( $k, $usd );
+			return;
+		}
 		$data = (array) get_option( self::USAGE_OPTION, array() );
 		if ( ( $data['day'] ?? '' ) !== gmdate( 'Y-m-d' ) ) {
 			$data = array( 'day' => gmdate( 'Y-m-d' ) );
@@ -163,6 +257,16 @@ final class Tools {
 	 * @param Connection $c Connection.
 	 */
 	public static function used_today( Connection $c ): int {
+		$k = self::primary( $c );
+		return $k ? Budget::used_today( $k ) : self::legacy_used( $c );
+	}
+
+	/**
+	 * Checks with the old mcp_* fields today.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function legacy_used( Connection $c ): int {
 		$data = (array) get_option( self::USAGE_OPTION, array() );
 		return ( $data['day'] ?? '' ) === gmdate( 'Y-m-d' ) ? (int) ( $data[ $c->id ] ?? 0 ) : 0;
 	}
@@ -173,6 +277,11 @@ final class Tools {
 	 * @param Connection $c Connection.
 	 */
 	public static function count( Connection $c ): void {
+		$k = self::primary( $c );
+		if ( $k ) {
+			Budget::count( $k );
+			return;
+		}
 		$data = (array) get_option( self::USAGE_OPTION, array() );
 		if ( ( $data['day'] ?? '' ) !== gmdate( 'Y-m-d' ) ) {
 			$data = array( 'day' => gmdate( 'Y-m-d' ) );
@@ -188,7 +297,7 @@ final class Tools {
 	 */
 	public static function ready( Connection $c ): bool {
 		$config = self::config( $c );
-		return null !== $config && self::used_today( $c ) < $config['per_day'] && self::cost_today( $c ) < $config['cost_limit_usd'];
+		return null !== $config && self::used_today( $c ) < $config['per_day'] && self::cost_today( $c ) < $config['cost_limit_usd'] && ( '' === $config['id'] || Budget::total_allows() );
 	}
 
 	/**
