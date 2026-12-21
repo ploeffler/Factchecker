@@ -11,6 +11,7 @@ namespace Factchecker\Admin;
 use Factchecker\Check\Rating;
 use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
+use Factchecker\Stats\Quality;
 use Factchecker\Stats\Report;
 use Factchecker\Stats\Table;
 
@@ -136,6 +137,9 @@ final class StatsPage {
 			'sources'  => __( 'Sources', 'cross-source-fact-check' ),
 			'cost'     => __( 'AI cost', 'cross-source-fact-check' ),
 			'breaking' => __( 'Breaking news', 'cross-source-fact-check' ),
+			'weak'     => __( 'Weak confirmation', 'cross-source-fact-check' ),
+			'runs'     => __( 'Run times and errors', 'cross-source-fact-check' ),
+			'quality'  => __( 'AI check quality', 'cross-source-fact-check' ),
 		);
 		echo '<h2 class="nav-tab-wrapper">';
 		foreach ( $tabs as $key => $label ) {
@@ -149,6 +153,11 @@ final class StatsPage {
 		}
 		if ( 'breaking' === $tab ) {
 			self::render_breaking( $days );
+			echo '</div>';
+			return;
+		}
+		if ( in_array( $tab, array( 'weak', 'runs', 'quality' ), true ) ) {
+			self::render_quality_tab( $tab, $days );
 			echo '</div>';
 			return;
 		}
@@ -272,6 +281,60 @@ final class StatsPage {
 		echo '</tbody></table><h3>' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</h3><table class="widefat striped"><tbody>';
 		foreach ( $events as $e ) {
 			echo '<tr><td>' . esc_html( wp_date( 'Y-m-d H:i', (int) $e['at'] ) ) . '</td><td>' . esc_html( (string) $e['headline'] ) . '</td><td>' . esc_html( '' === $e['rating'] ? '–' : Rating::label( (string) $e['rating'] ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Tabs W3 (weak confirmation), W4 (run times and errors) and W7 (quality of the AI check): read-only figures, no judgement.
+	 *
+	 * @param string $tab  weak, runs or quality.
+	 * @param int    $days Days.
+	 */
+	private static function render_quality_tab( string $tab, int $days ): void {
+		list( $from, $to ) = self::period( $days, time() );
+		$start             = (int) strtotime( $from . ' 00:00:00 UTC' );
+		$end               = (int) strtotime( $to . ' 00:00:00 UTC' ) + DAY_IN_SECONDS;
+		if ( 'weak' === $tab ) {
+			$sum = Quality::weak_events( Quality::weak_event_rows( $start, $end ) );
+			echo '<p class="description">' . esc_html__( 'Checked events that ended as "Single source" or rest on teasers only. A list to follow up, not a judgement of the sources.', 'cross-source-fact-check' ) . '</p>';
+			/* translators: %d: number of events */
+			echo '<p>' . esc_html( sprintf( __( 'Events: %d', 'cross-source-fact-check' ), $sum['total'] ) ) . '</p>';
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+			foreach ( $sum['by_ressort'] as $ressort => $n ) {
+				echo '<tr><td>' . esc_html( '' === $ressort ? '–' : $ressort ) . '</td><td>' . (int) $n . '</td></tr>';
+			}
+			echo '</tbody></table><h3>' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</h3><table class="widefat striped"><tbody>';
+			foreach ( $sum['list'] as $e ) {
+				echo '<tr><td>' . esc_html( wp_date( 'Y-m-d H:i', (int) $e['at'] ) ) . '</td><td>' . esc_html( (string) $e['headline'] ) . '</td><td>' . esc_html( (string) $e['ressort'] ) . '</td><td>' . ( $e['teaser'] ? esc_html__( 'Teaser only', 'cross-source-fact-check' ) : esc_html__( 'Single source', 'cross-source-fact-check' ) ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+			return;
+		}
+		$rows = Quality::by_provider( Quality::checks( $start, $end ) );
+		if ( 'runs' === $tab ) {
+			echo '<p class="description">' . esc_html__( 'Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks.', 'cross-source-fact-check' ) . '</p>';
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Provider', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Model', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Checks', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Median (s)', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( '90th percentile (s)', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Errors', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Kinds of error', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+			if ( ! $rows ) {
+				echo '<tr><td colspan="7">' . esc_html__( 'No checks in this period.', 'cross-source-fact-check' ) . '</td></tr>';
+			}
+			foreach ( $rows as $r ) {
+				$kinds = array();
+				foreach ( $r['error_kinds'] as $kind => $n ) {
+					$kinds[] = $kind . ' ' . $n;
+				}
+				echo '<tr><td>' . esc_html( (string) $r['provider'] ) . '</td><td>' . esc_html( (string) $r['model'] ) . '</td><td>' . (int) $r['checks'] . '</td><td>' . ( null === $r['median_s'] ? '–' : esc_html( number_format_i18n( (float) $r['median_s'], 1 ) ) ) . '</td><td>' . ( null === $r['p90_s'] ? '–' : esc_html( number_format_i18n( (float) $r['p90_s'], 1 ) ) ) . '</td><td>' . (int) $r['errors'] . ' (' . esc_html( self::pct( $r['share_errors'] ) ) . ')</td><td>' . esc_html( implode( ', ', $kinds ) ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+			return;
+		}
+		echo '<p class="description">' . esc_html__( 'How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks.', 'cross-source-fact-check' ) . '</p>';
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Provider', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Model', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Checks', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Second round', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Held (quotes not found)', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'No valid JSON', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		if ( ! $rows ) {
+			echo '<tr><td colspan="6">' . esc_html__( 'No checks in this period.', 'cross-source-fact-check' ) . '</td></tr>';
+		}
+		foreach ( $rows as $r ) {
+			echo '<tr><td>' . esc_html( (string) $r['provider'] ) . '</td><td>' . esc_html( (string) $r['model'] ) . '</td><td>' . (int) $r['checks'] . '</td><td>' . (int) $r['corrected'] . ' (' . esc_html( self::pct( $r['share_corrected'] ) ) . ')</td><td>' . (int) $r['held'] . ' (' . esc_html( self::pct( $r['share_held'] ) ) . ')</td><td>' . (int) $r['no_json'] . ' (' . esc_html( self::pct( $r['share_no_json'] ) ) . ')</td></tr>';
 		}
 		echo '</tbody></table>';
 	}
