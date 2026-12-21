@@ -47,6 +47,8 @@ final class Exporter {
 			'filter_rules'     => 'multiline',
 			'page_rules'       => 'multiline',
 			'search_query'     => 'text',
+			'role'             => 'role',
+			'license_note'     => 'text',
 			'reliability'      => 'reliability',
 			'reliability_note' => 'text',
 			'section'          => 'text',
@@ -173,6 +175,9 @@ final class Exporter {
 					)[ $type ];
 					$value   = isset( $options[ (string) $value ] ) ? (string) $value : '';
 					break;
+				case 'role':
+					$value = isset( SourcePostType::role_options()[ (string) $value ] ) ? (string) $value : 'news';
+					break;
 				case 'reliability':
 					$value = isset( SourcePostType::reliability_options()[ (string) $value ] ) ? (string) $value : 'normal';
 					break;
@@ -180,6 +185,10 @@ final class Exporter {
 					$value = mb_substr( trim( (string) $value ), 0, 500 );
 			}
 			$settings[ $name ] = $value;
+		}
+		if ( 'alert' === ( $settings['role'] ?? '' ) && isset( $settings['breaking_feed'] ) ) {
+			// Alert feeds never run through the breaking-news stage, so the flag would only mislead.
+			$settings['breaking_feed'] = false;
 		}
 		if ( 'secured' === ( $settings['reliability'] ?? '' ) && '' === trim( (string) ( $settings['reliability_note'] ?? '' ) ) ) {
 			$settings['reliability'] = 'normal';
@@ -388,6 +397,8 @@ final class Exporter {
 					$value = (bool) $value;
 				} elseif ( 'fetch_interval' === $name ) {
 					$value = (int) $value ?: 15;
+				} elseif ( 'role' === $name ) {
+					$value = (string) $value ?: 'news';
 				} elseif ( 'reliability' === $name ) {
 					$value = (string) $value ?: 'normal';
 				}

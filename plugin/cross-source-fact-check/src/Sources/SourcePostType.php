@@ -86,6 +86,8 @@ final class SourcePostType {
 			'fc_page_rules'       => array( 'string', '' ),
 			'fc_search_query'     => array( 'string', '' ),
 			'fc_section'          => array( 'string', '' ),
+			'fc_role'             => array( 'string', 'news' ),
+			'fc_license_note'     => array( 'string', '' ),
 			'fc_reliability'      => array( 'string', 'normal' ),
 			'fc_reliability_note' => array( 'string', '' ),
 			'fc_last_fetch'       => array( 'integer', 0 ),
@@ -103,6 +105,29 @@ final class SourcePostType {
 	 */
 	public static function is_secured( int $source_id ): bool {
 		return 'secured' === get_post_meta( $source_id, 'fc_reliability', true );
+	}
+
+	/**
+	 * Whether a source is an alert feed (civil protection, weather, CERT and
+	 * product warnings). Alert feeds are collected but kept out of grouping,
+	 * breaking news and the cross-source check.
+	 *
+	 * @param int $source_id Source post id.
+	 */
+	public static function is_alert( int $source_id ): bool {
+		return 'alert' === get_post_meta( $source_id, 'fc_role', true );
+	}
+
+	/**
+	 * Choices for the role of a source.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function role_options(): array {
+		return array(
+			'news'  => __( 'news source (grouped and checked)', 'cross-source-fact-check' ),
+			'alert' => __( 'alert feed (warnings and alarms, collected but not checked as news)', 'cross-source-fact-check' ),
+		);
 	}
 
 	/**
