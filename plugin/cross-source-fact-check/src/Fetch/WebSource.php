@@ -267,7 +267,7 @@ final class WebSource {
 			return self::failed( __( 'Enter search terms.', 'cross-source-fact-check' ) );
 		}
 		if ( ! Providers::available( 'search' ) ) {
-			return self::failed( __( 'Search is not available: no Yep key or the daily limit is reached.', 'cross-source-fact-check' ) );
+			return self::failed( __( 'Search is not available: no connector or replacement (Yep) with a limit left today.', 'cross-source-fact-check' ) );
 		}
 		$result = Providers::search(
 			$query,
