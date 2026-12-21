@@ -244,8 +244,7 @@ final class Repair {
 	 * Markup of the section with the tasks, their previews and results.
 	 */
 	public static function render(): string {
-		self::$forms = array();
-
+		self::forget_forms();
 		$last = get_transient( self::ACTION . '_' . get_current_user_id() );
 		$out  = '<div id="fc-repair" class="fc-repair"><h3>' . esc_html__( 'Repair existing posts', 'cross-source-fact-check' ) . '</h3>';
 		$out .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p><ul>';
@@ -284,6 +283,13 @@ final class Repair {
 			$out .= '</li>';
 		}
 		return $out . '</ul></div>';
+	}
+
+	/**
+	 * Forgets the forms of an earlier render().
+	 */
+	private static function forget_forms(): void {
+		self::$forms = array();
 	}
 
 	/**
