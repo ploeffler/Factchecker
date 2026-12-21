@@ -19,6 +19,13 @@ final class Repair {
 	public const ACTION = 'factchecker_repair';
 
 	/**
+	 * Empty forms of tasks with options, id => action URL, printed after the settings form.
+	 *
+	 * @var array<string,string>
+	 */
+	private static array $forms = array();
+
+	/**
 	 * Hooks the admin action.
 	 */
 	public static function register(): void {
@@ -237,6 +244,7 @@ final class Repair {
 	 * Markup of the section with the tasks, their previews and results.
 	 */
 	public static function render(): string {
+		self::forget_forms();
 		$last = get_transient( self::ACTION . '_' . get_current_user_id() );
 		$out  = '<div id="fc-repair" class="fc-repair"><h3>' . esc_html__( 'Repair existing posts', 'cross-source-fact-check' ) . '</h3>';
 		$out .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p><ul>';
@@ -247,12 +255,17 @@ final class Repair {
 			if ( '' === $form ) {
 				$out .= '<a class="button" href="' . esc_url( self::url( $key, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
 			} else {
-				// Task with its own options: a small GET form, the buttons carry apply=0|1.
-				$out .= '<form method="get" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline">' . wp_nonce_field( self::ACTION, '_wpnonce', false, false )
-					. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="task" value="' . esc_attr( $key ) . '">' . $form
-					. ' <button type="submit" class="button" name="apply" value="0">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</button>'
-					. ( $has && (int) $last['count'] > 0 ? ' <button type="submit" class="button button-primary" name="apply" value="1">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</button>' : '' )
-					. '</form>';
+				// Task with its own options: a small GET form, the buttons carry apply=0|1. It must NOT be nested in the settings
+				// form (the browser drops the start tag and the end tag closes the settings form early, so the tabs after it
+				// stay hidden). forms() prints the empty form after the settings form; the fields point to it by the form attribute.
+				$fid                 = 'fc-repair-form-' . sanitize_html_class( (string) $key );
+				$attr                = ' form="' . esc_attr( $fid ) . '"';
+				self::$forms[ $fid ] = admin_url( 'admin-post.php' );
+				$out                .= '<input type="hidden"' . $attr . ' name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::ACTION ) ) . '">'
+					. '<input type="hidden"' . $attr . ' name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden"' . $attr . ' name="task" value="' . esc_attr( $key ) . '">'
+					. (string) preg_replace( '/<(input|select|textarea|button)\b/i', '<$1' . $attr, $form )
+					. ' <button type="submit"' . $attr . ' class="button" name="apply" value="0">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</button>'
+					. ( $has && (int) $last['count'] > 0 ? ' <button type="submit"' . $attr . ' class="button button-primary" name="apply" value="1">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</button>' : '' );
 			}
 			if ( $has ) {
 				if ( $last['apply'] ) {
@@ -270,5 +283,23 @@ final class Repair {
 			$out .= '</li>';
 		}
 		return $out . '</ul></div>';
+	}
+
+	/**
+	 * Forgets the forms of an earlier render().
+	 */
+	private static function forget_forms(): void {
+		self::$forms = array();
+	}
+
+	/**
+	 * The empty forms that the task fields of render() belong to. Print them outside every other form.
+	 */
+	public static function forms(): string {
+		$out = '';
+		foreach ( self::$forms as $id => $action ) {
+			$out .= '<form method="get" id="' . esc_attr( $id ) . '" action="' . esc_url( $action ) . '"></form>';
+		}
+		return $out;
 	}
 }
