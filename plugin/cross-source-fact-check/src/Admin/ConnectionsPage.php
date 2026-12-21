@@ -24,6 +24,7 @@ use Factchecker\Mirror\Reconcile;
 use Factchecker\Mirror\WpStore;
 use Factchecker\AI\Registry;
 use Factchecker\AI\TokenLog;
+use Factchecker\AI\Warmup;
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Currency;
 use Factchecker\Connections\Gate;
@@ -1226,6 +1227,17 @@ final class ConnectionsPage {
 				<?php endif; ?>
 			<?php endif; ?>
 		</p>
+		<?php $warm = Warmup::state(); ?>
+		<?php if ( $warm ) : ?>
+			<p class="fc-note">
+				<strong><?php esc_html_e( 'Warm-up at run start:', 'cross-source-fact-check' ); ?></strong>
+				<?php echo esc_html( Warmup::text( $warm ) ); ?>
+				<?php
+				/* translators: %s: time of day (UTC) */
+				echo esc_html( sprintf( __( 'Last attempt at %s UTC.', 'cross-source-fact-check' ), gmdate( 'H:i', (int) ( $warm['at'] ?? 0 ) ) ) );
+				?>
+			</p>
+		<?php endif; ?>
 		<?php $pending = OpenHands::pending(); ?>
 		<?php if ( null !== $pending ) : ?>
 			<p class="fc-note">
