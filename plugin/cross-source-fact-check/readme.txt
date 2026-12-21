@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.10.0
+Stable tag: 1.11.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -89,6 +89,14 @@ This plugin connects to the following services. Nothing is sent before you confi
 == Changelog ==
 
 = 1.11.0 =
+* New: reset of the test system (*Factchecker › Reset*, only in test mode: constant `FACTCHECKER_ALLOW_RESET` or the setting "Test mode" on the Run tab). Preview with numbers, confirmation word, trash by default, batches, log. Settings, keys, sources and focus topics stay. The reset has never been run on a real system.
+* New: AI assignment of existing posts to a focus topic (tab Focus topics): preview with cost estimate, background run in batches, suggestions go to the confirmation queue.
+* New: menu placeholder "Running focus topics" (custom link `#factchecker-running-focus`) with the running focus topics as sub-entries; setting "at most N entries". Not tried in a real WordPress menu editor.
+* New: repair task "Fill in missing featured images" with preview, default image first and AI images only within the daily limit.
+* New: the translation linkage of the display instance (language and group of a post, Polylang and WPML adapters, filter `factchecker_translation_adapter`). Built after a concept and not tested live, neither with Polylang nor with WPML.
+* Change: the ticker shows the longer headline as running text; the Blocksy hook was checked against the Blocksy 2.1.66 source.
+* Fix: new posts without a featured image (the default image is set first, a dead run is retried); breaking news get a title in the target language; breaking news word filter narrowed; the OAuth hint of a connector is shown only while it is not signed in (1.11.1 fix #217).
+* Not tested live: reset, menu placeholder, translation linkage, import lists. The display instance is untested.
 * New: Romanian (ro_RO) and Bulgarian (bg_BG) interface (machine-translated, not reviewed by native speakers; corrections are welcome). The fixed labels in posts are translated as well, and the post language "Bulgarian" is available.
 * New: ready-made source lists in the import (*Factchecker › Import / export*): 4 lists with 660 researched feeds (authorities core 192, authorities further 291, news agencies 117, broadcasters and EU media 60), filter by country or institution. Sources you already have are not changed. Not included: outdated and unofficial feeds (level 3) and feeds that could not be confirmed live.
 * New: source role "alert feed" (field `role` in JSON and OPML export). Warnings and alarms of civil protection, weather services, CERTs and product warnings are collected, but not grouped, not counted as breaking news, not checked and not published as posts. 95 of the shipped feeds are alert feeds. Alert feeds never act as breaking feeds.
@@ -204,6 +212,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.11.0 =
+New: ready-made source lists (alert feeds are collected but not published), reset for test systems (off unless test mode is on), Romanian and Bulgarian (machine translated). Everything new is off until you use it. Not tested live yet; the display instance and the translation linkage are untested.
 
 = 1.10.0 =
 Tool settings of Anthropic and OpenAI are moved into the new connectors on update; tools stay off without a limit. Direct connections (Yep, Tavily, Apify) are now "replacement". Dutch (nl_NL) and Portuguese (pt_PT) are added (machine translated). Everything new is off until you set it up. Not tested live yet; the display instance is untested.

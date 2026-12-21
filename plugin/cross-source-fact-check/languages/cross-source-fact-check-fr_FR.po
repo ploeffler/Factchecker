@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Cross-Source Fact Check 1.10.0\n"
+"Project-Id-Version: Cross-Source Fact Check 1.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "POT-Creation-Date: 2026-12-20T19:46:04+00:00\n"
-"PO-Revision-Date: 2026-12-21T08:59:34+00:00\n"
+"PO-Revision-Date: 2026-12-21T13:25:31+00:00\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "Language-Team: French (machine translation)\n"
 "Language: fr_FR\n"
@@ -43,15 +43,15 @@ msgstr "Événements"
 msgid "Sources"
 msgstr "Sources"
 
-#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:467 src/Sources/Folders.php:30 src/Sources/Folders.php:32
+#: src/Admin/Branding.php:48 src/Admin/SourcesAdmin.php:469 src/Sources/Folders.php:30 src/Sources/Folders.php:32
 msgid "Folders"
 msgstr "Dossiers"
 
-#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:468
+#: src/Admin/Branding.php:49 src/Admin/SourcesAdmin.php:470
 msgid "Import / export"
 msgstr "Import / export"
 
-#: src/Admin/Branding.php:50 src/Admin/SettingsPage.php:98 src/Admin/SettingsPage.php:989 assets/events-block.js:32 assets/sidebar-blocks.js:55
+#: src/Admin/Branding.php:50 src/Admin/SettingsPage.php:102 src/Admin/SettingsPage.php:1001 assets/events-block.js:32 assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Réglages"
 
@@ -59,7 +59,11 @@ msgstr "Réglages"
 msgid "Connections"
 msgstr "Connexions"
 
-#: src/Admin/Branding.php:61
+#: src/Admin/Branding.php:54 src/Admin/ResetPage.php:40
+msgid "Reset"
+msgstr "Réinitialisation"
+
+#: src/Admin/Branding.php:65
 msgid "Factchecker"
 msgstr "Factchecker"
 
@@ -165,7 +169,7 @@ msgstr "%d ms"
 msgid "Limit taken over from the update, please review."
 msgstr "Limite reprise lors de la mise à jour, merci de la vérifier."
 
-#: src/Admin/ConnectionsPage.php:393 src/Admin/EventsPage.php:244 src/Admin/HelpPage.php:44 src/Admin/HelpPage.php:62 src/Admin/SourcesAdmin.php:890 src/Admin/SourcesAdmin.php:943 src/Admin/SourcesDrawer.php:113 src/Admin/StatsPage.php:83 src/Admin/StatsPage.php:100 src/Admin/WebSourcesAdmin.php:130 src/Admin/WebSourcesAdmin.php:192 src/Connectors/Admin.php:197 src/Focus/Suggest.php:153 src/OAuth/Admin.php:56 src/Publish/Repair.php:196 src/Publish/Rights.php:268 src/Run/Triggers.php:104
+#: src/Admin/ConnectionsPage.php:393 src/Admin/EventsPage.php:244 src/Admin/HelpPage.php:44 src/Admin/HelpPage.php:62 src/Admin/SourcesAdmin.php:898 src/Admin/SourcesAdmin.php:970 src/Admin/SourcesAdmin.php:1023 src/Admin/SourcesDrawer.php:113 src/Admin/StatsPage.php:83 src/Admin/StatsPage.php:100 src/Admin/WebSourcesAdmin.php:130 src/Admin/WebSourcesAdmin.php:192 src/Connectors/Admin.php:197 src/Focus/Reassign.php:434 src/Focus/Suggest.php:153 src/OAuth/Admin.php:56 src/Publish/Repair.php:196 src/Publish/Rights.php:268 src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
 msgstr "Vous n’êtes pas autorisé à effectuer cette action."
 
@@ -173,7 +177,7 @@ msgstr "Vous n’êtes pas autorisé à effectuer cette action."
 msgid "Connection not found."
 msgstr "Connexion introuvable."
 
-#: src/Admin/ConnectionsPage.php:438 src/Admin/HelpPage.php:93 src/Admin/SourcesDrawer.php:67 src/Connectors/Admin.php:258
+#: src/Admin/ConnectionsPage.php:438 src/Admin/HelpPage.php:93 src/Admin/SourcesDrawer.php:67 src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Enregistré."
 
@@ -335,7 +339,7 @@ msgstr "Bac à sable %1$s et conversation d’ancrage %2$s créés."
 msgid "Overview"
 msgstr "Aperçu"
 
-#: src/Admin/ConnectionsPage.php:778 src/Connectors/Admin.php:348
+#: src/Admin/ConnectionsPage.php:778 src/Connectors/Admin.php:352 src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Connecteurs"
 
@@ -355,7 +359,7 @@ msgstr "Aucune connexion pour l’instant. Ajoutez-en une ci-dessous."
 msgid "Connection"
 msgstr "Connexion"
 
-#: src/Admin/ConnectionsPage.php:865 src/Admin/SettingsPage.php:859 src/Focus/Focus.php:108
+#: src/Admin/ConnectionsPage.php:865 src/Admin/SettingsPage.php:871 src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Statut"
 
@@ -405,11 +409,11 @@ msgstr "Aucune connexion de ce type pour l’instant."
 msgid "Add a connection"
 msgstr "Ajouter une connexion"
 
-#: src/Admin/ConnectionsPage.php:977 src/Connectors/Admin.php:476
+#: src/Admin/ConnectionsPage.php:977 src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Nom (facultatif)"
 
-#: src/Admin/ConnectionsPage.php:978 src/Connectors/Admin.php:477
+#: src/Admin/ConnectionsPage.php:978 src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Ajouter"
 
@@ -417,7 +421,7 @@ msgstr "Ajouter"
 msgid "Token use per model"
 msgstr "Utilisation de jetons par modèle"
 
-#: src/Admin/ConnectionsPage.php:998 src/Admin/StatsPage.php:254 src/Admin/StatsPage.php:317 src/Admin/StatsPage.php:332 src/Publish/Image/Fal.php:69 src/Publish/Image/OpenAIImage.php:62
+#: src/Admin/ConnectionsPage.php:998 src/Admin/StatsPage.php:254 src/Admin/StatsPage.php:317 src/Admin/StatsPage.php:332 src/Publish/Image/Fal.php:70 src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Modèle"
 
@@ -449,11 +453,11 @@ msgstr "L’enregistrement de ce formulaire la confirme."
 msgid "Last error:"
 msgstr "Dernière erreur :"
 
-#: src/Admin/ConnectionsPage.php:1063 src/Admin/SourcesDrawer.php:154 src/Connectors/Admin.php:392 src/Connectors/Admin.php:475
+#: src/Admin/ConnectionsPage.php:1063 src/Admin/SourcesDrawer.php:154 src/Connectors/Admin.php:422 src/Connectors/Admin.php:505
 msgid "Name"
 msgstr "Nom"
 
-#: src/Admin/ConnectionsPage.php:1067 src/Connectors/Admin.php:394
+#: src/Admin/ConnectionsPage.php:1067 src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Activée"
 
@@ -461,7 +465,7 @@ msgstr "Activée"
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Utiliser cette connexion (la désactiver conserve la clé)"
 
-#: src/Admin/ConnectionsPage.php:1077 src/Connectors/Admin.php:405
+#: src/Admin/ConnectionsPage.php:1077 src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "enregistrée – laisser vide pour la conserver"
 
@@ -506,7 +510,7 @@ msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Le numéro le plus bas est essayé en premier, les autres servent de secours."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1138 src/Admin/HelpPage.php:115 src/Admin/SourcesDrawer.php:161 src/Connectors/Admin.php:420 src/Connectors/Admin.php:500
+#: src/Admin/ConnectionsPage.php:1138 src/Admin/HelpPage.php:115 src/Admin/SourcesDrawer.php:161 src/Connectors/Admin.php:450 src/Connectors/Admin.php:530
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -682,7 +686,7 @@ msgstr "La conversation d'ancrage existe, mais la sandbox est dans l'état %s : 
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "La conversation d'ancrage existe, état de la sandbox : %s."
 
-#: src/Admin/ConnectionsPage.php:1339 src/Admin/SourcesAdmin.php:806 src/AI/Connectors.php:434 src/Publish/Renderer.php:541 src/Publish/Renderer.php:544 src/Sources/SourcePostType.php:127 src/Sources/SourcePostType.php:144 src/Sources/SourcePostType.php:164
+#: src/Admin/ConnectionsPage.php:1339 src/Admin/SourcesAdmin.php:817 src/AI/Connectors.php:434 src/Publish/Renderer.php:541 src/Publish/Renderer.php:544 src/Sources/SourcePostType.php:152 src/Sources/SourcePostType.php:169 src/Sources/SourcePostType.php:189
 msgid "unknown"
 msgstr "inconnu"
 
@@ -771,7 +775,7 @@ msgid "Not checked yet. The check only reads (key, models, state of the connecti
 msgstr "Pas encore vérifié. La vérification ne fait que lire (clé, modèles, état de la connexion) et ne coûte rien."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1446 src/Admin/ConnectionsPage.php:1479 src/Connectors/Admin.php:439
+#: src/Admin/ConnectionsPage.php:1446 src/Admin/ConnectionsPage.php:1479 src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Vérifié %s."
@@ -955,7 +959,7 @@ msgstr "Serveur"
 msgid "Request"
 msgstr "Requête"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:176 src/Admin/ResetPage.php:263
 msgid "Result"
 msgstr "Résultat"
 
@@ -1096,7 +1100,7 @@ msgstr "Comment fonctionne FactChecker ?"
 msgid "Readers see this page without any technical detail. Add the shortcode [factchecker_how] or the block \"How does FactChecker work?\" to any page, or create the page here."
 msgstr "Les lecteurs voient cette page sans aucun détail technique. Ajoutez le shortcode [factchecker_how] ou le bloc « Comment fonctionne FactChecker ? » à n’importe quelle page, ou créez la page ici."
 
-#: src/Admin/HelpPage.php:98 src/Admin/SettingsPage.php:319
+#: src/Admin/HelpPage.php:98 src/Admin/SettingsPage.php:323
 msgid "Sections"
 msgstr "Rubriques"
 
@@ -1124,1188 +1128,1405 @@ msgstr "Modifier la page"
 msgid "Create page (as draft)"
 msgstr "Créer la page (en brouillon)"
 
-#: src/Admin/HelpPage.php:124 src/Admin/WebSourcesAdmin.php:121 src/Admin/WebSourcesAdmin.php:161 src/Publish/Repair.php:244
+#: src/Admin/HelpPage.php:124 src/Admin/WebSourcesAdmin.php:121 src/Admin/WebSourcesAdmin.php:161 src/Publish/Repair.php:248 src/Publish/Repair.php:253
 msgid "Preview"
 msgstr "Aperçu"
 
-#: src/Admin/SettingsPage.php:59
+#: src/Admin/ResetPage.php:40 src/Admin/ResetPage.php:172
+msgid "Reset test system"
+msgstr "Réinitialiser le système de test"
+
+#: src/Admin/ResetPage.php:62 src/Admin/ResetPage.php:200 src/Admin/ResetPage.php:207
+msgid "Reset is running …"
+msgstr "Réinitialisation en cours …"
+
+#: src/Admin/ResetPage.php:63
+msgid "Reset finished."
+msgstr "Réinitialisation terminée."
+
+#: src/Admin/ResetPage.php:64
+msgid "Reset cancelled. What was removed stays removed."
+msgstr "Réinitialisation annulée. Ce qui a été supprimé reste supprimé."
+
+#: src/Admin/ResetPage.php:65
+msgid "The request failed. Reload the page to continue."
+msgstr "La requête a échoué. Rechargez la page pour continuer."
+
+#: src/Admin/ResetPage.php:81 src/Admin/ResetPage.php:175
+msgid "The reset is only available in test mode and to administrators."
+msgstr "La réinitialisation n’est disponible qu’en mode test et pour les administrateurs."
+
+#: src/Admin/ResetPage.php:87
+msgid "The link has expired. Reload the page."
+msgstr "Le lien a expiré. Rechargez la page."
+
+#: src/Admin/ResetPage.php:97
+msgid "Invalid request."
+msgstr "Requête non valide."
+
+#: src/Admin/ResetPage.php:180
+msgid "Not started: type the word exactly, choose at least one group, and make sure no reset is running."
+msgstr "Non démarré : saisissez exactement le mot, choisissez au moins un groupe et vérifiez qu’aucune réinitialisation n’est en cours."
+
+#: src/Admin/ResetPage.php:200
+msgid "Last reset: finished"
+msgstr "Dernière réinitialisation : terminée"
+
+#: src/Admin/ResetPage.php:200
+msgid "Last reset: cancelled"
+msgstr "Dernière réinitialisation : annulée"
+
+#: src/Admin/ResetPage.php:211
+msgid "Run next batch"
+msgstr "Exécuter le lot suivant"
+
+#: src/Admin/ResetPage.php:216 src/Focus/Reassign.php:540
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/Admin/ResetPage.php:228
+msgid "Make a backup first."
+msgstr "Faites d’abord une sauvegarde."
+
+#: src/Admin/ResetPage.php:228
+msgid "This page is meant for test and development sites only. Settings, credentials, tag aliases, the source list, the source archive and the focus topics stay."
+msgstr "Cette page est réservée aux sites de test et de développement. Les réglages, les identifiants, les alias d’étiquettes, la liste des sources, l’archive des sources et les dossiers thématiques sont conservés."
+
+#: src/Admin/ResetPage.php:232
+msgid "What is reset"
+msgstr "Ce qui est réinitialisé"
+
+#: src/Admin/ResetPage.php:232
+msgid "Group"
+msgstr "Groupe"
+
+#: src/Admin/ResetPage.php:232
+msgid "Now"
+msgstr "Maintenant"
+
+#. translators: %s: number of items
+#: src/Admin/ResetPage.php:240
+#, php-format
+msgid "%s with the trash"
+msgstr "%s avec la corbeille"
+
+#: src/Admin/ResetPage.php:245
+msgid "If you reset the events but keep the posts, or the other way round, posts and events no longer match."
+msgstr "Si vous réinitialisez les événements mais conservez les articles, ou l’inverse, les articles et les événements ne correspondent plus."
+
+#: src/Admin/ResetPage.php:246
+msgid "How posts and images are removed"
+msgstr "Comment les articles et les images sont supprimés"
+
+#: src/Admin/ResetPage.php:247
+msgid "Move to the trash (default)"
+msgstr "Mettre à la corbeille (par défaut)"
+
+#: src/Admin/ResetPage.php:248
+msgid "Delete for good (cannot be undone)"
+msgstr "Supprimer définitivement (irréversible)"
+
+#. translators: %s: the word to type
+#: src/Admin/ResetPage.php:250 src/Admin/SettingsPage.php:855
+msgid "Confirm"
+msgstr "Confirmer"
+
+#: src/Admin/ResetPage.php:250
+#, php-format
+msgid "Type %s to start."
+msgstr "Saisissez %s pour démarrer."
+
+#: src/Admin/ResetPage.php:251
+msgid "Reset to zero"
+msgstr "Remettre à zéro"
+
+#: src/Admin/ResetPage.php:263
+msgid "Log"
+msgstr "Journal"
+
+#: src/Admin/ResetPage.php:263
+msgid "When"
+msgstr "Quand"
+
+#: src/Admin/ResetPage.php:263
+msgid "Who"
+msgstr "Qui"
+
+#: src/Admin/ResetPage.php:270
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: src/Admin/ResetPage.php:270
+msgid "deleted for good"
+msgstr "supprimé définitivement"
+
+#: src/Admin/ResetPage.php:270
+msgid "trash"
+msgstr "corbeille"
+
+#: src/Admin/SettingsPage.php:61
 msgid "Run every this many minutes (page-view trigger and Docker cron)"
 msgstr "Exécuter toutes les X minutes (déclenchement par consultation de page et cron Docker)"
 
-#: src/Admin/SettingsPage.php:60
+#: src/Admin/SettingsPage.php:62
 msgid "At most this many feeds per run"
 msgstr "Au maximum ce nombre de flux par exécution"
 
-#: src/Admin/SettingsPage.php:61
+#: src/Admin/SettingsPage.php:63
 msgid "Load at most this many article pages per run"
 msgstr "Charger au maximum ce nombre de pages d’article par exécution"
 
-#: src/Admin/SettingsPage.php:62
+#: src/Admin/SettingsPage.php:64
 msgid "Grouping window in hours"
 msgstr "Fenêtre de regroupement en heures"
 
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:65
 msgid "At most this many AI borderline cases per run"
 msgstr "Au maximum ce nombre de cas limites soumis à l’IA par exécution"
 
-#: src/Admin/SettingsPage.php:64
+#: src/Admin/SettingsPage.php:66
 msgid "Delete reports without a post after this many days"
 msgstr "Supprimer les articles sans publication après ce nombre de jours"
 
-#: src/Admin/SettingsPage.php:65
+#: src/Admin/SettingsPage.php:67
 msgid "Default featured image (media ID, 0 = none)"
 msgstr "Image à la une par défaut (ID du média, 0 = aucune)"
 
-#: src/Admin/SettingsPage.php:66
+#: src/Admin/SettingsPage.php:68
 msgid "At most this many new sub-sections per day"
 msgstr "Au maximum ce nombre de nouvelles sous-rubriques par jour"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:69
+msgid "Menu placeholder \"Running focus topics\": at most this many entries (0 = all)"
+msgstr "Espace réservé de menu « Dossiers thématiques en cours » : au plus ce nombre d’entrées (0 = toutes)"
+
+#: src/Admin/SettingsPage.php:70
 msgid "Title length (characters the AI aims for)"
 msgstr "Longueur des titres (caractères visés par l'IA)"
 
-#: src/Admin/SettingsPage.php:68
+#: src/Admin/SettingsPage.php:71
 msgid "Post from this many outlets (officially confirmed events always)"
 msgstr "Publier à partir de ce nombre de médias (les événements confirmés officiellement toujours)"
 
-#: src/Admin/SettingsPage.php:69
+#: src/Admin/SettingsPage.php:72
 msgid "Load at most this many pages of events with several outlets first"
 msgstr "Charger d’abord au plus ce nombre de pages d’événements couverts par plusieurs médias"
 
-#: src/Admin/SettingsPage.php:70
+#: src/Admin/SettingsPage.php:73
 msgid "Same origin: identical text at least (percent)"
 msgstr "Même origine : texte identique à au moins (pourcentage)"
 
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:74
 msgid "Same origin: opening sentences at least (percent, together with the facts)"
 msgstr "Même origine : phrases d’ouverture à au moins (pourcentage, avec les faits)"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:75
 msgid "Same origin: shared names and numbers at least (percent)"
 msgstr "Même origine : noms et chiffres communs à au moins (pourcentage)"
 
-#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:76
 msgid "Same origin with the same news agency: text at least (percent)"
 msgstr "Même origine avec la même agence de presse : texte à au moins (pourcentage)"
 
-#: src/Admin/SettingsPage.php:84
+#: src/Admin/SettingsPage.php:87
 msgid "Page views in frontend and admin start a due run"
 msgstr "Les consultations de pages (site public et administration) déclenchent une exécution due"
 
-#: src/Admin/SettingsPage.php:85
+#: src/Admin/SettingsPage.php:88
 msgid "Let the language model decide borderline grouping cases"
 msgstr "Laisser le modèle de langage trancher les cas limites de regroupement"
 
-#: src/Admin/SettingsPage.php:86
+#: src/Admin/SettingsPage.php:89
 msgid "Merge reports in different languages about the same event"
 msgstr "Fusionner les articles en différentes langues sur un même événement"
 
-#: src/Admin/SettingsPage.php:87
+#: src/Admin/SettingsPage.php:90
 msgid "Assign sub-sections to existing posts in the background"
 msgstr "Attribuer les sous-rubriques aux publications existantes en arrière-plan"
 
-#: src/Admin/SettingsPage.php:88
+#: src/Admin/SettingsPage.php:91
 msgid "Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)"
 msgstr "Ordonner les cartes d'événements sur la page d'accueil et dans les archives (titres sur quatre lignes au plus, crédit sur une ligne)"
 
-#: src/Admin/SettingsPage.php:89
+#: src/Admin/SettingsPage.php:92
 msgid "Show the similarity values of the reports in the events list (diagnostic, administrators only)"
 msgstr "Afficher les valeurs de similarité des reportages dans la liste des événements (diagnostic, administrateurs uniquement)"
 
-#: src/Admin/SettingsPage.php:90
+#: src/Admin/SettingsPage.php:93
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Ajouter un balisage de vérification (schema.org ClaimReview) aux articles d’événements"
 
-#: src/Admin/SettingsPage.php:316
+#: src/Admin/SettingsPage.php:94
+msgid "Test mode: show the page \"Reset\" that sets the test system back to zero"
+msgstr "Mode test : afficher la page « Réinitialisation » qui remet le système de test à zéro"
+
+#: src/Admin/SettingsPage.php:320
 msgid "Run"
 msgstr "Exécution"
 
-#: src/Admin/SettingsPage.php:317
+#: src/Admin/SettingsPage.php:321
 msgid "Grouping & check"
 msgstr "Regroupement et vérification"
 
-#: src/Admin/SettingsPage.php:318 src/Admin/SettingsPage.php:859
+#: src/Admin/SettingsPage.php:322 src/Admin/SettingsPage.php:871 src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Articles"
 
-#: src/Admin/SettingsPage.php:320
+#: src/Admin/SettingsPage.php:324
 msgid "Rights & pages"
 msgstr "Droits et pages"
 
-#: src/Admin/SettingsPage.php:321
+#: src/Admin/SettingsPage.php:325
 msgid "Images"
 msgstr "Images"
 
-#: src/Admin/SettingsPage.php:322 src/Focus/Focus.php:54 src/Focus/Focus.php:56
+#: src/Admin/SettingsPage.php:326 src/Focus/Focus.php:54 src/Focus/Focus.php:56 src/Focus/Menu.php:194
 msgid "Focus topics"
 msgstr "Dossiers thématiques"
 
-#: src/Admin/SettingsPage.php:323
+#: src/Admin/SettingsPage.php:327
 msgid "Filters"
 msgstr "Filtres"
 
-#: src/Admin/SettingsPage.php:324 src/Admin/StatsPage.php:139 src/Breaking/Banner.php:124 src/Breaking/Ticker.php:139 src/Publish/Categories.php:404 assets/banner-block.js:22
+#: src/Admin/SettingsPage.php:328 src/Admin/StatsPage.php:139 src/Breaking/Banner.php:124 src/Breaking/Ticker.php:150 src/Publish/Categories.php:404 assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Alerte info"
 
-#: src/Admin/SettingsPage.php:343
+#: src/Admin/SettingsPage.php:347
 msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
 msgstr "Fréquence de lancement d’une exécution : récupération des flux, regroupement, vérification et publication. Recommandé : 15."
 
-#: src/Admin/SettingsPage.php:343 src/Admin/SettingsPage.php:973
+#: src/Admin/SettingsPage.php:347 src/Admin/SettingsPage.php:985
 msgid "minutes"
 msgstr "minutes"
 
-#: src/Admin/SettingsPage.php:344
+#: src/Admin/SettingsPage.php:348
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
 msgstr "Limite la charge d’une exécution. Les flux non atteints sont récupérés à l’exécution suivante."
 
-#: src/Admin/SettingsPage.php:344
+#: src/Admin/SettingsPage.php:348
 msgid "feeds"
 msgstr "flux"
 
-#: src/Admin/SettingsPage.php:345
+#: src/Admin/SettingsPage.php:349
 msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
 msgstr "Uniquement pour les sources avec « charger le texte de l’article ». 0 désactive le chargement des pages d’article."
 
-#: src/Admin/SettingsPage.php:345
+#: src/Admin/SettingsPage.php:349
 msgid "pages"
 msgstr "pages"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:350
 msgid "Reports that did not become a post are removed after this time. Posts stay."
 msgstr "Les articles qui n’ont pas donné lieu à une publication sont supprimés après ce délai. Les publications restent."
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:350
 msgid "days"
 msgstr "jours"
 
-#: src/Admin/SettingsPage.php:347
+#: src/Admin/SettingsPage.php:351
 msgid "Reports further apart than this are not put into one event."
 msgstr "Les articles plus espacés que cela ne sont pas réunis en un même événement."
 
-#: src/Admin/SettingsPage.php:347 src/Admin/SettingsPage.php:973
+#: src/Admin/SettingsPage.php:351 src/Admin/SettingsPage.php:985
 msgid "hours"
 msgstr "heures"
 
-#: src/Admin/SettingsPage.php:348
+#: src/Admin/SettingsPage.php:352
 msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
 msgstr "Limite les appels à l’IA pour le regroupement lors d’une exécution. 0 ne sollicite jamais l’IA."
 
-#: src/Admin/SettingsPage.php:348
+#: src/Admin/SettingsPage.php:352
 msgid "cases"
 msgstr "cas"
 
-#: src/Admin/SettingsPage.php:349
+#: src/Admin/SettingsPage.php:353
 msgid "Events with fewer outlets wait for more reports before the AI checks them."
 msgstr "Les événements comptant moins de médias attendent d’autres articles avant que l’IA ne les vérifie."
 
-#: src/Admin/SettingsPage.php:349 src/Admin/SettingsPage.php:357
+#: src/Admin/SettingsPage.php:353 src/Admin/SettingsPage.php:362
 msgid "outlets"
 msgstr "médias"
 
-#: src/Admin/SettingsPage.php:350
+#: src/Admin/SettingsPage.php:354
 msgid "Protects your AI budget and keeps a run short."
 msgstr "Protège votre budget d’IA et garde une exécution courte."
 
-#: src/Admin/SettingsPage.php:350 src/Admin/SettingsPage.php:351
+#: src/Admin/SettingsPage.php:354 src/Admin/SettingsPage.php:355
 msgid "checks"
 msgstr "vérifications"
 
-#: src/Admin/SettingsPage.php:351
+#: src/Admin/SettingsPage.php:355
 msgid "Hard limit per 24 hours, whatever the other settings say."
 msgstr "Limite stricte par 24 heures, quels que soient les autres réglages."
 
-#: src/Admin/SettingsPage.php:352
+#: src/Admin/SettingsPage.php:356
 msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Utilisée lorsque ni les sources ni l’IA ne fournissent d’image."
 
-#: src/Admin/SettingsPage.php:353
+#: src/Admin/SettingsPage.php:357
 msgid "Including the parent category: 3 means parent category, section and sub-section."
 msgstr "Catégorie parente comprise : 3 signifie catégorie parente, rubrique et sous-rubrique."
 
-#: src/Admin/SettingsPage.php:353
+#: src/Admin/SettingsPage.php:357
 msgid "levels"
 msgstr "niveaux"
 
-#: src/Admin/SettingsPage.php:354
+#: src/Admin/SettingsPage.php:358
 msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
 msgstr "Lorsque la limite est atteinte, les publications suivantes vont uniquement dans la rubrique. 0 ne crée aucune nouvelle sous-rubrique."
 
-#: src/Admin/SettingsPage.php:354
+#: src/Admin/SettingsPage.php:358
 msgid "per day"
 msgstr "par jour"
 
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:359
 msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
 msgstr "Quelques publications par exécution, en commençant par les plus anciennes. Les publications dont vous avez modifié les catégories à la main ne sont pas touchées."
 
-#: src/Admin/SettingsPage.php:356
+#: src/Admin/SettingsPage.php:360
+msgid "The menu entry is added in Appearance → Menus, box \"Running focus topics\". The most active topics come first."
+msgstr "L’entrée de menu est ajoutée sous Apparence → Menus, dans le bloc « Dossiers thématiques en cours ». Les sujets les plus actifs viennent en premier."
+
+#: src/Admin/SettingsPage.php:360
+msgid "entries"
+msgstr "entrées"
+
+#: src/Admin/SettingsPage.php:361
 msgid "Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post."
 msgstr "Longueur visée par l'IA pour le titre court d'un article. Les titres ne sont jamais coupés ; les cartes affichent quatre lignes au plus. Le titre long ouvre l'article."
 
-#: src/Admin/SettingsPage.php:356
+#: src/Admin/SettingsPage.php:361
 msgid "characters"
 msgstr "caractères"
 
-#: src/Admin/SettingsPage.php:357
+#: src/Admin/SettingsPage.php:362
 msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
 msgstr "Les événements comptant moins de médias attendent que d’autres en parlent ; les événements confirmés officiellement sont toujours publiés."
 
-#: src/Admin/SettingsPage.php:358
+#: src/Admin/SettingsPage.php:363
 msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
 msgstr "Sans cron système, cela maintient le plugin en marche. Avec un cron externe, vous pouvez le désactiver."
 
-#: src/Admin/SettingsPage.php:359
+#: src/Admin/SettingsPage.php:364
 msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
 msgstr "Les candidats sont repérés par des noms et des chiffres communs, l’IA tranche ; cela ne fonctionne que tant que l’IA tranche les cas limites. Chaque paire coûte deux appels à l’IA."
 
-#: src/Admin/SettingsPage.php:360
+#: src/Admin/SettingsPage.php:365
 msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
 msgstr "Les articles qui ne sont ni clairement identiques ni clairement différents sont tranchés par l’IA. Sans elle, ils restent séparés."
 
-#: src/Admin/SettingsPage.php:361
+#: src/Admin/SettingsPage.php:366
 msgid "Helps search engines show the rating. Does not change what visitors see."
 msgstr "Aide les moteurs de recherche à afficher l’évaluation. Ne change rien pour les visiteurs."
 
-#: src/Admin/SettingsPage.php:414
+#: src/Admin/SettingsPage.php:367
+msgid "Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php."
+msgstr "Uniquement pour les sites de test et de développement. Ne l’activez jamais sur un site en production. Vous pouvez aussi définir FACTCHECKER_ALLOW_RESET sur true dans wp-config.php."
+
+#: src/Admin/SettingsPage.php:422
 msgid "No setting matches your search."
 msgstr "Aucun réglage ne correspond à votre recherche."
 
-#: src/Admin/SettingsPage.php:415 src/Admin/SettingsPage.php:1008
+#: src/Admin/SettingsPage.php:423 src/Admin/SettingsPage.php:1020
 msgid "You have unsaved changes."
 msgstr "Vous avez des modifications non enregistrées."
 
-#: src/Admin/SettingsPage.php:416
+#: src/Admin/SettingsPage.php:424
 msgid "Copied"
 msgstr "Copié"
 
-#: src/Admin/SettingsPage.php:417
+#: src/Admin/SettingsPage.php:425
 msgid "Choose default image"
 msgstr "Choisir l’image par défaut"
 
-#: src/Admin/SettingsPage.php:418
+#: src/Admin/SettingsPage.php:426
 msgid "Use this image"
 msgstr "Utiliser cette image"
 
-#: src/Admin/SettingsPage.php:419 src/Admin/SettingsPage.php:885
+#: src/Admin/SettingsPage.php:427 src/Admin/SettingsPage.php:897
 msgid "Remove"
 msgstr "Supprimer"
 
-#: src/Admin/SettingsPage.php:420
+#: src/Admin/SettingsPage.php:428
 msgid "Move up"
 msgstr "Monter"
 
-#: src/Admin/SettingsPage.php:421
+#: src/Admin/SettingsPage.php:429
 msgid "Move down"
 msgstr "Descendre"
 
-#: src/Admin/SettingsPage.php:422
+#: src/Admin/SettingsPage.php:430
 msgid "Make a sub-section"
 msgstr "Faire une sous-rubrique"
 
-#: src/Admin/SettingsPage.php:423
+#: src/Admin/SettingsPage.php:431
 msgid "Move out of the sub-section"
 msgstr "Sortir de la sous-rubrique"
 
-#: src/Admin/SettingsPage.php:424
+#: src/Admin/SettingsPage.php:432
 msgid "Add section"
 msgstr "Ajouter une rubrique"
 
-#: src/Admin/SettingsPage.php:425
+#: src/Admin/SettingsPage.php:433
 msgid "Section name"
 msgstr "Nom de la rubrique"
 
-#: src/Admin/SettingsPage.php:426
+#: src/Admin/SettingsPage.php:434
 msgid "Drag to reorder"
 msgstr "Glisser pour réordonner"
 
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:473
+#: src/Admin/SettingsPage.php:481
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Par défaut : %1$d (autorisé : %2$d à %3$d)."
 
-#: src/Admin/SettingsPage.php:485 src/Admin/SettingsPage.php:960 src/Admin/SourcesAdmin.php:398
+#: src/Admin/SettingsPage.php:493 src/Admin/SettingsPage.php:972 src/Admin/SourcesAdmin.php:400
 msgid "on"
 msgstr "activé"
 
-#: src/Admin/SettingsPage.php:496
+#: src/Admin/SettingsPage.php:504
 msgid "Advanced settings"
 msgstr "Réglages avancés"
 
-#: src/Admin/SettingsPage.php:496
+#: src/Admin/SettingsPage.php:504
 msgid "Reset these fields to their defaults"
 msgstr "Réinitialiser ces champs à leurs valeurs par défaut"
 
-#: src/Admin/SettingsPage.php:546
+#: src/Admin/SettingsPage.php:554
 msgid "External cron"
 msgstr "Cron externe"
 
-#: src/Admin/SettingsPage.php:546
+#: src/Admin/SettingsPage.php:554
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Cette adresse lance une exécution, par exemple depuis un cron système ou un service de surveillance. Elle contient une clé secrète."
 
-#: src/Admin/SettingsPage.php:547
+#: src/Admin/SettingsPage.php:555
 msgid "Copy"
 msgstr "Copier"
 
-#: src/Admin/SettingsPage.php:548
+#: src/Admin/SettingsPage.php:556
 msgid "Or on the server:"
 msgstr "Ou sur le serveur :"
 
-#: src/Admin/SettingsPage.php:580 src/Admin/SettingsPage.php:780 src/Admin/SettingsPage.php:794
+#: src/Admin/SettingsPage.php:588 src/Admin/SettingsPage.php:788 src/Admin/SettingsPage.php:802
 msgid "Publishing"
 msgstr "Publication"
 
-#: src/Admin/SettingsPage.php:583
+#: src/Admin/SettingsPage.php:591
 msgid "Publish from"
 msgstr "Publier à partir de"
 
-#: src/Admin/SettingsPage.php:583
+#: src/Admin/SettingsPage.php:591
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Les articles rédigés uniquement à partir d’accroches ou de métadonnées sont toujours signalés. Les événements confirmés officiellement et les dernières nouvelles ne sont pas retenus."
 
-#: src/Admin/SettingsPage.php:586
+#: src/Admin/SettingsPage.php:594
 msgid "Keyword aliases"
 msgstr "Alias de mots-clés"
 
-#: src/Admin/SettingsPage.php:588
+#: src/Admin/SettingsPage.php:596
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Une ligne par mot-clé : l’orthographe qui reste en premier, puis les variantes, séparées par « = » (par exemple « USA = United States = Vereinigte Staaten »). Les nouveaux articles utilisent la première orthographe ; l’outil de réparation de l’onglet Rubriques fusionne les doublons existants."
 
-#: src/Admin/SettingsPage.php:589
+#: src/Admin/SettingsPage.php:597
 msgid "Language of posts"
 msgstr "Langue des articles"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:593
+#: src/Admin/SettingsPage.php:601
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Langue de ce site (%s)"
 
-#: src/Admin/SettingsPage.php:598
+#: src/Admin/SettingsPage.php:606
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Le résumé, les affirmations, les noms de rubriques et les libellés des articles sont rédigés dans cette langue, quelle que soit la langue des sources. Les citations restent dans leur langue d’origine. Les libellés tels que les évaluations ne sont traduits que pour les langues disposant d’une traduction de cette extension (anglais, allemand, français, espagnol, italien, hongrois, polonais, slovaque, croate, tchèque, néerlandais et portugais) ; le texte de l’IA suit n’importe quelle langue."
 
-#: src/Admin/SettingsPage.php:599
+#: src/Admin/SettingsPage.php:607
 msgid "Length of posts"
 msgstr "Longueur des articles"
 
-#: src/Admin/SettingsPage.php:599
+#: src/Admin/SettingsPage.php:607
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Le nombre de mots est une indication pour l’IA, pas une limite stricte. Les textes plus longs n’utilisent que des affirmations issues des sources et les signalent par [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:600 src/Display/EventsWidget.php:91 assets/events-block.js:50
+#: src/Admin/SettingsPage.php:608 src/Display/EventsWidget.php:91 assets/events-block.js:50
 msgid "Display style"
 msgstr "Style d'affichage"
 
-#: src/Admin/SettingsPage.php:600
+#: src/Admin/SettingsPage.php:608
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Change l'apparence des rapports de vérification dans les articles et la liste des événements, y compris pour les articles existants. Les blocs, les widgets et l'attribut de shortcode style=\"a\" peuvent utiliser leur propre style."
 
-#: src/Admin/SettingsPage.php:601
+#: src/Admin/SettingsPage.php:609
 msgid "Preview of the display styles"
 msgstr "Aperçu des styles d'affichage"
 
-#: src/Admin/SettingsPage.php:606
+#: src/Admin/SettingsPage.php:614
 msgid "Author of posts"
 msgstr "Auteur des articles"
 
-#: src/Admin/SettingsPage.php:612
+#: src/Admin/SettingsPage.php:620
 msgid "first administrator"
 msgstr "premier administrateur"
 
-#: src/Admin/SettingsPage.php:619
+#: src/Admin/SettingsPage.php:627
 msgid "Different length per language"
 msgstr "Longueur différente par langue"
 
-#: src/Admin/SettingsPage.php:621
+#: src/Admin/SettingsPage.php:629
 msgid "Overrides the length above for posts in that language."
 msgstr "Remplace la longueur ci-dessus pour les articles dans cette langue."
 
-#: src/Admin/SettingsPage.php:638
+#: src/Admin/SettingsPage.php:646
 msgid "Language"
 msgstr "Langue"
 
-#: src/Admin/SettingsPage.php:638
+#: src/Admin/SettingsPage.php:646
 msgid "– language –"
 msgstr "– langue –"
 
-#: src/Admin/SettingsPage.php:642
+#: src/Admin/SettingsPage.php:650
 msgid "Length"
 msgstr "Longueur"
 
-#: src/Admin/SettingsPage.php:648
+#: src/Admin/SettingsPage.php:656
 msgid "Add language"
 msgstr "Ajouter une langue"
 
-#: src/Admin/SettingsPage.php:657
+#: src/Admin/SettingsPage.php:665
 msgid "Front page limits"
 msgstr "Limites de la page d’accueil"
 
-#: src/Admin/SettingsPage.php:658
+#: src/Admin/SettingsPage.php:666
 msgid "limit posts per source and section on the posts page"
 msgstr "limiter les articles par source et par rubrique sur la page des articles"
 
-#: src/Admin/SettingsPage.php:660
+#: src/Admin/SettingsPage.php:668
 msgid "Per source"
 msgstr "Par source"
 
-#: src/Admin/SettingsPage.php:661
+#: src/Admin/SettingsPage.php:669
 msgid "Per authority or police source"
 msgstr "Par source officielle ou policière"
 
-#: src/Admin/SettingsPage.php:662
+#: src/Admin/SettingsPage.php:670
 msgid "Per section"
 msgstr "Par rubrique"
 
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/SettingsPage.php:671
 msgid "Within the last days"
 msgstr "Au cours des derniers jours"
 
-#: src/Admin/SettingsPage.php:668
+#: src/Admin/SettingsPage.php:676
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "mélanger les sources pour que les articles d’une même source ne se suivent pas"
 
-#: src/Admin/SettingsPage.php:669
+#: src/Admin/SettingsPage.php:677
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Seule la page des articles est concernée. Les articles au-delà d’une limite restent publiés et apparaissent dans les pages de catégories, la recherche et les archives. Les alertes info et les articles couvrant plusieurs médias ne comptent jamais. 0 signifie aucune limite ; une source peut avoir sa propre limite. Avec un cache de pages, videz-le après avoir modifié ces valeurs."
 
-#: src/Admin/SettingsPage.php:678 src/Display/Sidebar.php:76 src/Related/Related.php:306
+#: src/Admin/SettingsPage.php:686 src/Display/Sidebar.php:76 src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Articles liés"
 
-#: src/Admin/SettingsPage.php:679
+#: src/Admin/SettingsPage.php:687
 msgid "show related reports at the end of each report"
 msgstr "afficher les articles liés à la fin de chaque article"
 
-#: src/Admin/SettingsPage.php:680
+#: src/Admin/SettingsPage.php:688
 msgid "Number"
 msgstr "Nombre"
 
-#: src/Admin/SettingsPage.php:681
+#: src/Admin/SettingsPage.php:689
 msgid "Look back (days, 0 = all)"
 msgstr "Période de recherche (jours, 0 = tout)"
 
-#: src/Admin/SettingsPage.php:682
+#: src/Admin/SettingsPage.php:690
 msgid "Minimum points"
 msgstr "Points minimum"
 
-#: src/Admin/SettingsPage.php:683
+#: src/Admin/SettingsPage.php:691
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Calculé à partir des mots-clés, de la rubrique, du pays, du dossier thématique et de l’âge des articles, sans appel à l’IA. En dessous du minimum, rien n’est affiché. Également disponible sous forme de bloc, de shortcode [factchecker_related] et de widget « Articles liés »."
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:698
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "L’IA attribue chaque événement à l’une de ces rubriques et, lorsqu’une convient, à une sous-rubrique. « Autres » est toujours incluse. Glissez les lignes pour les réordonner, utilisez les flèches pour faire d’une ligne une sous-rubrique."
 
-#: src/Admin/SettingsPage.php:692
+#: src/Admin/SettingsPage.php:700
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Sans le script : une rubrique par ligne, une sous-rubrique sous la forme « Politique > National »."
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:702
 msgid "Parent category"
 msgstr "Catégorie parente"
 
-#: src/Admin/SettingsPage.php:702 src/Admin/SettingsPage.php:808 src/Admin/SourcesDrawer.php:157
+#: src/Admin/SettingsPage.php:710 src/Admin/SettingsPage.php:816 src/Admin/SourcesDrawer.php:157
 msgid "– none –"
 msgstr "– aucune –"
 
-#: src/Admin/SettingsPage.php:706
+#: src/Admin/SettingsPage.php:714
 msgid "All sections are children of this category."
 msgstr "Toutes les rubriques sont des enfants de cette catégorie."
 
-#: src/Admin/SettingsPage.php:707
+#: src/Admin/SettingsPage.php:715
 msgid "Breaking news category"
 msgstr "Catégorie des alertes info"
 
-#: src/Admin/SettingsPage.php:715
+#: src/Admin/SettingsPage.php:723
 msgid "– created automatically –"
 msgstr "– créée automatiquement –"
 
-#: src/Admin/SettingsPage.php:719
+#: src/Admin/SettingsPage.php:727
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Les articles sur les alertes info vont dans cette catégorie. La durée d’affichage et les autres réglages des alertes info se trouvent dans l’onglet Alertes info."
 
-#: src/Admin/SettingsPage.php:722
+#: src/Admin/SettingsPage.php:730
 msgid "Category levels"
 msgstr "Niveaux de catégories"
 
-#: src/Admin/SettingsPage.php:724
+#: src/Admin/SettingsPage.php:732
 msgid "Never use as section"
 msgstr "Ne jamais utiliser comme rubrique"
 
-#: src/Admin/SettingsPage.php:726
+#: src/Admin/SettingsPage.php:734
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Un nom par ligne, « * » correspond à n’importe quelle terminaison. Les catégories de flux, les noms d’adresses et les suggestions de l’IA portant ces noms ne deviennent jamais une sous-rubrique."
 
-#: src/Admin/SettingsPage.php:729
+#: src/Admin/SettingsPage.php:737
 msgid "Progress"
 msgstr "Progression"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:729
+#: src/Admin/SettingsPage.php:737
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d publications attribuées sur %2$d."
 
-#: src/Admin/SettingsPage.php:749
+#: src/Admin/SettingsPage.php:757
 msgid "Standard section names"
 msgstr "Noms de rubriques standard"
 
-#: src/Admin/SettingsPage.php:750
+#: src/Admin/SettingsPage.php:758
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Ces noms désignent la même rubrique dans toutes les langues, de sorte que « Sports » et « Sport » ne deviennent jamais deux catégories. La deuxième colonne indique votre catégorie correspondante. Pour fusionner des catégories existant déjà en double, utilisez « Fusionner les rubriques en double » ci-dessous."
 
-#: src/Admin/SettingsPage.php:751
+#: src/Admin/SettingsPage.php:759
 msgid "Recognised names"
 msgstr "Noms reconnus"
 
-#: src/Admin/SettingsPage.php:751
+#: src/Admin/SettingsPage.php:759
 msgid "Your category"
 msgstr "Votre catégorie"
 
-#: src/Admin/SettingsPage.php:754
+#: src/Admin/SettingsPage.php:762
 msgid "none yet"
 msgstr "aucune pour l’instant"
 
-#: src/Admin/SettingsPage.php:773
+#: src/Admin/SettingsPage.php:781
 msgid "Groups, rights and default pages"
 msgstr "Groupes, droits et pages par défaut"
 
-#: src/Admin/SettingsPage.php:774
+#: src/Admin/SettingsPage.php:782
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Publication : avec « validation manuelle », les nouveaux articles de la rubrique restent « En attente » ; la personne qui en publie un en devient l’auteur, et les groupes autorisés à publier sont prévenus par e-mail. Les alertes info ne sont jamais retenues. Une sous-rubrique suit sa rubrique parente."
 
-#: src/Admin/SettingsPage.php:775
+#: src/Admin/SettingsPage.php:783
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Pour chaque rubrique, vous pouvez limiter les groupes (rôles d’utilisateur) qui voient ses événements, les vérifient et publient ses articles. Une rubrique sans entrée suit sa rubrique parente ; sans aucune entrée, toutes les personnes ayant accès à l’extension voient les événements, seuls les administrateurs vérifient et la publication suit WordPress. Les administrateurs peuvent toujours tout faire. Les modifications de la liste des rubriques dans l’onglet Rubriques s’appliquent ici après enregistrement."
 
-#: src/Admin/SettingsPage.php:776 src/Admin/StatsPage.php:303 src/Display/EventList.php:366 src/Display/Sidebar.php:411
+#: src/Admin/SettingsPage.php:784 src/Admin/StatsPage.php:303 src/Display/EventList.php:366 src/Display/Sidebar.php:411
 msgid "Section"
 msgstr "Rubrique"
 
-#: src/Admin/SettingsPage.php:780
+#: src/Admin/SettingsPage.php:788
 msgid "Default page"
 msgstr "Page par défaut"
 
-#: src/Admin/SettingsPage.php:796
+#: src/Admin/SettingsPage.php:804
 msgid "– as parent section –"
 msgstr "– comme la rubrique parente –"
 
-#: src/Admin/SettingsPage.php:797
+#: src/Admin/SettingsPage.php:805
 msgid "automatic"
 msgstr "automatique"
 
-#: src/Admin/SettingsPage.php:798
+#: src/Admin/SettingsPage.php:806
 msgid "manual approval"
 msgstr "validation manuelle"
 
-#: src/Admin/SettingsPage.php:825
+#: src/Admin/SettingsPage.php:833
 msgid "Create page with the events of this section"
 msgstr "Créer une page avec les événements de cette rubrique"
 
-#: src/Admin/SettingsPage.php:829
+#: src/Admin/SettingsPage.php:837
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "La page par défaut remplace l’archive de catégorie de la rubrique là où le plugin y renvoie."
 
-#: src/Admin/SettingsPage.php:836
+#: src/Admin/SettingsPage.php:844
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Un dossier thématique rassemble sur sa propre page les événements d’un grand sujet (un conflit, une élection). Des règles de mots-clés y affectent automatiquement les nouveaux articles ; un article peut appartenir à plusieurs dossiers thématiques. Affichez-en un avec le bloc ou le shortcode [factchecker_focus slug=\"…\"], et les dossiers en cours avec [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:845
 msgid "Manage focus topics"
 msgstr "Gérer les dossiers thématiques"
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:845
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Affecter les articles existants selon les règles (aperçu d’abord)"
 
-#: src/Admin/SettingsPage.php:840
+#: src/Admin/SettingsPage.php:851
 msgid "Suggestions of the AI"
 msgstr "Suggestions de l’IA"
 
-#: src/Admin/SettingsPage.php:840
+#: src/Admin/SettingsPage.php:851
 msgid "Post"
 msgstr "Article"
 
-#: src/Admin/SettingsPage.php:840 src/Admin/SettingsPage.php:859 src/Display/Sidebar.php:414 src/Focus/Focus.php:55 assets/focus-block.js:5 assets/focus-block.js:22
+#: src/Admin/SettingsPage.php:851 src/Admin/SettingsPage.php:871 src/Display/Sidebar.php:414 src/Focus/Focus.php:55 src/Focus/Menu.php:100 src/Focus/Reassign.php:502 assets/focus-block.js:5 assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Dossier thématique"
 
-#: src/Admin/SettingsPage.php:844
-msgid "Confirm"
-msgstr "Confirmer"
-
-#: src/Admin/SettingsPage.php:844
+#: src/Admin/SettingsPage.php:855
 msgid "Reject"
 msgstr "Rejeter"
 
-#: src/Admin/SettingsPage.php:856
+#: src/Admin/SettingsPage.php:868
 msgid "No focus topics yet."
 msgstr "Aucun dossier thématique pour l’instant."
 
-#: src/Admin/SettingsPage.php:862 src/Focus/Focus.php:126 src/Focus/Page.php:142
+#: src/Admin/SettingsPage.php:874 src/Focus/Focus.php:126 src/Focus/Page.php:142
 msgid "closed"
 msgstr "clos"
 
-#: src/Admin/SettingsPage.php:862 src/Focus/Focus.php:126 src/Focus/Page.php:142
+#: src/Admin/SettingsPage.php:874 src/Focus/Focus.php:126 src/Focus/Page.php:142
 msgid "running"
 msgstr "en cours"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:874
+#: src/Admin/SettingsPage.php:886
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Images IA : prêtes, fournisseur principal %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:875
+#: src/Admin/SettingsPage.php:887
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Images IA : impossible. Configurez sous Connexions une connexion d’images (fal.ai ou OpenAI Images) avec clé et limite."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:878
+#: src/Admin/SettingsPage.php:890
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Dernière erreur (%1$s) : %2$s"
 
-#: src/Admin/SettingsPage.php:880
+#: src/Admin/SettingsPage.php:892
 msgid "Featured image"
 msgstr "Image à la une"
 
-#: src/Admin/SettingsPage.php:880
+#: src/Admin/SettingsPage.php:892
 msgid "Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
 msgstr "Les images des sources sont affichées avec leur crédit ; les droits d’auteur restent au propriétaire, à désactiver par source si nécessaire. Les images IA nécessitent une connexion d’images avec clé et limite, sont signalées comme générées par IA dans le texte alternatif et la légende et ne montrent jamais de personnes ni d’événements réels. Une image mise en avant définie par vous n’est jamais remplacée."
 
-#: src/Admin/SettingsPage.php:884
+#: src/Admin/SettingsPage.php:896
 msgid "Default featured image"
 msgstr "Image à la une par défaut"
 
-#: src/Admin/SettingsPage.php:885
+#: src/Admin/SettingsPage.php:897
 msgid "Choose image"
 msgstr "Choisir l’image"
 
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:899
 msgid "Built-in default image"
 msgstr "Image par défaut intégrée"
 
-#: src/Admin/SettingsPage.php:893
+#: src/Admin/SettingsPage.php:905
 msgid "None"
 msgstr "Aucune"
 
-#: src/Admin/SettingsPage.php:894
+#: src/Admin/SettingsPage.php:906
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Images neutres fournies avec l’extension : pas de photo, pas de texte, pas de personnes. Utilisées lorsqu’aucune image par défaut n’est choisie ci-dessus."
 
-#: src/Admin/SettingsPage.php:903
+#: src/Admin/SettingsPage.php:915
 msgid "Rules for all sources"
 msgstr "Règles pour toutes les sources"
 
-#: src/Admin/SettingsPage.php:909
+#: src/Admin/SettingsPage.php:921
 msgid "External services (optional)"
 msgstr "Services externes (facultatif)"
 
-#: src/Admin/SettingsPage.php:911
+#: src/Admin/SettingsPage.php:923
 msgid "Enter - to remove a saved key."
 msgstr "Saisissez - pour supprimer une clé enregistrée."
 
-#: src/Admin/SettingsPage.php:922
+#: src/Admin/SettingsPage.php:934
 msgid "Newest report at most this many minutes old"
 msgstr "Article le plus récent vieux de X minutes au plus"
 
-#: src/Admin/SettingsPage.php:923
+#: src/Admin/SettingsPage.php:935
 msgid "Second source within this many minutes"
 msgstr "Deuxième source dans un délai de X minutes"
 
-#: src/Admin/SettingsPage.php:924
+#: src/Admin/SettingsPage.php:936
 msgid "Event began at most this many hours ago"
 msgstr "L’événement a commencé il y a X heures au plus"
 
-#: src/Admin/SettingsPage.php:925
+#: src/Admin/SettingsPage.php:937
 msgid "Show as breaking news for this many hours"
 msgstr "Afficher comme alerte info pendant ce nombre d’heures"
 
-#: src/Admin/SettingsPage.php:926
+#: src/Admin/SettingsPage.php:938
 msgid "At least this many outlets (except when marked)"
 msgstr "Au moins ce nombre de médias (sauf si marqué)"
 
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:939
 msgid "At most this many breaking news per day"
 msgstr "Au maximum ce nombre d’alertes info par jour"
 
-#: src/Admin/SettingsPage.php:928
+#: src/Admin/SettingsPage.php:940
 msgid "At least this many minutes apart"
 msgstr "Espacées d’au moins ce nombre de minutes"
 
-#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:969
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Une alerte info est publiée immédiatement sous forme d’article avec la mention « Vérification en cours », dans la catégorie « Alerte info » et dans la bannière. Sa vérification par l’IA passe en premier. Le marquage prend fin après le nombre d’heures défini, l’article reste. Seuls les événements récents comptent. Marquez les flux d’alerte sur la source."
 
-#: src/Admin/SettingsPage.php:959
+#: src/Admin/SettingsPage.php:971
 msgid "Detection"
 msgstr "Détection"
 
-#: src/Admin/SettingsPage.php:962
+#: src/Admin/SettingsPage.php:974
 msgid "Region"
 msgstr "Région"
 
-#: src/Admin/SettingsPage.php:964
+#: src/Admin/SettingsPage.php:976
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Lieux, pays et institutions de votre région, un par ligne ; un * final correspond à n’importe quelle terminaison. Les événements urgents qui s’y produisent (tempêtes, coupures de courant, urgences majeures …) deviennent des alertes info dès le nombre minimal de médias. Vide : la règle est désactivée."
 
-#: src/Admin/SettingsPage.php:965 assets/banner-block.js:13
+#: src/Admin/SettingsPage.php:977 assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Bandeau défilant"
 
-#: src/Admin/SettingsPage.php:966
+#: src/Admin/SettingsPage.php:978
 msgid "show as a scrolling line below the header of every page"
 msgstr "afficher sous forme de ligne défilante sous l’en-tête de chaque page"
 
-#: src/Admin/SettingsPage.php:967
+#: src/Admin/SettingsPage.php:979
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Sinon, partout avec le bloc « Alertes info » ou le shortcode [factchecker_breaking] ; ajoutez style=\"ticker\" pour y afficher la ligne défilante."
 
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1004
 msgid "Search settings"
 msgstr "Rechercher dans les réglages"
 
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1004
 msgid "Search settings …"
 msgstr "Rechercher dans les réglages …"
 
-#: src/Admin/SourcesAdmin.php:63
+#: src/Admin/SourcesAdmin.php:65
 msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched."
 msgstr "Une règle par ligne : « keyword: texte », « section: nom », « language: de » ou « age: 7d » (h, d, w). Un moins en début de ligne exclut : « -keyword: horoscope ». Plusieurs règles d’inclusion du même type sont des alternatives, des types différents doivent tous correspondre ; toute règle d’exclusion écarte l’élément. Les éléments sans rubrique, langue ou date ne sont pas écartés par les règles qui s’y rapportent. Les lignes commençant par # sont des commentaires. Les règles s’appliquent lors de la récupération des flux."
 
-#: src/Admin/SourcesAdmin.php:90 src/Admin/SourcesAdmin.php:862 src/Sources/Folders.php:33
+#: src/Admin/SourcesAdmin.php:92 src/Admin/SourcesAdmin.php:942 src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Tous les dossiers"
 
-#: src/Admin/SourcesAdmin.php:131 src/Admin/SourcesAdmin.php:402 src/Admin/SourcesDrawer.php:158
+#: src/Admin/SourcesAdmin.php:133 src/Admin/SourcesAdmin.php:404 src/Admin/SourcesDrawer.php:158
 msgid "Active"
 msgstr "Actif"
 
-#: src/Admin/SourcesAdmin.php:132
+#: src/Admin/SourcesAdmin.php:134
 msgid "Inactive"
 msgstr "Inactives"
 
-#: src/Admin/SourcesAdmin.php:133
+#: src/Admin/SourcesAdmin.php:135
 msgid "With errors"
 msgstr "Avec erreurs"
 
-#: src/Admin/SourcesAdmin.php:134
+#: src/Admin/SourcesAdmin.php:136
 msgid "Not fetched for a day"
 msgstr "Non récupérées depuis un jour"
 
-#: src/Admin/SourcesAdmin.php:241
+#: src/Admin/SourcesAdmin.php:243
 msgid "All languages"
 msgstr "Toutes les langues"
 
-#: src/Admin/SourcesAdmin.php:242
+#: src/Admin/SourcesAdmin.php:244
 msgid "All countries"
 msgstr "Tous les pays"
 
-#: src/Admin/SourcesAdmin.php:330
+#: src/Admin/SourcesAdmin.php:332
 msgid "Activate"
 msgstr "Activer"
 
-#: src/Admin/SourcesAdmin.php:331
+#: src/Admin/SourcesAdmin.php:333
 msgid "Deactivate"
 msgstr "Désactiver"
 
-#: src/Admin/SourcesAdmin.php:332
+#: src/Admin/SourcesAdmin.php:334
 msgid "Load article text: on"
 msgstr "Charger le texte de l’article : oui"
 
-#: src/Admin/SourcesAdmin.php:333
+#: src/Admin/SourcesAdmin.php:335
 msgid "Load article text: off"
 msgstr "Charger le texte de l’article : non"
 
-#: src/Admin/SourcesAdmin.php:334
+#: src/Admin/SourcesAdmin.php:336
 msgid "Fetch every 15 minutes"
 msgstr "Récupérer toutes les 15 minutes"
 
-#: src/Admin/SourcesAdmin.php:335
+#: src/Admin/SourcesAdmin.php:337
 msgid "Fetch every 30 minutes"
 msgstr "Récupérer toutes les 30 minutes"
 
-#: src/Admin/SourcesAdmin.php:336
+#: src/Admin/SourcesAdmin.php:338
 msgid "Fetch every hour"
 msgstr "Récupérer toutes les heures"
 
-#: src/Admin/SourcesAdmin.php:337
+#: src/Admin/SourcesAdmin.php:339
 msgid "Fetch every 6 hours"
 msgstr "Récupérer toutes les 6 heures"
 
-#: src/Admin/SourcesAdmin.php:338
+#: src/Admin/SourcesAdmin.php:340
 msgid "Reset fetch errors"
 msgstr "Réinitialiser les erreurs de récupération"
 
-#: src/Admin/SourcesAdmin.php:372 src/Admin/SourcesAdmin.php:384 src/Admin/SourcesAdmin.php:529
+#: src/Admin/SourcesAdmin.php:374 src/Admin/SourcesAdmin.php:386 src/Admin/SourcesAdmin.php:538
 msgid "Filter rules"
 msgstr "Règles de filtrage"
 
-#: src/Admin/SourcesAdmin.php:397
+#: src/Admin/SourcesAdmin.php:399
 msgid "– leave unchanged –"
 msgstr "– laisser inchangé –"
 
-#: src/Admin/SourcesAdmin.php:399 src/Admin/SourcesAdmin.php:792 src/Connectors/Admin.php:523
+#: src/Admin/SourcesAdmin.php:401 src/Admin/SourcesAdmin.php:803 src/Connectors/Admin.php:553
 msgid "off"
 msgstr "désactivé"
 
-#: src/Admin/SourcesAdmin.php:403 src/Admin/SourcesDrawer.php:160
+#: src/Admin/SourcesAdmin.php:405 src/Admin/SourcesDrawer.php:160
 msgid "Load article text"
 msgstr "Charger le texte de l’article"
 
-#: src/Admin/SourcesAdmin.php:413 src/Admin/SourcesAdmin.php:519
+#: src/Admin/SourcesAdmin.php:415 src/Admin/SourcesAdmin.php:528
 msgid "Fetch interval (minutes)"
 msgstr "Intervalle de récupération (minutes)"
 
-#: src/Admin/SourcesAdmin.php:415
+#: src/Admin/SourcesAdmin.php:417
 msgid "Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are."
 msgstr "Les valeurs choisies ici sont appliquées à toutes les sources de ce dossier et de ses sous-dossiers lors de l’enregistrement. Vide ou inchangé les laisse telles quelles."
 
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:453
+#: src/Admin/SourcesAdmin.php:455
 #, php-format
 msgid "%d source updated."
 msgid_plural "%d sources updated."
 msgstr[0] "%d source mise à jour."
 msgstr[1] "%d sources mises à jour."
 
-#: src/Admin/SourcesAdmin.php:468 src/Admin/SourcesAdmin.php:825
+#: src/Admin/SourcesAdmin.php:470 src/Admin/SourcesAdmin.php:836
 msgid "Import and export sources"
 msgstr "Importer et exporter des sources"
 
-#: src/Admin/SourcesAdmin.php:475
+#: src/Admin/SourcesAdmin.php:477
 msgid "Feed and source details"
 msgstr "Détails du flux et de la source"
 
-#: src/Admin/SourcesAdmin.php:502
+#: src/Admin/SourcesAdmin.php:504
 msgid "Feed URL or address"
 msgstr "URL du flux ou adresse"
 
-#: src/Admin/SourcesAdmin.php:503
+#: src/Admin/SourcesAdmin.php:505
 msgid "Website"
 msgstr "Site web"
 
-#: src/Admin/SourcesAdmin.php:504
+#: src/Admin/SourcesAdmin.php:506
 msgid "Owner/publisher"
 msgstr "Propriétaire/éditeur"
 
-#: src/Admin/SourcesAdmin.php:505
+#: src/Admin/SourcesAdmin.php:507
 msgid "Country (ISO code, e.g. AT)"
 msgstr "Pays (code ISO, p. ex. AT)"
 
-#: src/Admin/SourcesAdmin.php:506
+#: src/Admin/SourcesAdmin.php:508
 msgid "Language (e.g. de)"
 msgstr "Langue (p. ex. de)"
 
-#: src/Admin/SourcesAdmin.php:513 src/Publish/Renderer.php:494
+#: src/Admin/SourcesAdmin.php:515 src/Publish/Renderer.php:494
 msgid "Funding"
 msgstr "Financement"
 
-#: src/Admin/SourcesAdmin.php:515 src/Publish/Renderer.php:485 src/Publish/Renderer.php:494
+#: src/Admin/SourcesAdmin.php:517 src/Publish/Renderer.php:485 src/Publish/Renderer.php:494
 msgid "Type"
 msgstr "Type"
 
-#: src/Admin/SourcesAdmin.php:517
+#: src/Admin/SourcesAdmin.php:519
+msgid "Role"
+msgstr "Rôle"
+
+#: src/Admin/SourcesAdmin.php:521
+msgid "Alert feeds are collected but not grouped, not counted as breaking news and not checked."
+msgstr "Les flux d’alerte sont collectés, mais ni regroupés, ni comptés comme informations de dernière minute, ni vérifiés."
+
+#: src/Admin/SourcesAdmin.php:522 src/Admin/SourcesAdmin.php:866
+msgid "Terms of use"
+msgstr "Conditions d’utilisation"
+
+#: src/Admin/SourcesAdmin.php:526
 msgid "Press council"
 msgstr "Conseil de presse"
 
-#: src/Admin/SourcesAdmin.php:520
+#: src/Admin/SourcesAdmin.php:529
 msgid "Front page limit"
 msgstr "Limite de la page d’accueil"
 
-#: src/Admin/SourcesAdmin.php:520 src/Display/EventsWidget.php:96
+#: src/Admin/SourcesAdmin.php:529 src/Display/EventsWidget.php:96
 msgid "default"
 msgstr "par défaut"
 
-#: src/Admin/SourcesAdmin.php:520
+#: src/Admin/SourcesAdmin.php:529
 msgid "At most this many recent posts of this source on the front page. Empty uses the setting of the Posts tab, 0 means no limit."
 msgstr "Au maximum ce nombre d’articles récents de cette source sur la page d’accueil. Vide : le réglage de l’onglet Articles s’applique ; 0 signifie aucune limite."
 
-#: src/Admin/SourcesAdmin.php:521
+#: src/Admin/SourcesAdmin.php:530
 msgid "– automatic –"
 msgstr "– automatique –"
 
-#: src/Admin/SourcesAdmin.php:525
+#: src/Admin/SourcesAdmin.php:534
 msgid "Fixed section"
 msgstr "Rubrique fixe"
 
-#: src/Admin/SourcesAdmin.php:527
+#: src/Admin/SourcesAdmin.php:536
 msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
 msgstr "Les articles issus d’événements couverts par cette source vont dans cette rubrique. « Automatique » laisse les catégories du flux, l’adresse et l’IA décider."
 
-#: src/Admin/SourcesAdmin.php:528
+#: src/Admin/SourcesAdmin.php:537
 msgid "Options"
 msgstr "Options"
 
-#: src/Admin/SourcesAdmin.php:528
+#: src/Admin/SourcesAdmin.php:537
 msgid "active"
 msgstr "actif"
 
-#: src/Admin/SourcesAdmin.php:528
+#: src/Admin/SourcesAdmin.php:537
 msgid "Load the article text from the linked page when the feed only has teasers"
 msgstr "Charger le texte de l’article depuis la page liée lorsque le flux ne contient que des accroches"
 
-#: src/Admin/SourcesAdmin.php:528
+#: src/Admin/SourcesAdmin.php:537
 msgid "Do not use images of this source as featured image"
 msgstr "Ne pas utiliser les images de cette source comme image à la une"
 
-#: src/Admin/SourcesAdmin.php:528
+#: src/Admin/SourcesAdmin.php:537
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Flux d’alerte : chaque nouvel article de ce flux compte comme alerte info"
 
-#: src/Admin/SourcesAdmin.php:533
+#: src/Admin/SourcesAdmin.php:542
 msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
 msgstr "Le propriétaire, le financement, le type, le pays et le conseil de presse sont des faits vérifiables sur la source. Factchecker s’en sert pour montrer l’ampleur de la couverture d’un événement et n’attribue aucune source à un camp politique."
 
 #. translators: 1: articles with full text, 2: only teaser, 3: only metadata
-#: src/Admin/SourcesAdmin.php:553
+#: src/Admin/SourcesAdmin.php:562
 #, php-format
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr "Derniers articles : %1$d texte intégral, %2$d accroche seulement, %3$d métadonnées seulement."
 
 #. translators: 1: successful downloads, 2: all downloads
-#: src/Admin/SourcesAdmin.php:574
+#: src/Admin/SourcesAdmin.php:583
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr "Texte de l’article : fonctionne (%1$d pages sur %2$d)."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:577
+#: src/Admin/SourcesAdmin.php:586
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr "Texte de l’article : seulement en partie (%1$d pages sur %2$d)%3$s."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:580
+#: src/Admin/SourcesAdmin.php:589
 #, php-format
 msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
 msgstr "Texte de l’article : ne fonctionne pas (%1$d pages sur %2$d)%3$s. Le texte du flux est utilisé à la place."
 
-#: src/Admin/SourcesAdmin.php:582
+#: src/Admin/SourcesAdmin.php:591
 msgid "Article text: not enough pages tried yet."
 msgstr "Texte de l’article : pas encore assez de pages essayées."
 
-#: src/Admin/SourcesAdmin.php:596
+#: src/Admin/SourcesAdmin.php:605
 msgid "Reliability"
 msgstr "Fiabilité"
 
-#: src/Admin/SourcesAdmin.php:596
+#: src/Admin/SourcesAdmin.php:605
 msgid "Classification"
 msgstr "Classification"
 
-#: src/Admin/SourcesAdmin.php:600
+#: src/Admin/SourcesAdmin.php:609
 msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
 msgstr "Les sources sécurisées sont des sources primaires officielles comme la police, les autorités, les tribunaux ou les offices statistiques. Ce qu’une source sécurisée confirme est considéré comme prouvé lors de la vérification ; si d’autres médias la contredisent, cela est signalé."
 
-#: src/Admin/SourcesAdmin.php:601 src/Admin/StatsPage.php:277
+#: src/Admin/SourcesAdmin.php:610 src/Admin/StatsPage.php:277
 msgid "Reason"
 msgstr "Motif"
 
-#: src/Admin/SourcesAdmin.php:601
+#: src/Admin/SourcesAdmin.php:610
 msgid "e.g. state police, official press releases"
 msgstr "p. ex. police d’État, communiqués officiels"
 
-#: src/Admin/SourcesAdmin.php:603
+#: src/Admin/SourcesAdmin.php:612
 msgid "Only administrators can change the classification."
 msgstr "Seuls les administrateurs peuvent modifier la classification."
 
-#: src/Admin/SourcesAdmin.php:607
+#: src/Admin/SourcesAdmin.php:616
 msgid "Changes"
 msgstr "Modifications"
 
-#: src/Admin/SourcesAdmin.php:660 src/Admin/SourcesDrawer.php:179
+#: src/Admin/SourcesAdmin.php:669 src/Admin/SourcesDrawer.php:179
 msgid "Not fetched yet."
 msgstr "Pas encore récupéré."
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:667
+#: src/Admin/SourcesAdmin.php:676
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "Dernière récupération %1$s : %2$d éléments, dont %3$d nouveaux."
 
-#: src/Admin/SourcesAdmin.php:672
+#: src/Admin/SourcesAdmin.php:681
 msgid "Error:"
 msgstr "Erreur :"
 
-#: src/Admin/SourcesAdmin.php:672
+#: src/Admin/SourcesAdmin.php:681
 msgid "Fetch failed:"
 msgstr "Échec de la récupération :"
 
 #. translators: %d: failed fetches in a row
-#: src/Admin/SourcesAdmin.php:672 src/Admin/SourcesAdmin.php:783
+#: src/Admin/SourcesAdmin.php:681 src/Admin/SourcesAdmin.php:794
 #, php-format
 msgid "%d failure in a row"
 msgid_plural "%d failures in a row"
 msgstr[0] "%d échec consécutif"
 msgstr[1] "%d échecs consécutifs"
 
-#: src/Admin/SourcesAdmin.php:716
+#: src/Admin/SourcesAdmin.php:727
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr "« Sécurisée » nécessite un motif. La classification n’a pas été modifiée."
 
-#: src/Admin/SourcesAdmin.php:738
+#: src/Admin/SourcesAdmin.php:749
 msgid "Feed"
 msgstr "Flux"
 
-#: src/Admin/SourcesAdmin.php:739
+#: src/Admin/SourcesAdmin.php:750
 msgid "Last fetch"
 msgstr "Dernière récupération"
 
-#: src/Admin/SourcesAdmin.php:740
+#: src/Admin/SourcesAdmin.php:751
 msgid "Stored reports"
 msgstr "Articles enregistrés"
 
-#: src/Admin/SourcesAdmin.php:741
+#: src/Admin/SourcesAdmin.php:752
 msgid "Article text"
 msgstr "Texte de l’article"
 
-#: src/Admin/SourcesAdmin.php:742 src/Admin/SourcesDrawer.php:85 src/Help/View.php:89
+#: src/Admin/SourcesAdmin.php:753 src/Admin/SourcesDrawer.php:85 src/Help/View.php:89
 msgid "Details"
 msgstr "Détails"
 
-#: src/Admin/SourcesAdmin.php:762 src/Admin/SourcesAdmin.php:771
+#: src/Admin/SourcesAdmin.php:773 src/Admin/SourcesAdmin.php:782
 msgid "inactive"
 msgstr "inactif"
 
-#: src/Admin/SourcesAdmin.php:772
+#: src/Admin/SourcesAdmin.php:783
 msgid "not fetched yet"
 msgstr "pas encore récupéré"
 
-#: src/Admin/SourcesAdmin.php:773 src/Admin/SourcesDrawer.php:186
+#: src/Admin/SourcesAdmin.php:784 src/Admin/SourcesDrawer.php:186
 msgid "error"
 msgstr "erreur"
 
-#: src/Admin/SourcesAdmin.php:774
+#: src/Admin/SourcesAdmin.php:785
 msgid "last fetch failed"
 msgstr "dernière récupération échouée"
 
-#: src/Admin/SourcesAdmin.php:775
+#: src/Admin/SourcesAdmin.php:786
 msgid "not fetched for a long time"
 msgstr "non récupéré depuis longtemps"
 
-#: src/Admin/SourcesAdmin.php:776
+#: src/Admin/SourcesAdmin.php:787
 msgid "ok"
 msgstr "ok"
 
-#: src/Admin/SourcesAdmin.php:785
+#: src/Admin/SourcesAdmin.php:796
 msgid "Fetch failed, trying again"
 msgstr "Échec de la récupération, nouvel essai"
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:787
+#: src/Admin/SourcesAdmin.php:798
 #, php-format
 msgid "%d new"
 msgstr "%d nouveaux"
 
-#: src/Admin/SourcesAdmin.php:809 src/Publish/Renderer.php:404 src/Publish/Renderer.php:504
+#: src/Admin/SourcesAdmin.php:820 src/Publish/Renderer.php:404 src/Publish/Renderer.php:504
 msgid "secured"
 msgstr "sécurisée"
 
-#: src/Admin/SourcesAdmin.php:830 src/Admin/SourcesAdmin.php:840
+#: src/Admin/SourcesAdmin.php:842 src/Admin/SourcesAdmin.php:852
 msgid "Import"
 msgstr "Importer"
 
-#: src/Admin/SourcesAdmin.php:831
+#: src/Admin/SourcesAdmin.php:843
 msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
 msgstr "Collez des adresses de flux ou de pages web ordinaires (une par ligne) ou envoyez un fichier OPML issu d’un lecteur de flux ou d’un export Factchecker (OPML ou JSON, avec tous les réglages). Pour les pages web, Factchecker trouve lui-même le flux annoncé. Les flux déjà existants sont ignorés, sauf si vous choisissez de les écraser. Il n’y a pas de limite."
 
-#: src/Admin/SourcesAdmin.php:835 src/Admin/WebSourcesAdmin.php:113
+#: src/Admin/SourcesAdmin.php:847 src/Admin/WebSourcesAdmin.php:113
 msgid "Addresses"
 msgstr "Adresses"
 
-#: src/Admin/SourcesAdmin.php:836
+#: src/Admin/SourcesAdmin.php:848
 msgid "OPML file"
 msgstr "Fichier OPML"
 
-#: src/Admin/SourcesAdmin.php:837
+#: src/Admin/SourcesAdmin.php:849
 msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
 msgstr "Écraser les sources existantes avec les réglages du fichier (uniquement pour les exports Factchecker)"
 
-#: src/Admin/SourcesAdmin.php:838 src/Admin/SourcesAdmin.php:856 src/Admin/SourcesDrawer.php:156 src/Sources/Folders.php:31
+#: src/Admin/SourcesAdmin.php:850 src/Admin/SourcesAdmin.php:936 src/Admin/SourcesDrawer.php:156 src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Dossier"
 
-#: src/Admin/SourcesAdmin.php:838
+#: src/Admin/SourcesAdmin.php:850
 msgid "optional, e.g. Austria"
 msgstr "facultatif, p. ex. Autriche"
 
-#: src/Admin/SourcesAdmin.php:838
+#: src/Admin/SourcesAdmin.php:850
 msgid "Folders from an OPML file are created automatically."
 msgstr "Les dossiers d’un fichier OPML sont créés automatiquement."
 
-#: src/Admin/SourcesAdmin.php:839
+#: src/Admin/SourcesAdmin.php:851
 msgid "Load article text from linked pages"
 msgstr "Charger le texte des articles depuis les pages liées"
 
-#: src/Admin/SourcesAdmin.php:851 src/Admin/SourcesAdmin.php:930
-msgid "Export"
-msgstr "Exporter"
+#: src/Admin/SourcesAdmin.php:863
+msgid "Ready-made source lists"
+msgstr "Listes de sources prêtes à l’emploi"
 
-#: src/Admin/SourcesAdmin.php:851
-msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
-msgstr "Télécharge toutes les sources avec leurs réglages, dossiers et classification, sans clés, options du plugin ni état de récupération. Importez le fichier sur un autre site pour les restaurer à l’identique."
+#: src/Admin/SourcesAdmin.php:864
+msgid "Researched feeds of authorities and news agencies, with owner, funding, country and classification. Official sources are marked as secured. Sources you already have are not changed. You can delete or deactivate every source afterwards."
+msgstr "Flux d’autorités et d’agences de presse recherchés, avec propriétaire, financement, pays et classification. Les sources officielles sont marquées comme sûres. Les sources que vous avez déjà ne sont pas modifiées. Vous pouvez ensuite supprimer ou désactiver chaque source."
 
-#: src/Admin/SourcesAdmin.php:855
-msgid "JSON (all settings)"
-msgstr "JSON (tous les réglages)"
+#: src/Admin/SourcesAdmin.php:865
+msgid "Alert feeds (civil protection, weather, CERT, product warnings) are collected, but they are not grouped, not counted as breaking news and not checked like news. They only keep the warnings available; they do not turn into posts."
+msgstr "Les flux d’alerte (protection civile, météo, CERT, avertissements sur les produits) sont collectés, mais ni regroupés, ni comptés comme informations de dernière minute, ni vérifiés comme des actualités. Ils ne font que garder les alertes à disposition ; ils ne deviennent pas des articles."
 
-#: src/Admin/SourcesAdmin.php:855
-msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
-msgstr "OPML avec dossiers (utilisable dans n’importe quel lecteur de flux, réglages dans un espace de noms supplémentaire)"
+#. translators: %d: number of feeds
+#: src/Admin/SourcesAdmin.php:875
+#, php-format
+msgid "%d feed"
+msgid_plural "%d feeds"
+msgstr[0] "%d flux"
+msgstr[1] "%d flux"
 
-#: src/Admin/SourcesAdmin.php:868
-msgid "Download export"
-msgstr "Télécharger l’export"
-
+#. translators: %d: number of alert feeds
 #: src/Admin/SourcesAdmin.php:880
-msgid "Export sources"
-msgstr "Exporter les sources"
+#, php-format
+msgid "%d alert feed"
+msgid_plural "%d alert feeds"
+msgstr[0] "%d flux d’alerte"
+msgstr[1] "%d flux d’alerte"
 
-#: src/Admin/SourcesAdmin.php:880
-msgid "Import sources"
-msgstr "Importer des sources"
+#: src/Admin/SourcesAdmin.php:884
+msgid "Countries and institutions"
+msgstr "Pays et institutions"
 
-#: src/Admin/SourcesAdmin.php:925
-msgid "Addresses with credentials"
-msgstr "Adresses avec identifiants"
+#: src/Admin/SourcesAdmin.php:888
+msgid "Nothing selected imports all. Hold Ctrl or Cmd to select several."
+msgstr "Sans sélection, tout est importé. Maintenez Ctrl ou Cmd pour en sélectionner plusieurs."
 
-#: src/Admin/SourcesAdmin.php:925
-msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
-msgstr "Certaines adresses de flux contiennent un nom d’utilisateur, un mot de passe ou un jeton d’accès. Dans un fichier partagé, elles donneraient à d’autres l’accès à vos comptes. Faut-il les exporter quand même ?"
+#: src/Admin/SourcesAdmin.php:889
+msgid "Import selected lists"
+msgstr "Importer les listes sélectionnées"
 
-#: src/Admin/SourcesAdmin.php:926
-msgid "Export without credentials (recommended)"
-msgstr "Exporter sans identifiants (recommandé)"
+#: src/Admin/SourcesAdmin.php:904
+msgid "Select at least one list."
+msgstr "Sélectionnez au moins une liste."
 
-#: src/Admin/SourcesAdmin.php:927
-msgid "Include credentials"
-msgstr "Inclure les identifiants"
-
+#. translators: 1: created, 2: skipped
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:1006
+#: src/Admin/SourcesAdmin.php:909 src/Admin/SourcesAdmin.php:1086
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "%1$d sources créées, %2$d existaient déjà."
 
+#. translators: %d: number of alert feeds
+#: src/Admin/SourcesAdmin.php:915
+#, php-format
+msgid "%d of them are alert feeds (collected, not checked as news)."
+msgstr "%d d’entre eux sont des flux d’alerte (collectés, non vérifiés comme actualités)."
+
+#. translators: %d: number of inactive sources
+#: src/Admin/SourcesAdmin.php:919
+#, php-format
+msgid "%d are inactive (outdated or unconfirmed feed)."
+msgstr "%d sont inactifs (flux obsolète ou non confirmé)."
+
+#: src/Admin/SourcesAdmin.php:931 src/Admin/SourcesAdmin.php:1010
+msgid "Export"
+msgstr "Exporter"
+
+#: src/Admin/SourcesAdmin.php:931
+msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
+msgstr "Télécharge toutes les sources avec leurs réglages, dossiers et classification, sans clés, options du plugin ni état de récupération. Importez le fichier sur un autre site pour les restaurer à l’identique."
+
+#: src/Admin/SourcesAdmin.php:935
+msgid "JSON (all settings)"
+msgstr "JSON (tous les réglages)"
+
+#: src/Admin/SourcesAdmin.php:935
+msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
+msgstr "OPML avec dossiers (utilisable dans n’importe quel lecteur de flux, réglages dans un espace de noms supplémentaire)"
+
+#: src/Admin/SourcesAdmin.php:948
+msgid "Download export"
+msgstr "Télécharger l’export"
+
+#: src/Admin/SourcesAdmin.php:960
+msgid "Export sources"
+msgstr "Exporter les sources"
+
+#: src/Admin/SourcesAdmin.php:960
+msgid "Import sources"
+msgstr "Importer des sources"
+
+#: src/Admin/SourcesAdmin.php:1005
+msgid "Addresses with credentials"
+msgstr "Adresses avec identifiants"
+
+#: src/Admin/SourcesAdmin.php:1005
+msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
+msgstr "Certaines adresses de flux contiennent un nom d’utilisateur, un mot de passe ou un jeton d’accès. Dans un fichier partagé, elles donneraient à d’autres l’accès à vos comptes. Faut-il les exporter quand même ?"
+
+#: src/Admin/SourcesAdmin.php:1006
+msgid "Export without credentials (recommended)"
+msgstr "Exporter sans identifiants (recommandé)"
+
+#: src/Admin/SourcesAdmin.php:1007
+msgid "Include credentials"
+msgstr "Inclure les identifiants"
+
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:1012
+#: src/Admin/SourcesAdmin.php:1092
 #, php-format
 msgid "%d existing sources updated."
 msgstr "%d sources existantes mises à jour."
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:1016
+#: src/Admin/SourcesAdmin.php:1096
 #, php-format
 msgid "No feed found at: %s."
 msgstr "Aucun flux trouvé à l’adresse : %s."
 
-#: src/Admin/SourcesAdmin.php:1016
+#: src/Admin/SourcesAdmin.php:1096
 msgid "For a page without a feed use \"Source without a feed\" below."
 msgstr "Pour une page sans flux, utilisez « Source sans flux » ci-dessous."
 
@@ -2422,7 +2643,7 @@ msgstr "Qualité de la vérification par l'IA"
 
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:170 src/Focus/Page.php:200
+#: src/Admin/StatsPage.php:170 src/Focus/Page.php:200 src/Publish/ImageRepair.php:392
 #, php-format
 msgid "Last %d days"
 msgstr "%d derniers jours"
@@ -2515,7 +2736,8 @@ msgstr "Aucune utilisation de jetons mesurée pour l’instant."
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "Un événement d’alerte info est considéré comme non confirmé lorsque sa vérification s’est terminée par « contradictoire », « non vérifiable » ou « suspendue ». Une part n’est affichée qu’à partir de 20 événements vérifiés."
 
-#. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
+#. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4:
+#. share
 #: src/Admin/StatsPage.php:275
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
@@ -2671,7 +2893,7 @@ msgstr "Les services payants facultatifs en plus de la récupération intégrée
 msgid "Open Connections"
 msgstr "Ouvrir les connexions"
 
-#: src/AI/Anthropic.php:42 src/AI/OpenAI.php:34 src/AI/OpenHands.php:68 src/Fetch/Drivers/Tavily.php:58 src/Fetch/Drivers/Yep.php:56 src/Publish/Image/Fal.php:68 src/Publish/Image/OpenAIImage.php:61
+#: src/AI/Anthropic.php:42 src/AI/OpenAI.php:34 src/AI/OpenHands.php:68 src/Fetch/Drivers/Tavily.php:58 src/Fetch/Drivers/Yep.php:56 src/Publish/Image/Fal.php:69 src/Publish/Image/OpenAIImage.php:61
 msgid "API key"
 msgstr "Clé d’API"
 
@@ -3139,17 +3361,18 @@ msgstr "Clé valide, conversation d’ancrage existante, bac à sable %1$s, tâc
 msgid "Tools are off or not complete: they need https address, token, allowed tools, checks per day, calls per check and a cost limit."
 msgstr "Les outils sont désactivés ou incomplets : ils nécessitent une adresse https, un jeton, des outils autorisés, un nombre de vérifications par jour, un nombre d’appels par vérification et un plafond de coût."
 
-#. translators: 1: checks today, 2: checks allowed, 3: cost so far (approx.), 4: cost limit (approx.)
+#. translators: 1: checks today, 2: checks allowed, 3: cost so far (approx.),
+#. 4: cost limit (approx.)
 #: src/AI/Tools.php:310
 #, php-format
 msgid "Today: %1$d of %2$d checks with tools, %3$s of %4$s (approximate, converted from US dollars)."
 msgstr "Aujourd’hui : %1$d vérifications avec outils sur %2$d, %3$s sur %4$s (approximatif, converti depuis les dollars US)."
 
-#: src/Breaking/Banner.php:112 src/Breaking/Ticker.php:96
+#: src/Breaking/Banner.php:112 src/Breaking/Ticker.php:107
 msgid "Preliminary headline, check in progress"
 msgstr "Titre provisoire, vérification en cours"
 
-#: src/Breaking/Banner.php:124 src/Breaking/Ticker.php:138 assets/banner-block.js:3
+#: src/Breaking/Banner.php:124 src/Breaking/Ticker.php:149 assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Alertes info"
 
@@ -3169,11 +3392,11 @@ msgstr "Plus haute instance"
 msgid "Regional relevance"
 msgstr "Pertinence régionale"
 
-#: src/Breaking/Ticker.php:146
+#: src/Breaking/Ticker.php:157
 msgid "Pause"
 msgstr "Pause"
 
-#: src/Breaking/Ticker.php:146
+#: src/Breaking/Ticker.php:157
 msgid "Play"
 msgstr "Lecture"
 
@@ -3254,8 +3477,8 @@ msgid "Own connector"
 msgstr "Connecteur personnalisé"
 
 #: src/Connectors/Admin.php:129
-msgid "This service needs a sign-in (OAuth), which the plugin cannot do yet. The connector stays off here; OpenHands can use it if it is set up there."
-msgstr "Ce service nécessite une connexion (OAuth), que le plugin ne gère pas encore. Le connecteur reste désactivé ici ; OpenHands peut l'utiliser s'il y est configuré."
+msgid "This service needs a sign-in (OAuth). Sign in below; until then the connector stays off here (OpenHands can use it if it is set up there)."
+msgstr "Ce service nécessite une connexion (OAuth). Connectez-vous ci-dessous ; d’ici là, le connecteur reste désactivé ici (OpenHands peut l’utiliser s’il y est configuré)."
 
 #: src/Connectors/Admin.php:132
 msgid "This service costs money per run: a highest price per run is required."
@@ -3271,205 +3494,206 @@ msgstr "Incomplet : il faut une adresse https, un jeton, des outils autorisés e
 msgid "%s (from OpenHands)"
 msgstr "%s (depuis OpenHands)"
 
-#: src/Connectors/Admin.php:239
+#: src/Connectors/Admin.php:240
 msgid "Unknown service."
 msgstr "Service inconnu."
 
-#: src/Connectors/Admin.php:242
+#: src/Connectors/Admin.php:243
 msgid "Connector added. It stays off until you enter the token and set all limits."
 msgstr "Connecteur ajouté. Il reste désactivé tant que vous n'avez pas saisi le jeton et défini toutes les limites."
 
-#: src/Connectors/Admin.php:252 src/Connectors/Admin.php:281 src/OAuth/Admin.php:89
+#: src/Connectors/Admin.php:253 src/Connectors/Admin.php:282 src/OAuth/Admin.php:89
 msgid "Connector not found."
 msgstr "Connecteur introuvable."
 
-#: src/Connectors/Admin.php:271
+#: src/Connectors/Admin.php:272
 msgid "Connector removed."
 msgstr "Connecteur supprimé."
 
-#: src/Connectors/Admin.php:285
+#: src/Connectors/Admin.php:286
 msgid "Connector checked."
 msgstr "Connecteur vérifié."
 
-#: src/Connectors/Admin.php:300
+#: src/Connectors/Admin.php:301
 msgid "Nothing to take over. Check the connectors first."
 msgstr "Rien à reprendre. Vérifiez d'abord les connecteurs."
 
-#: src/Connectors/Admin.php:305
+#: src/Connectors/Admin.php:306
 msgid "This connection has three connectors already."
 msgstr "Cette connexion a déjà trois connecteurs."
 
-#: src/Connectors/Admin.php:310
+#: src/Connectors/Admin.php:311
 msgid "Taken over as a connector and assigned to this connection. Enter token and limits only if an API provider should use it too."
 msgstr "Repris comme connecteur et attribué à cette connexion. Ne saisissez jeton et limites que si un fournisseur d'API doit aussi l'utiliser."
 
-#: src/Connectors/Admin.php:323
+#: src/Connectors/Admin.php:324
 msgid "Total limit saved."
 msgstr "Limite totale enregistrée."
 
-#: src/Connectors/Admin.php:336
+#: src/Connectors/Admin.php:337
 msgid "Off or not complete."
 msgstr "Désactivé ou incomplet."
 
-#. translators: 1: checks today, 2: checks allowed, 3: cost so far (approx.), 4: cost limit (approx.)
-#: src/Connectors/Admin.php:339
+#. translators: 1: checks today, 2: checks allowed, 3: cost so far (approx.),
+#. 4: cost limit (approx.)
+#: src/Connectors/Admin.php:340
 #, php-format
 msgid "Today: %1$d of %2$d checks, %3$s of %4$s (approximate, converted from US dollars)."
 msgstr "Aujourd'hui : %1$d sur %2$d vérifications, %3$s sur %4$s (approximatif, converti depuis des dollars US)."
 
-#: src/Connectors/Admin.php:349
+#: src/Connectors/Admin.php:353
 msgid "A connector is a tool server (MCP) an AI provider may use while it checks an event, for example to search the web. Each connector has its own token, a list of allowed tools and limits, and is assigned to the AI connections that may use it (in the tab of the connection, at most three). Findings of connectors are only hints: evidence counts only from texts the plugin has stored. The token is sent to the AI provider the connector is assigned to. Without all limits a connector does not run."
 msgstr "Un connecteur est un serveur d'outils (MCP) qu'un fournisseur d'IA peut utiliser pendant qu'il vérifie un événement, par exemple pour chercher sur le web. Chaque connecteur a son propre jeton, une liste d'outils autorisés et des limites, et est attribué aux connexions d'IA qui peuvent l'utiliser (dans l'onglet de la connexion, trois au maximum). Les résultats des connecteurs ne sont que des indices : les preuves ne comptent que si elles proviennent de textes enregistrés par le plugin. Le jeton est envoyé au fournisseur d'IA auquel le connecteur est attribué. Sans toutes les limites, un connecteur ne fonctionne pas."
 
-#: src/Connectors/Admin.php:351
+#: src/Connectors/Admin.php:355
 msgid "No connector yet."
 msgstr "Aucun connecteur pour l'instant."
 
-#: src/Connectors/Admin.php:379
+#: src/Connectors/Admin.php:409
 msgid "own connector"
 msgstr "connecteur personnalisé"
 
 #. translators: %s: names of AI connections
-#: src/Connectors/Admin.php:382
+#: src/Connectors/Admin.php:412
 #, php-format
 msgid "Assigned to: %s"
 msgstr "Attribué à : %s"
 
 #. translators: %s: names of AI connections
-#: src/Connectors/Admin.php:382
+#: src/Connectors/Admin.php:412
 msgid "Not assigned to any AI connection."
 msgstr "Non attribué à une connexion d'IA."
 
-#: src/Connectors/Admin.php:395
+#: src/Connectors/Admin.php:425
 msgid "Allow this connector (switching off keeps the token)"
 msgstr "Autoriser ce connecteur (la désactivation conserve le jeton)"
 
-#: src/Connectors/Admin.php:396
+#: src/Connectors/Admin.php:426
 msgid "Server address (https)"
 msgstr "Adresse du serveur (https)"
 
-#: src/Connectors/Admin.php:402
+#: src/Connectors/Admin.php:432
 msgid "Name of the server"
 msgstr "Nom du serveur"
 
-#: src/Connectors/Admin.php:404
+#: src/Connectors/Admin.php:434
 msgid "Token (bearer)"
 msgstr "Jeton (Bearer)"
 
-#: src/Connectors/Admin.php:407
+#: src/Connectors/Admin.php:437
 msgid "Delete the saved token"
 msgstr "Supprimer le jeton enregistré"
 
-#: src/Connectors/Admin.php:409
+#: src/Connectors/Admin.php:439
 msgid "Allowed tools, comma separated (only these can run)"
 msgstr "Outils autorisés, séparés par des virgules (seuls ceux-ci peuvent s'exécuter)"
 
-#: src/Connectors/Admin.php:411
+#: src/Connectors/Admin.php:441
 msgid "Checks with this connector per day (0 = off)"
 msgstr "Vérifications avec ce connecteur par jour (0 = désactivé)"
 
-#: src/Connectors/Admin.php:413
+#: src/Connectors/Admin.php:443
 msgid "Most tool calls in one check (0 = off)"
 msgstr "Nombre maximal d'appels d'outils dans une vérification (0 = désactivé)"
 
 #. translators: %s: currency code
-#: src/Connectors/Admin.php:415
+#: src/Connectors/Admin.php:445
 #, php-format
 msgid "Cost limit per day in %s (empty = connector stays off)"
 msgstr "Limite de coût par jour en %s (vide = le connecteur reste désactivé)"
 
-#: src/Connectors/Admin.php:417
+#: src/Connectors/Admin.php:447
 msgid "Highest price of one service run in US dollars (told to the model; Apify: maxTotalChargeUsd)"
 msgstr "Prix maximal d'une exécution de service en dollars US (communiqué au modèle ; Apify : maxTotalChargeUsd)"
 
-#: src/Connectors/Admin.php:447
+#: src/Connectors/Admin.php:477
 msgid "Check connector (lists tools, free of charge)"
 msgstr "Vérifier le connecteur (liste les outils, gratuit)"
 
-#: src/Connectors/Admin.php:453
+#: src/Connectors/Admin.php:483
 msgid "Remove this connector"
 msgstr "Supprimer ce connecteur"
 
-#: src/Connectors/Admin.php:464
+#: src/Connectors/Admin.php:494
 msgid "Add a connector"
 msgstr "Ajouter un connecteur"
 
-#: src/Connectors/Admin.php:468
+#: src/Connectors/Admin.php:498
 msgid "Service"
 msgstr "Service"
 
-#: src/Connectors/Admin.php:473
+#: src/Connectors/Admin.php:503
 msgid "Own connector (any https address)"
 msgstr "Connecteur personnalisé (toute adresse https)"
 
-#: src/Connectors/Admin.php:488
+#: src/Connectors/Admin.php:518
 msgid "Total limit of all connectors"
 msgstr "Limite totale de tous les connecteurs"
 
 #. translators: 1: checks today, 2: cost today (approx.)
-#: src/Connectors/Admin.php:492
+#: src/Connectors/Admin.php:522
 #, php-format
 msgid "Today: %1$d checks, %2$s (approximate, converted from US dollars). The total limit applies on top of the limits of each connector. 0 or empty = no extra cap."
 msgstr "Aujourd'hui : %1$d vérifications, %2$s (approximatif, converti depuis des dollars US). La limite totale s'applique en plus des limites de chaque connecteur. 0 ou vide = pas de plafond supplémentaire."
 
-#: src/Connectors/Admin.php:498
+#: src/Connectors/Admin.php:528
 msgid "Checks per day"
 msgstr "Vérifications par jour"
 
 #. translators: %s: currency code
-#: src/Connectors/Admin.php:499
+#: src/Connectors/Admin.php:529
 #, php-format
 msgid "Cost per day in %s"
 msgstr "Coût par jour en %s"
 
-#: src/Connectors/Admin.php:517
+#: src/Connectors/Admin.php:547
 msgid "Connectors of this connection"
 msgstr "Connecteurs de cette connexion"
 
-#: src/Connectors/Admin.php:520
+#: src/Connectors/Admin.php:550
 msgid "No connector yet. Add one in the section \"Connectors\"."
 msgstr "Aucun connecteur pour l'instant. Ajoutez-en un dans la section « Connecteurs »."
 
-#: src/Connectors/Admin.php:525
+#: src/Connectors/Admin.php:555
 msgid "At most three. Default: none. The token of each connector is sent to this provider."
 msgstr "Trois au maximum. Par défaut : aucun. Le jeton de chaque connecteur est envoyé à ce fournisseur."
 
-#: src/Connectors/Admin.php:527
+#: src/Connectors/Admin.php:557
 msgid "For OpenHands the choice is a permission: the agent is told to use only these connectors. The servers and tokens stay in OpenHands."
 msgstr "Pour OpenHands, le choix est une autorisation : l'agent doit n'utiliser que ces connecteurs. Les serveurs et les jetons restent dans OpenHands."
 
-#: src/Connectors/Admin.php:529
+#: src/Connectors/Admin.php:559
 msgid "Not effective yet for this provider: the choice is saved but no connector runs."
 msgstr "Pas encore effectif pour ce fournisseur : le choix est enregistré, mais aucun connecteur ne fonctionne."
 
-#: src/Connectors/Admin.php:546
+#: src/Connectors/Admin.php:576
 msgid "Permission for the agent"
 msgstr "Autorisation pour l'agent"
 
-#: src/Connectors/Admin.php:550
+#: src/Connectors/Admin.php:580
 msgid "Tools are off for this connection: the agent is told to use none. The assigned connectors are only shown."
 msgstr "Les outils sont désactivés pour cette connexion : l'agent doit n'en utiliser aucun. Les connecteurs attribués sont seulement affichés."
 
-#: src/Connectors/Admin.php:552
+#: src/Connectors/Admin.php:582
 msgid "No connector is assigned: the agent may use every connector set up in OpenHands."
 msgstr "Aucun connecteur attribué : l'agent peut utiliser tous les connecteurs configurés dans OpenHands."
 
-#: src/Connectors/Admin.php:554
+#: src/Connectors/Admin.php:584
 msgid "The assigned connectors allow no tool or are switched off: the agent is told to use none."
 msgstr "Les connecteurs attribués n'autorisent aucun outil ou sont désactivés : l'agent doit n'en utiliser aucun."
 
 #. translators: %s: connectors and their tools
-#: src/Connectors/Admin.php:561
+#: src/Connectors/Admin.php:591
 #, php-format
 msgid "The agent is told to use only: %s. OpenHands keeps the servers and tokens itself; the plugin cannot enforce this there and the limits of the connectors do not apply to it."
 msgstr "L'agent doit utiliser uniquement : %s. OpenHands gère lui-même les serveurs et les jetons ; le plugin ne peut pas l'imposer là-bas et les limites des connecteurs ne s'y appliquent pas."
 
-#: src/Connectors/Admin.php:566
+#: src/Connectors/Admin.php:596
 msgid "The permission changed after the last \"Initialize\". The agent only learns it with the next initialization."
 msgstr "L'autorisation a changé après le dernier « Initialize ». L'agent ne l'apprend qu'à la prochaine initialisation."
 
 #. translators: %s: name of the server
-#: src/Connectors/Admin.php:584
+#: src/Connectors/Admin.php:614
 #, php-format
 msgid "Take over \"%s\" as a connector (no token)"
 msgstr "Reprendre « %s » comme connecteur (sans jeton)"
@@ -3494,7 +3718,7 @@ msgstr "Pays"
 msgid "Filter events"
 msgstr "Filtrer les événements"
 
-#: src/Display/EventList.php:377 src/Focus/Page.php:189 src/Focus/Page.php:197
+#: src/Display/EventList.php:377 src/Focus/Page.php:189 src/Focus/Page.php:197 src/Publish/ImageRepair.php:392
 msgid "All"
 msgstr "Tous"
 
@@ -3850,11 +4074,11 @@ msgstr "Tous les dossiers thématiques"
 msgid "Image (address)"
 msgstr "Image (adresse)"
 
-#: src/Focus/Focus.php:106
+#: src/Focus/Focus.php:106 src/Focus/Reassign.php:502 src/Focus/Reassign.php:509
 msgid "From"
 msgstr "Du"
 
-#: src/Focus/Focus.php:107
+#: src/Focus/Focus.php:107 src/Focus/Reassign.php:502 src/Focus/Reassign.php:510
 msgid "To"
 msgstr "Au"
 
@@ -3886,6 +4110,18 @@ msgstr "Affecter les articles existants aux dossiers thématiques"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Applique les règles de mots-clés de tous les dossiers thématiques aux articles existants. Rien n’est retiré. L’aperçu compte les affectations qui seraient ajoutées."
 
+#: src/Focus/Menu.php:184 src/Focus/Menu.php:192 assets/focus-block.js:49
+msgid "Running focus topics"
+msgstr "Dossiers thématiques en cours"
+
+#: src/Focus/Menu.php:197
+msgid "The entry gets the running focus topics as sub-entries, the one with the most posts first. Without a running topic it is hidden. You can also add a custom link with the address below."
+msgstr "L’entrée reçoit les dossiers thématiques en cours comme sous-entrées, celui qui a le plus d’articles en premier. Sans dossier en cours, elle est masquée. Vous pouvez aussi ajouter un lien personnalisé avec l’adresse ci-dessous."
+
+#: src/Focus/Menu.php:198
+msgid "Add to menu"
+msgstr "Ajouter au menu"
+
 #. translators: %d: number of events
 #: src/Focus/Page.php:147
 #, php-format
@@ -3908,13 +4144,89 @@ msgstr[1] "%d articles"
 msgid "claims backed: %s"
 msgstr "affirmations étayées : %s"
 
-#: src/Focus/Page.php:197
+#: src/Focus/Page.php:197 src/Publish/ImageRepair.php:390
 msgid "Period"
 msgstr "Période"
 
 #: src/Focus/Page.php:276
 msgid "Open the focus topic page"
 msgstr "Ouvrir la page du dossier thématique"
+
+#: src/Focus/Reassign.php:377
+msgid "The focus topic no longer exists."
+msgstr "Le dossier thématique n’existe plus."
+
+#: src/Focus/Reassign.php:498
+msgid "Check existing posts with AI"
+msgstr "Vérifier les articles existants avec l’IA"
+
+#: src/Focus/Reassign.php:499
+msgid "Asks the AI for each existing post of the period whether it belongs to the focus topic. This costs money, so it only runs after you confirm the preview. Hits wait for your confirmation under \"Suggestions of the AI\" (or are assigned at once if the focus topic is set to assign automatically). Nothing is removed. Posts already assigned, queued, rejected or checked are skipped."
+msgstr "Demande à l’IA, pour chaque article existant de la période, s’il appartient au dossier thématique. Cela coûte de l’argent ; la vérification ne démarre donc qu’après confirmation de l’aperçu. Les résultats attendent votre confirmation sous « Suggestions de l’IA » (ou sont attribués immédiatement si le dossier thématique est réglé sur l’attribution automatique). Rien n’est supprimé. Les articles déjà attribués, en file d’attente, rejetés ou vérifiés sont ignorés."
+
+#: src/Focus/Reassign.php:502 src/Focus/Reassign.php:511
+msgid "Upper limit"
+msgstr "Limite supérieure"
+
+#: src/Focus/Reassign.php:512
+msgid "Check existing posts with AI (preview)"
+msgstr "Vérifier les articles existants avec l’IA (aperçu)"
+
+#: src/Focus/Reassign.php:526
+msgid "running in the background"
+msgstr "en cours en arrière-plan"
+
+#: src/Focus/Reassign.php:527
+msgid "paused"
+msgstr "en pause"
+
+#: src/Focus/Reassign.php:528
+msgid "cancelled"
+msgstr "annulé"
+
+#: src/Focus/Reassign.php:529
+msgid "finished"
+msgstr "terminé"
+
+#. translators: 1: focus topic slug, 2: status, 3: posts checked, 4: all
+#. posts, 5: hits
+#: src/Focus/Reassign.php:533
+#, php-format
+msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
+msgstr "%1$s : %2$s. %3$d articles sur %4$d vérifiés, %5$d résultats."
+
+#: src/Focus/Reassign.php:543
+msgid "Resume"
+msgstr "Reprendre"
+
+#: src/Focus/Reassign.php:546
+msgid "Dismiss"
+msgstr "Ignorer"
+
+#: src/Focus/Reassign.php:561
+msgid "Nothing to check: no post of the period is left that was not assigned, queued, rejected or checked."
+msgstr "Rien à vérifier : il ne reste aucun article de la période qui n’ait pas été attribué, mis en file d’attente, rejeté ou vérifié."
+
+#. translators: %s: USD
+#: src/Focus/Reassign.php:565 src/Publish/ImageRepair.php:417
+#, php-format
+msgid "about %s USD"
+msgstr "environ %s USD"
+
+#: src/Focus/Reassign.php:566
+msgid "price of the model unknown"
+msgstr "prix du modèle inconnu"
+
+#. translators: 1: focus topic slug, 2: posts to check, 3: all candidates, 4:
+#. input tokens, 5: output tokens, 6: cost, 7: model
+#: src/Focus/Reassign.php:568
+#, php-format
+msgid "Preview for %1$s: %2$d of %3$d candidate posts would be checked (about %4$d input and %5$d output tokens, %6$s, model %7$s)."
+msgstr "Aperçu pour %1$s : %2$d articles candidats sur %3$d seraient vérifiés (environ %4$d jetons d’entrée et %5$d de sortie, %6$s, modèle %7$s)."
+
+#: src/Focus/Reassign.php:572
+msgid "Start the check"
+msgstr "Lancer la vérification"
 
 #: src/Help/Content.php:47
 msgid "At the moment a model on our own server does this work, so the texts do not leave our infrastructure."
@@ -4077,6 +4389,58 @@ msgstr "Fusionner les mots-clés en double"
 #: src/Keywords/Tags.php:226
 msgid "Merges keywords that differ only in spelling or are listed as aliases (for example \"GTA VI\" and \"GTA 6\") and moves their posts to the keyword used most."
 msgstr "Fusionne les mots-clés qui ne diffèrent que par l’orthographe ou qui sont listés comme alias (par exemple « GTA VI » et « GTA 6 ») et déplace leurs articles vers le mot-clé le plus utilisé."
+
+#: src/Maintenance/Reset.php:40
+msgid "Images of the posts"
+msgstr "Images des articles"
+
+#: src/Maintenance/Reset.php:40
+msgid "Images the plugin made or loaded for its posts. The default images stay. Without a media trash they are deleted for good."
+msgstr "Images que le plugin a créées ou chargées pour ses articles. Les images par défaut sont conservées. Sans corbeille des médias, elles sont supprimées définitivement."
+
+#: src/Maintenance/Reset.php:41
+msgid "Posts of the plugin. Their assignment to focus topics is released; categories, tags and focus topics themselves stay."
+msgstr "Articles du plugin. Leur attribution aux dossiers thématiques est levée ; les catégories, les étiquettes et les dossiers thématiques eux-mêmes sont conservés."
+
+#: src/Maintenance/Reset.php:42
+msgid "Events, checks, claims and evidence"
+msgstr "Événements, vérifications, affirmations et preuves"
+
+#: src/Maintenance/Reset.php:42
+msgid "The plugin tables of the events and their checks."
+msgstr "Les tables du plugin pour les événements et leurs vérifications."
+
+#: src/Maintenance/Reset.php:43
+msgid "Collected articles"
+msgstr "Articles collectés"
+
+#: src/Maintenance/Reset.php:43
+msgid "Reports from the feeds and the stored grouping decisions. Without them nothing is posted again from the old reports."
+msgstr "Articles issus des flux et décisions de regroupement enregistrées. Sans elles, rien n’est republié à partir des anciens articles."
+
+#: src/Maintenance/Reset.php:44
+msgid "Waiting lists and last-run reports"
+msgstr "Files d’attente et rapports des dernières exécutions"
+
+#: src/Maintenance/Reset.php:44
+msgid "Approval queue and the summaries of the last runs."
+msgstr "File d’approbation et résumés des dernières exécutions."
+
+#: src/Maintenance/Reset.php:45
+msgid "Cost and usage counters"
+msgstr "Compteurs de coûts et d’utilisation"
+
+#: src/Maintenance/Reset.php:45
+msgid "Calls, tokens and daily counters of the AI connections and connectors."
+msgstr "Appels, jetons et compteurs journaliers des connexions IA et des connecteurs."
+
+#: src/Maintenance/Reset.php:46
+msgid "Source evaluation statistics"
+msgstr "Statistiques d’évaluation des sources"
+
+#: src/Maintenance/Reset.php:46
+msgid "Daily figures per source. Off by default."
+msgstr "Chiffres quotidiens par source. Désactivé par défaut."
 
 #: src/Mcp/Client.php:98
 msgid "The connector did not accept the connection."
@@ -4298,11 +4662,11 @@ msgstr "Clé de récupération rejetée."
 msgid "The executor answered with HTTP %d."
 msgstr "L’exécuteur a répondu avec HTTP %d."
 
-#: src/Mirror/Sync.php:112
+#: src/Mirror/Sync.php:114
 msgid "The display instance did not return a post id."
 msgstr "L’instance d’affichage n’a renvoyé aucun identifiant d’article."
 
-#: src/Mirror/Sync.php:288
+#: src/Mirror/Sync.php:290
 msgid "The display instance did not return a term id."
 msgstr "L’instance d’affichage n’a renvoyé aucun identifiant de terme."
 
@@ -4456,75 +4820,141 @@ msgstr "Pays"
 msgid "News"
 msgstr "Actualités"
 
-#: src/Publish/Image/Fal.php:70
+#: src/Publish/Image/Fal.php:71
 msgid "Image size"
 msgstr "Taille de l’image"
 
-#: src/Publish/Images.php:48
+#: src/Publish/ImageRepair.php:57
+msgid "Fill in missing featured images"
+msgstr "Compléter les images à la une manquantes"
+
+#: src/Publish/ImageRepair.php:58
+msgid "Finds published posts without a featured image. Apply sets the free default or source image first; AI images only within the daily limit of the image connection, in small packages (click again to go on). Images you set yourself and posts you edited are skipped."
+msgstr "Trouve les articles publiés sans image à la une. « Appliquer » définit d’abord l’image par défaut gratuite ou l’image de la source ; les images IA seulement dans la limite quotidienne de la connexion d’images, par petits lots (cliquez à nouveau pour continuer). Les images que vous avez définies vous-même et les articles que vous avez modifiés sont ignorés."
+
+#: src/Publish/ImageRepair.php:157
+msgid "default image (no AI image because of the topic filter)"
+msgstr "image par défaut (pas d’image IA à cause du filtre de sujets)"
+
+#: src/Publish/ImageRepair.php:160
+msgid "source image"
+msgstr "image de la source"
+
+#: src/Publish/ImageRepair.php:161 src/Publish/Images.php:250
+msgid "AI image"
+msgstr "Image IA"
+
+#: src/Publish/ImageRepair.php:162
+msgid "default image"
+msgstr "image par défaut"
+
+#: src/Publish/ImageRepair.php:163
+msgid "no image possible"
+msgstr "aucune image possible"
+
+#: src/Publish/ImageRepair.php:395
+msgid "Replace default images by AI images"
+msgstr "Remplacer les images par défaut par des images IA"
+
+#: src/Publish/ImageRepair.php:409
+msgid "Featured images are switched off (Images tab). Nothing to do."
+msgstr "Les images à la une sont désactivées (onglet Images). Rien à faire."
+
+#. translators: 1: posts that got the default or source image, 2: posts that
+#. got a better image, 3: posts still waiting
+#: src/Publish/ImageRepair.php:413
+#, php-format
+msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
+msgstr "Image par défaut définie sur %1$d articles, meilleure image (source ou IA) sur %2$d. %3$d articles attendent encore : cliquez à nouveau sur « Appliquer » pour continuer (images IA seulement dans la limite quotidienne)."
+
+#. translators: %s: USD
+#: src/Publish/ImageRepair.php:417
+msgid "price unknown"
+msgstr "prix inconnu"
+
+#: src/Publish/ImageRepair.php:418
+msgid "no limit"
+msgstr "aucune limite"
+
+#. translators: 1: posts, 2: source images, 3: default images, 4: AI images,
+#. 5: AI images over today's limit, 6: posts the topic filter excludes from AI
+#. images, 7: cost, 8: AI images still free today
+#: src/Publish/ImageRepair.php:420
+#, php-format
+msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
+msgstr "%1$d articles sans image à la une : %2$d reçoivent une image de la source, %3$d l’image par défaut, %4$d une image IA (%5$d de plus attendraient la limite de demain, %6$d n’ont pas d’image IA à cause du filtre de sujets). Coût des images IA : %7$s. Images IA encore possibles aujourd’hui : %8$s."
+
+#: src/Publish/ImageRepair.php:423
+msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
+msgstr "Aucune connexion d’images ne peut fonctionner maintenant (clé, limite ou limite quotidienne) : seules les images par défaut et de source sont possibles."
+
+#. translators: %d: number of posts shown
+#: src/Publish/ImageRepair.php:433
+#, php-format
+msgid "The first %d posts are listed."
+msgstr "Les %d premiers articles sont listés."
+
+#: src/Publish/Images.php:49
 msgid "AI image first, otherwise the image of a source"
 msgstr "Image par IA d’abord, sinon l’image d’une source"
 
-#: src/Publish/Images.php:49
+#: src/Publish/Images.php:50
 msgid "image of a source, otherwise an AI image"
 msgstr "image d’une source, sinon image par IA"
 
-#: src/Publish/Images.php:50
+#: src/Publish/Images.php:51
 msgid "image of a source only"
 msgstr "image d’une source uniquement"
 
-#: src/Publish/Images.php:51
+#: src/Publish/Images.php:52
 msgid "no featured images"
 msgstr "aucune image à la une"
 
-#: src/Publish/Images.php:62
+#: src/Publish/Images.php:63
 msgid "Light mosaic"
 msgstr "Mosaïque claire"
 
-#: src/Publish/Images.php:63
+#: src/Publish/Images.php:64
 msgid "Network (dark)"
 msgstr "Réseau (sombre)"
 
-#: src/Publish/Images.php:64
+#: src/Publish/Images.php:65
 msgid "Convergence (dark)"
 msgstr "Convergence (sombre)"
 
-#: src/Publish/Images.php:117
+#: src/Publish/Images.php:118
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check : image par défaut"
 
-#: src/Publish/Images.php:120
+#: src/Publish/Images.php:121
 msgid "Neutral decorative image"
 msgstr "Image décorative neutre"
 
-#: src/Publish/Images.php:221
+#: src/Publish/Images.php:222
 msgid "AI-generated image:"
 msgstr "Image générée par IA :"
 
-#: src/Publish/Images.php:232
+#: src/Publish/Images.php:233
 msgid "AI-generated image, not a real photo."
 msgstr "Image générée par IA, pas une vraie photo."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:236
+#: src/Publish/Images.php:237
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Image : %s (image de la source, droits d’auteur chez le propriétaire)"
 
-#: src/Publish/Images.php:249
-msgid "AI image"
-msgstr "Image IA"
-
 #. translators: %s: outlet
-#: src/Publish/Images.php:253
+#: src/Publish/Images.php:254
 #, php-format
 msgid "Image: %s"
 msgstr "Image : %s"
 
-#: src/Publish/Images.php:453
+#: src/Publish/Images.php:504
 msgid "The AI mark could not be added to the image."
 msgstr "La mention IA n’a pas pu être ajoutée à l’image."
 
-#: src/Publish/Images.php:463
+#: src/Publish/Images.php:514
 msgid "The image service returned no usable image."
 msgstr "Le service d’images n’a renvoyé aucune image utilisable."
 
@@ -4748,8 +5178,12 @@ msgstr "Réparer les articles existants"
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Rien ici ne s’exécute tout seul. Prévisualisez d’abord, puis appliquez. Les articles que vous avez modifiés vous-même sont ignorés."
 
+#: src/Publish/Repair.php:254 src/Publish/Repair.php:265
+msgid "Apply"
+msgstr "Appliquer"
+
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:248
+#: src/Publish/Repair.php:260
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -4757,16 +5191,12 @@ msgstr[0] "%d article corrigé."
 msgstr[1] "%d articles corrigés."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:251
+#: src/Publish/Repair.php:263
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
 msgstr[0] "%d article serait modifié."
 msgstr[1] "%d articles seraient modifiés."
-
-#: src/Publish/Repair.php:253
-msgid "Apply"
-msgstr "Appliquer"
 
 #: src/Publish/Rights.php:42
 msgid "See events"
@@ -4806,6 +5236,42 @@ msgstr "Exécution terminée."
 msgid "Another run is still active."
 msgstr "Une autre exécution est encore en cours."
 
+#: src/Sources/Catalog.php:49
+msgid "Authorities, core: alerts, police, weather, CERT"
+msgstr "Autorités, essentiel : alertes, police, météo, CERT"
+
+#: src/Sources/Catalog.php:50
+msgid "Civil protection and weather warnings, police, national CERTs and product warnings. Start here."
+msgstr "Alertes de protection civile et météo, police, CERT nationaux et avertissements sur les produits. Commencez ici."
+
+#: src/Sources/Catalog.php:53
+msgid "Authorities, further: ministries, parliaments, regulators, statistics"
+msgstr "Autorités, autres : ministères, parlements, régulateurs, statistiques"
+
+#: src/Sources/Catalog.php:54
+msgid "Other official sources. Many posts: official sources are checked on their own."
+msgstr "Autres sources officielles. Beaucoup d’articles : les sources officielles sont vérifiées séparément."
+
+#: src/Sources/Catalog.php:57
+msgid "News agencies"
+msgstr "Agences de presse"
+
+#: src/Sources/Catalog.php:58
+msgid "Agency feeds from Europe and neighbouring countries."
+msgstr "Flux d’agences d’Europe et des pays voisins."
+
+#: src/Sources/Catalog.php:61
+msgid "Broadcasters and EU media (where an agency has no feed)"
+msgstr "Radiodiffuseurs et médias de l’UE (quand une agence n’a pas de flux)"
+
+#: src/Sources/Catalog.php:62
+msgid "Public broadcasters and EU media as a replacement for missing agency feeds."
+msgstr "Radiodiffuseurs publics et médias de l’UE en remplacement des flux d’agences manquants."
+
+#: src/Sources/Catalog.php:144
+msgid "ANSA and ČTK allow their feeds for non-commercial use only; ANSA does not allow headlines on websites or blogs, and ČTK needs written consent for republishing. Factchecker publishes posts with headlines and quotes. Whether your site may use these feeds is your responsibility as operator; deactivate them if not. For the other feeds the terms of use were not checked; the terms of each publisher apply."
+msgstr "L’ANSA et la ČTK n’autorisent leurs flux que pour un usage non commercial ; l’ANSA n’autorise pas les titres sur les sites web ou les blogs, et la ČTK exige un accord écrit pour la republication. Factchecker publie des articles avec titres et citations. Il vous appartient, en tant qu’exploitant, de savoir si votre site peut utiliser ces flux ; désactivez-les sinon. Pour les autres flux, les conditions d’utilisation n’ont pas été vérifiées ; les conditions de chaque éditeur s’appliquent."
+
 #: src/Sources/Folders.php:34
 msgid "Edit folder"
 msgstr "Modifier le dossier"
@@ -4838,79 +5304,87 @@ msgstr "Rechercher des sources"
 msgid "No sources found."
 msgstr "Aucune source trouvée."
 
-#: src/Sources/SourcePostType.php:115
+#: src/Sources/SourcePostType.php:128
+msgid "news source (grouped and checked)"
+msgstr "source d’actualités (regroupée et vérifiée)"
+
+#: src/Sources/SourcePostType.php:129
+msgid "alert feed (warnings and alarms, collected but not checked as news)"
+msgstr "flux d’alerte (avertissements et alarmes, collectés mais non vérifiés comme actualités)"
+
+#: src/Sources/SourcePostType.php:140
 msgid "normal"
 msgstr "normale"
 
-#: src/Sources/SourcePostType.php:116
+#: src/Sources/SourcePostType.php:141
 msgid "secured (official or primary source)"
 msgstr "sécurisée (source officielle ou primaire)"
 
-#: src/Sources/SourcePostType.php:128
+#: src/Sources/SourcePostType.php:153
 msgid "commercial"
 msgstr "commercial"
 
-#: src/Sources/SourcePostType.php:129
+#: src/Sources/SourcePostType.php:154
 msgid "public service (licence fee)"
 msgstr "service public (redevance)"
 
-#: src/Sources/SourcePostType.php:130
+#: src/Sources/SourcePostType.php:155
 msgid "state-run"
 msgstr "public d’État"
 
-#: src/Sources/SourcePostType.php:131
+#: src/Sources/SourcePostType.php:156
 msgid "non-profit/foundation"
 msgstr "à but non lucratif/fondation"
 
-#: src/Sources/SourcePostType.php:132
+#: src/Sources/SourcePostType.php:157
 msgid "members/subscriptions/donations"
 msgstr "membres/abonnements/dons"
 
-#: src/Sources/SourcePostType.php:133
+#: src/Sources/SourcePostType.php:158
 msgid "party or association"
 msgstr "parti ou association"
 
-#: src/Sources/SourcePostType.php:145
+#: src/Sources/SourcePostType.php:170
 msgid "news agency"
 msgstr "agence de presse"
 
-#: src/Sources/SourcePostType.php:146
+#: src/Sources/SourcePostType.php:171
 msgid "broadcaster"
 msgstr "radiodiffuseur"
 
-#: src/Sources/SourcePostType.php:147
+#: src/Sources/SourcePostType.php:172
 msgid "daily/weekly newspaper"
 msgstr "quotidien/hebdomadaire"
 
-#: src/Sources/SourcePostType.php:148
+#: src/Sources/SourcePostType.php:173
 msgid "tabloid"
 msgstr "presse à sensation"
 
-#: src/Sources/SourcePostType.php:149
+#: src/Sources/SourcePostType.php:174
 msgid "regional outlet"
 msgstr "média régional"
 
-#: src/Sources/SourcePostType.php:150
+#: src/Sources/SourcePostType.php:175
 msgid "online-only outlet"
 msgstr "média en ligne uniquement"
 
-#: src/Sources/SourcePostType.php:151
+#: src/Sources/SourcePostType.php:176
 msgid "trade publication"
 msgstr "presse spécialisée"
 
-#: src/Sources/SourcePostType.php:152
+#: src/Sources/SourcePostType.php:177
 msgid "authority/institution"
 msgstr "autorité/institution"
 
-#: src/Sources/SourcePostType.php:153
+#: src/Sources/SourcePostType.php:178
 msgid "blog/newsletter"
 msgstr "blog/lettre d’information"
 
-#: src/Sources/SourcePostType.php:165
+#: src/Sources/SourcePostType.php:190
 msgid "member of a press council"
 msgstr "membre d’un conseil de presse"
 
-#: src/Sources/SourcePostType.php:166
+#: src/Sources/SourcePostType.php:191
 msgid "no press council"
 msgstr "pas de conseil de presse"
 
@@ -4993,10 +5467,6 @@ msgstr "En-tête et chronologie des événements d’un dossier thématique."
 #: assets/focus-block.js:24
 msgid "Slug of the focus topic"
 msgstr "Slug du dossier thématique"
-
-#: assets/focus-block.js:49
-msgid "Running focus topics"
-msgstr "Dossiers thématiques en cours"
 
 #: assets/keywords-block.js:4 assets/keywords-block.js:35
 msgid "Top keywords"
