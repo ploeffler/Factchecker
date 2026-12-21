@@ -26,6 +26,7 @@ final class Fal implements Driver {
 	public const API           = 'https://api.fal.ai/v1/';
 	public const DEFAULT_MODEL = 'fal-ai/flux/schnell';
 	public const DEFAULT_SIZE  = 'landscape_16_9';
+	private const MAX_WAIT     = 60; // Seconds to wait for the image; a slower service must not hold the publishing run.
 
 	/** Megapixels of the size presets. */
 	private const SIZES = array(
@@ -212,7 +213,7 @@ final class Fal implements Driver {
 		);
 		$status_url = self::own_url( (string) ( $job['status_url'] ?? '' ) );
 		$result_url = self::own_url( (string) ( $job['response_url'] ?? '' ) );
-		$deadline   = time() + 100;
+		$deadline   = time() + self::MAX_WAIT;
 		$state      = (string) ( $job['status'] ?? '' );
 		while ( 'COMPLETED' !== $state ) {
 			if ( time() > $deadline ) {

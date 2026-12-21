@@ -144,4 +144,27 @@ final class ImagesTest extends TestCase {
 		$this->assertSame( 'x', Images::hide_stored_caption( 'x', 7 ), 'media library keeps it' );
 		unset( $GLOBALS['fc_test_meta'], $GLOBALS['fc_test_admin'] );
 	}
+
+	public function test_harmless_words_do_not_block_ai_images(): void {
+		foreach ( array( 'Heart attack risk falls with new drug', 'Cyber attack on prices debated', 'Dead end for talks on rail fares', 'Clinical trial of new vaccine starts', 'Prozess der Digitalisierung kommt voran', 'Some kind of progress in talks' ) as $title ) {
+			$this->assertTrue( Images::topic_suitable( $title, 'Railway tracks in an autumn landscape', true ), $title );
+		}
+	}
+
+	public function test_violent_topics_still_block_ai_images(): void {
+		foreach ( array( 'Knife attack at station', 'Terror attack in capital', 'Armed attacks on civilians continue', 'Murder trial begins', 'Strafprozess gegen Ex-Minister', 'Prozess gegen Ex-Minister beginnt', 'Opfer nach Anschlag' ) as $title ) {
+			$this->assertFalse( Images::topic_suitable( $title, 'Railway tracks', true ), $title );
+		}
+	}
+
+	public function test_default_image_is_set_before_the_slow_steps_and_the_try_is_noted_after_them(): void {
+		$m    = new ReflectionMethod( Images::class, 'ensure' );
+		$code = implode( '', array_slice( file( $m->getFileName() ), $m->getStartLine() - 1, $m->getEndLine() - $m->getStartLine() + 1 ) );
+		$default = strpos( $code, 'set_post_thumbnail( $post_id, $default )' );
+		$this->assertNotFalse( $default );
+		$this->assertLessThan( strpos( $code, 'self::generate(' ), $default, 'default image first, then the AI call' );
+		$this->assertLessThan( strpos( $code, 'self::download(' ), $default, 'default image first, then the source download' );
+		$this->assertGreaterThan( strpos( $code, 'self::generate(' ), strpos( $code, "'_fc_image_tried', time()" ), 'the try is noted after the AI call' );
+		$this->assertGreaterThan( strpos( $code, 'self::download(' ), strpos( $code, "'_fc_image_tried', time()" ), 'the try is noted after the download' );
+	}
 }
