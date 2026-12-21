@@ -40,6 +40,10 @@ final class Repair {
 				'label' => __( 'Merge duplicate sections', 'cross-source-fact-check' ),
 				'text'  => __( 'Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays.', 'cross-source-fact-check' ),
 			),
+			'duplicates' => array(
+				'label' => __( 'Remove duplicate event posts', 'cross-source-fact-check' ),
+				'text'  => __( 'If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept.', 'cross-source-fact-check' ),
+			),
 		);
 		/**
 		 * Filters the repair tasks. A task needs the filters factchecker_repair_run_{key}.
@@ -102,6 +106,69 @@ final class Repair {
 	}
 
 	/**
+	 * Moves surplus posts of the same event to the trash; the oldest stays.
+	 *
+	 * @param bool $apply False only counts.
+	 * @return int Posts trashed (or that would be).
+	 */
+	public static function duplicates( bool $apply ): int {
+		$ids  = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+				'meta_key'       => '_fc_event_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- admin tool, run on request.
+				'posts_per_page' => -1,
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		$rows = array();
+		foreach ( $ids as $id ) {
+			$id     = (int) $id;
+			$post   = get_post( $id );
+			$rows[] = array(
+				'id'        => $id,
+				'event'     => (int) get_post_meta( $id, '_fc_event_id', true ),
+				'follow_up' => (bool) ( get_post_meta( $id, '_fc_previous_post', true ) || get_post_meta( $id, '_fc_next_post', true ) ),
+				'locked'    => ! $post || self::locked( $post ),
+			);
+		}
+		$surplus = self::surplus( $rows );
+		if ( $apply ) {
+			foreach ( $surplus as $id ) {
+				wp_trash_post( $id );
+			}
+		}
+		return count( $surplus );
+	}
+
+	/**
+	 * Picks the posts to trash: per event the oldest stays; follow-ups, posts edited by hand and posts without event stay too.
+	 *
+	 * @param array<int,array{id:int,event:int,follow_up:bool,locked:bool}> $rows Posts, oldest first.
+	 * @return int[] Post ids to trash.
+	 */
+	public static function surplus( array $rows ): array {
+		$seen = array();
+		$out  = array();
+		foreach ( $rows as $row ) {
+			if ( $row['follow_up'] || ! $row['event'] ) {
+				continue; // Follow-ups share the event on purpose.
+			}
+			if ( ! isset( $seen[ $row['event'] ] ) ) {
+				$seen[ $row['event'] ] = $row['id'];
+				continue;
+			}
+			if ( ! $row['locked'] ) {
+				$out[] = $row['id'];
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Runs a task.
 	 *
 	 * @param string $task  Key.
@@ -114,6 +181,9 @@ final class Repair {
 		}
 		if ( 'categories' === $task ) {
 			return CategoryMerge::run( $apply );
+		}
+		if ( 'duplicates' === $task ) {
+			return self::duplicates( $apply );
 		}
 		return (int) apply_filters( 'factchecker_repair_run_' . $task, 0, $apply );
 	}
