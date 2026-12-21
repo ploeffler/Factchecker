@@ -88,6 +88,19 @@ if ( ! function_exists( 'get_locale' ) ) {
 		return $GLOBALS['factchecker_test_locale'];
 	}
 }
+if ( ! function_exists( 'get_transient' ) ) {
+	function get_transient( $key ) {
+		return $GLOBALS['factchecker_test_transients'][ $key ] ?? false;
+	}
+	function set_transient( $key, $value, $ttl = 0 ) {
+		$GLOBALS['factchecker_test_transients'][ $key ] = $value;
+		return true;
+	}
+	function delete_transient( $key ) {
+		unset( $GLOBALS['factchecker_test_transients'][ $key ] );
+		return true;
+	}
+}
 /**
  * Clears options, filters and locale between tests.
  */
@@ -95,4 +108,5 @@ function factchecker_test_reset(): void {
 	$GLOBALS['factchecker_test_options'] = array();
 	$GLOBALS['factchecker_test_filters'] = array();
 	$GLOBALS['factchecker_test_locale']  = 'de_DE';
+	$GLOBALS['factchecker_test_transients'] = array();
 }
