@@ -37,6 +37,13 @@ final class Reassign {
 	public const POOL          = 3000;
 	public const OUTPUT_TOKENS = 30;
 
+	/**
+	 * Empty forms of the controls on the settings page: id => action URL, printed by forms().
+	 *
+	 * @var array<string,string>
+	 */
+	private static array $forms = array();
+
 	public const SYSTEM = 'You are a news editor. Decide whether a news report belongs to one large subject (a focus topic such as a conflict or an election). '
 		. 'Answer yes only if the event is clearly part of that subject, not if it merely mentions it. When in doubt, no. '
 		. 'Answer as a JSON object with the field "belongs": true for yes, false for no.';
@@ -475,18 +482,44 @@ final class Reassign {
 	 * @param array<string,string> $fields Hidden fields.
 	 */
 	private static function button( string $task, string $label, string $css, array $fields = array() ): string {
-		$out = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false ) . '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="' . esc_attr( $task ) . '">';
+		$controls = wp_nonce_field( self::ACTION, '_wpnonce', true, false ) . '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="' . esc_attr( $task ) . '">';
 		foreach ( $fields as $name => $value ) {
-			$out .= '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+			$controls .= '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
 		}
-		return $out . '<button type="submit" class="button ' . esc_attr( $css ) . '">' . esc_html( $label ) . '</button></form>';
+		$id = 'fc-reassign-b' . count( self::$forms );
+		return self::attached( $id, $controls ) . '<button type="submit" form="' . esc_attr( $id ) . '" class="button ' . esc_attr( $css ) . '">' . esc_html( $label ) . '</button>';
+	}
+
+	/**
+	 * Points the controls to their own form, printed by forms() after the settings form. A form written inside
+	 * the settings form is dropped by the browser, and its end tag closes the settings form early: the save then
+	 * posts the wrong action and the browser lands on options.php.
+	 *
+	 * @param string $id     Form id, unique on the page.
+	 * @param string $markup Controls; each input, select, textarea and button gets the form attribute.
+	 */
+	private static function attached( string $id, string $markup ): string {
+		self::$forms[ $id ] = admin_url( 'admin-post.php' );
+		return (string) preg_replace( '/<(input|select|textarea|button)\b/i', '<$1 form="' . esc_attr( $id ) . '"', $markup );
+	}
+
+	/**
+	 * The empty forms of the controls. SettingsPage prints them after the settings form, after render().
+	 */
+	public static function forms(): string {
+		$out = '';
+		foreach ( self::$forms as $id => $action ) {
+			$out .= '<form method="post" id="' . esc_attr( $id ) . '" action="' . esc_url( $action ) . '"></form>';
+		}
+		return $out;
 	}
 
 	/**
 	 * Markup of the section: run in progress, preview and one form per focus topic.
 	 */
 	public static function render(): string {
-		$terms = get_terms(
+		self::$forms = array();
+		$terms       = get_terms(
 			array(
 				'taxonomy'   => Focus::TAXONOMY,
 				'hide_empty' => false,
@@ -501,15 +534,16 @@ final class Reassign {
 		$out .= self::preview_box();
 		$out .= '<table class="widefat striped" style="max-width:60em"><thead><tr><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'From', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'To', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Upper limit', 'cross-source-fact-check' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $terms as $term ) {
-			$from = substr( (string) get_term_meta( $term->term_id, 'fc_from', true ), 0, 10 );
-			$to   = substr( (string) get_term_meta( $term->term_id, 'fc_to', true ), 0, 10 );
-			$id   = 'fc-ai-' . (int) $term->term_id;
-			$out .= '<tr><td>' . esc_html( $term->name ) . '</td><td colspan="4"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false )
+			$from     = substr( (string) get_term_meta( $term->term_id, 'fc_from', true ), 0, 10 );
+			$to       = substr( (string) get_term_meta( $term->term_id, 'fc_to', true ), 0, 10 );
+			$id       = 'fc-ai-' . (int) $term->term_id;
+			$controls = wp_nonce_field( self::ACTION, '_wpnonce', true, false )
 				. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="preview"><input type="hidden" name="slug" value="' . esc_attr( $term->slug ) . '">'
 				. '<label for="' . esc_attr( $id ) . '-from" class="screen-reader-text">' . esc_html__( 'From', 'cross-source-fact-check' ) . '</label><input type="date" id="' . esc_attr( $id ) . '-from" name="from" value="' . esc_attr( $from ) . '"> '
 				. '<label for="' . esc_attr( $id ) . '-to" class="screen-reader-text">' . esc_html__( 'To', 'cross-source-fact-check' ) . '</label><input type="date" id="' . esc_attr( $id ) . '-to" name="to" value="' . esc_attr( $to ) . '"> '
 				. '<label for="' . esc_attr( $id ) . '-limit" class="screen-reader-text">' . esc_html__( 'Upper limit', 'cross-source-fact-check' ) . '</label><input type="number" id="' . esc_attr( $id ) . '-limit" name="limit" min="1" max="' . (int) self::MAX_LIMIT . '" value="' . (int) self::DEFAULT_LIMIT . '" style="width:6em"> '
-				. '<button type="submit" class="button">' . esc_html__( 'Check existing posts with AI (preview)', 'cross-source-fact-check' ) . '</button></form></td></tr>';
+				. '<button type="submit" class="button">' . esc_html__( 'Check existing posts with AI (preview)', 'cross-source-fact-check' ) . '</button>';
+			$out     .= '<tr><td>' . esc_html( $term->name ) . '</td><td colspan="4">' . self::attached( 'fc-reassign-t' . (int) $term->term_id, $controls ) . '</td></tr>';
 		}
 		return $out . '</tbody></table></div>';
 	}

@@ -2,6 +2,7 @@
 namespace Factchecker\Tests;
 
 use Factchecker\Admin\SettingsPage;
+use Factchecker\Focus\Reassign;
 use Factchecker\Publish\ImageRepair;
 use Factchecker\Publish\Repair;
 use PHPUnit\Framework\TestCase;
@@ -38,6 +39,40 @@ final class SettingsTabsTest extends TestCase {
 		if ( ! function_exists( 'esc_textarea' ) ) {
 			eval( 'function esc_textarea( $u ) { return htmlspecialchars( (string) $u ); }' );
 		}
+		if ( ! function_exists( 'wp_nonce_field' ) ) {
+			eval( 'function wp_nonce_field( $action = -1, $name = "_wpnonce", $referer = true, $display = true ) { return \'<input type="hidden" name="\' . $name . \'" value="nonce"><input type="hidden" name="_wp_http_referer" value="/wp-admin/admin.php">\'; }' );
+		}
+		if ( ! function_exists( 'get_terms' ) ) {
+			eval( 'function get_terms( $args = array() ) { return $GLOBALS["fc_test_terms"] ?? array(); }' );
+		}
+		if ( ! function_exists( 'get_term_meta' ) ) {
+			eval( 'function get_term_meta( $id, $key = "", $single = false ) { return ""; }' );
+		}
+	}
+
+	/**
+	 * Regression 1.11.1: the focus tab printed the forms of "Check existing posts with AI" inside the settings form. Their
+	 * hidden "action" field then replaced the settings action, and the save landed on options.php.
+	 */
+	public function test_focus_reassign_controls_are_bound_to_their_own_forms(): void {
+		$GLOBALS['fc_test_terms'] = array(
+			(object) array(
+				'term_id' => 7,
+				'name'    => 'Krieg',
+				'slug'    => 'krieg',
+			),
+		);
+		$html                     = Reassign::render();
+		$this->assertStringNotContainsString( '<form', $html, 'a form here would sit inside the settings form' );
+		$this->assertStringNotContainsString( '</form', $html );
+		$this->assertSame( 1, preg_match( '/<input form="fc-reassign-t7" type="hidden" name="action" value="factchecker_focus_ai"/', $html ) );
+		$this->assertStringContainsString( '<input form="fc-reassign-t7" type="hidden" name="_wpnonce"', $html );
+		$this->assertStringContainsString( '<button form="fc-reassign-t7" type="submit"', $html );
+		$forms = Reassign::forms();
+		$this->assertSame( 1, substr_count( $forms, '<form' ) );
+		$this->assertStringContainsString( 'id="fc-reassign-t7"', $forms );
+		$this->assertStringContainsString( 'method="post"', $forms );
+		unset( $GLOBALS['fc_test_terms'] );
 	}
 
 	public function test_repair_tool_prints_no_form_inside_the_settings_form(): void {
