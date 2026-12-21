@@ -62,6 +62,7 @@ final class Plugin {
 		Publish\Rights::register();
 		Publish\Approvals::register();
 		Display\Frontend::register();
+		Display\Confirmations::register();
 		Display\EventList::register();
 		Display\Sidebar::register();
 		Help\View::register();
