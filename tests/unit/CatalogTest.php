@@ -38,6 +38,34 @@ final class CatalogTest extends TestCase {
 		}
 	}
 
+	public function test_every_list_fills_genre_country_and_language_and_keeps_them_on_import(): void {
+		$financing_missing = array();
+		foreach ( array_keys( Catalog::files() ) as $id ) {
+			foreach ( Catalog::entries( $id ) as $entry ) {
+				$settings = $entry['settings'];
+				foreach ( array( 'owner', 'genre', 'country', 'language' ) as $field ) {
+					$this->assertNotSame( '', (string) ( $settings[ $field ] ?? '' ), $id . ': ' . $field . ' missing for ' . $entry['feed_url'] );
+				}
+				if ( '' === (string) $settings['financing'] ) {
+					$financing_missing[ $id ] = ( $financing_missing[ $id ] ?? 0 ) + 1;
+				}
+				// A second pass through normalize() must not drop values (unknown option keys fall back to empty).
+				$again = Exporter::normalize( $entry );
+				$this->assertSame( $settings['financing'], $again['settings']['financing'], $entry['feed_url'] );
+				$this->assertSame( $settings['genre'], $again['settings']['genre'], $entry['feed_url'] );
+			}
+		}
+		// Financing is only left empty where the owner is not clearly documented (agencies and broadcasters).
+		$this->assertArrayNotHasKey( 'official-core', $financing_missing );
+		$this->assertArrayNotHasKey( 'official-more', $financing_missing );
+		foreach ( Catalog::entries( 'agencies' ) as $entry ) {
+			$this->assertSame( 'agency', $entry['settings']['genre'] );
+		}
+		foreach ( Catalog::entries( 'official-core' ) as $entry ) {
+			$this->assertSame( 'state', $entry['settings']['financing'] );
+		}
+	}
+
 	public function test_alert_feeds_are_marked_and_never_breaking_feeds(): void {
 		$alerts = array_filter( Catalog::entries( 'official-core' ), static fn( array $e ): bool => 'alert' === $e['settings']['role'] );
 		$this->assertCount( 95, $alerts );
