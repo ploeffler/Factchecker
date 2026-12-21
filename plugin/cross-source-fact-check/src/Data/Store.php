@@ -492,6 +492,31 @@ final class Store {
 	}
 
 	/**
+	 * Breaking events with a post but without a check (provisional posts).
+	 *
+	 * @param int $since  Breaking since (oldest).
+	 * @param int $before Breaking before (newest).
+	 * @return object[]
+	 */
+	public static function provisional_breaking( int $since, int $before ): array {
+		global $wpdb;
+		$table = Schema::table( 'events' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE breaking_at > %d AND breaking_at <= %d AND post_id > 0 AND title = '' ORDER BY breaking_at DESC LIMIT 100", $since, $before ) );
+	}
+
+	/**
+	 * Events without the title of a check (a headline in the source language may be stored), newest first.
+	 *
+	 * @param int $limit Rows.
+	 * @return object[]
+	 */
+	public static function untitled_events( int $limit = 500 ): array {
+		global $wpdb;
+		$table = Schema::table( 'events' );
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE title = '' ORDER BY last_at DESC LIMIT %d", $limit ) );
+	}
+
+	/**
 	 * Recomputes counts and times of events from all their articles (not only
 	 * those inside the grouping window).
 	 *

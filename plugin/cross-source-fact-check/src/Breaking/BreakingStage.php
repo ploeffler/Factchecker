@@ -62,6 +62,7 @@ final class BreakingStage {
 			'event'   => 0,
 			'reason'  => '',
 			'expired' => Publisher::expire_breaking( $now ),
+			'retried' => Publisher::retry_provisional( $now ),
 		);
 		if ( $settings['enabled'] ) {
 			$chosen = self::detect( $settings, $now );
@@ -72,18 +73,12 @@ final class BreakingStage {
 				);
 				$articles = Store::event_articles( $chosen['id'] );
 				$target   = \Factchecker\Lang\Target::code();
+				$calls    = 0;
 				$headline = Headline::localized(
 					$articles,
 					$target,
 					(string) $chosen['headline'],
-					static function ( string $title ) use ( $target ): string {
-						try {
-							$provider = \Factchecker\AI\Base::tiered( \Factchecker\AI\Registry::make(), 'routine' );
-						} catch ( \Factchecker\AI\AiException $e ) {
-							return '';
-						}
-						return Headline::translate( $provider, $title, \Factchecker\Lang\Target::name( $target ) );
-					}
+					Headline::translator( $target, 1, $calls )
 				);
 				if ( '' !== $headline['title'] ) {
 					$row['headline'] = mb_substr( $headline['title'], 0, 1000 );
