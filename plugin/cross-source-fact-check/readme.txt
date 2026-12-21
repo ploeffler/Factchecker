@@ -47,7 +47,7 @@ Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted mod
 
 = Which languages are supported? =
 
-The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian and Czech translations. The French, Hungarian, Polish, Slovak, Croatian and Czech translations are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
+The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch and Portuguese translations. All translations except German are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
 
 = Does the plugin decide what is true? =
 
@@ -88,6 +88,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 == Changelog ==
 
 = 1.10.0 =
+* New: Dutch and Portuguese interface (machine-translated, not reviewed by native speakers; corrections are welcome). The fixed labels in posts are translated as well.
 * New: connectors (tools via MCP) for every AI provider. A curated list (Apify, Tavily, Yep, fal.ai) with token, allow-list and limits per connector, a total daily limit over all connectors, up to 3 connectors per connection, warnings for tools that write. Filter `factchecker_connector_catalog` adds services. The tool settings of Anthropic and OpenAI move into connectors on update (same behaviour).
 * New: Anthropic and OpenAI use several connectors at once. Ollama and OpenAI-compatible providers get their own tool loop in the plugin (MCP client, several rounds, call limit). For OpenHands the assignment is a permission and a hint; the servers are still set up in OpenHands ("Adopt from OpenHands" suggests them).
 * New: fetching (search and page text) can run through a connector. The text delivered is stored and quoted from; robots.txt and paywall tier of the address are checked first. Fetching and checking share one budget.
