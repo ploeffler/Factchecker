@@ -70,15 +70,34 @@ final class BreakingStage {
 					'breaking_at'     => $now,
 					'breaking_reason' => $chosen['reason'],
 				);
-				$headline = Headline::pick( array_map( static fn( array $a ): string => (string) $a['title'], Store::event_articles( $chosen['id'] ) ), (string) $chosen['headline'] );
-				if ( '' !== $headline ) {
-					$row['headline'] = mb_substr( $headline, 0, 1000 );
+				$articles = Store::event_articles( $chosen['id'] );
+				$target   = \Factchecker\Lang\Target::code();
+				$headline = Headline::localized(
+					$articles,
+					$target,
+					(string) $chosen['headline'],
+					static function ( string $title ) use ( $target ): string {
+						try {
+							$provider = \Factchecker\AI\Base::tiered( \Factchecker\AI\Registry::make(), 'routine' );
+						} catch ( \Factchecker\AI\AiException $e ) {
+							return '';
+						}
+						return Headline::translate( $provider, $title, \Factchecker\Lang\Target::name( $target ) );
+					}
+				);
+				if ( '' !== $headline['title'] ) {
+					$row['headline'] = mb_substr( $headline['title'], 0, 1000 );
 				}
 				Store::save_event( $chosen['id'], $row );
-				Publisher::publish_event( $chosen['id'] );
-				$event = Store::event( $chosen['id'] );
-				if ( $event && (int) $event->post_id ) {
-					Publisher::mark_breaking( (int) $event->post_id, Publisher::breaking_until( $event ) );
+				if ( '' !== $headline['title'] ) {
+					Publisher::publish_event( $chosen['id'] );
+					$event = Store::event( $chosen['id'] );
+					if ( $event && (int) $event->post_id ) {
+						Publisher::mark_breaking( (int) $event->post_id, Publisher::breaking_until( $event ) );
+					}
+				} else {
+					// No headline in the target language and no translation: the post waits for the check.
+					$summary['held'] = 'translation';
 				}
 				$summary['event']  = $chosen['id'];
 				$summary['reason'] = $chosen['reason'];
