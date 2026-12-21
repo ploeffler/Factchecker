@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
+"POT-Creation-Date: 2026-12-21T16:52:50+00:00\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "X-Domain: cross-source-fact-check\n"
@@ -75,8 +75,8 @@ msgstr ""
 
 #: src/Admin/Branding.php:51
 #: src/Admin/ConnectionsPage.php:67
-#: src/Admin/ConnectionsPage.php:789
-#: src/Admin/ConnectionsPage.php:839
+#: src/Admin/ConnectionsPage.php:792
+#: src/Admin/ConnectionsPage.php:842
 msgid "Connections"
 msgstr ""
 
@@ -188,11 +188,11 @@ msgstr ""
 msgid "%d ms"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:292
+#: src/Admin/ConnectionsPage.php:293
 msgid "Limit taken over from the update, please review."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:393
+#: src/Admin/ConnectionsPage.php:396
 #: src/Admin/EventsPage.php:244
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
@@ -205,7 +205,7 @@ msgstr ""
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
-#: src/Focus/Reassign.php:434
+#: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
 #: src/Publish/Repair.php:203
@@ -214,278 +214,278 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:433
-#: src/Admin/ConnectionsPage.php:476
-#: src/Admin/ConnectionsPage.php:506
-#: src/Admin/ConnectionsPage.php:520
-#: src/Admin/ConnectionsPage.php:535
-#: src/Admin/ConnectionsPage.php:564
+#: src/Admin/ConnectionsPage.php:436
+#: src/Admin/ConnectionsPage.php:479
+#: src/Admin/ConnectionsPage.php:509
+#: src/Admin/ConnectionsPage.php:523
+#: src/Admin/ConnectionsPage.php:538
+#: src/Admin/ConnectionsPage.php:567
 msgid "Connection not found."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:438
+#: src/Admin/ConnectionsPage.php:441
 #: src/Admin/HelpPage.php:93
 #: src/Admin/SourcesDrawer.php:67
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:452
+#: src/Admin/ConnectionsPage.php:455
 msgid "Unknown kind of connection."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:455
+#: src/Admin/ConnectionsPage.php:458
 msgid "Connection added. Enter the key and set a limit."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:465
+#: src/Admin/ConnectionsPage.php:468
 msgid "Connection removed."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:479
+#: src/Admin/ConnectionsPage.php:482
 msgid "This connection is now in use."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:492
+#: src/Admin/ConnectionsPage.php:495
 msgid "Unknown currency."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:496
+#: src/Admin/ConnectionsPage.php:499
 msgid "Currency saved."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:510
+#: src/Admin/ConnectionsPage.php:513
 msgid "Key and rights checked."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:525
+#: src/Admin/ConnectionsPage.php:528
 msgid "Connector tested with OpenAI."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:554
+#: src/Admin/ConnectionsPage.php:557
 msgid "Connectors checked."
 msgstr ""
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:572
+#: src/Admin/ConnectionsPage.php:575
 #, php-format
 msgid "Fetched: %d posts."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:579
+#: src/Admin/ConnectionsPage.php:582
 msgid "A new pickup key was created. It is shown once below; the old key no longer works."
 msgstr ""
 
 #. translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:585
+#: src/Admin/ConnectionsPage.php:588
 #, php-format
 msgid "Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued."
 msgstr ""
 
 #. translators: %d: number of entries
-#: src/Admin/ConnectionsPage.php:592
+#: src/Admin/ConnectionsPage.php:595
 #, php-format
 msgid "%d entries are tried again."
 msgstr ""
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:596
+#: src/Admin/ConnectionsPage.php:599
 #, php-format
 msgid "%d posts are queued for transfer."
 msgstr ""
 
 #. translators: 1: sent, 2: failed
-#: src/Admin/ConnectionsPage.php:600
+#: src/Admin/ConnectionsPage.php:603
 #, php-format
 msgid "Sent: %1$d, failed: %2$d."
 msgstr ""
 
 #. translators: %d: failures in a row
-#: src/Admin/ConnectionsPage.php:613
+#: src/Admin/ConnectionsPage.php:616
 #, php-format
 msgid "Error: the last %d transfers in a row failed."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:615
+#: src/Admin/ConnectionsPage.php:618
 msgid "Warning: a transfer failed; it is tried again automatically."
 msgstr ""
 
 #. translators: 1: queued, 2: waiting for retry
-#: src/Admin/ConnectionsPage.php:621
+#: src/Admin/ConnectionsPage.php:624
 #, php-format
 msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
 msgstr ""
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:624
+#: src/Admin/ConnectionsPage.php:627
 #, php-format
 msgid "Last successful transfer: %s."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:646
-#: src/Admin/ConnectionsPage.php:693
+#: src/Admin/ConnectionsPage.php:649
+#: src/Admin/ConnectionsPage.php:696
 #: src/Mirror/Display.php:73
 msgid "Transfer"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:657
+#: src/Admin/ConnectionsPage.php:660
 msgid "Create pickup key"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:657
+#: src/Admin/ConnectionsPage.php:660
 msgid "Create a new pickup key"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:659
+#: src/Admin/ConnectionsPage.php:662
 msgid "Send now"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:660
+#: src/Admin/ConnectionsPage.php:663
 msgid "Retry"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:661
+#: src/Admin/ConnectionsPage.php:664
 msgid "Queue all posts"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:662
+#: src/Admin/ConnectionsPage.php:665
 msgid "Compare now"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:666
+#: src/Admin/ConnectionsPage.php:669
 msgid "Pickup key (shown once, enter it on the display instance):"
 msgstr ""
 
 #. translators: 1: date and time, 2: missing, 3: different, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:673
+#: src/Admin/ConnectionsPage.php:676
 #, php-format
 msgid "Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:680
+#: src/Admin/ConnectionsPage.php:683
 msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
 msgstr ""
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:697
+#: src/Admin/ConnectionsPage.php:700
 #, php-format
 msgid "Last successful pull: %s."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:705
 msgid "Posts are fetched every 15 minutes. What is changed here is overwritten by the executor."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:708
+#: src/Admin/ConnectionsPage.php:711
 #: src/Admin/SourcesDrawer.php:162
 msgid "Fetch now"
 msgstr ""
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:723
+#: src/Admin/ConnectionsPage.php:726
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:777
-#: src/Admin/ConnectionsPage.php:800
+#: src/Admin/ConnectionsPage.php:780
+#: src/Admin/ConnectionsPage.php:803
 msgid "Overview"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:778
+#: src/Admin/ConnectionsPage.php:781
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:779
-#: src/Admin/ConnectionsPage.php:1106
-#: src/Admin/ConnectionsPage.php:1537
+#: src/Admin/ConnectionsPage.php:782
+#: src/Admin/ConnectionsPage.php:1109
+#: src/Admin/ConnectionsPage.php:1585
 msgid "Currency"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:795
+#: src/Admin/ConnectionsPage.php:798
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:857
+#: src/Admin/ConnectionsPage.php:860
 msgid "No connection yet. Add one below."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:864
+#: src/Admin/ConnectionsPage.php:867
 #: src/Admin/StatsPage.php:254
 msgid "Connection"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:865
+#: src/Admin/ConnectionsPage.php:868
 #: src/Admin/SettingsPage.php:871
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:866
+#: src/Admin/ConnectionsPage.php:869
 msgid "Account, model, response time"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:867
+#: src/Admin/ConnectionsPage.php:870
 msgid "Balance or limit"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:868
+#: src/Admin/ConnectionsPage.php:871
 msgid "Last error"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:872
 msgid "Actions"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:880
-#: src/Admin/ConnectionsPage.php:953
+#: src/Admin/ConnectionsPage.php:883
+#: src/Admin/ConnectionsPage.php:956
 msgid "in use"
 msgstr ""
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:883
+#: src/Admin/ConnectionsPage.php:886
 #, php-format
 msgid "Linked: %s"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:890
-#: src/Admin/ConnectionsPage.php:1139
+#: src/Admin/ConnectionsPage.php:893
+#: src/Admin/ConnectionsPage.php:1142
 msgid "Check"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:895
+#: src/Admin/ConnectionsPage.php:898
 msgid "Check all"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:941
+#: src/Admin/ConnectionsPage.php:944
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:965
+#: src/Admin/ConnectionsPage.php:968
 msgid "No connection of this kind yet."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:971
+#: src/Admin/ConnectionsPage.php:974
 msgid "Add a connection"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:977
+#: src/Admin/ConnectionsPage.php:980
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:978
+#: src/Admin/ConnectionsPage.php:981
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:996
+#: src/Admin/ConnectionsPage.php:999
 msgid "Token use per model"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:998
+#: src/Admin/ConnectionsPage.php:1001
 #: src/Admin/StatsPage.php:254
 #: src/Admin/StatsPage.php:317
 #: src/Admin/StatsPage.php:332
@@ -494,99 +494,99 @@ msgstr ""
 msgid "Model"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:999
+#: src/Admin/ConnectionsPage.php:1002
 #: src/Admin/StatsPage.php:254
 msgid "Calls"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1000
+#: src/Admin/ConnectionsPage.php:1003
 msgid "Input tokens"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1001
+#: src/Admin/ConnectionsPage.php:1004
 msgid "Output tokens"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1002
+#: src/Admin/ConnectionsPage.php:1005
 msgid "of which thinking"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1003
+#: src/Admin/ConnectionsPage.php:1006
 msgid "Average cost per call"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1038
+#: src/Admin/ConnectionsPage.php:1041
 msgid "Saving this form confirms it."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1046
+#: src/Admin/ConnectionsPage.php:1049
 msgid "Last error:"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1063
+#: src/Admin/ConnectionsPage.php:1066
 #: src/Admin/SourcesDrawer.php:154
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1067
+#: src/Admin/ConnectionsPage.php:1070
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1071
 msgid "Use this connection (switching off keeps the key)"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1077
+#: src/Admin/ConnectionsPage.php:1080
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1079
+#: src/Admin/ConnectionsPage.php:1082
 msgid "Delete the saved key"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1094
+#: src/Admin/ConnectionsPage.php:1097
 msgid "Limit: calls per day"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1098
+#: src/Admin/ConnectionsPage.php:1101
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1098
+#: src/Admin/ConnectionsPage.php:1101
 msgid "Optional. This service runs without a limit."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1103
+#: src/Admin/ConnectionsPage.php:1106
 msgid "Limit: amount per day"
-msgstr ""
-
-#. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1116
-#, php-format
-msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr ""
 
 #. translators: 1: rate, 2: currency, 3: date
 #: src/Admin/ConnectionsPage.php:1119
 #, php-format
+msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
+msgstr ""
+
+#. translators: 1: rate, 2: currency, 3: date
+#: src/Admin/ConnectionsPage.php:1122
+#, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1132
+#: src/Admin/ConnectionsPage.php:1135
 #: src/Admin/HelpPage.php:113
 msgid "Position"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1134
+#: src/Admin/ConnectionsPage.php:1137
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr ""
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1138
+#: src/Admin/ConnectionsPage.php:1141
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:161
 #: src/Connectors/Admin.php:450
@@ -594,101 +594,129 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1148
+#: src/Admin/ConnectionsPage.php:1151
 msgid "This connection is in use."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1150
+#: src/Admin/ConnectionsPage.php:1153
 msgid "Use as the connection in use"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1174
+#: src/Admin/ConnectionsPage.php:1177
 msgid "Remove this connection"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1189
+#: src/Admin/ConnectionsPage.php:1194
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1192
+#: src/Admin/ConnectionsPage.php:1197
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr ""
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1196
+#: src/Admin/ConnectionsPage.php:1201
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1199
+#: src/Admin/ConnectionsPage.php:1204
 msgid "Open in OpenHands"
 msgstr ""
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1208
+#: src/Admin/ConnectionsPage.php:1218
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1216
+#: src/Admin/ConnectionsPage.php:1226
 msgid "Initialize"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1216
+#: src/Admin/ConnectionsPage.php:1226
 msgid "Initialize again"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1241
-#: src/Admin/ConnectionsPage.php:1302
-#: src/Admin/ConnectionsPage.php:1382
+#: src/Admin/ConnectionsPage.php:1239
+msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
+msgstr ""
+
+#. translators: 1: starts left, 2: daily limit
+#: src/Admin/ConnectionsPage.php:1248
+#, php-format
+msgid "%1$s of %2$s sandbox start left today"
+msgid_plural "%1$s of %2$s sandbox starts left today"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ConnectionsPage.php:1255
+msgid "No sandbox start left today. Running sessions stay usable."
+msgstr ""
+
+#. translators: %s: date and time of the reset
+#: src/Admin/ConnectionsPage.php:1259
+#, php-format
+msgid "A new start is possible after the reset at %s."
+msgstr ""
+
+#. translators: %d: daily limit
+#: src/Admin/ConnectionsPage.php:1264
+#, php-format
+msgid "A new sandbox start counts as 1 of %d starts today."
+msgstr ""
+
+#: src/Admin/ConnectionsPage.php:1289
+#: src/Admin/ConnectionsPage.php:1350
+#: src/Admin/ConnectionsPage.php:1430
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
 msgid "No key entered."
 msgstr ""
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1248
-#: src/Admin/ConnectionsPage.php:1311
-#: src/Admin/ConnectionsPage.php:1395
+#: src/Admin/ConnectionsPage.php:1296
+#: src/Admin/ConnectionsPage.php:1359
+#: src/Admin/ConnectionsPage.php:1443
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1250
+#: src/Admin/ConnectionsPage.php:1298
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1254
+#: src/Admin/ConnectionsPage.php:1302
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1254
+#: src/Admin/ConnectionsPage.php:1302
 msgid "API key accepted: it can list models."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1256
+#: src/Admin/ConnectionsPage.php:1304
 msgid "Key type: project key."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1257
+#: src/Admin/ConnectionsPage.php:1305
 msgid "Key type: service account key."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1258
+#: src/Admin/ConnectionsPage.php:1306
 msgid "Key type: older key (usable)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1263
+#: src/Admin/ConnectionsPage.php:1311
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1267
+#: src/Admin/ConnectionsPage.php:1315
 msgid "The model list is empty."
 msgstr ""
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1270
-#: src/Admin/ConnectionsPage.php:1399
+#: src/Admin/ConnectionsPage.php:1318
+#: src/Admin/ConnectionsPage.php:1447
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -696,85 +724,85 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1274
-#: src/Admin/ConnectionsPage.php:1402
+#: src/Admin/ConnectionsPage.php:1322
+#: src/Admin/ConnectionsPage.php:1450
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr ""
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1277
+#: src/Admin/ConnectionsPage.php:1325
 #, php-format
 msgid "The set model %s is in the list."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1279
+#: src/Admin/ConnectionsPage.php:1327
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr ""
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1282
+#: src/Admin/ConnectionsPage.php:1330
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1286
+#: src/Admin/ConnectionsPage.php:1334
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr ""
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1314
+#: src/Admin/ConnectionsPage.php:1362
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1317
+#: src/Admin/ConnectionsPage.php:1365
 msgid "Key accepted by OpenHands Cloud."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1317
+#: src/Admin/ConnectionsPage.php:1365
 msgid "Key accepted by your own OpenHands server."
 msgstr ""
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1320
+#: src/Admin/ConnectionsPage.php:1368
 #, php-format
 msgid "Account: %s"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1322
+#: src/Admin/ConnectionsPage.php:1370
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1325
+#: src/Admin/ConnectionsPage.php:1373
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1327
+#: src/Admin/ConnectionsPage.php:1375
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1331
+#: src/Admin/ConnectionsPage.php:1379
 msgid "Anchor conversation exists, sandbox is running."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1333
+#: src/Admin/ConnectionsPage.php:1381
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr ""
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1336
+#: src/Admin/ConnectionsPage.php:1384
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr ""
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1339
+#: src/Admin/ConnectionsPage.php:1387
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1339
+#: src/Admin/ConnectionsPage.php:1387
 #: src/Admin/SourcesAdmin.php:817
 #: src/AI/Connectors.php:434
 #: src/Publish/Renderer.php:541
@@ -785,167 +813,167 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1342
+#: src/Admin/ConnectionsPage.php:1390
 msgid "Anchor conversation: could not be determined."
 msgstr ""
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1346
+#: src/Admin/ConnectionsPage.php:1394
 #, php-format
 msgid "Model: %s"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1346
+#: src/Admin/ConnectionsPage.php:1394
 msgid "Model: account default (set in OpenHands)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1347
+#: src/Admin/ConnectionsPage.php:1395
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1348
+#: src/Admin/ConnectionsPage.php:1396
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1348
+#: src/Admin/ConnectionsPage.php:1396
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1351
+#: src/Admin/ConnectionsPage.php:1399
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1357
+#: src/Admin/ConnectionsPage.php:1405
 msgid "Own server: runs without a limit of this plugin."
 msgstr ""
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1360
+#: src/Admin/ConnectionsPage.php:1408
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1385
+#: src/Admin/ConnectionsPage.php:1433
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1388
+#: src/Admin/ConnectionsPage.php:1436
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1397
+#: src/Admin/ConnectionsPage.php:1445
 msgid "API key accepted: it can call Claude."
 msgstr ""
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1405
+#: src/Admin/ConnectionsPage.php:1453
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr ""
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1457
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1414
+#: src/Admin/ConnectionsPage.php:1462
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1416
+#: src/Admin/ConnectionsPage.php:1464
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1418
+#: src/Admin/ConnectionsPage.php:1466
 msgid "Managed Agents (beta): could not be determined."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1434
+#: src/Admin/ConnectionsPage.php:1482
 msgid "Key and rights"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1436
+#: src/Admin/ConnectionsPage.php:1484
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr ""
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1446
-#: src/Admin/ConnectionsPage.php:1479
+#: src/Admin/ConnectionsPage.php:1494
+#: src/Admin/ConnectionsPage.php:1527
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1454
+#: src/Admin/ConnectionsPage.php:1502
 msgid "Check key and rights"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1467
+#: src/Admin/ConnectionsPage.php:1515
 msgid "Linked connectors (MCP)"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1469
+#: src/Admin/ConnectionsPage.php:1517
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1487
+#: src/Admin/ConnectionsPage.php:1535
 msgid "Check connectors"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1506
+#: src/Admin/ConnectionsPage.php:1554
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr ""
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1516
+#: src/Admin/ConnectionsPage.php:1564
 #, php-format
 msgid "Tested %s."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1520
+#: src/Admin/ConnectionsPage.php:1568
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1526
+#: src/Admin/ConnectionsPage.php:1574
 msgid "Test with OpenAI"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1543
+#: src/Admin/ConnectionsPage.php:1591
 msgid "Currency of limits"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1550
+#: src/Admin/ConnectionsPage.php:1598
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1554
+#: src/Admin/ConnectionsPage.php:1602
 msgid "Rate (units per 1 USD)"
 msgstr ""
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1560
+#: src/Admin/ConnectionsPage.php:1608
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1566
+#: src/Admin/ConnectionsPage.php:1614
 msgid "Save currency"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1576
+#: src/Admin/ConnectionsPage.php:1624
 msgid "External services"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1577
+#: src/Admin/ConnectionsPage.php:1625
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1584
+#: src/Admin/ConnectionsPage.php:1632
 msgid "Terms"
 msgstr ""
 
-#: src/Admin/ConnectionsPage.php:1587
+#: src/Admin/ConnectionsPage.php:1635
 msgid "Privacy"
 msgstr ""
 
@@ -1325,7 +1353,7 @@ msgid "Run next batch"
 msgstr ""
 
 #: src/Admin/ResetPage.php:216
-#: src/Focus/Reassign.php:540
+#: src/Focus/Reassign.php:574
 msgid "Cancel"
 msgstr ""
 
@@ -2066,7 +2094,7 @@ msgstr ""
 #: src/Display/Sidebar.php:414
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
-#: src/Focus/Reassign.php:502
+#: src/Focus/Reassign.php:535
 #: assets/focus-block.js:5
 #: assets/focus-block.js:22
 msgid "Focus topic"
@@ -3128,7 +3156,7 @@ msgstr ""
 
 #: src/AI/Anthropic.php:42
 #: src/AI/OpenAI.php:34
-#: src/AI/OpenHands.php:68
+#: src/AI/OpenHands.php:69
 #: src/Fetch/Drivers/Tavily.php:58
 #: src/Fetch/Drivers/Yep.php:56
 #: src/Publish/Image/Fal.php:69
@@ -3328,7 +3356,7 @@ msgid "Allowed but not offered by the server: %s"
 msgstr ""
 
 #: src/AI/Http.php:98
-#: src/AI/OpenHands.php:532
+#: src/AI/OpenHands.php:596
 msgid "The answer contains no valid JSON."
 msgstr ""
 
@@ -3337,7 +3365,7 @@ msgid "Ollama (local)"
 msgstr ""
 
 #: src/AI/Ollama.php:36
-#: src/AI/OpenHands.php:67
+#: src/AI/OpenHands.php:68
 msgid "Server URL"
 msgstr ""
 
@@ -3471,147 +3499,151 @@ msgstr ""
 msgid "Connected, %d models available."
 msgstr ""
 
-#: src/AI/OpenHands.php:69
+#: src/AI/OpenHands.php:70
 msgid "Model as provider/model (empty = account default)"
 msgstr ""
 
-#: src/AI/OpenHands.php:71
+#: src/AI/OpenHands.php:72
 msgid "Tools: let the agent use the connectors set up in OpenHands (applies to the next \"Initialize\")"
 msgstr ""
 
-#: src/AI/OpenHands.php:75
+#: src/AI/OpenHands.php:76
 msgid "Off (no tools)"
 msgstr ""
 
-#: src/AI/OpenHands.php:76
+#: src/AI/OpenHands.php:77
 msgid "On"
 msgstr ""
 
-#: src/AI/OpenHands.php:80
+#: src/AI/OpenHands.php:81
 msgid "Waiting time for the start of sandbox and anchor conversation"
 msgstr ""
 
-#: src/AI/OpenHands.php:84
+#: src/AI/OpenHands.php:85
 msgid "2 minutes"
 msgstr ""
 
-#: src/AI/OpenHands.php:85
+#: src/AI/OpenHands.php:86
 msgid "3 minutes (default)"
 msgstr ""
 
-#: src/AI/OpenHands.php:86
-#: src/AI/OpenHands.php:95
+#: src/AI/OpenHands.php:87
+#: src/AI/OpenHands.php:96
 msgid "5 minutes"
 msgstr ""
 
-#: src/AI/OpenHands.php:87
+#: src/AI/OpenHands.php:88
 msgid "10 minutes"
 msgstr ""
 
-#: src/AI/OpenHands.php:91
+#: src/AI/OpenHands.php:92
 msgid "Waiting time for an answer without any sign of life in the event log (it restarts with every new event)"
 msgstr ""
 
-#: src/AI/OpenHands.php:96
+#: src/AI/OpenHands.php:97
 msgid "10 minutes (default)"
 msgstr ""
 
-#: src/AI/OpenHands.php:97
+#: src/AI/OpenHands.php:98
 msgid "15 minutes"
 msgstr ""
 
-#: src/AI/OpenHands.php:98
+#: src/AI/OpenHands.php:99
 msgid "30 minutes"
 msgstr ""
 
-#: src/AI/OpenHands.php:112
+#: src/AI/OpenHands.php:113
 msgid "or your own server"
 msgstr ""
 
-#: src/AI/OpenHands.php:113
+#: src/AI/OpenHands.php:114
 msgid "Checks and grouping decisions by an agent in a sandbox conversation."
 msgstr ""
 
-#: src/AI/OpenHands.php:114
+#: src/AI/OpenHands.php:115
 msgid "Titles and texts of the reports of an event, sent to a sandbox conversation in your account."
 msgstr ""
 
-#: src/AI/OpenHands.php:133
+#: src/AI/OpenHands.php:134
 msgid "Key valid. Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr ""
 
-#: src/AI/OpenHands.php:137
+#: src/AI/OpenHands.php:138
 msgid "The anchor conversation no longer exists. Please initialize again."
 msgstr ""
 
-#: src/AI/OpenHands.php:243
+#: src/AI/OpenHands.php:301
+msgid "OpenHands: no sandbox start left today. Running sessions stay usable; a new start is possible again after the reset."
+msgstr ""
+
+#: src/AI/OpenHands.php:306
 msgid "OpenHands: the sandbox was created without an ID."
 msgstr ""
 
 #. translators: %s: error detail
-#: src/AI/OpenHands.php:296
+#: src/AI/OpenHands.php:360
 #, php-format
 msgid "OpenHands: start failed. %s"
 msgstr ""
 
-#: src/AI/OpenHands.php:299
+#: src/AI/OpenHands.php:363
 msgid "OpenHands: the anchor conversation does not start."
 msgstr ""
 
-#: src/AI/OpenHands.php:340
+#: src/AI/OpenHands.php:404
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr ""
 
-#: src/AI/OpenHands.php:347
+#: src/AI/OpenHands.php:411
 msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
 msgstr ""
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:355
+#: src/AI/OpenHands.php:419
 #, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr ""
 
-#: src/AI/OpenHands.php:363
+#: src/AI/OpenHands.php:427
 msgid "OpenHands: the sandbox does not become ready."
 msgstr ""
 
-#: src/AI/OpenHands.php:458
+#: src/AI/OpenHands.php:522
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr ""
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:462
+#: src/AI/OpenHands.php:526
 #, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr ""
 
 #. translators: %s: time of day
-#: src/AI/OpenHands.php:490
+#: src/AI/OpenHands.php:554
 #, php-format
 msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
 msgstr ""
 
-#: src/AI/OpenHands.php:593
+#: src/AI/OpenHands.php:657
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr ""
 
 #. translators: %d: minutes
-#: src/AI/OpenHands.php:607
+#: src/AI/OpenHands.php:671
 #, php-format
 msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
 msgstr ""
 
-#: src/AI/OpenHands.php:863
+#: src/AI/OpenHands.php:927
 msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
 msgstr ""
 
-#: src/AI/OpenHands.php:867
+#: src/AI/OpenHands.php:931
 msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
 msgstr ""
 
 #. translators: 1: sandbox state, 2: seconds until the answer
-#: src/AI/OpenHands.php:881
+#: src/AI/OpenHands.php:945
 #, php-format
 msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
 msgstr ""
@@ -4365,14 +4397,14 @@ msgid "Image (address)"
 msgstr ""
 
 #: src/Focus/Focus.php:106
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:509
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:542
 msgid "From"
 msgstr ""
 
 #: src/Focus/Focus.php:107
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:510
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:543
 msgid "To"
 msgstr ""
 
@@ -4449,79 +4481,79 @@ msgstr ""
 msgid "Open the focus topic page"
 msgstr ""
 
-#: src/Focus/Reassign.php:377
+#: src/Focus/Reassign.php:384
 msgid "The focus topic no longer exists."
 msgstr ""
 
-#: src/Focus/Reassign.php:498
+#: src/Focus/Reassign.php:531
 msgid "Check existing posts with AI"
 msgstr ""
 
-#: src/Focus/Reassign.php:499
+#: src/Focus/Reassign.php:532
 msgid "Asks the AI for each existing post of the period whether it belongs to the focus topic. This costs money, so it only runs after you confirm the preview. Hits wait for your confirmation under \"Suggestions of the AI\" (or are assigned at once if the focus topic is set to assign automatically). Nothing is removed. Posts already assigned, queued, rejected or checked are skipped."
 msgstr ""
 
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:511
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:544
 msgid "Upper limit"
 msgstr ""
 
-#: src/Focus/Reassign.php:512
+#: src/Focus/Reassign.php:545
 msgid "Check existing posts with AI (preview)"
 msgstr ""
 
-#: src/Focus/Reassign.php:526
+#: src/Focus/Reassign.php:560
 msgid "running in the background"
 msgstr ""
 
-#: src/Focus/Reassign.php:527
+#: src/Focus/Reassign.php:561
 msgid "paused"
 msgstr ""
 
-#: src/Focus/Reassign.php:528
+#: src/Focus/Reassign.php:562
 msgid "cancelled"
 msgstr ""
 
-#: src/Focus/Reassign.php:529
+#: src/Focus/Reassign.php:563
 msgid "finished"
 msgstr ""
 
 #. translators: 1: focus topic slug, 2: status, 3: posts checked, 4: all posts, 5: hits
-#: src/Focus/Reassign.php:533
+#: src/Focus/Reassign.php:567
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr ""
 
-#: src/Focus/Reassign.php:543
+#: src/Focus/Reassign.php:577
 msgid "Resume"
 msgstr ""
 
-#: src/Focus/Reassign.php:546
+#: src/Focus/Reassign.php:580
 msgid "Dismiss"
 msgstr ""
 
-#: src/Focus/Reassign.php:561
+#: src/Focus/Reassign.php:595
 msgid "Nothing to check: no post of the period is left that was not assigned, queued, rejected or checked."
 msgstr ""
 
 #. translators: %s: USD
-#: src/Focus/Reassign.php:565
+#: src/Focus/Reassign.php:599
 #: src/Publish/ImageRepair.php:417
 #, php-format
 msgid "about %s USD"
 msgstr ""
 
-#: src/Focus/Reassign.php:566
+#: src/Focus/Reassign.php:600
 msgid "price of the model unknown"
 msgstr ""
 
 #. translators: 1: focus topic slug, 2: posts to check, 3: all candidates, 4: input tokens, 5: output tokens, 6: cost, 7: model
-#: src/Focus/Reassign.php:568
+#: src/Focus/Reassign.php:602
 #, php-format
 msgid "Preview for %1$s: %2$d of %3$d candidate posts would be checked (about %4$d input and %5$d output tokens, %6$s, model %7$s)."
 msgstr ""
 
-#: src/Focus/Reassign.php:572
+#: src/Focus/Reassign.php:606
 msgid "Start the check"
 msgstr ""
 
