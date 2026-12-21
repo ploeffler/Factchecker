@@ -81,9 +81,20 @@ final class Ticker {
 		return array_values(
 			array_filter(
 				$posts,
-				static fn( $post ): bool => ! Detector::retrospect( (string) get_the_title( $post ) )
+				static fn( $post ): bool => ! Detector::retrospect( (string) get_the_title( $post ) . ' ' . (string) get_post_meta( $post->ID, '_fc_headline_long', true ) )
 			)
 		);
+	}
+
+	/**
+	 * Running text of an item: the longer headline when the post has one, else the title.
+	 *
+	 * @param string $title         Post title.
+	 * @param string $headline_long Longer headline (may be empty).
+	 */
+	public static function text( string $title, string $headline_long ): string {
+		$long = trim( $headline_long );
+		return '' !== $long ? $long : $title;
 	}
 
 	/**
@@ -98,12 +109,12 @@ final class Ticker {
 				$status = Rating::label( (string) $event->rating );
 			}
 			/**
-			 * Filters the text of a ticker item (default: the post title).
+			 * Filters the text of a ticker item (default: the longer headline, else the post title).
 			 *
 			 * @param string   $text Text.
 			 * @param \WP_Post $post Post.
 			 */
-			$text    = (string) apply_filters( 'factchecker_ticker_text', get_the_title( $post ), $post );
+			$text    = (string) apply_filters( 'factchecker_ticker_text', self::text( (string) get_the_title( $post ), (string) get_post_meta( $post->ID, '_fc_headline_long', true ) ), $post );
 			$items[] = array(
 				'url'  => get_permalink( $post ),
 				'text' => $text,
