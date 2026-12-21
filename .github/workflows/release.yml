@@ -3,7 +3,7 @@
 # Geht auch per Hand (workflow_dispatch) oder über einen gepushten bzw. auf github.com angelegten Tag.
 # Baut cross-source-fact-check.zip (mit GitHub-Updater) und cross-source-fact-check-wporg.zip
 # (ohne, für WordPress.org), hängt beide an die Release (daraus aktualisiert sich das Plugin selbst)
-# und veröffentlicht die Docker-Images als :latest und :vX.Y, aber nur bei Releases mit zweistelliger
+# und veröffentlicht die Docker-Images als :latest und :vX.Y.Z, aber nur bei Releases mit zweistelliger
 # Version (x.y, zum Beispiel 1.8). Patch-Releases (x.y.z) bekommen keine neuen Images.
 name: Release
 on:
@@ -42,8 +42,8 @@ jobs:
             echo "release=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          # Docker images only for x.y releases, not for patch releases x.y.z.
-          if [[ "${tag#v}" =~ ^[0-9]+\.[0-9]+$ ]]; then echo "docker=true" >> "$GITHUB_OUTPUT"; else echo "docker=false" >> "$GITHUB_OUTPUT"; fi
+          # Docker images only for x.y and x.y.0 releases (feature releases), not for patch releases x.y.z with z > 0.
+          if [[ "${tag#v}" =~ ^[0-9]+\.[0-9]+(\.0)?$ ]]; then echo "docker=true" >> "$GITHUB_OUTPUT"; else echo "docker=false" >> "$GITHUB_OUTPUT"; fi
           # On main: release only once per version.
           if [ "$GITHUB_REF_TYPE" != tag ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag gibt es schon"; echo "release=false" >> "$GITHUB_OUTPUT"
