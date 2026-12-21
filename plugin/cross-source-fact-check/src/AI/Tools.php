@@ -28,31 +28,12 @@ final class Tools {
 	public const USAGE_OPTION = 'factchecker_mcp_usage';
 
 	/**
-	 * Fields every tool-capable provider adds.
+	 * Fields every tool-capable provider adds: none since 1.10 (the old mcp_* fields moved to connectors).
 	 *
 	 * @return array<string,array<mixed>>
 	 */
 	public static function fields(): array {
-		return array(
-			'connectors'     => array( __( 'Connectors of this connection (ids, comma separated, at most three)', 'cross-source-fact-check' ), 'text', '' ),
-			'mcp_enabled'    => array(
-				__( 'Tools (MCP): let the provider use a connector', 'cross-source-fact-check' ),
-				'select',
-				'0',
-				array(
-					'0' => __( 'Off', 'cross-source-fact-check' ),
-					'1' => __( 'On', 'cross-source-fact-check' ),
-				),
-			),
-			'mcp_url'        => array( __( 'Tools (MCP): server address (https)', 'cross-source-fact-check' ), 'url', '' ),
-			'mcp_name'       => array( __( 'Tools (MCP): name of the server', 'cross-source-fact-check' ), 'text', 'tools' ),
-			'mcp_token'      => array( __( 'Tools (MCP): bearer token (no OAuth)', 'cross-source-fact-check' ), 'password', '' ),
-			'mcp_tools'      => array( __( 'Tools (MCP): allowed tools, comma separated (only these can run)', 'cross-source-fact-check' ), 'text', '' ),
-			'mcp_per_day'    => array( __( 'Tools (MCP): checks with tools per day (0 = off)', 'cross-source-fact-check' ), 'text', '0' ),
-			'mcp_max_calls'  => array( __( 'Tools (MCP): most tool calls in one check (0 = off)', 'cross-source-fact-check' ), 'text', '5' ),
-			'mcp_cost_limit' => array( __( 'Tools (MCP): cost limit per day in the currency of this site (checks with tools; 0 or empty = tools stay off)', 'cross-source-fact-check' ), 'text', '' ),
-			'mcp_run_cap'    => array( __( 'Tools (MCP): highest price of one service run in US dollars (told to the model; Apify: maxTotalChargeUsd)', 'cross-source-fact-check' ), 'text', '0.5' ),
-		);
+		return array(); // Connectors are made in the section "Connectors" and chosen in the tab of the connection.
 	}
 
 	/**

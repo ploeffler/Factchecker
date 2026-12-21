@@ -22,7 +22,28 @@ final class ConnectorsTest extends TestCase {
 	}
 
 	private function claude( array $settings = array() ): Connection {
-		return Connection::from_array( array( 'id' => 'anthropic-1', 'driver' => 'anthropic', 'label' => 'Claude', 'purposes' => array( 'check' ), 'limit_calls' => 10, 'settings' => array_merge( array( 'api_key' => 'sk-ant-api03-AAAAAAAAAAAA', 'model' => 'claude-opus-5-5', 'mcp_enabled' => '1', 'mcp_url' => 'https://mcp.apify.com', 'mcp_name' => 'apify', 'mcp_token' => 'apify_api_TOKEN0123456789', 'mcp_tools' => 'search-actors, call-actor', 'mcp_per_day' => '3' ), $settings ) ) );
+		return Connection::from_array(
+			array(
+				'id'          => 'anthropic-1',
+				'driver'      => 'anthropic',
+				'label'       => 'Claude',
+				'purposes'    => array( 'check' ),
+				'limit_calls' => 10,
+				'settings'    => array_merge(
+					array(
+						'api_key'     => 'sk-ant-api03-AAAAAAAAAAAA',
+						'model'       => 'claude-opus-5-5',
+						'mcp_enabled' => '1',
+						'mcp_url'     => 'https://mcp.apify.com',
+						'mcp_name'    => 'apify',
+						'mcp_token'   => 'apify_api_TOKEN0123456789',
+						'mcp_tools'   => 'search-actors, call-actor',
+						'mcp_per_day' => '3',
+					),
+					$settings
+				),
+			)
+		);
 	}
 
 	/** @param callable $handler Receives (method name from the body, url, args). */
@@ -109,7 +130,15 @@ final class ConnectorsTest extends TestCase {
 		$this->assertSame( '', Connectors::summary( $none ) );
 
 		$this->mcp( static fn(): array => array( 200, array( 'result' => array( 'tools' => array( array( 'name' => 'x' ) ) ) ) ) );
-		$r = Connectors::inspect_tools( $this->claude( array( 'mcp_tools' => '', 'mcp_per_day' => '0', 'mcp_url' => 'https://mcp.example.org' ) ) );
+		$r = Connectors::inspect_tools(
+			$this->claude(
+				array(
+					'mcp_tools'   => '',
+					'mcp_per_day' => '0',
+					'mcp_url'     => 'https://mcp.example.org',
+				)
+			)
+		);
 		$w = $r['servers'][0]['warnings'];
 		$this->assertContains( 'empty_allow', $w );
 		$this->assertContains( 'no_limit', $w );
@@ -126,7 +155,18 @@ final class ConnectorsTest extends TestCase {
 	}
 
 	public function test_agent_report_is_marked_as_not_verified(): void {
-		$r = Connectors::from_agent_report( array( 'servers' => array( array( 'name' => 'tavily-mcp', 'tools' => array( 'search', 'extract' ) ), array( 'name' => '' ), 'x' ) ) );
+		$r = Connectors::from_agent_report(
+			array(
+				'servers' => array(
+					array(
+						'name'  => 'tavily-mcp',
+						'tools' => array( 'search', 'extract' ),
+					),
+					array( 'name' => '' ),
+					'x',
+				),
+			)
+		);
 		$this->assertCount( 1, $r['servers'] );
 		$this->assertSame( 'Tavily', $r['servers'][0]['service'] );
 		$this->assertSame( 2, $r['servers'][0]['tools'] );
@@ -135,13 +175,47 @@ final class ConnectorsTest extends TestCase {
 	}
 
 	public function test_openhands_with_tools_off_asks_nothing(): void {
-		$oh = new OpenHands( Connection::from_array( array( 'id' => 'openhands-1', 'driver' => 'openhands', 'label' => 'OH', 'purposes' => array( 'check' ), 'settings' => array( 'base_url' => 'https://oh.example', 'api_key' => 'k', 'tools' => '0' ) ) ) );
+		$oh = new OpenHands(
+			Connection::from_array(
+				array(
+					'id'       => 'openhands-1',
+					'driver'   => 'openhands',
+					'label'    => 'OH',
+					'purposes' => array( 'check' ),
+					'settings' => array(
+						'base_url' => 'https://oh.example',
+						'api_key'  => 'k',
+						'tools'    => '0',
+					),
+				)
+			)
+		);
 		$this->assertSame( 'none', $oh->connectors()['mode'] );
 		$this->assertSame( array(), $GLOBALS['fc_ai_calls'] );
 	}
 
 	public function test_result_is_stored_per_provider_and_shown_in_the_overview(): void {
-		Checks::put( 'anthropic-1', Connectors::KIND, array( 'checked' => 1, 'mode' => 'settings', 'servers' => array( array( 'name' => 'apify', 'host' => 'mcp.apify.com', 'service' => 'Apify', 'allowed' => 2, 'per_day' => 3, 'tools' => 4, 'missing' => array(), 'status' => 'ok', 'warnings' => array() ) ) ) );
+		Checks::put(
+			'anthropic-1',
+			Connectors::KIND,
+			array(
+				'checked' => 1,
+				'mode'    => 'settings',
+				'servers' => array(
+					array(
+						'name'     => 'apify',
+						'host'     => 'mcp.apify.com',
+						'service'  => 'Apify',
+						'allowed'  => 2,
+						'per_day'  => 3,
+						'tools'    => 4,
+						'missing'  => array(),
+						'status'   => 'ok',
+						'warnings' => array(),
+					),
+				),
+			)
+		);
 		$this->assertNull( Checks::get( 'openhands-1', Connectors::KIND ), 'per provider' );
 		\Factchecker\Connections\Repository::save( $this->claude() );
 		$_GET = array();
@@ -157,5 +231,58 @@ final class ConnectorsTest extends TestCase {
 		$this->assertStringContainsString( 'Linked connectors (MCP)', $html );
 		$this->assertStringContainsString( 'Check connectors', $html );
 		$this->assertStringNotContainsString( 'apify_api_TOKEN', $html );
+	}
+
+	public function test_check_of_a_connector_lists_its_tools_and_warns_about_write_tools(): void {
+		$this->mcp(
+			static fn( string $m ): array => array( 200, 'tools/list' === $m ? array( 'result' => array( 'tools' => array( array( 'name' => 'search-actors' ), array( 'name' => 'delete-actor' ) ) ) ) : array( 'result' => array() ) )
+		);
+		$k = \Factchecker\Connectors\Repository::save(
+			new \Factchecker\Connectors\Connector( '', 'apify', 'Apify', true, 'https://mcp.apify.com', 'apify', 'apify_api_TOKEN0123456789', 'search-actors, delete-actor, gone-tool', 2, 4, '5' )
+		);
+		$s = Connectors::inspect_connector( $k );
+		$this->assertSame( 'ok', $s['status'] );
+		$this->assertSame( 2, $s['tools'] );
+		$this->assertSame( array( 'gone-tool' ), $s['missing'] );
+		$this->assertSame( array( 'delete-actor' ), $s['write'] );
+		$this->assertContains( 'write_tools', $s['warnings'] );
+		$this->assertContains( 'missing_tools', $s['warnings'] );
+		$this->assertStringContainsString(
+			'delete-actor',
+			implode(
+				"\n",
+				array_column(
+					Connectors::lines(
+						array(
+							'mode'    => 'settings',
+							'servers' => array( $s ),
+						)
+					),
+					1
+				)
+			)
+		);
+		$this->assertStringNotContainsString( 'apify_api_TOKEN', serialize( $s ) );
+
+		$off = Connectors::inspect_connector(
+			$k->with(
+				array(
+					'enabled' => false,
+					'per_day' => 0,
+				)
+			)
+		);
+		$this->assertContains( 'off', $off['warnings'] );
+		$this->assertContains( 'no_limit', $off['warnings'] );
+	}
+
+	public function test_inspect_tools_reads_every_assigned_connector(): void {
+		$this->mcp( static fn( string $m ): array => array( 200, 'tools/list' === $m ? array( 'result' => array( 'tools' => array( array( 'name' => 'a' ) ) ) ) : array( 'result' => array() ) ) );
+		$a = \Factchecker\Connectors\Repository::save( new \Factchecker\Connectors\Connector( '', 'apify', 'A', true, 'https://mcp.apify.com', 'apify', 'tok-aaaaaaaaaa', 'a', 1, 1, '1' ) );
+		$t = \Factchecker\Connectors\Repository::save( new \Factchecker\Connectors\Connector( '', 'tavily', 'T', true, 'https://mcp.tavily.com/mcp/', 'tavily', 'tok-bbbbbbbbbb', 'a', 1, 1, '1' ) );
+		$c = \Factchecker\Connectors\Repository::assign( $this->claude( array( 'mcp_enabled' => '0' ) ), array( $a->id, $t->id ) );
+		$r = Connectors::inspect_tools( $c );
+		$this->assertSame( array( 'Apify', 'Tavily' ), array_column( $r['servers'], 'service' ) );
+		$this->assertSame( 'Apify (1), Tavily (1)', Connectors::summary( $r ) );
 	}
 }
