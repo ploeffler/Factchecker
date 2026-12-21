@@ -112,7 +112,7 @@ final class Repair {
 	 * @return int Posts trashed (or that would be).
 	 */
 	public static function duplicates( bool $apply ): int {
-		$ids = get_posts(
+		$ids  = get_posts(
 			array(
 				'post_type'      => 'post',
 				'post_status'    => array( 'publish', 'draft', 'pending', 'future', 'private' ),
