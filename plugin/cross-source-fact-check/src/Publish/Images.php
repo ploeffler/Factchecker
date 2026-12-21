@@ -268,7 +268,7 @@ final class Images {
 		$scene = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $scene ) ) );
 		$place = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $place ) ) );
 		return 'Photorealistic editorial photo, natural light, documentary style. Subject: ' . $scene . '. '
-			. ( '' !== $place ? 'Setting: typical surroundings of ' . $place . ', as an ordinary unspecific place without recognisable landmarks. ' : '' )
+			. ( '' !== $place ? 'Setting: typical surroundings of ' . $place . ', as an ordinary unspecific place without recognisable landmarks, showing the type of place and never a likeness of a concrete building. ' : '' )
 			. 'Show only objects, buildings, vehicles or landscape in an empty scene, without any person, face or crowd, without text, logos or flags.';
 	}
 
@@ -281,12 +281,13 @@ final class Images {
 	/**
 	 * Whether the topic may get an AI image at all.
 	 *
-	 * @param string $title Headline.
-	 * @param string $scene Scene the model described.
-	 * @param bool   $ok    The model\'s own verdict (image_ok).
+	 * @param string $title       Headline.
+	 * @param string $scene       Scene the model described.
+	 * @param bool   $ok          The model\'s own verdict (image_ok).
+	 * @param string $sensitivity Briefing verdict (image_sensitivity); violence never gets an AI image.
 	 */
-	public static function topic_suitable( string $title, string $scene, bool $ok ): bool {
-		if ( ! $ok || '' === trim( $scene ) ) {
+	public static function topic_suitable( string $title, string $scene, bool $ok, string $sensitivity = 'none' ): bool {
+		if ( ! $ok || 'violence' === $sensitivity || '' === trim( $scene ) ) {
 			return false;
 		}
 		if ( preg_match( self::TOPIC_BLOCK, $title ) || preg_match( '/(*UCP)\b(man|men|woman|women|person|people|crowd|child|children|boy|girl|face|faces|portrait|soldier|police officer|president|minister)\b/iu', $scene ) ) {
@@ -358,7 +359,7 @@ final class Images {
 		$source  = self::pick( $articles );
 		$title   = (string) get_the_title( $post_id );
 		$scene   = (string) ( $details['image_scene'] ?? '' );
-		$ai_able = $allow_ai && self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ) );
+		$ai_able = $allow_ai && self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
 		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 );
 		self::trace( $post_id, sprintf( 'plan=%s mode=%s source=%s ai_able=%s default=%d current=%d', $plan, self::mode(), $source ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
@@ -412,7 +413,7 @@ final class Images {
 		foreach ( $articles as $i => $row ) {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
-		$suitable = self::topic_suitable( (string) get_the_title( $post_id ), (string) ( $details['image_scene'] ?? '' ), ! empty( $details['image_ok'] ) );
+		$suitable = self::topic_suitable( (string) get_the_title( $post_id ), (string) ( $details['image_scene'] ?? '' ), ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
 		$ai_able  = self::ai_ready() && Badge::available() && $suitable;
 		$source   = null !== self::pick( $articles );
 		$plan     = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0 );
