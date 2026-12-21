@@ -183,6 +183,45 @@ final class BreakingTest extends TestCase {
 		$this->assertSame( 'x', Headline::pick( array( 'Zwei Tauben getötet' ), 'x' ), 'animals are no core' );
 	}
 
+	public function test_foreign_headline_is_translated_before_publishing(): void {
+		$articles = array(
+			array( 'title' => 'Russia to transport passengers to Crimea by ferry after attack, two dead', 'language' => 'en' ),
+			array( 'title' => 'Ukraine hits Crimean bridge, two dead', 'language' => 'en' ),
+		);
+		$calls    = 0;
+		$result   = Headline::localized(
+			$articles,
+			'de',
+			$articles[0]['title'],
+			static function ( string $title ) use ( &$calls ): string {
+				++$calls;
+				return 'Zwei Tote nach Angriff auf Krim-Brücke';
+			}
+		);
+		$this->assertSame( 'Zwei Tote nach Angriff auf Krim-Brücke', $result['title'] );
+		$this->assertTrue( $result['translated'] );
+		$this->assertSame( 1, $calls );
+	}
+
+	public function test_headline_in_target_language_needs_no_translation(): void {
+		$articles = array(
+			array( 'title' => 'Ukraine hits Crimean bridge, two dead', 'language' => 'en' ),
+			array( 'title' => 'Zwei Tote nach Angriff auf Krim-Brücke', 'language' => 'de' ),
+		);
+		$result   = Headline::localized( $articles, 'de', $articles[0]['title'], static function (): string {
+			throw new RuntimeException( 'no call expected' );
+		} );
+		$this->assertSame( 'Zwei Tote nach Angriff auf Krim-Brücke', $result['title'] );
+		$this->assertFalse( $result['translated'] );
+	}
+
+	public function test_failed_translation_holds_the_post_back(): void {
+		$articles = array( array( 'title' => 'Two dead after bridge attack', 'language' => 'en' ) );
+		$this->assertSame( '', Headline::localized( $articles, 'de', $articles[0]['title'], static fn(): string => '' )['title'] );
+		$this->assertSame( '', Headline::localized( $articles, 'de', $articles[0]['title'], null )['title'] );
+		$this->assertSame( 'Two dead after bridge attack', Headline::localized( $articles, 'en', $articles[0]['title'], null )['title'], 'same language: no translation' );
+	}
+
 	public function test_prompt_asks_for_the_event_before_its_consequences(): void {
 		$this->assertStringContainsString( 'naming first what happened', Checker::SYSTEM );
 		$this->assertStringContainsString( 'the most serious first', Checker::SYSTEM );

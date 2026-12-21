@@ -460,9 +460,15 @@ final class Publisher {
 			'post_type'    => 'post',
 		);
 		$existing_post = (bool) $post_id;
+		$provisional   = '' === trim( (string) ( $event->title ?? '' ) );
 		if ( $post_id ) {
 			$postarr['ID'] = $post_id;
-			$result        = wp_update_post( wp_slash( $postarr ), true );
+			if ( ! $provisional && get_post_meta( $post_id, '_fc_slug_provisional', true ) ) {
+				// The address was formed from the provisional headline; form it again from the title of the check.
+				$postarr['post_name'] = '';
+				delete_post_meta( $post_id, '_fc_slug_provisional' );
+			}
+			$result = wp_update_post( wp_slash( $postarr ), true );
 		} else {
 			$postarr['post_status'] = Approvals::status_for( 'draft' === self::mode() ? 'draft' : 'publish', implode( Categories::SEPARATOR, $data['section_path'] ), $breaking );
 			$postarr['post_author'] = self::author();
@@ -472,6 +478,9 @@ final class Publisher {
 			return 'skip';
 		}
 		$post_id = (int) $result;
+		if ( ! $existing_post && $provisional ) {
+			update_post_meta( $post_id, '_fc_slug_provisional', 1 );
+		}
 		// Save the link at once: if a later step dies, the next run must find this post instead of creating another.
 		Store::save_event( $event_id, array( 'post_id' => $post_id ) );
 		update_post_meta( $post_id, '_fc_event_id', $event_id );
