@@ -48,6 +48,7 @@ final class Plugin {
 		Focus\Focus::register();
 		Related\Related::register();
 		Focus\Page::register();
+		Focus\Menu::register();
 		Focus\Suggest::register();
 		add_filter( 'factchecker_repair_tasks', array( Keywords\Tags::class, 'add_task' ) );
 		add_filter( 'factchecker_repair_run_tags', static fn( $count, $apply ) => Keywords\Tags::run( (bool) $apply ), 10, 2 );

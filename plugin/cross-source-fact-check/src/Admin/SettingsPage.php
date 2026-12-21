@@ -27,6 +27,7 @@ use Factchecker\Sources\FailCount;
 use Factchecker\Publish\SectionNames;
 use Factchecker\Publish\Sections;
 use Factchecker\Publish\Backfill;
+use Factchecker\Focus\Menu;
 use Factchecker\Lang\Target;
 use Factchecker\Run\Triggers;
 
@@ -64,6 +65,7 @@ final class SettingsPage {
 			'factchecker_retention_days'            => array( 14, 1, 365, __( 'Delete reports without a post after this many days', 'cross-source-fact-check' ) ),
 			Images::DEFAULT_OPTION                  => array( 0, 0, 999999999, __( 'Default featured image (media ID, 0 = none)', 'cross-source-fact-check' ) ),
 			Sections::PER_DAY_OPTION                => array( 5, 0, 50, __( 'At most this many new sub-sections per day', 'cross-source-fact-check' ) ),
+			Menu::MAX_OPTION                        => array( 0, 0, 100, __( 'Menu placeholder "Running focus topics": at most this many entries (0 = all)', 'cross-source-fact-check' ) ),
 			Publisher::TITLE_MAX_OPTION             => array( 90, 40, 160, __( 'Title length (characters the AI aims for)', 'cross-source-fact-check' ) ),
 			Publisher::THRESHOLD_OPTION             => array( 2, 1, 10, __( 'Post from this many outlets (officially confirmed events always)', 'cross-source-fact-check' ) ),
 			'factchecker_fulltext_priority_per_run' => array( 12, 0, 100, __( 'Load at most this many pages of events with several outlets first', 'cross-source-fact-check' ) ),
@@ -353,6 +355,7 @@ final class SettingsPage {
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
 			Sections::PER_DAY_OPTION           => array( __( 'When the limit is reached, further posts go into the section only. 0 creates no new sub-sections.', 'cross-source-fact-check' ), __( 'per day', 'cross-source-fact-check' ), true ),
 			Sections::BACKFILL_OPTION          => array( __( 'A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched.', 'cross-source-fact-check' ), '', true ),
+			Menu::MAX_OPTION                   => array( __( 'The menu entry is added in Appearance → Menus, box "Running focus topics". The most active topics come first.', 'cross-source-fact-check' ), __( 'entries', 'cross-source-fact-check' ), false ),
 			Publisher::TITLE_MAX_OPTION        => array( __( 'Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post.', 'cross-source-fact-check' ), __( 'characters', 'cross-source-fact-check' ), false ),
 			Publisher::THRESHOLD_OPTION        => array( __( 'Events with fewer outlets wait until more report; officially confirmed events are always posted.', 'cross-source-fact-check' ), __( 'outlets', 'cross-source-fact-check' ), false ),
 			'factchecker_trigger_on_visit'     => array( __( 'Without a system cron this keeps the plugin running. With an external cron you can switch it off.', 'cross-source-fact-check' ), '', false ),
@@ -385,6 +388,7 @@ final class SettingsPage {
 			Sections::PER_DAY_OPTION           => 'sections',
 			Sections::BACKFILL_OPTION          => 'sections',
 			Categories::DEPTH_OPTION           => 'sections',
+			Menu::MAX_OPTION                   => 'focus',
 			Publisher::THRESHOLD_OPTION        => 'posts',
 			Publisher::TITLE_MAX_OPTION        => 'posts',
 			ClaimReview::OPTION                => 'posts',
@@ -835,6 +839,9 @@ final class SettingsPage {
 	private static function tab_focus(): void {
 		echo '<p class="description">' . esc_html__( 'A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug="…"], the running ones with [factchecker_focus_running].', 'cross-source-fact-check' ) . '</p>';
 		echo '<p><a class="button" href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=' . \Factchecker\Focus\Focus::TAXONOMY ) ) . '">' . esc_html__( 'Manage focus topics', 'cross-source-fact-check' ) . '</a> <a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=sections#fc-repair' ) ) . '">' . esc_html__( 'Assign existing posts by the rules (preview first)', 'cross-source-fact-check' ) . '</a></p>';
+		self::part_start( false );
+		self::number_row( Menu::MAX_OPTION, self::numbers()[ Menu::MAX_OPTION ], self::numbers()[ Menu::MAX_OPTION ][3] );
+		self::part_end( false );
 		$pending = \Factchecker\Focus\Suggest::pending();
 		if ( $pending ) {
 			echo '<h3>' . esc_html__( 'Suggestions of the AI', 'cross-source-fact-check' ) . '</h3><table class="widefat striped" style="max-width:50em"><thead><tr><th>' . esc_html__( 'Post', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th></th></tr></thead><tbody>';

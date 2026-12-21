@@ -278,9 +278,11 @@ final class Page {
 	}
 
 	/**
-	 * Block and shortcode: list of the running focus topics.
+	 * Running focus topics with posts, the one with the most posts first (not the closed, ended or empty ones).
+	 *
+	 * @return \WP_Term[]
 	 */
-	public static function running(): string {
+	public static function running_terms(): array {
 		$terms = get_terms(
 			array(
 				'taxonomy'   => Focus::TAXONOMY,
@@ -289,12 +291,22 @@ final class Page {
 				'order'      => 'DESC',
 			)
 		);
-		$items = '';
+		$found = array();
 		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
 			$to = Focus::time_of( (string) get_term_meta( $term->term_id, 'fc_to', true ), true );
-			if ( ! Rules::running( (string) get_term_meta( $term->term_id, 'fc_status', true ), $to, time() ) ) {
-				continue;
+			if ( Rules::running( (string) get_term_meta( $term->term_id, 'fc_status', true ), $to, time() ) ) {
+				$found[] = $term;
 			}
+		}
+		return $found;
+	}
+
+	/**
+	 * Block and shortcode: list of the running focus topics.
+	 */
+	public static function running(): string {
+		$items = '';
+		foreach ( self::running_terms() as $term ) {
 			$items .= '<li><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a> <span class="fc-muted">(' . (int) $term->count . ')</span></li>';
 		}
 		return '' === $items ? '' : '<ul class="fc-focus-running">' . $items . '</ul>';
