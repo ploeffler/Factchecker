@@ -204,8 +204,9 @@ final class Admin {
 	 *
 	 * @param bool   $ok   Success.
 	 * @param string $text Message.
+	 * @param string $tab  Connector whose tab opens again.
 	 */
-	private static function back( bool $ok, string $text ): void {
+	private static function back( bool $ok, string $text, string $tab = '' ): void {
 		set_transient(
 			self::NOTICE,
 			array(
@@ -214,7 +215,7 @@ final class Admin {
 			),
 			60
 		);
-		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG . '&section=connectors' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG . '&section=connectors' . ( '' !== $tab ? '&tab=' . rawurlencode( $tab ) : '' ) ) );
 		exit;
 	}
 
@@ -238,8 +239,8 @@ final class Admin {
 		if ( 'custom' !== $service && null === Catalog::get( $service ) ) {
 			self::back( false, __( 'Unknown service.', 'cross-source-fact-check' ) );
 		}
-		Repository::save( self::new_connector( $service, $label ) );
-		self::back( true, __( 'Connector added. It stays off until you enter the token and set all limits.', 'cross-source-fact-check' ) );
+		$k = Repository::save( self::new_connector( $service, $label ) );
+		self::back( true, __( 'Connector added. It stays off until you enter the token and set all limits.', 'cross-source-fact-check' ), $k->id );
 	}
 
 	/**
@@ -255,7 +256,7 @@ final class Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() ran; apply_post() sanitizes every field.
 		Repository::save( self::apply_post( $k, wp_unslash( $_POST ) ) );
 		Checks::forget( 'connector:' . $k->id );
-		self::back( true, __( 'Saved.', 'cross-source-fact-check' ) );
+		self::back( true, __( 'Saved.', 'cross-source-fact-check' ), $k->id );
 	}
 
 	/**
@@ -282,7 +283,7 @@ final class Admin {
 			return;
 		}
 		Checks::put( 'connector:' . $k->id, self::KIND, Inspect::inspect_connector( \Factchecker\OAuth\Link::resolve( $k ) ) );
-		self::back( true, __( 'Connector checked.', 'cross-source-fact-check' ) );
+		self::back( true, __( 'Connector checked.', 'cross-source-fact-check' ), $k->id );
 	}
 
 	/**
@@ -344,26 +345,55 @@ final class Admin {
 	 */
 	public static function render(): void {
 		$all = Repository::all();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a tab only.
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		$sel = self::selected_id( $all, $tab );
 		?>
 		<h2><?php esc_html_e( 'Connectors', 'cross-source-fact-check' ); ?></h2>
 		<p class="description"><?php esc_html_e( 'A connector is a tool server (MCP) an AI provider may use while it checks an event, for example to search the web. Each connector has its own token, a list of allowed tools and limits, and is assigned to the AI connections that may use it (in the tab of the connection, at most three). Findings of connectors are only hints: evidence counts only from texts the plugin has stored. The token is sent to the AI provider the connector is assigned to. Without all limits a connector does not run.', 'cross-source-fact-check' ); ?></p>
 		<?php if ( ! $all ) : ?>
 			<p><?php esc_html_e( 'No connector yet.', 'cross-source-fact-check' ); ?></p>
+		<?php else : ?>
+			<div class="fc-tabs-group fc-tabs-server" data-selected="<?php echo esc_attr( $sel ); ?>">
+				<ul class="fc-tablist" role="tablist" aria-label="<?php esc_attr_e( 'Connectors', 'cross-source-fact-check' ); ?>">
+					<?php foreach ( $all as $k ) : ?>
+						<li role="presentation">
+							<a role="tab" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&section=connectors&tab=' . rawurlencode( $k->id ) ) ); ?>" id="fc-conn-tab-<?php echo esc_attr( $k->id ); ?>" aria-controls="fc-conn-<?php echo esc_attr( $k->id ); ?>" data-id="<?php echo esc_attr( $k->id ); ?>" aria-selected="<?php echo esc_attr( $k->id === $sel ? 'true' : 'false' ); ?>"<?php echo $k->id === $sel ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $k->label ); ?></a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<?php foreach ( $all as $k ) : ?>
+					<?php self::render_connector( $k, $k->id === $sel ); ?>
+				<?php endforeach; ?>
+			</div>
 		<?php endif; ?>
-		<?php foreach ( $all as $k ) : ?>
-			<?php self::render_connector( $k ); ?>
-		<?php endforeach; ?>
 		<?php self::render_add(); ?>
 		<?php self::render_total(); ?>
 		<?php
 	}
 
 	/**
+	 * Connector whose tab is open: the one asked for, else the first.
+	 *
+	 * @param Connector[] $all Connectors.
+	 * @param string      $tab Connector id from the address.
+	 */
+	public static function selected_id( array $all, string $tab ): string {
+		foreach ( $all as $k ) {
+			if ( $k->id === $tab ) {
+				return $k->id;
+			}
+		}
+		return $all ? $all[0]->id : '';
+	}
+
+	/**
 	 * One connector with its form, check result and buttons.
 	 *
-	 * @param Connector $k Connector.
+	 * @param Connector $k        Connector.
+	 * @param bool      $selected Whether its tab is open (the others are hidden, also without JavaScript).
 	 */
-	private static function render_connector( Connector $k ): void {
+	private static function render_connector( Connector $k, bool $selected = true ): void {
 		$def   = Catalog::get( $k->service );
 		$fixed = $def && '' !== (string) ( $def['url'] ?? '' );
 		$check = Checks::get( 'connector:' . $k->id, self::KIND );
@@ -375,7 +405,7 @@ final class Admin {
 		}
 		$id = 'fc-conn-' . $k->id;
 		?>
-		<section class="fc-panel" id="<?php echo esc_attr( $id ); ?>">
+		<section class="fc-panel" role="tabpanel" id="<?php echo esc_attr( $id ); ?>" aria-labelledby="fc-conn-tab-<?php echo esc_attr( $k->id ); ?>"<?php echo $selected ? '' : ' hidden'; ?>>
 			<h3><?php echo esc_html( $k->label ); ?> <small>(<?php echo esc_html( $def ? (string) $def['name'] : __( 'own connector', 'cross-source-fact-check' ) ); ?>)</small></h3>
 			<p>
 				<?php echo esc_html( self::usage_line( $k ) ); ?><br>
