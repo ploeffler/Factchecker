@@ -382,11 +382,17 @@ msgstr "Публикациите се изтеглят на всеки 15 мин
 msgid "Fetch now"
 msgstr "Изтегли сега"
 
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Нищо не е изградено наново: първо потвърдете новия sandbox и новата основна сесия."
+
 #. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:723
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Създадени са пясъчникът %1$s и опорният разговор %2$s."
+
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "Sandbox %s се събужда. „Провери ключа и правата“ показва новото състояние."
 
 #: src/Admin/ConnectionsPage.php:777
 #: src/Admin/ConnectionsPage.php:800
@@ -635,9 +641,30 @@ msgstr "Отговорът се очаква от %s UTC. Докато чака,
 msgid "Initialize"
 msgstr "Инициализирай"
 
-#: src/Admin/ConnectionsPage.php:1216
-msgid "Initialize again"
-msgstr "Инициализирай отново"
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Да, създай нов sandbox и нова основна сесия. Старият sandbox остава в OpenHands."
+
+msgid "Rebuild"
+msgstr "Изгради наново"
+
+msgid "Health"
+msgstr "Състояние"
+
+#: src/Focus/Reassign.php:543
+msgid "Resume"
+msgstr "Продължаване"
+
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Прочетено от последното „Провери ключа и правата“. Нищо не се поправя или изтрива автоматично: всяко действие се изпълнява само при щракване."
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Limited"
+msgstr "Ограничено"
+
+msgid "Out of order"
+msgstr "Повреда"
 
 #: src/Admin/ConnectionsPage.php:1241
 #: src/Admin/ConnectionsPage.php:1302
@@ -3559,6 +3586,27 @@ msgstr "OpenHands: стартирането е неуспешно. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: опорният разговор не стартира."
 
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Още не е проверено: щракнете върху „Провери ключа и правата“, за да прочетете състоянието."
+
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "Основната сесия вече не съществува: щракнете върху „Изгради наново“."
+
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "Sandbox е в състояние %s: щракнете върху „Изгради наново“."
+
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "Основната сесия още не е отговорила на последната задача: късен отговор ще бъде поет при следващото изпълнение."
+
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "Sandbox е на пауза: „Продължи“ го събужда, както и следващата проверка."
+
+msgid "The sandbox is running and the base session answers."
+msgstr "Sandbox работи и основната сесия отговаря."
+
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "Sandbox е в състояние %s: щракнете върху „Провери ключа и правата“, за да го прочетете отново."
+
 #: src/AI/OpenHands.php:340
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands още не е инициализиран (пясъчникът и опорният разговор липсват)."
@@ -3576,6 +3624,15 @@ msgstr "OpenHands: пясъчникът е в състояние %s. Моля, �
 #: src/AI/OpenHands.php:363
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: пясъчникът не става готов."
+
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: още няма sandbox. Щракнете върху „Изгради наново“, за да създадете такъв."
+
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: sandbox вече не съществува. Щракнете върху „Изгради наново“."
+
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: събуждането на sandbox не успя (HTTP %d)."
 
 #: src/AI/OpenHands.php:458
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
@@ -4492,10 +4549,6 @@ msgstr "приключило"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. Проверени са %3$d от %4$d публикации, %5$d попадения."
-
-#: src/Focus/Reassign.php:543
-msgid "Resume"
-msgstr "Продължаване"
 
 #: src/Focus/Reassign.php:546
 msgid "Dismiss"

@@ -382,11 +382,17 @@ msgstr "Príspevky sa načítavajú každých 15 minút. To, čo sa tu zmení, v
 msgid "Fetch now"
 msgstr "Načítať teraz"
 
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Nič nebolo obnovené: najprv potvrďte nový sandbox a novú základnú reláciu."
+
 #. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:723
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Vytvorený sandbox %1$s a kotviaca konverzácia %2$s."
+
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "Sandbox %s sa prebúdza. „Skontrolovať kľúč a oprávnenia“ zobrazuje nový stav."
 
 #: src/Admin/ConnectionsPage.php:777
 #: src/Admin/ConnectionsPage.php:800
@@ -635,9 +641,30 @@ msgstr "Odpoveď čaká od %s UTC. Kým čaká, druhá úloha sa neodošle; nesk
 msgid "Initialize"
 msgstr "Inicializovať"
 
-#: src/Admin/ConnectionsPage.php:1216
-msgid "Initialize again"
-msgstr "Inicializovať znova"
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Áno, vytvoriť nový sandbox a novú základnú reláciu. Starý sandbox zostáva v OpenHands."
+
+msgid "Rebuild"
+msgstr "Obnoviť"
+
+msgid "Health"
+msgstr "Stav"
+
+#: src/Focus/Reassign.php:543
+msgid "Resume"
+msgstr "Pokračovať"
+
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Prečítané z posledného „Skontrolovať kľúč a oprávnenia“. Nič sa automaticky neopravuje ani nemaže: každá akcia prebehne len po kliknutí."
+
+msgid "Ready"
+msgstr "Pripravené"
+
+msgid "Limited"
+msgstr "Obmedzené"
+
+msgid "Out of order"
+msgstr "Porucha"
 
 #: src/Admin/ConnectionsPage.php:1241
 #: src/Admin/ConnectionsPage.php:1302
@@ -3568,6 +3595,27 @@ msgstr "OpenHands: spustenie zlyhalo. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: kotviaca konverzácia sa nespúšťa."
 
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Zatiaľ neoverené: kliknutím na „Skontrolovať kľúč a oprávnenia“ načítate stav."
+
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "Základná relácia už neexistuje: kliknite na „Obnoviť“."
+
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "Sandbox je v stave %s: kliknite na „Obnoviť“."
+
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "Základná relácia zatiaľ neodpovedala na poslednú úlohu: neskorú odpoveď prevezme ďalší beh."
+
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "Sandbox je pozastavený: „Pokračovať“ ho prebudí, rovnako ako nasledujúca kontrola."
+
+msgid "The sandbox is running and the base session answers."
+msgstr "Sandbox beží a základná relácia odpovedá."
+
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "Sandbox je v stave %s: kliknutím na „Skontrolovať kľúč a oprávnenia“ ho načítate znova."
+
 #: src/AI/OpenHands.php:340
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands ešte nie je inicializovaný (chýba sandbox a kotviaca konverzácia)."
@@ -3585,6 +3633,15 @@ msgstr "OpenHands: sandbox je v stave %s. Inicializujte znova."
 #: src/AI/OpenHands.php:363
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: sandbox sa nestáva pripraveným."
+
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: sandbox zatiaľ neexistuje. Kliknutím na „Obnoviť“ ho vytvoríte."
+
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: sandbox už neexistuje. Kliknite na „Obnoviť“."
+
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: prebudenie sandboxu zlyhalo (HTTP %d)."
 
 #: src/AI/OpenHands.php:458
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
@@ -4504,10 +4561,6 @@ msgstr "dokončené"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. Skontrolovaných %3$d zo %4$d príspevkov, zhôd: %5$d."
-
-#: src/Focus/Reassign.php:543
-msgid "Resume"
-msgstr "Pokračovať"
 
 #: src/Focus/Reassign.php:546
 msgid "Dismiss"

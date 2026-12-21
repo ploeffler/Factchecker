@@ -382,11 +382,17 @@ msgstr "Articolele sunt preluate la fiecare 15 minute. Ce se modifică aici este
 msgid "Fetch now"
 msgstr "Preia acum"
 
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Nimic nu a fost reconstruit: confirmați mai întâi noul sandbox și noua sesiune de bază."
+
 #. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:723
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Au fost create sandbox-ul %1$s și conversația de ancorare %2$s."
+
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "Sandbox-ul %s se trezește. „Verifică cheia și drepturile” arată noua stare."
 
 #: src/Admin/ConnectionsPage.php:777
 #: src/Admin/ConnectionsPage.php:800
@@ -635,9 +641,30 @@ msgstr "Răspuns în așteptare din %s UTC. Cât timp așteaptă, nu se trimite 
 msgid "Initialize"
 msgstr "Inițializează"
 
-#: src/Admin/ConnectionsPage.php:1216
-msgid "Initialize again"
-msgstr "Inițializează din nou"
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Da, creează un sandbox nou și o sesiune de bază nouă. Sandbox-ul vechi rămâne în OpenHands."
+
+msgid "Rebuild"
+msgstr "Reconstruiește"
+
+msgid "Health"
+msgstr "Stare"
+
+#: src/Focus/Reassign.php:543
+msgid "Resume"
+msgstr "Reia"
+
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Citit din ultima „Verifică cheia și drepturile”. Nimic nu este reparat sau șters automat: fiecare acțiune rulează doar la clic."
+
+msgid "Ready"
+msgstr "Pregătit"
+
+msgid "Limited"
+msgstr "Limitat"
+
+msgid "Out of order"
+msgstr "Defect"
 
 #: src/Admin/ConnectionsPage.php:1241
 #: src/Admin/ConnectionsPage.php:1302
@@ -3568,6 +3595,27 @@ msgstr "OpenHands: pornirea a eșuat. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: conversația de ancorare nu pornește."
 
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Încă neverificat: faceți clic pe „Verifică cheia și drepturile” pentru a citi starea."
+
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "Sesiunea de bază nu mai există: faceți clic pe „Reconstruiește”."
+
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "Sandbox-ul este în starea %s: faceți clic pe „Reconstruiește”."
+
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "Sesiunea de bază nu a răspuns încă la ultima sarcină: un răspuns târziu va fi preluat la următoarea rulare."
+
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "Sandbox-ul este în pauză: „Reia” îl trezește, la fel și următoarea verificare."
+
+msgid "The sandbox is running and the base session answers."
+msgstr "Sandbox-ul rulează și sesiunea de bază răspunde."
+
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "Sandbox-ul este în starea %s: faceți clic pe „Verifică cheia și drepturile” pentru a-l reciti."
+
 #: src/AI/OpenHands.php:340
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands nu este încă inițializat (sandbox-ul și conversația de ancorare lipsesc)."
@@ -3585,6 +3633,15 @@ msgstr "OpenHands: sandbox-ul este în starea %s. Vă rugăm să inițializați 
 #: src/AI/OpenHands.php:363
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: sandbox-ul nu devine pregătit."
+
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: nu există încă un sandbox. Faceți clic pe „Reconstruiește” pentru a crea unul."
+
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: sandbox-ul nu mai există. Faceți clic pe „Reconstruiește”."
+
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: trezirea sandbox-ului a eșuat (HTTP %d)."
 
 #: src/AI/OpenHands.php:458
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
@@ -4504,10 +4561,6 @@ msgstr "încheiat"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. %3$d din %4$d articole verificate, %5$d potriviri."
-
-#: src/Focus/Reassign.php:543
-msgid "Resume"
-msgstr "Reia"
 
 #: src/Focus/Reassign.php:546
 msgid "Dismiss"
