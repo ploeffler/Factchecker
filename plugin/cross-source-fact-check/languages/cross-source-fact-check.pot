@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T13:25:29+00:00\n"
-"Project-Id-Version: Cross-Source Fact Check 1.11.0\n"
+"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
+"Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "X-Domain: cross-source-fact-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -36,7 +36,7 @@ msgstr ""
 
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
-#: src/Admin/EventsPage.php:271
+#: src/Admin/EventsPage.php:294
 #: src/Admin/StatsPage.php:277
 #: src/Admin/StatsPage.php:281
 #: src/Admin/StatsPage.php:303
@@ -208,7 +208,7 @@ msgstr ""
 #: src/Focus/Reassign.php:434
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:196
+#: src/Publish/Repair.php:203
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
@@ -1018,12 +1018,12 @@ msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr ""
 
 #: src/Admin/EventsPage.php:136
-#: src/Publish/Publisher.php:293
+#: src/Publish/Publisher.php:333
 msgid "injured"
 msgstr ""
 
 #: src/Admin/EventsPage.php:136
-#: src/Publish/Publisher.php:293
+#: src/Publish/Publisher.php:333
 msgid "dead"
 msgstr ""
 
@@ -1129,50 +1129,60 @@ msgstr ""
 msgid "Check failed:"
 msgstr ""
 
+#: src/Admin/EventsPage.php:269
+msgid "Stopped by the limit of checks per run."
+msgstr ""
+
+#. translators: 1: checks in the last 24 hours, 2: limit
+#: src/Admin/EventsPage.php:273
+#, php-format
+msgid "Daily limit for checks reached: %1$d of %2$d in the last 24 hours."
+msgstr ""
+
+#: src/Admin/EventsPage.php:278
+msgid "Change in Settings, Grouping & check"
+msgstr ""
+
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:277
+#: src/Admin/EventsPage.php:300
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr ""
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:288
+#: src/Admin/EventsPage.php:311
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr ""
 
-#: src/Admin/EventsPage.php:294
+#: src/Admin/EventsPage.php:317
 msgid "AI not reachable, only the rules applied:"
 msgstr ""
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:302
+#: src/Admin/EventsPage.php:325
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr ""
 
-#: src/Admin/EventsPage.php:307
-msgid "Daily limit reached."
-msgstr ""
-
-#: src/Admin/EventsPage.php:310
+#: src/Admin/EventsPage.php:333
 msgid "AI error:"
 msgstr ""
 
-#: src/Admin/EventsPage.php:323
+#: src/Admin/EventsPage.php:346
 msgid "Fetch now (runs in the background)"
 msgstr ""
 
-#: src/Admin/EventsPage.php:327
+#: src/Admin/EventsPage.php:350
 msgid "No events yet. Add sources or import an OPML list."
 msgstr ""
 
-#: src/Admin/EventsPage.php:330
+#: src/Admin/EventsPage.php:353
 #: src/Display/EventList.php:307
 msgid "Event"
 msgstr ""
 
-#: src/Admin/EventsPage.php:330
+#: src/Admin/EventsPage.php:353
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:46
@@ -1181,29 +1191,33 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: src/Admin/EventsPage.php:330
+#: src/Admin/EventsPage.php:353
 #: src/Display/EventList.php:307
 msgid "Outlets"
 msgstr ""
 
-#: src/Admin/EventsPage.php:330
+#: src/Admin/EventsPage.php:353
 msgid "Reports"
 msgstr ""
 
-#: src/Admin/EventsPage.php:330
+#: src/Admin/EventsPage.php:353
 #: src/Admin/StatsPage.php:185
 msgid "First"
 msgstr ""
 
-#: src/Admin/EventsPage.php:330
+#: src/Admin/EventsPage.php:353
 msgid "Last"
 msgstr ""
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:360
+msgid "(headline is being translated)"
+msgstr ""
+
+#: src/Admin/EventsPage.php:376
 msgid "Check again"
 msgstr ""
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:376
 msgid "Check now"
 msgstr ""
 
@@ -1253,8 +1267,8 @@ msgstr ""
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:248
-#: src/Publish/Repair.php:253
+#: src/Publish/Repair.php:256
+#: src/Publish/Repair.php:267
 msgid "Preview"
 msgstr ""
 
@@ -3659,7 +3673,7 @@ msgstr ""
 msgid "At most this many checks in 24 hours"
 msgstr ""
 
-#: src/Check/CheckStage.php:233
+#: src/Check/CheckStage.php:237
 msgid "Event not found."
 msgstr ""
 
@@ -5244,38 +5258,38 @@ msgstr ""
 msgid "The image service returned no usable image."
 msgstr ""
 
-#: src/Publish/Publisher.php:39
+#: src/Publish/Publisher.php:40
 msgid "publish only after the AI check"
 msgstr ""
 
-#: src/Publish/Publisher.php:40
+#: src/Publish/Publisher.php:41
 msgid "publish at once, the check is added later"
 msgstr ""
 
-#: src/Publish/Publisher.php:41
+#: src/Publish/Publisher.php:42
 msgid "create as draft, editors publish"
 msgstr ""
 
-#: src/Publish/Publisher.php:63
+#: src/Publish/Publisher.php:64
 msgid "as before, with a notice when only teasers were available"
 msgstr ""
 
-#: src/Publish/Publisher.php:64
+#: src/Publish/Publisher.php:65
 msgid "only when at least one outlet gave its full text"
 msgstr ""
 
-#: src/Publish/Publisher.php:65
+#: src/Publish/Publisher.php:66
 msgid "only when at least two outlets report and one of them gave its full text"
 msgstr ""
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:293
+#: src/Publish/Publisher.php:333
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr ""
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:296
+#: src/Publish/Publisher.php:336
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr ""
@@ -5434,45 +5448,45 @@ msgstr[1] ""
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr ""
 
-#: src/Publish/Repair.php:36
+#: src/Publish/Repair.php:43
 msgid "Fix headings in posts"
 msgstr ""
 
-#: src/Publish/Repair.php:37
+#: src/Publish/Repair.php:44
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr ""
 
-#: src/Publish/Repair.php:40
+#: src/Publish/Repair.php:47
 msgid "Merge duplicate sections"
 msgstr ""
 
-#: src/Publish/Repair.php:41
+#: src/Publish/Repair.php:48
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr ""
 
-#: src/Publish/Repair.php:44
+#: src/Publish/Repair.php:51
 msgid "Remove duplicate event posts"
 msgstr ""
 
-#: src/Publish/Repair.php:45
+#: src/Publish/Repair.php:52
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr ""
 
-#: src/Publish/Repair.php:241
+#: src/Publish/Repair.php:249
 msgid "Repair existing posts"
 msgstr ""
 
-#: src/Publish/Repair.php:242
+#: src/Publish/Repair.php:250
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr ""
 
-#: src/Publish/Repair.php:254
-#: src/Publish/Repair.php:265
+#: src/Publish/Repair.php:268
+#: src/Publish/Repair.php:278
 msgid "Apply"
 msgstr ""
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:260
+#: src/Publish/Repair.php:273
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -5480,7 +5494,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:263
+#: src/Publish/Repair.php:276
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -5497,6 +5511,14 @@ msgstr ""
 
 #: src/Publish/Rights.php:44
 msgid "Publish posts"
+msgstr ""
+
+#: src/Publish/TitleRepair.php:48
+msgid "Bring foreign-language titles into the target language"
+msgstr ""
+
+#: src/Publish/TitleRepair.php:49
+msgid "Finds events and posts whose title is still in the language of the source. Apply translates each headline once with a small call (up to 20 per click, click again to go on), removes ticker marks such as \"++\" and updates the posts. Posts you edited are skipped; titles of finished checks are not touched."
 msgstr ""
 
 #: src/Related/Related.php:247

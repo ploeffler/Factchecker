@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.11.0
+Stable tag: 1.11.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -87,6 +87,14 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.11.1 =
+* Fix: events whose title stayed in the language of the source (for example a provisional breaking-news title) are brought into the target language; the new "Foreign-language titles" repair task (Settings, Repair) translates them in small batches with a preview. Ticker marks such as "++" are removed. Posts you edited are skipped.
+* Fix: the daily limit of checks now names the limit and links to its setting when checks stop.
+* Fix: the settings tabs "Rights & pages" to "Breaking news" were empty in 1.11.0 (the repair form was nested in the settings form).
+* Fix: the bundled import lists now carry funding, genre, country and language.
+* Fix: the OAuth hint of a connector is shown only while it is not signed in (fal.ai).
+* Not tested live: the foreign-title repair task and the new limit text on a real site; the display instance is untested.
 
 = 1.11.0 =
 * New: reset of the test system (*Factchecker › Reset*, only in test mode: constant `FACTCHECKER_ALLOW_RESET` or the setting "Test mode" on the Run tab). Preview with numbers, confirmation word, trash by default, batches, log. Settings, keys, sources and focus topics stay. The reset has never been run on a real system.
@@ -212,6 +220,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.11.1 =
+Fixes for 1.11.0: empty settings tabs, foreign-language event titles (new repair task, uses a few AI calls within your limit), limit text, import list metadata, connector OAuth hint. Everything new is off until you use it.
 
 = 1.11.0 =
 New: ready-made source lists (alert feeds are collected but not published), reset for test systems (off unless test mode is on), Romanian and Bulgarian (machine translated). Everything new is off until you use it. Not tested live yet; the display instance and the translation linkage are untested.
