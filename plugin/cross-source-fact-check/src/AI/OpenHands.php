@@ -30,6 +30,12 @@ final class OpenHands extends Base {
 
 	public const OPT_PENDING = 'factchecker_openhands_pending';
 
+	/** States of the wake-up at run start, see Warmup. */
+	public const WAKE_RUNNING  = 'running';
+	public const WAKE_SLEEPING = 'sleeping';
+	public const WAKE_STARTING = 'starting';
+	public const WAKE_MISSING  = 'missing';
+
 	/** Seconds the agent may stay silent after a non-JSON message before a correction is requested. */
 	private const GRACE = 60;
 	/** Poll intervals in seconds; the last one repeats. */
@@ -364,6 +370,78 @@ final class OpenHands extends Base {
 			}
 			self::pause( 3 );
 		}
+	}
+
+	/**
+	 * Wakes the sandbox and with it the anchor conversation, without waiting for the start.
+	 *
+	 * Only an existing sandbox is resumed; nothing is created and no message is sent, so
+	 * no model runs and no pending task is disturbed. The actual check later finds the
+	 * sandbox running or keeps using the regular wait of ensure_running().
+	 *
+	 * @return array{state:string,status:string,error:string} State, observed sandbox status, error text.
+	 * @throws AiException When the server cannot be reached or refuses the resume.
+	 */
+	public function wake(): array {
+		if ( '' === trim( $this->setting( 'api_key' ) ) ) {
+			return array(
+				'state'  => self::WAKE_MISSING,
+				'status' => 'nokey',
+				'error'  => '',
+			);
+		}
+		$id = (string) get_option( self::OPT_CONVERSATION, '' );
+		if ( '' === $id ) {
+			return array(
+				'state'  => self::WAKE_MISSING,
+				'status' => 'missing',
+				'error'  => '',
+			);
+		}
+		$conversation = $this->conversation( $id );
+		if ( null === $conversation ) {
+			return array(
+				'state'  => self::WAKE_MISSING,
+				'status' => 'gone',
+				'error'  => '',
+			);
+		}
+		$status = strtoupper( (string) ( $conversation['sandbox_status'] ?? '' ) );
+		if ( 'RUNNING' === $status ) {
+			return array(
+				'state'  => self::WAKE_RUNNING,
+				'status' => $status,
+				'error'  => '',
+			);
+		}
+		if ( in_array( $status, array( 'MISSING', 'ERROR' ), true ) ) {
+			return array(
+				'state'  => self::WAKE_MISSING,
+				'status' => $status,
+				'error'  => '',
+			);
+		}
+		if ( in_array( $status, array( 'PAUSED', 'SLEEPING' ), true ) ) {
+			$sandbox = (string) ( $conversation['sandbox_id'] ?? get_option( self::OPT_SANDBOX, '' ) );
+			if ( '' === $sandbox ) {
+				return array(
+					'state'  => self::WAKE_MISSING,
+					'status' => 'missing',
+					'error'  => '',
+				);
+			}
+			Http::ok( 'POST', $this->base() . '/api/v1/sandboxes/' . rawurlencode( $sandbox ) . '/resume', $this->headers(), array(), 30 );
+			return array(
+				'state'  => self::WAKE_SLEEPING,
+				'status' => $status,
+				'error'  => '',
+			);
+		}
+		return array(
+			'state'  => self::WAKE_STARTING,
+			'status' => $status,
+			'error'  => '',
+		);
 	}
 
 	/** {@inheritDoc} */
