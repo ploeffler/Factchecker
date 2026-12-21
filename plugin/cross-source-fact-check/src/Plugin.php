@@ -30,6 +30,7 @@ final class Plugin {
 		Mirror\Display::register();
 		Mirror\Queue::register();
 		Mirror\Receiver::register();
+		Mirror\Translations::register();
 		Mirror\Pickup::register();
 		Mirror\Puller::register();
 		Mirror\Reconcile::register();
