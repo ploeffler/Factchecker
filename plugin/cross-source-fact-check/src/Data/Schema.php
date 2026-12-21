@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '7';
+	public const VERSION = '8';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
@@ -70,10 +70,12 @@ final class Schema {
   first_seen_at int(10) unsigned NOT NULL DEFAULT 0,
   updated_at int(10) unsigned NOT NULL DEFAULT 0,
   event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  confirm_event bigint(20) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY  (id),
   UNIQUE KEY uid (uid),
   KEY source_id (source_id),
   KEY event_id (event_id),
+  KEY confirm_event (confirm_event),
   KEY first_seen_at (first_seen_at)
 ) {$charset};
 CREATE TABLE {$events} (
