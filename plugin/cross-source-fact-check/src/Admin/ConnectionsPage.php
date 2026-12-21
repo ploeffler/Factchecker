@@ -937,6 +937,9 @@ final class ConnectionsPage {
 		}
 		?>
 		<h2 id="fc-group-<?php echo esc_attr( $type ); ?>" class="screen-reader-text"><?php echo esc_html( $title ); ?></h2>
+		<?php if ( in_array( $type, array( 'search', 'fetch' ), true ) ) : ?>
+			<div class="notice notice-info inline"><p><?php esc_html_e( 'These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release.', 'cross-source-fact-check' ); ?></p></div>
+		<?php endif; ?>
 		<div class="fc-tabs-group" data-selected="<?php echo esc_attr( $sel ); ?>">
 			<?php if ( $conns ) : ?>
 				<ul class="fc-tablist" role="tablist" aria-label="<?php echo esc_attr( $title ); ?>">

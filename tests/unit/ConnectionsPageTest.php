@@ -193,6 +193,14 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertSame( 1, substr_count( $html, 'nav-tab nav-tab-active' ) );
 	}
 
+	public function test_direct_search_and_fetch_connections_are_named_as_replacement(): void {
+		\Factchecker\Fetch\Providers::register();
+		foreach ( array( 'search', 'fetch' ) as $section ) {
+			$this->assertStringContainsString( 'are the replacement', $this->page( array( 'section' => $section ) ), $section );
+		}
+		$this->assertStringNotContainsString( 'are the replacement', $this->page( array( 'section' => 'ai' ) ) );
+	}
+
 	public function test_currency_and_group_sections_show_only_their_own_content(): void {
 		Repository::save( $this->claude() );
 		$currency = $this->page( array( 'section' => 'currency' ) );
