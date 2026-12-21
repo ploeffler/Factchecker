@@ -106,7 +106,77 @@ final class Tools {
 				$list[] = $config;
 			}
 		}
-		return $list;
+		return self::unique_names( $list );
+	}
+
+	/**
+	 * Starts a check with tools: the connectors with room today, each counted as one check. Empty when none may run.
+	 *
+	 * @param Connection $c Connection.
+	 * @return array<int,array{id:string,url:string,name:string,token:string,tools:string[],per_day:int,max_calls:int,cost_limit_usd:float,run_cap:float}>
+	 */
+	public static function start( Connection $c ): array {
+		$configs = self::usable( $c );
+		if ( $configs && '' === $configs[0]['id'] ) {
+			self::count( $c );
+			return $configs;
+		}
+		foreach ( $configs as $config ) {
+			$k = ConnectorRepository::get( $config['id'] );
+			if ( $k ) {
+				Budget::count( $k );
+			}
+		}
+		return $configs;
+	}
+
+	/**
+	 * Books the cost of a check with tools: the old fields as before, connectors by their share of the
+	 * tool calls in the log (no calls: evenly), an approximation.
+	 *
+	 * @param Connection                       $c       Connection.
+	 * @param array<int,array<string,mixed>>   $configs Result of start().
+	 * @param float                            $usd     Cost in US dollars.
+	 * @param array<int,array<string,mixed>>   $log     Tool log (field "server" = name of the server).
+	 */
+	public static function settle( Connection $c, array $configs, float $usd, array $log ): void {
+		if ( ! $configs ) {
+			return;
+		}
+		if ( '' === $configs[0]['id'] ) {
+			self::add_cost( $c, $usd );
+			return;
+		}
+		$calls = array();
+		foreach ( $configs as $config ) {
+			$calls[ $config['id'] ] = count( array_filter( $log, static fn( $e ): bool => is_array( $e ) && ( $e['server'] ?? '' ) === $config['name'] ) );
+		}
+		$sum = array_sum( $calls );
+		foreach ( $configs as $config ) {
+			$k = ConnectorRepository::get( $config['id'] );
+			if ( $k ) {
+				Budget::add_cost( $k, $usd * ( $sum > 0 ? $calls[ $config['id'] ] / $sum : 1 / count( $configs ) ) );
+			}
+		}
+	}
+
+	/**
+	 * Gives every server a different name (two connectors may share one): later ones get the connector id.
+	 *
+	 * @param array<int,array<string,mixed>> $configs Configs.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private static function unique_names( array $configs ): array {
+		$seen = array();
+		foreach ( $configs as $i => $config ) {
+			$name = (string) $config['name'];
+			if ( isset( $seen[ $name ] ) ) {
+				$name = substr( $name . '-' . (string) preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $config['id'] ), 0, 64 );
+			}
+			$seen[ $name ]         = true;
+			$configs[ $i ]['name'] = $name;
+		}
+		return $configs;
 	}
 
 	/**
@@ -224,14 +294,22 @@ final class Tools {
 	}
 
 	/**
-	 * Instruction added to the prompt of a check with tools: the limits the model should keep.
+	 * Instruction added to the prompt of a check with tools: the limits the model should keep. One shared cap
+	 * of calls for all servers (the lowest of their settings).
 	 *
-	 * @param array<string,mixed> $config Result of config().
+	 * @param array<string,mixed> $config One config, or a list of configs (see usable()).
 	 */
 	public static function rules( array $config ): string {
-		$text = sprintf( 'You may call tools at most %d times. ', (int) $config['max_calls'] );
-		if ( $config['run_cap'] > 0 ) {
-			$text .= sprintf( 'When a tool starts a paid service run, limit its price to %s US dollars (for Apify actors set callOptions.maxTotalChargeUsd to that value, not in the actor input). ', rtrim( rtrim( number_format( (float) $config['run_cap'], 4, '.', '' ), '0' ), '.' ) );
+		$configs = isset( $config['url'] ) ? array( $config ) : $config;
+		$max     = 0;
+		foreach ( $configs as $one ) {
+			$max = 0 === $max ? (int) $one['max_calls'] : min( $max, (int) $one['max_calls'] );
+		}
+		$text = sprintf( 'You may call tools at most %d times in total. ', $max );
+		foreach ( $configs as $one ) {
+			if ( $one['run_cap'] > 0 ) {
+				$text .= sprintf( 'When a tool of the server "%1$s" starts a paid service run, limit its price to %2$s US dollars (for Apify actors set callOptions.maxTotalChargeUsd to that value, not in the actor input). ', (string) $one['name'], rtrim( rtrim( number_format( (float) $one['run_cap'], 4, '.', '' ), '0' ), '.' ) );
+			}
 		}
 		return trim( $text );
 	}

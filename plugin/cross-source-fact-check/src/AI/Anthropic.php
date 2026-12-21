@@ -64,11 +64,10 @@ final class Anthropic extends Base implements ToolCapable {
 
 	/** {@inheritDoc} */
 	public function complete_with_tools( string $system, string $user, array $schema ): array {
-		$config = Tools::config( $this->connection );
-		if ( null === $config ) {
+		$config = Tools::start( $this->connection );
+		if ( ! $config ) {
 			throw new AiException( esc_html__( 'Tools are not set up.', 'cross-source-fact-check' ) );
 		}
-		Tools::count( $this->connection );
 		$log    = array();
 		$answer = $this->guarded(
 			function () use ( $system, $user, $schema, $config, &$log ): array {
@@ -76,7 +75,7 @@ final class Anthropic extends Base implements ToolCapable {
 				$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
 				$log  = is_array( $data ) ? Tools::log_from_blocks( (array) ( $data['content'] ?? array() ), $this->connection ) : array();
 				$cost = $this->cost( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ) );
-				Tools::add_cost( $this->connection, $cost );
+				Tools::settle( $this->connection, $config, $cost, $log );
 				return array( self::parse( $data ), $cost, array( (int) ( $use['input_tokens'] ?? 0 ), (int) ( $use['output_tokens'] ?? 0 ), 0 ) );
 			},
 			$this->estimate( $system, $user )
@@ -295,7 +294,7 @@ final class Anthropic extends Base implements ToolCapable {
 	 * @param string              $system System prompt.
 	 * @param string              $user   User prompt.
 	 * @param array<string,mixed> $schema JSON schema.
-	 * @param array<string,mixed>|null $tools Tool settings (see Tools::config()) or null.
+	 * @param array<mixed>|null $tools One config (see Tools::config()) or a list of configs (see Tools::usable()), or null.
 	 * @return mixed Decoded response.
 	 * @throws AiException On failure.
 	 */
@@ -303,25 +302,26 @@ final class Anthropic extends Base implements ToolCapable {
 		$headers = $this->headers();
 		$extra   = array();
 		if ( $tools ) {
+			$tools                      = isset( $tools['url'] ) ? array( $tools ) : $tools; // One config or a list.
 			$headers['anthropic-beta'] .= ',' . self::MCP_BETA;
 			$extra                      = array(
-				'mcp_servers' => array(
-					array(
-						'type'                => 'url',
-						'url'                 => $tools['url'],
-						'name'                => $tools['name'],
-						'authorization_token' => $tools['token'],
-					),
-				),
-				'tools'       => array(
-					array(
-						'type'            => 'mcp_toolset',
-						'mcp_server_name' => $tools['name'],
-						'default_config'  => array( 'enabled' => false ),
-						'configs'         => array_fill_keys( $tools['tools'], array( 'enabled' => true ) ),
-					),
-				),
+				'mcp_servers' => array(),
+				'tools'       => array(),
 			);
+			foreach ( $tools as $server ) {
+				$extra['mcp_servers'][] = array(
+					'type'                => 'url',
+					'url'                 => $server['url'],
+					'name'                => $server['name'],
+					'authorization_token' => $server['token'],
+				);
+				$extra['tools'][]       = array(
+					'type'            => 'mcp_toolset',
+					'mcp_server_name' => $server['name'],
+					'default_config'  => array( 'enabled' => false ),
+					'configs'         => array_fill_keys( $server['tools'], array( 'enabled' => true ) ),
+				);
+			}
 		}
 		return Http::ok(
 			'POST',

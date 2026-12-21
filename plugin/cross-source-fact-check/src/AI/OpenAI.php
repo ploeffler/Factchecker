@@ -45,11 +45,10 @@ final class OpenAI extends OpenAICompatible implements ToolCapable {
 
 	/** {@inheritDoc} */
 	public function complete_with_tools( string $system, string $user, array $schema ): array {
-		$config = Tools::config( $this->connection );
-		if ( null === $config ) {
+		$config = Tools::start( $this->connection );
+		if ( ! $config ) {
 			throw new AiException( esc_html__( 'Tools are not set up.', 'cross-source-fact-check' ) );
 		}
-		Tools::count( $this->connection );
 		$log    = array();
 		$answer = $this->guarded(
 			function () use ( $system, $user, $schema, $config, &$log ): array {
@@ -59,7 +58,7 @@ final class OpenAI extends OpenAICompatible implements ToolCapable {
 				$in   = (int) ( $use['input_tokens'] ?? 0 );
 				$out  = (int) ( $use['output_tokens'] ?? 0 );
 				$cost = $this->cost( $in, $out );
-				Tools::add_cost( $this->connection, $cost );
+				Tools::settle( $this->connection, $config, $cost, $log );
 				return array( self::parse_response( $data ), $cost, array( $in, $out, (int) ( $use['output_tokens_details']['reasoning_tokens'] ?? 0 ) ) );
 			},
 			$this->estimate( $system, $user )
@@ -78,26 +77,30 @@ final class OpenAI extends OpenAICompatible implements ToolCapable {
 	 * @param string                    $system Instructions.
 	 * @param string                    $user   Input.
 	 * @param array<string,mixed>|null  $schema JSON schema of the answer, null for a free answer.
-	 * @param array<string,mixed>       $config Tool settings (see Tools::config()).
+	 * @param array<mixed>             $config One config (see Tools::config()) or a list of configs (see Tools::usable()).
 	 * @param int                       $max    Output token cap, 0 = none.
 	 * @return array<string,mixed>
 	 */
 	public function responses_body( string $system, string $user, ?array $schema, array $config, int $max = 0 ): array {
-		$body = array(
+		$servers   = isset( $config['url'] ) ? array( $config ) : $config; // One config or a list.
+		$body      = array(
 			'model'        => $this->model(),
 			'instructions' => $system,
 			'input'        => $user,
-			'tools'        => array(
-				array(
-					'type'             => 'mcp',
-					'server_label'     => $config['name'],
-					'server_url'       => $config['url'],
-					'authorization'    => $config['token'],
-					'allowed_tools'    => $config['tools'],
-					'require_approval' => 'never',
-				),
-			),
+			'tools'        => array(),
 		);
+		$max_calls = 0;
+		foreach ( $servers as $server ) {
+			$body['tools'][] = array(
+				'type'             => 'mcp',
+				'server_label'     => $server['name'],
+				'server_url'       => $server['url'],
+				'authorization'    => $server['token'],
+				'allowed_tools'    => $server['tools'],
+				'require_approval' => 'never',
+			);
+			$max_calls       = 0 === $max_calls ? (int) $server['max_calls'] : min( $max_calls, (int) $server['max_calls'] );
+		}
 		if ( null !== $schema ) {
 			$body['text'] = array(
 				'format' => array(
@@ -111,8 +114,8 @@ final class OpenAI extends OpenAICompatible implements ToolCapable {
 		if ( $max > 0 ) {
 			$body['max_output_tokens'] = $max;
 		}
-		if ( ! empty( $config['max_calls'] ) ) {
-			$body['max_tool_calls'] = (int) $config['max_calls']; // Hard cap of the Responses API.
+		if ( $max_calls > 0 ) {
+			$body['max_tool_calls'] = $max_calls; // Hard cap of the Responses API, shared by all servers.
 		}
 		return $body;
 	}
