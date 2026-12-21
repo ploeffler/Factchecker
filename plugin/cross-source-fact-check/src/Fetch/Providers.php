@@ -49,7 +49,7 @@ final class Providers {
 	 * @param string $purpose search or fetch.
 	 */
 	public static function available( string $purpose ): bool {
-		return (bool) self::usable( $purpose );
+		return (bool) self::usable( $purpose ) || ConnectorSource::available( $purpose );
 	}
 
 	/**
@@ -77,6 +77,10 @@ final class Providers {
 	 * @return array<int,array{url:string,title:string,text:string,published:int}>|null Null when unavailable or failed.
 	 */
 	public static function search( string $query, array $options = array() ): ?array {
+		$found = ConnectorSource::search( $query, $options );
+		if ( $found ) {
+			return $found;
+		}
 		foreach ( self::usable( 'search' ) as $c ) {
 			if ( Yep::id() !== $c->driver ) {
 				continue;
@@ -96,6 +100,38 @@ final class Providers {
 	 * @return string|null Text, null when unavailable or empty.
 	 */
 	public static function extract( string $url ): ?string {
+		$found = self::extract_with_origin( $url );
+		return $found ? $found['text'] : null;
+	}
+
+	/**
+	 * Article text of an address and where it came from: first the connectors (checked against robots.txt
+	 * and the paywall stage), then the direct connections as the replacement.
+	 *
+	 * @param string $url Address (robots.txt must have been checked).
+	 * @return array{text:string,origin:string}|null
+	 */
+	public static function extract_with_origin( string $url ): ?array {
+		$text = ConnectorSource::extract( $url );
+		if ( null !== $text ) {
+			return array(
+				'text'   => $text,
+				'origin' => ConnectorSource::ORIGIN,
+			);
+		}
+		$text = self::extract_direct( $url );
+		return null === $text ? null : array(
+			'text'   => $text,
+			'origin' => 'linked_article',
+		);
+	}
+
+	/**
+	 * Article text from the direct connections (Tavily, Apify), in their order.
+	 *
+	 * @param string $url Address.
+	 */
+	private static function extract_direct( string $url ): ?string {
 		foreach ( self::usable( 'fetch' ) as $c ) {
 			if ( Tavily::id() === $c->driver ) {
 				$text = self::run( $c, static fn( Connection $x ): ?string => Tavily::extract( $x, $url ), Tavily::PRICE );

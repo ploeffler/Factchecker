@@ -451,12 +451,12 @@ final class WebSource {
 			if ( 'ok' !== $page['status'] ) {
 				$status    = $page['status'];
 				$remote_ok = in_array( $status, array( 'network_error', 'http_error' ), true ) && Providers::available( 'fetch' ) && Robots::url_allowed( $item['url'] );
-				$remote    = $remote_ok ? Providers::extract( $item['url'] ) : null;
+				$remote    = $remote_ok ? Providers::extract_with_origin( $item['url'] ) : null;
 				if ( null === $remote || '' === $title ) {
 					return null;
 				}
-				$text   = Text::prose( $remote );
-				$origin = 'linked_article';
+				$text   = Text::prose( $remote['text'] );
+				$origin = $remote['origin'];
 				$status = 'success';
 			} else {
 				$meta = FullText::page_meta( $page['body'] );
