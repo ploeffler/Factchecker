@@ -10,13 +10,15 @@ namespace Factchecker\AI;
 
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Status;
+use Factchecker\Mcp\Loop;
+use Factchecker\Mcp\ToolChat;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * OpenAI-compatible provider with configurable base URL.
  */
-class OpenAICompatible extends Base {
+class OpenAICompatible extends Base implements ToolCapable, ToolChat {
 
 	/** {@inheritDoc} */
 	public static function id(): string {
@@ -45,6 +47,7 @@ class OpenAICompatible extends Base {
 					'1' => __( 'Yes, free or local', 'cross-source-fact-check' ),
 				),
 			),
+			'connectors'    => Tools::fields()['connectors'],
 		);
 	}
 
@@ -124,6 +127,84 @@ class OpenAICompatible extends Base {
 		);
 	}
 
+	/** {@inheritDoc} */
+	public function tools_ready(): bool {
+		return Tools::ready( $this->connection );
+	}
+
+	/** {@inheritDoc} */
+	public function complete_with_tools( string $system, string $user, array $schema ): array {
+		$out = $this->guarded(
+			function () use ( $system, $user, $schema ): array {
+				$run = Loop::run( $this, $this->connection, $system, $user, $schema );
+				return array( $run, $this->cost( $run['tokens'][0], $run['tokens'][1] ), array( $run['tokens'][0], $run['tokens'][1], 0 ) );
+			},
+			$this->estimate( $system, $user )
+		);
+		return array(
+			'answer' => $out['answer'],
+			'tools'  => $out['tools'],
+		);
+	}
+
+	/** {@inheritDoc} */
+	public function tool_round( array $messages, array $functions ): array {
+		$body    = array(
+			'model'    => $this->model(),
+			'messages' => $messages,
+			'tools'    => array_map(
+				static fn( array $f ): array => array(
+					'type'     => 'function',
+					'function' => $f,
+				),
+				$functions
+			),
+		);
+		$data    = Http::ok( 'POST', $this->base() . '/chat/completions', $this->headers(), $body, 600 );
+		$message = is_array( $data ) && is_array( $data['choices'][0]['message'] ?? null ) ? $data['choices'][0]['message'] : array();
+		$calls   = array();
+		foreach ( (array) ( $message['tool_calls'] ?? array() ) as $i => $call ) {
+			$fn   = is_array( $call ) ? (array) ( $call['function'] ?? array() ) : array();
+			$args = $fn['arguments'] ?? array();
+			if ( is_string( $args ) ) {
+				$args = json_decode( $args, true );
+			}
+			if ( '' !== (string) ( $fn['name'] ?? '' ) ) {
+				$calls[] = array(
+					'id'   => (string) ( $call['id'] ?? 'call_' . $i ),
+					'name' => (string) $fn['name'],
+					'args' => is_array( $args ) ? $args : array(),
+				);
+			}
+		}
+		$use = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
+		return array(
+			'message' => $message,
+			'content' => is_string( $message['content'] ?? null ) ? $message['content'] : '',
+			'calls'   => $calls,
+			'tokens'  => array( (int) ( $use['prompt_tokens'] ?? 0 ), (int) ( $use['completion_tokens'] ?? 0 ) ),
+		);
+	}
+
+	/** {@inheritDoc} */
+	public function tool_result( string $id, string $name, string $text ): array {
+		return array(
+			'role'         => 'tool',
+			'tool_call_id' => $id,
+			'content'      => $text,
+		);
+	}
+
+	/** {@inheritDoc} */
+	public function tool_final( array $messages, array $schema ): array {
+		$data = $this->chat_messages( $messages, $schema );
+		$use  = is_array( $data ) ? (array) ( $data['usage'] ?? array() ) : array();
+		return array(
+			'answer' => self::parse( $data ),
+			'tokens' => array( (int) ( $use['prompt_tokens'] ?? 0 ), (int) ( $use['completion_tokens'] ?? 0 ) ),
+		);
+	}
+
 	/**
 	 * Sends the chat completion request.
 	 *
@@ -134,9 +215,8 @@ class OpenAICompatible extends Base {
 	 * @throws AiException On failure.
 	 */
 	private function chat( string $system, string $user, array $schema ) {
-		$body                  = array(
-			'model'           => $this->model(),
-			'messages'        => array(
+		return $this->chat_messages(
+			array(
 				array(
 					'role'    => 'system',
 					'content' => $system,
@@ -146,6 +226,22 @@ class OpenAICompatible extends Base {
 					'content' => $user,
 				),
 			),
+			$schema
+		);
+	}
+
+	/**
+	 * Sends a chat completion request for messages, the answer in the schema.
+	 *
+	 * @param array<int,array<string,mixed>> $messages Messages.
+	 * @param array<string,mixed>            $schema   JSON schema.
+	 * @return mixed Decoded response.
+	 * @throws AiException On failure.
+	 */
+	private function chat_messages( array $messages, array $schema ) {
+		$body                  = array(
+			'model'           => $this->model(),
+			'messages'        => $messages,
 			'response_format' => array(
 				'type'        => 'json_schema',
 				'json_schema' => array(
