@@ -25,6 +25,7 @@ final class Plugin {
 		Data\Schema::maybe_install();
 		AI\Registry::register();
 		Connections\Repository::register();
+		Connectors\Repository::register();
 		Fetch\Providers::register();
 		Mirror\Display::register();
 		Mirror\Queue::register();
