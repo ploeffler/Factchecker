@@ -189,6 +189,30 @@ final class ConnectorAdminTest extends TestCase {
 		$this->assertStringContainsString( 'name="f[token]"', $html );
 	}
 
+	public function test_connectors_are_tabs_and_only_the_chosen_one_is_open(): void {
+		$a = $this->saved( 'apify', array( 'label' => 'Erste' ) );
+		$b = Repository::save( Admin::new_connector( 'custom', 'Zweite' ) );
+		$this->assertSame( $a->id, Admin::selected_id( array( $a, $b ), '' ), 'first one by default' );
+		$this->assertSame( $a->id, Admin::selected_id( array( $a, $b ), 'unknown' ) );
+		$this->assertSame( $b->id, Admin::selected_id( array( $a, $b ), $b->id ) );
+		$this->assertSame( '', Admin::selected_id( array(), 'x' ) );
+
+		$_GET = array(
+			'section' => 'connectors',
+			'tab'     => $b->id,
+		);
+		ob_start();
+		ConnectionsPage::render();
+		$html = (string) ob_get_clean();
+		$_GET = array();
+		$this->assertStringContainsString( 'role="tablist"', $html );
+		$this->assertMatchesRegularExpression( '/section=connectors(&#038;|&amp;|&)tab=' . preg_quote( $a->id, '/' ) . '/', $html, 'tabs are plain links, usable without JavaScript' );
+		$this->assertSame( 2, substr_count( $html, 'role="tabpanel"' ) );
+		$this->assertSame( 1, substr_count( $html, 'aria-selected="true"' ) );
+		$this->assertMatchesRegularExpression( '/id="fc-conn-' . preg_quote( $a->id, '/' ) . '"[^>]* hidden>/', $html );
+		$this->assertDoesNotMatchRegularExpression( '/id="fc-conn-' . preg_quote( $b->id, '/' ) . '"[^>]* hidden>/', $html );
+	}
+
 	public function test_connection_tab_shows_the_choice_for_every_provider(): void {
 		$k = $this->saved();
 		Connections::save( Repository::assign( $this->claude(), array( $k->id ) ) );
