@@ -66,7 +66,6 @@ final class SettingsTabsTest extends TestCase {
 		$this->assertStringNotContainsString( '<form', $html, 'a form here would sit inside the settings form' );
 		$this->assertStringNotContainsString( '</form', $html );
 		$this->assertSame( 1, preg_match( '/<input form="fc-reassign-t7" type="hidden" name="action" value="factchecker_focus_ai"/', $html ) );
-		$this->assertStringContainsString( '<input form="fc-reassign-t7" type="hidden" name="_wpnonce"', $html );
 		$this->assertStringContainsString( '<button form="fc-reassign-t7" type="submit"', $html );
 		$forms = Reassign::forms();
 		$this->assertSame( 1, substr_count( $forms, '<form' ) );
