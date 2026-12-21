@@ -35,6 +35,11 @@ final class Secrets {
 				}
 			}
 		}
+		if ( $c ) { // Tokens of the connectors assigned to this connection.
+			foreach ( \Factchecker\Connectors\Repository::assigned( $c ) as $connector ) {
+				$text = $connector->mask( $text );
+			}
+		}
 		$text = (string) preg_replace( '/\bBearer\s+[A-Za-z0-9._~+\/=-]{8,}/i', 'Bearer ***', $text );
 		$text = (string) preg_replace( '/\b(Key|Basic)\s+(?=[A-Za-z0-9._~+\/=-]*\d)[A-Za-z0-9._~+\/=-]{8,}/', '$1 ***', $text ); // Only tokens with a digit: "Key rejected" stays readable.
 		$text = (string) preg_replace( '/\b(?:sk|pk|rk)-[A-Za-z0-9_-]{8,}/', '***', $text );
