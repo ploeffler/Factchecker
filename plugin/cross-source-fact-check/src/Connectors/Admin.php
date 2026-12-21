@@ -34,6 +34,7 @@ final class Admin {
 		foreach ( array( 'add', 'save', 'delete', 'check', 'total', 'adopt' ) as $action ) {
 			add_action( 'admin_post_factchecker_connector_' . $action, array( self::class, 'action_' . $action ) );
 		}
+		\Factchecker\OAuth\Admin::register();
 	}
 
 	// ---------------------------------------------------------------- pure parts.
@@ -110,6 +111,7 @@ final class Admin {
 	 * @return string[] Lines of text.
 	 */
 	public static function warning_lines( Connector $k ): array {
+		$k     = \Factchecker\OAuth\Link::placeholder( $k );
 		$entry = Inspect::inspect_connector_offline( $k );
 		$lines = array();
 		foreach ( Inspect::lines(
@@ -279,7 +281,7 @@ final class Admin {
 			self::back( false, __( 'Connector not found.', 'cross-source-fact-check' ) );
 			return;
 		}
-		Checks::put( 'connector:' . $k->id, self::KIND, Inspect::inspect_connector( $k ) );
+		Checks::put( 'connector:' . $k->id, self::KIND, Inspect::inspect_connector( \Factchecker\OAuth\Link::resolve( $k ) ) );
 		self::back( true, __( 'Connector checked.', 'cross-source-fact-check' ) );
 	}
 
@@ -417,6 +419,7 @@ final class Admin {
 				</table>
 				<?php submit_button( __( 'Save', 'cross-source-fact-check' ), 'primary', 'submit', false ); ?>
 			</form>
+			<?php \Factchecker\OAuth\Admin::render_box( $k ); ?>
 			<?php if ( null !== $check ) : ?>
 				<ul class="fc-rights">
 					<?php
