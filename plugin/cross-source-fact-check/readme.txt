@@ -48,7 +48,7 @@ Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted mod
 
 = Which languages are supported? =
 
-The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch and Portuguese translations. All translations except German are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
+The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch, Portuguese, Romanian and Bulgarian translations. All translations except German are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
 
 = Does the plugin decide what is true? =
 
@@ -89,6 +89,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 == Changelog ==
 
 = 1.11.0 =
+* New: Romanian (ro_RO) and Bulgarian (bg_BG) interface (machine-translated, not reviewed by native speakers; corrections are welcome). The fixed labels in posts are translated as well, and the post language "Bulgarian" is available.
 * New: ready-made source lists in the import (*Factchecker › Import / export*): 4 lists with 660 researched feeds (authorities core 192, authorities further 291, news agencies 117, broadcasters and EU media 60), filter by country or institution. Sources you already have are not changed. Not included: outdated and unofficial feeds (level 3) and feeds that could not be confirmed live.
 * New: source role "alert feed" (field `role` in JSON and OPML export). Warnings and alarms of civil protection, weather services, CERTs and product warnings are collected, but not grouped, not counted as breaking news, not checked and not published as posts. 95 of the shipped feeds are alert feeds. Alert feeds never act as breaking feeds.
 * New: source field "Terms of use" (`license_note`, in the export as well). ANSA and ČTK allow non-commercial use only; the import page and the source screen show a notice. The operator is responsible for the terms of use.
