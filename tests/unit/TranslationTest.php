@@ -94,4 +94,21 @@ final class TranslationTest extends TestCase {
 			$this->assertStringContainsString( 'Machine translation', $header );
 		}
 	}
+
+	public function test_romanian_and_bulgarian_are_target_languages_with_their_locale_files(): void {
+		$this->assertSame( 'Bulgarian', \Factchecker\Lang\Target::names()['bg'] );
+		$this->assertSame( 'Romanian', \Factchecker\Lang\Target::names()['ro'] );
+		foreach ( array( 'ro' => 'ro_RO', 'bg' => 'bg_BG' ) as $code => $locale ) {
+			$this->assertSame( $locale, \Factchecker\Lang\Target::locales()[ $code ] );
+			$this->assertFileExists( self::DIR . "cross-source-fact-check-$locale.mo" );
+		}
+	}
+
+	public function test_plural_rules_of_the_new_languages(): void {
+		$ro = (string) file_get_contents( self::DIR . 'cross-source-fact-check-ro_RO.po' );
+		$bg = (string) file_get_contents( self::DIR . 'cross-source-fact-check-bg_BG.po' );
+		$this->assertStringContainsString( 'plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2)', $ro );
+		$this->assertStringContainsString( 'Language: bg_BG', $bg );
+		$this->assertStringContainsString( 'Language-Team: Romanian (machine translation)', $ro );
+	}
 }
