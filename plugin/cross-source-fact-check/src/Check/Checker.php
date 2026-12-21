@@ -72,12 +72,40 @@ final class Checker {
 		. 'Leave it empty if none fits. Never use an advertising marker, a person\'s name or a whole sentence.';
 
 	/**
-	 * Added to the instructions: place and the neutral picture description for the title image.
+	 * Kinds of picture the briefing may ask for.
 	 */
-	public const IMAGE_INSTRUCTION = ' Also give "place" (where it happens, as the reports name it: city, region or country; empty if unknown), '
-		. '"image_scene" (a neutral description in English of a generic photographic scene for an illustration: objects, buildings or landscape only, '
-		. 'no people, no names, no brands, no text, no flags, nothing that reproduces the event itself) and "image_ok" (false when the topic is about named persons, '
-		. 'a scandal, violence, victims, minors, crimes against persons or anything an illustration could make misleading or tasteless; true otherwise).';
+	public const IMAGE_KINDS = array( 'institution', 'place', 'landscape', 'object', 'symbol', 'none' );
+
+	/**
+	 * How sensitive a topic is for a picture.
+	 */
+	public const IMAGE_SENSITIVITIES = array( 'none', 'people', 'violence' );
+
+	/**
+	 * Added to the instructions: the picture briefing for the title image (rules 1 to 9
+	 * of the concept, #228 section 2). Violence covers every violent topic: only a
+	 * neutral picture of the place, never the event.
+	 */
+	public const IMAGE_INSTRUCTION = ' Also give a picture briefing for the title image: '
+		. 'show the place, institution, symbolism or setting, never the event itself (a budget row in parliament becomes the parliament building from outside). '
+		. 'No people, faces, silhouettes, crowds, uniformed persons, demonstrators, the dead or the injured. '
+		. 'No names, flags, logos, brands, lettering, number plates, weapons or vehicles in action. '
+		. 'No destruction: no smoke, fire, debris, crater, flooding or blood, not even "afterwards". '
+		. 'No reconstruction of a concrete incident and no details the reports do not support (weather, time of day, state). '
+		. 'Neutral mood: daylight, calm, no dramatisation. '
+		. 'Concrete real places belong to a photo archive; describe only the type of place, never a likeness of a known building. '
+		. 'When only an event but no place or symbol is recognisable, the kind is none. '
+		. 'Violence covers every violent topic (war, attack, murder, knife attack): only a neutral picture of the place is allowed, for example "Gaza City" or "Vienna", '
+		. 'never the scene of the crime, victims, police, traces, craters or smoke; without a usable place there is no picture; '
+		. 'for identifiable minors or victims name only the city, never the street or the building of the incident. '
+		. 'Give "place" (where it happens, as the reports name it: city, region or country; empty if unknown), '
+		. '"image_kind" (institution, place, landscape, object, symbol or none), '
+		. '"image_query" (up to three search terms for a free photo archive, from concrete to general, in English and in the local spelling, '
+		. 'for example "United States Capitol", "Kapitol Washington", "Washington D.C. government buildings"; empty when the kind is none), '
+		. '"image_scene" (a neutral description in English of a generic photographic scene for an illustration: place, building type, objects or landscape only, '
+		. 'no people, no names, no brands, no text, no flags, nothing that reproduces the event itself; empty for violence), '
+		. '"image_sensitivity" (none, people for a topic about persons, violence for war, attacks, victims, minors or disasters with deaths) and '
+		. '"image_ok" (false when the topic is about named persons, a scandal, violence, victims, minors, crimes against persons or anything an illustration could make misleading or tasteless; true otherwise).';
 
 	/**
 	 * Instructions including the language of the answer.
@@ -107,10 +135,22 @@ final class Checker {
 		if ( $body ) {
 			$extra['body'] = array( 'type' => 'string' );
 		}
-		$extra['place']       = array( 'type' => 'string' );
-		$extra['image_scene'] = array( 'type' => 'string' );
-		$extra['image_ok']    = array( 'type' => 'boolean' );
-		$required             = array( 'title', 'headline_long', 'summary', 'claims', 'place', 'image_scene', 'image_ok' );
+		$extra['place']             = array( 'type' => 'string' );
+		$extra['image_kind']        = array(
+			'type' => 'string',
+			'enum' => self::IMAGE_KINDS,
+		);
+		$extra['image_query']       = array(
+			'type'  => 'array',
+			'items' => array( 'type' => 'string' ),
+		);
+		$extra['image_sensitivity'] = array(
+			'type' => 'string',
+			'enum' => self::IMAGE_SENSITIVITIES,
+		);
+		$extra['image_scene']       = array( 'type' => 'string' );
+		$extra['image_ok']          = array( 'type' => 'boolean' );
+		$required                   = array( 'title', 'headline_long', 'summary', 'claims', 'place', 'image_kind', 'image_query', 'image_sensitivity', 'image_scene', 'image_ok' );
 		if ( $body ) {
 			$required[] = 'body';
 		}
@@ -226,12 +266,49 @@ final class Checker {
 	}
 
 	/**
+	 * Normalizes the picture briefing of an answer. Answers from before the briefing
+	 * keep their behaviour: no kind, no query, sensitivity none, image_ok as given.
+	 *
+	 * Violence and "no picture" never leave a scene behind, so neither a photo archive
+	 * nor the image model can build a picture of the event itself.
+	 *
+	 * @param array<string,mixed> $answer Model answer.
+	 * @return array{image_kind:string,image_query:string[],image_sensitivity:string,image_scene:string,image_ok:bool}
+	 */
+	private static function briefing( array $answer ): array {
+		$kind        = (string) ( $answer['image_kind'] ?? '' );
+		$kind        = in_array( $kind, self::IMAGE_KINDS, true ) ? $kind : '';
+		$sensitivity = (string) ( $answer['image_sensitivity'] ?? '' );
+		$sensitivity = in_array( $sensitivity, self::IMAGE_SENSITIVITIES, true ) ? $sensitivity : 'none';
+		$queries     = array();
+		foreach ( (array) ( $answer['image_query'] ?? array() ) as $query ) {
+			$query = mb_substr( trim( Text::prose( Length::plain( (string) $query ) ) ), 0, 120 );
+			if ( '' !== $query && ! in_array( $query, $queries, true ) ) {
+				$queries[] = $query;
+			}
+		}
+		$scene = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 );
+		$ok    = ! empty( $answer['image_ok'] );
+		if ( 'violence' === $sensitivity || 'none' === $kind ) {
+			$scene = '';
+			$ok    = false;
+		}
+		return array(
+			'image_kind'        => $kind,
+			'image_query'       => 'none' === $kind ? array() : array_slice( $queries, 0, 3 ),
+			'image_sensitivity' => $sensitivity,
+			'image_scene'       => $scene,
+			'image_ok'          => $ok,
+		);
+	}
+
+	/**
 	 * Parses and verifies a model answer.
 	 *
 	 * @param array<string,mixed>            $answer  Model answer.
 	 * @param array<int,array<string,mixed>> $sources Sources in prompt order.
 	 * @param string[]                       $ressorts Allowed ressorts.
-	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,subsection:string,tags:string[]}
+	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,subsection:string,tags:string[],place:string,image_kind:string,image_query:string[],image_sensitivity:string,image_scene:string,image_ok:bool}
 	 */
 	public static function verify( array $answer, array $sources, array $ressorts = array(), array $focus_slugs = array() ): array {
 		$sources = array_values( $sources );
@@ -279,20 +356,24 @@ final class Checker {
 			}
 		}
 		$subsection = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['subsection'] ?? '' ) ) ) ), 0, 40 );
+		$briefing   = self::briefing( $answer );
 		return array(
-			'place'         => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['place'] ?? '' ) ) ) ), 0, 120 ),
-			'image_scene'   => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 ),
-			'image_ok'      => ! empty( $answer['image_ok'] ),
-			'subsection'    => $subsection,
-			'title'         => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
-			'headline_long' => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['headline_long'] ?? '' ) ) ) ), 0, 400 ),
-			'summary'       => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
-			'body'          => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
-			'claims'        => array_slice( $claims, 0, 8 ),
-			'failed'        => $failed,
-			'ressort'       => in_array( $ressort, $ressorts, true ) ? $ressort : '',
-			'tags'          => array_slice( array_values( $tags ), 0, 8 ),
-			'focus'         => array_values( array_intersect( array_map( 'strval', (array) ( $answer['focus'] ?? array() ) ), $focus_slugs ) ),
+			'place'             => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['place'] ?? '' ) ) ) ), 0, 120 ),
+			'image_kind'        => $briefing['image_kind'],
+			'image_query'       => $briefing['image_query'],
+			'image_sensitivity' => $briefing['image_sensitivity'],
+			'image_scene'       => $briefing['image_scene'],
+			'image_ok'          => $briefing['image_ok'],
+			'subsection'        => $subsection,
+			'title'             => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
+			'headline_long'     => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['headline_long'] ?? '' ) ) ) ), 0, 400 ),
+			'summary'           => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
+			'body'              => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
+			'claims'            => array_slice( $claims, 0, 8 ),
+			'failed'            => $failed,
+			'ressort'           => in_array( $ressort, $ressorts, true ) ? $ressort : '',
+			'tags'              => array_slice( array_values( $tags ), 0, 8 ),
+			'focus'             => array_values( array_intersect( array_map( 'strval', (array) ( $answer['focus'] ?? array() ) ), $focus_slugs ) ),
 		);
 	}
 
@@ -413,21 +494,24 @@ final class Checker {
 			);
 		}
 		$base = ( $tools ? array( 'tools' => self::tools_report( $tools, $sources ) ) : array() ) + array(
-			'title'         => $result['title'],
-			'headline_long' => $result['headline_long'],
-			'summary'       => $result['summary'],
-			'body'          => $result['body'],
-			'conflicts'     => $conflicts,
-			'clusters'      => $clusters,
-			'rounds'        => $rounds,
-			'failed'        => $result['failed'],
-			'ressort'       => $result['ressort'],
-			'place'         => $result['place'],
-			'image_scene'   => $result['image_scene'],
-			'image_ok'      => $result['image_ok'],
-			'subsection'    => $result['subsection'],
-			'tags'          => $result['tags'],
-			'focus'         => $result['focus'] ?? array(),
+			'title'             => $result['title'],
+			'headline_long'     => $result['headline_long'],
+			'summary'           => $result['summary'],
+			'body'              => $result['body'],
+			'conflicts'         => $conflicts,
+			'clusters'          => $clusters,
+			'rounds'            => $rounds,
+			'failed'            => $result['failed'],
+			'ressort'           => $result['ressort'],
+			'place'             => $result['place'],
+			'image_kind'        => $result['image_kind'],
+			'image_query'       => $result['image_query'],
+			'image_sensitivity' => $result['image_sensitivity'],
+			'image_scene'       => $result['image_scene'],
+			'image_ok'          => $result['image_ok'],
+			'subsection'        => $result['subsection'],
+			'tags'              => $result['tags'],
+			'focus'             => $result['focus'] ?? array(),
 		);
 		if ( $result['failed'] || ! $result['claims'] ) {
 			return $base + array(
