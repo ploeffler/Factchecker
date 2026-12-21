@@ -8,6 +8,8 @@
 
 namespace Factchecker\Run;
 
+use Factchecker\AI\Warmup;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -39,6 +41,8 @@ final class Runner {
 		}
 		set_transient( self::LOCK, $trigger, self::LOCK_TTL );
 		try {
+			// Plan the wake-up first: it then runs beside the feeds instead of blocking the run.
+			Warmup::schedule( $stages );
 			foreach ( array_intersect( self::STAGES, $stages ) as $stage ) {
 				/**
 				 * Fires for one pipeline stage.
