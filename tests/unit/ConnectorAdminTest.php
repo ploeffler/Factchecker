@@ -189,7 +189,7 @@ final class ConnectorAdminTest extends TestCase {
 		$this->assertStringContainsString( 'name="f[token]"', $html );
 	}
 
-	public function test_connection_tab_shows_the_choice_and_marks_providers_without_tools(): void {
+	public function test_connection_tab_shows_the_choice_for_every_provider(): void {
 		$k = $this->saved();
 		Connections::save( Repository::assign( $this->claude(), array( $k->id ) ) );
 		Connections::save(
@@ -210,7 +210,7 @@ final class ConnectorAdminTest extends TestCase {
 		$_GET = array();
 		$this->assertSame( 2, substr_count( $html, 'name="connectors[]"' ), 'one choice in each of the two tabs' );
 		$this->assertMatchesRegularExpression( '/value="' . preg_quote( $k->id, '/' ) . '"\s+checked="checked"/', $html );
-		$this->assertStringContainsString( 'Not effective yet for this provider', $html );
+		$this->assertStringNotContainsString( 'Not effective yet for this provider', $html, 'Ollama can use connectors now' );
 		$this->assertStringNotContainsString( self::TOKEN, $html );
 	}
 }
