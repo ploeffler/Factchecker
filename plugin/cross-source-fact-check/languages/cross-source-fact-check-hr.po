@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Croatian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T20:41:08+00:00\n"
+"PO-Revision-Date: 2026-12-21T21:42:05+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -75,8 +75,8 @@ msgstr "Postavke"
 
 #: src/Admin/Branding.php:51
 #: src/Admin/ConnectionsPage.php:68
-#: src/Admin/ConnectionsPage.php:794
-#: src/Admin/ConnectionsPage.php:844
+#: src/Admin/ConnectionsPage.php:819
+#: src/Admin/ConnectionsPage.php:869
 msgid "Connections"
 msgstr "Veze"
 
@@ -224,6 +224,7 @@ msgstr "Nemate dopuštenje za ovu radnju."
 #: src/Admin/ConnectionsPage.php:525
 #: src/Admin/ConnectionsPage.php:540
 #: src/Admin/ConnectionsPage.php:569
+#: src/Admin/ConnectionsPage.php:748
 msgid "Connection not found."
 msgstr "Veza nije pronađena."
 
@@ -385,111 +386,121 @@ msgstr "Objave se dohvaćaju svakih 15 minuta. Ono što se ovdje promijeni izvr�
 msgid "Fetch now"
 msgstr "Dohvati sada"
 
-#. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:728
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Ništa nije ponovno izgrađeno: najprije potvrdite novi sandbox i novu osnovnu sesiju."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/ConnectionsPage.php:734
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Izrađen je sandbox %1$s i sidrni razgovor %2$s."
 
-#: src/Admin/ConnectionsPage.php:782
-#: src/Admin/ConnectionsPage.php:805
+#. translators: %s: sandbox id
+#: src/Admin/ConnectionsPage.php:753
+#, php-format
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "Sandbox %s se budi. „Provjeri ključ i prava” prikazuje novo stanje."
+
+#: src/Admin/ConnectionsPage.php:807
+#: src/Admin/ConnectionsPage.php:830
 msgid "Overview"
 msgstr "Pregled"
 
-#: src/Admin/ConnectionsPage.php:783
+#: src/Admin/ConnectionsPage.php:808
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Konektori"
 
-#: src/Admin/ConnectionsPage.php:784
-#: src/Admin/ConnectionsPage.php:1111
-#: src/Admin/ConnectionsPage.php:1598
+#: src/Admin/ConnectionsPage.php:809
+#: src/Admin/ConnectionsPage.php:1136
+#: src/Admin/ConnectionsPage.php:1702
 msgid "Currency"
 msgstr "Valuta"
 
-#: src/Admin/ConnectionsPage.php:800
+#: src/Admin/ConnectionsPage.php:825
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "Usluge koje se naplaćuju pokreću se tek kad je postavljeno ograničenje. Provjere ovdje su besplatne. Ključevi se nakon spremanja više nikad ne prikazuju."
 
-#: src/Admin/ConnectionsPage.php:862
+#: src/Admin/ConnectionsPage.php:887
 msgid "No connection yet. Add one below."
 msgstr "Još nema veze. Dodajte je ispod."
 
-#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:894
 #: src/Admin/StatsPage.php:254
 msgid "Connection"
 msgstr "Veza"
 
-#: src/Admin/ConnectionsPage.php:870
+#: src/Admin/ConnectionsPage.php:895
 #: src/Admin/SettingsPage.php:886
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Status"
 
-#: src/Admin/ConnectionsPage.php:871
+#: src/Admin/ConnectionsPage.php:896
 msgid "Account, model, response time"
 msgstr "Račun, model, vrijeme odgovora"
 
-#: src/Admin/ConnectionsPage.php:872
+#: src/Admin/ConnectionsPage.php:897
 msgid "Balance or limit"
 msgstr "Stanje ili ograničenje"
 
-#: src/Admin/ConnectionsPage.php:873
+#: src/Admin/ConnectionsPage.php:898
 msgid "Last error"
 msgstr "Zadnja pogreška"
 
-#: src/Admin/ConnectionsPage.php:874
+#: src/Admin/ConnectionsPage.php:899
 msgid "Actions"
 msgstr "Radnje"
 
-#: src/Admin/ConnectionsPage.php:885
-#: src/Admin/ConnectionsPage.php:958
+#: src/Admin/ConnectionsPage.php:910
+#: src/Admin/ConnectionsPage.php:983
 msgid "in use"
 msgstr "u uporabi"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:888
+#: src/Admin/ConnectionsPage.php:913
 #, php-format
 msgid "Linked: %s"
 msgstr "Povezano: %s"
 
-#: src/Admin/ConnectionsPage.php:895
-#: src/Admin/ConnectionsPage.php:1144
+#: src/Admin/ConnectionsPage.php:920
+#: src/Admin/ConnectionsPage.php:1169
 msgid "Check"
 msgstr "Provjeri"
 
-#: src/Admin/ConnectionsPage.php:900
+#: src/Admin/ConnectionsPage.php:925
 msgid "Check all"
 msgstr "Provjeri sve"
 
-#: src/Admin/ConnectionsPage.php:946
+#: src/Admin/ConnectionsPage.php:971
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Ove izravne veze su zamjena. Dodatak najprije pokušava s konektorima (vidi Konektori) i ove koristi samo kad nijedan konektor ne može odgovoriti. Izravne veze bit će uklonjene u kasnijem izdanju."
 
-#: src/Admin/ConnectionsPage.php:970
+#: src/Admin/ConnectionsPage.php:995
 msgid "No connection of this kind yet."
 msgstr "Još nema veze ove vrste."
 
-#: src/Admin/ConnectionsPage.php:976
+#: src/Admin/ConnectionsPage.php:1001
 msgid "Add a connection"
 msgstr "Dodaj vezu"
 
-#: src/Admin/ConnectionsPage.php:982
+#: src/Admin/ConnectionsPage.php:1007
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Naziv (neobavezno)"
 
-#: src/Admin/ConnectionsPage.php:983
+#: src/Admin/ConnectionsPage.php:1008
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Dodaj"
 
-#: src/Admin/ConnectionsPage.php:1001
+#: src/Admin/ConnectionsPage.php:1026
 msgid "Token use per model"
 msgstr "Potrošnja tokena po modelu"
 
-#: src/Admin/ConnectionsPage.php:1003
+#: src/Admin/ConnectionsPage.php:1028
 #: src/Admin/StatsPage.php:254
 #: src/Admin/StatsPage.php:317
 #: src/Admin/StatsPage.php:332
@@ -498,99 +509,99 @@ msgstr "Potrošnja tokena po modelu"
 msgid "Model"
 msgstr "Model"
 
-#: src/Admin/ConnectionsPage.php:1004
+#: src/Admin/ConnectionsPage.php:1029
 #: src/Admin/StatsPage.php:254
 msgid "Calls"
 msgstr "Pozivi"
 
-#: src/Admin/ConnectionsPage.php:1005
+#: src/Admin/ConnectionsPage.php:1030
 msgid "Input tokens"
 msgstr "Ulazni tokeni"
 
-#: src/Admin/ConnectionsPage.php:1006
+#: src/Admin/ConnectionsPage.php:1031
 msgid "Output tokens"
 msgstr "Izlazni tokeni"
 
-#: src/Admin/ConnectionsPage.php:1007
+#: src/Admin/ConnectionsPage.php:1032
 msgid "of which thinking"
 msgstr "od toga razmišljanje"
 
-#: src/Admin/ConnectionsPage.php:1008
+#: src/Admin/ConnectionsPage.php:1033
 msgid "Average cost per call"
 msgstr "Prosječan trošak po pozivu"
 
-#: src/Admin/ConnectionsPage.php:1043
+#: src/Admin/ConnectionsPage.php:1068
 msgid "Saving this form confirms it."
 msgstr "Spremanjem ovog obrasca potvrđujete ga."
 
-#: src/Admin/ConnectionsPage.php:1051
+#: src/Admin/ConnectionsPage.php:1076
 msgid "Last error:"
 msgstr "Zadnja pogreška:"
 
-#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1093
 #: src/Admin/SourcesDrawer.php:154
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
 msgstr "Naziv"
 
-#: src/Admin/ConnectionsPage.php:1072
+#: src/Admin/ConnectionsPage.php:1097
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Uključeno"
 
-#: src/Admin/ConnectionsPage.php:1073
+#: src/Admin/ConnectionsPage.php:1098
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Koristi ovu vezu (isključivanjem se ključ zadržava)"
 
-#: src/Admin/ConnectionsPage.php:1082
+#: src/Admin/ConnectionsPage.php:1107
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "spremljeno – ostavite prazno da se zadrži"
 
-#: src/Admin/ConnectionsPage.php:1084
+#: src/Admin/ConnectionsPage.php:1109
 msgid "Delete the saved key"
 msgstr "Izbriši spremljeni ključ"
 
-#: src/Admin/ConnectionsPage.php:1099
+#: src/Admin/ConnectionsPage.php:1124
 msgid "Limit: calls per day"
 msgstr "Ograničenje: poziva dnevno"
 
-#: src/Admin/ConnectionsPage.php:1103
+#: src/Admin/ConnectionsPage.php:1128
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Ova usluga košta novac i pokreće se tek kad je postavljeno ograničenje (pozivi ili iznos)."
 
-#: src/Admin/ConnectionsPage.php:1103
+#: src/Admin/ConnectionsPage.php:1128
 msgid "Optional. This service runs without a limit."
 msgstr "Neobavezno. Ova usluga radi bez ograničenja."
 
-#: src/Admin/ConnectionsPage.php:1108
+#: src/Admin/ConnectionsPage.php:1133
 msgid "Limit: amount per day"
 msgstr "Ograničenje: iznos dnevno"
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1121
+#: src/Admin/ConnectionsPage.php:1146
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Približno: 1 USD = %1$s %2$s na dan %3$s (tečaj u trenutku spremanja)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1124
+#: src/Admin/ConnectionsPage.php:1149
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Pružatelji naplaćuju u američkim dolarima. Približno: 1 USD = %1$s %2$s na dan %3$s (vidi Valuta u nastavku)."
 
-#: src/Admin/ConnectionsPage.php:1137
+#: src/Admin/ConnectionsPage.php:1162
 #: src/Admin/HelpPage.php:113
 msgid "Position"
 msgstr "Položaj"
 
-#: src/Admin/ConnectionsPage.php:1139
+#: src/Admin/ConnectionsPage.php:1164
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Najmanji broj isprobava se prvi, ostali služe kao rezerva."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1143
+#: src/Admin/ConnectionsPage.php:1168
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:161
 #: src/Connectors/Admin.php:450
@@ -598,66 +609,95 @@ msgstr "Najmanji broj isprobava se prvi, ostali služe kao rezerva."
 msgid "Save"
 msgstr "Spremi"
 
-#: src/Admin/ConnectionsPage.php:1153
+#: src/Admin/ConnectionsPage.php:1178
 msgid "This connection is in use."
 msgstr "Ova se veza koristi."
 
-#: src/Admin/ConnectionsPage.php:1155
+#: src/Admin/ConnectionsPage.php:1180
 msgid "Use as the connection in use"
 msgstr "Koristi kao vezu u uporabi"
 
-#: src/Admin/ConnectionsPage.php:1179
+#: src/Admin/ConnectionsPage.php:1205
 msgid "Remove this connection"
 msgstr "Ukloni ovu vezu"
 
-#: src/Admin/ConnectionsPage.php:1196
+#: src/Admin/ConnectionsPage.php:1222
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: sandbox i sidrni razgovor"
 
-#: src/Admin/ConnectionsPage.php:1199
+#: src/Admin/ConnectionsPage.php:1225
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Još nije inicijalizirano. Inicijalizacija izrađuje sandbox i na njemu pokreće sidrni razgovor koji prima sve zahtjeve za provjeru."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1203
+#: src/Admin/ConnectionsPage.php:1229
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Sandbox %1$s, sidrni razgovor %2$s."
 
-#: src/Admin/ConnectionsPage.php:1206
+#: src/Admin/ConnectionsPage.php:1232
 msgid "Open in OpenHands"
 msgstr "Otvori u OpenHandsu"
 
-#: src/Admin/ConnectionsPage.php:1218
+#: src/Admin/ConnectionsPage.php:1244
 msgid "Warm-up at run start:"
 msgstr "Zagrijavanje na početku izvršavanja:"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1222
+#: src/Admin/ConnectionsPage.php:1248
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Posljednji pokušaj u %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1231
+#: src/Admin/ConnectionsPage.php:1257
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Odgovor čeka od %s UTC. Dok čeka, drugi se zadatak ne šalje; zakašnjeli odgovor preuzima se pri sljedećem pokretanju."
 
-#: src/Admin/ConnectionsPage.php:1239
+#: src/Admin/ConnectionsPage.php:1266
 msgid "Initialize"
 msgstr "Inicijaliziraj"
 
-#: src/Admin/ConnectionsPage.php:1239
-msgid "Initialize again"
-msgstr "Ponovno inicijaliziraj"
+#: src/Admin/ConnectionsPage.php:1270
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Da, stvori novi sandbox i novu osnovnu sesiju. Stari sandbox ostaje u OpenHandsu."
 
-#: src/Admin/ConnectionsPage.php:1252
+#: src/Admin/ConnectionsPage.php:1272
+msgid "Rebuild"
+msgstr "Ponovno izgradi"
+
+#: src/Admin/ConnectionsPage.php:1292
+msgid "Health"
+msgstr "Stanje"
+
+#: src/Admin/ConnectionsPage.php:1303
+#: src/Focus/Reassign.php:577
+msgid "Resume"
+msgstr "Nastavi"
+
+#: src/Admin/ConnectionsPage.php:1306
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Pročitano iz posljednjeg „Provjeri ključ i prava”. Ništa se automatski ne popravlja ni briše: svaka radnja pokreće se samo klikom."
+
+#: src/Admin/ConnectionsPage.php:1319
+msgid "Ready"
+msgstr "Spremno"
+
+#: src/Admin/ConnectionsPage.php:1320
+msgid "Limited"
+msgstr "Ograničeno"
+
+#: src/Admin/ConnectionsPage.php:1321
+msgid "Out of order"
+msgstr "Smetnja"
+
+#: src/Admin/ConnectionsPage.php:1356
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Pokretanja sandboxa danas: još nije pročitano. Kliknite na „Provjeri“ za čitanje dnevnog ograničenja."
 
 #. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:1261
+#: src/Admin/ConnectionsPage.php:1365
 #, php-format
 msgid "%1$s of %2$s sandbox start left today"
 msgid_plural "%1$s of %2$s sandbox starts left today"
@@ -665,73 +705,75 @@ msgstr[0] "%1$s od %2$s pokretanja sandboxa preostalo danas"
 msgstr[1] "%1$s od %2$s pokretanja sandboxa preostalo danas"
 msgstr[2] "%1$s od %2$s pokretanja sandboxa preostalo danas"
 
-#: src/Admin/ConnectionsPage.php:1268
+#: src/Admin/ConnectionsPage.php:1372
 msgid "No sandbox start left today. Running sessions stay usable."
 msgstr "Danas nema više preostalih pokretanja sandboxa. Aktivne sesije ostaju upotrebljive."
 
 #. translators: %s: date and time of the reset
-#: src/Admin/ConnectionsPage.php:1272
+#: src/Admin/ConnectionsPage.php:1376
 #, php-format
 msgid "A new start is possible after the reset at %s."
 msgstr "Novo pokretanje bit će moguće nakon poništavanja u %s."
 
 #. translators: %d: daily limit
-#: src/Admin/ConnectionsPage.php:1277
+#: src/Admin/ConnectionsPage.php:1381
 #, php-format
 msgid "A new sandbox start counts as 1 of %d starts today."
 msgstr "Novo pokretanje sandboxa računa se kao 1 od %d pokretanja danas."
 
-#: src/Admin/ConnectionsPage.php:1302
-#: src/Admin/ConnectionsPage.php:1363
-#: src/Admin/ConnectionsPage.php:1443
+#: src/Admin/ConnectionsPage.php:1406
+#: src/Admin/ConnectionsPage.php:1467
+#: src/Admin/ConnectionsPage.php:1547
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
+#: src/AI/OpenHands.php:406
 msgid "No key entered."
 msgstr "Nije unesen ključ."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1309
-#: src/Admin/ConnectionsPage.php:1372
-#: src/Admin/ConnectionsPage.php:1456
+#: src/Admin/ConnectionsPage.php:1413
+#: src/Admin/ConnectionsPage.php:1476
+#: src/Admin/ConnectionsPage.php:1560
+#: src/AI/OpenHands.php:410
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Ključ odbijen (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1311
+#: src/Admin/ConnectionsPage.php:1415
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "Ključ izgleda kao administratorski ključ. Takvi ključevi služe za upravljanje organizacijom; ako ga OpenAI ovdje odbije, izradite uobičajeni projektni ključ."
 
-#: src/Admin/ConnectionsPage.php:1315
+#: src/Admin/ConnectionsPage.php:1419
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Poslužitelj je dostupan, ključ (ako je potreban) je prihvaćen."
 
-#: src/Admin/ConnectionsPage.php:1315
+#: src/Admin/ConnectionsPage.php:1419
 msgid "API key accepted: it can list models."
 msgstr "API ključ je prihvaćen: može ispisati modele."
 
-#: src/Admin/ConnectionsPage.php:1317
+#: src/Admin/ConnectionsPage.php:1421
 msgid "Key type: project key."
 msgstr "Vrsta ključa: projektni ključ."
 
-#: src/Admin/ConnectionsPage.php:1318
+#: src/Admin/ConnectionsPage.php:1422
 msgid "Key type: service account key."
 msgstr "Vrsta ključa: ključ servisnog računa."
 
-#: src/Admin/ConnectionsPage.php:1319
+#: src/Admin/ConnectionsPage.php:1423
 msgid "Key type: older key (usable)."
 msgstr "Vrsta ključa: stariji ključ (upotrebljiv)."
 
-#: src/Admin/ConnectionsPage.php:1324
+#: src/Admin/ConnectionsPage.php:1428
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "Ključ izgleda kao administratorski ključ. OpenAI ga je prihvatio za popis modela, ali služi za upravljanje organizacijom; za provjere upotrijebite uobičajeni projektni ključ."
 
-#: src/Admin/ConnectionsPage.php:1328
+#: src/Admin/ConnectionsPage.php:1432
 msgid "The model list is empty."
 msgstr "Popis modela je prazan."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1331
-#: src/Admin/ConnectionsPage.php:1460
+#: src/Admin/ConnectionsPage.php:1435
+#: src/Admin/ConnectionsPage.php:1564
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -740,89 +782,91 @@ msgstr[1] "Dostupna su %d modela."
 msgstr[2] "Dostupno je %d modela."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1335
-#: src/Admin/ConnectionsPage.php:1463
+#: src/Admin/ConnectionsPage.php:1439
+#: src/Admin/ConnectionsPage.php:1567
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Postavljeni model %s nije na popisu ovog ključa."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1338
+#: src/Admin/ConnectionsPage.php:1442
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Postavljeni model %s nalazi se na popisu."
 
-#: src/Admin/ConnectionsPage.php:1340
+#: src/Admin/ConnectionsPage.php:1444
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Mogućnosti i veličina konteksta: ne mogu se dohvatiti (popis modela ovog API-ja ih ne daje)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1343
+#: src/Admin/ConnectionsPage.php:1447
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Postavljeni model gasi se %s. Na vrijeme prijeđite na noviji."
 
-#: src/Admin/ConnectionsPage.php:1347
+#: src/Admin/ConnectionsPage.php:1451
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Ograničenja: ne mogu se dohvatiti (stižu uz odgovore modela, ne uz popis modela)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1375
+#: src/Admin/ConnectionsPage.php:1479
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "Poslužitelj je odgovorio kodom HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1378
+#: src/Admin/ConnectionsPage.php:1482
 msgid "Key accepted by OpenHands Cloud."
 msgstr "OpenHands Cloud prihvatio je ključ."
 
-#: src/Admin/ConnectionsPage.php:1378
+#: src/Admin/ConnectionsPage.php:1482
 msgid "Key accepted by your own OpenHands server."
 msgstr "Vaš vlastiti OpenHands poslužitelj prihvatio je ključ."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1381
+#: src/Admin/ConnectionsPage.php:1485
 #, php-format
 msgid "Account: %s"
 msgstr "Račun: %s"
 
-#: src/Admin/ConnectionsPage.php:1383
+#: src/Admin/ConnectionsPage.php:1487
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Vrsta ključa: ne može se dohvatiti (OpenHands ključevi nemaju čitljiv prefiks; odlučuje odgovor poslužitelja)."
 
-#: src/Admin/ConnectionsPage.php:1386
+#: src/Admin/ConnectionsPage.php:1490
+#: src/AI/OpenHands.php:414
 #: src/AI/Warmup.php:119
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Nedostaju sandbox i sidrišni razgovor: kliknite „Inicijaliziraj”."
 
-#: src/Admin/ConnectionsPage.php:1388
+#: src/Admin/ConnectionsPage.php:1492
 #: src/AI/Warmup.php:113
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "Sidrišni razgovor više ne postoji: kliknite „Ponovno inicijaliziraj”."
 
-#: src/Admin/ConnectionsPage.php:1392
+#: src/Admin/ConnectionsPage.php:1496
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "Sidrišni razgovor postoji, sandbox radi."
 
-#: src/Admin/ConnectionsPage.php:1394
+#: src/Admin/ConnectionsPage.php:1498
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "Sidrišni razgovor postoji, sandbox je pauziran. Probudit će ga sljedeća provjera; ova ga provjera ne budi."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1397
+#: src/Admin/ConnectionsPage.php:1501
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "Sidrišni razgovor postoji, ali je sandbox u stanju %s: kliknite „Ponovno inicijaliziraj”."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1400
+#: src/Admin/ConnectionsPage.php:1504
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Sidrišni razgovor postoji, stanje sandboxa: %s."
 
-#: src/Admin/ConnectionsPage.php:1400
+#: src/Admin/ConnectionsPage.php:1504
 #: src/Admin/SourcesAdmin.php:817
 #: src/AI/Connectors.php:434
+#: src/AI/OpenHands.php:433
 #: src/Publish/Renderer.php:541
 #: src/Publish/Renderer.php:544
 #: src/Sources/SourcePostType.php:152
@@ -831,167 +875,167 @@ msgstr "Sidrišni razgovor postoji, stanje sandboxa: %s."
 msgid "unknown"
 msgstr "nepoznato"
 
-#: src/Admin/ConnectionsPage.php:1403
+#: src/Admin/ConnectionsPage.php:1507
 msgid "Anchor conversation: could not be determined."
 msgstr "Sidrišni razgovor: nije se mogao utvrditi."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1407
+#: src/Admin/ConnectionsPage.php:1511
 #, php-format
 msgid "Model: %s"
 msgstr "Model: %s"
 
-#: src/Admin/ConnectionsPage.php:1407
+#: src/Admin/ConnectionsPage.php:1511
 msgid "Model: account default (set in OpenHands)."
 msgstr "Model: zadani za račun (postavljen u OpenHandsu)."
 
-#: src/Admin/ConnectionsPage.php:1408
+#: src/Admin/ConnectionsPage.php:1512
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Popis modela i mogućnosti: ne mogu se dohvatiti (aplikacijski API OpenHandsa ih ne daje)."
 
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1513
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Alati (konektori) uključeni su u postavkama ove veze."
 
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1513
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Alati (konektori) isključeni su u postavkama ove veze."
 
-#: src/Admin/ConnectionsPage.php:1412
+#: src/Admin/ConnectionsPage.php:1516
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Ograničenja i stanje računa: ne mogu se dohvatiti (poslužitelj ih ne šalje)."
 
-#: src/Admin/ConnectionsPage.php:1418
+#: src/Admin/ConnectionsPage.php:1522
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Vlastiti poslužitelj: radi bez ograničenja ovog dodatka."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1421
+#: src/Admin/ConnectionsPage.php:1525
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Ograničenje ovog dodatka: %d poziva dnevno."
 
-#: src/Admin/ConnectionsPage.php:1446
+#: src/Admin/ConnectionsPage.php:1550
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Administratorski ključ: upravlja organizacijom, ali ne može pozivati Claude. Unesite običan API ključ iz Consolea."
 
-#: src/Admin/ConnectionsPage.php:1449
+#: src/Admin/ConnectionsPage.php:1553
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Ovo izgleda kao token za prijavu pretplate, a ne API ključ. Unesite API ključ iz Consolea."
 
-#: src/Admin/ConnectionsPage.php:1458
+#: src/Admin/ConnectionsPage.php:1562
 msgid "API key accepted: it can call Claude."
 msgstr "API ključ prihvaćen: može pozivati Claude."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1466
+#: src/Admin/ConnectionsPage.php:1570
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s može: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1470
+#: src/Admin/ConnectionsPage.php:1574
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Postavljeni model povlači se %s. Na vrijeme prijeđite na noviji."
 
-#: src/Admin/ConnectionsPage.php:1475
+#: src/Admin/ConnectionsPage.php:1579
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (beta): pristup je dostupan (provjereno samo čitanje; ništa se ne izrađuje)."
 
-#: src/Admin/ConnectionsPage.php:1477
+#: src/Admin/ConnectionsPage.php:1581
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (beta): nije omogućeno za ovaj ključ."
 
-#: src/Admin/ConnectionsPage.php:1479
+#: src/Admin/ConnectionsPage.php:1583
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (beta): nije se moglo utvrditi."
 
-#: src/Admin/ConnectionsPage.php:1495
+#: src/Admin/ConnectionsPage.php:1599
 msgid "Key and rights"
 msgstr "Ključ i prava"
 
-#: src/Admin/ConnectionsPage.php:1497
+#: src/Admin/ConnectionsPage.php:1601
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Još nije provjereno. Provjera samo čita (ključ, modeli, stanje veze) i ne košta ništa."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1507
-#: src/Admin/ConnectionsPage.php:1540
+#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1644
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Provjereno %s."
 
-#: src/Admin/ConnectionsPage.php:1515
+#: src/Admin/ConnectionsPage.php:1619
 msgid "Check key and rights"
 msgstr "Provjeri ključ i prava"
 
-#: src/Admin/ConnectionsPage.php:1528
+#: src/Admin/ConnectionsPage.php:1632
 msgid "Linked connectors (MCP)"
 msgstr "Povezani konektori (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1530
+#: src/Admin/ConnectionsPage.php:1634
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Još nije provjereno. Provjera samo ispisuje alate; ne poziva nijedan model i ne košta ništa."
 
-#: src/Admin/ConnectionsPage.php:1548
+#: src/Admin/ConnectionsPage.php:1652
 msgid "Check connectors"
 msgstr "Provjeri konektore"
 
-#: src/Admin/ConnectionsPage.php:1567
+#: src/Admin/ConnectionsPage.php:1671
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Konektor putem OpenAI-ja (troši nekoliko tokena)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1577
+#: src/Admin/ConnectionsPage.php:1681
 #, php-format
 msgid "Tested %s."
 msgstr "Testirano %s."
 
-#: src/Admin/ConnectionsPage.php:1581
+#: src/Admin/ConnectionsPage.php:1685
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Još nije testirano. Ovaj test šalje jedan mali poziv OpenAI-ju koji uvozi dopuštene alate; troši tokene, računa se kao jedna današnja provjera s alatima i poštuje ograničenja ove veze. Pokreće se samo kad pritisnete gumb."
 
-#: src/Admin/ConnectionsPage.php:1587
+#: src/Admin/ConnectionsPage.php:1691
 msgid "Test with OpenAI"
 msgstr "Testiraj s OpenAI-jem"
 
-#: src/Admin/ConnectionsPage.php:1604
+#: src/Admin/ConnectionsPage.php:1708
 msgid "Currency of limits"
 msgstr "Valuta ograničenja"
 
-#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1715
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Unaprijed postavljeno prema jeziku web-mjesta. Pružatelji naplaćuju u američkim dolarima."
 
-#: src/Admin/ConnectionsPage.php:1615
+#: src/Admin/ConnectionsPage.php:1719
 msgid "Rate (units per 1 USD)"
 msgstr "Tečaj (jedinica za 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1621
+#: src/Admin/ConnectionsPage.php:1725
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Sada: 1 USD = %2$s %1$s na dan %3$s. Ugrađene približne vrijednosti ne ažuriraju se automatski; nema pretrage uživo. Unesite aktualni tečaj sami. Iznosi u pregledu su približni (≈)."
 
-#: src/Admin/ConnectionsPage.php:1627
+#: src/Admin/ConnectionsPage.php:1731
 msgid "Save currency"
 msgstr "Spremi valutu"
 
-#: src/Admin/ConnectionsPage.php:1637
+#: src/Admin/ConnectionsPage.php:1741
 msgid "External services"
 msgstr "Vanjske usluge"
 
-#: src/Admin/ConnectionsPage.php:1638
+#: src/Admin/ConnectionsPage.php:1742
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Ništa se ne šalje dok ne unesete ključ i ne uključite vezu."
 
-#: src/Admin/ConnectionsPage.php:1645
+#: src/Admin/ConnectionsPage.php:1749
 msgid "Terms"
 msgstr "Uvjeti"
 
-#: src/Admin/ConnectionsPage.php:1648
+#: src/Admin/ConnectionsPage.php:1752
 msgid "Privacy"
 msgstr "Privatnost"
 
@@ -3413,7 +3457,7 @@ msgid "Allowed but not offered by the server: %s"
 msgstr "Dopušteno, ali poslužitelj ne nudi: %s"
 
 #: src/AI/Http.php:98
-#: src/AI/OpenHands.php:674
+#: src/AI/OpenHands.php:768
 msgid "The answer contains no valid JSON."
 msgstr "Odgovor ne sadrži valjan JSON."
 
@@ -3647,60 +3691,106 @@ msgstr "OpenHands: pokretanje nije uspjelo. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: sidrni razgovor se ne pokreće."
 
-#: src/AI/OpenHands.php:410
+#: src/AI/OpenHands.php:400
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Još nije provjereno: kliknite „Provjeri ključ i prava” za čitanje stanja."
+
+#: src/AI/OpenHands.php:417
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "Osnovna sesija više ne postoji: kliknite „Ponovno izgradi”."
+
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:422
+#, php-format
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "Sandbox je u stanju %s: kliknite „Ponovno izgradi”."
+
+#: src/AI/OpenHands.php:425
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "Osnovna sesija još nije odgovorila na posljednji zadatak: zakašnjeli odgovor preuzet će sljedeće pokretanje."
+
+#: src/AI/OpenHands.php:428
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "Sandbox je pauziran: „Nastavi” ga budi, kao i sljedeća provjera."
+
+#: src/AI/OpenHands.php:431
+msgid "The sandbox is running and the base session answers."
+msgstr "Sandbox radi i osnovna sesija odgovara."
+
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:435
+#, php-format
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "Sandbox je u stanju %s: kliknite „Provjeri ključ i prava” da ga ponovno pročitate."
+
+#: src/AI/OpenHands.php:476
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands još nije inicijaliziran (nedostaju sandbox i sidrni razgovor)."
 
-#: src/AI/OpenHands.php:417
+#: src/AI/OpenHands.php:483
 msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
 msgstr "OpenHands: sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:425
+#: src/AI/OpenHands.php:491
 #, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr "OpenHands: sandbox je u stanju %s. Molimo ponovno inicijalizirajte."
 
-#: src/AI/OpenHands.php:433
+#: src/AI/OpenHands.php:499
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: sandbox ne postaje spreman."
 
-#: src/AI/OpenHands.php:600
+#: src/AI/OpenHands.php:517
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: sandbox još ne postoji. Kliknite „Ponovno izgradi” da ga stvorite."
+
+#: src/AI/OpenHands.php:521
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: sandbox više ne postoji. Kliknite „Ponovno izgradi”."
+
+#. translators: %d: HTTP status
+#: src/AI/OpenHands.php:525
+#, php-format
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: buđenje sandboxa nije uspjelo (HTTP %d)."
+
+#: src/AI/OpenHands.php:694
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr "OpenHands: sidrni razgovor je nestao. Molimo ponovno inicijalizirajte."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:604
+#: src/AI/OpenHands.php:698
 #, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr "OpenHands: slanje nije uspjelo (HTTP %d)."
 
 #. translators: %s: time of day
-#: src/AI/OpenHands.php:632
+#: src/AI/OpenHands.php:726
 #, php-format
 msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
 msgstr "OpenHands: odgovor na raniji zadatak još čeka (od %s). U međuvremenu se drugi zadatak ne šalje."
 
-#: src/AI/OpenHands.php:735
+#: src/AI/OpenHands.php:829
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr "OpenHands: pokretanje je završilo pogreškom (ConversationErrorEvent)."
 
 #. translators: %d: minutes
-#: src/AI/OpenHands.php:749
+#: src/AI/OpenHands.php:843
 #, php-format
 msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
 msgstr "OpenHands: nema odgovora ni znaka života već %d min. Zadatak ostaje otvoren; kasnije pokretanje preuzet će zakašnjeli odgovor."
 
-#: src/AI/OpenHands.php:1005
+#: src/AI/OpenHands.php:1099
 msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
 msgstr "Ključ vrijedi. Sandbox i sidrni razgovor još nedostaju: kliknite „Inicijaliziraj”."
 
-#: src/AI/OpenHands.php:1009
+#: src/AI/OpenHands.php:1103
 msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
 msgstr "Ključ vrijedi, ali sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
 
 #. translators: 1: sandbox state, 2: seconds until the answer
-#: src/AI/OpenHands.php:1023
+#: src/AI/OpenHands.php:1117
 #, php-format
 msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
 msgstr "Ključ vrijedi, sidrni razgovor postoji, sandbox %1$s, testni zadatak odgovoren nakon %2$d s."
@@ -4617,10 +4707,6 @@ msgstr "završeno"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. Provjereno %3$d od %4$d objava, pogodaka: %5$d."
-
-#: src/Focus/Reassign.php:577
-msgid "Resume"
-msgstr "Nastavi"
 
 #: src/Focus/Reassign.php:580
 msgid "Dismiss"

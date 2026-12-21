@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Hungarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T20:41:08+00:00\n"
+"PO-Revision-Date: 2026-12-21T21:42:06+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -75,8 +75,8 @@ msgstr "Beállítások"
 
 #: src/Admin/Branding.php:51
 #: src/Admin/ConnectionsPage.php:68
-#: src/Admin/ConnectionsPage.php:794
-#: src/Admin/ConnectionsPage.php:844
+#: src/Admin/ConnectionsPage.php:819
+#: src/Admin/ConnectionsPage.php:869
 msgid "Connections"
 msgstr "Kapcsolatok"
 
@@ -224,6 +224,7 @@ msgstr "Ehhez nincs jogosultsága."
 #: src/Admin/ConnectionsPage.php:525
 #: src/Admin/ConnectionsPage.php:540
 #: src/Admin/ConnectionsPage.php:569
+#: src/Admin/ConnectionsPage.php:748
 msgid "Connection not found."
 msgstr "A kapcsolat nem található."
 
@@ -385,111 +386,121 @@ msgstr "A bejegyzések lekérése 15 percenként történik. Az itt módosított
 msgid "Fetch now"
 msgstr "Lekérés most"
 
-#. translators: 1: sandbox id, 2: conversation id
 #: src/Admin/ConnectionsPage.php:728
+msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
+msgstr "Semmi sem épült újra: előbb erősítse meg az új sandboxot és az új alap-munkamenetet."
+
+#. translators: 1: sandbox id, 2: conversation id
+#: src/Admin/ConnectionsPage.php:734
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Létrejött a(z) %1$s homokozó és a(z) %2$s horgony-beszélgetés."
 
-#: src/Admin/ConnectionsPage.php:782
-#: src/Admin/ConnectionsPage.php:805
+#. translators: %s: sandbox id
+#: src/Admin/ConnectionsPage.php:753
+#, php-format
+msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
+msgstr "A(z) %s sandbox ébredezik. A „Kulcs és jogosultságok ellenőrzése” mutatja az új állapotot."
+
+#: src/Admin/ConnectionsPage.php:807
+#: src/Admin/ConnectionsPage.php:830
 msgid "Overview"
 msgstr "Áttekintés"
 
-#: src/Admin/ConnectionsPage.php:783
+#: src/Admin/ConnectionsPage.php:808
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Összekötők"
 
-#: src/Admin/ConnectionsPage.php:784
-#: src/Admin/ConnectionsPage.php:1111
-#: src/Admin/ConnectionsPage.php:1598
+#: src/Admin/ConnectionsPage.php:809
+#: src/Admin/ConnectionsPage.php:1136
+#: src/Admin/ConnectionsPage.php:1702
 msgid "Currency"
 msgstr "Pénznem"
 
-#: src/Admin/ConnectionsPage.php:800
+#: src/Admin/ConnectionsPage.php:825
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "A pénzbe kerülő szolgáltatások csak akkor futnak, ha be van állítva korlát. Az itteni ellenőrzések ingyenesek. A kulcsokat mentés után soha többé nem jelenítjük meg."
 
-#: src/Admin/ConnectionsPage.php:862
+#: src/Admin/ConnectionsPage.php:887
 msgid "No connection yet. Add one below."
 msgstr "Még nincs kapcsolat. Adj hozzá egyet lent."
 
-#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:894
 #: src/Admin/StatsPage.php:254
 msgid "Connection"
 msgstr "Kapcsolat"
 
-#: src/Admin/ConnectionsPage.php:870
+#: src/Admin/ConnectionsPage.php:895
 #: src/Admin/SettingsPage.php:886
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Állapot"
 
-#: src/Admin/ConnectionsPage.php:871
+#: src/Admin/ConnectionsPage.php:896
 msgid "Account, model, response time"
 msgstr "Fiók, modell, válaszidő"
 
-#: src/Admin/ConnectionsPage.php:872
+#: src/Admin/ConnectionsPage.php:897
 msgid "Balance or limit"
 msgstr "Egyenleg vagy korlát"
 
-#: src/Admin/ConnectionsPage.php:873
+#: src/Admin/ConnectionsPage.php:898
 msgid "Last error"
 msgstr "Utolsó hiba"
 
-#: src/Admin/ConnectionsPage.php:874
+#: src/Admin/ConnectionsPage.php:899
 msgid "Actions"
 msgstr "Műveletek"
 
-#: src/Admin/ConnectionsPage.php:885
-#: src/Admin/ConnectionsPage.php:958
+#: src/Admin/ConnectionsPage.php:910
+#: src/Admin/ConnectionsPage.php:983
 msgid "in use"
 msgstr "használatban"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:888
+#: src/Admin/ConnectionsPage.php:913
 #, php-format
 msgid "Linked: %s"
 msgstr "Összekapcsolva: %s"
 
-#: src/Admin/ConnectionsPage.php:895
-#: src/Admin/ConnectionsPage.php:1144
+#: src/Admin/ConnectionsPage.php:920
+#: src/Admin/ConnectionsPage.php:1169
 msgid "Check"
 msgstr "Ellenőrzés"
 
-#: src/Admin/ConnectionsPage.php:900
+#: src/Admin/ConnectionsPage.php:925
 msgid "Check all"
 msgstr "Összes ellenőrzése"
 
-#: src/Admin/ConnectionsPage.php:946
+#: src/Admin/ConnectionsPage.php:971
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Ezek a közvetlen kapcsolatok a pótlás. A bővítmény először az összekötőket próbálja (lásd Összekötők), és ezeket csak akkor használja, ha egyetlen összekötő sem tud válaszolni. A közvetlen kapcsolatok egy későbbi kiadásban megszűnnek."
 
-#: src/Admin/ConnectionsPage.php:970
+#: src/Admin/ConnectionsPage.php:995
 msgid "No connection of this kind yet."
 msgstr "Még nincs ilyen típusú kapcsolat."
 
-#: src/Admin/ConnectionsPage.php:976
+#: src/Admin/ConnectionsPage.php:1001
 msgid "Add a connection"
 msgstr "Kapcsolat hozzáadása"
 
-#: src/Admin/ConnectionsPage.php:982
+#: src/Admin/ConnectionsPage.php:1007
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Név (nem kötelező)"
 
-#: src/Admin/ConnectionsPage.php:983
+#: src/Admin/ConnectionsPage.php:1008
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Hozzáadás"
 
-#: src/Admin/ConnectionsPage.php:1001
+#: src/Admin/ConnectionsPage.php:1026
 msgid "Token use per model"
 msgstr "Tokenhasználat modellenként"
 
-#: src/Admin/ConnectionsPage.php:1003
+#: src/Admin/ConnectionsPage.php:1028
 #: src/Admin/StatsPage.php:254
 #: src/Admin/StatsPage.php:317
 #: src/Admin/StatsPage.php:332
@@ -498,99 +509,99 @@ msgstr "Tokenhasználat modellenként"
 msgid "Model"
 msgstr "Modell"
 
-#: src/Admin/ConnectionsPage.php:1004
+#: src/Admin/ConnectionsPage.php:1029
 #: src/Admin/StatsPage.php:254
 msgid "Calls"
 msgstr "Hívások"
 
-#: src/Admin/ConnectionsPage.php:1005
+#: src/Admin/ConnectionsPage.php:1030
 msgid "Input tokens"
 msgstr "Bemeneti tokenek"
 
-#: src/Admin/ConnectionsPage.php:1006
+#: src/Admin/ConnectionsPage.php:1031
 msgid "Output tokens"
 msgstr "Kimeneti tokenek"
 
-#: src/Admin/ConnectionsPage.php:1007
+#: src/Admin/ConnectionsPage.php:1032
 msgid "of which thinking"
 msgstr "ebből gondolkodás"
 
-#: src/Admin/ConnectionsPage.php:1008
+#: src/Admin/ConnectionsPage.php:1033
 msgid "Average cost per call"
 msgstr "Átlagos költség hívásonként"
 
-#: src/Admin/ConnectionsPage.php:1043
+#: src/Admin/ConnectionsPage.php:1068
 msgid "Saving this form confirms it."
 msgstr "Az űrlap mentése megerősíti."
 
-#: src/Admin/ConnectionsPage.php:1051
+#: src/Admin/ConnectionsPage.php:1076
 msgid "Last error:"
 msgstr "Utolsó hiba:"
 
-#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1093
 #: src/Admin/SourcesDrawer.php:154
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
 msgstr "Név"
 
-#: src/Admin/ConnectionsPage.php:1072
+#: src/Admin/ConnectionsPage.php:1097
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Bekapcsolva"
 
-#: src/Admin/ConnectionsPage.php:1073
+#: src/Admin/ConnectionsPage.php:1098
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Ennek a kapcsolatnak a használata (kikapcsolás esetén a kulcs megmarad)"
 
-#: src/Admin/ConnectionsPage.php:1082
+#: src/Admin/ConnectionsPage.php:1107
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "mentve – hagyja üresen a megtartásához"
 
-#: src/Admin/ConnectionsPage.php:1084
+#: src/Admin/ConnectionsPage.php:1109
 msgid "Delete the saved key"
 msgstr "Mentett kulcs törlése"
 
-#: src/Admin/ConnectionsPage.php:1099
+#: src/Admin/ConnectionsPage.php:1124
 msgid "Limit: calls per day"
 msgstr "Korlát: hívás naponta"
 
-#: src/Admin/ConnectionsPage.php:1103
+#: src/Admin/ConnectionsPage.php:1128
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Ez a szolgáltatás pénzbe kerül, és csak akkor fut, ha be van állítva korlát (hívás vagy összeg)."
 
-#: src/Admin/ConnectionsPage.php:1103
+#: src/Admin/ConnectionsPage.php:1128
 msgid "Optional. This service runs without a limit."
 msgstr "Nem kötelező. Ez a szolgáltatás korlát nélkül is fut."
 
-#: src/Admin/ConnectionsPage.php:1108
+#: src/Admin/ConnectionsPage.php:1133
 msgid "Limit: amount per day"
 msgstr "Korlát: összeg naponta"
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1121
+#: src/Admin/ConnectionsPage.php:1146
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Közelítés: 1 USD = %1$s %2$s, %3$s állapot szerint (a mentéskori árfolyam)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1124
+#: src/Admin/ConnectionsPage.php:1149
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "A szolgáltatók amerikai dollárban számláznak. Közelítés: 1 USD = %1$s %2$s, %3$s állapot szerint (lásd lent: Pénznem)."
 
-#: src/Admin/ConnectionsPage.php:1137
+#: src/Admin/ConnectionsPage.php:1162
 #: src/Admin/HelpPage.php:113
 msgid "Position"
 msgstr "Sorrend"
 
-#: src/Admin/ConnectionsPage.php:1139
+#: src/Admin/ConnectionsPage.php:1164
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "A legkisebb szám próbálkozik először, a többi tartalékként szolgál."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1143
+#: src/Admin/ConnectionsPage.php:1168
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:161
 #: src/Connectors/Admin.php:450
@@ -598,139 +609,170 @@ msgstr "A legkisebb szám próbálkozik először, a többi tartalékként szolg
 msgid "Save"
 msgstr "Mentés"
 
-#: src/Admin/ConnectionsPage.php:1153
+#: src/Admin/ConnectionsPage.php:1178
 msgid "This connection is in use."
 msgstr "Ez a kapcsolat van használatban."
 
-#: src/Admin/ConnectionsPage.php:1155
+#: src/Admin/ConnectionsPage.php:1180
 msgid "Use as the connection in use"
 msgstr "Beállítás használt kapcsolatként"
 
-#: src/Admin/ConnectionsPage.php:1179
+#: src/Admin/ConnectionsPage.php:1205
 msgid "Remove this connection"
 msgstr "Kapcsolat eltávolítása"
 
-#: src/Admin/ConnectionsPage.php:1196
+#: src/Admin/ConnectionsPage.php:1222
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: homokozó és horgony-beszélgetés"
 
-#: src/Admin/ConnectionsPage.php:1199
+#: src/Admin/ConnectionsPage.php:1225
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Még nincs inicializálva. Az inicializálás létrehoz egy homokozót, és elindít rajta egy horgony-beszélgetést, amely az összes ellenőrzési kérést megkapja."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1203
+#: src/Admin/ConnectionsPage.php:1229
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Homokozó: %1$s, horgony-beszélgetés: %2$s."
 
-#: src/Admin/ConnectionsPage.php:1206
+#: src/Admin/ConnectionsPage.php:1232
 msgid "Open in OpenHands"
 msgstr "Megnyitás az OpenHandsben"
 
-#: src/Admin/ConnectionsPage.php:1218
+#: src/Admin/ConnectionsPage.php:1244
 msgid "Warm-up at run start:"
 msgstr "Előkészítés a futás kezdetén:"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1222
+#: src/Admin/ConnectionsPage.php:1248
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Utolsó kísérlet: %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1231
+#: src/Admin/ConnectionsPage.php:1257
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "A válasz %s UTC óta várat magára. Amíg vár, nem küldünk második feladatot; a késve érkező választ a következő futás veszi fel."
 
-#: src/Admin/ConnectionsPage.php:1239
+#: src/Admin/ConnectionsPage.php:1266
 msgid "Initialize"
 msgstr "Inicializálás"
 
-#: src/Admin/ConnectionsPage.php:1239
-msgid "Initialize again"
-msgstr "Újrainicializálás"
+#: src/Admin/ConnectionsPage.php:1270
+msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
+msgstr "Igen, új sandbox és új alap-munkamenet létrehozása. A régi sandbox az OpenHandsban marad."
 
-#: src/Admin/ConnectionsPage.php:1252
+#: src/Admin/ConnectionsPage.php:1272
+msgid "Rebuild"
+msgstr "Újraépítés"
+
+#: src/Admin/ConnectionsPage.php:1292
+msgid "Health"
+msgstr "Állapot"
+
+#: src/Admin/ConnectionsPage.php:1303
+#: src/Focus/Reassign.php:577
+msgid "Resume"
+msgstr "Folytatás"
+
+#: src/Admin/ConnectionsPage.php:1306
+msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Az utolsó „Kulcs és jogosultságok ellenőrzése” eredménye. Semmi sem javul vagy törlődik automatikusan: minden művelet csak kattintásra fut."
+
+#: src/Admin/ConnectionsPage.php:1319
+msgid "Ready"
+msgstr "Kész"
+
+#: src/Admin/ConnectionsPage.php:1320
+msgid "Limited"
+msgstr "Korlátozott"
+
+#: src/Admin/ConnectionsPage.php:1321
+msgid "Out of order"
+msgstr "Zavart"
+
+#: src/Admin/ConnectionsPage.php:1356
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Sandbox-indítások ma: még nincs beolvasva. A napi keret beolvasásához kattintson az „Ellenőrzés” gombra."
 
 #. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:1261
+#: src/Admin/ConnectionsPage.php:1365
 #, php-format
 msgid "%1$s of %2$s sandbox start left today"
 msgid_plural "%1$s of %2$s sandbox starts left today"
 msgstr[0] "%1$s / %2$s sandbox-indítás maradt mára"
 msgstr[1] "%1$s / %2$s sandbox-indítás maradt mára"
 
-#: src/Admin/ConnectionsPage.php:1268
+#: src/Admin/ConnectionsPage.php:1372
 msgid "No sandbox start left today. Running sessions stay usable."
 msgstr "Ma már nincs több sandbox-indítás. A futó munkamenetek továbbra is használhatók."
 
 #. translators: %s: date and time of the reset
-#: src/Admin/ConnectionsPage.php:1272
+#: src/Admin/ConnectionsPage.php:1376
 #, php-format
 msgid "A new start is possible after the reset at %s."
 msgstr "Új indítás a(z) %s időpontban történő visszaállítás után lehetséges."
 
 #. translators: %d: daily limit
-#: src/Admin/ConnectionsPage.php:1277
+#: src/Admin/ConnectionsPage.php:1381
 #, php-format
 msgid "A new sandbox start counts as 1 of %d starts today."
 msgstr "Egy új sandbox-indítás 1-nek számít a mai %d indításból."
 
-#: src/Admin/ConnectionsPage.php:1302
-#: src/Admin/ConnectionsPage.php:1363
-#: src/Admin/ConnectionsPage.php:1443
+#: src/Admin/ConnectionsPage.php:1406
+#: src/Admin/ConnectionsPage.php:1467
+#: src/Admin/ConnectionsPage.php:1547
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
+#: src/AI/OpenHands.php:406
 msgid "No key entered."
 msgstr "Nincs kulcs megadva."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1309
-#: src/Admin/ConnectionsPage.php:1372
-#: src/Admin/ConnectionsPage.php:1456
+#: src/Admin/ConnectionsPage.php:1413
+#: src/Admin/ConnectionsPage.php:1476
+#: src/Admin/ConnectionsPage.php:1560
+#: src/AI/OpenHands.php:410
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "A kulcsot elutasították (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1311
+#: src/Admin/ConnectionsPage.php:1415
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "A kulcs adminisztrátori kulcsnak tűnik. Az ilyen kulcsok a szervezet kezelésére valók; ha az OpenAI itt elutasítja, hozzon létre normál projektkulcsot."
 
-#: src/Admin/ConnectionsPage.php:1315
+#: src/Admin/ConnectionsPage.php:1419
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "A kiszolgáló elérhető, a kulcsot (ha kell) elfogadta."
 
-#: src/Admin/ConnectionsPage.php:1315
+#: src/Admin/ConnectionsPage.php:1419
 msgid "API key accepted: it can list models."
 msgstr "API-kulcs elfogadva: modelleket tud listázni."
 
-#: src/Admin/ConnectionsPage.php:1317
+#: src/Admin/ConnectionsPage.php:1421
 msgid "Key type: project key."
 msgstr "Kulcs típusa: projektkulcs."
 
-#: src/Admin/ConnectionsPage.php:1318
+#: src/Admin/ConnectionsPage.php:1422
 msgid "Key type: service account key."
 msgstr "Kulcs típusa: szolgáltatásfiók-kulcs."
 
-#: src/Admin/ConnectionsPage.php:1319
+#: src/Admin/ConnectionsPage.php:1423
 msgid "Key type: older key (usable)."
 msgstr "Kulcs típusa: régebbi kulcs (használható)."
 
-#: src/Admin/ConnectionsPage.php:1324
+#: src/Admin/ConnectionsPage.php:1428
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "A kulcs adminisztrátori kulcsnak tűnik. Az OpenAI elfogadta a modelllistához, de a szervezet kezelésére való; az ellenőrzésekhez használjon normál projektkulcsot."
 
-#: src/Admin/ConnectionsPage.php:1328
+#: src/Admin/ConnectionsPage.php:1432
 msgid "The model list is empty."
 msgstr "A modelllista üres."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1331
-#: src/Admin/ConnectionsPage.php:1460
+#: src/Admin/ConnectionsPage.php:1435
+#: src/Admin/ConnectionsPage.php:1564
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -738,89 +780,91 @@ msgstr[0] "%d modell érhető el."
 msgstr[1] "%d modell érhető el."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1335
-#: src/Admin/ConnectionsPage.php:1463
+#: src/Admin/ConnectionsPage.php:1439
+#: src/Admin/ConnectionsPage.php:1567
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "A beállított %s modell nem szerepel e kulcs listáján."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1338
+#: src/Admin/ConnectionsPage.php:1442
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "A beállított %s modell szerepel a listában."
 
-#: src/Admin/ConnectionsPage.php:1340
+#: src/Admin/ConnectionsPage.php:1444
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Képességek és kontextusméret: nem kérdezhetők le (ennek az API-nak a modelllistája nem adja meg őket)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1343
+#: src/Admin/ConnectionsPage.php:1447
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "A beállított modell %s napján leáll. Váltson időben újabbra."
 
-#: src/Admin/ConnectionsPage.php:1347
+#: src/Admin/ConnectionsPage.php:1451
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Korlátok: nem kérdezhetők le (a modellválaszokkal érkeznek, nem a modelllistával)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1375
+#: src/Admin/ConnectionsPage.php:1479
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "A kiszolgáló HTTP %d válaszkóddal felelt."
 
-#: src/Admin/ConnectionsPage.php:1378
+#: src/Admin/ConnectionsPage.php:1482
 msgid "Key accepted by OpenHands Cloud."
 msgstr "Az OpenHands Cloud elfogadta a kulcsot."
 
-#: src/Admin/ConnectionsPage.php:1378
+#: src/Admin/ConnectionsPage.php:1482
 msgid "Key accepted by your own OpenHands server."
 msgstr "A saját OpenHands-kiszolgáló elfogadta a kulcsot."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1381
+#: src/Admin/ConnectionsPage.php:1485
 #, php-format
 msgid "Account: %s"
 msgstr "Fiók: %s"
 
-#: src/Admin/ConnectionsPage.php:1383
+#: src/Admin/ConnectionsPage.php:1487
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Kulcs típusa: nem kérdezhető le (az OpenHands-kulcsoknak nincs olvasható előtagja; a kiszolgáló válasza dönt)."
 
-#: src/Admin/ConnectionsPage.php:1386
+#: src/Admin/ConnectionsPage.php:1490
+#: src/AI/OpenHands.php:414
 #: src/AI/Warmup.php:119
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "A sandbox és a horgonybeszélgetés hiányzik: kattintson az „Inicializálás” gombra."
 
-#: src/Admin/ConnectionsPage.php:1388
+#: src/Admin/ConnectionsPage.php:1492
 #: src/AI/Warmup.php:113
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "A horgonybeszélgetés már nem létezik: kattintson az „Újrainicializálás” gombra."
 
-#: src/Admin/ConnectionsPage.php:1392
+#: src/Admin/ConnectionsPage.php:1496
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "A horgonybeszélgetés létezik, a sandbox fut."
 
-#: src/Admin/ConnectionsPage.php:1394
+#: src/Admin/ConnectionsPage.php:1498
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "A horgonybeszélgetés létezik, a sandbox szünetel. A következő ellenőrzés felébreszti; ez az ellenőrzés nem."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1397
+#: src/Admin/ConnectionsPage.php:1501
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "A horgonybeszélgetés létezik, de a sandbox állapota %s: kattintson az „Újrainicializálás” gombra."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1400
+#: src/Admin/ConnectionsPage.php:1504
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "A horgonybeszélgetés létezik, a sandbox állapota: %s."
 
-#: src/Admin/ConnectionsPage.php:1400
+#: src/Admin/ConnectionsPage.php:1504
 #: src/Admin/SourcesAdmin.php:817
 #: src/AI/Connectors.php:434
+#: src/AI/OpenHands.php:433
 #: src/Publish/Renderer.php:541
 #: src/Publish/Renderer.php:544
 #: src/Sources/SourcePostType.php:152
@@ -829,167 +873,167 @@ msgstr "A horgonybeszélgetés létezik, a sandbox állapota: %s."
 msgid "unknown"
 msgstr "ismeretlen"
 
-#: src/Admin/ConnectionsPage.php:1403
+#: src/Admin/ConnectionsPage.php:1507
 msgid "Anchor conversation: could not be determined."
 msgstr "Horgonybeszélgetés: nem sikerült megállapítani."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1407
+#: src/Admin/ConnectionsPage.php:1511
 #, php-format
 msgid "Model: %s"
 msgstr "Modell: %s"
 
-#: src/Admin/ConnectionsPage.php:1407
+#: src/Admin/ConnectionsPage.php:1511
 msgid "Model: account default (set in OpenHands)."
 msgstr "Modell: a fiók alapértelmezése (az OpenHandsben beállítva)."
 
-#: src/Admin/ConnectionsPage.php:1408
+#: src/Admin/ConnectionsPage.php:1512
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Modelllista és képességek: nem kérdezhetők le (az OpenHands alkalmazás-API-ja nem adja meg őket)."
 
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1513
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Az eszközök (összekötők) be vannak kapcsolva ennek a kapcsolatnak a beállításaiban."
 
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1513
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Az eszközök (összekötők) ki vannak kapcsolva ennek a kapcsolatnak a beállításaiban."
 
-#: src/Admin/ConnectionsPage.php:1412
+#: src/Admin/ConnectionsPage.php:1516
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Korlátok és fiókegyenleg: nem kérdezhetők le (a kiszolgáló nem küld ilyet)."
 
-#: src/Admin/ConnectionsPage.php:1418
+#: src/Admin/ConnectionsPage.php:1522
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Saját kiszolgáló: a bővítmény korlátja nélkül fut."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1421
+#: src/Admin/ConnectionsPage.php:1525
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "A bővítmény korlátja: napi %d hívás."
 
-#: src/Admin/ConnectionsPage.php:1446
+#: src/Admin/ConnectionsPage.php:1550
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Admin-kulcs: a szervezetet kezeli, de nem tud Claude-ot hívni. Adjon meg egy normál API-kulcsot a Console-ból."
 
-#: src/Admin/ConnectionsPage.php:1449
+#: src/Admin/ConnectionsPage.php:1553
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Ez egy előfizetéses bejelentkezési tokennek tűnik, nem API-kulcsnak. Adjon meg egy API-kulcsot a Console-ból."
 
-#: src/Admin/ConnectionsPage.php:1458
+#: src/Admin/ConnectionsPage.php:1562
 msgid "API key accepted: it can call Claude."
 msgstr "API-kulcs elfogadva: tud Claude-ot hívni."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1466
+#: src/Admin/ConnectionsPage.php:1570
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s képes: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1470
+#: src/Admin/ConnectionsPage.php:1574
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "A beállított modellt %s napján kivonják. Váltson időben újabbra."
 
-#: src/Admin/ConnectionsPage.php:1475
+#: src/Admin/ConnectionsPage.php:1579
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (béta): hozzáférés elérhető (csak olvasási ellenőrzés; semmi sem jön létre)."
 
-#: src/Admin/ConnectionsPage.php:1477
+#: src/Admin/ConnectionsPage.php:1581
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (béta): ehhez a kulcshoz nincs engedélyezve."
 
-#: src/Admin/ConnectionsPage.php:1479
+#: src/Admin/ConnectionsPage.php:1583
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (béta): nem sikerült megállapítani."
 
-#: src/Admin/ConnectionsPage.php:1495
+#: src/Admin/ConnectionsPage.php:1599
 msgid "Key and rights"
 msgstr "Kulcs és jogosultságok"
 
-#: src/Admin/ConnectionsPage.php:1497
+#: src/Admin/ConnectionsPage.php:1601
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Még nincs ellenőrizve. Az ellenőrzés csak olvas (kulcs, modellek, a kapcsolat állapota), és nem kerül semmibe."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1507
-#: src/Admin/ConnectionsPage.php:1540
+#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1644
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Ellenőrizve: %s."
 
-#: src/Admin/ConnectionsPage.php:1515
+#: src/Admin/ConnectionsPage.php:1619
 msgid "Check key and rights"
 msgstr "Kulcs és jogosultságok ellenőrzése"
 
-#: src/Admin/ConnectionsPage.php:1528
+#: src/Admin/ConnectionsPage.php:1632
 msgid "Linked connectors (MCP)"
 msgstr "Összekapcsolt összekötők (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1530
+#: src/Admin/ConnectionsPage.php:1634
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Még nincs ellenőrizve. Az ellenőrzés csak felsorolja az eszközöket; nem hív modellt, és nem kerül semmibe."
 
-#: src/Admin/ConnectionsPage.php:1548
+#: src/Admin/ConnectionsPage.php:1652
 msgid "Check connectors"
 msgstr "Összekötők ellenőrzése"
 
-#: src/Admin/ConnectionsPage.php:1567
+#: src/Admin/ConnectionsPage.php:1671
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Összekötő az OpenAI-on keresztül (néhány tokenbe kerül)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1577
+#: src/Admin/ConnectionsPage.php:1681
 #, php-format
 msgid "Tested %s."
 msgstr "Tesztelve: %s."
 
-#: src/Admin/ConnectionsPage.php:1581
+#: src/Admin/ConnectionsPage.php:1685
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Még nincs tesztelve. A teszt egy kis hívást indít az OpenAI felé, amely importálja az engedélyezett eszközöket; tokeneket használ, ma egy eszközös ellenőrzésnek számít, és figyelembe veszi a kapcsolat korlátait. Csak a gomb megnyomásakor fut le."
 
-#: src/Admin/ConnectionsPage.php:1587
+#: src/Admin/ConnectionsPage.php:1691
 msgid "Test with OpenAI"
 msgstr "Teszt az OpenAI-jal"
 
-#: src/Admin/ConnectionsPage.php:1604
+#: src/Admin/ConnectionsPage.php:1708
 msgid "Currency of limits"
 msgstr "A korlátok pénzneme"
 
-#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1715
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Az oldal nyelve alapján előre beállítva. A szolgáltatók amerikai dollárban számláznak."
 
-#: src/Admin/ConnectionsPage.php:1615
+#: src/Admin/ConnectionsPage.php:1719
 msgid "Rate (units per 1 USD)"
 msgstr "Árfolyam (egység 1 USD-re)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1621
+#: src/Admin/ConnectionsPage.php:1725
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Jelenleg: 1 USD = %2$s %1$s, %3$s állapot szerint. A beépített közelítő értékek nem frissülnek automatikusan; élő lekérdezés nincs. Add meg magad az aktuális árfolyamot. Az áttekintésben szereplő összegek közelítések (≈)."
 
-#: src/Admin/ConnectionsPage.php:1627
+#: src/Admin/ConnectionsPage.php:1731
 msgid "Save currency"
 msgstr "Pénznem mentése"
 
-#: src/Admin/ConnectionsPage.php:1637
+#: src/Admin/ConnectionsPage.php:1741
 msgid "External services"
 msgstr "Külső szolgáltatások"
 
-#: src/Admin/ConnectionsPage.php:1638
+#: src/Admin/ConnectionsPage.php:1742
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Semmi sem kerül elküldésre, amíg nem adsz meg kulcsot és nem kapcsolsz be egy kapcsolatot."
 
-#: src/Admin/ConnectionsPage.php:1645
+#: src/Admin/ConnectionsPage.php:1749
 msgid "Terms"
 msgstr "Feltételek"
 
-#: src/Admin/ConnectionsPage.php:1648
+#: src/Admin/ConnectionsPage.php:1752
 msgid "Privacy"
 msgstr "Adatvédelem"
 
@@ -3403,7 +3447,7 @@ msgid "Allowed but not offered by the server: %s"
 msgstr "Engedélyezett, de a szerver nem kínálja: %s"
 
 #: src/AI/Http.php:98
-#: src/AI/OpenHands.php:674
+#: src/AI/OpenHands.php:768
 msgid "The answer contains no valid JSON."
 msgstr "A válasz nem tartalmaz érvényes JSON-t."
 
@@ -3637,60 +3681,106 @@ msgstr "OpenHands: az indítás sikertelen. %s"
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: a horgony-beszélgetés nem indul el."
 
-#: src/AI/OpenHands.php:410
+#: src/AI/OpenHands.php:400
+msgid "Not checked yet: press \"Check key and rights\" to read the state."
+msgstr "Még nincs ellenőrizve: kattintson a „Kulcs és jogosultságok ellenőrzése” gombra az állapot beolvasásához."
+
+#: src/AI/OpenHands.php:417
+msgid "The base session no longer exists: press \"Rebuild\"."
+msgstr "Az alap-munkamenet már nem létezik: kattintson az „Újraépítés” gombra."
+
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:422
+#, php-format
+msgid "The sandbox is in state %s: press \"Rebuild\"."
+msgstr "A sandbox állapota: %s. Kattintson az „Újraépítés” gombra."
+
+#: src/AI/OpenHands.php:425
+msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
+msgstr "Az alap-munkamenet még nem válaszolt az utolsó feladatra: a késői választ a következő futás veszi át."
+
+#: src/AI/OpenHands.php:428
+msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
+msgstr "A sandbox szünetel: a „Folytatás” felébreszti, akárcsak a következő ellenőrzés."
+
+#: src/AI/OpenHands.php:431
+msgid "The sandbox is running and the base session answers."
+msgstr "A sandbox fut, és az alap-munkamenet válaszol."
+
+#. translators: %s: sandbox state
+#: src/AI/OpenHands.php:435
+#, php-format
+msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
+msgstr "A sandbox állapota: %s. Kattintson a „Kulcs és jogosultságok ellenőrzése” gombra az újraolvasáshoz."
+
+#: src/AI/OpenHands.php:476
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "Az OpenHands még nincs inicializálva (hiányzik a homokozó és a horgony-beszélgetés)."
 
-#: src/AI/OpenHands.php:417
+#: src/AI/OpenHands.php:483
 msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
 msgstr "OpenHands: a horgony-beszélgetés már nem létezik. Kérjük, inicializálja újra."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:425
+#: src/AI/OpenHands.php:491
 #, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr "OpenHands: a homokozó állapota: %s. Kérjük, inicializálja újra."
 
-#: src/AI/OpenHands.php:433
+#: src/AI/OpenHands.php:499
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: a homokozó nem lesz készen."
 
-#: src/AI/OpenHands.php:600
+#: src/AI/OpenHands.php:517
+msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
+msgstr "OpenHands: még nincs sandbox. Kattintson az „Újraépítés” gombra a létrehozáshoz."
+
+#: src/AI/OpenHands.php:521
+msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
+msgstr "OpenHands: a sandbox már nem létezik. Kattintson az „Újraépítés” gombra."
+
+#. translators: %d: HTTP status
+#: src/AI/OpenHands.php:525
+#, php-format
+msgid "OpenHands: waking the sandbox failed (HTTP %d)."
+msgstr "OpenHands: a sandbox felébresztése nem sikerült (HTTP %d)."
+
+#: src/AI/OpenHands.php:694
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr "OpenHands: a horgony-beszélgetés eltűnt. Kérjük, inicializálja újra."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:604
+#: src/AI/OpenHands.php:698
 #, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr "OpenHands: a küldés sikertelen (HTTP %d)."
 
 #. translators: %s: time of day
-#: src/AI/OpenHands.php:632
+#: src/AI/OpenHands.php:726
 #, php-format
 msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
 msgstr "OpenHands: egy korábbi feladat válasza még várat magára (%s óta). Addig nem küldünk második feladatot."
 
-#: src/AI/OpenHands.php:735
+#: src/AI/OpenHands.php:829
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr "OpenHands: a futás hibával ért véget (ConversationErrorEvent)."
 
 #. translators: %d: minutes
-#: src/AI/OpenHands.php:749
+#: src/AI/OpenHands.php:843
 #, php-format
 msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
 msgstr "OpenHands: %d perce nincs válasz és életjel. A feladat függőben marad; egy későbbi futás felveszi a késve érkező választ."
 
-#: src/AI/OpenHands.php:1005
+#: src/AI/OpenHands.php:1099
 msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
 msgstr "A kulcs érvényes. A homokozó és a horgony-beszélgetés még hiányzik: kattintson az „Inicializálás” gombra."
 
-#: src/AI/OpenHands.php:1009
+#: src/AI/OpenHands.php:1103
 msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
 msgstr "A kulcs érvényes, de a horgony-beszélgetés már nem létezik. Kérjük, inicializálja újra."
 
 #. translators: 1: sandbox state, 2: seconds until the answer
-#: src/AI/OpenHands.php:1023
+#: src/AI/OpenHands.php:1117
 #, php-format
 msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
 msgstr "A kulcs érvényes, a horgonybeszélgetés létezik, homokozó: %1$s, a tesztfeladatra %2$d s után érkezett válasz."
@@ -4604,10 +4694,6 @@ msgstr "befejezve"
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. %3$d/%4$d bejegyzés ellenőrizve, %5$d találat."
-
-#: src/Focus/Reassign.php:577
-msgid "Resume"
-msgstr "Folytatás"
 
 #: src/Focus/Reassign.php:580
 msgid "Dismiss"

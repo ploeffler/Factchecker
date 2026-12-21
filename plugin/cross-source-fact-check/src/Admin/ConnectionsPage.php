@@ -54,7 +54,7 @@ final class ConnectionsPage {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
 		add_action( 'admin_init', array( self::class, 'redirect_old_slug' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'check_rights', 'check_connectors', 'check_mcp_openai', 'mirror' ) as $action ) {
+		foreach ( array( 'save', 'add', 'delete', 'activate', 'currency', 'openhands_init', 'openhands_resume', 'check_rights', 'check_connectors', 'check_mcp_openai', 'mirror' ) as $action ) {
 			add_action( 'admin_post_factchecker_connection_' . $action, array( self::class, 'action_' . $action ) );
 		}
 		add_action( 'wp_ajax_factchecker_connection_status', array( self::class, 'ajax_status' ) );
@@ -716,11 +716,17 @@ final class ConnectionsPage {
 	}
 
 	/**
-	 * "Initialize" for OpenHands: sandbox plus anchor conversation.
+	 * "Initialize" for OpenHands: sandbox plus anchor conversation. An existing pair is only
+	 * replaced after the confirmation checkbox of "Rebuild" was ticked.
 	 */
 	public static function action_openhands_init(): void {
 		self::guard( 'factchecker_connection_openhands_init' );
-		$id = self::posted_id();
+		$id      = self::posted_id();
+		$rebuild = '' !== (string) get_option( OpenHands::OPT_CONVERSATION, '' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() ran.
+		if ( $rebuild && empty( $_POST['confirm'] ) ) {
+			self::back( false, __( 'Nothing rebuilt: please confirm the new sandbox and base session first.', 'cross-source-fact-check' ), $id );
+		}
 		try {
 			$c      = Repository::get( $id );
 			$result = ( new OpenHands( $c ) )->initialize();
@@ -728,6 +734,25 @@ final class ConnectionsPage {
 			self::back( true, sprintf( __( 'Created sandbox %1$s and anchor conversation %2$s.', 'cross-source-fact-check' ), $result['sandbox_id'], $result['conversation_id'] ), $id );
 		} catch ( AiException $e ) {
 			self::back( false, $e->getMessage(), $id );
+		}
+	}
+
+	/**
+	 * "Resume": wakes a paused sandbox. Only this click resumes; the page itself never does.
+	 */
+	public static function action_openhands_resume(): void {
+		self::guard( 'factchecker_connection_openhands_resume' );
+		$id = self::posted_id();
+		$c  = Repository::get( $id );
+		if ( ! $c || OpenHands::id() !== $c->driver ) {
+			self::back( false, __( 'Connection not found.', 'cross-source-fact-check' ) );
+		}
+		try {
+			$result = ( new OpenHands( $c ) )->resume();
+			/* translators: %s: sandbox id */
+			self::back( true, sprintf( __( 'Sandbox %s is waking up. "Check key and rights" shows the new state.', 'cross-source-fact-check' ), $result['sandbox_id'] ), $c->id );
+		} catch ( AiException $e ) {
+			self::back( false, $e->getMessage(), $c->id );
 		}
 	}
 
@@ -1159,6 +1184,7 @@ final class ConnectionsPage {
 
 			<?php
 			if ( OpenHands::id() === $c->driver ) {
+				self::render_health( $c );
 				self::render_openhands( $c );
 			}
 			if ( self::has_rights_check( $c->driver ) ) {
@@ -1236,9 +1262,87 @@ final class ConnectionsPage {
 			<input type="hidden" name="action" value="factchecker_connection_openhands_init">
 			<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
 			<?php wp_nonce_field( 'factchecker_connection_openhands_init' ); ?>
-			<?php submit_button( '' === $conversation ? __( 'Initialize', 'cross-source-fact-check' ) : __( 'Initialize again', 'cross-source-fact-check' ), 'secondary', 'submit', false, $blocked ? array( 'disabled' => 'disabled' ) : null ); ?>
+			<?php if ( '' === $conversation ) : ?>
+				<?php submit_button( __( 'Initialize', 'cross-source-fact-check' ), 'secondary', 'submit', false, $blocked ? array( 'disabled' => 'disabled' ) : null ); ?>
+			<?php else : ?>
+				<label class="fc-confirm">
+					<input type="checkbox" name="confirm" value="1" required>
+					<?php esc_html_e( 'Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands.', 'cross-source-fact-check' ); ?>
+				</label>
+				<?php submit_button( __( 'Rebuild', 'cross-source-fact-check' ), 'secondary', 'submit', false, $blocked ? array( 'disabled' => 'disabled' ) : null ); ?>
+			<?php endif; ?>
 		</form>
 		<?php
+	}
+
+	/**
+	 * Health block of the OpenHands tab: state with reason and the two actions.
+	 *
+	 * The state comes from the stored result of the last read-only check, so opening the
+	 * page sends no request. "Resume" only appears when the last check saw a sandbox that
+	 * can be woken; "Rebuild" sits with the sandbox block and asks for confirmation.
+	 *
+	 * @param Connection $c Connection.
+	 */
+	private static function render_health( Connection $c ): void {
+		$result  = Checks::get( $c->id, 'rights' );
+		$pending = null !== OpenHands::pending();
+		$health  = OpenHands::health( $result, $pending );
+		?>
+		<h4><?php esc_html_e( 'Health', 'cross-source-fact-check' ); ?></h4>
+		<ul class="fc-rights">
+			<?php foreach ( self::health_lines( $health ) as $line ) : ?>
+				<li class="fc-rights-<?php echo esc_attr( $line[0] ); ?>"><?php echo esc_html( ( 'ok' === $line[0] ? '✓ ' : ( 'bad' === $line[0] ? '✗ ' : ( 'warn' === $line[0] ? '⚠ ' : '' ) ) ) . $line[1] ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+		<?php if ( self::health_can_resume( $result ) ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+				<input type="hidden" name="action" value="factchecker_connection_openhands_resume">
+				<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+				<?php wp_nonce_field( 'factchecker_connection_openhands_resume' ); ?>
+				<?php submit_button( __( 'Resume', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
+			</form>
+		<?php endif; ?>
+		<p class="description"><?php esc_html_e( 'Read from the last "Check key and rights". Nothing is repaired or deleted automatically: every action runs only on click.', 'cross-source-fact-check' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * State and reason of the health block as one line.
+	 *
+	 * @param array<string,mixed> $health Result of OpenHands::health().
+	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|bad, text].
+	 */
+	public static function health_lines( array $health ): array {
+		$state  = (string) ( $health['state'] ?? 'limited' );
+		$labels = array(
+			'ready'   => __( 'Ready', 'cross-source-fact-check' ),
+			'limited' => __( 'Limited', 'cross-source-fact-check' ),
+			'broken'  => __( 'Out of order', 'cross-source-fact-check' ),
+		);
+		$kinds  = array(
+			'ready'   => 'ok',
+			'limited' => 'warn',
+			'broken'  => 'bad',
+		);
+		return array(
+			array(
+				$kinds[ $state ] ?? 'warn',
+				( $labels[ $state ] ?? $labels['limited'] ) . ': ' . (string) ( $health['reason'] ?? '' ),
+			),
+		);
+	}
+
+	/**
+	 * Whether the last check saw a sandbox that "Resume" can wake.
+	 *
+	 * @param array<string,mixed>|null $result Stored result of OpenHands::inspect().
+	 */
+	public static function health_can_resume( ?array $result ): bool {
+		if ( null === $result || 'present' !== (string) ( $result['anchor'] ?? '' ) ) {
+			return false;
+		}
+		return ! in_array( strtoupper( (string) ( $result['sandbox'] ?? '' ) ), array( 'RUNNING', 'MISSING', 'ERROR' ), true );
 	}
 
 	/**
