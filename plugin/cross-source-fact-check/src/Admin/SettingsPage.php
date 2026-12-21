@@ -29,6 +29,7 @@ use Factchecker\Publish\Sections;
 use Factchecker\Publish\Backfill;
 use Factchecker\Focus\Menu;
 use Factchecker\Lang\Target;
+use Factchecker\Maintenance\Reset;
 use Factchecker\Run\Triggers;
 
 defined( 'ABSPATH' ) || exit;
@@ -90,6 +91,7 @@ final class SettingsPage {
 			Frontend::CARDS_OPTION         => array( true, __( 'Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)', 'cross-source-fact-check' ) ),
 			Independence::OPTION_DEBUG     => array( false, __( 'Show the similarity values of the reports in the events list (diagnostic, administrators only)', 'cross-source-fact-check' ) ),
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
+			Reset::MODE_OPTION             => array( false, __( 'Test mode: show the page "Reset" that sets the test system back to zero', 'cross-source-fact-check' ) ),
 		);
 	}
 
@@ -362,6 +364,7 @@ final class SettingsPage {
 			Grouper::CROSS_OPTION              => array( __( 'Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls.', 'cross-source-fact-check' ), '', false ),
 			'factchecker_pair_judge'           => array( __( 'Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart.', 'cross-source-fact-check' ), '', false ),
 			ClaimReview::OPTION                => array( __( 'Helps search engines show the rating. Does not change what visitors see.', 'cross-source-fact-check' ), '', true ),
+			Reset::MODE_OPTION                 => array( __( 'Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php.', 'cross-source-fact-check' ), '', true ),
 		);
 	}
 
@@ -392,6 +395,7 @@ final class SettingsPage {
 			Publisher::THRESHOLD_OPTION        => 'posts',
 			Publisher::TITLE_MAX_OPTION        => 'posts',
 			ClaimReview::OPTION                => 'posts',
+			Reset::MODE_OPTION                 => 'run',
 		);
 		return $map[ $option ] ?? 'posts';
 	}
@@ -853,6 +857,7 @@ final class SettingsPage {
 			}
 			echo '</tbody></table>';
 		}
+		echo \Factchecker\Focus\Reassign::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		$terms = get_terms(
 			array(
 				'taxonomy'   => \Factchecker\Focus\Focus::TAXONOMY,

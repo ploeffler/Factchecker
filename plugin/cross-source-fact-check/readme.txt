@@ -17,6 +17,7 @@ Cross-Source Fact Check (short: Factchecker) reads any number of RSS feeds and w
 * **Grouping:** reports about the same event are grouped by title and text similarity; borderline cases can be decided by the language model.
 * **Cross-source check:** the model names the core claims of an event and, for every source, whether it supports or contradicts each claim, with a verbatim quote. The plugin verifies every quote against the stored text; invented evidence is rejected.
 * **Ratings:** confirmed by several outlets, officially confirmed, single source, contradictory, not verifiable. Different numbers (injured, dead) and contradicting wording are detected without AI.
+* **Ready-made source lists:** 660 researched feeds of authorities, civil protection, weather services, CERTs, news agencies and broadcasters come with the plugin; import them with one click, by list and country, without researching feeds yourself.
 * **Verifiable source details** instead of political labels: owner, funding, type, country, press council. Official primary sources (police, authorities) can be classified as "secured".
 * **Posts:** every event with enough outlets becomes a normal WordPress post laid out as a check report: result overview, evidence matrix (which source supports or contradicts which claim), verbatim quotes to expand, coverage bars by type and country and a table of the sources with owner, funding, type and country. In a section below a parent category, with tags, rating and country.
 * **Event list for visitors:** block "Checked events", widget and shortcode `[factchecker_events]` with rating, backed claims and outlets; visitors filter by section, rating and country. Theme-neutral styles with CSS custom properties and dark mode.
@@ -36,7 +37,7 @@ Runs are started by WP-CLI (`wp factchecker run`), a secret cron URL, page views
 
 1. Install and activate the plugin.
 2. Under *Factchecker › Connections* add an AI provider, enter the key if it needs one, set a limit if it costs money and check the connection.
-3. Under *Factchecker › Import sources* paste feed addresses or upload an OPML file.
+3. Under *Factchecker › Import sources* pick one of the ready-made lists (authorities, alert feeds, news agencies), paste feed addresses or upload an OPML file.
 4. Set up a cron job for `wp factchecker run` or the cron URL shown under *Factchecker › Settings*.
 
 == Frequently Asked Questions ==
@@ -86,6 +87,12 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.11.0 =
+* New: ready-made source lists in the import (*Factchecker › Import / export*): 4 lists with 660 researched feeds (authorities core 192, authorities further 291, news agencies 117, broadcasters and EU media 60), filter by country or institution. Sources you already have are not changed. Not included: outdated and unofficial feeds (level 3) and feeds that could not be confirmed live.
+* New: source role "alert feed" (field `role` in JSON and OPML export). Warnings and alarms of civil protection, weather services, CERTs and product warnings are collected, but not grouped, not counted as breaking news, not checked and not published as posts. 95 of the shipped feeds are alert feeds. Alert feeds never act as breaking feeds.
+* New: source field "Terms of use" (`license_note`, in the export as well). ANSA and ČTK allow non-commercial use only; the import page and the source screen show a notice. The operator is responsible for the terms of use.
+* Note: official sources are classified as secured and are checked on their own. Import the lists in steps (core first) and use filter rules to limit the number of posts. The German reasons and terms of use in the lists are not translated.
 
 = 1.10.0 =
 * New: Dutch and Portuguese interface (machine-translated, not reviewed by native speakers; corrections are welcome). The fixed labels in posts are translated as well.

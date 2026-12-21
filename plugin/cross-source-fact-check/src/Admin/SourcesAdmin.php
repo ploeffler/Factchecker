@@ -12,6 +12,7 @@ use Factchecker\Data\Store;
 use Factchecker\Fetch\FullText;
 use Factchecker\Fetch\Tier;
 use Factchecker\Fetch\Url;
+use Factchecker\Sources\Catalog;
 use Factchecker\Sources\Discovery;
 use Factchecker\Sources\Exporter;
 use Factchecker\Sources\FailCount;
@@ -38,6 +39,7 @@ final class SourcesAdmin {
 		add_action( 'manage_' . SourcePostType::NAME . '_posts_custom_column', array( self::class, 'column' ), 10, 2 );
 		add_action( 'admin_menu', array( self::class, 'menu' ), 15 );
 		add_action( 'admin_post_factchecker_import', array( self::class, 'action_import' ) );
+		add_action( 'admin_post_factchecker_import_catalog', array( self::class, 'action_import_catalog' ) );
 		add_action( 'admin_post_factchecker_export', array( self::class, 'action_export' ) );
 		add_action( 'manage_posts_extra_tablenav', array( self::class, 'export_link' ) );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
@@ -514,6 +516,13 @@ final class SourcesAdmin {
 		self::select( 'fc_financing', SourcePostType::financing_options(), (string) $m( 'fc_financing' ) );
 		echo '</td></tr><tr><th><label for="fc_genre">' . esc_html__( 'Type', 'cross-source-fact-check' ) . '</label></th><td>';
 		self::select( 'fc_genre', SourcePostType::genre_options(), (string) $m( 'fc_genre' ) );
+		echo '</td></tr><tr><th><label for="fc_role">' . esc_html__( 'Role', 'cross-source-fact-check' ) . '</label></th><td>';
+		self::select( 'fc_role', SourcePostType::role_options(), (string) ( $m( 'fc_role' ) ?: 'news' ) );
+		echo '<p class="description">' . esc_html__( 'Alert feeds are collected but not grouped, not counted as breaking news and not checked.', 'cross-source-fact-check' ) . '</p>';
+		echo '</td></tr><tr><th><label for="fc_license_note">' . esc_html__( 'Terms of use', 'cross-source-fact-check' ) . '</label></th><td><input class="large-text" type="text" id="fc_license_note" name="fc_license_note" value="' . esc_attr( (string) $m( 'fc_license_note' ) ) . '">';
+		if ( Catalog::owner_non_commercial( (string) $m( 'fc_owner' ) ) ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html( Catalog::license_notice() ) . '</p></div>';
+		}
 		echo '</td></tr><tr><th><label for="fc_press_council">' . esc_html__( 'Press council', 'cross-source-fact-check' ) . '</label></th><td>';
 		self::select( 'fc_press_council', SourcePostType::press_council_options(), (string) $m( 'fc_press_council' ) );
 		echo '</td></tr><tr><th><label for="fc_fetch_interval">' . esc_html__( 'Fetch interval (minutes)', 'cross-source-fact-check' ) . '</label></th><td><input type="number" min="1" max="1440" id="fc_fetch_interval" name="fc_fetch_interval" value="' . esc_attr( (string) ( (int) $m( 'fc_fetch_interval' ) ?: 15 ) ) . '"></td></tr>';
@@ -694,13 +703,15 @@ final class SourcesAdmin {
 		update_post_meta( $post_id, 'fc_filter_rules', isset( $_POST['fc_filter_rules'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fc_filter_rules'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		update_post_meta( $post_id, 'fc_country', strtoupper( substr( preg_replace( '/[^a-z]/i', '', $value( 'fc_country' ) ), 0, 2 ) ) );
 		update_post_meta( $post_id, 'fc_language', strtolower( substr( preg_replace( '/[^a-z-]/i', '', $value( 'fc_language' ) ), 0, 10 ) ) );
+		update_post_meta( $post_id, 'fc_license_note', mb_substr( $value( 'fc_license_note' ), 0, 500 ) );
 		$choices = array(
+			'fc_role'          => SourcePostType::role_options(),
 			'fc_financing'     => SourcePostType::financing_options(),
 			'fc_genre'         => SourcePostType::genre_options(),
 			'fc_press_council' => SourcePostType::press_council_options(),
 		);
 		foreach ( $choices as $key => $options ) {
-			update_post_meta( $post_id, $key, isset( $options[ $value( $key ) ] ) ? $value( $key ) : '' );
+			update_post_meta( $post_id, $key, isset( $options[ $value( $key ) ] ) ? $value( $key ) : ( 'fc_role' === $key ? 'news' : '' ) );
 		}
 		$section = trim( preg_replace( '/\s*>\s*/u', ' > ', $value( 'fc_section' ) ) );
 		update_post_meta( $post_id, 'fc_section', in_array( $section, \Factchecker\Publish\Categories::paths( \Factchecker\Publish\Categories::tree_with_fallback() ), true ) ? $section : '' );
@@ -827,6 +838,7 @@ final class SourcesAdmin {
 		if ( $notice ) {
 			echo '<div class="notice notice-info"><p>' . esc_html( $notice ) . '</p></div>';
 		}
+		self::render_catalog();
 		echo '<h2>' . esc_html__( 'Import', 'cross-source-fact-check' ) . '</h2>';
 		echo '<p>' . esc_html__( 'Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit.', 'cross-source-fact-check' ) . '</p>';
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
@@ -842,6 +854,74 @@ final class SourcesAdmin {
 		WebSourcesAdmin::render_form();
 		self::render_export_form();
 		echo '</div>';
+	}
+
+	/**
+	 * Ready-made source lists on the import page.
+	 */
+	private static function render_catalog(): void {
+		echo '<h2>' . esc_html__( 'Ready-made source lists', 'cross-source-fact-check' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Researched feeds of authorities and news agencies, with owner, funding, country and classification. Official sources are marked as secured. Sources you already have are not changed. You can delete or deactivate every source afterwards.', 'cross-source-fact-check' ) . '</p>';
+		echo '<p>' . esc_html__( 'Alert feeds (civil protection, weather, CERT, product warnings) are collected, but they are not grouped, not counted as breaking news and not checked like news. They only keep the warnings available; they do not turn into posts.', 'cross-source-fact-check' ) . '</p>';
+		echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__( 'Terms of use', 'cross-source-fact-check' ) . '</strong> ' . esc_html( Catalog::license_notice() ) . '</p></div>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'factchecker_import_catalog' );
+		echo '<input type="hidden" name="action" value="factchecker_import_catalog">';
+		foreach ( Catalog::labels() as $id => $text ) {
+			$entries = Catalog::entries( $id );
+			$alerts  = count( array_filter( $entries, static fn( array $e ): bool => 'alert' === ( $e['settings']['role'] ?? '' ) ) );
+			$count   = sprintf(
+				/* translators: %d: number of feeds */
+				_n( '%d feed', '%d feeds', count( $entries ), 'cross-source-fact-check' ),
+				count( $entries )
+			);
+			if ( $alerts ) {
+				/* translators: %d: number of alert feeds */
+				$count .= ', ' . sprintf( _n( '%d alert feed', '%d alert feeds', $alerts, 'cross-source-fact-check' ), $alerts );
+			}
+			echo '<p><label><input type="checkbox" name="lists[]" value="' . esc_attr( $id ) . '"> <strong>' . esc_html( $text['label'] ) . '</strong> (' . esc_html( $count ) . ')</label><br><span class="description">' . esc_html( $text['description'] ) . '</span></p>';
+		}
+		echo '<p><label for="fc_catalog_regions"><strong>' . esc_html__( 'Countries and institutions', 'cross-source-fact-check' ) . '</strong></label><br><select multiple size="8" id="fc_catalog_regions" name="regions[]">';
+		foreach ( Catalog::regions( array_keys( Catalog::files() ) ) as $region => $number ) {
+			echo '<option value="' . esc_attr( $region ) . '">' . esc_html( $region . ' (' . $number . ')' ) . '</option>';
+		}
+		echo '</select><br><span class="description">' . esc_html__( 'Nothing selected imports all. Hold Ctrl or Cmd to select several.', 'cross-source-fact-check' ) . '</span></p>';
+		submit_button( __( 'Import selected lists', 'cross-source-fact-check' ) );
+		echo '</form>';
+	}
+
+	/**
+	 * Handles the form for the ready-made lists.
+	 */
+	public static function action_import_catalog(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
+		}
+		check_admin_referer( 'factchecker_import_catalog' );
+		$ids     = isset( $_POST['lists'] ) ? array_values( array_intersect( array_map( 'sanitize_key', (array) wp_unslash( $_POST['lists'] ) ), array_keys( Catalog::files() ) ) ) : array();
+		$regions = isset( $_POST['regions'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['regions'] ) ) : array();
+		if ( ! $ids ) {
+			$message = __( 'Select at least one list.', 'cross-source-fact-check' );
+		} else {
+			$result  = Catalog::import( $ids, $regions );
+			$message = sprintf(
+				/* translators: 1: created, 2: skipped */
+				__( '%1$d sources created, %2$d already existed.', 'cross-source-fact-check' ),
+				$result['created'],
+				$result['skipped']
+			);
+			if ( $result['alerts'] ) {
+				/* translators: %d: number of alert feeds */
+				$message .= ' ' . sprintf( __( '%d of them are alert feeds (collected, not checked as news).', 'cross-source-fact-check' ), $result['alerts'] );
+			}
+			if ( $result['inactive'] ) {
+				/* translators: %d: number of inactive sources */
+				$message .= ' ' . sprintf( __( '%d are inactive (outdated or unconfirmed feed).', 'cross-source-fact-check' ), $result['inactive'] );
+			}
+		}
+		set_transient( self::NOTICE, $message, MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::IMPORT_SLUG ) );
+		exit;
 	}
 
 	/**

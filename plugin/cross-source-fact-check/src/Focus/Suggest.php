@@ -161,6 +161,9 @@ final class Suggest {
 			if ( $confirm && $term instanceof \WP_Term ) {
 				wp_set_object_terms( $post_id, array( (int) $term->term_id ), Focus::TAXONOMY, true );
 			}
+			if ( ! $confirm ) {
+				Reassign::remember( $post_id, Reassign::REJECTED_META, $slug ); // A later AI run does not ask again.
+			}
 			self::dismiss( $post_id, $slug );
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=factchecker-settings&tab=focus' ) );

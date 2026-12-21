@@ -42,7 +42,7 @@ final class Branding {
 	 * @return array<string,string>
 	 */
 	public static function pages(): array {
-		return array(
+		$pages = array(
 			EventsPage::SLUG          => __( 'Events', 'cross-source-fact-check' ),
 			'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Sources', 'cross-source-fact-check' ),
 			'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Folders', 'cross-source-fact-check' ),
@@ -50,6 +50,10 @@ final class Branding {
 			SettingsPage::SLUG        => __( 'Settings', 'cross-source-fact-check' ),
 			ConnectionsPage::SLUG     => __( 'Connections', 'cross-source-fact-check' ),
 		);
+		if ( \Factchecker\Maintenance\Reset::enabled() ) {
+			$pages[ ResetPage::SLUG ] = __( 'Reset', 'cross-source-fact-check' );
+		}
+		return $pages;
 	}
 
 	/**
