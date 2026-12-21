@@ -89,6 +89,8 @@ final class Repository {
 	 */
 	public static function delete( string $id ): void {
 		self::write( array_values( array_filter( self::all(), static fn( Connector $c ): bool => $c->id !== $id ) ) );
+		( new \Factchecker\OAuth\Session() )->sign_out( $id );
+		\Factchecker\OAuth\Store::forget( $id );
 		Budget::forget( $id );
 		foreach ( Connections::all() as $conn ) {
 			$ids = self::assigned_ids( $conn );
@@ -121,7 +123,7 @@ final class Repository {
 		foreach ( self::assigned_ids( $conn ) as $id ) {
 			$c = self::get( $id );
 			if ( $c ) {
-				$out[] = $c;
+				$out[] = \Factchecker\OAuth\Link::resolve( $c ); // Carries the signed-in access token; for use only, never saved.
 			}
 		}
 		return $out;

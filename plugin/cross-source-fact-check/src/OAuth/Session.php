@@ -134,4 +134,68 @@ final class Session {
 			'data'   => is_array( $data ) ? $data : null,
 		);
 	}
+
+	/**
+	 * Default GET for discovery: https only, public addresses only, no redirects, size limited.
+	 *
+	 * @param string $url Address.
+	 * @return array<mixed>|null Decoded JSON or null.
+	 */
+	public static function wp_get( string $url ): ?array {
+		if ( 'https' !== strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ) || ! \Factchecker\Fetch\Url::allowed( $url, true ) ) {
+			return null;
+		}
+		$response = wp_remote_get(
+			$url,
+			array(
+				'timeout'             => 15,
+				'redirection'         => 0,
+				'limit_response_size' => 262144,
+				'headers'             => array( 'Accept' => 'application/json' ),
+			)
+		);
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return null;
+		}
+		$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+		return is_array( $data ) ? $data : null;
+	}
+
+	/**
+	 * Default JSON post (client registration): same safety rules as wp_post().
+	 *
+	 * @param string       $url  Address.
+	 * @param array<mixed> $body Body.
+	 * @return array{status:int,data:?array<mixed>}
+	 */
+	public static function wp_json( string $url, array $body ): array {
+		$none = array(
+			'status' => 0,
+			'data'   => null,
+		);
+		if ( 'https' !== strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ) || ! \Factchecker\Fetch\Url::allowed( $url, true ) ) {
+			return $none;
+		}
+		$response = wp_remote_post(
+			$url,
+			array(
+				'timeout'             => 20,
+				'redirection'         => 0,
+				'limit_response_size' => 262144,
+				'headers'             => array(
+					'Accept'       => 'application/json',
+					'Content-Type' => 'application/json',
+				),
+				'body'                => wp_json_encode( $body ),
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			return $none;
+		}
+		$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+		return array(
+			'status' => (int) wp_remote_retrieve_response_code( $response ),
+			'data'   => is_array( $data ) ? $data : null,
+		);
+	}
 }

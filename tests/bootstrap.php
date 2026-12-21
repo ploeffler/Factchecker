@@ -88,6 +88,11 @@ if ( ! function_exists( 'get_locale' ) ) {
 		return $GLOBALS['factchecker_test_locale'];
 	}
 }
+if ( ! function_exists( 'admin_url' ) ) {
+	function admin_url( $path = '' ) {
+		return 'https://site.example/wp-admin/' . $path;
+	}
+}
 if ( ! function_exists( 'get_transient' ) ) {
 	function get_transient( $key ) {
 		return $GLOBALS['factchecker_test_transients'][ $key ] ?? false;
