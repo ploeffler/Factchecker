@@ -33,6 +33,7 @@ use Factchecker\Connections\Secrets;
 use Factchecker\Connections\Status;
 use Factchecker\Connections\StatusStore;
 use Factchecker\Connections\Usage;
+use Factchecker\Connectors\Repository as ConnectorRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -56,6 +57,7 @@ final class ConnectionsPage {
 			add_action( 'admin_post_factchecker_connection_' . $action, array( self::class, 'action_' . $action ) );
 		}
 		add_action( 'wp_ajax_factchecker_connection_status', array( self::class, 'ajax_status' ) );
+		\Factchecker\Connectors\Admin::register();
 	}
 
 	/**
@@ -334,6 +336,9 @@ final class ConnectionsPage {
 					$settings[ $key ] = $posted;
 				}
 			}
+		}
+		if ( $class && 'ai' === $class::type() ) { // Connectors of an AI connection (at most three, default none).
+			$settings = ConnectorRepository::assign( $c->with_settings( $settings ), \Factchecker\Connectors\Admin::posted_assignment( $post ) )->settings;
 		}
 		$label = isset( $post['label'] ) ? sanitize_text_field( (string) $post['label'] ) : '';
 
@@ -769,7 +774,10 @@ final class ConnectionsPage {
 		$tab      = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 		$types    = self::type_labels();
 		$all      = Repository::all();
-		$sections = array( 'overview' => __( 'Overview', 'cross-source-fact-check' ) ) + $types + array( 'currency' => __( 'Currency', 'cross-source-fact-check' ) );
+		$sections = array( 'overview' => __( 'Overview', 'cross-source-fact-check' ) ) + $types + array(
+			'connectors' => __( 'Connectors', 'cross-source-fact-check' ),
+			'currency'   => __( 'Currency', 'cross-source-fact-check' ),
+		);
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a section only.
 		$section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
 		if ( ! isset( $sections[ $section ] ) ) {
@@ -792,6 +800,8 @@ final class ConnectionsPage {
 				<h2 class="screen-reader-text"><?php esc_html_e( 'Overview', 'cross-source-fact-check' ); ?></h2>
 				<?php self::render_overview( $all, $types ); ?>
 				<?php self::render_services(); ?>
+			<?php elseif ( 'connectors' === $section ) : ?>
+				<?php \Factchecker\Connectors\Admin::render(); ?>
 			<?php elseif ( 'currency' === $section ) : ?>
 				<?php self::render_currency(); ?>
 			<?php else : ?>
@@ -1037,7 +1047,7 @@ final class ConnectionsPage {
 			if ( $is_ai ) {
 				self::tokens_html( $c );
 			}
-			if ( $is_ai && is_subclass_of( $driver_class, \Factchecker\AI\ToolCapable::class ) && '1' === $c->get( 'mcp_enabled' ) ) {
+			if ( $is_ai && is_subclass_of( $driver_class, \Factchecker\AI\ToolCapable::class ) && ConnectorRepository::assigned( $c ) ) {
 				echo '<p class="description">' . esc_html( \Factchecker\AI\Tools::usage_line( $c ) ) . '</p>';
 			}
 			?>
@@ -1109,6 +1119,11 @@ final class ConnectionsPage {
 							</p>
 						</td>
 					</tr>
+					<?php
+					if ( $is_ai ) {
+						\Factchecker\Connectors\Admin::render_assignment_row( $c, $driver_class );
+					}
+					?>
 					<?php if ( ! $is_ai ) : ?>
 						<tr>
 							<th scope="row"><label for="fc-order-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Position', 'cross-source-fact-check' ); ?></label></th>

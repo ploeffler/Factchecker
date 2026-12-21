@@ -11,6 +11,8 @@
 namespace Factchecker\AI;
 
 use Factchecker\Connections\Connection;
+use Factchecker\Connectors\Connector;
+use Factchecker\Connectors\Repository as ConnectorRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -59,7 +61,7 @@ final class Connectors {
 	}
 
 	/**
-	 * Reads the connector from the settings of an Anthropic connection and counts its tools.
+	 * Reads the connectors of an AI connection (assigned connectors; the old mcp_* fields while not migrated) and counts their tools.
 	 *
 	 * @param Connection $c Connection.
 	 * @return array<string,mixed>
@@ -70,14 +72,103 @@ final class Connectors {
 			'mode'    => 'settings',
 			'servers' => array(),
 		);
-		$url    = trim( $c->get( 'mcp_url' ) );
-		if ( '1' !== $c->get( 'mcp_enabled' ) || '' === $url ) {
-			$result['mode'] = 'none';
-			return $result;
+		foreach ( ConnectorRepository::assigned( $c ) as $k ) {
+			$result['servers'][] = self::inspect_connector( $k );
 		}
-		$allowed  = Tools::allowed( $c->get( 'mcp_tools' ) );
-		$per_day  = max( 0, (int) $c->get( 'mcp_per_day' ) );
-		$token    = $c->get( 'mcp_token' );
+		if ( ! $result['servers'] && '1' === $c->get( 'mcp_enabled' ) && '' !== trim( $c->get( 'mcp_url' ) ) ) {
+			$result['servers'][] = self::inspect_server( $c->get( 'mcp_name', 'tools' ), trim( $c->get( 'mcp_url' ) ), $c->get( 'mcp_token' ), Tools::allowed( $c->get( 'mcp_tools' ) ), max( 0, (int) $c->get( 'mcp_per_day' ) ), true );
+		}
+		if ( ! $result['servers'] ) {
+			$result['mode'] = 'none';
+		}
+		return $result;
+	}
+
+	/**
+	 * Checks one connector: lists its tools (free of charge) and collects warnings.
+	 *
+	 * @param Connector $k Connector.
+	 * @return array<string,mixed> Server entry (see lines()).
+	 */
+	public static function inspect_connector( Connector $k ): array {
+		$entry = self::inspect_server( '' !== $k->name ? $k->name : 'tools', trim( $k->url ), $k->token, $k->allowed(), $k->per_day, $k->enabled );
+		if ( ! $k->enabled ) {
+			$entry['warnings'][] = 'off';
+		}
+		if ( $k->max_calls < 1 || $k->cost_limit_usd() <= 0 ) {
+			$entry['warnings'][] = 'no_limit';
+		}
+		$entry['warnings'] = array_values( array_unique( $entry['warnings'] ) );
+		return $entry;
+	}
+
+	/**
+	 * Like inspect_connector() without any network call: only what the settings say.
+	 *
+	 * @param Connector $k Connector.
+	 * @return array<string,mixed>
+	 */
+	public static function inspect_connector_offline( Connector $k ): array {
+		$allowed = $k->allowed();
+		$entry   = array(
+			'name'     => $k->name,
+			'host'     => (string) wp_parse_url( $k->url, PHP_URL_HOST ),
+			'service'  => self::service_for_url( $k->url ),
+			'allowed'  => count( $allowed ),
+			'per_day'  => $k->per_day,
+			'tools'    => null,
+			'missing'  => array(),
+			'write'    => self::write_tools( $allowed ),
+			'status'   => 'unknown',
+			'warnings' => array(),
+		);
+		if ( '' === $entry['service'] ) {
+			$entry['warnings'][] = 'unknown_service';
+		}
+		if ( ! $allowed ) {
+			$entry['warnings'][] = 'empty_allow';
+		}
+		if ( $k->per_day < 1 || $k->max_calls < 1 || $k->cost_limit_usd() <= 0 ) {
+			$entry['warnings'][] = 'no_limit';
+		}
+		if ( $entry['write'] ) {
+			$entry['warnings'][] = 'write_tools';
+		}
+		return $entry;
+	}
+
+	/**
+	 * Names of tools that look as if they change something (delete, create, update, send ...).
+	 *
+	 * @param string[] $names Tool names.
+	 * @return string[]
+	 */
+	public static function write_tools( array $names ): array {
+		$out = array();
+		foreach ( $names as $name ) {
+			$words = preg_split( '/[-_.\s]+|(?<=[a-z0-9])(?=[A-Z])/', $name ) ?: array();
+			foreach ( $words as $word ) {
+				if ( in_array( strtolower( $word ), array( 'delete', 'remove', 'create', 'update', 'send', 'write', 'post', 'put', 'edit', 'publish', 'drop' ), true ) ) {
+					$out[] = $name;
+					break;
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Checks one server by address and token.
+	 *
+	 * @param string   $name    Server name.
+	 * @param string   $url     Address.
+	 * @param string   $token   Bearer token.
+	 * @param string[] $allowed Allowed tools.
+	 * @param int      $per_day Checks per day.
+	 * @param bool     $enabled Switched on (a server that is off is not listed, only described).
+	 * @return array<string,mixed>
+	 */
+	private static function inspect_server( string $name, string $url, string $token, array $allowed, int $per_day, bool $enabled ): array {
 		$service  = self::service_for_url( $url );
 		$warnings = array();
 		if ( '' === $service ) {
@@ -89,24 +180,32 @@ final class Connectors {
 		if ( $per_day < 1 ) {
 			$warnings[] = 'no_limit';
 		}
+		$write = self::write_tools( $allowed );
+		if ( $write ) {
+			$warnings[] = 'write_tools';
+		}
 		$server = array(
-			'name'     => $c->get( 'mcp_name', 'tools' ),
+			'name'     => $name,
 			'host'     => (string) wp_parse_url( $url, PHP_URL_HOST ),
 			'service'  => $service,
 			'allowed'  => count( $allowed ),
 			'per_day'  => $per_day,
 			'tools'    => null,
 			'missing'  => array(),
+			'write'    => $write,
 			'status'   => 'unknown',
 			'warnings' => $warnings,
 		);
+		if ( ! $enabled && '' === $url ) {
+			return $server;
+		}
 		if ( 'https' !== strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ) ) {
 			$server['status'] = 'not_https';
 		} elseif ( '' === $token ) {
 			$server['status'] = 'no_token';
 		} else {
-			$listed = self::list_tools( $url, $token );
-			$server = array_merge( $server, array( 'status' => $listed['status'] ) );
+			$listed           = self::list_tools( $url, $token );
+			$server['status'] = $listed['status'];
 			if ( null !== $listed['tools'] ) {
 				$server['tools']   = count( $listed['tools'] );
 				$server['missing'] = array_values( array_diff( $allowed, $listed['tools'] ) );
@@ -115,8 +214,7 @@ final class Connectors {
 				}
 			}
 		}
-		$result['servers'][] = $server;
-		return $result;
+		return $server;
 	}
 
 	/**
@@ -403,6 +501,11 @@ final class Connectors {
 				return __( 'No daily limit is set for checks with tools: the connector will not run, or would run unlimited if one is set later. Set a limit.', 'cross-source-fact-check' );
 			case 'empty_allow':
 				return __( 'The list of allowed tools is empty: no tool can run.', 'cross-source-fact-check' );
+			case 'off':
+				return __( 'This connector is switched off.', 'cross-source-fact-check' );
+			case 'write_tools':
+				/* translators: %s: tool names */
+				return sprintf( __( 'These allowed tools look as if they change data (delete, create, update, send): %s. Allow read-only tools only.', 'cross-source-fact-check' ), implode( ', ', (array) ( $s['write'] ?? array() ) ) );
 			case 'unknown_service':
 				return __( 'The address belongs to no known service. Check what it costs.', 'cross-source-fact-check' );
 			case 'missing_tools':
