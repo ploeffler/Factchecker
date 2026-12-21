@@ -37,6 +37,11 @@ final class OpenHands extends Base {
 	public const WAKE_STARTING = 'starting';
 	public const WAKE_MISSING  = 'missing';
 
+	/** Most sessions that may run at the same time; a new start waits until one ends. */
+	public const MAX_RUNNING = 5;
+	/** Pages of the session search that are read at most (100 sessions per page). */
+	private const SEARCH_PAGES = 10;
+
 	/** Seconds the agent may stay silent after a non-JSON message before a correction is requested. */
 	private const GRACE = 60;
 	/** Poll intervals in seconds; the last one repeats. */
@@ -296,12 +301,57 @@ final class OpenHands extends Base {
 	}
 
 	/**
+	 * Sessions with execution_status "running" in the account.
+	 *
+	 * Reads GET /api/v1/app-conversations/search page by page (100 per page, at most
+	 * SEARCH_PAGES pages, sub-conversations included) because the API has no status
+	 * filter. Null when the server cannot answer, so a start is not blocked for that
+	 * reason alone.
+	 *
+	 * @return int|null
+	 */
+	public function running_sessions(): ?int {
+		$base  = $this->base() . '/api/v1/app-conversations/search?limit=100&include_sub_conversations=true';
+		$url   = $base;
+		$pages = 0;
+		$count = 0;
+		while ( $pages < self::SEARCH_PAGES ) {
+			++$pages;
+			try {
+				list( $status, $data ) = Http::request( 'GET', $url, $this->headers(), null, 15 );
+			} catch ( AiException $e ) {
+				return null;
+			}
+			if ( $status < 200 || $status >= 300 || ! is_array( $data ) ) {
+				return null;
+			}
+			$items = isset( $data['items'] ) && is_array( $data['items'] ) ? $data['items'] : array();
+			foreach ( $items as $item ) {
+				if ( is_array( $item ) && 'running' === ( $item['execution_status'] ?? '' ) ) {
+					++$count;
+				}
+			}
+			$next = $data['next_page_id'] ?? null;
+			if ( ! is_string( $next ) || '' === $next ) {
+				break;
+			}
+			$url = $base . '&page_id=' . rawurlencode( $next );
+		}
+		return $count;
+	}
+
+	/**
 	 * Creates the sandbox and the anchor conversation and stores their ids.
 	 *
 	 * @return array{sandbox_id:string,conversation_id:string}
 	 * @throws AiException On failure.
 	 */
 	public function initialize(): array {
+		$running = $this->running_sessions();
+		if ( null !== $running && $running >= self::MAX_RUNNING ) {
+			/* translators: 1: number of running sessions, 2: limit */
+			throw new AiException( esc_html( sprintf( __( 'OpenHands: %1$d sessions are already running (limit %2$d). No new start; finish or delete a session first.', 'cross-source-fact-check' ), $running, self::MAX_RUNNING ) ) );
+		}
 		$starts = $this->starts();
 		if ( null !== $starts && (int) $starts['remaining'] <= 0 ) {
 			throw new AiException( esc_html__( 'OpenHands: no sandbox start left today. Running sessions stay usable; a new start is possible again after the reset.', 'cross-source-fact-check' ) );
