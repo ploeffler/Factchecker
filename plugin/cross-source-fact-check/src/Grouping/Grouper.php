@@ -51,9 +51,9 @@ final class Grouper {
 	 * @return array<string,mixed> Summary.
 	 */
 	public static function run(): array {
-		$now              = time();
 		self::$translated = 0;
 		self::$translator = null;
+		$now       = time();
 		$window    = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
 		$articles  = Store::recent_articles( $now - $window * HOUR_IN_SECONDS );
 		$decisions = Store::decisions();
