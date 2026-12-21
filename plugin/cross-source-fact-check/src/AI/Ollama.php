@@ -9,6 +9,8 @@ namespace Factchecker\AI;
 
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Status;
+use Factchecker\Mcp\Loop;
+use Factchecker\Mcp\ToolChat;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * Ollama provider. Uses /api/chat with a JSON schema in "format" and thinking off,
  * which keeps small models fast on CPU.
  */
-final class Ollama extends Base {
+final class Ollama extends Base implements ToolCapable, ToolChat {
 
 	/** {@inheritDoc} */
 	public static function id(): string {
@@ -35,6 +37,7 @@ final class Ollama extends Base {
 			'model'         => array( __( 'Model for checks', 'cross-source-fact-check' ), 'text', 'qwen3.5:4b' ),
 			'model_routine' => array( __( 'Model for routine tasks (empty = same as checks)', 'cross-source-fact-check' ), 'text', '' ),
 			'model_hard'    => array( __( 'Model for hard cases (empty = same as checks)', 'cross-source-fact-check' ), 'text', '' ),
+			'connectors'    => Tools::fields()['connectors'],
 		);
 	}
 
@@ -130,6 +133,102 @@ final class Ollama extends Base {
 			),
 			600
 		);
+	}
+
+	/** {@inheritDoc} */
+	public function tools_ready(): bool {
+		return Tools::ready( $this->connection );
+	}
+
+	/** {@inheritDoc} */
+	public function complete_with_tools( string $system, string $user, array $schema ): array {
+		$out = $this->guarded(
+			function () use ( $system, $user, $schema ): array {
+				$run = Loop::run( $this, $this->connection, $system, $user, $schema );
+				return array( $run, 0.0, array( $run['tokens'][0], $run['tokens'][1], 0 ) );
+			},
+			0.0
+		);
+		return array(
+			'answer' => $out['answer'],
+			'tools'  => $out['tools'],
+		);
+	}
+
+	/** {@inheritDoc} */
+	public function tool_round( array $messages, array $functions ): array {
+		$data    = Http::ok( 'POST', $this->base() . '/api/chat', array(), $this->tool_body( $messages, $functions, null ), 600 );
+		$message = is_array( $data ) && is_array( $data['message'] ?? null ) ? $data['message'] : array();
+		$calls   = array();
+		foreach ( (array) ( $message['tool_calls'] ?? array() ) as $i => $call ) {
+			$fn   = is_array( $call ) ? (array) ( $call['function'] ?? array() ) : array();
+			$args = $fn['arguments'] ?? array();
+			if ( is_string( $args ) ) {
+				$args = json_decode( $args, true );
+			}
+			if ( '' !== (string) ( $fn['name'] ?? '' ) ) {
+				$calls[] = array(
+					'id'   => (string) ( $call['id'] ?? 'call_' . $i ),
+					'name' => (string) $fn['name'],
+					'args' => is_array( $args ) ? $args : array(),
+				);
+			}
+		}
+		return array(
+			'message' => $message,
+			'content' => (string) ( $message['content'] ?? '' ),
+			'calls'   => $calls,
+			'tokens'  => array( (int) ( $data['prompt_eval_count'] ?? 0 ), (int) ( $data['eval_count'] ?? 0 ) ),
+		);
+	}
+
+	/** {@inheritDoc} */
+	public function tool_result( string $id, string $name, string $text ): array {
+		return array(
+			'role'      => 'tool',
+			'tool_name' => $name,
+			'content'   => $text,
+		);
+	}
+
+	/** {@inheritDoc} */
+	public function tool_final( array $messages, array $schema ): array {
+		$data = Http::ok( 'POST', $this->base() . '/api/chat', array(), $this->tool_body( $messages, array(), $schema ), 600 );
+		return array(
+			'answer' => self::parse( $data ),
+			'tokens' => array( (int) ( $data['prompt_eval_count'] ?? 0 ), (int) ( $data['eval_count'] ?? 0 ) ),
+		);
+	}
+
+	/**
+	 * Body of an /api/chat request in the tool loop.
+	 *
+	 * @param array<int,array<string,mixed>> $messages  Messages.
+	 * @param array<int,array<string,mixed>> $functions Function definitions (empty = none).
+	 * @param array<string,mixed>|null       $schema    Answer schema or null.
+	 * @return array<string,mixed>
+	 */
+	private function tool_body( array $messages, array $functions, ?array $schema ): array {
+		$body = array(
+			'model'    => $this->model(),
+			'stream'   => false,
+			'think'    => false,
+			'options'  => array( 'temperature' => 0 ),
+			'messages' => $messages,
+		);
+		if ( $functions ) {
+			$body['tools'] = array_map(
+				static fn( array $f ): array => array(
+					'type'     => 'function',
+					'function' => $f,
+				),
+				$functions
+			);
+		}
+		if ( null !== $schema ) {
+			$body['format'] = $schema;
+		}
+		return $body;
 	}
 
 	/**
