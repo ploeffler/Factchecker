@@ -57,7 +57,7 @@ final class ConnectorCoreTest extends TestCase {
 	}
 
 	public function test_catalog_lists_curated_services_and_can_be_extended(): void {
-		$this->assertSame( array( 'apify', 'tavily', 'yep' ), array_keys( Catalog::services() ) );
+		$this->assertSame( array( 'apify', 'tavily', 'fal', 'yep' ), array_keys( Catalog::services() ) );
 		$this->assertSame( 'https://mcp.apify.com', Catalog::get( 'apify' )['url'] );
 		$this->assertNull( Catalog::get( 'custom' ) );
 		add_filter( 'factchecker_connector_catalog', static fn( array $l ): array => $l + array( 'example' => array( 'name' => 'Example', 'url' => 'https://mcp.example.org' ) ) );
@@ -196,5 +196,17 @@ final class ConnectorCoreTest extends TestCase {
 		$this->assertSame( 'custom', $k->service );
 		$this->assertFalse( $k->enabled );
 		$this->assertNull( Tools::config( Connections::get( 'anthropic-1' ) ) );
+	}
+
+	public function test_fal_is_listed_read_only_needs_signin_and_a_price_cap(): void {
+		$def = Catalog::get( 'fal' );
+		$this->assertSame( 'https://mcp.fal.ai/mcp-relay', $def['url'] );
+		$this->assertSame( 'oauth', $def['auth'] );
+		$this->assertNotContains( 'run_model', $def['tools'] );
+		$this->assertNotContains( 'submit_job', $def['tools'] );
+		$base = array( 'service' => 'fal', 'url' => $def['url'], 'name' => 'fal', 'token' => 'x-token-123456', 'tools' => 'get_pricing', 'per_day' => 1, 'cost_limit' => '1', 'enabled' => true, 'run_cap' => '0.5' );
+		$this->assertNotNull( $this->connector( $base )->config() );
+		$this->assertNull( $this->connector( array_merge( $base, array( 'run_cap' => '0' ) ) )->config(), 'no price cap, no run' );
+		$this->assertNull( $this->connector( array_merge( $base, array( 'token' => '' ) ) )->config(), 'no sign-in, no run' );
 	}
 }

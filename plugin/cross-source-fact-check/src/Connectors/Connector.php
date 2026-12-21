@@ -74,6 +74,10 @@ final class Connector {
 	public function config(): ?array {
 		$tools = $this->allowed();
 		$cost  = $this->cost_limit_usd();
+		$def   = Catalog::get( $this->service );
+		if ( $def && ! empty( $def['require_run_cap'] ) && (float) str_replace( ',', '.', $this->run_cap ) <= 0 ) {
+			return null; // Paid service: a price cap per run is mandatory.
+		}
 		if ( ! $this->enabled || 'https' !== strtolower( (string) wp_parse_url( $this->url, PHP_URL_SCHEME ) ) || '' === $this->token || ! $tools || $this->per_day < 1 || $this->max_calls < 1 || $cost <= 0 ) {
 			return null;
 		}
