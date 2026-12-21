@@ -16,18 +16,22 @@ if ( ! function_exists( 'is_wp_error' ) ) {
 if ( ! function_exists( 'wp_remote_request' ) ) {
 	function wp_remote_request( $url, $args = array() ) {
 		$GLOBALS['fc_ai_calls'][] = array( 'url' => $url, 'args' => $args );
+		$pre = apply_filters( 'pre_http_request', false, $args, $url );
+		if ( false !== $pre ) {
+			return $pre;
+		}
 		$reply = ( $GLOBALS['fc_ai_http'] )( $url, $args );
 		return array( 'code' => $reply[0], 'body' => is_string( $reply[1] ) ? $reply[1] : json_encode( $reply[1] ), 'headers' => $reply[2] ?? array() );
 	}
 }
 if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
 	function wp_remote_retrieve_response_code( $r ) {
-		return $r['code'];
+		return $r['response']['code'] ?? $r['code'] ?? 0;
 	}
 }
 if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
 	function wp_remote_retrieve_body( $r ) {
-		return $r['body'];
+		return $r['body'] ?? '';
 	}
 }
 if ( ! function_exists( 'wp_generate_password' ) ) {
