@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -67,6 +67,8 @@ This plugin connects to the following services. Nothing is sent before you confi
 * **OpenAI API** (`https://api.openai.com`), only if selected: same data. [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
 * **OpenAI image API** (`https://api.openai.com/v1/images`), only if you set up an OpenAI Images connection with a key and a limit: receives a prompt built from the headline (no names of readers or site data). [Terms](https://openai.com/policies/terms-of-use), [Privacy](https://openai.com/policies/privacy-policy).
 * **OpenAI MCP** (`https://api.openai.com/v1/responses`), only if you switch on "Tools (MCP)" for an OpenAI connection: OpenAI receives the address, the token and the allow-list of the MCP server you enter and calls that server itself; texts of the reports are sent as with any check. Needs a cost limit. Not tested live yet.
+* **Connectors (MCP)**, only if you add a connector, enter its token, set limits and assign it to an AI connection: Apify (`https://mcp.apify.com`), Tavily (`https://mcp.tavily.com`), fal.ai (`https://mcp.fal.ai`) and Yep (the address you enter). The address of the connector, its token and allow-list go to the assigned AI provider (Anthropic, OpenAI) which calls the server itself, or the plugin calls the server (Ollama, OpenAI-compatible, connector check, fetching). Data sent: the search terms or page addresses of the task, and for checks the report texts through the AI provider. Terms and privacy of each service apply (e.g. https://fal.ai/terms, https://fal.ai/privacy).
+* **OAuth sign-in** (the server of a connector and its authorization server), only after you press "Sign in": discovery, client registration, token and revocation requests (use "Sign out" before you delete the plugin to revoke the tokens); sent are the return address of your site, the client name "Factchecker" and PKCE data, no content.
 * **Display instance, pull** (a "Display (pull)" connection): the plugin fetches posts from the address you enter and offers a pickup route (`/wp-json/factchecker/v1/mirror/pickup`) protected by a key. Nothing is fetched without a configured connection.
 * **Display instance** (the WordPress site whose address you enter under a "Display" connection), only if you add one: receives your posts, section names, tags, featured images and the deletions of posts, sent with the application password you enter, over HTTPS only. Nothing is sent without a configured display. The terms of the operator of that site apply.
 * **OpenAI and OpenHands key check** (the address of your OpenAI, OpenAI-compatible or OpenHands connection): the "Check key and rights" button reads the model list and account data (never writes). No texts are sent.
@@ -84,6 +86,16 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.10.0 =
+* New: connectors (tools via MCP) for every AI provider. A curated list (Apify, Tavily, Yep, fal.ai) with token, allow-list and limits per connector, a total daily limit over all connectors, up to 3 connectors per connection, warnings for tools that write. Filter `factchecker_connector_catalog` adds services. The tool settings of Anthropic and OpenAI move into connectors on update (same behaviour).
+* New: Anthropic and OpenAI use several connectors at once. Ollama and OpenAI-compatible providers get their own tool loop in the plugin (MCP client, several rounds, call limit). For OpenHands the assignment is a permission and a hint; the servers are still set up in OpenHands ("Adopt from OpenHands" suggests them).
+* New: fetching (search and page text) can run through a connector. The text delivered is stored and quoted from; robots.txt and paywall tier of the address are checked first. Fetching and checking share one budget.
+* Change: the direct connections Yep, Tavily and Apify are now called "replacement" (tried after the connectors) and will phase out in a later release.
+* New: OAuth sign-in for connectors (PKCE, dynamic client registration, discovery); tokens are stored encrypted and revoked on sign-out. Off unless you press "Sign in". fal.ai needs it.
+* New: evaluation tabs: events without multiple confirmation, run times and errors, quality of the AI check per provider.
+* Fix: duplicate posts for one event (the link to the post is saved right after it is created). New repair task "Remove duplicate event posts" with preview; duplicates go to the trash.
+* Not yet: translation linkage of the display instance (#163) comes in 1.11; the public evaluation page too. Live tests of tools, connectors and OAuth are still open; this release is not tested live.
 
 = 1.9.0 =
 * New: the table of rights moved to its own tab "Rights & pages". The old address `tab=sections` now shows the Sections tab. Settings tabs: Run, Grouping & check, Posts, Sections, Rights & pages, Images, Focus topics, Filters, Breaking news.
@@ -183,6 +195,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.10.0 =
+Tool settings of Anthropic and OpenAI are moved into the new connectors on update; tools stay off without a limit. Direct connections (Yep, Tavily, Apify) are now "replacement". Dutch (nl_NL) and Portuguese (pt_PT) are added (machine translated). Everything new is off until you set it up. Not tested live yet.
 
 = 1.9.0 =
 Adds database schema 7 (two statistics tables, created on update). The table of rights is now in the tab "Rights & pages". Tools (MCP) need a cost limit. Models are chosen per provider; the old single default is gone. The top banner is replaced by a ticker. New features are off or appear only where you add them. Not tested live yet.

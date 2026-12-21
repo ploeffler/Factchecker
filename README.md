@@ -83,6 +83,7 @@ Aus Ereignissen werden WordPress-Beiträge: Titel ist die Schlagzeile, der Text 
 ## Anzeige für Besucher
 
 - **Beitrag als Prüfprotokoll:** Übersicht (Gesamtbewertung, Aussagen je Bewertung, Medien und unabhängige Texte, gesicherte Quellen und Länder), Hinweis auf uneinheitliche Angaben, Belegmatrix (Aussage mal Quelle: ✓ stützt, ✕ widerspricht, – erwähnt es nicht; gesicherte Quellen zuerst, ab der siebten Quelle zusammengefasst), aufklappbare Zitate je Aussage, Abdeckungsbalken nach Gattung und Land und eine Tabelle „Wer berichtet“ mit Eigentümer, Finanzierung, Gattung, Land und erstem Bericht.
+- **Neu in 1.10:** Connectoren (MCP) für alle KI-Anbieter (Apify, Tavily, Yep, fal.ai; Gesamtlimit, Werkzeug-Schleife für Ollama und OpenAI-kompatibel, Beschaffung über Connectoren, direkte Verbindungen als „Ersatz“), OAuth-Anmeldung, Auswertungen W3, W4, W7, Fix doppelter Beiträge samt Aufräumaufgabe, Niederländisch und Portugiesisch. **Noch nicht live getestet.**
 - **Neu in 1.9:** Ticker, Top-Schlagwörter (`[factchecker_keywords]`), Begrenzung auf der Startseite und Quellen-Archiv (`per_source`, `per_ressort`, `mix`), Freigabe je Ressort, Schwerpunktthemen (`[factchecker_focus]`, `[factchecker_focus_running]`), Verwandte Berichte (`[factchecker_related]`), Quellenstatistik, Seite „So funktioniert es“ (`[factchecker_how]`), OpenAI-MCP mit Kostenlimit. Die Rechte-Tabelle liegt im Tab „Rechte & Seiten“. **Noch nicht live getestet**; A/B-Modellvergleich steht aus.
 - **Ereignisliste:** Block „Geprüfte Ereignisse“, Widget und Shortcode `[factchecker_events count="10" filters="1"]` mit Bewertung, belegten Aussagen, Medien und Zeit. Besucher filtern nach Ressort, Bewertung und Land; feste Filter gehen mit `ressort`, `rating` und `country` (Slugs). In schmalen Spalten wird aus der Tabelle eine kompakte Liste.
 - **Gestaltung:** Schrift und Textfarbe kommen vom Theme, alle Farben sind CSS-Variablen (`--fc-supports`, `--fc-contradicts`, `--fc-multiple` …), die ein Theme überschreiben kann. Dunkelmodus über `prefers-color-scheme` und die Klasse `is-dark-theme`. Bewertungen tragen immer Symbol und Text, nicht nur Farbe.
@@ -112,7 +113,7 @@ Das Plugin prüft die neueste Release dieses Repos und bietet sie im WordPress-U
 
 - `cross-source-fact-check.zip` mit dem GitHub-Updater (für GitHub und Docker),
 - `cross-source-fact-check-wporg.zip` ohne Updater, zum Einreichen im WordPress.org-Plugin-Verzeichnis (dort kommen Updates von WordPress.org),
-- die Docker-Images `ghcr.io/ploeffler/factchecker` und `ghcr.io/ploeffler/factchecker-caddy`, nur bei Releases mit zweistelliger Version (x.y); Patch-Releases (x.y.z) bekommen keine neuen Images.
+- die Docker-Images `ghcr.io/ploeffler/factchecker` und `ghcr.io/ploeffler/factchecker-caddy`, nur bei Releases x.y und x.y.0 (zum Beispiel 1.10 oder 1.10.0); Patch-Releases (x.y.z mit z größer 0) bekommen keine neuen Images.
 
 ## Sprachen
 
