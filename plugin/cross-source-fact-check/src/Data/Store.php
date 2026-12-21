@@ -108,7 +108,8 @@ final class Store {
 	public static function recent_articles( int $since ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at, event_id FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d ORDER BY id", $since ), ARRAY_A );
+		// Alert feeds (warnings, alarms) are stored but never grouped, so they cannot become events, breaking news or posts.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at, event_id FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND source_id NOT IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id", $since ), ARRAY_A );
 		return self::with_language(
 			array_map(
 				static function ( array $row ): array {

@@ -49,11 +49,13 @@ final class Plugin {
 		Related\Related::register();
 		Focus\Page::register();
 		Focus\Suggest::register();
+		Focus\Reassign::register();
 		add_filter( 'factchecker_repair_tasks', array( Keywords\Tags::class, 'add_task' ) );
 		add_filter( 'factchecker_repair_run_tags', static fn( $count, $apply ) => Keywords\Tags::run( (bool) $apply ), 10, 2 );
 		Publish\Publisher::register();
 		Publish\Backfill::register();
 		Publish\Repair::register();
+		Publish\ImageRepair::register();
 		Publish\Rights::register();
 		Publish\Approvals::register();
 		Display\Frontend::register();
@@ -74,6 +76,7 @@ final class Plugin {
 			Admin\WebSourcesAdmin::register();
 			Admin\ConnectionsPage::register();
 			Admin\SettingsPage::register();
+			Admin\ResetPage::register();
 			Admin\HelpPage::register();
 		}
 	}

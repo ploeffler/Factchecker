@@ -67,7 +67,7 @@ final class Repair {
 	 *
 	 * @param \WP_Post $post Post.
 	 */
-	private static function locked( \WP_Post $post ): bool {
+	public static function locked( \WP_Post $post ): bool {
 		$stored = (string) get_post_meta( $post->ID, '_fc_content_hash', true );
 		return '' !== $stored && md5( $post->post_content ) !== (string) get_post_meta( $post->ID, '_fc_saved_hash', true );
 	}
@@ -241,18 +241,31 @@ final class Repair {
 		$out  = '<div id="fc-repair" class="fc-repair"><h3>' . esc_html__( 'Repair existing posts', 'cross-source-fact-check' ) . '</h3>';
 		$out .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p><ul>';
 		foreach ( self::tasks() as $key => $task ) {
-			$out .= '<li><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] ) . ' <a class="button" href="' . esc_url( self::url( $key, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
-			if ( is_array( $last ) && $last['task'] === $key ) {
+			$form = (string) apply_filters( 'factchecker_repair_form_' . $key, '' );
+			$out .= '<li><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] ) . ' ';
+			$has  = is_array( $last ) && $last['task'] === $key;
+			if ( '' === $form ) {
+				$out .= '<a class="button" href="' . esc_url( self::url( $key, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
+			} else {
+				// Task with its own options: a small GET form, the buttons carry apply=0|1.
+				$out .= '<form method="get" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline">' . wp_nonce_field( self::ACTION, '_wpnonce', false, false )
+					. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="task" value="' . esc_attr( $key ) . '">' . $form
+					. ' <button type="submit" class="button" name="apply" value="0">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</button>'
+					. ( $has && (int) $last['count'] > 0 ? ' <button type="submit" class="button button-primary" name="apply" value="1">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</button>' : '' )
+					. '</form>';
+			}
+			if ( $has ) {
 				if ( $last['apply'] ) {
 					/* translators: %d: number of posts */
 					$out .= ' <span role="status">' . esc_html( sprintf( _n( '%d post corrected.', '%d posts corrected.', (int) $last['count'], 'cross-source-fact-check' ), (int) $last['count'] ) ) . '</span>';
 				} else {
 					/* translators: %d: number of posts */
 					$out .= ' <span role="status">' . esc_html( sprintf( _n( '%d post would change.', '%d posts would change.', (int) $last['count'], 'cross-source-fact-check' ), (int) $last['count'] ) ) . '</span>';
-					if ( (int) $last['count'] > 0 ) {
+					if ( (int) $last['count'] > 0 && '' === $form ) {
 						$out .= ' <a class="button button-primary" href="' . esc_url( self::url( $key, true ) ) . '">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</a>';
 					}
 				}
+				$out .= (string) apply_filters( 'factchecker_repair_after_' . $key, '' );
 			}
 			$out .= '</li>';
 		}
