@@ -31,10 +31,10 @@ final class Catalog {
 	 */
 	public static function files(): array {
 		return array(
-			'official-core'    => 'official-core.json',
-			'official-more'    => 'official-more.json',
-			'agencies'         => 'agencies.json',
-			'broadcasters'     => 'broadcasters.json',
+			'official-core' => 'official-core.json',
+			'official-more' => 'official-more.json',
+			'agencies'      => 'agencies.json',
+			'broadcasters'  => 'broadcasters.json',
 		);
 	}
 
@@ -72,13 +72,13 @@ final class Catalog {
 	 */
 	public static function entries( string $id ): array {
 		static $cache = array();
-		$files = self::files();
+		$files        = self::files();
 		if ( ! isset( $files[ $id ] ) ) {
 			return array();
 		}
 		if ( ! isset( $cache[ $id ] ) ) {
-			$path  = dirname( __DIR__, 2 ) . '/data/feeds/' . $files[ $id ];
-			$json  = is_readable( $path ) ? (string) file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- plugin file.
+			$path         = dirname( __DIR__, 2 ) . '/data/feeds/' . $files[ $id ];
+			$json         = is_readable( $path ) ? (string) file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- plugin file.
 			$cache[ $id ] = Exporter::from_json( $json );
 		}
 		return $cache[ $id ];
