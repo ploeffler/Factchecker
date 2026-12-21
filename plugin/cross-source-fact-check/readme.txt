@@ -95,7 +95,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 * New: OAuth sign-in for connectors (PKCE, dynamic client registration, discovery); tokens are stored encrypted and revoked on sign-out. Off unless you press "Sign in". fal.ai needs it.
 * New: evaluation tabs: events without multiple confirmation, run times and errors, quality of the AI check per provider.
 * Fix: duplicate posts for one event (the link to the post is saved right after it is created). New repair task "Remove duplicate event posts" with preview; duplicates go to the trash.
-* Not yet: translation linkage of the display instance (#163) comes in 1.11; the public evaluation page too. Live tests of tools, connectors and OAuth are still open; this release is not tested live.
+* Not yet: translation linkage of the display instance (#163) comes in 1.11; the public evaluation page too. Live tests of tools, connectors and OAuth are still open; this release is not tested live; the display instance (pull, reconcile, clean-up) is untested and will be checked later in a Docker container.
 
 = 1.9.0 =
 * New: the table of rights moved to its own tab "Rights & pages". The old address `tab=sections` now shows the Sections tab. Settings tabs: Run, Grouping & check, Posts, Sections, Rights & pages, Images, Focus topics, Filters, Breaking news.
@@ -109,7 +109,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 * New: OpenAI MCP tools; routine, check and hard models per provider (OpenAI luna/terra/sol, Anthropic haiku-5-5/sonnet-5-5/opus-5-5).
 * New: display instance: pull, nightly reconcile, clean-up plans, section mapping and author mode.
 * Change: tools (MCP) need a cost limit. The earlier default model opus-5-5 for everything is gone.
-* Not yet: translation linkage (#77) comes in 1.10. The A/B model comparison and live tests of the AI, MCP and display functions are still open; this release is not tested live.
+* Not yet: translation linkage (#77) comes in 1.10. The A/B model comparison and live tests of the AI, MCP and display functions are still open; this release is not tested live; the display instance (pull, reconcile, clean-up) is untested and will be checked later in a Docker container.
 
 = 1.8.2 =
 * New: titles are no longer cut with "...". The AI writes a short title and a full one-sentence headline; the headline becomes the excerpt and the lead of the post (the summary is no longer repeated as a near-identical paragraph). Source headlines of breaking news stay complete; cards limit them by CSS only (up to four lines). New setting "Title length" (default 90, 40 to 160).
@@ -197,7 +197,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 == Upgrade Notice ==
 
 = 1.10.0 =
-Tool settings of Anthropic and OpenAI are moved into the new connectors on update; tools stay off without a limit. Direct connections (Yep, Tavily, Apify) are now "replacement". Dutch (nl_NL) and Portuguese (pt_PT) are added (machine translated). Everything new is off until you set it up. Not tested live yet.
+Tool settings of Anthropic and OpenAI are moved into the new connectors on update; tools stay off without a limit. Direct connections (Yep, Tavily, Apify) are now "replacement". Dutch (nl_NL) and Portuguese (pt_PT) are added (machine translated). Everything new is off until you set it up. Not tested live yet; the display instance is untested.
 
 = 1.9.0 =
 Adds database schema 7 (two statistics tables, created on update). The table of rights is now in the tab "Rights & pages". Tools (MCP) need a cost limit. Models are chosen per provider; the old single default is gone. The top banner is replaced by a ticker. New features are off or appear only where you add them. Not tested live yet.
