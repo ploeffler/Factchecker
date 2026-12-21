@@ -31,7 +31,7 @@ final class Admin {
 	 * Registers the form actions.
 	 */
 	public static function register(): void {
-		foreach ( array( 'add', 'save', 'delete', 'check', 'total' ) as $action ) {
+		foreach ( array( 'add', 'save', 'delete', 'check', 'total', 'adopt' ) as $action ) {
 			add_action( 'admin_post_factchecker_connector_' . $action, array( self::class, 'action_' . $action ) );
 		}
 	}
@@ -145,6 +145,37 @@ final class Admin {
 		return array_slice( array_values( array_unique( $ids ) ), 0, Repository::MAX_PER_CONNECTION );
 	}
 
+	/**
+	 * A connector from what an OpenHands agent reported about itself (no token, no address of its own: OpenHands
+	 * keeps those). Limits stay empty, so the connector never runs through an API provider until the operator completes it.
+	 *
+	 * @param array<string,mixed> $server Entry of AI\Connectors::from_agent_report().
+	 */
+	public static function from_report( array $server ): Connector {
+		$key = '';
+		foreach ( Catalog::services() as $catalog_key => $def ) {
+			if ( 0 === strcasecmp( (string) $def['name'], (string) ( $server['service'] ?? '' ) ) ) {
+				$key = (string) $catalog_key;
+			}
+		}
+		$def  = Catalog::get( $key );
+		$name = (string) preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $server['name'] ?? '' ) );
+		return new Connector(
+			'',
+			'' !== $key ? $key : 'custom',
+			sprintf( /* translators: %s: name of the server */ __( '%s (from OpenHands)', 'cross-source-fact-check' ), (string) ( $server['name'] ?? '' ) ),
+			true,
+			$def ? (string) $def['url'] : '',
+			'' !== $name ? $name : 'tools',
+			'',
+			implode( ',', array_map( 'strval', (array) ( $server['names'] ?? array() ) ) ),
+			0,
+			5,
+			'',
+			$def ? (string) (float) ( $def['run_cap'] ?? 0.5 ) : '0.5'
+		);
+	}
+
 	// ---------------------------------------------------------------- actions.
 
 	/**
@@ -243,6 +274,31 @@ final class Admin {
 		}
 		Checks::put( 'connector:' . $k->id, self::KIND, Inspect::inspect_connector( $k ) );
 		self::back( true, __( 'Connector checked.', 'cross-source-fact-check' ) );
+	}
+
+	/**
+	 * Takes a server the OpenHands agent reported over as a connector and assigns it to that connection.
+	 */
+	public static function action_adopt(): void {
+		self::guard( 'factchecker_connector_adopt' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- guard() ran.
+		$conn  = Connections::get( isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '' );
+		$index = isset( $_POST['server'] ) ? (int) $_POST['server'] : -1;
+		// phpcs:enable
+		$result = $conn ? Checks::get( $conn->id, Inspect::KIND ) : null;
+		$server = $result['servers'][ $index ] ?? null;
+		if ( ! $conn || 'agent' !== ( $result['mode'] ?? '' ) || ! is_array( $server ) ) {
+			self::back( false, __( 'Nothing to take over. Check the connectors first.', 'cross-source-fact-check' ) );
+			return;
+		}
+		$ids = Repository::assigned_ids( $conn );
+		if ( count( $ids ) >= Repository::MAX_PER_CONNECTION ) {
+			self::back( false, __( 'This connection has three connectors already.', 'cross-source-fact-check' ) );
+			return;
+		}
+		$k = Repository::save( self::from_report( $server ) );
+		Connections::save( Repository::assign( $conn, array_merge( $ids, array( $k->id ) ) ) );
+		self::back( true, __( 'Taken over as a connector and assigned to this connection. Enter token and limits only if an API provider should use it too.', 'cross-source-fact-check' ) );
 	}
 
 	/**
@@ -457,11 +513,67 @@ final class Admin {
 					<label style="display:block"><input type="checkbox" name="connectors[]" value="<?php echo esc_attr( $k->id ); ?>" <?php checked( in_array( $k->id, $assigned, true ) ); ?>> <?php echo esc_html( $k->label ); ?><?php echo $k->enabled ? '' : ' (' . esc_html__( 'off', 'cross-source-fact-check' ) . ')'; ?></label>
 				<?php endforeach; ?>
 				<p class="description"><?php esc_html_e( 'At most three. Default: none. The token of each connector is sent to this provider.', 'cross-source-fact-check' ); ?></p>
-				<?php if ( ! $capable ) : ?>
+				<?php if ( \Factchecker\AI\OpenHands::class === $driver_class ) : ?>
+					<p class="description"><?php esc_html_e( 'For OpenHands the choice is a permission: the agent is told to use only these connectors. The servers and tokens stay in OpenHands.', 'cross-source-fact-check' ); ?></p>
+				<?php elseif ( ! $capable ) : ?>
 					<p class="description"><?php esc_html_e( 'Not effective yet for this provider: the choice is saved but no connector runs.', 'cross-source-fact-check' ); ?></p>
 				<?php endif; ?>
 			</td>
 		</tr>
 		<?php
+	}
+
+	/**
+	 * OpenHands: what the agent may use (permission, not a setting OpenHands can be given), and the take-over of reported servers.
+	 *
+	 * @param Connection               $c      OpenHands connection.
+	 * @param array<string,mixed>|null $result Stored result of "Check connectors".
+	 */
+	public static function render_openhands( Connection $c, ?array $result ): void {
+		$agent   = new \Factchecker\AI\OpenHands( $c );
+		$allowed = $agent->allowed_connectors();
+		?>
+		<h4><?php esc_html_e( 'Permission for the agent', 'cross-source-fact-check' ); ?></h4>
+		<p class="description">
+			<?php
+			if ( '1' !== $c->get( 'tools' ) ) {
+				esc_html_e( 'Tools are off for this connection: the agent is told to use none. The assigned connectors are only shown.', 'cross-source-fact-check' );
+			} elseif ( null === $allowed ) {
+				esc_html_e( 'No connector is assigned: the agent may use every connector set up in OpenHands.', 'cross-source-fact-check' );
+			} elseif ( ! $allowed ) {
+				esc_html_e( 'The assigned connectors allow no tool or are switched off: the agent is told to use none.', 'cross-source-fact-check' );
+			} else {
+				$names = array();
+				foreach ( $allowed as $entry ) {
+					$names[] = $entry['name'] . ' (' . implode( ', ', $entry['tools'] ) . ')';
+				}
+				/* translators: %s: connectors and their tools */
+				echo esc_html( sprintf( __( 'The agent is told to use only: %s. OpenHands keeps the servers and tokens itself; the plugin cannot enforce this there and the limits of the connectors do not apply to it.', 'cross-source-fact-check' ), implode( '; ', $names ) ) );
+			}
+			?>
+		</p>
+		<?php if ( $agent->permission_changed() ) : ?>
+			<div class="notice notice-warning inline"><p><?php esc_html_e( 'The permission changed after the last "Initialize". The agent only learns it with the next initialization.', 'cross-source-fact-check' ); ?></p></div>
+		<?php endif; ?>
+		<?php
+		if ( 'agent' !== ( $result['mode'] ?? '' ) ) {
+			return;
+		}
+		$have = array_map( static fn( Connector $k ): string => $k->name, Repository::assigned( $c ) );
+		foreach ( (array) $result['servers'] as $index => $server ) {
+			$name = (string) ( $server['name'] ?? '' );
+			if ( '' === $name || in_array( preg_replace( '/[^A-Za-z0-9_-]/', '', $name ), $have, true ) ) {
+				continue;
+			}
+			?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fc-inline">
+				<input type="hidden" name="action" value="factchecker_connector_adopt">
+				<input type="hidden" name="id" value="<?php echo esc_attr( $c->id ); ?>">
+				<input type="hidden" name="server" value="<?php echo esc_attr( (string) $index ); ?>">
+				<?php wp_nonce_field( 'factchecker_connector_adopt' ); ?>
+				<?php submit_button( sprintf( /* translators: %s: name of the server */ __( 'Take over "%s" as a connector (no token)', 'cross-source-fact-check' ), $name ), 'secondary', 'submit', false ); ?>
+			</form>
+			<?php
+		}
 	}
 }
