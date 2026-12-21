@@ -112,11 +112,12 @@ final class ConnectionsPage {
 	 */
 	public static function type_labels(): array {
 		return array(
-			'ai'     => __( 'AI providers', 'cross-source-fact-check' ),
-			'image'  => __( 'Image services', 'cross-source-fact-check' ),
-			'search' => __( 'News search', 'cross-source-fact-check' ),
-			'fetch'  => __( 'Page text', 'cross-source-fact-check' ),
-			'mirror' => __( 'Display instances', 'cross-source-fact-check' ),
+			'ai'           => __( 'AI providers', 'cross-source-fact-check' ),
+			'image'        => __( 'Image services', 'cross-source-fact-check' ),
+			'image-search' => __( 'Image search', 'cross-source-fact-check' ),
+			'search'       => __( 'News search', 'cross-source-fact-check' ),
+			'fetch'        => __( 'Page text', 'cross-source-fact-check' ),
+			'mirror'       => __( 'Display instances', 'cross-source-fact-check' ),
 		);
 	}
 

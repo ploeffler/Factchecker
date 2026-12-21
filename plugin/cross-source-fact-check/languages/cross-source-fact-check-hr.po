@@ -1,17 +1,16 @@
-#
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hr\n"
+"Language-Team: Croatian (machine translation)\n"
+"Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-21T18:10:08+00:00\n"
+"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
-"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
-"PO-Revision-Date: 2026-12-21T13:25:31+00:00\n"
-"Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
-"Language-Team: Croatian (machine translation)\n"
-"Language: hr\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Domain: cross-source-fact-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -67,17 +66,17 @@ msgid "Import / export"
 msgstr "Uvoz / izvoz"
 
 #: src/Admin/Branding.php:50
-#: src/Admin/SettingsPage.php:102
-#: src/Admin/SettingsPage.php:1001
+#: src/Admin/SettingsPage.php:104
+#: src/Admin/SettingsPage.php:1024
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Postavke"
 
 #: src/Admin/Branding.php:51
-#: src/Admin/ConnectionsPage.php:67
-#: src/Admin/ConnectionsPage.php:789
-#: src/Admin/ConnectionsPage.php:839
+#: src/Admin/ConnectionsPage.php:68
+#: src/Admin/ConnectionsPage.php:791
+#: src/Admin/ConnectionsPage.php:841
 msgid "Connections"
 msgstr "Veze"
 
@@ -90,110 +89,114 @@ msgstr "Poništi"
 msgid "Factchecker"
 msgstr "Factchecker"
 
-#: src/Admin/ConnectionsPage.php:99
+#: src/Admin/ConnectionsPage.php:100
 msgid "Checking …"
 msgstr "Provjera u tijeku …"
 
-#: src/Admin/ConnectionsPage.php:100
+#: src/Admin/ConnectionsPage.php:101
 msgid "The check did not answer."
 msgstr "Provjera nije odgovorila."
 
-#: src/Admin/ConnectionsPage.php:114
+#: src/Admin/ConnectionsPage.php:115
 msgid "AI providers"
 msgstr "Pružatelji umjetne inteligencije"
 
-#: src/Admin/ConnectionsPage.php:115
+#: src/Admin/ConnectionsPage.php:116
 msgid "Image services"
 msgstr "Usluge za slike"
 
-#: src/Admin/ConnectionsPage.php:116
+#: src/Admin/ConnectionsPage.php:117
+msgid "Image search"
+msgstr "Pretraživanje slika"
+
+#: src/Admin/ConnectionsPage.php:118
 msgid "News search"
 msgstr "Pretraga vijesti"
 
-#: src/Admin/ConnectionsPage.php:117
+#: src/Admin/ConnectionsPage.php:119
 msgid "Page text"
 msgstr "Tekst stranice"
 
-#: src/Admin/ConnectionsPage.php:118
+#: src/Admin/ConnectionsPage.php:120
 msgid "Display instances"
 msgstr "Instance za prikaz"
 
-#: src/Admin/ConnectionsPage.php:130
+#: src/Admin/ConnectionsPage.php:132
 msgid "OK"
 msgstr "U redu"
 
-#: src/Admin/ConnectionsPage.php:132
+#: src/Admin/ConnectionsPage.php:134
 #: src/Admin/EventsPage.php:180
 msgid "Error"
 msgstr "Pogreška"
 
-#: src/Admin/ConnectionsPage.php:134
+#: src/Admin/ConnectionsPage.php:136
 msgid "Not set up"
 msgstr "Nije postavljeno"
 
-#: src/Admin/ConnectionsPage.php:136
+#: src/Admin/ConnectionsPage.php:138
 msgid "Off"
 msgstr "Isključeno"
 
-#: src/Admin/ConnectionsPage.php:138
+#: src/Admin/ConnectionsPage.php:140
 msgid "Not checked"
 msgstr "Nije provjereno"
 
-#: src/Admin/ConnectionsPage.php:175
+#: src/Admin/ConnectionsPage.php:177
 msgid "unlimited"
 msgstr "neograničeno"
 
-#: src/Admin/ConnectionsPage.php:182
+#: src/Admin/ConnectionsPage.php:184
 msgid "free"
 msgstr "besplatno"
 
-#: src/Admin/ConnectionsPage.php:188
+#: src/Admin/ConnectionsPage.php:190
 msgid "not queryable"
 msgstr "ne može se upitati"
 
 #. translators: %s: number of calls
-#: src/Admin/ConnectionsPage.php:191
+#: src/Admin/ConnectionsPage.php:193
 #, php-format
 msgid "%s calls today (own counter)"
 msgstr "%s poziva danas (vlastito brojilo)"
 
 #. translators: 1: percent, 2: limit amount
-#: src/Admin/ConnectionsPage.php:205
+#: src/Admin/ConnectionsPage.php:207
 #, php-format
 msgid "%1$s %% of %2$s used"
 msgstr "Iskorišteno %1$s %% od %2$s"
 
 #. translators: 1: percent, 2: credits
-#: src/Admin/ConnectionsPage.php:208
+#: src/Admin/ConnectionsPage.php:210
 #, php-format
 msgid "%1$s %% of %2$s credits used"
 msgstr "Iskorišteno %1$s %% od %2$s kredita"
 
 #. translators: 1: calls used, 2: calls allowed, 3: percent
-#: src/Admin/ConnectionsPage.php:211
+#: src/Admin/ConnectionsPage.php:213
 #, php-format
 msgid "%1$s of %2$s calls today (%3$s %%)"
 msgstr "%1$s od %2$s poziva danas (%3$s %%)"
 
-#: src/Admin/ConnectionsPage.php:214
+#: src/Admin/ConnectionsPage.php:216
 msgid "own counter"
 msgstr "vlastito brojilo"
 
-#: src/Admin/ConnectionsPage.php:245
+#: src/Admin/ConnectionsPage.php:247
 msgid "Limit missing"
 msgstr "Nedostaje ograničenje"
 
 #. translators: %d: milliseconds
-#: src/Admin/ConnectionsPage.php:268
+#: src/Admin/ConnectionsPage.php:270
 #, php-format
 msgid "%d ms"
 msgstr "%d ms"
 
-#: src/Admin/ConnectionsPage.php:292
+#: src/Admin/ConnectionsPage.php:294
 msgid "Limit taken over from the update, please review."
 msgstr "Ograničenje preuzeto iz ažuriranja, molimo provjerite ga."
 
-#: src/Admin/ConnectionsPage.php:393
+#: src/Admin/ConnectionsPage.php:395
 #: src/Admin/EventsPage.php:244
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
@@ -206,7 +209,7 @@ msgstr "Ograničenje preuzeto iz ažuriranja, molimo provjerite ga."
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
-#: src/Focus/Reassign.php:434
+#: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
 #: src/Publish/Repair.php:203
@@ -215,278 +218,278 @@ msgstr "Ograničenje preuzeto iz ažuriranja, molimo provjerite ga."
 msgid "You are not allowed to do this."
 msgstr "Nemate dopuštenje za ovu radnju."
 
-#: src/Admin/ConnectionsPage.php:433
-#: src/Admin/ConnectionsPage.php:476
-#: src/Admin/ConnectionsPage.php:506
-#: src/Admin/ConnectionsPage.php:520
-#: src/Admin/ConnectionsPage.php:535
-#: src/Admin/ConnectionsPage.php:564
+#: src/Admin/ConnectionsPage.php:435
+#: src/Admin/ConnectionsPage.php:478
+#: src/Admin/ConnectionsPage.php:508
+#: src/Admin/ConnectionsPage.php:522
+#: src/Admin/ConnectionsPage.php:537
+#: src/Admin/ConnectionsPage.php:566
 msgid "Connection not found."
 msgstr "Veza nije pronađena."
 
-#: src/Admin/ConnectionsPage.php:438
+#: src/Admin/ConnectionsPage.php:440
 #: src/Admin/HelpPage.php:93
 #: src/Admin/SourcesDrawer.php:67
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Spremljeno."
 
-#: src/Admin/ConnectionsPage.php:452
+#: src/Admin/ConnectionsPage.php:454
 msgid "Unknown kind of connection."
 msgstr "Nepoznata vrsta veze."
 
-#: src/Admin/ConnectionsPage.php:455
+#: src/Admin/ConnectionsPage.php:457
 msgid "Connection added. Enter the key and set a limit."
 msgstr "Veza je dodana. Unesite ključ i postavite ograničenje."
 
-#: src/Admin/ConnectionsPage.php:465
+#: src/Admin/ConnectionsPage.php:467
 msgid "Connection removed."
 msgstr "Veza je uklonjena."
 
-#: src/Admin/ConnectionsPage.php:479
+#: src/Admin/ConnectionsPage.php:481
 msgid "This connection is now in use."
 msgstr "Ova se veza sada koristi."
 
-#: src/Admin/ConnectionsPage.php:492
+#: src/Admin/ConnectionsPage.php:494
 msgid "Unknown currency."
 msgstr "Nepoznata valuta."
 
-#: src/Admin/ConnectionsPage.php:496
+#: src/Admin/ConnectionsPage.php:498
 msgid "Currency saved."
 msgstr "Valuta je spremljena."
 
-#: src/Admin/ConnectionsPage.php:510
+#: src/Admin/ConnectionsPage.php:512
 msgid "Key and rights checked."
 msgstr "Ključ i prava provjereni."
 
-#: src/Admin/ConnectionsPage.php:525
+#: src/Admin/ConnectionsPage.php:527
 msgid "Connector tested with OpenAI."
 msgstr "Konektor testiran s OpenAI-jem."
 
-#: src/Admin/ConnectionsPage.php:554
+#: src/Admin/ConnectionsPage.php:556
 msgid "Connectors checked."
 msgstr "Konektori provjereni."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:572
+#: src/Admin/ConnectionsPage.php:574
 #, php-format
 msgid "Fetched: %d posts."
 msgstr "Dohvaćeno: %d objava."
 
-#: src/Admin/ConnectionsPage.php:579
+#: src/Admin/ConnectionsPage.php:581
 msgid "A new pickup key was created. It is shown once below; the old key no longer works."
 msgstr "Izrađen je novi ključ za preuzimanje. Prikazan je samo jednom ispod; stari ključ više ne radi."
 
 #. translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:585
+#: src/Admin/ConnectionsPage.php:587
 #, php-format
 msgid "Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued."
 msgstr "Usporedba gotova. Tamo nedostaje: %1$d, različito: %2$d, za smeće: %3$d, očišćeno: %4$d. Popravci su u redu čekanja."
 
 #. translators: %d: number of entries
-#: src/Admin/ConnectionsPage.php:592
+#: src/Admin/ConnectionsPage.php:594
 #, php-format
 msgid "%d entries are tried again."
 msgstr "Broj unosa koji će se ponovno pokušati: %d."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:596
+#: src/Admin/ConnectionsPage.php:598
 #, php-format
 msgid "%d posts are queued for transfer."
 msgstr "Broj objava u redu za prijenos: %d."
 
 #. translators: 1: sent, 2: failed
-#: src/Admin/ConnectionsPage.php:600
+#: src/Admin/ConnectionsPage.php:602
 #, php-format
 msgid "Sent: %1$d, failed: %2$d."
 msgstr "Poslano: %1$d, neuspjelo: %2$d."
 
 #. translators: %d: failures in a row
-#: src/Admin/ConnectionsPage.php:613
+#: src/Admin/ConnectionsPage.php:615
 #, php-format
 msgid "Error: the last %d transfers in a row failed."
 msgstr "Pogreška: posljednja %d prijenosa zaredom nisu uspjela."
 
-#: src/Admin/ConnectionsPage.php:615
+#: src/Admin/ConnectionsPage.php:617
 msgid "Warning: a transfer failed; it is tried again automatically."
 msgstr "Upozorenje: prijenos nije uspio; automatski će se ponovno pokušati."
 
 #. translators: 1: queued, 2: waiting for retry
-#: src/Admin/ConnectionsPage.php:621
+#: src/Admin/ConnectionsPage.php:623
 #, php-format
 msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
 msgstr "U redu čekanja: %1$d. Zaustavljeno nakon previše pokušaja: %2$d."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:624
+#: src/Admin/ConnectionsPage.php:626
 #, php-format
 msgid "Last successful transfer: %s."
 msgstr "Zadnji uspješan prijenos: %s."
 
-#: src/Admin/ConnectionsPage.php:646
-#: src/Admin/ConnectionsPage.php:693
+#: src/Admin/ConnectionsPage.php:648
+#: src/Admin/ConnectionsPage.php:695
 #: src/Mirror/Display.php:73
 msgid "Transfer"
 msgstr "Prijenos"
 
-#: src/Admin/ConnectionsPage.php:657
+#: src/Admin/ConnectionsPage.php:659
 msgid "Create pickup key"
 msgstr "Izradi ključ za preuzimanje"
 
-#: src/Admin/ConnectionsPage.php:657
+#: src/Admin/ConnectionsPage.php:659
 msgid "Create a new pickup key"
 msgstr "Izradi novi ključ za preuzimanje"
 
-#: src/Admin/ConnectionsPage.php:659
+#: src/Admin/ConnectionsPage.php:661
 msgid "Send now"
 msgstr "Pošalji sada"
 
-#: src/Admin/ConnectionsPage.php:660
+#: src/Admin/ConnectionsPage.php:662
 msgid "Retry"
 msgstr "Pokušaj ponovno"
 
-#: src/Admin/ConnectionsPage.php:661
+#: src/Admin/ConnectionsPage.php:663
 msgid "Queue all posts"
 msgstr "Stavi sve objave u red čekanja"
 
-#: src/Admin/ConnectionsPage.php:662
+#: src/Admin/ConnectionsPage.php:664
 msgid "Compare now"
 msgstr "Usporedi sada"
 
-#: src/Admin/ConnectionsPage.php:666
+#: src/Admin/ConnectionsPage.php:668
 msgid "Pickup key (shown once, enter it on the display instance):"
 msgstr "Ključ za preuzimanje (prikazan samo jednom, unesite ga na instanci za prikaz):"
 
 #. translators: 1: date and time, 2: missing, 3: different, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:673
+#: src/Admin/ConnectionsPage.php:675
 #, php-format
 msgid "Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d."
 msgstr "Posljednja usporedba: %1$s. Tamo nedostaje: %2$d, različito: %3$d, očišćeno: %4$d."
 
-#: src/Admin/ConnectionsPage.php:680
+#: src/Admin/ConnectionsPage.php:682
 msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
 msgstr "Promjene se šalju otprilike minutu nakon što su napravljene. Brisanjem objave ovdje ona se premješta u smeće na instanci za prikaz. Ono što se promijeni na instanci za prikaz bit će prepisano."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:697
+#: src/Admin/ConnectionsPage.php:699
 #, php-format
 msgid "Last successful pull: %s."
 msgstr "Posljednje uspješno preuzimanje: %s."
 
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:704
 msgid "Posts are fetched every 15 minutes. What is changed here is overwritten by the executor."
 msgstr "Objave se dohvaćaju svakih 15 minuta. Ono što se ovdje promijeni izvršitelj će prebrisati."
 
-#: src/Admin/ConnectionsPage.php:708
+#: src/Admin/ConnectionsPage.php:710
 #: src/Admin/SourcesDrawer.php:162
 msgid "Fetch now"
 msgstr "Dohvati sada"
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:723
+#: src/Admin/ConnectionsPage.php:725
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Izrađen je sandbox %1$s i sidrni razgovor %2$s."
 
-#: src/Admin/ConnectionsPage.php:777
-#: src/Admin/ConnectionsPage.php:800
+#: src/Admin/ConnectionsPage.php:779
+#: src/Admin/ConnectionsPage.php:802
 msgid "Overview"
 msgstr "Pregled"
 
-#: src/Admin/ConnectionsPage.php:778
+#: src/Admin/ConnectionsPage.php:780
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Konektori"
 
-#: src/Admin/ConnectionsPage.php:779
-#: src/Admin/ConnectionsPage.php:1106
-#: src/Admin/ConnectionsPage.php:1537
+#: src/Admin/ConnectionsPage.php:781
+#: src/Admin/ConnectionsPage.php:1108
+#: src/Admin/ConnectionsPage.php:1550
 msgid "Currency"
 msgstr "Valuta"
 
-#: src/Admin/ConnectionsPage.php:795
+#: src/Admin/ConnectionsPage.php:797
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "Usluge koje se naplaćuju pokreću se tek kad je postavljeno ograničenje. Provjere ovdje su besplatne. Ključevi se nakon spremanja više nikad ne prikazuju."
 
-#: src/Admin/ConnectionsPage.php:857
+#: src/Admin/ConnectionsPage.php:859
 msgid "No connection yet. Add one below."
 msgstr "Još nema veze. Dodajte je ispod."
 
-#: src/Admin/ConnectionsPage.php:864
+#: src/Admin/ConnectionsPage.php:866
 #: src/Admin/StatsPage.php:254
 msgid "Connection"
 msgstr "Veza"
 
-#: src/Admin/ConnectionsPage.php:865
-#: src/Admin/SettingsPage.php:871
+#: src/Admin/ConnectionsPage.php:867
+#: src/Admin/SettingsPage.php:886
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Status"
 
-#: src/Admin/ConnectionsPage.php:866
+#: src/Admin/ConnectionsPage.php:868
 msgid "Account, model, response time"
 msgstr "Račun, model, vrijeme odgovora"
 
-#: src/Admin/ConnectionsPage.php:867
+#: src/Admin/ConnectionsPage.php:869
 msgid "Balance or limit"
 msgstr "Stanje ili ograničenje"
 
-#: src/Admin/ConnectionsPage.php:868
+#: src/Admin/ConnectionsPage.php:870
 msgid "Last error"
 msgstr "Zadnja pogreška"
 
-#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:871
 msgid "Actions"
 msgstr "Radnje"
 
-#: src/Admin/ConnectionsPage.php:880
-#: src/Admin/ConnectionsPage.php:953
+#: src/Admin/ConnectionsPage.php:882
+#: src/Admin/ConnectionsPage.php:955
 msgid "in use"
 msgstr "u uporabi"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:883
+#: src/Admin/ConnectionsPage.php:885
 #, php-format
 msgid "Linked: %s"
 msgstr "Povezano: %s"
 
-#: src/Admin/ConnectionsPage.php:890
-#: src/Admin/ConnectionsPage.php:1139
+#: src/Admin/ConnectionsPage.php:892
+#: src/Admin/ConnectionsPage.php:1141
 msgid "Check"
 msgstr "Provjeri"
 
-#: src/Admin/ConnectionsPage.php:895
+#: src/Admin/ConnectionsPage.php:897
 msgid "Check all"
 msgstr "Provjeri sve"
 
-#: src/Admin/ConnectionsPage.php:941
+#: src/Admin/ConnectionsPage.php:943
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Ove izravne veze su zamjena. Dodatak najprije pokušava s konektorima (vidi Konektori) i ove koristi samo kad nijedan konektor ne može odgovoriti. Izravne veze bit će uklonjene u kasnijem izdanju."
 
-#: src/Admin/ConnectionsPage.php:965
+#: src/Admin/ConnectionsPage.php:967
 msgid "No connection of this kind yet."
 msgstr "Još nema veze ove vrste."
 
-#: src/Admin/ConnectionsPage.php:971
+#: src/Admin/ConnectionsPage.php:973
 msgid "Add a connection"
 msgstr "Dodaj vezu"
 
-#: src/Admin/ConnectionsPage.php:977
+#: src/Admin/ConnectionsPage.php:979
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Naziv (neobavezno)"
 
-#: src/Admin/ConnectionsPage.php:978
+#: src/Admin/ConnectionsPage.php:980
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Dodaj"
 
-#: src/Admin/ConnectionsPage.php:996
+#: src/Admin/ConnectionsPage.php:998
 msgid "Token use per model"
 msgstr "Potrošnja tokena po modelu"
 
-#: src/Admin/ConnectionsPage.php:998
+#: src/Admin/ConnectionsPage.php:1000
 #: src/Admin/StatsPage.php:254
 #: src/Admin/StatsPage.php:317
 #: src/Admin/StatsPage.php:332
@@ -495,99 +498,99 @@ msgstr "Potrošnja tokena po modelu"
 msgid "Model"
 msgstr "Model"
 
-#: src/Admin/ConnectionsPage.php:999
+#: src/Admin/ConnectionsPage.php:1001
 #: src/Admin/StatsPage.php:254
 msgid "Calls"
 msgstr "Pozivi"
 
-#: src/Admin/ConnectionsPage.php:1000
+#: src/Admin/ConnectionsPage.php:1002
 msgid "Input tokens"
 msgstr "Ulazni tokeni"
 
-#: src/Admin/ConnectionsPage.php:1001
+#: src/Admin/ConnectionsPage.php:1003
 msgid "Output tokens"
 msgstr "Izlazni tokeni"
 
-#: src/Admin/ConnectionsPage.php:1002
+#: src/Admin/ConnectionsPage.php:1004
 msgid "of which thinking"
 msgstr "od toga razmišljanje"
 
-#: src/Admin/ConnectionsPage.php:1003
+#: src/Admin/ConnectionsPage.php:1005
 msgid "Average cost per call"
 msgstr "Prosječan trošak po pozivu"
 
-#: src/Admin/ConnectionsPage.php:1038
+#: src/Admin/ConnectionsPage.php:1040
 msgid "Saving this form confirms it."
 msgstr "Spremanjem ovog obrasca potvrđujete ga."
 
-#: src/Admin/ConnectionsPage.php:1046
+#: src/Admin/ConnectionsPage.php:1048
 msgid "Last error:"
 msgstr "Zadnja pogreška:"
 
-#: src/Admin/ConnectionsPage.php:1063
+#: src/Admin/ConnectionsPage.php:1065
 #: src/Admin/SourcesDrawer.php:154
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
 msgstr "Naziv"
 
-#: src/Admin/ConnectionsPage.php:1067
+#: src/Admin/ConnectionsPage.php:1069
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Uključeno"
 
-#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1070
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Koristi ovu vezu (isključivanjem se ključ zadržava)"
 
-#: src/Admin/ConnectionsPage.php:1077
+#: src/Admin/ConnectionsPage.php:1079
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "spremljeno – ostavite prazno da se zadrži"
 
-#: src/Admin/ConnectionsPage.php:1079
+#: src/Admin/ConnectionsPage.php:1081
 msgid "Delete the saved key"
 msgstr "Izbriši spremljeni ključ"
 
-#: src/Admin/ConnectionsPage.php:1094
+#: src/Admin/ConnectionsPage.php:1096
 msgid "Limit: calls per day"
 msgstr "Ograničenje: poziva dnevno"
 
-#: src/Admin/ConnectionsPage.php:1098
+#: src/Admin/ConnectionsPage.php:1100
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Ova usluga košta novac i pokreće se tek kad je postavljeno ograničenje (pozivi ili iznos)."
 
-#: src/Admin/ConnectionsPage.php:1098
+#: src/Admin/ConnectionsPage.php:1100
 msgid "Optional. This service runs without a limit."
 msgstr "Neobavezno. Ova usluga radi bez ograničenja."
 
-#: src/Admin/ConnectionsPage.php:1103
+#: src/Admin/ConnectionsPage.php:1105
 msgid "Limit: amount per day"
 msgstr "Ograničenje: iznos dnevno"
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1116
+#: src/Admin/ConnectionsPage.php:1118
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Približno: 1 USD = %1$s %2$s na dan %3$s (tečaj u trenutku spremanja)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1119
+#: src/Admin/ConnectionsPage.php:1121
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Pružatelji naplaćuju u američkim dolarima. Približno: 1 USD = %1$s %2$s na dan %3$s (vidi Valuta u nastavku)."
 
-#: src/Admin/ConnectionsPage.php:1132
+#: src/Admin/ConnectionsPage.php:1134
 #: src/Admin/HelpPage.php:113
 msgid "Position"
 msgstr "Položaj"
 
-#: src/Admin/ConnectionsPage.php:1134
+#: src/Admin/ConnectionsPage.php:1136
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Najmanji broj isprobava se prvi, ostali služe kao rezerva."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1138
+#: src/Admin/ConnectionsPage.php:1140
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:161
 #: src/Connectors/Admin.php:450
@@ -595,107 +598,111 @@ msgstr "Najmanji broj isprobava se prvi, ostali služe kao rezerva."
 msgid "Save"
 msgstr "Spremi"
 
-#: src/Admin/ConnectionsPage.php:1148
+#: src/Admin/ConnectionsPage.php:1150
 msgid "This connection is in use."
 msgstr "Ova se veza koristi."
 
-#: src/Admin/ConnectionsPage.php:1150
+#: src/Admin/ConnectionsPage.php:1152
 msgid "Use as the connection in use"
 msgstr "Koristi kao vezu u uporabi"
 
-#: src/Admin/ConnectionsPage.php:1174
+#: src/Admin/ConnectionsPage.php:1176
 msgid "Remove this connection"
 msgstr "Ukloni ovu vezu"
 
-#: src/Admin/ConnectionsPage.php:1189
+#: src/Admin/ConnectionsPage.php:1191
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: sandbox i sidrni razgovor"
 
-#: src/Admin/ConnectionsPage.php:1192
+#: src/Admin/ConnectionsPage.php:1194
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Još nije inicijalizirano. Inicijalizacija izrađuje sandbox i na njemu pokreće sidrni razgovor koji prima sve zahtjeve za provjeru."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1196
+#: src/Admin/ConnectionsPage.php:1198
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Sandbox %1$s, sidrni razgovor %2$s."
 
-#: src/Admin/ConnectionsPage.php:1199
+#: src/Admin/ConnectionsPage.php:1201
 msgid "Open in OpenHands"
 msgstr "Otvori u OpenHandsu"
 
+#: src/Admin/ConnectionsPage.php:1208
 msgid "Warm-up at run start:"
 msgstr "Zagrijavanje na početku izvršavanja:"
 
+#. translators: %s: time of day (UTC)
+#: src/Admin/ConnectionsPage.php:1212
+#, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Posljednji pokušaj u %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1208
+#: src/Admin/ConnectionsPage.php:1221
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Odgovor čeka od %s UTC. Dok čeka, drugi se zadatak ne šalje; zakašnjeli odgovor preuzima se pri sljedećem pokretanju."
 
-#: src/Admin/ConnectionsPage.php:1216
+#: src/Admin/ConnectionsPage.php:1229
 msgid "Initialize"
 msgstr "Inicijaliziraj"
 
-#: src/Admin/ConnectionsPage.php:1216
+#: src/Admin/ConnectionsPage.php:1229
 msgid "Initialize again"
 msgstr "Ponovno inicijaliziraj"
 
-#: src/Admin/ConnectionsPage.php:1241
-#: src/Admin/ConnectionsPage.php:1302
-#: src/Admin/ConnectionsPage.php:1382
+#: src/Admin/ConnectionsPage.php:1254
+#: src/Admin/ConnectionsPage.php:1315
+#: src/Admin/ConnectionsPage.php:1395
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
 msgid "No key entered."
 msgstr "Nije unesen ključ."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1248
-#: src/Admin/ConnectionsPage.php:1311
-#: src/Admin/ConnectionsPage.php:1395
+#: src/Admin/ConnectionsPage.php:1261
+#: src/Admin/ConnectionsPage.php:1324
+#: src/Admin/ConnectionsPage.php:1408
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Ključ odbijen (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1250
+#: src/Admin/ConnectionsPage.php:1263
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "Ključ izgleda kao administratorski ključ. Takvi ključevi služe za upravljanje organizacijom; ako ga OpenAI ovdje odbije, izradite uobičajeni projektni ključ."
 
-#: src/Admin/ConnectionsPage.php:1254
+#: src/Admin/ConnectionsPage.php:1267
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Poslužitelj je dostupan, ključ (ako je potreban) je prihvaćen."
 
-#: src/Admin/ConnectionsPage.php:1254
+#: src/Admin/ConnectionsPage.php:1267
 msgid "API key accepted: it can list models."
 msgstr "API ključ je prihvaćen: može ispisati modele."
 
-#: src/Admin/ConnectionsPage.php:1256
+#: src/Admin/ConnectionsPage.php:1269
 msgid "Key type: project key."
 msgstr "Vrsta ključa: projektni ključ."
 
-#: src/Admin/ConnectionsPage.php:1257
+#: src/Admin/ConnectionsPage.php:1270
 msgid "Key type: service account key."
 msgstr "Vrsta ključa: ključ servisnog računa."
 
-#: src/Admin/ConnectionsPage.php:1258
+#: src/Admin/ConnectionsPage.php:1271
 msgid "Key type: older key (usable)."
 msgstr "Vrsta ključa: stariji ključ (upotrebljiv)."
 
-#: src/Admin/ConnectionsPage.php:1263
+#: src/Admin/ConnectionsPage.php:1276
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "Ključ izgleda kao administratorski ključ. OpenAI ga je prihvatio za popis modela, ali služi za upravljanje organizacijom; za provjere upotrijebite uobičajeni projektni ključ."
 
-#: src/Admin/ConnectionsPage.php:1267
+#: src/Admin/ConnectionsPage.php:1280
 msgid "The model list is empty."
 msgstr "Popis modela je prazan."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1270
-#: src/Admin/ConnectionsPage.php:1399
+#: src/Admin/ConnectionsPage.php:1283
+#: src/Admin/ConnectionsPage.php:1412
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -704,85 +711,87 @@ msgstr[1] "Dostupna su %d modela."
 msgstr[2] "Dostupno je %d modela."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1274
-#: src/Admin/ConnectionsPage.php:1402
+#: src/Admin/ConnectionsPage.php:1287
+#: src/Admin/ConnectionsPage.php:1415
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Postavljeni model %s nije na popisu ovog ključa."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1277
+#: src/Admin/ConnectionsPage.php:1290
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Postavljeni model %s nalazi se na popisu."
 
-#: src/Admin/ConnectionsPage.php:1279
+#: src/Admin/ConnectionsPage.php:1292
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Mogućnosti i veličina konteksta: ne mogu se dohvatiti (popis modela ovog API-ja ih ne daje)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1282
+#: src/Admin/ConnectionsPage.php:1295
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Postavljeni model gasi se %s. Na vrijeme prijeđite na noviji."
 
-#: src/Admin/ConnectionsPage.php:1286
+#: src/Admin/ConnectionsPage.php:1299
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Ograničenja: ne mogu se dohvatiti (stižu uz odgovore modela, ne uz popis modela)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1314
+#: src/Admin/ConnectionsPage.php:1327
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "Poslužitelj je odgovorio kodom HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1317
+#: src/Admin/ConnectionsPage.php:1330
 msgid "Key accepted by OpenHands Cloud."
 msgstr "OpenHands Cloud prihvatio je ključ."
 
-#: src/Admin/ConnectionsPage.php:1317
+#: src/Admin/ConnectionsPage.php:1330
 msgid "Key accepted by your own OpenHands server."
 msgstr "Vaš vlastiti OpenHands poslužitelj prihvatio je ključ."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1320
+#: src/Admin/ConnectionsPage.php:1333
 #, php-format
 msgid "Account: %s"
 msgstr "Račun: %s"
 
-#: src/Admin/ConnectionsPage.php:1322
+#: src/Admin/ConnectionsPage.php:1335
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Vrsta ključa: ne može se dohvatiti (OpenHands ključevi nemaju čitljiv prefiks; odlučuje odgovor poslužitelja)."
 
-#: src/Admin/ConnectionsPage.php:1325
+#: src/Admin/ConnectionsPage.php:1338
+#: src/AI/Warmup.php:119
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Nedostaju sandbox i sidrišni razgovor: kliknite „Inicijaliziraj”."
 
-#: src/Admin/ConnectionsPage.php:1327
+#: src/Admin/ConnectionsPage.php:1340
+#: src/AI/Warmup.php:113
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "Sidrišni razgovor više ne postoji: kliknite „Ponovno inicijaliziraj”."
 
-#: src/Admin/ConnectionsPage.php:1331
+#: src/Admin/ConnectionsPage.php:1344
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "Sidrišni razgovor postoji, sandbox radi."
 
-#: src/Admin/ConnectionsPage.php:1333
+#: src/Admin/ConnectionsPage.php:1346
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "Sidrišni razgovor postoji, sandbox je pauziran. Probudit će ga sljedeća provjera; ova ga provjera ne budi."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1336
+#: src/Admin/ConnectionsPage.php:1349
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "Sidrišni razgovor postoji, ali je sandbox u stanju %s: kliknite „Ponovno inicijaliziraj”."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1339
+#: src/Admin/ConnectionsPage.php:1352
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Sidrišni razgovor postoji, stanje sandboxa: %s."
 
-#: src/Admin/ConnectionsPage.php:1339
+#: src/Admin/ConnectionsPage.php:1352
 #: src/Admin/SourcesAdmin.php:817
 #: src/AI/Connectors.php:434
 #: src/Publish/Renderer.php:541
@@ -793,167 +802,167 @@ msgstr "Sidrišni razgovor postoji, stanje sandboxa: %s."
 msgid "unknown"
 msgstr "nepoznato"
 
-#: src/Admin/ConnectionsPage.php:1342
+#: src/Admin/ConnectionsPage.php:1355
 msgid "Anchor conversation: could not be determined."
 msgstr "Sidrišni razgovor: nije se mogao utvrditi."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1346
+#: src/Admin/ConnectionsPage.php:1359
 #, php-format
 msgid "Model: %s"
 msgstr "Model: %s"
 
-#: src/Admin/ConnectionsPage.php:1346
+#: src/Admin/ConnectionsPage.php:1359
 msgid "Model: account default (set in OpenHands)."
 msgstr "Model: zadani za račun (postavljen u OpenHandsu)."
 
-#: src/Admin/ConnectionsPage.php:1347
+#: src/Admin/ConnectionsPage.php:1360
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Popis modela i mogućnosti: ne mogu se dohvatiti (aplikacijski API OpenHandsa ih ne daje)."
 
-#: src/Admin/ConnectionsPage.php:1348
+#: src/Admin/ConnectionsPage.php:1361
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Alati (konektori) uključeni su u postavkama ove veze."
 
-#: src/Admin/ConnectionsPage.php:1348
+#: src/Admin/ConnectionsPage.php:1361
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Alati (konektori) isključeni su u postavkama ove veze."
 
-#: src/Admin/ConnectionsPage.php:1351
+#: src/Admin/ConnectionsPage.php:1364
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Ograničenja i stanje računa: ne mogu se dohvatiti (poslužitelj ih ne šalje)."
 
-#: src/Admin/ConnectionsPage.php:1357
+#: src/Admin/ConnectionsPage.php:1370
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Vlastiti poslužitelj: radi bez ograničenja ovog dodatka."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1360
+#: src/Admin/ConnectionsPage.php:1373
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Ograničenje ovog dodatka: %d poziva dnevno."
 
-#: src/Admin/ConnectionsPage.php:1385
+#: src/Admin/ConnectionsPage.php:1398
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Administratorski ključ: upravlja organizacijom, ali ne može pozivati Claude. Unesite običan API ključ iz Consolea."
 
-#: src/Admin/ConnectionsPage.php:1388
+#: src/Admin/ConnectionsPage.php:1401
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Ovo izgleda kao token za prijavu pretplate, a ne API ključ. Unesite API ključ iz Consolea."
 
-#: src/Admin/ConnectionsPage.php:1397
+#: src/Admin/ConnectionsPage.php:1410
 msgid "API key accepted: it can call Claude."
 msgstr "API ključ prihvaćen: može pozivati Claude."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1405
+#: src/Admin/ConnectionsPage.php:1418
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s može: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1422
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Postavljeni model povlači se %s. Na vrijeme prijeđite na noviji."
 
-#: src/Admin/ConnectionsPage.php:1414
+#: src/Admin/ConnectionsPage.php:1427
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (beta): pristup je dostupan (provjereno samo čitanje; ništa se ne izrađuje)."
 
-#: src/Admin/ConnectionsPage.php:1416
+#: src/Admin/ConnectionsPage.php:1429
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (beta): nije omogućeno za ovaj ključ."
 
-#: src/Admin/ConnectionsPage.php:1418
+#: src/Admin/ConnectionsPage.php:1431
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (beta): nije se moglo utvrditi."
 
-#: src/Admin/ConnectionsPage.php:1434
+#: src/Admin/ConnectionsPage.php:1447
 msgid "Key and rights"
 msgstr "Ključ i prava"
 
-#: src/Admin/ConnectionsPage.php:1436
+#: src/Admin/ConnectionsPage.php:1449
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Još nije provjereno. Provjera samo čita (ključ, modeli, stanje veze) i ne košta ništa."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1446
-#: src/Admin/ConnectionsPage.php:1479
+#: src/Admin/ConnectionsPage.php:1459
+#: src/Admin/ConnectionsPage.php:1492
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Provjereno %s."
 
-#: src/Admin/ConnectionsPage.php:1454
+#: src/Admin/ConnectionsPage.php:1467
 msgid "Check key and rights"
 msgstr "Provjeri ključ i prava"
 
-#: src/Admin/ConnectionsPage.php:1467
+#: src/Admin/ConnectionsPage.php:1480
 msgid "Linked connectors (MCP)"
 msgstr "Povezani konektori (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1469
+#: src/Admin/ConnectionsPage.php:1482
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Još nije provjereno. Provjera samo ispisuje alate; ne poziva nijedan model i ne košta ništa."
 
-#: src/Admin/ConnectionsPage.php:1487
+#: src/Admin/ConnectionsPage.php:1500
 msgid "Check connectors"
 msgstr "Provjeri konektore"
 
-#: src/Admin/ConnectionsPage.php:1506
+#: src/Admin/ConnectionsPage.php:1519
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Konektor putem OpenAI-ja (troši nekoliko tokena)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1516
+#: src/Admin/ConnectionsPage.php:1529
 #, php-format
 msgid "Tested %s."
 msgstr "Testirano %s."
 
-#: src/Admin/ConnectionsPage.php:1520
+#: src/Admin/ConnectionsPage.php:1533
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Još nije testirano. Ovaj test šalje jedan mali poziv OpenAI-ju koji uvozi dopuštene alate; troši tokene, računa se kao jedna današnja provjera s alatima i poštuje ograničenja ove veze. Pokreće se samo kad pritisnete gumb."
 
-#: src/Admin/ConnectionsPage.php:1526
+#: src/Admin/ConnectionsPage.php:1539
 msgid "Test with OpenAI"
 msgstr "Testiraj s OpenAI-jem"
 
-#: src/Admin/ConnectionsPage.php:1543
+#: src/Admin/ConnectionsPage.php:1556
 msgid "Currency of limits"
 msgstr "Valuta ograničenja"
 
-#: src/Admin/ConnectionsPage.php:1550
+#: src/Admin/ConnectionsPage.php:1563
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Unaprijed postavljeno prema jeziku web-mjesta. Pružatelji naplaćuju u američkim dolarima."
 
-#: src/Admin/ConnectionsPage.php:1554
+#: src/Admin/ConnectionsPage.php:1567
 msgid "Rate (units per 1 USD)"
 msgstr "Tečaj (jedinica za 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1560
+#: src/Admin/ConnectionsPage.php:1573
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Sada: 1 USD = %2$s %1$s na dan %3$s. Ugrađene približne vrijednosti ne ažuriraju se automatski; nema pretrage uživo. Unesite aktualni tečaj sami. Iznosi u pregledu su približni (≈)."
 
-#: src/Admin/ConnectionsPage.php:1566
+#: src/Admin/ConnectionsPage.php:1579
 msgid "Save currency"
 msgstr "Spremi valutu"
 
-#: src/Admin/ConnectionsPage.php:1576
+#: src/Admin/ConnectionsPage.php:1589
 msgid "External services"
 msgstr "Vanjske usluge"
 
-#: src/Admin/ConnectionsPage.php:1577
+#: src/Admin/ConnectionsPage.php:1590
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Ništa se ne šalje dok ne unesete ključ i ne uključite vezu."
 
-#: src/Admin/ConnectionsPage.php:1584
+#: src/Admin/ConnectionsPage.php:1597
 msgid "Terms"
 msgstr "Uvjeti"
 
-#: src/Admin/ConnectionsPage.php:1587
+#: src/Admin/ConnectionsPage.php:1600
 msgid "Privacy"
 msgstr "Privatnost"
 
@@ -1246,7 +1255,7 @@ msgid "Readers see this page without any technical detail. Add the shortcode [fa
 msgstr "Čitatelji vide ovu stranicu bez tehničkih detalja. Dodajte shortcode [factchecker_how] ili blok „Kako funkcionira FactChecker?” na bilo koju stranicu ili izradite stranicu ovdje."
 
 #: src/Admin/HelpPage.php:98
-#: src/Admin/SettingsPage.php:323
+#: src/Admin/SettingsPage.php:334
 msgid "Sections"
 msgstr "Rubrike"
 
@@ -1335,7 +1344,7 @@ msgid "Run next batch"
 msgstr "Pokreni sljedeću seriju"
 
 #: src/Admin/ResetPage.php:216
-#: src/Focus/Reassign.php:540
+#: src/Focus/Reassign.php:574
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -1383,7 +1392,7 @@ msgstr "Izbriši zauvijek (ne može se poništiti)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:855
+#: src/Admin/SettingsPage.php:870
 msgid "Confirm"
 msgstr "Potvrdi"
 
@@ -1420,136 +1429,140 @@ msgstr "izbrisano zauvijek"
 msgid "trash"
 msgstr "koš"
 
-#: src/Admin/SettingsPage.php:61
+#: src/Admin/SettingsPage.php:62
 msgid "Run every this many minutes (page-view trigger and Docker cron)"
 msgstr "Pokreni svakih toliko minuta (okidač prikazom stranice i Docker cron)"
 
-#: src/Admin/SettingsPage.php:62
+#: src/Admin/SettingsPage.php:63
 msgid "At most this many feeds per run"
 msgstr "Najviše toliko feedova po pokretanju"
 
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:64
 msgid "Load at most this many article pages per run"
 msgstr "Učitaj najviše toliko stranica članaka po pokretanju"
 
-#: src/Admin/SettingsPage.php:64
+#: src/Admin/SettingsPage.php:65
 msgid "Grouping window in hours"
 msgstr "Prozor grupiranja u satima"
 
-#: src/Admin/SettingsPage.php:65
+#: src/Admin/SettingsPage.php:66
 msgid "At most this many AI borderline cases per run"
 msgstr "Najviše toliko graničnih slučajeva za umjetnu inteligenciju po pokretanju"
 
-#: src/Admin/SettingsPage.php:66
+#: src/Admin/SettingsPage.php:67
 msgid "Delete reports without a post after this many days"
 msgstr "Izbriši izvješća bez objave nakon toliko dana"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:68
 msgid "Default featured image (media ID, 0 = none)"
 msgstr "Zadana istaknuta slika (ID medija, 0 = nema)"
 
-#: src/Admin/SettingsPage.php:68
+#: src/Admin/SettingsPage.php:69
 msgid "At most this many new sub-sections per day"
 msgstr "Najviše toliko novih podrubrika dnevno"
 
-#: src/Admin/SettingsPage.php:69
+#: src/Admin/SettingsPage.php:70
 msgid "Menu placeholder \"Running focus topics\": at most this many entries (0 = all)"
 msgstr "Rezervirano mjesto izbornika „Aktualne fokusne teme”: najviše toliko stavki (0 = sve)"
 
-#: src/Admin/SettingsPage.php:70
+#: src/Admin/SettingsPage.php:71
 msgid "Title length (characters the AI aims for)"
 msgstr "Duljina naslova (broj znakova koji AI cilja)"
 
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:72
 msgid "Post from this many outlets (officially confirmed events always)"
 msgstr "Objavi od toliko medijskih kuća (službeno potvrđeni događaji uvijek)"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:73
 msgid "Load at most this many pages of events with several outlets first"
 msgstr "Prvo učitaj najviše toliko stranica događaja s više medijskih kuća"
 
-#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:74
 msgid "Same origin: identical text at least (percent)"
 msgstr "Isto podrijetlo: identičan tekst najmanje (postotak)"
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:75
 msgid "Same origin: opening sentences at least (percent, together with the facts)"
 msgstr "Isto podrijetlo: uvodne rečenice najmanje (postotak, zajedno s činjenicama)"
 
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:76
 msgid "Same origin: shared names and numbers at least (percent)"
 msgstr "Isto podrijetlo: zajednička imena i brojevi najmanje (postotak)"
 
-#: src/Admin/SettingsPage.php:76
+#: src/Admin/SettingsPage.php:77
 msgid "Same origin with the same news agency: text at least (percent)"
 msgstr "Isto podrijetlo kod iste novinske agencije: tekst najmanje (postotak)"
 
-#: src/Admin/SettingsPage.php:87
+#: src/Admin/SettingsPage.php:88
 msgid "Page views in frontend and admin start a due run"
 msgstr "Prikazi stranica na frontendu i u administraciji pokreću dospjelo pokretanje"
 
-#: src/Admin/SettingsPage.php:88
+#: src/Admin/SettingsPage.php:89
+msgid "Allow CC BY-SA images from Wikimedia Commons"
+msgstr "Dopusti slike CC BY-SA s Wikimedia Commonsa"
+
+#: src/Admin/SettingsPage.php:90
 msgid "Let the language model decide borderline grouping cases"
 msgstr "Neka jezični model odlučuje o graničnim slučajevima grupiranja"
 
-#: src/Admin/SettingsPage.php:89
+#: src/Admin/SettingsPage.php:91
 msgid "Merge reports in different languages about the same event"
 msgstr "Spoji izvješća na različitim jezicima o istom događaju"
 
-#: src/Admin/SettingsPage.php:90
+#: src/Admin/SettingsPage.php:92
 msgid "Assign sub-sections to existing posts in the background"
 msgstr "Dodijeli podrubrike postojećim objavama u pozadini"
 
-#: src/Admin/SettingsPage.php:91
+#: src/Admin/SettingsPage.php:93
 msgid "Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)"
 msgstr "Složi kartice događaja na početnoj stranici i u arhivima (naslovi u najviše četiri retka, izvor slike u jednom)"
 
-#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:94
 msgid "Show the similarity values of the reports in the events list (diagnostic, administrators only)"
 msgstr "Prikaži vrijednosti sličnosti izvješća na popisu događaja (dijagnostika, samo za administratore)"
 
-#: src/Admin/SettingsPage.php:93
+#: src/Admin/SettingsPage.php:95
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Dodaj oznake za provjeru činjenica (schema.org ClaimReview) objavama o događajima"
 
-#: src/Admin/SettingsPage.php:94
+#: src/Admin/SettingsPage.php:96
 msgid "Test mode: show the page \"Reset\" that sets the test system back to zero"
 msgstr "Testni način rada: prikaži stranicu „Poništi” koja testni sustav vraća na nulu"
 
-#: src/Admin/SettingsPage.php:320
+#: src/Admin/SettingsPage.php:331
 msgid "Run"
 msgstr "Pokretanje"
 
-#: src/Admin/SettingsPage.php:321
+#: src/Admin/SettingsPage.php:332
 msgid "Grouping & check"
 msgstr "Grupiranje i provjera"
 
-#: src/Admin/SettingsPage.php:322
-#: src/Admin/SettingsPage.php:871
+#: src/Admin/SettingsPage.php:333
+#: src/Admin/SettingsPage.php:886
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Objave"
 
-#: src/Admin/SettingsPage.php:324
+#: src/Admin/SettingsPage.php:335
 msgid "Rights & pages"
 msgstr "Prava i stranice"
 
-#: src/Admin/SettingsPage.php:325
+#: src/Admin/SettingsPage.php:336
 msgid "Images"
 msgstr "Slike"
 
-#: src/Admin/SettingsPage.php:326
+#: src/Admin/SettingsPage.php:337
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
 msgid "Focus topics"
 msgstr "Fokusne teme"
 
-#: src/Admin/SettingsPage.php:327
+#: src/Admin/SettingsPage.php:338
 msgid "Filters"
 msgstr "Filtri"
 
-#: src/Admin/SettingsPage.php:328
+#: src/Admin/SettingsPage.php:339
 #: src/Admin/StatsPage.php:139
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
@@ -1558,669 +1571,696 @@ msgstr "Filtri"
 msgid "Breaking news"
 msgstr "Aktualne vijesti"
 
-#: src/Admin/SettingsPage.php:347
+#: src/Admin/SettingsPage.php:358
 msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
 msgstr "Koliko se često pokreće ciklus: dohvaćanje feedova, grupiranje, provjera i objavljivanje. Preporučeno: 15."
 
-#: src/Admin/SettingsPage.php:347
-#: src/Admin/SettingsPage.php:985
+#: src/Admin/SettingsPage.php:358
+#: src/Admin/SettingsPage.php:1008
 msgid "minutes"
 msgstr "minuta"
 
-#: src/Admin/SettingsPage.php:348
+#: src/Admin/SettingsPage.php:359
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
 msgstr "Ograničava opterećenje jednog pokretanja. Feedovi do kojih se nije stiglo dohvaćaju se pri sljedećem pokretanju."
 
-#: src/Admin/SettingsPage.php:348
+#: src/Admin/SettingsPage.php:359
 msgid "feeds"
 msgstr "feedova"
 
-#: src/Admin/SettingsPage.php:349
+#: src/Admin/SettingsPage.php:360
 msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
 msgstr "Samo za izvore s opcijom „učitaj tekst članka”. 0 isključuje učitavanje stranica članaka."
 
-#: src/Admin/SettingsPage.php:349
+#: src/Admin/SettingsPage.php:360
 msgid "pages"
 msgstr "stranica"
 
-#: src/Admin/SettingsPage.php:350
+#: src/Admin/SettingsPage.php:361
 msgid "Reports that did not become a post are removed after this time. Posts stay."
 msgstr "Izvješća koja nisu postala objava uklanjaju se nakon ovog vremena. Objave ostaju."
 
-#: src/Admin/SettingsPage.php:350
+#: src/Admin/SettingsPage.php:361
 msgid "days"
 msgstr "dana"
 
-#: src/Admin/SettingsPage.php:351
+#: src/Admin/SettingsPage.php:362
 msgid "Reports further apart than this are not put into one event."
 msgstr "Izvješća međusobno udaljenija od ovoga ne stavljaju se u isti događaj."
 
-#: src/Admin/SettingsPage.php:351
-#: src/Admin/SettingsPage.php:985
+#: src/Admin/SettingsPage.php:362
+#: src/Admin/SettingsPage.php:1008
 msgid "hours"
 msgstr "sati"
 
-#: src/Admin/SettingsPage.php:352
+#: src/Admin/SettingsPage.php:363
 msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
 msgstr "Ograničava pozive umjetnoj inteligenciji za grupiranje u jednom pokretanju. 0 nikad ne pita umjetnu inteligenciju."
 
-#: src/Admin/SettingsPage.php:352
+#: src/Admin/SettingsPage.php:363
 msgid "cases"
 msgstr "slučajeva"
 
-#: src/Admin/SettingsPage.php:353
+#: src/Admin/SettingsPage.php:364
 msgid "Events with fewer outlets wait for more reports before the AI checks them."
 msgstr "Događaji s manje medijskih kuća čekaju daljnja izvješća prije nego ih umjetna inteligencija provjeri."
 
-#: src/Admin/SettingsPage.php:353
-#: src/Admin/SettingsPage.php:362
+#: src/Admin/SettingsPage.php:364
+#: src/Admin/SettingsPage.php:375
 msgid "outlets"
 msgstr "medijskih kuća"
 
-#: src/Admin/SettingsPage.php:354
+#: src/Admin/SettingsPage.php:365
 msgid "Protects your AI budget and keeps a run short."
 msgstr "Štiti vaš proračun za umjetnu inteligenciju i drži pokretanje kratkim."
 
-#: src/Admin/SettingsPage.php:354
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:365
+#: src/Admin/SettingsPage.php:366
 msgid "checks"
 msgstr "provjera"
 
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:366
 msgid "Hard limit per 24 hours, whatever the other settings say."
 msgstr "Čvrsto ograničenje na 24 sata, što god govorile ostale postavke."
 
-#: src/Admin/SettingsPage.php:356
+#: src/Admin/SettingsPage.php:367
 msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Koristi se kad ni izvori ni umjetna inteligencija ne daju sliku."
 
-#: src/Admin/SettingsPage.php:357
+#: src/Admin/SettingsPage.php:368
+msgid "Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site."
+msgstr "Nalazi se samo u korisničkom agentu zahtjeva prema Wikimedia Commonsu, nigdje drugdje. Prazno koristi administratorsku e-adresu web-mjesta."
+
+#: src/Admin/SettingsPage.php:369
+msgid "CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files."
+msgstr "CC BY-SA zahtijeva autora, licenciju i poveznicu. Isključite za korištenje samo datoteka CC0, javnog dobra i CC BY."
+
+#: src/Admin/SettingsPage.php:370
 msgid "Including the parent category: 3 means parent category, section and sub-section."
 msgstr "Uključujući nadređenu kategoriju: 3 znači nadređena kategorija, rubrika i podrubrika."
 
-#: src/Admin/SettingsPage.php:357
+#: src/Admin/SettingsPage.php:370
 msgid "levels"
 msgstr "razina"
 
-#: src/Admin/SettingsPage.php:358
+#: src/Admin/SettingsPage.php:371
 msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
 msgstr "Kad se ograničenje dosegne, daljnje objave idu samo u rubriku. 0 ne izrađuje nove podrubrike."
 
-#: src/Admin/SettingsPage.php:358
+#: src/Admin/SettingsPage.php:371
 msgid "per day"
 msgstr "dnevno"
 
-#: src/Admin/SettingsPage.php:359
+#: src/Admin/SettingsPage.php:372
 msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
 msgstr "Nekoliko objava po pokretanju, počevši od najstarijih. Objave čije ste kategorije promijenili ručno ostaju netaknute."
 
-#: src/Admin/SettingsPage.php:360
+#: src/Admin/SettingsPage.php:373
 msgid "The menu entry is added in Appearance → Menus, box \"Running focus topics\". The most active topics come first."
 msgstr "Stavka izbornika dodaje se u Izgled → Izbornici, u okviru „Aktualne fokusne teme”. Najaktivnije teme dolaze prve."
 
-#: src/Admin/SettingsPage.php:360
+#: src/Admin/SettingsPage.php:373
 msgid "entries"
 msgstr "stavki"
 
-#: src/Admin/SettingsPage.php:361
+#: src/Admin/SettingsPage.php:374
 msgid "Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post."
 msgstr "Duljina koju AI cilja u kratkom naslovu objave. Naslovi se nikad ne režu; kartice prikazuju najviše četiri retka. Duži naslov otvara objavu."
 
-#: src/Admin/SettingsPage.php:361
+#: src/Admin/SettingsPage.php:374
 msgid "characters"
 msgstr "znakova"
 
-#: src/Admin/SettingsPage.php:362
+#: src/Admin/SettingsPage.php:375
 msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
 msgstr "Događaji s manje medijskih kuća čekaju dok ih ne objavi više; službeno potvrđeni događaji objavljuju se uvijek."
 
-#: src/Admin/SettingsPage.php:363
+#: src/Admin/SettingsPage.php:376
 msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
 msgstr "Bez sustavnog crona ovo održava dodatak u radu. S vanjskim cronom to možete isključiti."
 
-#: src/Admin/SettingsPage.php:364
+#: src/Admin/SettingsPage.php:377
 msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
 msgstr "Kandidate pronalaze zajednička imena i brojevi; odlučuje umjetna inteligencija, pa ovo radi samo dok umjetna inteligencija odlučuje o graničnim slučajevima. Svaki par košta dva poziva umjetnoj inteligenciji."
 
-#: src/Admin/SettingsPage.php:365
+#: src/Admin/SettingsPage.php:378
 msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
 msgstr "O izvješćima koja nisu ni jasno ista ni jasno različita odlučuje umjetna inteligencija. Bez nje ostaju odvojena."
 
-#: src/Admin/SettingsPage.php:366
+#: src/Admin/SettingsPage.php:379
 msgid "Helps search engines show the rating. Does not change what visitors see."
 msgstr "Pomaže tražilicama da prikažu ocjenu. Ne mijenja ono što posjetitelji vide."
 
-#: src/Admin/SettingsPage.php:367
+#: src/Admin/SettingsPage.php:380
 msgid "Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php."
 msgstr "Samo za testna i razvojna web-mjesta. Nikada ga nemojte uključiti na produkcijskom web-mjestu. Alternativno postavite FACTCHECKER_ALLOW_RESET na true u datoteci wp-config.php."
 
-#: src/Admin/SettingsPage.php:422
+#: src/Admin/SettingsPage.php:437
 msgid "No setting matches your search."
 msgstr "Nijedna postavka ne odgovara vašoj pretrazi."
 
-#: src/Admin/SettingsPage.php:423
-#: src/Admin/SettingsPage.php:1020
+#: src/Admin/SettingsPage.php:438
+#: src/Admin/SettingsPage.php:1043
 msgid "You have unsaved changes."
 msgstr "Imate nespremljenih promjena."
 
-#: src/Admin/SettingsPage.php:424
+#: src/Admin/SettingsPage.php:439
 msgid "Copied"
 msgstr "Kopirano"
 
-#: src/Admin/SettingsPage.php:425
+#: src/Admin/SettingsPage.php:440
 msgid "Choose default image"
 msgstr "Odaberi zadanu sliku"
 
-#: src/Admin/SettingsPage.php:426
+#: src/Admin/SettingsPage.php:441
 msgid "Use this image"
 msgstr "Koristi ovu sliku"
 
-#: src/Admin/SettingsPage.php:427
-#: src/Admin/SettingsPage.php:897
+#: src/Admin/SettingsPage.php:442
+#: src/Admin/SettingsPage.php:920
 msgid "Remove"
 msgstr "Ukloni"
 
-#: src/Admin/SettingsPage.php:428
+#: src/Admin/SettingsPage.php:443
 msgid "Move up"
 msgstr "Pomakni gore"
 
-#: src/Admin/SettingsPage.php:429
+#: src/Admin/SettingsPage.php:444
 msgid "Move down"
 msgstr "Pomakni dolje"
 
-#: src/Admin/SettingsPage.php:430
+#: src/Admin/SettingsPage.php:445
 msgid "Make a sub-section"
 msgstr "Napravi podrubriku"
 
-#: src/Admin/SettingsPage.php:431
+#: src/Admin/SettingsPage.php:446
 msgid "Move out of the sub-section"
 msgstr "Izdvoji iz podrubrike"
 
-#: src/Admin/SettingsPage.php:432
+#: src/Admin/SettingsPage.php:447
 msgid "Add section"
 msgstr "Dodaj rubriku"
 
-#: src/Admin/SettingsPage.php:433
+#: src/Admin/SettingsPage.php:448
 msgid "Section name"
 msgstr "Naziv rubrike"
 
-#: src/Admin/SettingsPage.php:434
+#: src/Admin/SettingsPage.php:449
 msgid "Drag to reorder"
 msgstr "Povucite za promjenu redoslijeda"
 
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:481
+#: src/Admin/SettingsPage.php:496
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Zadano: %1$d (dopušteno: od %2$d do %3$d)."
 
-#: src/Admin/SettingsPage.php:493
-#: src/Admin/SettingsPage.php:972
+#: src/Admin/SettingsPage.php:508
+#: src/Admin/SettingsPage.php:995
 #: src/Admin/SourcesAdmin.php:400
 msgid "on"
 msgstr "uključeno"
 
-#: src/Admin/SettingsPage.php:504
+#: src/Admin/SettingsPage.php:519
 msgid "Advanced settings"
 msgstr "Napredne postavke"
 
-#: src/Admin/SettingsPage.php:504
+#: src/Admin/SettingsPage.php:519
 msgid "Reset these fields to their defaults"
 msgstr "Vrati ova polja na zadane vrijednosti"
 
-#: src/Admin/SettingsPage.php:554
+#: src/Admin/SettingsPage.php:569
 msgid "External cron"
 msgstr "Vanjski cron"
 
-#: src/Admin/SettingsPage.php:554
+#: src/Admin/SettingsPage.php:569
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Ova adresa pokreće ciklus, na primjer iz sustavnog crona ili usluge za nadzor dostupnosti. Sadrži tajni ključ."
 
-#: src/Admin/SettingsPage.php:555
+#: src/Admin/SettingsPage.php:570
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: src/Admin/SettingsPage.php:556
+#: src/Admin/SettingsPage.php:571
 msgid "Or on the server:"
 msgstr "Ili na poslužitelju:"
 
-#: src/Admin/SettingsPage.php:588
-#: src/Admin/SettingsPage.php:788
-#: src/Admin/SettingsPage.php:802
+#: src/Admin/SettingsPage.php:603
+#: src/Admin/SettingsPage.php:803
+#: src/Admin/SettingsPage.php:817
 msgid "Publishing"
 msgstr "Objavljivanje"
 
-#: src/Admin/SettingsPage.php:591
+#: src/Admin/SettingsPage.php:606
 msgid "Publish from"
 msgstr "Objavljuj od"
 
-#: src/Admin/SettingsPage.php:591
+#: src/Admin/SettingsPage.php:606
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Objave napisane samo na temelju ulomaka ili metapodataka uvijek su označene. Službeno potvrđeni događaji i aktualne vijesti ne zadržavaju se."
 
-#: src/Admin/SettingsPage.php:594
+#: src/Admin/SettingsPage.php:609
 msgid "Keyword aliases"
 msgstr "Aliasi ključnih riječi"
 
-#: src/Admin/SettingsPage.php:596
+#: src/Admin/SettingsPage.php:611
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Jedan redak po ključnoj riječi: pravopis koji ostaje na prvom mjestu, zatim varijante odvojene znakom „=” (na primjer „USA = United States = Vereinigte Staaten”). Nove objave koriste prvi pravopis; alat za popravak na kartici Rubrike spaja postojeće duplikate."
 
-#: src/Admin/SettingsPage.php:597
+#: src/Admin/SettingsPage.php:612
 msgid "Language of posts"
 msgstr "Jezik objava"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:601
+#: src/Admin/SettingsPage.php:616
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Jezik ovog web-mjesta (%s)"
 
-#: src/Admin/SettingsPage.php:606
+#: src/Admin/SettingsPage.php:621
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Sažetak, tvrdnje, nazivi rubrika i oznake objava pišu se na ovom jeziku, bez obzira na jezik izvora. Citati ostaju na izvornom jeziku. Oznake poput ocjena prevode se samo za jezike za koje ovaj dodatak ima prijevod (engleski, njemački, francuski, španjolski, talijanski, mađarski, poljski, slovački, hrvatski, češki, nizozemski i portugalski); tekst umjetne inteligencije prati bilo koji jezik."
 
-#: src/Admin/SettingsPage.php:607
+#: src/Admin/SettingsPage.php:622
 msgid "Length of posts"
 msgstr "Duljina objava"
 
-#: src/Admin/SettingsPage.php:607
+#: src/Admin/SettingsPage.php:622
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Broj riječi je smjernica za umjetnu inteligenciju, a ne čvrsto ograničenje. Dulji tekstovi koriste samo tvrdnje iz izvora i označavaju ih s [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:608
+#: src/Admin/SettingsPage.php:623
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Stil prikaza"
 
-#: src/Admin/SettingsPage.php:608
+#: src/Admin/SettingsPage.php:623
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Mijenja izgled izvješća o provjeri u objavama i popisu događaja, i za postojeće objave. Blokovi, widgeti i atribut shortcodea style=\"a\" mogu koristiti vlastiti stil."
 
-#: src/Admin/SettingsPage.php:609
+#: src/Admin/SettingsPage.php:624
 msgid "Preview of the display styles"
 msgstr "Pregled stilova prikaza"
 
-#: src/Admin/SettingsPage.php:614
+#: src/Admin/SettingsPage.php:629
 msgid "Author of posts"
 msgstr "Autor objava"
 
-#: src/Admin/SettingsPage.php:620
+#: src/Admin/SettingsPage.php:635
 msgid "first administrator"
 msgstr "prvi administrator"
 
-#: src/Admin/SettingsPage.php:627
+#: src/Admin/SettingsPage.php:642
 msgid "Different length per language"
 msgstr "Različita duljina po jeziku"
 
-#: src/Admin/SettingsPage.php:629
+#: src/Admin/SettingsPage.php:644
 msgid "Overrides the length above for posts in that language."
 msgstr "Nadjačava gornju duljinu za objave na tom jeziku."
 
-#: src/Admin/SettingsPage.php:646
+#: src/Admin/SettingsPage.php:661
 msgid "Language"
 msgstr "Jezik"
 
-#: src/Admin/SettingsPage.php:646
+#: src/Admin/SettingsPage.php:661
 msgid "– language –"
 msgstr "– jezik –"
 
-#: src/Admin/SettingsPage.php:650
+#: src/Admin/SettingsPage.php:665
 msgid "Length"
 msgstr "Duljina"
 
-#: src/Admin/SettingsPage.php:656
+#: src/Admin/SettingsPage.php:671
 msgid "Add language"
 msgstr "Dodaj jezik"
 
-#: src/Admin/SettingsPage.php:665
+#: src/Admin/SettingsPage.php:680
 msgid "Front page limits"
 msgstr "Ograničenja naslovnice"
 
-#: src/Admin/SettingsPage.php:666
+#: src/Admin/SettingsPage.php:681
 msgid "limit posts per source and section on the posts page"
 msgstr "ograniči objave po izvoru i rubrici na stranici objava"
 
-#: src/Admin/SettingsPage.php:668
+#: src/Admin/SettingsPage.php:683
 msgid "Per source"
 msgstr "Po izvoru"
 
-#: src/Admin/SettingsPage.php:669
+#: src/Admin/SettingsPage.php:684
 msgid "Per authority or police source"
 msgstr "Po instituciji ili policijskom izvoru"
 
-#: src/Admin/SettingsPage.php:670
+#: src/Admin/SettingsPage.php:685
 msgid "Per section"
 msgstr "Po rubrici"
 
-#: src/Admin/SettingsPage.php:671
+#: src/Admin/SettingsPage.php:686
 msgid "Within the last days"
 msgstr "U posljednjih nekoliko dana"
 
-#: src/Admin/SettingsPage.php:676
+#: src/Admin/SettingsPage.php:691
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "izmiješaj izvore tako da objave istog izvora ne slijede jedna drugu"
 
-#: src/Admin/SettingsPage.php:677
+#: src/Admin/SettingsPage.php:692
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Utječe samo na stranicu objava. Objave iznad ograničenja ostaju objavljene i pojavljuju se na stranicama kategorija, u pretraživanju i arhivama. Aktualne vijesti i objave s više medija nikad se ne broje. 0 znači bez ograničenja; izvor može imati vlastito ograničenje. Ako koristite predmemoriju stranica, očistite je nakon promjene ovih vrijednosti."
 
-#: src/Admin/SettingsPage.php:686
+#: src/Admin/SettingsPage.php:701
 #: src/Display/Sidebar.php:76
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Povezana izvješća"
 
-#: src/Admin/SettingsPage.php:687
+#: src/Admin/SettingsPage.php:702
 msgid "show related reports at the end of each report"
 msgstr "prikaži povezana izvješća na kraju svakog izvješća"
 
-#: src/Admin/SettingsPage.php:688
+#: src/Admin/SettingsPage.php:703
 msgid "Number"
 msgstr "Broj"
 
-#: src/Admin/SettingsPage.php:689
+#: src/Admin/SettingsPage.php:704
 msgid "Look back (days, 0 = all)"
 msgstr "Gledaj unatrag (dana, 0 = sve)"
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:705
 msgid "Minimum points"
 msgstr "Minimalni broj bodova"
 
-#: src/Admin/SettingsPage.php:691
+#: src/Admin/SettingsPage.php:706
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Izračunava se iz ključnih riječi, rubrike, zemlje, fokusne teme i starosti objava, bez poziva umjetnoj inteligenciji. Ispod minimuma ništa se ne prikazuje. Dostupno i kao blok, shortcode [factchecker_related] i widget „Povezana izvješća”."
 
-#: src/Admin/SettingsPage.php:698
+#: src/Admin/SettingsPage.php:713
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "Umjetna inteligencija svaki događaj dodjeljuje jednoj od ovih rubrika i, gdje neka odgovara, podrubrici. „Ostalo” je uvijek uključeno. Povlačenjem redaka mijenjate redoslijed, strelicama od retka činite podrubriku."
 
-#: src/Admin/SettingsPage.php:700
+#: src/Admin/SettingsPage.php:715
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Bez skripte: jedna rubrika po retku, podrubrika kao „Politika > Domaće”."
 
-#: src/Admin/SettingsPage.php:702
+#: src/Admin/SettingsPage.php:717
 msgid "Parent category"
 msgstr "Nadređena kategorija"
 
-#: src/Admin/SettingsPage.php:710
-#: src/Admin/SettingsPage.php:816
+#: src/Admin/SettingsPage.php:725
+#: src/Admin/SettingsPage.php:831
 #: src/Admin/SourcesDrawer.php:157
 msgid "– none –"
 msgstr "– nema –"
 
-#: src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:729
 msgid "All sections are children of this category."
 msgstr "Sve su rubrike potomci ove kategorije."
 
-#: src/Admin/SettingsPage.php:715
+#: src/Admin/SettingsPage.php:730
 msgid "Breaking news category"
 msgstr "Kategorija aktualnih vijesti"
 
-#: src/Admin/SettingsPage.php:723
+#: src/Admin/SettingsPage.php:738
 msgid "– created automatically –"
 msgstr "– izrađuje se automatski –"
 
-#: src/Admin/SettingsPage.php:727
+#: src/Admin/SettingsPage.php:742
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Objave o aktualnim vijestima idu u ovu kategoriju. Trajanje prikaza i ostale postavke aktualnih vijesti nalaze se na kartici Aktualne vijesti."
 
-#: src/Admin/SettingsPage.php:730
+#: src/Admin/SettingsPage.php:745
 msgid "Category levels"
 msgstr "Razine kategorija"
 
-#: src/Admin/SettingsPage.php:732
+#: src/Admin/SettingsPage.php:747
 msgid "Never use as section"
 msgstr "Nikad ne koristi kao rubriku"
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:749
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Jedno ime po retku, „*” zamjenjuje bilo koji završetak. Kategorije feedova, nazivi iz adresa i prijedlozi umjetne inteligencije s tim imenima nikad ne postaju podrubrika."
 
-#: src/Admin/SettingsPage.php:737
+#: src/Admin/SettingsPage.php:752
 msgid "Progress"
 msgstr "Napredak"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:737
+#: src/Admin/SettingsPage.php:752
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "Dodijeljeno %1$d od %2$d objava."
 
-#: src/Admin/SettingsPage.php:757
+#: src/Admin/SettingsPage.php:772
 msgid "Standard section names"
 msgstr "Standardni nazivi rubrika"
 
-#: src/Admin/SettingsPage.php:758
+#: src/Admin/SettingsPage.php:773
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Ovi nazivi znače istu rubriku na svakom jeziku, pa „Sports” i „Sport” nikad ne postanu dvije kategorije. Drugi stupac prikazuje vašu kategoriju za njih. Za spajanje kategorija koje već postoje dvaput upotrijebite „Spoji duplicirane rubrike” u nastavku."
 
-#: src/Admin/SettingsPage.php:759
+#: src/Admin/SettingsPage.php:774
 msgid "Recognised names"
 msgstr "Prepoznati nazivi"
 
-#: src/Admin/SettingsPage.php:759
+#: src/Admin/SettingsPage.php:774
 msgid "Your category"
 msgstr "Vaša kategorija"
 
-#: src/Admin/SettingsPage.php:762
+#: src/Admin/SettingsPage.php:777
 msgid "none yet"
 msgstr "još nema"
 
-#: src/Admin/SettingsPage.php:781
+#: src/Admin/SettingsPage.php:796
 msgid "Groups, rights and default pages"
 msgstr "Grupe, prava i zadane stranice"
 
-#: src/Admin/SettingsPage.php:782
+#: src/Admin/SettingsPage.php:797
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Objavljivanje: uz „ručno odobrenje” nove objave rubrike čekaju kao „Na čekanju”; tko ih objavi postaje njihov autor, a grupe s pravom objave obavijestit će se e-poštom. Aktualne vijesti nikad se ne zadržavaju. Podrubrika slijedi svoju nadređenu rubriku."
 
-#: src/Admin/SettingsPage.php:783
+#: src/Admin/SettingsPage.php:798
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Po rubrici možete ograničiti koje grupe (korisničke uloge) vide njezine događaje, provjeravaju ih i objavljuju njezine objave. Rubrika bez unosa slijedi nadređenu rubriku; bez ijednog unosa događaje vide svi s pristupom dodatku, provjeravaju samo administratori, a objavljivanje slijedi WordPress. Administratori uvijek smiju sve. Promjene popisa rubrika na kartici Rubrike primjenjuju se ovdje nakon spremanja."
 
-#: src/Admin/SettingsPage.php:784
+#: src/Admin/SettingsPage.php:799
 #: src/Admin/StatsPage.php:303
 #: src/Display/EventList.php:366
 #: src/Display/Sidebar.php:411
 msgid "Section"
 msgstr "Rubrika"
 
-#: src/Admin/SettingsPage.php:788
+#: src/Admin/SettingsPage.php:803
 msgid "Default page"
 msgstr "Zadana stranica"
 
-#: src/Admin/SettingsPage.php:804
+#: src/Admin/SettingsPage.php:819
 msgid "– as parent section –"
 msgstr "– kao nadređena rubrika –"
 
-#: src/Admin/SettingsPage.php:805
+#: src/Admin/SettingsPage.php:820
 msgid "automatic"
 msgstr "automatski"
 
-#: src/Admin/SettingsPage.php:806
+#: src/Admin/SettingsPage.php:821
 msgid "manual approval"
 msgstr "ručno odobrenje"
 
-#: src/Admin/SettingsPage.php:833
+#: src/Admin/SettingsPage.php:848
 msgid "Create page with the events of this section"
 msgstr "Izradi stranicu s događajima ove rubrike"
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:852
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Zadana stranica zamjenjuje arhiv kategorije rubrike gdje dodatak vodi na nju."
 
-#: src/Admin/SettingsPage.php:844
+#: src/Admin/SettingsPage.php:859
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Fokusna tema okuplja događaje velike teme (sukoba, izbora) na vlastitoj stranici. Pravila ključnih riječi automatski dodjeljuju nove objave; objava može pripadati nekoliko fokusnih tema. Prikažite je blokom ili shortcodeom [factchecker_focus slug=\"…\"], a aktivne s [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:845
+#: src/Admin/SettingsPage.php:860
 msgid "Manage focus topics"
 msgstr "Upravljaj fokusnim temama"
 
-#: src/Admin/SettingsPage.php:845
+#: src/Admin/SettingsPage.php:860
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Dodijeli postojeće objave prema pravilima (prvo pregled)"
 
-#: src/Admin/SettingsPage.php:851
+#: src/Admin/SettingsPage.php:866
 msgid "Suggestions of the AI"
 msgstr "Prijedlozi umjetne inteligencije"
 
-#: src/Admin/SettingsPage.php:851
+#: src/Admin/SettingsPage.php:866
 msgid "Post"
 msgstr "Objava"
 
-#: src/Admin/SettingsPage.php:851
-#: src/Admin/SettingsPage.php:871
+#: src/Admin/SettingsPage.php:866
+#: src/Admin/SettingsPage.php:886
 #: src/Display/Sidebar.php:414
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
-#: src/Focus/Reassign.php:502
+#: src/Focus/Reassign.php:535
 #: assets/focus-block.js:5
 #: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Fokusna tema"
 
-#: src/Admin/SettingsPage.php:855
+#: src/Admin/SettingsPage.php:870
 msgid "Reject"
 msgstr "Odbij"
 
-#: src/Admin/SettingsPage.php:868
+#: src/Admin/SettingsPage.php:883
 msgid "No focus topics yet."
 msgstr "Još nema fokusnih tema."
 
-#: src/Admin/SettingsPage.php:874
+#: src/Admin/SettingsPage.php:889
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:142
 msgid "closed"
 msgstr "zatvorena"
 
-#: src/Admin/SettingsPage.php:874
+#: src/Admin/SettingsPage.php:889
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:142
 msgid "running"
 msgstr "aktivna"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:886
+#: src/Admin/SettingsPage.php:901
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Slike umjetne inteligencije: spremno, glavni pružatelj %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:902
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Slike umjetne inteligencije: nije moguće. Postavite vezu za slike (fal.ai ili OpenAI Images) s ključem i ograničenjem u odjeljku Veze."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:890
+#: src/Admin/SettingsPage.php:905
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Zadnja pogreška (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:892
+#: src/Admin/SettingsPage.php:907
 msgid "Featured image"
 msgstr "Istaknuta slika"
 
-#: src/Admin/SettingsPage.php:892
+#: src/Admin/SettingsPage.php:907
 msgid "Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
 msgstr "Slike iz izvora prikazuju se uz naznaku autora; autorska prava ostaju vlasniku, po potrebi ih isključite za pojedini izvor. Slike umjetne inteligencije zahtijevaju vezu za slike s ključem i ograničenjem, u alternativnom tekstu i opisu označene su kao generirane umjetnom inteligencijom i nikad ne prikazuju stvarne osobe ni događaje. Istaknuta slika koju ste sami postavili nikad se ne zamjenjuje."
 
-#: src/Admin/SettingsPage.php:896
+#. translators: %s: connection name
+#: src/Admin/SettingsPage.php:910
+#, php-format
+msgid "Wikimedia Commons: ready (%s)."
+msgstr "Wikimedia Commons: spremno (%s)."
+
+#. translators: %s: connection name
+#: src/Admin/SettingsPage.php:911
+msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
+msgstr "Wikimedia Commons: nije postavljeno. Dodajte vezu „Pretraživanje slika“ pod vezama."
+
+#: src/Admin/SettingsPage.php:912
+msgid "Free images from Wikimedia Commons"
+msgstr "Slobodne slike s Wikimedia Commonsa"
+
+#: src/Admin/SettingsPage.php:913
+msgid "Contact address"
+msgstr "Kontaktna adresa"
+
+#: src/Admin/SettingsPage.php:919
 msgid "Default featured image"
 msgstr "Zadana istaknuta slika"
 
-#: src/Admin/SettingsPage.php:897
+#: src/Admin/SettingsPage.php:920
 msgid "Choose image"
 msgstr "Odaberi sliku"
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:922
 msgid "Built-in default image"
 msgstr "Ugrađena zadana slika"
 
-#: src/Admin/SettingsPage.php:905
+#: src/Admin/SettingsPage.php:928
 msgid "None"
 msgstr "Nema"
 
-#: src/Admin/SettingsPage.php:906
+#: src/Admin/SettingsPage.php:929
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Neutralne slike koje dolaze s dodatkom: bez fotografija, teksta i osoba. Koriste se kada gore nije odabrana zadana slika."
 
-#: src/Admin/SettingsPage.php:915
+#: src/Admin/SettingsPage.php:938
 msgid "Rules for all sources"
 msgstr "Pravila za sve izvore"
 
-#: src/Admin/SettingsPage.php:921
+#: src/Admin/SettingsPage.php:944
 msgid "External services (optional)"
 msgstr "Vanjske usluge (neobavezno)"
 
-#: src/Admin/SettingsPage.php:923
+#: src/Admin/SettingsPage.php:946
 msgid "Enter - to remove a saved key."
 msgstr "Unesite - za uklanjanje spremljenog ključa."
 
-#: src/Admin/SettingsPage.php:934
+#: src/Admin/SettingsPage.php:957
 msgid "Newest report at most this many minutes old"
 msgstr "Najnovije izvješće staro najviše toliko minuta"
 
-#: src/Admin/SettingsPage.php:935
+#: src/Admin/SettingsPage.php:958
 msgid "Second source within this many minutes"
 msgstr "Drugi izvor unutar toliko minuta"
 
-#: src/Admin/SettingsPage.php:936
+#: src/Admin/SettingsPage.php:959
 msgid "Event began at most this many hours ago"
 msgstr "Događaj je počeo prije najviše toliko sati"
 
-#: src/Admin/SettingsPage.php:937
+#: src/Admin/SettingsPage.php:960
 msgid "Show as breaking news for this many hours"
 msgstr "Prikazuj kao aktualnu vijest toliko sati"
 
-#: src/Admin/SettingsPage.php:938
+#: src/Admin/SettingsPage.php:961
 msgid "At least this many outlets (except when marked)"
 msgstr "Najmanje toliko medijskih kuća (osim kad je označeno)"
 
-#: src/Admin/SettingsPage.php:939
+#: src/Admin/SettingsPage.php:962
 msgid "At most this many breaking news per day"
 msgstr "Najviše toliko aktualnih vijesti dnevno"
 
-#: src/Admin/SettingsPage.php:940
+#: src/Admin/SettingsPage.php:963
 msgid "At least this many minutes apart"
 msgstr "Najmanje toliko minuta razmaka"
 
-#: src/Admin/SettingsPage.php:969
+#: src/Admin/SettingsPage.php:992
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Aktualna vijest objavljuje se odmah kao objava s napomenom „Provjera u tijeku”, u kategoriji „Aktualne vijesti” i u traci. Njezina provjera umjetnom inteligencijom ide prva. Oznaka završava nakon postavljenog broja sati, objava ostaje. Računaju se samo događaji koji su nedavno počeli. Aktualne feedove označite na izvoru."
 
-#: src/Admin/SettingsPage.php:971
+#: src/Admin/SettingsPage.php:994
 msgid "Detection"
 msgstr "Prepoznavanje"
 
-#: src/Admin/SettingsPage.php:974
+#: src/Admin/SettingsPage.php:997
 msgid "Region"
 msgstr "Regija"
 
-#: src/Admin/SettingsPage.php:976
+#: src/Admin/SettingsPage.php:999
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Mjesta, zemlje i institucije vaše regije, jedno po retku; završna * zamjenjuje bilo koji završetak. Hitni događaji tamo (oluje, nestanci struje, velike izvanredne situacije …) postaju aktualne vijesti već od minimalnog broja medijskih kuća. Prazno isključuje pravilo."
 
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/SettingsPage.php:1000
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
-#: src/Admin/SettingsPage.php:978
+#: src/Admin/SettingsPage.php:1001
 msgid "show as a scrolling line below the header of every page"
 msgstr "prikaži kao pokretnu traku ispod zaglavlja svake stranice"
 
-#: src/Admin/SettingsPage.php:979
+#: src/Admin/SettingsPage.php:1002
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Inače bilo gdje blokom „Aktualne vijesti” ili shortcodeom [factchecker_breaking]; dodajte style=\"ticker\" za prikaz pokretne trake tamo."
 
-#: src/Admin/SettingsPage.php:1004
+#: src/Admin/SettingsPage.php:1027
 msgid "Search settings"
 msgstr "Pretraži postavke"
 
-#: src/Admin/SettingsPage.php:1004
+#: src/Admin/SettingsPage.php:1027
 msgid "Search settings …"
 msgstr "Pretraži postavke …"
 
@@ -3143,7 +3183,7 @@ msgstr "Otvori Veze"
 
 #: src/AI/Anthropic.php:42
 #: src/AI/OpenAI.php:34
-#: src/AI/OpenHands.php:68
+#: src/AI/OpenHands.php:74
 #: src/Fetch/Drivers/Tavily.php:58
 #: src/Fetch/Drivers/Yep.php:56
 #: src/Publish/Image/Fal.php:69
@@ -3344,7 +3384,7 @@ msgid "Allowed but not offered by the server: %s"
 msgstr "Dopušteno, ali poslužitelj ne nudi: %s"
 
 #: src/AI/Http.php:98
-#: src/AI/OpenHands.php:532
+#: src/AI/OpenHands.php:610
 msgid "The answer contains no valid JSON."
 msgstr "Odgovor ne sadrži valjan JSON."
 
@@ -3353,7 +3393,7 @@ msgid "Ollama (local)"
 msgstr "Ollama (lokalno)"
 
 #: src/AI/Ollama.php:36
-#: src/AI/OpenHands.php:67
+#: src/AI/OpenHands.php:73
 msgid "Server URL"
 msgstr "URL poslužitelja"
 
@@ -3487,147 +3527,147 @@ msgstr "Poslužitelj je dostupan, ali ne nudi model %s."
 msgid "Connected, %d models available."
 msgstr "Povezano, dostupno modela: %d."
 
-#: src/AI/OpenHands.php:69
+#: src/AI/OpenHands.php:75
 msgid "Model as provider/model (empty = account default)"
 msgstr "Model kao pružatelj/model (prazno = zadano za račun)"
 
-#: src/AI/OpenHands.php:71
+#: src/AI/OpenHands.php:77
 msgid "Tools: let the agent use the connectors set up in OpenHands (applies to the next \"Initialize\")"
 msgstr "Alati: neka agent koristi konektore postavljene u OpenHandsu (vrijedi od sljedeće „Inicijalizacije”)"
 
-#: src/AI/OpenHands.php:75
+#: src/AI/OpenHands.php:81
 msgid "Off (no tools)"
 msgstr "Isključeno (bez alata)"
 
-#: src/AI/OpenHands.php:76
+#: src/AI/OpenHands.php:82
 msgid "On"
 msgstr "Uključeno"
 
-#: src/AI/OpenHands.php:80
+#: src/AI/OpenHands.php:86
 msgid "Waiting time for the start of sandbox and anchor conversation"
 msgstr "Vrijeme čekanja do pokretanja sandboxa i sidrnog razgovora"
 
-#: src/AI/OpenHands.php:84
+#: src/AI/OpenHands.php:90
 msgid "2 minutes"
 msgstr "2 minute"
 
-#: src/AI/OpenHands.php:85
+#: src/AI/OpenHands.php:91
 msgid "3 minutes (default)"
 msgstr "3 minute (zadano)"
 
-#: src/AI/OpenHands.php:86
-#: src/AI/OpenHands.php:95
+#: src/AI/OpenHands.php:92
+#: src/AI/OpenHands.php:101
 msgid "5 minutes"
 msgstr "5 minuta"
 
-#: src/AI/OpenHands.php:87
+#: src/AI/OpenHands.php:93
 msgid "10 minutes"
 msgstr "10 minuta"
 
-#: src/AI/OpenHands.php:91
+#: src/AI/OpenHands.php:97
 msgid "Waiting time for an answer without any sign of life in the event log (it restarts with every new event)"
 msgstr "Vrijeme čekanja na odgovor bez ikakvog znaka života u zapisniku događaja (počinje ispočetka sa svakim novim događajem)"
 
-#: src/AI/OpenHands.php:96
+#: src/AI/OpenHands.php:102
 msgid "10 minutes (default)"
 msgstr "10 minuta (zadano)"
 
-#: src/AI/OpenHands.php:97
+#: src/AI/OpenHands.php:103
 msgid "15 minutes"
 msgstr "15 minuta"
 
-#: src/AI/OpenHands.php:98
+#: src/AI/OpenHands.php:104
 msgid "30 minutes"
 msgstr "30 minuta"
 
-#: src/AI/OpenHands.php:112
+#: src/AI/OpenHands.php:118
 msgid "or your own server"
 msgstr "ili vlastiti poslužitelj"
 
-#: src/AI/OpenHands.php:113
+#: src/AI/OpenHands.php:119
 msgid "Checks and grouping decisions by an agent in a sandbox conversation."
 msgstr "Provjere i odluke o grupiranju agenta u razgovoru u sandboxu."
 
-#: src/AI/OpenHands.php:114
+#: src/AI/OpenHands.php:120
 msgid "Titles and texts of the reports of an event, sent to a sandbox conversation in your account."
 msgstr "Naslovi i tekstovi izvješća jednog događaja, poslani u razgovor u sandboxu na vašem računu."
 
-#: src/AI/OpenHands.php:133
+#: src/AI/OpenHands.php:139
 msgid "Key valid. Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Ključ vrijedi. Nedostaju sandbox i sidrni razgovor: kliknite „Inicijaliziraj”."
 
-#: src/AI/OpenHands.php:137
+#: src/AI/OpenHands.php:143
 msgid "The anchor conversation no longer exists. Please initialize again."
 msgstr "Sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
 
-#: src/AI/OpenHands.php:243
+#: src/AI/OpenHands.php:249
 msgid "OpenHands: the sandbox was created without an ID."
 msgstr "OpenHands: sandbox je izrađen bez ID-a."
 
 #. translators: %s: error detail
-#: src/AI/OpenHands.php:296
+#: src/AI/OpenHands.php:302
 #, php-format
 msgid "OpenHands: start failed. %s"
 msgstr "OpenHands: pokretanje nije uspjelo. %s"
 
-#: src/AI/OpenHands.php:299
+#: src/AI/OpenHands.php:305
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: sidrni razgovor se ne pokreće."
 
-#: src/AI/OpenHands.php:340
+#: src/AI/OpenHands.php:346
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands još nije inicijaliziran (nedostaju sandbox i sidrni razgovor)."
 
-#: src/AI/OpenHands.php:347
+#: src/AI/OpenHands.php:353
 msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
 msgstr "OpenHands: sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:355
+#: src/AI/OpenHands.php:361
 #, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr "OpenHands: sandbox je u stanju %s. Molimo ponovno inicijalizirajte."
 
-#: src/AI/OpenHands.php:363
+#: src/AI/OpenHands.php:369
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: sandbox ne postaje spreman."
 
-#: src/AI/OpenHands.php:458
+#: src/AI/OpenHands.php:536
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr "OpenHands: sidrni razgovor je nestao. Molimo ponovno inicijalizirajte."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:462
+#: src/AI/OpenHands.php:540
 #, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr "OpenHands: slanje nije uspjelo (HTTP %d)."
 
 #. translators: %s: time of day
-#: src/AI/OpenHands.php:490
+#: src/AI/OpenHands.php:568
 #, php-format
 msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
 msgstr "OpenHands: odgovor na raniji zadatak još čeka (od %s). U međuvremenu se drugi zadatak ne šalje."
 
-#: src/AI/OpenHands.php:593
+#: src/AI/OpenHands.php:671
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr "OpenHands: pokretanje je završilo pogreškom (ConversationErrorEvent)."
 
 #. translators: %d: minutes
-#: src/AI/OpenHands.php:607
+#: src/AI/OpenHands.php:685
 #, php-format
 msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
 msgstr "OpenHands: nema odgovora ni znaka života već %d min. Zadatak ostaje otvoren; kasnije pokretanje preuzet će zakašnjeli odgovor."
 
-#: src/AI/OpenHands.php:863
+#: src/AI/OpenHands.php:941
 msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
 msgstr "Ključ vrijedi. Sandbox i sidrni razgovor još nedostaju: kliknite „Inicijaliziraj”."
 
-#: src/AI/OpenHands.php:867
+#: src/AI/OpenHands.php:945
 msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
 msgstr "Ključ vrijedi, ali sidrni razgovor više ne postoji. Molimo ponovno inicijalizirajte."
 
 #. translators: 1: sandbox state, 2: seconds until the answer
-#: src/AI/OpenHands.php:881
+#: src/AI/OpenHands.php:959
 #, php-format
 msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
 msgstr "Ključ vrijedi, sidrni razgovor postoji, sandbox %1$s, testni zadatak odgovoren nakon %2$d s."
@@ -3642,21 +3682,31 @@ msgstr "Alati su isključeni ili nepotpuni: potrebni su https adresa, token, dop
 msgid "Today: %1$d of %2$d checks with tools, %3$s of %4$s (approximate, converted from US dollars)."
 msgstr "Danas: %1$d od %2$d provjera s alatima, %3$s od %4$s (približno, preračunato iz američkih dolara)."
 
+#: src/AI/Warmup.php:102
 msgid "Sandbox and anchor conversation are running."
 msgstr "Sandbox i sidrišni razgovor rade."
 
+#: src/AI/Warmup.php:104
 msgid "Sandbox and anchor conversation were sleeping and are being woken in the background."
 msgstr "Sandbox i sidrišni razgovor spavali su i bude se u pozadini."
 
+#. translators: %s: sandbox state
+#: src/AI/Warmup.php:107
+#, php-format
 msgid "Sandbox is starting (state %s)."
 msgstr "Sandbox se pokreće (stanje %s)."
 
+#: src/AI/Warmup.php:107
 msgid "Sandbox is starting."
 msgstr "Sandbox se pokreće."
 
+#: src/AI/Warmup.php:110
 msgid "No API key entered for OpenHands."
 msgstr "Za OpenHands nije unesen API ključ."
 
+#. translators: %s: sandbox state
+#: src/AI/Warmup.php:117
+#, php-format
 msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Sandbox je u stanju %s: kliknite „Ponovno inicijaliziraj”."
 
@@ -4400,14 +4450,14 @@ msgid "Image (address)"
 msgstr "Slika (adresa)"
 
 #: src/Focus/Focus.php:106
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:509
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:542
 msgid "From"
 msgstr "Od"
 
 #: src/Focus/Focus.php:107
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:510
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:543
 msgid "To"
 msgstr "Do"
 
@@ -4486,79 +4536,79 @@ msgstr "Razdoblje"
 msgid "Open the focus topic page"
 msgstr "Otvori stranicu fokusne teme"
 
-#: src/Focus/Reassign.php:377
+#: src/Focus/Reassign.php:384
 msgid "The focus topic no longer exists."
 msgstr "Fokusna tema više ne postoji."
 
-#: src/Focus/Reassign.php:498
+#: src/Focus/Reassign.php:531
 msgid "Check existing posts with AI"
 msgstr "Provjeri postojeće objave umjetnom inteligencijom"
 
-#: src/Focus/Reassign.php:499
+#: src/Focus/Reassign.php:532
 msgid "Asks the AI for each existing post of the period whether it belongs to the focus topic. This costs money, so it only runs after you confirm the preview. Hits wait for your confirmation under \"Suggestions of the AI\" (or are assigned at once if the focus topic is set to assign automatically). Nothing is removed. Posts already assigned, queued, rejected or checked are skipped."
 msgstr "Pita umjetnu inteligenciju za svaku postojeću objavu iz razdoblja pripada li fokusnoj temi. To košta, pa se pokreće tek nakon što potvrdite pregled. Pogoci čekaju vašu potvrdu u „Prijedlozima umjetne inteligencije” (ili se odmah dodjeljuju ako je fokusna tema postavljena na automatsko dodjeljivanje). Ništa se ne uklanja. Objave koje su već dodijeljene, u redu čekanja, odbijene ili provjerene preskaču se."
 
-#: src/Focus/Reassign.php:502
-#: src/Focus/Reassign.php:511
+#: src/Focus/Reassign.php:535
+#: src/Focus/Reassign.php:544
 msgid "Upper limit"
 msgstr "Gornja granica"
 
-#: src/Focus/Reassign.php:512
+#: src/Focus/Reassign.php:545
 msgid "Check existing posts with AI (preview)"
 msgstr "Provjeri postojeće objave umjetnom inteligencijom (pregled)"
 
-#: src/Focus/Reassign.php:526
+#: src/Focus/Reassign.php:560
 msgid "running in the background"
 msgstr "radi u pozadini"
 
-#: src/Focus/Reassign.php:527
+#: src/Focus/Reassign.php:561
 msgid "paused"
 msgstr "pauzirano"
 
-#: src/Focus/Reassign.php:528
+#: src/Focus/Reassign.php:562
 msgid "cancelled"
 msgstr "otkazano"
 
-#: src/Focus/Reassign.php:529
+#: src/Focus/Reassign.php:563
 msgid "finished"
 msgstr "završeno"
 
 #. translators: 1: focus topic slug, 2: status, 3: posts checked, 4: all posts, 5: hits
-#: src/Focus/Reassign.php:533
+#: src/Focus/Reassign.php:567
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s: %2$s. Provjereno %3$d od %4$d objava, pogodaka: %5$d."
 
-#: src/Focus/Reassign.php:543
+#: src/Focus/Reassign.php:577
 msgid "Resume"
 msgstr "Nastavi"
 
-#: src/Focus/Reassign.php:546
+#: src/Focus/Reassign.php:580
 msgid "Dismiss"
 msgstr "Odbaci"
 
-#: src/Focus/Reassign.php:561
+#: src/Focus/Reassign.php:595
 msgid "Nothing to check: no post of the period is left that was not assigned, queued, rejected or checked."
 msgstr "Nema se što provjeriti: u razdoblju nije ostala nijedna objava koja nije dodijeljena, u redu čekanja, odbijena ili provjerena."
 
 #. translators: %s: USD
-#: src/Focus/Reassign.php:565
+#: src/Focus/Reassign.php:599
 #: src/Publish/ImageRepair.php:417
 #, php-format
 msgid "about %s USD"
 msgstr "oko %s USD"
 
-#: src/Focus/Reassign.php:566
+#: src/Focus/Reassign.php:600
 msgid "price of the model unknown"
 msgstr "cijena modela nepoznata"
 
 #. translators: 1: focus topic slug, 2: posts to check, 3: all candidates, 4: input tokens, 5: output tokens, 6: cost, 7: model
-#: src/Focus/Reassign.php:568
+#: src/Focus/Reassign.php:602
 #, php-format
 msgid "Preview for %1$s: %2$d of %3$d candidate posts would be checked (about %4$d input and %5$d output tokens, %6$s, model %7$s)."
 msgstr "Pregled za %1$s: provjerilo bi se %2$d od %3$d kandidatskih objava (oko %4$d ulaznih i %5$d izlaznih tokena, %6$s, model %7$s)."
 
-#: src/Focus/Reassign.php:572
+#: src/Focus/Reassign.php:606
 msgid "Start the check"
 msgstr "Pokreni provjeru"
 
@@ -5181,7 +5231,7 @@ msgid "source image"
 msgstr "slika izvora"
 
 #: src/Publish/ImageRepair.php:161
-#: src/Publish/Images.php:250
+#: src/Publish/Images.php:252
 msgid "AI image"
 msgstr "AI slika"
 
@@ -5232,67 +5282,89 @@ msgstr "Nijedna veza za slike sada ne može raditi (ključ, granica ili dnevna g
 msgid "The first %d posts are listed."
 msgstr "Navedeno je prvih %d objava."
 
-#: src/Publish/Images.php:49
+#: src/Publish/Images.php:50
 msgid "AI image first, otherwise the image of a source"
 msgstr "prvo slika umjetne inteligencije, inače slika izvora"
 
-#: src/Publish/Images.php:50
+#: src/Publish/Images.php:51
 msgid "image of a source, otherwise an AI image"
 msgstr "slika izvora, inače slika umjetne inteligencije"
 
-#: src/Publish/Images.php:51
+#: src/Publish/Images.php:52
 msgid "image of a source only"
 msgstr "samo slika izvora"
 
-#: src/Publish/Images.php:52
+#: src/Publish/Images.php:53
 msgid "no featured images"
 msgstr "bez istaknutih slika"
 
-#: src/Publish/Images.php:63
+#: src/Publish/Images.php:64
 msgid "Light mosaic"
 msgstr "Svijetli mozaik"
 
-#: src/Publish/Images.php:64
+#: src/Publish/Images.php:65
 msgid "Network (dark)"
 msgstr "Mreža (tamna)"
 
-#: src/Publish/Images.php:65
+#: src/Publish/Images.php:66
 msgid "Convergence (dark)"
 msgstr "Konvergencija (tamna)"
 
-#: src/Publish/Images.php:118
+#: src/Publish/Images.php:119
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: zadana slika"
 
-#: src/Publish/Images.php:121
+#: src/Publish/Images.php:122
 msgid "Neutral decorative image"
 msgstr "Neutralna ukrasna slika"
 
-#: src/Publish/Images.php:222
+#: src/Publish/Images.php:224
 msgid "AI-generated image:"
 msgstr "Slika generirana umjetnom inteligencijom:"
 
-#: src/Publish/Images.php:233
+#: src/Publish/Images.php:235
 msgid "AI-generated image, not a real photo."
 msgstr "Slika generirana umjetnom inteligencijom, nije prava fotografija."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:237
+#: src/Publish/Images.php:239
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Slika: %s (slika izvora, autorska prava kod vlasnika)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:254
+#: src/Publish/Images.php:256
 #, php-format
 msgid "Image: %s"
 msgstr "Slika: %s"
 
-#: src/Publish/Images.php:504
+#. translators: 1: author, 2: licence
+#: src/Publish/Images.php:269
+#, php-format
+msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
+msgstr "Ilustracija. Foto: %1$s, %2$s, putem Wikimedia Commonsa"
+
+#. translators: %s: author
+#: src/Publish/Images.php:279
+#, php-format
+msgid "Symbolbild: %s"
+msgstr "Ilustracija: %s"
+
+#: src/Publish/Images.php:293
+msgid "Wikimedia Commons"
+msgstr "Wikimedia Commons"
+
+#. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
+#: src/Publish/Images.php:295
+#, php-format
+msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
+msgstr "Ilustracija. Foto: %1$s, %2$s, putem %3$s"
+
+#: src/Publish/Images.php:593
 msgid "The AI mark could not be added to the image."
 msgstr "Oznaka umjetne inteligencije nije se mogla dodati slici."
 
-#: src/Publish/Images.php:514
+#: src/Publish/Images.php:603
 msgid "The image service returned no usable image."
 msgstr "Usluga za slike nije vratila upotrebljivu sliku."
 
