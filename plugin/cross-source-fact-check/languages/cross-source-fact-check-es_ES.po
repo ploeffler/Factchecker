@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Spanish (Spain) (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T18:10:08+00:00\n"
+"PO-Revision-Date: 2026-12-21T20:37:44+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -36,7 +36,7 @@ msgstr "ploeffler"
 
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
-#: src/Admin/EventsPage.php:294
+#: src/Admin/EventsPage.php:295
 #: src/Admin/StatsPage.php:277
 #: src/Admin/StatsPage.php:281
 #: src/Admin/StatsPage.php:303
@@ -1160,45 +1160,45 @@ msgid "Change in Settings, Grouping & check"
 msgstr "Cambio en Ajustes, Agrupación y comprobación"
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:300
+#: src/Admin/EventsPage.php:301
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr "Última obtención %1$s: %2$d fuentes, %3$d noticias nuevas, %4$d textos de artículos cargados."
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:311
+#: src/Admin/EventsPage.php:312
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr "Agrupación: %1$d noticias en %2$d eventos, %3$d casos dudosos decididos por la IA."
 
-#: src/Admin/EventsPage.php:317
+#: src/Admin/EventsPage.php:318
 msgid "AI not reachable, only the rules applied:"
 msgstr "IA no accesible; solo se aplicaron las reglas:"
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:325
+#: src/Admin/EventsPage.php:326
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Verificación: %1$d eventos verificados, %2$d retenidos."
 
-#: src/Admin/EventsPage.php:333
+#: src/Admin/EventsPage.php:334
 msgid "AI error:"
 msgstr "Error de la IA:"
 
-#: src/Admin/EventsPage.php:346
+#: src/Admin/EventsPage.php:347
 msgid "Fetch now (runs in the background)"
 msgstr "Obtener ahora (se ejecuta en segundo plano)"
 
-#: src/Admin/EventsPage.php:350
+#: src/Admin/EventsPage.php:351
 msgid "No events yet. Add sources or import an OPML list."
 msgstr "Aún no hay eventos. Añada fuentes o importe una lista OPML."
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Event"
 msgstr "Evento"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:46
@@ -1207,33 +1207,33 @@ msgstr "Evento"
 msgid "Rating"
 msgstr "Valoración"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Outlets"
 msgstr "Medios"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Reports"
 msgstr "Noticias"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Admin/StatsPage.php:185
 msgid "First"
 msgstr "Primera"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Last"
 msgstr "Última"
 
-#: src/Admin/EventsPage.php:360
+#: src/Admin/EventsPage.php:361
 msgid "(headline is being translated)"
 msgstr "(el titular se está traduciendo)"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check again"
 msgstr "Verificar de nuevo"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check now"
 msgstr "Verificar ahora"
 
@@ -4034,6 +4034,12 @@ msgstr "El permiso cambió después del último «Initialize». El agente solo l
 #, php-format
 msgid "Take over \"%s\" as a connector (no token)"
 msgstr "Importar «%s» como conector (sin token)"
+
+#. translators: %s: official source or list of sources
+#: src/Display/Confirmations.php:87
+#, php-format
+msgid "Official confirmation by %s"
+msgstr "Confirmación oficial por %s"
 
 #: src/Display/EventList.php:299
 msgid "No checked events match."

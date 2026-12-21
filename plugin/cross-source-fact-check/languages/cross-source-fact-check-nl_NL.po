@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Dutch (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T18:10:09+00:00\n"
+"PO-Revision-Date: 2026-12-21T20:37:44+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -36,7 +36,7 @@ msgstr "ploeffler"
 
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
-#: src/Admin/EventsPage.php:294
+#: src/Admin/EventsPage.php:295
 #: src/Admin/StatsPage.php:277
 #: src/Admin/StatsPage.php:281
 #: src/Admin/StatsPage.php:303
@@ -1160,45 +1160,45 @@ msgid "Change in Settings, Grouping & check"
 msgstr "Wijziging in Instellingen, Groeperen & controle"
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:300
+#: src/Admin/EventsPage.php:301
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr "Laatste ophaalactie %1$s: %2$d bronnen, %3$d nieuwe berichten, %4$d artikelteksten geladen."
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:311
+#: src/Admin/EventsPage.php:312
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr "Groepering: %1$d berichten in %2$d gebeurtenissen, %3$d grensgevallen door de AI beslist."
 
-#: src/Admin/EventsPage.php:317
+#: src/Admin/EventsPage.php:318
 msgid "AI not reachable, only the rules applied:"
 msgstr "AI niet bereikbaar, alleen de regels zijn toegepast:"
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:325
+#: src/Admin/EventsPage.php:326
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Controle: %1$d gebeurtenissen gecontroleerd, %2$d vastgehouden."
 
-#: src/Admin/EventsPage.php:333
+#: src/Admin/EventsPage.php:334
 msgid "AI error:"
 msgstr "AI-fout:"
 
-#: src/Admin/EventsPage.php:346
+#: src/Admin/EventsPage.php:347
 msgid "Fetch now (runs in the background)"
 msgstr "Nu ophalen (draait op de achtergrond)"
 
-#: src/Admin/EventsPage.php:350
+#: src/Admin/EventsPage.php:351
 msgid "No events yet. Add sources or import an OPML list."
 msgstr "Nog geen gebeurtenissen. Voeg bronnen toe of importeer een OPML-lijst."
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Event"
 msgstr "Gebeurtenis"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:46
@@ -1207,33 +1207,33 @@ msgstr "Gebeurtenis"
 msgid "Rating"
 msgstr "Beoordeling"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Outlets"
 msgstr "Media"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Reports"
 msgstr "Berichten"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Admin/StatsPage.php:185
 msgid "First"
 msgstr "Eerste"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Last"
 msgstr "Laatste"
 
-#: src/Admin/EventsPage.php:360
+#: src/Admin/EventsPage.php:361
 msgid "(headline is being translated)"
 msgstr "(kop wordt vertaald)"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check again"
 msgstr "Opnieuw controleren"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check now"
 msgstr "Nu controleren"
 
@@ -4034,6 +4034,12 @@ msgstr "De toestemming is gewijzigd na de laatste „Initialize”. De agent hoo
 #, php-format
 msgid "Take over \"%s\" as a connector (no token)"
 msgstr "„%s” overnemen als connector (zonder token)"
+
+#. translators: %s: official source or list of sources
+#: src/Display/Confirmations.php:87
+#, php-format
+msgid "Official confirmation by %s"
+msgstr "Officiële bevestiging door %s"
 
 #: src/Display/EventList.php:299
 msgid "No checked events match."

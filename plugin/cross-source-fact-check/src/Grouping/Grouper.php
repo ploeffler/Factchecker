@@ -75,11 +75,14 @@ final class Grouper {
 		}
 		Store::refresh_event_stats( $touched );
 		Store::delete_empty_events();
+		// Alerts never form events of their own; they only confirm an existing event.
+		$alerts  = AlertAssign::run( $now, $window );
 		$summary = array(
 			'at'       => $now,
 			'articles' => count( $articles ),
 			'events'   => $events,
 			'judged'   => count( $judged['decisions'] ),
+			'alerts'   => $alerts['assigned'],
 			'error'    => $judged['error'],
 		);
 		update_option( 'factchecker_last_group_summary', $summary, false );

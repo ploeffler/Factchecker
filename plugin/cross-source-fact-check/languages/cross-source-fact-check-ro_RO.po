@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Romanian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T18:10:08+00:00\n"
+"PO-Revision-Date: 2026-12-21T20:37:44+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -36,7 +36,7 @@ msgstr "ploeffler"
 
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
-#: src/Admin/EventsPage.php:294
+#: src/Admin/EventsPage.php:295
 #: src/Admin/StatsPage.php:277
 #: src/Admin/StatsPage.php:281
 #: src/Admin/StatsPage.php:303
@@ -1163,45 +1163,45 @@ msgid "Change in Settings, Grouping & check"
 msgstr "Modificare în Setări, Grupare și verificare"
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:300
+#: src/Admin/EventsPage.php:301
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr "Ultima preluare %1$s: %2$d surse, %3$d relatări noi, %4$d texte de articole încărcate."
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:311
+#: src/Admin/EventsPage.php:312
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr "Grupare: %1$d relatări în %2$d evenimente, %3$d cazuri-limită decise de AI."
 
-#: src/Admin/EventsPage.php:317
+#: src/Admin/EventsPage.php:318
 msgid "AI not reachable, only the rules applied:"
 msgstr "AI-ul nu poate fi contactat, s-au aplicat doar regulile:"
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:325
+#: src/Admin/EventsPage.php:326
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Verificare: %1$d evenimente verificate, %2$d reținute."
 
-#: src/Admin/EventsPage.php:333
+#: src/Admin/EventsPage.php:334
 msgid "AI error:"
 msgstr "Eroare AI:"
 
-#: src/Admin/EventsPage.php:346
+#: src/Admin/EventsPage.php:347
 msgid "Fetch now (runs in the background)"
 msgstr "Preia acum (rulează în fundal)"
 
-#: src/Admin/EventsPage.php:350
+#: src/Admin/EventsPage.php:351
 msgid "No events yet. Add sources or import an OPML list."
 msgstr "Încă nu există evenimente. Adăugați surse sau importați o listă OPML."
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Event"
 msgstr "Eveniment"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:46
@@ -1210,33 +1210,33 @@ msgstr "Eveniment"
 msgid "Rating"
 msgstr "Evaluare"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Outlets"
 msgstr "Publicații"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Reports"
 msgstr "Relatări"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Admin/StatsPage.php:185
 msgid "First"
 msgstr "Prima"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Last"
 msgstr "Ultima"
 
-#: src/Admin/EventsPage.php:360
+#: src/Admin/EventsPage.php:361
 msgid "(headline is being translated)"
 msgstr "(titlul se traduce)"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check again"
 msgstr "Verifică din nou"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check now"
 msgstr "Verifică acum"
 
@@ -4043,6 +4043,12 @@ msgstr "Permisiunea s-a schimbat după ultima „Inițializare”. Agentul o afl
 #, php-format
 msgid "Take over \"%s\" as a connector (no token)"
 msgstr "Preia „%s” ca conector (fără token)"
+
+#. translators: %s: official source or list of sources
+#: src/Display/Confirmations.php:87
+#, php-format
+msgid "Official confirmation by %s"
+msgstr "Confirmare oficială de la %s"
 
 #: src/Display/EventList.php:299
 msgid "No checked events match."

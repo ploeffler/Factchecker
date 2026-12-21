@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Croatian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T18:10:08+00:00\n"
+"PO-Revision-Date: 2026-12-21T20:37:44+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -36,7 +36,7 @@ msgstr "ploeffler"
 
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
-#: src/Admin/EventsPage.php:294
+#: src/Admin/EventsPage.php:295
 #: src/Admin/StatsPage.php:277
 #: src/Admin/StatsPage.php:281
 #: src/Admin/StatsPage.php:303
@@ -1163,45 +1163,45 @@ msgid "Change in Settings, Grouping & check"
 msgstr "Promjena u Postavkama, Grupiranju i provjeri"
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:300
+#: src/Admin/EventsPage.php:301
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr "Zadnje dohvaćanje %1$s: %2$d izvora, %3$d novih izvješća, %4$d učitanih tekstova članaka."
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:311
+#: src/Admin/EventsPage.php:312
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr "Grupiranje: %1$d izvješća u %2$d događaja, %3$d graničnih slučajeva odlučila je umjetna inteligencija."
 
-#: src/Admin/EventsPage.php:317
+#: src/Admin/EventsPage.php:318
 msgid "AI not reachable, only the rules applied:"
 msgstr "Umjetna inteligencija nije dostupna, primijenjena su samo pravila:"
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:325
+#: src/Admin/EventsPage.php:326
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Provjera: provjereno %1$d događaja, zadržano %2$d."
 
-#: src/Admin/EventsPage.php:333
+#: src/Admin/EventsPage.php:334
 msgid "AI error:"
 msgstr "Pogreška umjetne inteligencije:"
 
-#: src/Admin/EventsPage.php:346
+#: src/Admin/EventsPage.php:347
 msgid "Fetch now (runs in the background)"
 msgstr "Dohvati sada (radi u pozadini)"
 
-#: src/Admin/EventsPage.php:350
+#: src/Admin/EventsPage.php:351
 msgid "No events yet. Add sources or import an OPML list."
 msgstr "Još nema događaja. Dodajte izvore ili uvezite OPML popis."
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Event"
 msgstr "Događaj"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:46
@@ -1210,33 +1210,33 @@ msgstr "Događaj"
 msgid "Rating"
 msgstr "Ocjena"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Display/EventList.php:307
 msgid "Outlets"
 msgstr "Medijske kuće"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Reports"
 msgstr "Izvješća"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 #: src/Admin/StatsPage.php:185
 msgid "First"
 msgstr "Prvo"
 
-#: src/Admin/EventsPage.php:353
+#: src/Admin/EventsPage.php:354
 msgid "Last"
 msgstr "Zadnje"
 
-#: src/Admin/EventsPage.php:360
+#: src/Admin/EventsPage.php:361
 msgid "(headline is being translated)"
 msgstr "(naslov se prevodi)"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check again"
 msgstr "Provjeri ponovno"
 
-#: src/Admin/EventsPage.php:376
+#: src/Admin/EventsPage.php:378
 msgid "Check now"
 msgstr "Provjeri sada"
 
@@ -4043,6 +4043,12 @@ msgstr "Dopuštenje se promijenilo nakon zadnjeg „Initialize”. Agent za njeg
 #, php-format
 msgid "Take over \"%s\" as a connector (no token)"
 msgstr "Preuzmi „%s” kao konektor (bez tokena)"
+
+#. translators: %s: official source or list of sources
+#: src/Display/Confirmations.php:87
+#, php-format
+msgid "Official confirmation by %s"
+msgstr "Službena potvrda od %s"
 
 #: src/Display/EventList.php:299
 msgid "No checked events match."
