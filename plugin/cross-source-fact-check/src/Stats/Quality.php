@@ -116,7 +116,7 @@ final class Quality {
 		$min = Report::min();
 		$acc = array();
 		foreach ( $checks as $c ) {
-			$key = (string) $c['provider'] . '|' . (string) $c['model'];
+			$key           = (string) $c['provider'] . '|' . (string) $c['model'];
 			$acc[ $key ] ??= array(
 				'provider'    => (string) $c['provider'],
 				'model'       => (string) $c['model'],
@@ -128,11 +128,11 @@ final class Quality {
 				'durations'   => array(),
 				'error_kinds' => array(),
 			);
-			$a = &$acc[ $key ];
+			$a             = &$acc[ $key ];
 			++$a['checks'];
 			if ( 'error' === (string) $c['status'] ) {
 				++$a['errors'];
-				$kind = self::error_kind( (string) ( $c['error'] ?? '' ) );
+				$kind                      = self::error_kind( (string) ( $c['error'] ?? '' ) );
 				$a['error_kinds'][ $kind ] = ( $a['error_kinds'][ $kind ] ?? 0 ) + 1;
 				if ( 'no_valid_json' === $kind ) {
 					++$a['no_json'];
@@ -195,19 +195,21 @@ final class Quality {
 		$events = Schema::table( 'events' );
 		$checks = Schema::table( 'checks' );
 		$claims = Schema::table( 'claims' );
-		$sql    = $wpdb->prepare(
-			"SELECT e.id, e.headline, e.checked_at, e.rating, e.post_id, c.details,
+		$rows   = (array) $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT e.id, e.headline, e.checked_at, e.rating, e.post_id, c.details,
 				EXISTS( SELECT 1 FROM {$claims} cl WHERE cl.check_id = e.check_id AND FIND_IN_SET( 'teaser_basis', cl.flags ) ) AS teaser
 			FROM {$events} e LEFT JOIN {$checks} c ON c.id = e.check_id
 			WHERE e.checked_at >= %d AND e.checked_at < %d AND e.status = 'checked'
 			AND ( e.rating = 'single' OR EXISTS( SELECT 1 FROM {$claims} cl2 WHERE cl2.check_id = e.check_id AND FIND_IN_SET( 'teaser_basis', cl2.flags ) ) )
 			ORDER BY e.checked_at DESC LIMIT %d",
-			$from,
-			$to,
-			self::LIMIT
+				$from,
+				$to,
+				self::LIMIT
+			)
 		);
 		$out    = array();
-		foreach ( (array) $wpdb->get_results( $sql ) as $row ) {
+		foreach ( $rows as $row ) {
 			$details = (array) json_decode( (string) $row->details, true );
 			$out[]   = array(
 				'id'       => (int) $row->id,
