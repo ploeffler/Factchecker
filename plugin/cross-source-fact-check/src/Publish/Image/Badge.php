@@ -65,7 +65,8 @@ final class Badge {
 	/**
 	 * Draws a dark bar with the name of the source along the bottom edge (source images from secured sources).
 	 *
-	 * The text uses GD's built-in font, so it is limited to Latin-1; other letters become "?".
+	 * The text is set in DejaVu Sans (assets/fonts, free licence) with TrueType; without
+	 * TrueType support in GD the built-in font is used, limited to Latin-1.
 	 *
 	 * @param string $file Image file (JPEG, PNG, WebP, GIF), replaced by a PNG.
 	 * @param string $text Source name.
@@ -81,30 +82,47 @@ final class Badge {
 		if ( ! $img ) {
 			return false;
 		}
-		$w   = imagesx( $img );
-		$h   = imagesy( $img );
-		$bar = max( 20, (int) round( $w * 0.045 ) );
+		$w    = imagesx( $img );
+		$h    = imagesy( $img );
+		$bar  = max( 20, (int) round( $w * 0.045 ) );
+		$text = mb_substr( $text, 0, 120 );
 		imagealphablending( $img, true );
 		imagefilledrectangle( $img, 0, $h - $bar, $w - 1, $h - 1, imagecolorallocatealpha( $img, 20, 20, 28, 12 ) );
-		// Text: drawn small with the built-in font, then scaled up to the bar.
-		$font  = 5;
-		$latin = mb_convert_encoding( mb_substr( $text, 0, 120 ), 'ISO-8859-1', 'UTF-8' );
-		$tw    = max( 1, strlen( $latin ) * imagefontwidth( $font ) );
-		$th    = imagefontheight( $font );
-		$small = imagecreatetruecolor( $tw, $th );
-		imagefill( $small, 0, 0, imagecolorallocate( $small, 0, 0, 0 ) );
-		imagestring( $small, $font, 0, 0, $latin, imagecolorallocate( $small, 255, 255, 255 ) );
-		$th_out = (int) round( $bar * 0.5 );
-		$tw_out = (int) round( $tw * $th_out / $th );
-		$max_w  = $w - 2 * self::margin( $w );
-		if ( $tw_out > $max_w ) {
-			$tw_out = $max_w;
-			$th_out = (int) round( $th * $tw_out / $tw );
+		$white = imagecolorallocate( $img, 255, 255, 255 );
+		$font  = dirname( __DIR__, 3 ) . '/assets/fonts/DejaVuSans.ttf';
+		$max_w = $w - 2 * self::margin( $w );
+		if ( function_exists( 'imagettftext' ) && is_readable( $font ) ) {
+			$size = max( 8, $bar * 0.42 );
+			$box  = imagettfbbox( $size, 0, $font, $text );
+			$tw   = abs( $box[4] - $box[0] );
+			while ( $tw > $max_w && $size > 8 ) {
+				$size *= 0.9;
+				$box   = imagettfbbox( $size, 0, $font, $text );
+				$tw    = abs( $box[4] - $box[0] );
+			}
+			$x = (int) round( ( $w - $tw ) / 2 - min( $box[0], $box[6] ) );
+			$ascent  = -$box[7]; // Glyphs above the baseline.
+			$descent = $box[1]; // Glyphs below the baseline.
+			$y       = (int) round( $h - $bar / 2 - ( $descent - $ascent ) / 2 );
+			imagettftext( $img, $size, 0, $x, $y, $white, $font, $text );
+		} else {
+			// Fallback: built-in font, Latin-1 only.
+			$latin = mb_convert_encoding( $text, 'ISO-8859-1', 'UTF-8' );
+			$fid   = 5;
+			$tw    = max( 1, strlen( $latin ) * imagefontwidth( $fid ) );
+			$th    = imagefontheight( $fid );
+			$small = imagecreatetruecolor( $tw, $th );
+			imagefill( $small, 0, 0, imagecolorallocate( $small, 0, 0, 0 ) );
+			imagestring( $small, $fid, 0, 0, $latin, imagecolorallocate( $small, 255, 255, 255 ) );
+			$th_out = (int) round( $bar * 0.5 );
+			$tw_out = (int) round( $tw * $th_out / $th );
+			if ( $tw_out > $max_w ) {
+				$tw_out = $max_w;
+				$th_out = (int) round( $th * $tw_out / $tw );
+			}
+			imagecopyresampled( $img, $small, (int) round( ( $w - $tw_out ) / 2 ), (int) round( $h - $bar + ( $bar - $th_out ) / 2 ), 0, 0, $tw_out, $th_out, $tw, $th );
+			imagedestroy( $small );
 		}
-		$x = (int) round( ( $w - $tw_out ) / 2 );
-		$y = (int) round( $h - $bar + ( $bar - $th_out ) / 2 );
-		imagecopyresampled( $img, $small, $x, $y, 0, 0, $tw_out, $th_out, $tw, $th );
-		imagedestroy( $small );
 		$ok = imagepng( $img, $file, 6 );
 		imagedestroy( $img );
 		return $ok;
