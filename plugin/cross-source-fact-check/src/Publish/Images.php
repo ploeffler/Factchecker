@@ -50,16 +50,16 @@ final class Images {
 	 */
 	public static function modes(): array {
 		return array(
-			'ai_first'  => __( 'AI image first, otherwise the image of a source', 'cross-source-fact-check' ),
-			'source_ai' => __( 'image of a source, otherwise an AI image', 'cross-source-fact-check' ),
+			'ai_first'  => __( 'image of a source, otherwise an AI image, otherwise a Commons image', 'cross-source-fact-check' ),
+			'source_ai' => __( 'image of a source, otherwise a Commons image, otherwise an AI image', 'cross-source-fact-check' ),
 			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
 			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
 		);
 	}
 
 	/**
-	 * Stages each mode stands for. The order itself is fixed (source, Commons,
-	 * AI, default last), so both AI presets mean the same.
+	 * Stages each mode stands for. The order is source, Commons, AI, default last,
+	 * except "AI first", which puts the AI image before Commons.
 	 *
 	 * @return array<string,array<string,bool>>
 	 */
@@ -294,7 +294,9 @@ final class Images {
 			return $stages['source'] && ! empty( $available['source'] ) ? array( 'source' ) : array();
 		}
 		$order = array();
-		foreach ( array( 'source', 'commons', 'ai' ) as $stage ) {
+		// The order is fixed for the Commons-first modes; "AI first" puts the AI image before Commons.
+		$sequence = 'ai_first' === $mode ? array( 'source', 'ai', 'commons' ) : array( 'source', 'commons', 'ai' );
+		foreach ( $sequence as $stage ) {
 			if ( $stages[ $stage ] && ! empty( $available[ $stage ] ) ) {
 				$order[] = $stage;
 			}
