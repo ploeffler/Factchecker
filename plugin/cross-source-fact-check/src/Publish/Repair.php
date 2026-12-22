@@ -19,6 +19,11 @@ final class Repair {
 	public const ACTION = 'factchecker_repair';
 
 	/**
+	 * Query string of the settings tab that shows the repair tools (the anchor is the section itself).
+	 */
+	public const SETTINGS_QUERY = 'page=factchecker-settings&tab=repair#fc-repair';
+
+	/**
 	 * Empty forms of tasks with options, id => action URL, printed after the settings form.
 	 *
 	 * @var array<string,string>
@@ -216,7 +221,7 @@ final class Repair {
 				HOUR_IN_SECONDS
 			);
 		}
-		wp_safe_redirect( admin_url( 'admin.php?page=factchecker-settings&tab=sections#fc-repair' ) );
+		wp_safe_redirect( admin_url( 'admin.php?' . self::SETTINGS_QUERY ) );
 		exit;
 	}
 

@@ -120,6 +120,15 @@ final class ImageRepair {
 	}
 
 	/**
+	 * Whether the repair makes an image for a way: source, Commons or AI image. Default-image results wait for the retry pause.
+	 *
+	 * @param string $plan Way of the post (source | commons | ai | default | none).
+	 */
+	public static function takes( string $plan ): bool {
+		return in_array( $plan, array( 'source', 'commons', 'ai' ), true );
+	}
+
+	/**
 	 * Whether a featured image has to be replaced: it is a source image and the
 	 * rights of its source are unknown or blocked. Images set by hand, images
 	 * from Commons and AI images stay.
@@ -606,9 +615,10 @@ final class ImageRepair {
 			}
 			$conn  = self::connection();
 			$route = Images::route( $id, $event );
-			if ( ! $route || ! in_array( $route['plan'], array( 'source', 'ai' ), true ) ) {
-				delete_post_meta( $id, self::META );
-				continue; // Default image is all there is (or the topic filter forbids an AI image).
+			if ( ! $route || ! self::takes( $route['plan'] ) ) {
+				// Default image is all there is (or the topic filter forbids an AI image): noted, so the post waits for the retry pause instead of coming back at every click.
+				update_post_meta( $id, self::META, (string) time() );
+				continue;
 			}
 			if ( 'ai' === $route['plan'] && ( ! $conn || 0 === $conn['room'] ) ) {
 				++$left;

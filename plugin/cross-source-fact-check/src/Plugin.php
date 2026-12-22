@@ -50,6 +50,7 @@ final class Plugin {
 		Focus\Focus::register();
 		Related\Related::register();
 		Focus\Page::register();
+		Focus\FocusList::register();
 		Display\HomeFeed::register();
 		Focus\Menu::register();
 		Focus\Suggest::register();
@@ -60,6 +61,7 @@ final class Plugin {
 		Publish\Backfill::register();
 		Publish\Repair::register();
 		Publish\ImageRepair::register();
+		Publish\ImageButton::register();
 		Publish\TitleRepair::register();
 		Publish\Rights::register();
 		Publish\Approvals::register();
