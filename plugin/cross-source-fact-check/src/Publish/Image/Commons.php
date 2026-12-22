@@ -45,6 +45,9 @@ final class Commons implements Driver {
 	private const MIN_RATIO   = 1.3;
 	private const TIMEOUT     = 8;
 
+	/** Minimum relevance (see score()): a featured or quality file, or a title that names the search term. */
+	public const MIN_SCORE = 20;
+
 	private const PEOPLE  = '/(*UCP)\b(man|men|woman|women|person\w*|people|human\w*|child\w*|kid|kids|boy|girl|baby|face|faces|portrait\w*|selfie\w*|crowd\w*|protest\w*|demonstrat\w*|soldier\w*|policeman|policemen|police\w*|officer\w*|politician\w*|president|minister|speak\w*|visit\w*|meet\w*|interview\w*|funeral\w*|victim\w*|refugee\w*|migrant\w*|mensch\w*|menschen|personen|porträt\w*|opfer\w*|begräbnis\w*)\b/iu';
 	private const EXCLUDE = '/(*UCP)\b(logo|logos|map|maps|diagram\w*|chart\w*|coat of arms|wappen|karte|diagramm|sign|signs)\b/iu';
 
@@ -429,6 +432,10 @@ final class Commons implements Driver {
 		if ( ! str_starts_with( $license_url, 'https://' ) ) {
 			$license_url = '';
 		}
+		$score = self::score( $title, $width, $height, $meta, $query );
+		if ( $score < self::MIN_SCORE ) {
+			return null; // Weak match: the AI image or the default image is better than an unrelated photo.
+		}
 		return array(
 			'title'       => $title,
 			'page'        => $page_url,
@@ -438,7 +445,7 @@ final class Commons implements Driver {
 			'license_url' => $license_url,
 			'width'       => $width,
 			'height'      => $height,
-			'score'       => self::score( $title, $width, $height, $meta, $query ),
+			'score'       => $score,
 		);
 	}
 
