@@ -54,8 +54,8 @@ final class Renderer {
 		} elseif ( '' !== (string) ( $data['summary'] ?? '' ) ) {
 			$out[] = self::paragraph( esc_html( $data['summary'] ) );
 		}
-		$out     = array_merge( $out, self::body( (string) ( $data['body'] ?? '' ) ) );
 		$sources = self::sources( $data );
+		$out     = array_merge( $out, self::body( (string) ( $data['body'] ?? '' ), $sources ) );
 		$claims  = self::claims_with_status( (array) ( $data['claims'] ?? array() ), $data );
 		$html    = self::summary( $data, $claims );
 		$html   .= self::overview( $data, $claims );
@@ -73,13 +73,15 @@ final class Renderer {
 	}
 
 	/**
-	 * Blocks of the full text: paragraphs and subheadings ("## "). References
-	 * [Q1] stay visible as plain text.
+	 * Blocks of the full text: paragraphs and subheadings ("## "). A reference
+	 * [Qn] to one of the sources becomes a link to that source's row in the
+	 * "Who reports" table, see sources_table().
 	 *
-	 * @param string $body Full text.
+	 * @param string                         $body    Full text.
+	 * @param array<int,array<string,mixed>> $sources Sources in the order of their [Qn] numbers.
 	 * @return string[]
 	 */
-	public static function body( string $body ): array {
+	public static function body( string $body, array $sources = array() ): array {
 		$blocks = array();
 		foreach ( preg_split( '/\n{2,}/', Length::separate_headings( $body ) ) ?: array() as $part ) {
 			$part = trim( $part );
@@ -87,12 +89,39 @@ final class Renderer {
 				continue;
 			}
 			if ( str_starts_with( $part, '## ' ) && ! str_contains( $part, "\n" ) ) {
-				$blocks[] = self::heading( esc_html( trim( substr( $part, 3 ) ) ) );
+				$blocks[] = self::heading( self::references( esc_html( trim( substr( $part, 3 ) ) ), $sources ) );
 				continue;
 			}
-			$blocks[] = self::paragraph( nl2br( esc_html( $part ) ) );
+			$blocks[] = self::paragraph( self::references( nl2br( esc_html( $part ) ), $sources ) );
 		}
 		return $blocks;
+	}
+
+	/**
+	 * Turns escaped "[Qn]" references into in-page links to the source row with
+	 * the id "fc-q-n". Links work without JavaScript, the text stays "[Qn]" and
+	 * the accessible name starts with it. Unknown numbers stay plain text.
+	 *
+	 * @param string                         $html    Escaped HTML.
+	 * @param array<int,array<string,mixed>> $sources Sources in the order of their numbers.
+	 */
+	private static function references( string $html, array $sources ): string {
+		if ( ! $sources ) {
+			return $html;
+		}
+		return (string) preg_replace_callback(
+			'/\[Q(\d+)\]/u',
+			static function ( array $m ) use ( $sources ): string {
+				$n = (int) $m[1];
+				if ( $n < 1 || $n > count( $sources ) ) {
+					return $m[0];
+				}
+				/* translators: 1: source number, 2: outlet */
+				$label = sprintf( __( '[Q%1$d] %2$s', 'cross-source-fact-check' ), $n, (string) ( $sources[ $n - 1 ]['publisher'] ?? '' ) );
+				return '<a class="fc-ref" href="#fc-q-' . $n . '" aria-label="' . esc_attr( $label ) . '">[Q' . $n . ']</a>';
+			},
+			$html
+		);
 	}
 
 	/**
@@ -789,7 +818,7 @@ final class Renderer {
 		}
 		$html  .= '</tr></thead><tbody>';
 		$owners = array();
-		foreach ( $sources as $s ) {
+		foreach ( $sources as $i => $s ) {
 			$owner = (string) ( $s['owner'] ?? '' );
 			if ( '' !== $owner ) {
 				$owners[ $owner ][] = (string) $s['publisher'];
@@ -806,7 +835,7 @@ final class Renderer {
 					$name .= ' <small>' . esc_html( sprintf( _n( '+%d article', '+%d articles', (int) $s['count'] - 1, 'cross-source-fact-check' ), (int) $s['count'] - 1 ) ) . '</small>';
 				}
 			}
-			$html .= '<tr><th scope="row">' . $name . '</th>';
+			$html .= '<tr id="fc-q-' . ( $i + 1 ) . '"><th scope="row">' . $name . '</th>';
 			foreach ( array( 'owner', 'financing', 'genre', 'country' ) as $field ) {
 				$value = (string) ( $s[ $field ] ?? '' );
 				$html .= '<td>' . ( '' !== $value ? esc_html( $value ) : '<span class="fc-muted">–</span>' ) . '</td>';

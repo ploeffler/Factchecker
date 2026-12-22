@@ -164,6 +164,43 @@ final class PublishTest extends TestCase {
 		$this->assertArrayNotHasKey( 'section', Checker::schema()['properties'] );
 	}
 
+	public function test_every_source_reference_links_to_its_row(): void {
+		$sources = array(
+			array( 'key' => 'a', 'publisher' => 'a.at', 'title' => 'A', 'url' => 'https://a.at/1' ),
+			array( 'key' => 'b', 'publisher' => 'b.at', 'title' => 'B', 'url' => 'https://b.at/1' ),
+			array( 'key' => 'c', 'publisher' => 'c.at', 'title' => 'C', 'url' => 'https://c.at/1' ),
+		);
+		$body   = "## Lage [Q3]\nEins [Q1] und zwei [Q2].\n\nDrei [Q3], vier [Q4] und null [Q0].";
+		$blocks = Renderer::body( $body, $sources );
+		$all    = implode( '', $blocks );
+
+		$this->assertStringContainsString( '<a class="fc-ref" href="#fc-q-3" aria-label="[Q3] c.at">[Q3]</a>', $blocks[0] );
+		$this->assertStringContainsString( 'href="#fc-q-1" aria-label="[Q1] a.at">[Q1]</a>', $blocks[1] );
+		$this->assertStringContainsString( 'href="#fc-q-2" aria-label="[Q2] b.at">[Q2]</a>', $blocks[1] );
+		$this->assertSame( 4, substr_count( $all, 'class="fc-ref"' ), 'Q3 in heading, Q1, Q2, Q3 in text' );
+		$this->assertStringContainsString( 'vier [Q4]', $all, 'unknown numbers stay plain text' );
+		$this->assertStringContainsString( 'null [Q0]', $all, 'zero stays plain text' );
+		$this->assertStringNotContainsString( 'fc-ref', implode( '', Renderer::body( 'Text [Q1].' ) ), 'no sources, no links' );
+	}
+
+	public function test_sources_table_rows_carry_the_reference_ids(): void {
+		$html = Renderer::render(
+			array(
+				'summary' => 'Kurz.',
+				'status'  => 'checked',
+				'rating'  => 'single',
+				'body'    => 'Satz mit Beleg [Q2].',
+				'sources' => array(
+					array( 'key' => 'a', 'publisher' => 'a.at', 'title' => 'A', 'url' => 'https://a.at/1', 'tier' => 'full' ),
+					array( 'key' => 'b', 'publisher' => 'b.at', 'title' => 'B', 'url' => 'https://b.at/1', 'tier' => 'full' ),
+				),
+			)
+		);
+		$this->assertStringContainsString( 'href="#fc-q-2"', $html );
+		$this->assertStringContainsString( '<tr id="fc-q-1"><th scope="row">a.at', $html );
+		$this->assertStringContainsString( '<tr id="fc-q-2"><th scope="row">b.at', $html );
+	}
+
 	public function test_heading_directly_above_its_text_is_a_heading(): void {
 		$body   = "## Das Ereignis\nIn Waterford brannte ein Haus [Q1].\n\n## Was die Quellen sagen\nZwei Medien berichten.";
 		$blocks = Renderer::body( $body );

@@ -115,6 +115,32 @@
 .fc-r-single { color: var(--fc-single); background: var(--fc-single-bg); }
 .fc-r-contradictory { color: var(--fc-contradictory); background: var(--fc-contradictory-bg); }
 
+/* In-text references [Qn] link to the source row. Colour is inherited, so
+   light and dark themes keep the text contrast; the underline marks the link. */
+.fc-report .fc-ref {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline dotted;
+	text-underline-offset: 0.15em;
+	white-space: nowrap;
+}
+
+.fc-report .fc-ref:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* Keep the jumped-to row clear of sticky headers and mark it with a tint
+   that works in both themes. */
+.fc-report [id^="fc-q-"] {
+	scroll-margin-top: 4em;
+}
+
+.fc-report .fc-sources tr:target {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
 .fc-secured {
 	display: inline-block;
 	padding: 0 0.4em;
