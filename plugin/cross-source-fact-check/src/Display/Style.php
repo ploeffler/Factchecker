@@ -169,11 +169,11 @@ final class Style {
 	-webkit-line-clamp: 2;
 	overflow: hidden;
 }
-.fc-focus-list details {
-	margin-top: .5em;
+.fc-accordion {
+	margin-top: .6em;
 	border-top: 1px solid var(--fc-line);
 }
-.fc-focus-list details > summary {
+.fc-accordion > summary {
 	display: flex;
 	align-items: center;
 	gap: .5em;
@@ -183,10 +183,10 @@ final class Style {
 	list-style: none;
 	cursor: pointer;
 }
-.fc-focus-list details > summary::-webkit-details-marker {
+.fc-accordion > summary::-webkit-details-marker {
 	display: none;
 }
-.fc-focus-list details > summary::after {
+.fc-accordion > summary::after {
 	content: "";
 	flex: 0 0 auto;
 	width: .5em;
@@ -197,11 +197,29 @@ final class Style {
 	transform: rotate(45deg);
 	transition: transform .15s ease-in-out;
 }
-.fc-focus-list details[open] > summary::after {
+.fc-accordion[open] > summary::after {
 	transform: rotate(-135deg);
 }
+.fc-accordion > ul {
+	margin: .2em 0 .6em;
+	padding-inline-start: 1.1em;
+	font-size: .95em;
+	line-height: 1.35;
+}
+.fc-accordion__claim {
+	font-weight: 600;
+}
+.fc-accordion__meta,
+.fc-accordion__rating {
+	font-size: .9em;
+	opacity: .75;
+}
+.fc-accordion__evidence {
+	margin: .25em 0 .5em;
+	padding-inline-start: 1.1em;
+}
 @media (prefers-reduced-motion: reduce) {
-	.fc-focus-list details > summary::after {
+	.fc-accordion > summary::after {
 		transition: none;
 	}
 }
@@ -216,8 +234,11 @@ final class Style {
 	.fc-focus-list--list .fc-focus-list__item:has(.fc-focus-list__media) {
 		min-height: 4.4em;
 	}
-	.fc-focus-list details > summary {
-		width: 100%;
+	.fc-accordion > summary {
+		font-size: .95em;
+	}
+	.fc-accordion > ul {
+		padding-inline-start: .9em;
 	}
 }
 CSS;
