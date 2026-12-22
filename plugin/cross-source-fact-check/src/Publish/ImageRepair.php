@@ -6,18 +6,25 @@
  * connection and never above it. "Replace source images with unclear rights":
  * a post whose image comes from a source without approved image rights gets
  * an image of an approved source, a Commons image, an AI image or the default
- * image in that order, and the original stays in the media library. Both
- * tasks work in small packages with a time limit per click and go on with the
- * next click. Posts an editor changed and images set by hand are left alone.
+ * image in that order, and the original stays in the media library. "Catch up
+ * the picture briefing": a post whose check is from before the briefing gets
+ * one small model call (headline and summary only) that fills in the briefing
+ * of its check, with the cost shown before the first call. All tasks work in
+ * small packages with a time limit per click and go on with the next click.
+ * Posts an editor changed and images set by hand are left alone.
  *
  * @package Factchecker
  */
 
 namespace Factchecker\Publish;
 
+use Factchecker\AI\AiException;
+use Factchecker\AI\Base;
+use Factchecker\AI\Registry;
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Usage;
 use Factchecker\Data\Store;
+use Factchecker\Publish\Image\Briefing;
 use Factchecker\Publish\Image\Fal;
 use Factchecker\Publish\Image\OpenAIImage;
 
@@ -30,6 +37,7 @@ final class ImageRepair {
 
 	public const TASK          = 'images';
 	public const TASK_RIGHTS   = 'image_rights';
+	public const TASK_BRIEFING = 'image_briefing';
 	public const META          = '_fc_image_repair';
 	public const TIME_BUDGET_S = 60;
 	public const SHOWN         = 50;
@@ -53,8 +61,15 @@ final class ImageRepair {
 			10,
 			2
 		);
+		add_filter(
+			'factchecker_repair_run_' . self::TASK_BRIEFING,
+			static fn( $count, $apply ) => self::run_briefing( (bool) $apply ),
+			10,
+			2
+		);
 		add_filter( 'factchecker_repair_after_' . self::TASK, array( self::class, 'detail_html' ) );
 		add_filter( 'factchecker_repair_after_' . self::TASK_RIGHTS, array( self::class, 'rights_detail_html' ) );
+		add_filter( 'factchecker_repair_after_' . self::TASK_BRIEFING, array( self::class, 'briefing_detail_html' ) );
 		add_filter( 'factchecker_repair_form_' . self::TASK, array( self::class, 'form_html' ), 10, 2 );
 	}
 
@@ -65,13 +80,17 @@ final class ImageRepair {
 	 * @return array<string,array{label:string,text:string}>
 	 */
 	public static function add_task( array $tasks ): array {
-		$tasks[ self::TASK ]        = array(
+		$tasks[ self::TASK ]          = array(
 			'label' => __( 'Fill in missing featured images', 'cross-source-fact-check' ),
 			'text'  => __( 'Finds published posts without a featured image. Apply sets the free default or source image first; AI images only within the daily limit of the image connection, in small packages (click again to go on). Images you set yourself and posts you edited are skipped.', 'cross-source-fact-check' ),
 		);
-		$tasks[ self::TASK_RIGHTS ] = array(
+		$tasks[ self::TASK_RIGHTS ]   = array(
 			'label' => __( 'Replace source images with unclear rights', 'cross-source-fact-check' ),
 			'text'  => __( 'Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library.', 'cross-source-fact-check' ),
+		);
+		$tasks[ self::TASK_BRIEFING ] = array(
+			'label' => __( 'Catch up the picture briefing of older posts', 'cross-source-fact-check' ),
+			'text'  => __( 'Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself.', 'cross-source-fact-check' ),
 		);
 		return $tasks;
 	}
@@ -300,6 +319,23 @@ final class ImageRepair {
 	}
 
 	/**
+	 * Posts whose check has no picture briefing yet (written before the briefing
+	 * existed), newest first; posts an editor changed stay out.
+	 *
+	 * @return array<int,array{id:int,event:int,title:string,summary:string}>
+	 */
+	private static function posts_briefing(): array {
+		$out = array();
+		foreach ( self::pool( 0 ) as $id => $event ) {
+			$row = self::briefing_row( $id, $event );
+			if ( null !== $row ) {
+				$out[ $id ] = $row;
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * State of a post for the missing-images task.
 	 *
 	 * @param int $id Post.
@@ -365,6 +401,32 @@ final class ImageRepair {
 	}
 
 	/**
+	 * Input of the catch-up briefing for one post: headline and summary of its
+	 * check, or null when the post has no check, its check has a briefing already
+	 * or an editor changed the post (the image repair leaves those alone too).
+	 *
+	 * @param int $id    Post.
+	 * @param int $event Event.
+	 * @return array{id:int,event:int,title:string,summary:string}|null
+	 */
+	private static function briefing_row( int $id, int $event ): ?array {
+		$row = Store::event( $event );
+		if ( ! $row || (int) $row->check_id <= 0 || self::locked( $id ) ) {
+			return null;
+		}
+		$details = Store::check_details( array( (int) $row->check_id ) )[ (int) $row->check_id ] ?? array();
+		if ( ! $details || ! Briefing::missing( $details ) ) {
+			return null;
+		}
+		return array(
+			'id'      => $id,
+			'event'   => $event,
+			'title'   => (string) get_the_title( $id ),
+			'summary' => (string) ( $details['summary'] ?? '' ),
+		);
+	}
+
+	/**
 	 * Runs the task "fill in missing featured images".
 	 *
 	 * @param bool                         $apply   False only counts.
@@ -388,11 +450,26 @@ final class ImageRepair {
 	 */
 	public static function run_rights( bool $apply ): int {
 		if ( 'off' === Images::mode() ) {
-			self::remember( array( 'off' => true ), true );
+			self::remember( array( 'off' => true ), 'rights' );
 			return 0;
 		}
 		$posts = self::posts_unclear( 0 );
 		return $apply ? self::apply_unclear( $posts ) : self::preview_unclear( $posts );
+	}
+
+	/**
+	 * Runs the task "catch up the picture briefing of older posts".
+	 *
+	 * @param bool $apply False only counts and shows the cost.
+	 * @return int Posts that got (or would get) a briefing.
+	 */
+	public static function run_briefing( bool $apply ): int {
+		if ( 'off' === Images::mode() ) {
+			self::remember( array( 'off' => true ), 'briefing' );
+			return 0;
+		}
+		$posts = self::posts_briefing();
+		return $apply ? self::apply_briefing( $posts ) : self::preview_briefing( $posts );
 	}
 
 	/**
@@ -539,7 +616,7 @@ final class ImageRepair {
 				'room'    => $conn ? $conn['room'] : 0,
 				'ai_able' => null !== $conn,
 			),
-			true
+			'rights'
 		);
 		return count( $posts );
 	}
@@ -602,7 +679,106 @@ final class ImageRepair {
 				'default_only' => $default_only,
 				'left'         => $left,
 			),
-			true
+			'rights'
+		);
+		return $done;
+	}
+
+	/**
+	 * Preview of the briefing task: the posts, the model and the estimated cost of
+	 * one call per post. Nothing is asked.
+	 *
+	 * @param array<int,array{id:int,event:int,title:string,summary:string}> $posts Posts without a briefing.
+	 */
+	private static function preview_briefing( array $posts ): int {
+		$lengths = array();
+		$rows    = array();
+		foreach ( $posts as $row ) {
+			$lengths[] = strlen( Briefing::prompt( $row['title'], $row['summary'] ) );
+			if ( count( $rows ) < self::SHOWN ) {
+				$rows[] = array(
+					'id'    => $row['id'],
+					'title' => $row['title'],
+					'label' => __( 'no picture briefing yet', 'cross-source-fact-check' ),
+				);
+			}
+		}
+		$model = '';
+		try {
+			$provider = Base::tiered( Registry::make(), 'routine' );
+			$model    = $provider instanceof Base ? $provider->model() : '';
+		} catch ( \Throwable $e ) {
+			$model = '';
+		}
+		self::remember(
+			array(
+				'apply'    => false,
+				'rows'     => $rows,
+				'total'    => count( $posts ),
+				'model'    => $model,
+				'estimate' => Briefing::estimate( $model, $lengths ),
+			),
+			'briefing'
+		);
+		return count( $posts );
+	}
+
+	/**
+	 * Apply of the briefing task: one small call per post (headline and summary),
+	 * within the limit per click and the time limit. A failure of the model stops
+	 * the run; the remaining posts wait for the next click.
+	 *
+	 * @param array<int,array{id:int,event:int,title:string,summary:string}> $posts Posts without a briefing.
+	 */
+	private static function apply_briefing( array $posts ): int {
+		$start  = microtime( true );
+		$calls  = 0;
+		$done   = 0;
+		$left   = 0;
+		$failed = 0;
+		$error  = '';
+		try {
+			$provider = Base::tiered( Registry::make(), 'routine' );
+		} catch ( \Throwable $e ) {
+			self::remember(
+				array(
+					'apply' => true,
+					'done'  => 0,
+					'left'  => count( $posts ),
+					'error' => $e->getMessage(),
+				),
+				'briefing'
+			);
+			return 0;
+		}
+		foreach ( $posts as $row ) {
+			if ( '' !== $error || $calls >= Briefing::PER_CLICK || microtime( true ) - $start > self::TIME_BUDGET_S ) {
+				++$left;
+				continue;
+			}
+			++$calls;
+			try {
+				$briefing = Briefing::ask( $provider, $row['title'], $row['summary'] );
+			} catch ( AiException $e ) {
+				++$failed;
+				$error = $e->getMessage();
+				continue;
+			}
+			if ( Briefing::save( $row['event'], $briefing ) ) {
+				++$done;
+			} else {
+				++$failed;
+			}
+		}
+		self::remember(
+			array(
+				'apply'  => true,
+				'done'   => $done,
+				'left'   => $left,
+				'failed' => $failed,
+				'error'  => $error,
+			),
+			'briefing'
 		);
 		return $done;
 	}
@@ -627,10 +803,10 @@ final class ImageRepair {
 	 * Keeps the details of the last click for the screen.
 	 *
 	 * @param array<string,mixed> $detail Details.
-	 * @param bool                $rights Rights task instead of the missing-images task.
+	 * @param string              $task   Task other than the missing-images task ('rights', 'briefing').
 	 */
-	private static function remember( array $detail, bool $rights = false ): void {
-		set_transient( 'factchecker_image_repair_' . ( $rights ? 'rights_' : '' ) . get_current_user_id(), $detail, HOUR_IN_SECONDS );
+	private static function remember( array $detail, string $task = '' ): void {
+		set_transient( 'factchecker_image_repair_' . ( '' !== $task ? $task . '_' : '' ) . get_current_user_id(), $detail, HOUR_IN_SECONDS );
 	}
 
 	/**
@@ -711,6 +887,40 @@ final class ImageRepair {
 		if ( empty( $d['ai_able'] ) ) {
 			$html .= '<p class="description">' . esc_html__( 'No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible.', 'cross-source-fact-check' ) . '</p>';
 		}
+		return $html . self::table_html( $d );
+	}
+
+	/**
+	 * Result of the last click of the briefing task: the cost preview before the
+	 * first call, then what the calls did.
+	 *
+	 * @param string $html Markup so far.
+	 */
+	public static function briefing_detail_html( string $html ): string {
+		$d = get_transient( 'factchecker_image_repair_briefing_' . get_current_user_id() );
+		if ( ! is_array( $d ) ) {
+			return $html;
+		}
+		if ( ! empty( $d['off'] ) ) {
+			return $html . '<p role="status">' . esc_html__( 'Featured images are switched off (Images tab). Nothing to do.', 'cross-source-fact-check' ) . '</p>';
+		}
+		if ( ! empty( $d['apply'] ) ) {
+			/* translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed */
+			$line  = sprintf( __( 'Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed.', 'cross-source-fact-check' ), (int) $d['done'], (int) $d['left'], (int) $d['failed'] );
+			$html .= '<p role="status">' . esc_html( $line ) . '</p>';
+			if ( '' !== (string) ( $d['error'] ?? '' ) ) {
+				$html .= '<p class="description">' . esc_html( (string) $d['error'] ) . '</p>';
+			}
+			return $html;
+		}
+		$est   = (array) $d['estimate'];
+		$cost  = null !== $est['usd']
+			? sprintf( /* translators: %s: USD */ __( 'about %s USD', 'cross-source-fact-check' ), number_format_i18n( (float) $est['usd'], 3 ) )
+			: __( 'price unknown', 'cross-source-fact-check' );
+		$model = (string) ( $d['model'] ?? '' );
+		/* translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model */
+		$line  = sprintf( __( '%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click.', 'cross-source-fact-check' ), (int) $d['total'], (int) $est['input'], (int) $est['output'], $cost, '' !== $model ? $model : '–' );
+		$html .= '<p role="status">' . esc_html( $line ) . '</p>';
 		return $html . self::table_html( $d );
 	}
 
