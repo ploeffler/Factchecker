@@ -225,6 +225,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Upgrade Notice ==
 
+= 1.11.2 =
+Fix for the settings save, nothing else changes.
+
 = 1.11.1 =
 Fixes for 1.11.0: empty settings tabs, foreign-language event titles (new repair task, uses a few AI calls within your limit), limit text, import list metadata, connector OAuth hint. Everything new is off until you use it.
 
