@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Danish (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T19:29:19+00:00\n"
+"PO-Revision-Date: 2026-12-22T21:47:52+00:00\n"
 "POT-Creation-Date: 2026-12-22T09:24:52+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.12.0\n"
@@ -212,7 +212,7 @@ msgstr "Grænsen er overtaget fra opdateringen, gennemgå den venligst."
 #: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:203
+#: src/Publish/Repair.php:208
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
@@ -542,6 +542,7 @@ msgstr "Seneste fejl:"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
+#: assets/focus-block.js:92
 msgid "Name"
 msgstr "Navn"
 
@@ -1277,7 +1278,7 @@ msgstr "Begivenhed"
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:187
+#: src/Focus/Page.php:188
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Vurdering"
@@ -1358,8 +1359,8 @@ msgstr "Opret side (som kladde)"
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:256
-#: src/Publish/Repair.php:267
+#: src/Publish/Repair.php:261
+#: src/Publish/Repair.php:272
 msgid "Preview"
 msgstr "Forhåndsvisning"
 
@@ -2193,13 +2194,13 @@ msgstr "Ingen fokusemner endnu."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "closed"
 msgstr "lukket"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "running"
 msgstr "aktiv"
 
@@ -3050,8 +3051,8 @@ msgstr "AI-kontrollens kvalitet"
 #. translators: %d: days
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:201
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:202
+#: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Seneste %d dage"
@@ -4288,7 +4289,7 @@ msgid "Automatic consistency and evidence check across the sources listed, not a
 msgstr "Automatisk konsistens- og beviskontrol på tværs af de nævnte kilder, ikke en uafhængig fastslåelse af sandheden."
 
 #: src/Display/EventList.php:372
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:189
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
@@ -4296,19 +4297,19 @@ msgid "Country"
 msgstr "Land"
 
 #: src/Display/EventList.php:374
-#: src/Focus/Page.php:185
+#: src/Focus/Page.php:186
 msgid "Filter events"
 msgstr "Filtrer begivenheder"
 
 #: src/Display/EventList.php:377
-#: src/Focus/Page.php:190
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:191
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Alle"
 
 #: src/Display/EventList.php:383
-#: src/Focus/Page.php:203
+#: src/Focus/Page.php:204
 msgid "Filter"
 msgstr "Filter"
 
@@ -4737,6 +4738,16 @@ msgstr "Tildel eksisterende indlæg til fokusemner"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Anvender nøgleordreglerne for alle fokusemner på eksisterende indlæg. Intet fjernes. Forhåndsvisningen tæller de tildelinger, der ville blive tilføjet."
 
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:151
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d rapport"
+msgstr[1] "%d rapporter"
+
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
 #: assets/focus-block.js:49
@@ -4752,33 +4763,25 @@ msgid "Add to menu"
 msgstr "Føj til menu"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:148
+#: src/Focus/Page.php:149
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
 msgstr[0] "%d begivenhed"
 msgstr[1] "%d begivenheder"
 
-#. translators: %d: number of reports
-#: src/Focus/Page.php:150
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d rapport"
-msgstr[1] "%d rapporter"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:153
+#: src/Focus/Page.php:154
 #, php-format
 msgid "claims backed: %s"
 msgstr "understøttede udsagn: %s"
 
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:860
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Periode"
 
-#: src/Focus/Page.php:277
+#: src/Focus/Page.php:278
 msgid "Open the focus topic page"
 msgstr "Åbn fokusemnets side"
 
@@ -4835,9 +4838,9 @@ msgstr "Intet at kontrollere: der er ikke noget indlæg i perioden tilbage, som 
 
 #. translators: %s: USD
 #: src/Focus/Reassign.php:599
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:957
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:967
 #, php-format
 msgid "about %s USD"
 msgstr "ca. %s USD"
@@ -5457,6 +5460,59 @@ msgstr "Nyheder"
 msgid "Image size"
 msgstr "Billedstørrelse"
 
+#: src/Publish/ImageButton.php:41
+#: src/Publish/ImageButton.php:148
+msgid "Create image"
+msgstr "Opret billede"
+
+#: src/Publish/ImageButton.php:63
+msgid "Violence, victims or the dead: no AI image."
+msgstr "Vold, ofre eller døde: intet AI-billede."
+
+#: src/Publish/ImageButton.php:71
+msgid "Minors or missing persons without a known place: only a place picture is allowed, and there is no place."
+msgstr "Mindreårige eller savnede personer uden kendt sted: kun et stedbillede er tilladt, og der er intet sted."
+
+#: src/Publish/ImageButton.php:77
+msgid "No picture type and no known place: no scene possible."
+msgstr "Ingen billedtype og intet kendt sted: ingen scene mulig."
+
+#: src/Publish/ImageButton.php:83
+msgid "Topic filter: the model said no, or the scene names people."
+msgstr "Emnefilter: modellen sagde nej, eller scenen nævner personer."
+
+#: src/Publish/ImageButton.php:91
+msgid "Tried less than 12 hours ago."
+msgstr "Forsøgt for mindre end 12 timer siden."
+
+#: src/Publish/ImageButton.php:98
+msgid "The image connection has no key, is switched off or has reached its daily limit."
+msgstr "Billedforbindelsen har ingen nøgle, er slået fra eller har nået den daglige grænse."
+
+#: src/Publish/ImageButton.php:105
+msgid "The server cannot draw the AI mark (GD functions missing)."
+msgstr "Serveren kan ikke tegne AI-mærket (GD-funktioner mangler)."
+
+#: src/Publish/ImageButton.php:119
+msgid "Not allowed."
+msgstr "Ikke tilladt."
+
+#: src/Publish/ImageButton.php:149
+msgid "Why there is no AI image yet"
+msgstr "Hvorfor der endnu ikke er et AI-billede"
+
+#: src/Publish/ImageButton.php:151
+msgid "can be overruled"
+msgstr "kan tilsidesættes"
+
+#: src/Publish/ImageButton.php:154
+msgid "Try without overruling"
+msgstr "Prøv uden at tilsidesætte"
+
+#: src/Publish/ImageButton.php:156
+msgid "Overrule the soft reasons and try"
+msgstr "Tilsidesæt de bløde grunde og prøv"
+
 #: src/Publish/ImageRepair.php:85
 msgid "Fill in missing featured images"
 msgstr "Udfyld manglende fremhævede billeder"
@@ -5481,124 +5537,124 @@ msgstr "Indhent billedbriefingen for ældre indlæg"
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Finder indlæg, hvis kontrol er fra før billedbriefingen. Forhåndsvisningen viser antallet af AI-kald og den anslåede pris, før noget bliver spurgt. Anvend spørger én gang pr. indlæg, kun med overskriften og resuméet, og gemmer briefingen i kontrollen (op til 20 indlæg pr. klik, klik igen for at fortsætte). Indlæg uden en kontrol springes over, og intet kører af sig selv."
 
-#: src/Publish/ImageRepair.php:212
+#: src/Publish/ImageRepair.php:221
 msgid "default image (no AI image because of the topic filter)"
 msgstr "standardbillede (intet AI-billede på grund af emnefilteret)"
 
-#: src/Publish/ImageRepair.php:215
+#: src/Publish/ImageRepair.php:224
 msgid "source image"
 msgstr "kildebillede"
 
-#: src/Publish/ImageRepair.php:216
+#: src/Publish/ImageRepair.php:225
 msgid "Commons image"
 msgstr "Commons-billede"
 
-#: src/Publish/ImageRepair.php:217
-#: src/Publish/Images.php:427
+#: src/Publish/ImageRepair.php:226
+#: src/Publish/Images.php:429
 msgid "AI image"
 msgstr "AI-billede"
 
-#: src/Publish/ImageRepair.php:218
+#: src/Publish/ImageRepair.php:227
 msgid "default image"
 msgstr "standardbillede"
 
-#: src/Publish/ImageRepair.php:219
+#: src/Publish/ImageRepair.php:228
 msgid "no image possible"
 msgstr "intet billede muligt"
 
-#: src/Publish/ImageRepair.php:741
+#: src/Publish/ImageRepair.php:751
 msgid "no picture briefing yet"
 msgstr "ingen billedbriefing endnu"
 
-#: src/Publish/ImageRepair.php:865
+#: src/Publish/ImageRepair.php:875
 msgid "Replace default images by AI images"
 msgstr "Erstat standardbilleder med AI-billeder"
 
-#: src/Publish/ImageRepair.php:879
-#: src/Publish/ImageRepair.php:913
-#: src/Publish/ImageRepair.php:944
+#: src/Publish/ImageRepair.php:889
+#: src/Publish/ImageRepair.php:923
+#: src/Publish/ImageRepair.php:954
 msgid "Featured images are switched off (Images tab). Nothing to do."
 msgstr "Fremhævede billeder er slået fra (fanen Billeder). Intet at gøre."
 
 #. translators: 1: posts that got the default or source image, 2: posts that got a better image, 3: posts still waiting
-#: src/Publish/ImageRepair.php:883
+#: src/Publish/ImageRepair.php:893
 #, php-format
 msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
 msgstr "Standardbillede sat på %1$d indlæg, bedre billede (kilde eller AI) på %2$d. %3$d indlæg venter stadig: klik på Anvend igen for at fortsætte (AI-billeder kun inden for den daglige grænse)."
 
 #. translators: %s: USD
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:958
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:968
 msgid "price unknown"
 msgstr "pris ukendt"
 
-#: src/Publish/ImageRepair.php:888
-#: src/Publish/ImageRepair.php:922
+#: src/Publish/ImageRepair.php:898
+#: src/Publish/ImageRepair.php:932
 msgid "no limit"
 msgstr "ingen grænse"
 
 #. translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today
-#: src/Publish/ImageRepair.php:890
+#: src/Publish/ImageRepair.php:900
 #, php-format
 msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
 msgstr "%1$d indlæg uden et fremhævet billede: %2$d får et kildebillede, %3$d standardbilledet, %4$d et AI-billede (%5$d mere ville vente på morgendagens grænse, %6$d får intet AI-billede på grund af emnefilteret). Pris for AI-billederne %7$s. AI-billeder stadig mulige i dag: %8$s."
 
 #. translators: %d: number of posts
-#: src/Publish/ImageRepair.php:894
+#: src/Publish/ImageRepair.php:904
 #, php-format
 msgid "%d get a Commons image."
 msgstr "%d får et Commons-billede."
 
-#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:907
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Ingen billedforbindelse kan køre nu (nøgle, grænse eller daglig grænse): kun standard- og kildebilleder er mulige."
 
 #. translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting
-#: src/Publish/ImageRepair.php:917
+#: src/Publish/ImageRepair.php:927
 #, php-format
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Nyt billede på %1$d indlæg (det oprindelige bliver i mediebiblioteket): %2$d fik et kilde-, Commons- eller AI-billede, %3$d kun standardbilledet (endnu intet bedre billede, eller dagens AI-grænse er brugt op). %4$d indlæg venter stadig: klik på Anvend igen for at fortsætte."
 
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
-#: src/Publish/ImageRepair.php:924
+#: src/Publish/ImageRepair.php:934
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d indlæg med et kildebillede uden godkendte billedrettigheder: %2$d får et billede fra en godkendt kilde, %3$d et Commons-billede, %4$d standardbilledet, %5$d et AI-billede (%6$d mere ville vente på morgendagens grænse, %7$d får intet AI-billede på grund af emnefilteret). Pris for AI-billederne %8$s. AI-billeder stadig mulige i dag: %9$s."
 
-#: src/Publish/ImageRepair.php:927
+#: src/Publish/ImageRepair.php:937
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Ingen billedforbindelse kan køre nu (nøgle, grænse eller daglig grænse): kun standard-, kilde- og Commons-billeder er mulige."
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
-#: src/Publish/ImageRepair.php:948
+#: src/Publish/ImageRepair.php:958
 #, php-format
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Billedbriefing tilføjet for %1$d indlæg (ét AI-kald hver). %2$d indlæg venter stadig: klik på Anvend igen for at fortsætte. %3$d indlæg mislykkedes."
 
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
-#: src/Publish/ImageRepair.php:961
+#: src/Publish/ImageRepair.php:971
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d indlæg uden en billedbriefing: ét AI-kald hver (kun overskrift og resumé), ca. %2$d input- og %3$d outputtokens i alt, %4$s (model %5$s). Der spørges endnu ikke om noget: Anvend starter kaldene, op til 20 pr. klik."
 
-#: src/Publish/ImageRepair.php:973
+#: src/Publish/ImageRepair.php:983
 msgid "no reason in the check"
 msgstr "ingen grund i kontrollen"
 
 #. translators: %d: number of posts shown
-#: src/Publish/ImageRepair.php:998
+#: src/Publish/ImageRepair.php:1008
 #, php-format
 msgid "The first %d posts are listed."
 msgstr "De første %d indlæg er vist."
 
 #: src/Publish/Images.php:53
-msgid "AI image first, otherwise the image of a source"
-msgstr "AI-billede først, ellers billedet fra en kilde"
+msgid "image of a source, otherwise an AI image, otherwise a Commons image"
+msgstr "billede fra en kilde, ellers et AI-billede, ellers et Commons-billede"
 
 #: src/Publish/Images.php:54
-msgid "image of a source, otherwise an AI image"
-msgstr "billede fra en kilde, ellers et AI-billede"
+msgid "image of a source, otherwise a Commons image, otherwise an AI image"
+msgstr "billede fra en kilde, ellers et Commons-billede, ellers et AI-billede"
 
 #: src/Publish/Images.php:55
 msgid "image of a source only"
@@ -5628,53 +5684,53 @@ msgstr "Cross-Source Fact Check: standardbillede"
 msgid "Neutral decorative image"
 msgstr "Neutralt dekorativt billede"
 
-#: src/Publish/Images.php:399
+#: src/Publish/Images.php:401
 msgid "AI-generated image:"
 msgstr "AI-genereret billede:"
 
-#: src/Publish/Images.php:410
+#: src/Publish/Images.php:412
 msgid "AI-generated image, not a real photo."
 msgstr "AI-genereret billede, ikke et rigtigt foto."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:414
+#: src/Publish/Images.php:416
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Billede: %s (kildebillede, ophavsret hos ejeren)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:431
+#: src/Publish/Images.php:433
 #, php-format
 msgid "Image: %s"
 msgstr "Billede: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:444
+#: src/Publish/Images.php:446
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Symbolbillede. Foto: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:454
+#: src/Publish/Images.php:456
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Symbolbillede: %s"
 
-#: src/Publish/Images.php:468
+#: src/Publish/Images.php:470
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:470
+#: src/Publish/Images.php:472
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Symbolbillede. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:833
+#: src/Publish/Images.php:878
 msgid "The AI mark could not be added to the image."
 msgstr "AI-markeringen kunne ikke tilføjes til billedet."
 
-#: src/Publish/Images.php:843
+#: src/Publish/Images.php:888
 msgid "The image service returned no usable image."
 msgstr "Billedtjenesten returnerede intet brugbart billede."
 
@@ -5931,45 +5987,45 @@ msgstr[1] "+%d artikler"
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s tilhører samme ejer (%2$s)."
 
-#: src/Publish/Repair.php:43
+#: src/Publish/Repair.php:48
 msgid "Fix headings in posts"
 msgstr "Ret overskrifter i indlæg"
 
-#: src/Publish/Repair.php:44
+#: src/Publish/Repair.php:49
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr "Gør \"## Overskrift\"-linjer, der vises som ren tekst, til rigtige overskrifter."
 
-#: src/Publish/Repair.php:47
+#: src/Publish/Repair.php:52
 msgid "Merge duplicate sections"
 msgstr "Flet dublerede afsnit"
 
-#: src/Publish/Repair.php:48
+#: src/Publish/Repair.php:53
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr "Fletter kategorier, der betyder det samme (f.eks. Sports og Sport), og flytter deres indlæg til den, der bevares."
 
-#: src/Publish/Repair.php:51
+#: src/Publish/Repair.php:56
 msgid "Remove duplicate event posts"
 msgstr "Fjern dublerede begivenhedsindlæg"
 
-#: src/Publish/Repair.php:52
+#: src/Publish/Repair.php:57
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Hvis der findes flere indlæg til én begivenhed, bevares det ældste, og de andre flyttes til papirkurven (de kan gendannes). Opfølgningsindlæg og indlæg, du selv har redigeret, bevares."
 
-#: src/Publish/Repair.php:249
+#: src/Publish/Repair.php:254
 msgid "Repair existing posts"
 msgstr "Reparer eksisterende indlæg"
 
-#: src/Publish/Repair.php:250
+#: src/Publish/Repair.php:255
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Intet her kører af sig selv. Forhåndsvis først, anvend derefter. Indlæg, du selv har redigeret, springes over."
 
-#: src/Publish/Repair.php:268
-#: src/Publish/Repair.php:278
+#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:283
 msgid "Apply"
 msgstr "Anvend"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:278
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -5977,7 +6033,7 @@ msgstr[0] "%d indlæg rettet."
 msgstr[1] "%d indlæg rettet."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:276
+#: src/Publish/Repair.php:281
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -6224,6 +6280,7 @@ msgid "Display"
 msgstr "Visning"
 
 #: assets/banner-block.js:12
+#: assets/focus-block.js:101
 msgid "List"
 msgstr "Liste"
 
@@ -6263,6 +6320,99 @@ msgstr "Overskrift og tidslinje for begivenhederne i et fokusemne."
 msgid "Slug of the focus topic"
 msgstr "Slug på fokusemnet"
 
+#: assets/focus-block.js:87
+#: assets/focus-block.js:118
+msgid "Focus topic list"
+msgstr "Liste over fokusemner"
+
+#: assets/focus-block.js:88
+msgid "Number of topics"
+msgstr "Antal emner"
+
+#: assets/focus-block.js:89
+msgid "Order"
+msgstr "Sortering"
+
+#: assets/focus-block.js:90
+msgid "Most reports"
+msgstr "Flest artikler"
+
+#: assets/focus-block.js:91
+msgid "Most recent"
+msgstr "Nyeste"
+
+#: assets/focus-block.js:94
+msgid "Topics shown"
+msgstr "Viste emner"
+
+#: assets/focus-block.js:95
+msgid "All topics"
+msgstr "Alle emner"
+
+#: assets/focus-block.js:96
+msgid "Running topics only"
+msgstr "Kun aktuelle emner"
+
+#: assets/focus-block.js:98
+msgid "Layout"
+msgstr "Layout"
+
+#: assets/focus-block.js:99
+msgid "Simple list"
+msgstr "Enkel liste"
+
+#: assets/focus-block.js:100
+msgid "Grid"
+msgstr "Gitter"
+
+#: assets/focus-block.js:102
+msgid "Cards"
+msgstr "Kort"
+
+#: assets/focus-block.js:104
+msgid "Columns (grid)"
+msgstr "Kolonner (gitter)"
+
+#: assets/focus-block.js:105
+msgid "Show picture"
+msgstr "Vis billede"
+
+#: assets/focus-block.js:106
+msgid "Picture shape"
+msgstr "Billedform"
+
+#: assets/focus-block.js:107
+msgid "Wide"
+msgstr "Bred"
+
+#: assets/focus-block.js:108
+msgid "Square"
+msgstr "Kvadrat"
+
+#: assets/focus-block.js:109
+msgid "Round"
+msgstr "Rund"
+
+#: assets/focus-block.js:111
+msgid "Show title"
+msgstr "Vis titel"
+
+#: assets/focus-block.js:112
+msgid "Show subtitle (description)"
+msgstr "Vis undertitel (beskrivelse)"
+
+#: assets/focus-block.js:113
+msgid "Show number of reports"
+msgstr "Vis antal artikler"
+
+#: assets/focus-block.js:114
+msgid "Show date of latest report"
+msgstr "Vis dato for seneste artikel"
+
+#: assets/focus-block.js:119
+msgid "Overview of the focus topics with pictures, titles and counters."
+msgstr "Oversigt over fokusemner med billeder, titler og tællere."
+
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
 msgid "Top keywords"
@@ -6283,95 +6433,3 @@ msgstr "Mindst så mange indlæg"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Vis antallet af indlæg"
-
-#: assets/focus-block.js
-msgid "Focus topic list"
-msgstr "Liste over fokusemner"
-
-#: assets/focus-block.js
-msgid "Overview of the focus topics with pictures, titles and counters."
-msgstr "Oversigt over fokusemner med billeder, titler og tællere."
-
-#: assets/focus-block.js
-msgid "Number of topics"
-msgstr "Antal emner"
-
-#: assets/focus-block.js
-msgid "Order"
-msgstr "Sortering"
-
-#: assets/focus-block.js
-msgid "Most reports"
-msgstr "Flest artikler"
-
-#: assets/focus-block.js
-msgid "Most recent"
-msgstr "Nyeste"
-
-#: assets/focus-block.js
-msgid "Topics shown"
-msgstr "Viste emner"
-
-#: assets/focus-block.js
-msgid "All topics"
-msgstr "Alle emner"
-
-#: assets/focus-block.js
-msgid "Running topics only"
-msgstr "Kun aktuelle emner"
-
-#: assets/focus-block.js
-msgid "Layout"
-msgstr "Layout"
-
-#: assets/focus-block.js
-msgid "Grid"
-msgstr "Gitter"
-
-#: assets/focus-block.js
-msgid "Cards"
-msgstr "Kort"
-
-#: assets/focus-block.js
-msgid "Columns (grid)"
-msgstr "Kolonner (gitter)"
-
-#: assets/focus-block.js
-msgid "Show picture"
-msgstr "Vis billede"
-
-#: assets/focus-block.js
-msgid "Picture shape"
-msgstr "Billedform"
-
-#: assets/focus-block.js
-msgid "Wide"
-msgstr "Bred"
-
-#: assets/focus-block.js
-msgid "Square"
-msgstr "Kvadrat"
-
-#: assets/focus-block.js
-msgid "Round"
-msgstr "Rund"
-
-#: assets/focus-block.js
-msgid "Show title"
-msgstr "Vis titel"
-
-#: assets/focus-block.js
-msgid "Show subtitle (description)"
-msgstr "Vis undertitel (beskrivelse)"
-
-#: assets/focus-block.js
-msgid "Show number of reports"
-msgstr "Vis antal artikler"
-
-#: assets/focus-block.js
-msgid "Show date of latest report"
-msgstr "Vis dato for seneste artikel"
-
-#: assets/focus-block.js
-msgid "Simple list"
-msgstr "Enkel liste"

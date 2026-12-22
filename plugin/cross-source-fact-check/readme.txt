@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.16.0
+Stable tag: 1.17.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -88,6 +88,15 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.17.0 =
+* New: focus topic list with the shortcode [factchecker_focus] and a block, with options for how the running focus topics are shown.
+* New: "Generate image" per post shows the reasons of the image check and lets you override them.
+* New: repair tasks are shown as striped rows in the admin table. Images from Wikimedia Commons can be taken over in the repair block.
+* Changed: the image filter no longer blocks police pictures. Pictures of missing persons and minors are only used with a neutral local scene.
+* Changed: image sources are tried AI first, and Wikimedia Commons results need a minimum relevance.
+* Changed: default-image cases in the repair block are postponed for 12 hours.
+* Fixed: the repair buttons stay on the Repair tab.
 
 = 1.16.0 =
 * Changed: images for violence and administrative topics use a neutral local scene instead of being left out.
@@ -262,6 +271,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.17.0 =
+Focus topic list with a shortcode and block, a per-post image check with reasons, and a repair table with Commons images. The image filter no longer blocks police pictures. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.
 
 = 1.16.0 =
 New start page layout and feed with focus topics, a source bar on images from secured sources, and neutral scenes for sensitive image topics. No database changes.

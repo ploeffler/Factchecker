@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Czech (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T19:29:19+00:00\n"
+"PO-Revision-Date: 2026-12-22T21:47:53+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -212,7 +212,7 @@ msgstr "Limit převzat z aktualizace, prosím zkontrolujte jej."
 #: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:203
+#: src/Publish/Repair.php:208
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
@@ -542,6 +542,7 @@ msgstr "Poslední chyba:"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
+#: assets/focus-block.js:92
 msgid "Name"
 msgstr "Název"
 
@@ -1281,7 +1282,7 @@ msgstr "Událost"
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:187
+#: src/Focus/Page.php:188
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Hodnocení"
@@ -1362,8 +1363,8 @@ msgstr "Vytvořit stránku (jako koncept)"
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:256
-#: src/Publish/Repair.php:267
+#: src/Publish/Repair.php:261
+#: src/Publish/Repair.php:272
 msgid "Preview"
 msgstr "Náhled"
 
@@ -2197,13 +2198,13 @@ msgstr "Zatím žádná sledovaná témata."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "closed"
 msgstr "uzavřeno"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "running"
 msgstr "probíhá"
 
@@ -3059,8 +3060,8 @@ msgstr "Kvalita kontroly pomocí AI"
 #. translators: %d: days
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:201
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:202
+#: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Posledních %d dní"
@@ -4298,7 +4299,7 @@ msgid "Automatic consistency and evidence check across the sources listed, not a
 msgstr "Automatická kontrola konzistence a důkazů napříč uvedenými zdroji, nikoli nezávislé určení pravdy."
 
 #: src/Display/EventList.php:372
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:189
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
@@ -4306,19 +4307,19 @@ msgid "Country"
 msgstr "Země"
 
 #: src/Display/EventList.php:374
-#: src/Focus/Page.php:185
+#: src/Focus/Page.php:186
 msgid "Filter events"
 msgstr "Filtrovat události"
 
 #: src/Display/EventList.php:377
-#: src/Focus/Page.php:190
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:191
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Vše"
 
 #: src/Display/EventList.php:383
-#: src/Focus/Page.php:203
+#: src/Focus/Page.php:204
 msgid "Filter"
 msgstr "Filtrovat"
 
@@ -4749,6 +4750,17 @@ msgstr "Přiřadit stávající příspěvky ke sledovaným tématům"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Použije pravidla klíčových slov všech sledovaných témat na stávající příspěvky. Nic se neodebírá. Náhled spočítá přiřazení, která by byla přidána."
 
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:151
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d zpráva"
+msgstr[1] "%d zprávy"
+msgstr[2] "%d zpráv"
+
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
 #: assets/focus-block.js:49
@@ -4764,7 +4776,7 @@ msgid "Add to menu"
 msgstr "Přidat do nabídky"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:148
+#: src/Focus/Page.php:149
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -4772,27 +4784,18 @@ msgstr[0] "%d událost"
 msgstr[1] "%d události"
 msgstr[2] "%d událostí"
 
-#. translators: %d: number of reports
-#: src/Focus/Page.php:150
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d zpráva"
-msgstr[1] "%d zprávy"
-msgstr[2] "%d zpráv"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:153
+#: src/Focus/Page.php:154
 #, php-format
 msgid "claims backed: %s"
 msgstr "podložená tvrzení: %s"
 
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:860
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Období"
 
-#: src/Focus/Page.php:277
+#: src/Focus/Page.php:278
 msgid "Open the focus topic page"
 msgstr "Otevřít stránku sledovaného tématu"
 
@@ -4849,9 +4852,9 @@ msgstr "Není co kontrolovat: v období nezůstal žádný příspěvek, který 
 
 #. translators: %s: USD
 #: src/Focus/Reassign.php:599
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:957
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:967
 #, php-format
 msgid "about %s USD"
 msgstr "asi %s USD"
@@ -5472,6 +5475,59 @@ msgstr "Zprávy"
 msgid "Image size"
 msgstr "Velikost obrázku"
 
+#: src/Publish/ImageButton.php:41
+#: src/Publish/ImageButton.php:148
+msgid "Create image"
+msgstr "Vytvořit obrázek"
+
+#: src/Publish/ImageButton.php:63
+msgid "Violence, victims or the dead: no AI image."
+msgstr "Násilí, oběti nebo mrtví: bez obrázku AI."
+
+#: src/Publish/ImageButton.php:71
+msgid "Minors or missing persons without a known place: only a place picture is allowed, and there is no place."
+msgstr "Nezletilí nebo pohřešované osoby bez známého místa: je povolen jen obrázek místa, a místo není."
+
+#: src/Publish/ImageButton.php:77
+msgid "No picture type and no known place: no scene possible."
+msgstr "Žádný typ obrázku a žádné známé místo: scéna není možná."
+
+#: src/Publish/ImageButton.php:83
+msgid "Topic filter: the model said no, or the scene names people."
+msgstr "Filtr tématu: model řekl ne, nebo scéna jmenuje osoby."
+
+#: src/Publish/ImageButton.php:91
+msgid "Tried less than 12 hours ago."
+msgstr "Zkoušeno před méně než 12 hodinami."
+
+#: src/Publish/ImageButton.php:98
+msgid "The image connection has no key, is switched off or has reached its daily limit."
+msgstr "Připojení obrázků nemá klíč, je vypnuté nebo dosáhlo denního limitu."
+
+#: src/Publish/ImageButton.php:105
+msgid "The server cannot draw the AI mark (GD functions missing)."
+msgstr "Server nemůže nakreslit označení AI (chybí funkce GD)."
+
+#: src/Publish/ImageButton.php:119
+msgid "Not allowed."
+msgstr "Nepovoleno."
+
+#: src/Publish/ImageButton.php:149
+msgid "Why there is no AI image yet"
+msgstr "Proč zatím není obrázek AI"
+
+#: src/Publish/ImageButton.php:151
+msgid "can be overruled"
+msgstr "lze přepsat"
+
+#: src/Publish/ImageButton.php:154
+msgid "Try without overruling"
+msgstr "Zkusit bez přepsání"
+
+#: src/Publish/ImageButton.php:156
+msgid "Overrule the soft reasons and try"
+msgstr "Přepsat měkké důvody a zkusit"
+
 #: src/Publish/ImageRepair.php:85
 msgid "Fill in missing featured images"
 msgstr "Doplnit chybějící náhledové obrázky"
@@ -5496,124 +5552,124 @@ msgstr "Doplnit obrazový briefing starších příspěvků"
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Najde příspěvky, jejichž kontrola je starší než obrazový briefing. Náhled ukáže počet volání AI a odhadované náklady, než se na cokoli zeptá. Použít se zeptá jednou na příspěvek, pouze s titulkem a shrnutím, a uloží briefing do kontroly (až 20 příspěvků na kliknutí, kliknutím znovu pokračujte). Příspěvky bez kontroly se přeskakují a nic neběží samo."
 
-#: src/Publish/ImageRepair.php:212
+#: src/Publish/ImageRepair.php:221
 msgid "default image (no AI image because of the topic filter)"
 msgstr "výchozí obrázek (žádný obrázek AI kvůli filtru témat)"
 
-#: src/Publish/ImageRepair.php:215
+#: src/Publish/ImageRepair.php:224
 msgid "source image"
 msgstr "obrázek zdroje"
 
-#: src/Publish/ImageRepair.php:216
+#: src/Publish/ImageRepair.php:225
 msgid "Commons image"
 msgstr "Obrázek z Commons"
 
-#: src/Publish/ImageRepair.php:217
-#: src/Publish/Images.php:427
+#: src/Publish/ImageRepair.php:226
+#: src/Publish/Images.php:429
 msgid "AI image"
 msgstr "Obrázek AI"
 
-#: src/Publish/ImageRepair.php:218
+#: src/Publish/ImageRepair.php:227
 msgid "default image"
 msgstr "výchozí obrázek"
 
-#: src/Publish/ImageRepair.php:219
+#: src/Publish/ImageRepair.php:228
 msgid "no image possible"
 msgstr "žádný obrázek není možný"
 
-#: src/Publish/ImageRepair.php:741
+#: src/Publish/ImageRepair.php:751
 msgid "no picture briefing yet"
 msgstr "zatím žádný obrazový briefing"
 
-#: src/Publish/ImageRepair.php:865
+#: src/Publish/ImageRepair.php:875
 msgid "Replace default images by AI images"
 msgstr "Nahradit výchozí obrázky obrázky AI"
 
-#: src/Publish/ImageRepair.php:879
-#: src/Publish/ImageRepair.php:913
-#: src/Publish/ImageRepair.php:944
+#: src/Publish/ImageRepair.php:889
+#: src/Publish/ImageRepair.php:923
+#: src/Publish/ImageRepair.php:954
 msgid "Featured images are switched off (Images tab). Nothing to do."
 msgstr "Náhledové obrázky jsou vypnuty (karta Obrázky). Není co dělat."
 
 #. translators: 1: posts that got the default or source image, 2: posts that got a better image, 3: posts still waiting
-#: src/Publish/ImageRepair.php:883
+#: src/Publish/ImageRepair.php:893
 #, php-format
 msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
 msgstr "Výchozí obrázek nastaven u %1$d příspěvků, lepší obrázek (zdroj nebo AI) u %2$d. %3$d příspěvků ještě čeká: kliknutím znovu na „Použít“ pokračujte (obrázky AI jen v rámci denního limitu)."
 
 #. translators: %s: USD
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:958
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:968
 msgid "price unknown"
 msgstr "cena není známa"
 
-#: src/Publish/ImageRepair.php:888
-#: src/Publish/ImageRepair.php:922
+#: src/Publish/ImageRepair.php:898
+#: src/Publish/ImageRepair.php:932
 msgid "no limit"
 msgstr "bez limitu"
 
 #. translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today
-#: src/Publish/ImageRepair.php:890
+#: src/Publish/ImageRepair.php:900
 #, php-format
 msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
 msgstr "%1$d příspěvků bez náhledového obrázku: %2$d dostane obrázek zdroje, %3$d výchozí obrázek, %4$d obrázek AI (dalších %5$d by čekalo na zítřejší limit, %6$d nedostane obrázek AI kvůli filtru témat). Náklady na obrázky AI: %7$s. Obrázky AI ještě možné dnes: %8$s."
 
 #. translators: %d: number of posts
-#: src/Publish/ImageRepair.php:894
+#: src/Publish/ImageRepair.php:904
 #, php-format
 msgid "%d get a Commons image."
 msgstr "%d dostane obrázek z Commons."
 
-#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:907
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Žádné obrázkové připojení teď nemůže běžet (klíč, limit nebo denní limit): možné jsou jen výchozí obrázky a obrázky zdrojů."
 
 #. translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting
-#: src/Publish/ImageRepair.php:917
+#: src/Publish/ImageRepair.php:927
 #, php-format
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Nový obrázek u %1$d příspěvků (originál zůstane v knihovně médií): %2$d dostalo obrázek zdroje, Commons nebo AI, %3$d pouze výchozí obrázek (zatím žádný lepší obrázek nebo je dnešní limit AI vyčerpán). %4$d příspěvků stále čeká: klikněte znovu na Použít a pokračujte."
 
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
-#: src/Publish/ImageRepair.php:924
+#: src/Publish/ImageRepair.php:934
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d příspěvků s obrázkem zdroje bez schválených práv k obrázku: %2$d dostane obrázek schváleného zdroje, %3$d obrázek z Commons, %4$d výchozí obrázek, %5$d obrázek AI (%6$d dalších by čekalo na zítřejší limit, %7$d nedostane obrázek AI kvůli filtru témat). Náklady na obrázky AI %8$s. Dnes ještě možné obrázky AI: %9$s."
 
-#: src/Publish/ImageRepair.php:927
+#: src/Publish/ImageRepair.php:937
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Žádné obrazové připojení nyní nemůže běžet (klíč, limit nebo denní limit): možné jsou pouze výchozí, zdrojové a obrázky z Commons."
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
-#: src/Publish/ImageRepair.php:948
+#: src/Publish/ImageRepair.php:958
 #, php-format
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Obrazový briefing doplněn u %1$d příspěvků (jedno volání AI každý). %2$d příspěvků stále čeká: klikněte znovu na Použít a pokračujte. %3$d příspěvků selhalo."
 
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
-#: src/Publish/ImageRepair.php:961
+#: src/Publish/ImageRepair.php:971
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d příspěvků bez obrazového briefingu: jedno volání AI každý (pouze titulek a shrnutí), celkem asi %2$d vstupních a %3$d výstupních tokenů, %4$s (model %5$s). Zatím se na nic neptá: Použít spustí volání, až 20 na kliknutí."
 
-#: src/Publish/ImageRepair.php:973
+#: src/Publish/ImageRepair.php:983
 msgid "no reason in the check"
 msgstr "žádný důvod v kontrole"
 
 #. translators: %d: number of posts shown
-#: src/Publish/ImageRepair.php:998
+#: src/Publish/ImageRepair.php:1008
 #, php-format
 msgid "The first %d posts are listed."
 msgstr "Zobrazeno je prvních %d příspěvků."
 
 #: src/Publish/Images.php:53
-msgid "AI image first, otherwise the image of a source"
-msgstr "nejprve obrázek z AI, jinak obrázek ze zdroje"
+msgid "image of a source, otherwise an AI image, otherwise a Commons image"
+msgstr "obrázek ze zdroje, jinak obrázek AI, jinak obrázek Commons"
 
 #: src/Publish/Images.php:54
-msgid "image of a source, otherwise an AI image"
-msgstr "obrázek ze zdroje, jinak obrázek z AI"
+msgid "image of a source, otherwise a Commons image, otherwise an AI image"
+msgstr "obrázek ze zdroje, jinak obrázek Commons, jinak obrázek AI"
 
 #: src/Publish/Images.php:55
 msgid "image of a source only"
@@ -5643,53 +5699,53 @@ msgstr "Cross-Source Fact Check: výchozí obrázek"
 msgid "Neutral decorative image"
 msgstr "Neutrální dekorativní obrázek"
 
-#: src/Publish/Images.php:399
+#: src/Publish/Images.php:401
 msgid "AI-generated image:"
 msgstr "Obrázek vytvořený AI:"
 
-#: src/Publish/Images.php:410
+#: src/Publish/Images.php:412
 msgid "AI-generated image, not a real photo."
 msgstr "Obrázek vytvořený AI, nikoli skutečná fotografie."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:414
+#: src/Publish/Images.php:416
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Obrázek: %s (obrázek ze zdroje, autorská práva u majitele)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:431
+#: src/Publish/Images.php:433
 #, php-format
 msgid "Image: %s"
 msgstr "Obrázek: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:444
+#: src/Publish/Images.php:446
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Ilustrační obrázek. Foto: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:454
+#: src/Publish/Images.php:456
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Ilustrační obrázek: %s"
 
-#: src/Publish/Images.php:468
+#: src/Publish/Images.php:470
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:470
+#: src/Publish/Images.php:472
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Ilustrační obrázek. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:833
+#: src/Publish/Images.php:878
 msgid "The AI mark could not be added to the image."
 msgstr "Označení AI se nepodařilo přidat k obrázku."
 
-#: src/Publish/Images.php:843
+#: src/Publish/Images.php:888
 msgid "The image service returned no usable image."
 msgstr "Obrazová služba nevrátila použitelný obrázek."
 
@@ -5950,45 +6006,45 @@ msgstr[2] "+%d článků"
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s patří témuž vlastníkovi (%2$s)."
 
-#: src/Publish/Repair.php:43
+#: src/Publish/Repair.php:48
 msgid "Fix headings in posts"
 msgstr "Opravit mezititulky v příspěvcích"
 
-#: src/Publish/Repair.php:44
+#: src/Publish/Repair.php:49
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr "Mění řádky „## Mezititulek“, které se zobrazují jako prostý text, na skutečné mezititulky."
 
-#: src/Publish/Repair.php:47
+#: src/Publish/Repair.php:52
 msgid "Merge duplicate sections"
 msgstr "Sloučit duplicitní rubriky"
 
-#: src/Publish/Repair.php:48
+#: src/Publish/Repair.php:53
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr "Slučuje kategorie se stejným významem (například Sports a Sport) a přesouvá jejich příspěvky do té, která zůstane."
 
-#: src/Publish/Repair.php:51
+#: src/Publish/Repair.php:56
 msgid "Remove duplicate event posts"
 msgstr "Odstranit duplicitní příspěvky událostí"
 
-#: src/Publish/Repair.php:52
+#: src/Publish/Repair.php:57
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Pokud k jedné události existuje více příspěvků, ponechá nejstarší a ostatní přesune do koše (lze je obnovit). Navazující příspěvky a příspěvky, které jste sami upravili, se ponechají."
 
-#: src/Publish/Repair.php:249
+#: src/Publish/Repair.php:254
 msgid "Repair existing posts"
 msgstr "Opravit existující příspěvky"
 
-#: src/Publish/Repair.php:250
+#: src/Publish/Repair.php:255
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Nic z toho neběží samo. Nejdřív náhled, potom použití. Příspěvky, které jste upravili sami, se přeskočí."
 
-#: src/Publish/Repair.php:268
-#: src/Publish/Repair.php:278
+#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:283
 msgid "Apply"
 msgstr "Použít"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:278
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -5997,7 +6053,7 @@ msgstr[1] "Opraveny %d příspěvky."
 msgstr[2] "Opraveno %d příspěvků."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:276
+#: src/Publish/Repair.php:281
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -6245,6 +6301,7 @@ msgid "Display"
 msgstr "Zobrazení"
 
 #: assets/banner-block.js:12
+#: assets/focus-block.js:101
 msgid "List"
 msgstr "Seznam"
 
@@ -6284,6 +6341,99 @@ msgstr "Záhlaví a časová osa událostí sledovaného tématu."
 msgid "Slug of the focus topic"
 msgstr "Slug sledovaného tématu"
 
+#: assets/focus-block.js:87
+#: assets/focus-block.js:118
+msgid "Focus topic list"
+msgstr "Seznam témat"
+
+#: assets/focus-block.js:88
+msgid "Number of topics"
+msgstr "Počet témat"
+
+#: assets/focus-block.js:89
+msgid "Order"
+msgstr "Řazení"
+
+#: assets/focus-block.js:90
+msgid "Most reports"
+msgstr "Nejvíce zpráv"
+
+#: assets/focus-block.js:91
+msgid "Most recent"
+msgstr "Nejnovější"
+
+#: assets/focus-block.js:94
+msgid "Topics shown"
+msgstr "Zobrazená témata"
+
+#: assets/focus-block.js:95
+msgid "All topics"
+msgstr "Všechna témata"
+
+#: assets/focus-block.js:96
+msgid "Running topics only"
+msgstr "Pouze probíhající témata"
+
+#: assets/focus-block.js:98
+msgid "Layout"
+msgstr "Rozložení"
+
+#: assets/focus-block.js:99
+msgid "Simple list"
+msgstr "Jednoduchý seznam"
+
+#: assets/focus-block.js:100
+msgid "Grid"
+msgstr "Mřížka"
+
+#: assets/focus-block.js:102
+msgid "Cards"
+msgstr "Karty"
+
+#: assets/focus-block.js:104
+msgid "Columns (grid)"
+msgstr "Sloupce (mřížka)"
+
+#: assets/focus-block.js:105
+msgid "Show picture"
+msgstr "Zobrazit obrázek"
+
+#: assets/focus-block.js:106
+msgid "Picture shape"
+msgstr "Tvar obrázku"
+
+#: assets/focus-block.js:107
+msgid "Wide"
+msgstr "Široký"
+
+#: assets/focus-block.js:108
+msgid "Square"
+msgstr "Čtverec"
+
+#: assets/focus-block.js:109
+msgid "Round"
+msgstr "Kulatý"
+
+#: assets/focus-block.js:111
+msgid "Show title"
+msgstr "Zobrazit nadpis"
+
+#: assets/focus-block.js:112
+msgid "Show subtitle (description)"
+msgstr "Zobrazit podnadpis (popis)"
+
+#: assets/focus-block.js:113
+msgid "Show number of reports"
+msgstr "Zobrazit počet zpráv"
+
+#: assets/focus-block.js:114
+msgid "Show date of latest report"
+msgstr "Zobrazit datum nejnovější zprávy"
+
+#: assets/focus-block.js:119
+msgid "Overview of the focus topics with pictures, titles and counters."
+msgstr "Přehled témat s obrázky, nadpisy a počítadly."
+
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
 msgid "Top keywords"
@@ -6304,95 +6454,3 @@ msgstr "Alespoň tolik příspěvků"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Zobrazit počet příspěvků"
-
-#: assets/focus-block.js
-msgid "Focus topic list"
-msgstr "Seznam témat"
-
-#: assets/focus-block.js
-msgid "Overview of the focus topics with pictures, titles and counters."
-msgstr "Přehled témat s obrázky, nadpisy a počítadly."
-
-#: assets/focus-block.js
-msgid "Number of topics"
-msgstr "Počet témat"
-
-#: assets/focus-block.js
-msgid "Order"
-msgstr "Řazení"
-
-#: assets/focus-block.js
-msgid "Most reports"
-msgstr "Nejvíce zpráv"
-
-#: assets/focus-block.js
-msgid "Most recent"
-msgstr "Nejnovější"
-
-#: assets/focus-block.js
-msgid "Topics shown"
-msgstr "Zobrazená témata"
-
-#: assets/focus-block.js
-msgid "All topics"
-msgstr "Všechna témata"
-
-#: assets/focus-block.js
-msgid "Running topics only"
-msgstr "Pouze probíhající témata"
-
-#: assets/focus-block.js
-msgid "Layout"
-msgstr "Rozložení"
-
-#: assets/focus-block.js
-msgid "Grid"
-msgstr "Mřížka"
-
-#: assets/focus-block.js
-msgid "Cards"
-msgstr "Karty"
-
-#: assets/focus-block.js
-msgid "Columns (grid)"
-msgstr "Sloupce (mřížka)"
-
-#: assets/focus-block.js
-msgid "Show picture"
-msgstr "Zobrazit obrázek"
-
-#: assets/focus-block.js
-msgid "Picture shape"
-msgstr "Tvar obrázku"
-
-#: assets/focus-block.js
-msgid "Wide"
-msgstr "Široký"
-
-#: assets/focus-block.js
-msgid "Square"
-msgstr "Čtverec"
-
-#: assets/focus-block.js
-msgid "Round"
-msgstr "Kulatý"
-
-#: assets/focus-block.js
-msgid "Show title"
-msgstr "Zobrazit nadpis"
-
-#: assets/focus-block.js
-msgid "Show subtitle (description)"
-msgstr "Zobrazit podnadpis (popis)"
-
-#: assets/focus-block.js
-msgid "Show number of reports"
-msgstr "Zobrazit počet zpráv"
-
-#: assets/focus-block.js
-msgid "Show date of latest report"
-msgstr "Zobrazit datum nejnovější zprávy"
-
-#: assets/focus-block.js
-msgid "Simple list"
-msgstr "Jednoduchý seznam"

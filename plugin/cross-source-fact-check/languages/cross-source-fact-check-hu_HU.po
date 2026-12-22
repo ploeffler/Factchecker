@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Hungarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T19:29:20+00:00\n"
+"PO-Revision-Date: 2026-12-22T21:47:53+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -212,7 +212,7 @@ msgstr "A frissítéskor átvett korlát, kérjük, ellenőrizd."
 #: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:203
+#: src/Publish/Repair.php:208
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
@@ -542,6 +542,7 @@ msgstr "Utolsó hiba:"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
+#: assets/focus-block.js:92
 msgid "Name"
 msgstr "Név"
 
@@ -1277,7 +1278,7 @@ msgstr "Esemény"
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:187
+#: src/Focus/Page.php:188
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Értékelés"
@@ -1358,8 +1359,8 @@ msgstr "Oldal létrehozása (vázlatként)"
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:256
-#: src/Publish/Repair.php:267
+#: src/Publish/Repair.php:261
+#: src/Publish/Repair.php:272
 msgid "Preview"
 msgstr "Előnézet"
 
@@ -2193,13 +2194,13 @@ msgstr "Még nincsenek fókusztémák."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "closed"
 msgstr "lezárva"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "running"
 msgstr "folyamatban"
 
@@ -3050,8 +3051,8 @@ msgstr "Az MI-ellenőrzés minősége"
 #. translators: %d: days
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:201
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:202
+#: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Utolsó %d nap"
@@ -4288,7 +4289,7 @@ msgid "Automatic consistency and evidence check across the sources listed, not a
 msgstr "Automatikus következetességi és bizonyítékellenőrzés a felsorolt források között, nem a valóság független megállapítása."
 
 #: src/Display/EventList.php:372
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:189
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
@@ -4296,19 +4297,19 @@ msgid "Country"
 msgstr "Ország"
 
 #: src/Display/EventList.php:374
-#: src/Focus/Page.php:185
+#: src/Focus/Page.php:186
 msgid "Filter events"
 msgstr "Események szűrése"
 
 #: src/Display/EventList.php:377
-#: src/Focus/Page.php:190
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:191
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Mind"
 
 #: src/Display/EventList.php:383
-#: src/Focus/Page.php:203
+#: src/Focus/Page.php:204
 msgid "Filter"
 msgstr "Szűrés"
 
@@ -4737,6 +4738,16 @@ msgstr "Meglévő bejegyzések hozzárendelése fókusztémákhoz"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Az összes fókusztéma kulcsszószabályait alkalmazza a meglévő bejegyzésekre. Semmi sem törlődik. Az előnézet megszámolja a hozzáadandó hozzárendeléseket."
 
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:151
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d jelentés"
+msgstr[1] "%d jelentés"
+
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
 #: assets/focus-block.js:49
@@ -4752,33 +4763,25 @@ msgid "Add to menu"
 msgstr "Hozzáadás a menühöz"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:148
+#: src/Focus/Page.php:149
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
 msgstr[0] "%d esemény"
 msgstr[1] "%d esemény"
 
-#. translators: %d: number of reports
-#: src/Focus/Page.php:150
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d jelentés"
-msgstr[1] "%d jelentés"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:153
+#: src/Focus/Page.php:154
 #, php-format
 msgid "claims backed: %s"
 msgstr "alátámasztott állítások: %s"
 
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:860
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Időszak"
 
-#: src/Focus/Page.php:277
+#: src/Focus/Page.php:278
 msgid "Open the focus topic page"
 msgstr "A fókusztéma oldalának megnyitása"
 
@@ -4835,9 +4838,9 @@ msgstr "Nincs mit ellenőrizni: az időszakban nem maradt olyan bejegyzés, amel
 
 #. translators: %s: USD
 #: src/Focus/Reassign.php:599
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:957
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:967
 #, php-format
 msgid "about %s USD"
 msgstr "kb. %s USD"
@@ -5457,6 +5460,59 @@ msgstr "Hírek"
 msgid "Image size"
 msgstr "Képméret"
 
+#: src/Publish/ImageButton.php:41
+#: src/Publish/ImageButton.php:148
+msgid "Create image"
+msgstr "Kép létrehozása"
+
+#: src/Publish/ImageButton.php:63
+msgid "Violence, victims or the dead: no AI image."
+msgstr "Erőszak, áldozatok vagy halottak: nincs MI-kép."
+
+#: src/Publish/ImageButton.php:71
+msgid "Minors or missing persons without a known place: only a place picture is allowed, and there is no place."
+msgstr "Kiskorúak vagy eltűnt személyek ismert hely nélkül: csak helykép engedélyezett, és nincs hely."
+
+#: src/Publish/ImageButton.php:77
+msgid "No picture type and no known place: no scene possible."
+msgstr "Nincs képtípus és nincs ismert hely: nem lehetséges jelenet."
+
+#: src/Publish/ImageButton.php:83
+msgid "Topic filter: the model said no, or the scene names people."
+msgstr "Témaszűrő: a modell nemet mondott, vagy a jelenet személyeket nevez meg."
+
+#: src/Publish/ImageButton.php:91
+msgid "Tried less than 12 hours ago."
+msgstr "12 óránál régebben próbálták."
+
+#: src/Publish/ImageButton.php:98
+msgid "The image connection has no key, is switched off or has reached its daily limit."
+msgstr "A képkapcsolatnak nincs kulcsa, ki van kapcsolva, vagy elérte a napi limitet."
+
+#: src/Publish/ImageButton.php:105
+msgid "The server cannot draw the AI mark (GD functions missing)."
+msgstr "A szerver nem tudja kirajzolni az MI-jelölést (hiányoznak a GD-függvények)."
+
+#: src/Publish/ImageButton.php:119
+msgid "Not allowed."
+msgstr "Nem engedélyezett."
+
+#: src/Publish/ImageButton.php:149
+msgid "Why there is no AI image yet"
+msgstr "Miért nincs még MI-kép"
+
+#: src/Publish/ImageButton.php:151
+msgid "can be overruled"
+msgstr "felülbírálható"
+
+#: src/Publish/ImageButton.php:154
+msgid "Try without overruling"
+msgstr "Próbálkozás felülbírálás nélkül"
+
+#: src/Publish/ImageButton.php:156
+msgid "Overrule the soft reasons and try"
+msgstr "Lágy okok felülbírálása és próbálkozás"
+
 #: src/Publish/ImageRepair.php:85
 msgid "Fill in missing featured images"
 msgstr "Hiányzó kiemelt képek pótlása"
@@ -5481,124 +5537,124 @@ msgstr "A régebbi bejegyzések képi eligazításának pótlása"
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Megkeresi azokat a bejegyzéseket, amelyek ellenőrzése a képi eligazítás előtti. Az előnézet megmutatja az AI-hívások számát és a becsült költséget, mielőtt bármit kérdezne. Az Alkalmaz bejegyzésenként egyszer kérdez, csak a címmel és az összefoglalóval, és eltárolja az eligazítást az ellenőrzésben (kattintásonként legfeljebb 20 bejegyzés, kattintson újra a folytatáshoz). Az ellenőrzés nélküli bejegyzések kimaradnak, és semmi nem fut magától."
 
-#: src/Publish/ImageRepair.php:212
+#: src/Publish/ImageRepair.php:221
 msgid "default image (no AI image because of the topic filter)"
 msgstr "alapértelmezett kép (nincs MI-kép a témaszűrő miatt)"
 
-#: src/Publish/ImageRepair.php:215
+#: src/Publish/ImageRepair.php:224
 msgid "source image"
 msgstr "forráskép"
 
-#: src/Publish/ImageRepair.php:216
+#: src/Publish/ImageRepair.php:225
 msgid "Commons image"
 msgstr "Commons-kép"
 
-#: src/Publish/ImageRepair.php:217
-#: src/Publish/Images.php:427
+#: src/Publish/ImageRepair.php:226
+#: src/Publish/Images.php:429
 msgid "AI image"
 msgstr "MI-kép"
 
-#: src/Publish/ImageRepair.php:218
+#: src/Publish/ImageRepair.php:227
 msgid "default image"
 msgstr "alapértelmezett kép"
 
-#: src/Publish/ImageRepair.php:219
+#: src/Publish/ImageRepair.php:228
 msgid "no image possible"
 msgstr "nem lehetséges kép"
 
-#: src/Publish/ImageRepair.php:741
+#: src/Publish/ImageRepair.php:751
 msgid "no picture briefing yet"
 msgstr "még nincs képi eligazítás"
 
-#: src/Publish/ImageRepair.php:865
+#: src/Publish/ImageRepair.php:875
 msgid "Replace default images by AI images"
 msgstr "Alapértelmezett képek cseréje MI-képekre"
 
-#: src/Publish/ImageRepair.php:879
-#: src/Publish/ImageRepair.php:913
-#: src/Publish/ImageRepair.php:944
+#: src/Publish/ImageRepair.php:889
+#: src/Publish/ImageRepair.php:923
+#: src/Publish/ImageRepair.php:954
 msgid "Featured images are switched off (Images tab). Nothing to do."
 msgstr "A kiemelt képek ki vannak kapcsolva (Képek lap). Nincs teendő."
 
 #. translators: 1: posts that got the default or source image, 2: posts that got a better image, 3: posts still waiting
-#: src/Publish/ImageRepair.php:883
+#: src/Publish/ImageRepair.php:893
 #, php-format
 msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
 msgstr "Alapértelmezett kép beállítva %1$d bejegyzésnél, jobb kép (forrás vagy MI) %2$d bejegyzésnél. Még %3$d bejegyzés vár: a folytatáshoz kattintson újra az „Alkalmaz” gombra (MI-képek csak a napi korláton belül)."
 
 #. translators: %s: USD
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:958
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:968
 msgid "price unknown"
 msgstr "az ár ismeretlen"
 
-#: src/Publish/ImageRepair.php:888
-#: src/Publish/ImageRepair.php:922
+#: src/Publish/ImageRepair.php:898
+#: src/Publish/ImageRepair.php:932
 msgid "no limit"
 msgstr "nincs korlát"
 
 #. translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today
-#: src/Publish/ImageRepair.php:890
+#: src/Publish/ImageRepair.php:900
 #, php-format
 msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
 msgstr "%1$d bejegyzés kiemelt kép nélkül: %2$d forrásképet kap, %3$d az alapértelmezett képet, %4$d MI-képet (további %5$d a holnapi korlátra várna, %6$d a témaszűrő miatt nem kap MI-képet). Az MI-képek költsége: %7$s. Ma még lehetséges MI-képek: %8$s."
 
 #. translators: %d: number of posts
-#: src/Publish/ImageRepair.php:894
+#: src/Publish/ImageRepair.php:904
 #, php-format
 msgid "%d get a Commons image."
 msgstr "%d Commons-képet kap."
 
-#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:907
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Jelenleg egyetlen képkapcsolat sem futhat (kulcs, korlát vagy napi korlát): csak alapértelmezett és forrásképek lehetségesek."
 
 #. translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting
-#: src/Publish/ImageRepair.php:917
+#: src/Publish/ImageRepair.php:927
 #, php-format
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Új kép %1$d bejegyzésen (az eredeti a médiatárban marad): %2$d forrás-, Commons- vagy AI-képet kapott, %3$d csak az alapértelmezett képet (még nincs jobb kép, vagy a mai AI-limit elfogyott). %4$d bejegyzés még vár: kattintson újra az Alkalmaz gombra a folytatáshoz."
 
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
-#: src/Publish/ImageRepair.php:924
+#: src/Publish/ImageRepair.php:934
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d bejegyzés jóváhagyott képhjogok nélküli forrásképpel: %2$d jóváhagyott forrás képét kapja, %3$d Commons-képet, %4$d az alapértelmezett képet, %5$d AI-képet (%6$d további várna a holnapi limitre, %7$d nem kap AI-képet a témaszűrő miatt). Az AI-képek költsége %8$s. Ma még lehetséges AI-képek: %9$s."
 
-#: src/Publish/ImageRepair.php:927
+#: src/Publish/ImageRepair.php:937
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Most egyetlen képkapcsolat sem futhat (kulcs, limit vagy napi limit): csak alapértelmezett, forrás- és Commons-képek lehetségesek."
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
-#: src/Publish/ImageRepair.php:948
+#: src/Publish/ImageRepair.php:958
 #, php-format
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Képi eligazítás hozzáadva %1$d bejegyzéshez (egy-egy AI-hívás). %2$d bejegyzés még vár: kattintson újra az Alkalmaz gombra a folytatáshoz. %3$d bejegyzés sikertelen."
 
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
-#: src/Publish/ImageRepair.php:961
+#: src/Publish/ImageRepair.php:971
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d bejegyzés képi eligazítás nélkül: egy-egy AI-hívás (csak cím és összefoglaló), összesen körülbelül %2$d bemeneti és %3$d kimeneti token, %4$s (modell: %5$s). Még semmit nem kérdez: az Alkalmaz elindítja a hívásokat, kattintásonként legfeljebb 20-at."
 
-#: src/Publish/ImageRepair.php:973
+#: src/Publish/ImageRepair.php:983
 msgid "no reason in the check"
 msgstr "nincs ok az ellenőrzésben"
 
 #. translators: %d: number of posts shown
-#: src/Publish/ImageRepair.php:998
+#: src/Publish/ImageRepair.php:1008
 #, php-format
 msgid "The first %d posts are listed."
 msgstr "Az első %d bejegyzés látható."
 
 #: src/Publish/Images.php:53
-msgid "AI image first, otherwise the image of a source"
-msgstr "Először MI-kép, egyébként egy forrás képe"
+msgid "image of a source, otherwise an AI image, otherwise a Commons image"
+msgstr "forrás képe, különben MI-kép, különben Commons-kép"
 
 #: src/Publish/Images.php:54
-msgid "image of a source, otherwise an AI image"
-msgstr "egy forrás képe, egyébként MI-kép"
+msgid "image of a source, otherwise a Commons image, otherwise an AI image"
+msgstr "forrás képe, különben Commons-kép, különben MI-kép"
 
 #: src/Publish/Images.php:55
 msgid "image of a source only"
@@ -5628,53 +5684,53 @@ msgstr "Cross-Source Fact Check: alapértelmezett kép"
 msgid "Neutral decorative image"
 msgstr "Semleges dekorációs kép"
 
-#: src/Publish/Images.php:399
+#: src/Publish/Images.php:401
 msgid "AI-generated image:"
 msgstr "MI által generált kép:"
 
-#: src/Publish/Images.php:410
+#: src/Publish/Images.php:412
 msgid "AI-generated image, not a real photo."
 msgstr "MI által generált kép, nem valódi fénykép."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:414
+#: src/Publish/Images.php:416
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Kép: %s (forrásból származó kép, a szerzői jog a tulajdonosé)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:431
+#: src/Publish/Images.php:433
 #, php-format
 msgid "Image: %s"
 msgstr "Kép: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:444
+#: src/Publish/Images.php:446
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Illusztráció. Fotó: %1$s, %2$s, a Wikimedia Commonsról"
 
 #. translators: %s: author
-#: src/Publish/Images.php:454
+#: src/Publish/Images.php:456
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Illusztráció: %s"
 
-#: src/Publish/Images.php:468
+#: src/Publish/Images.php:470
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:470
+#: src/Publish/Images.php:472
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Illusztráció. Fotó: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:833
+#: src/Publish/Images.php:878
 msgid "The AI mark could not be added to the image."
 msgstr "Az MI-jelölést nem sikerült hozzáadni a képhez."
 
-#: src/Publish/Images.php:843
+#: src/Publish/Images.php:888
 msgid "The image service returned no usable image."
 msgstr "A képszolgáltatás nem adott vissza használható képet."
 
@@ -5931,45 +5987,45 @@ msgstr[1] "+%d cikk"
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s ugyanahhoz a tulajdonoshoz tartozik (%2$s)."
 
-#: src/Publish/Repair.php:43
+#: src/Publish/Repair.php:48
 msgid "Fix headings in posts"
 msgstr "Alcímek javítása a bejegyzésekben"
 
-#: src/Publish/Repair.php:44
+#: src/Publish/Repair.php:49
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr "A sima szövegként megjelenő „## Alcím” sorokat valódi alcímekké alakítja."
 
-#: src/Publish/Repair.php:47
+#: src/Publish/Repair.php:52
 msgid "Merge duplicate sections"
 msgstr "Duplikált rovatok egyesítése"
 
-#: src/Publish/Repair.php:48
+#: src/Publish/Repair.php:53
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr "Egyesíti az azonos jelentésű kategóriákat (például Sports és Sport), és bejegyzéseiket abba helyezi át, amelyik megmarad."
 
-#: src/Publish/Repair.php:51
+#: src/Publish/Repair.php:56
 msgid "Remove duplicate event posts"
 msgstr "Ismétlődő eseményhozzászólások eltávolítása"
 
-#: src/Publish/Repair.php:52
+#: src/Publish/Repair.php:57
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Ha egy eseményhez több bejegyzés is tartozik, a legrégebbit megtartja, a többit a lomtárba helyezi (visszaállíthatók). A követő bejegyzések és az Ön által szerkesztett bejegyzések megmaradnak."
 
-#: src/Publish/Repair.php:249
+#: src/Publish/Repair.php:254
 msgid "Repair existing posts"
 msgstr "Meglévő bejegyzések javítása"
 
-#: src/Publish/Repair.php:250
+#: src/Publish/Repair.php:255
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Itt semmi sem fut magától. Először az előnézet, aztán az alkalmazás. A saját kezűleg szerkesztett bejegyzések kimaradnak."
 
-#: src/Publish/Repair.php:268
-#: src/Publish/Repair.php:278
+#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:283
 msgid "Apply"
 msgstr "Alkalmazás"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:278
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -5977,7 +6033,7 @@ msgstr[0] "%d bejegyzés javítva."
 msgstr[1] "%d bejegyzés javítva."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:276
+#: src/Publish/Repair.php:281
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -6224,6 +6280,7 @@ msgid "Display"
 msgstr "Megjelenítés"
 
 #: assets/banner-block.js:12
+#: assets/focus-block.js:101
 msgid "List"
 msgstr "Lista"
 
@@ -6263,6 +6320,99 @@ msgstr "Egy fókusztéma eseményeinek fejléce és idővonala."
 msgid "Slug of the focus topic"
 msgstr "A fókusztéma slugja"
 
+#: assets/focus-block.js:87
+#: assets/focus-block.js:118
+msgid "Focus topic list"
+msgstr "Fókusztémák listája"
+
+#: assets/focus-block.js:88
+msgid "Number of topics"
+msgstr "Témák száma"
+
+#: assets/focus-block.js:89
+msgid "Order"
+msgstr "Sorrend"
+
+#: assets/focus-block.js:90
+msgid "Most reports"
+msgstr "A legtöbb jelentés"
+
+#: assets/focus-block.js:91
+msgid "Most recent"
+msgstr "Legutóbbi"
+
+#: assets/focus-block.js:94
+msgid "Topics shown"
+msgstr "Megjelenített témák"
+
+#: assets/focus-block.js:95
+msgid "All topics"
+msgstr "Minden téma"
+
+#: assets/focus-block.js:96
+msgid "Running topics only"
+msgstr "Csak a futó témák"
+
+#: assets/focus-block.js:98
+msgid "Layout"
+msgstr "Elrendezés"
+
+#: assets/focus-block.js:99
+msgid "Simple list"
+msgstr "Egyszerű lista"
+
+#: assets/focus-block.js:100
+msgid "Grid"
+msgstr "Rács"
+
+#: assets/focus-block.js:102
+msgid "Cards"
+msgstr "Kártyák"
+
+#: assets/focus-block.js:104
+msgid "Columns (grid)"
+msgstr "Oszlopok (rács)"
+
+#: assets/focus-block.js:105
+msgid "Show picture"
+msgstr "Kép megjelenítése"
+
+#: assets/focus-block.js:106
+msgid "Picture shape"
+msgstr "Kép alakja"
+
+#: assets/focus-block.js:107
+msgid "Wide"
+msgstr "Széles"
+
+#: assets/focus-block.js:108
+msgid "Square"
+msgstr "Négyzet"
+
+#: assets/focus-block.js:109
+msgid "Round"
+msgstr "Kör"
+
+#: assets/focus-block.js:111
+msgid "Show title"
+msgstr "Cím megjelenítése"
+
+#: assets/focus-block.js:112
+msgid "Show subtitle (description)"
+msgstr "Alcím (leírás) megjelenítése"
+
+#: assets/focus-block.js:113
+msgid "Show number of reports"
+msgstr "Jelentések számának megjelenítése"
+
+#: assets/focus-block.js:114
+msgid "Show date of latest report"
+msgstr "A legutóbbi jelentés dátumának megjelenítése"
+
+#: assets/focus-block.js:119
+msgid "Overview of the focus topics with pictures, titles and counters."
+msgstr "A fókusztémák áttekintése képekkel, címekkel és számlálókkal."
+
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
 msgid "Top keywords"
@@ -6283,95 +6433,3 @@ msgstr "Legalább ennyi bejegyzés"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "A bejegyzések számának megjelenítése"
-
-#: assets/focus-block.js
-msgid "Focus topic list"
-msgstr "Fókusztémák listája"
-
-#: assets/focus-block.js
-msgid "Overview of the focus topics with pictures, titles and counters."
-msgstr "A fókusztémák áttekintése képekkel, címekkel és számlálókkal."
-
-#: assets/focus-block.js
-msgid "Number of topics"
-msgstr "Témák száma"
-
-#: assets/focus-block.js
-msgid "Order"
-msgstr "Sorrend"
-
-#: assets/focus-block.js
-msgid "Most reports"
-msgstr "A legtöbb jelentés"
-
-#: assets/focus-block.js
-msgid "Most recent"
-msgstr "Legutóbbi"
-
-#: assets/focus-block.js
-msgid "Topics shown"
-msgstr "Megjelenített témák"
-
-#: assets/focus-block.js
-msgid "All topics"
-msgstr "Minden téma"
-
-#: assets/focus-block.js
-msgid "Running topics only"
-msgstr "Csak a futó témák"
-
-#: assets/focus-block.js
-msgid "Layout"
-msgstr "Elrendezés"
-
-#: assets/focus-block.js
-msgid "Grid"
-msgstr "Rács"
-
-#: assets/focus-block.js
-msgid "Cards"
-msgstr "Kártyák"
-
-#: assets/focus-block.js
-msgid "Columns (grid)"
-msgstr "Oszlopok (rács)"
-
-#: assets/focus-block.js
-msgid "Show picture"
-msgstr "Kép megjelenítése"
-
-#: assets/focus-block.js
-msgid "Picture shape"
-msgstr "Kép alakja"
-
-#: assets/focus-block.js
-msgid "Wide"
-msgstr "Széles"
-
-#: assets/focus-block.js
-msgid "Square"
-msgstr "Négyzet"
-
-#: assets/focus-block.js
-msgid "Round"
-msgstr "Kör"
-
-#: assets/focus-block.js
-msgid "Show title"
-msgstr "Cím megjelenítése"
-
-#: assets/focus-block.js
-msgid "Show subtitle (description)"
-msgstr "Alcím (leírás) megjelenítése"
-
-#: assets/focus-block.js
-msgid "Show number of reports"
-msgstr "Jelentések számának megjelenítése"
-
-#: assets/focus-block.js
-msgid "Show date of latest report"
-msgstr "A legutóbbi jelentés dátumának megjelenítése"
-
-#: assets/focus-block.js
-msgid "Simple list"
-msgstr "Egyszerű lista"
