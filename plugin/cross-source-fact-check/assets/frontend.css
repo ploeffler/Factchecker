@@ -702,34 +702,58 @@
 	margin-inline-start: .35em;
 }
 
-/* Focus topics as text-only cards */
-.fc-focus-cards {
-	list-style: none;
-	padding: 0;
-	margin: 1.5em 0;
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-	gap: 1em;
+/* Front page section of focus topics, below the grid */
+.fc-focus-home {
+	margin: 2em 0;
 }
-.fc-focus-card a {
-	display: block;
-	height: 100%;
-	padding: 1em;
+.fc-focus-pairs {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5em;
+}
+.fc-focus-topic,
+.fc-focus-wide {
 	border: 1px solid var(--fc-line);
 	border-radius: var(--fc-radius);
-	color: inherit;
-	text-decoration: none;
+	padding: 1em 1.2em;
 }
-.fc-focus-card a:hover {
-	border-color: currentColor;
-}
-.fc-focus-card__name {
-	display: block;
-	font-weight: 600;
+.fc-focus-topic h3,
+.fc-focus-wide__title {
+	margin: 0 0 .5em;
+	font-size: 1.1em;
 	line-height: 1.25;
 }
-.fc-focus-card__meta {
+.fc-focus-topic ul,
+.fc-focus-wide__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.fc-focus-topic li,
+.fc-focus-wide__list li {
+	padding: .35em 0;
+	border-top: 1px solid var(--fc-line);
+	font-size: .95em;
+	line-height: 1.3;
+}
+.fc-focus-wide {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+	gap: 1.2em;
+	align-items: start;
+	margin-top: 1.5em;
+}
+.fc-focus-wide__media img {
 	display: block;
-	margin-top: .35em;
-	font-size: .85em;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--fc-radius);
+}
+@media (max-width: 781px) {
+	.fc-focus-pairs,
+	.fc-focus-wide {
+		grid-template-columns: 1fr;
+	}
 }
