@@ -120,22 +120,22 @@ foreach ( $posts as $post ) {
 	$posts_by_id[ $id ] = $post;
 }
 
-$post_statuses  = array_fill_keys( FC_STAGE3_STATUSES, 0 );
-$claim_statuses = $post_statuses;
-$seen           = array();
-$posts_confirmed = 0;
-$claims_total    = 0;
-$claims_confirmed = 0;
-$claims_quoted   = 0;
-$claims_unquoted = 0;
+$post_statuses       = array_fill_keys( FC_STAGE3_STATUSES, 0 );
+$claim_statuses      = $post_statuses;
+$seen                = array();
+$posts_confirmed     = 0;
+$claims_total        = 0;
+$claims_confirmed    = 0;
+$claims_quoted       = 0;
+$claims_unquoted     = 0;
 $claims_unverifiable = 0;
 $posts_unverifiable  = 0;
-$covered_posts   = 0;
-$covered_claims  = 0;
-$wrong_posts     = array();
-$wrong_claims    = 0;
-$claims_by_post  = array();
-$unquoted_by_post = array();
+$covered_posts       = 0;
+$covered_claims      = 0;
+$wrong_posts         = array();
+$wrong_claims        = 0;
+$claims_by_post      = array();
+$unquoted_by_post    = array();
 
 foreach ( $results as $result ) {
 	$id = (int) ( $result['id'] ?? 0 );
