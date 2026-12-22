@@ -100,4 +100,37 @@ final class FocusListTest extends TestCase {
 		);
 		$this->assertSame( $block, $shortcode );
 	}
+
+	public function test_running_topics_keep_the_plain_list_without_appearance_attributes(): void {
+		$this->assertSame( 'simple', \Factchecker\Focus\Page::running_layout( array() ) );
+		$this->assertSame(
+			'simple',
+			\Factchecker\Focus\Page::running_layout(
+				array(
+					'count'      => '3',
+					'count_show' => '0',
+				)
+			)
+		);
+		$this->assertSame(
+			'simple',
+			\Factchecker\Focus\Page::running_layout(
+				array(
+					'layout' => 'simple',
+					'image'  => '1',
+				)
+			)
+		);
+	}
+
+	public function test_running_topics_take_the_list_layouts(): void {
+		$this->assertSame( 'cards', \Factchecker\Focus\Page::running_layout( array( 'layout' => 'cards' ) ) );
+		$this->assertSame( 'grid', \Factchecker\Focus\Page::running_layout( array( 'image' => '1' ) ) );
+	}
+
+	public function test_running_block_shares_the_list_fields_except_the_status(): void {
+		$fields = array_keys( FocusList::FIELDS );
+		$block  = array_keys( \Factchecker\Focus\Page::running_attributes() );
+		$this->assertSame( array_values( array_diff( $fields, array( 'status' ) ) ), $block );
+	}
 }

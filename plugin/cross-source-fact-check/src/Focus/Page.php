@@ -65,6 +65,7 @@ final class Page {
 				'editor_script'   => 'factchecker-focus-block',
 				'style'           => Frontend::STYLE,
 				'render_callback' => array( self::class, 'running' ),
+				'attributes'      => self::running_attributes(),
 			)
 		);
 	}
@@ -303,12 +304,75 @@ final class Page {
 	}
 
 	/**
-	 * Block and shortcode: list of the running focus topics.
+	 * Block attributes of the running topics: the fields of the focus list without the status,
+	 * with the plain list as the default layout.
+	 *
+	 * @return array<string,array{type:string,default:mixed}>
 	 */
-	public static function running(): string {
+	public static function running_attributes(): array {
+		$attributes = array();
+		foreach ( FocusList::FIELDS as $name => $field ) {
+			if ( 'status' === $name ) {
+				continue;
+			}
+			$attributes[ $name ] = array(
+				'type'    => $field['type'],
+				'default' => $field['default'],
+			);
+		}
+		$attributes['layout']['default'] = 'simple';
+		$attributes['count']['default']  = 50;
+		return $attributes;
+	}
+
+	/**
+	 * Which layout the running topics use: "simple" (plain list, the classic output) or
+	 * grid, list, cards. A shortcode with appearance attributes but no layout gets the grid.
+	 *
+	 * @param array<string,mixed> $atts Attributes.
+	 * @return string
+	 */
+	public static function running_layout( array $atts ): string {
+		$layout = (string) ( $atts['layout'] ?? '' );
+		if ( in_array( $layout, array( 'grid', 'list', 'cards' ), true ) ) {
+			return $layout;
+		}
+		if ( '' === $layout && array_intersect( array_keys( $atts ), array( 'image', 'image_shape', 'columns', 'subtitle', 'title', 'date' ) ) ) {
+			return 'grid';
+		}
+		return 'simple';
+	}
+
+	/**
+	 * Running focus topics: shortcode [factchecker_focus_running] and block. Without appearance
+	 * attributes a plain list; with layout="grid|list|cards" the options of
+	 * [factchecker_focus_list] apply (see FocusList::FIELDS).
+	 *
+	 * @param array<string,mixed>|string $atts Attributes.
+	 * @return string
+	 */
+	public static function running( $atts = array() ): string {
+		$atts   = is_array( $atts ) ? $atts : array();
+		$layout = self::running_layout( $atts );
+		if ( 'simple' !== $layout ) {
+			return FocusList::render(
+				array_merge(
+					$atts,
+					array(
+						'layout' => $layout,
+						'status' => 'running',
+					)
+				)
+			);
+		}
+		$terms = self::running_terms();
+		if ( isset( $atts['count'] ) ) {
+			$terms = array_slice( $terms, 0, max( 1, (int) $atts['count'] ) );
+		}
+		$show  = ! isset( $atts['count_show'] ) || ! in_array( $atts['count_show'], array( false, '0', 'no', 'false' ), true );
 		$items = '';
-		foreach ( self::running_terms() as $term ) {
-			$items .= '<li><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a> <span class="fc-muted">(' . (int) $term->count . ')</span></li>';
+		foreach ( $terms as $term ) {
+			$items .= '<li><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a>' . ( $show ? ' <span class="fc-muted">(' . (int) $term->count . ')</span>' : '' ) . '</li>';
 		}
 		return '' === $items ? '' : '<ul class="fc-focus-running">' . $items . '</ul>';
 	}
