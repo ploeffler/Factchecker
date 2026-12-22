@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.14.0
+Stable tag: 1.15.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -256,6 +256,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.15.0 =
+The image filter is looser: only violence, victims, deaths and minors stay blocked. The preview shows the reason of each image check. The repair block moved to its own "Repair" tab. Stage 3 and 4 may use external evidence search (Yep, Tavily) with a daily limit and price cap. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.
 
 = 1.14.0 =
 Anchors and a status for every claim are added. Existing posts and checks stay readable and unchanged; new checks store status, evidence and check state. No database changes.
