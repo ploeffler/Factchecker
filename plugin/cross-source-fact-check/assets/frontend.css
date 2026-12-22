@@ -757,3 +757,61 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* Front page feed: rows of three cards, a list of five titles, rows of four cards */
+.fc-feed {
+	margin: 1.5em 0;
+}
+.fc-feed-row {
+	display: grid;
+	gap: 1.5em;
+	margin-bottom: 2em;
+}
+.fc-feed-row--three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fc-feed-row--four {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fc-feed-card__media {
+	display: block;
+}
+.fc-feed-card__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	/* Less cropping: a wide frame that keeps most of the picture. */
+	aspect-ratio: 3 / 2;
+	object-fit: contain;
+	background: transparent;
+}
+.fc-feed-card__title {
+	margin: .6em 0 .3em;
+	font-size: 1.1em;
+	line-height: 1.25;
+}
+.fc-feed-card__date {
+	font-size: .85em;
+	opacity: .75;
+}
+.fc-feed-list {
+	list-style: none;
+	margin: 0 0 2em;
+	padding: 1em 1.2em;
+	border: 1px solid var(--fc-line);
+	border-radius: var(--fc-radius);
+}
+.fc-feed-list li {
+	padding: .4em 0;
+	border-top: 1px solid var(--fc-line);
+	line-height: 1.3;
+}
+.fc-feed-list li:first-child {
+	border-top: 0;
+}
+@media (max-width: 781px) {
+	.fc-feed-row--three,
+	.fc-feed-row--four {
+		grid-template-columns: 1fr;
+	}
+}

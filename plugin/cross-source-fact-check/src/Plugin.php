@@ -50,6 +50,7 @@ final class Plugin {
 		Focus\Focus::register();
 		Related\Related::register();
 		Focus\Page::register();
+		Display\HomeFeed::register();
 		Focus\Menu::register();
 		Focus\Suggest::register();
 		Focus\Reassign::register();
