@@ -532,6 +532,19 @@ final class Images {
 	}
 
 	/**
+	 * Whether a person clicked past the topic filter may get an AI image: only the
+	 * softer reasons (model's "no", people words in the scene) can be overruled.
+	 * Violence and victims, minors, missing persons and portraits never can.
+	 *
+	 * @param string $title       Headline.
+	 * @param string $scene       Scene in use.
+	 * @param string $sensitivity Briefing sensitivity.
+	 */
+	public static function overridable( string $title, string $scene, string $sensitivity ): bool {
+		return '' !== trim( $scene ) && 'people' !== $sensitivity && 'violence' !== $sensitivity && ! self::person_topic( $title ) && ! preg_match( self::TOPIC_BLOCK, $title );
+	}
+
+	/**
 	 * Whether the title is about minors or a missing person (no picture of that person, ever).
 	 *
 	 * @param string $title Headline.
@@ -608,7 +621,7 @@ final class Images {
 	 * @param bool $force    Repair run: ignore the pause between tries.
 	 * @param bool $allow_ai False: no AI image (free steps only).
 	 */
-	public static function ensure( int $post_id, int $event_id, bool $force = false, bool $allow_ai = true ): void {
+	public static function ensure( int $post_id, int $event_id, bool $force = false, bool $allow_ai = true, bool $override = false ): void {
 		if ( 'off' === self::mode() ) {
 			return;
 		}
@@ -653,6 +666,9 @@ final class Images {
 		$scene      = $neutral['scene'];
 		$restricted = self::restricted( $details );
 		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
+		if ( $override && ! $suitable ) {
+			$suitable = self::overridable( $title, $scene, (string) ( $details['image_sensitivity'] ?? 'none' ) );
+		}
 		$ai_able    = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$queries    = self::commons_queries( $details );
 		$order      = self::order(
