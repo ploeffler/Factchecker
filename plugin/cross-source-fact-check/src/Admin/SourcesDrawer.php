@@ -133,6 +133,7 @@ final class SourcesDrawer {
 		$last    = (int) get_post_meta( $post->ID, 'fc_last_fetch', true );
 		$error   = (string) get_post_meta( $post->ID, 'fc_last_error', true );
 		$fails   = FailCount::of( $post->ID );
+		$class   = self::classification( $post->ID );
 		return array(
 			'id'             => $post->ID,
 			'title'          => $post->post_title,
@@ -149,7 +150,10 @@ final class SourcesDrawer {
 			'interval'       => (int) ( get_post_meta( $post->ID, 'fc_fetch_interval', true ) ?: 15 ),
 			'fulltext'       => (bool) get_post_meta( $post->ID, 'fc_fulltext', true ),
 			'web'            => WebSource::is_web( WebSource::type( get_post_meta( $post->ID, 'fc_source_type', true ) ) ),
-			'status'         => self::status_text( $last, $error, $fails ),
+			'status'         => self::status_text( $last, $error, $fails, $class['secured'], $class['reason'] ),
+			'secured'        => $class['secured'],
+			'reason'         => $class['reason'],
+			'can_secure'     => $class['can_secure'],
 			'edit_url'       => get_edit_post_link( $post->ID, 'raw' ),
 			'rights'         => Images::rights( $post->ID ),
 			'labels'         => array(
@@ -166,30 +170,78 @@ final class SourcesDrawer {
 				'advanced' => __( 'Advanced settings …', 'cross-source-fact-check' ),
 				'webnote'  => __( 'This is a web source: its address and rules are in the advanced settings.', 'cross-source-fact-check' ),
 				'rights'   => __( 'Image rights', 'cross-source-fact-check' ),
+				'secured'  => __( 'Secured source (official or primary source)', 'cross-source-fact-check' ),
+				'reason'   => __( 'Reason', 'cross-source-fact-check' ),
+				'required' => __( 'A reason is required to classify a source as secured. Only secured sources can serve as anchors.', 'cross-source-fact-check' ),
 			),
 			'rights_choices' => SourcesAdmin::image_rights_options(),
 		);
 	}
 
 	/**
-	 * Status of a source as a sentence.
+	 * Status of a source as a sentence: the classification, then the last fetch.
 	 *
-	 * @param int    $last  Time of the last fetch.
-	 * @param string $error Last error.
-	 * @param int    $fails Failures in a row.
+	 * @param int    $last    Time of the last fetch.
+	 * @param string $error   Last error.
+	 * @param int    $fails   Failures in a row.
+	 * @param bool   $secured Whether the source is classified as secured.
+	 * @param string $reason  Reason of the classification.
 	 */
-	public static function status_text( int $last, string $error, int $fails ): string {
+	public static function status_text( int $last, string $error, int $fails, bool $secured = false, string $reason = '' ): string {
 		if ( ! $last ) {
-			return __( 'Not fetched yet.', 'cross-source-fact-check' );
-		}
-		$when = wp_date( 'j.n.Y H:i', $last );
-		if ( '' === $error ) {
+			$text = __( 'Not fetched yet.', 'cross-source-fact-check' );
+		} elseif ( '' === $error ) {
 			/* translators: %s: date and time */
-			return sprintf( __( 'Last fetch %s: ok.', 'cross-source-fact-check' ), $when );
+			$text = sprintf( __( 'Last fetch %s: ok.', 'cross-source-fact-check' ), wp_date( 'j.n.Y H:i', $last ) );
+		} else {
+			$label = FailCount::is_error( $fails, $error ) ? __( 'error', 'cross-source-fact-check' ) : __( 'failed, trying again', 'cross-source-fact-check' );
+			/* translators: 1: date and time, 2: error or failed, 3: message */
+			$text = sprintf( __( 'Last fetch %1$s: %2$s – %3$s', 'cross-source-fact-check' ), wp_date( 'j.n.Y H:i', $last ), $label, $error );
 		}
-		$label = FailCount::is_error( $fails, $error ) ? __( 'error', 'cross-source-fact-check' ) : __( 'failed, trying again', 'cross-source-fact-check' );
-		/* translators: 1: date and time, 2: error or failed, 3: message */
-		return sprintf( __( 'Last fetch %1$s: %2$s – %3$s', 'cross-source-fact-check' ), $when, $label, $error );
+		if ( ! $secured ) {
+			return $text;
+		}
+		$reason = trim( $reason );
+		$label  = '' !== $reason
+			/* translators: %s: reason given for the classification */
+			? sprintf( __( 'Secured source: %s.', 'cross-source-fact-check' ), $reason )
+			: __( 'Secured source.', 'cross-source-fact-check' );
+		return $label . ' ' . $text;
+	}
+
+	/**
+	 * Classification of a source as the advanced screen stores it. Only
+	 * administrators may change it.
+	 *
+	 * @param int $source_id Source id.
+	 * @return array{secured:bool,reason:string,can_secure:bool}
+	 */
+	public static function classification( int $source_id ): array {
+		return array(
+			'secured'    => SourcePostType::is_secured( $source_id ),
+			'reason'     => (string) get_post_meta( $source_id, 'fc_reliability_note', true ),
+			'can_secure' => current_user_can( 'manage_options' ),
+		);
+	}
+
+	/**
+	 * Stores the classification. "Secured" needs a reason and only
+	 * administrators may change it. The advanced screen writes the change log.
+	 *
+	 * @param int    $source_id Source id.
+	 * @param bool   $secured   Whether the source is secured.
+	 * @param string $reason    Reason, required for "secured".
+	 * @return bool False when the request is refused (no reason or no rights).
+	 */
+	public static function save_classification( int $source_id, bool $secured, string $reason ): bool {
+		$reason = trim( $reason );
+		if ( $secured && '' === $reason ) {
+			return false;
+		}
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return SourcePostType::is_secured( $source_id ) === $secured;
+		}
+		return SourcesAdmin::set_reliability( $source_id, $secured ? 'secured' : 'normal', $reason );
 	}
 
 	/**
@@ -200,12 +252,24 @@ final class SourcesDrawer {
 	}
 
 	/**
-	 * Ajax: saves the main fields.
+	 * Ajax: saves the main fields and the classification.
 	 */
 	public static function ajax_save(): void {
 		$post = self::guard();
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in guard().
 		$value = static fn( string $key ): string => isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
+		// A missing field keeps the stored classification: the list script sends neither.
+		$class = self::classification( $post->ID );
+		if ( isset( $_POST['secured'] ) || isset( $_POST['reason'] ) ) {
+			$secured = isset( $_POST['secured'] ) ? '1' === $value( 'secured' ) : $class['secured'];
+			$reason  = isset( $_POST['reason'] ) ? $value( 'reason' ) : $class['reason'];
+			if ( ! $class['can_secure'] ) {
+				wp_send_json_error( array( 'message' => __( 'Only administrators can change the classification.', 'cross-source-fact-check' ) ), 403 );
+			}
+			if ( ! self::save_classification( $post->ID, $secured, $reason ) ) {
+				wp_send_json_error( array( 'message' => __( 'A reason is required to classify a source as secured.', 'cross-source-fact-check' ) ), 400 );
+			}
+		}
 		$title = trim( $value( 'title' ) );
 		if ( '' !== $title && $title !== $post->post_title ) {
 			wp_update_post(
@@ -240,7 +304,7 @@ final class SourcesDrawer {
 					_n( '%d new report.', '%d new reports.', (int) $result['new'], 'cross-source-fact-check' ),
 					(int) $result['new']
 				),
-				'status'  => self::status_text( (int) get_post_meta( $post->ID, 'fc_last_fetch', true ), (string) get_post_meta( $post->ID, 'fc_last_error', true ), FailCount::of( $post->ID ) ),
+				'status'  => self::status_text( (int) get_post_meta( $post->ID, 'fc_last_fetch', true ), (string) get_post_meta( $post->ID, 'fc_last_error', true ), FailCount::of( $post->ID ), SourcePostType::is_secured( $post->ID ), (string) get_post_meta( $post->ID, 'fc_reliability_note', true ) ),
 			)
 		);
 	}
