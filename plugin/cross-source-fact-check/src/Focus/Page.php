@@ -38,6 +38,7 @@ final class Page {
 	public static function init(): void {
 		add_shortcode( 'factchecker_focus', array( self::class, 'render' ) );
 		add_shortcode( 'factchecker_focus_running', array( self::class, 'running' ) );
+		add_shortcode( 'factchecker_focus_cards', array( self::class, 'cards' ) );
 		wp_register_script( 'factchecker-focus-block', plugins_url( 'assets/focus-block.js', FACTCHECKER_FILE ), array( 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-components', 'wp-block-editor', 'wp-server-side-render' ), FACTCHECKER_VERSION, true );
 		wp_set_script_translations( 'factchecker-focus-block', 'cross-source-fact-check', FACTCHECKER_DIR . 'languages' );
 		register_block_type(
@@ -310,5 +311,47 @@ final class Page {
 			$items .= '<li><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a> <span class="fc-muted">(' . (int) $term->count . ')</span></li>';
 		}
 		return '' === $items ? '' : '<ul class="fc-focus-running">' . $items . '</ul>';
+	}
+
+	/**
+	 * Text-only cards of the focus topics, e.g. below the front page grid.
+	 * Shortcode [factchecker_focus_cards count="6"]: topics with most reports first.
+	 *
+	 * @param array<string,mixed>|string $atts Attributes.
+	 * @return string
+	 */
+	public static function cards( $atts = array() ): string {
+		$atts  = array_merge(
+			array( 'count' => 6 ),
+			is_array( $atts ) ? $atts : array()
+		);
+		$terms = get_terms(
+			array(
+				'taxonomy'   => Focus::TAXONOMY,
+				'hide_empty' => true,
+				'orderby'    => 'count',
+				'order'      => 'DESC',
+				'number'     => max( 1, (int) $atts['count'] ),
+			)
+		);
+		if ( ! is_array( $terms ) || array() === $terms ) {
+			return '';
+		}
+		Frontend::enqueue();
+		$items = '';
+		foreach ( $terms as $term ) {
+			$stats  = self::stats( (int) $term->term_id );
+			$detail = sprintf(
+				/* translators: %d: number of reports. */
+				_n( '%d report', '%d reports', (int) $stats['reports'], 'cross-source-fact-check' ),
+				(int) $stats['reports']
+			);
+			if ( '' !== (string) $stats['backed'] ) {
+				/* translators: %s: claims backed by sources, e.g. 3/5. */
+				$detail .= ' · ' . sprintf( __( '%s backed', 'cross-source-fact-check' ), (string) $stats['backed'] );
+			}
+			$items .= '<li class="fc-focus-card"><a href="' . esc_url( (string) get_term_link( $term ) ) . '"><span class="fc-focus-card__name">' . esc_html( $term->name ) . '</span><span class="fc-focus-card__meta fc-muted">' . esc_html( $detail ) . '</span></a></li>';
+		}
+		return '<ul class="fc-focus-cards">' . $items . '</ul>';
 	}
 }

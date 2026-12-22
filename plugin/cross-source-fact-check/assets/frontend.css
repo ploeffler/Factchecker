@@ -701,3 +701,35 @@
 .fc-related-list .fc-badge {
 	margin-inline-start: .35em;
 }
+
+/* Focus topics as text-only cards */
+.fc-focus-cards {
+	list-style: none;
+	padding: 0;
+	margin: 1.5em 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+	gap: 1em;
+}
+.fc-focus-card a {
+	display: block;
+	height: 100%;
+	padding: 1em;
+	border: 1px solid var(--fc-line);
+	border-radius: var(--fc-radius);
+	color: inherit;
+	text-decoration: none;
+}
+.fc-focus-card a:hover {
+	border-color: currentColor;
+}
+.fc-focus-card__name {
+	display: block;
+	font-weight: 600;
+	line-height: 1.25;
+}
+.fc-focus-card__meta {
+	display: block;
+	margin-top: .35em;
+	font-size: .85em;
+}

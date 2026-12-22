@@ -60,3 +60,29 @@
 .fc-event-post .wp-block-post-featured-image img {
 	object-position: left center;
 }
+
+/*
+ * Front page grid: three cards in a row from tablet width up, all of the same size.
+ * Blocksy makes the first cards of its enhanced grid larger; that is undone here.
+ * From the seventh card on, the image is left out, so the lower part of the grid is text only.
+ */
+@media (min-width: 782px) {
+	.entries[data-layout="enhanced-grid"] {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5em;
+	}
+	.entries[data-layout="enhanced-grid"] > article {
+		grid-column: span 1 !important;
+		grid-row: auto !important;
+	}
+	.entries[data-layout="enhanced-grid"] .ct-media-container img,
+	.entries[data-layout="enhanced-grid"] .wp-block-post-featured-image img {
+		aspect-ratio: 16 / 9;
+		height: auto;
+	}
+	.entries[data-layout="enhanced-grid"] > article:nth-child(n+7) .ct-media-container,
+	.entries[data-layout="enhanced-grid"] > article:nth-child(n+7) .wp-block-post-featured-image {
+		display: none;
+	}
+}
