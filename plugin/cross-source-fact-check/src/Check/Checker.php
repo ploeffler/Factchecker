@@ -104,8 +104,9 @@ final class Checker {
 		. 'for example "United States Capitol", "Kapitol Washington", "Washington D.C. government buildings"; empty when the kind is none), '
 		. '"image_scene" (a neutral description in English of a generic photographic scene for an illustration: place, building type, objects or landscape only, '
 		. 'no people, no names, no brands, no text, no flags, nothing that reproduces the event itself; empty for violence), '
-		. '"image_sensitivity" (none, people for a topic about persons, violence for war, attacks, victims, minors or disasters with deaths) and '
-		. '"image_ok" (false when the topic is about named persons, a scandal, violence, victims, minors, crimes against persons or anything an illustration could make misleading or tasteless; true otherwise).';
+		. '"image_sensitivity" (none, people for a topic about persons, violence for war, attacks, victims, minors or disasters with deaths), '
+		. '"image_ok" (false for a topic about persons or violence when an illustration could be misleading or tasteless; true otherwise, because for all other topics the plugin decides on its own) and '
+		. '"image_reason" (one short reason in the target language, at most 120 characters, why the picture is allowed or why not, for example "Institution ohne Personenbezug" or "Gewalt: nur der Ort, kein Bild vom Tatort"; no speculation).';
 
 	/**
 	 * Instructions including the language of the answer.
@@ -116,8 +117,8 @@ final class Checker {
 	public static function system( string $language = '', int $title_max = 0 ): string {
 		$title_max = $title_max > 0 ? $title_max : \Factchecker\Publish\Publisher::title_max();
 		$target    = '' !== $language
-			? ' Write the headlines (title, headline_long), summary, claims and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
-			: ' Write the headlines (title, headline_long), summary, claims and full text in the language of the reports.';
+			? ' Write the headlines (title, headline_long), summary, claims, image_reason and full text in ' . $language . ', whatever language the sources use. Quotes stay in their original language.'
+			: ' Write the headlines (title, headline_long), summary, claims, image_reason and full text in the language of the reports.';
 		/* The target length of the short title is a setting; the model keeps to it better when told the number. */
 		$length = ' Keep the short headline ("title") within ' . (int) $title_max . ' characters.';
 		return self::SYSTEM . $length . self::IMAGE_INSTRUCTION . $target;
@@ -150,7 +151,8 @@ final class Checker {
 		);
 		$extra['image_scene']       = array( 'type' => 'string' );
 		$extra['image_ok']          = array( 'type' => 'boolean' );
-		$required                   = array( 'title', 'headline_long', 'summary', 'claims', 'place', 'image_kind', 'image_query', 'image_sensitivity', 'image_scene', 'image_ok' );
+		$extra['image_reason']      = array( 'type' => 'string' );
+		$required                   = array( 'title', 'headline_long', 'summary', 'claims', 'place', 'image_kind', 'image_query', 'image_sensitivity', 'image_scene', 'image_ok', 'image_reason' );
 		if ( $body ) {
 			$required[] = 'body';
 		}
@@ -267,13 +269,16 @@ final class Checker {
 
 	/**
 	 * Normalizes the picture briefing of an answer. Answers from before the briefing
-	 * keep their behaviour: no kind, no query, sensitivity none, image_ok as given.
+	 * keep their behaviour: no kind, no query, sensitivity none, no reason and
+	 * image_ok as given.
 	 *
 	 * Violence and "no picture" never leave a scene behind, so neither a photo archive
-	 * nor the image model can build a picture of the event itself.
+	 * nor the image model can build a picture of the event itself. The model's image_ok
+	 * counts only for persons and violence; for every other topic the plugin decides,
+	 * so a cautious "no" of the model does not block the picture there.
 	 *
 	 * @param array<string,mixed> $answer Model answer.
-	 * @return array{image_kind:string,image_query:string[],image_sensitivity:string,image_scene:string,image_ok:bool}
+	 * @return array{image_kind:string,image_query:string[],image_sensitivity:string,image_scene:string,image_ok:bool,image_reason:string}
 	 */
 	private static function briefing( array $answer ): array {
 		$kind        = (string) ( $answer['image_kind'] ?? '' );
@@ -287,11 +292,15 @@ final class Checker {
 				$queries[] = $query;
 			}
 		}
-		$scene = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 );
-		$ok    = ! empty( $answer['image_ok'] );
+		$scene  = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 );
+		$reason = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_reason'] ?? '' ) ) ) ), 0, 120 );
+		$ok     = ! empty( $answer['image_ok'] );
+		$judged = array_key_exists( 'image_sensitivity', $answer );
 		if ( 'violence' === $sensitivity || 'none' === $kind ) {
 			$scene = '';
 			$ok    = false;
+		} elseif ( $judged && 'people' !== $sensitivity ) {
+			$ok = true;
 		}
 		return array(
 			'image_kind'        => $kind,
@@ -299,6 +308,7 @@ final class Checker {
 			'image_sensitivity' => $sensitivity,
 			'image_scene'       => $scene,
 			'image_ok'          => $ok,
+			'image_reason'      => $reason,
 		);
 	}
 
@@ -308,7 +318,7 @@ final class Checker {
 	 * @param array<string,mixed>            $answer  Model answer.
 	 * @param array<int,array<string,mixed>> $sources Sources in prompt order.
 	 * @param string[]                       $ressorts Allowed ressorts.
-	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,subsection:string,tags:string[],place:string,image_kind:string,image_query:string[],image_sensitivity:string,image_scene:string,image_ok:bool}
+	 * @return array{title:string,summary:string,body:string,claims:array<int,array<string,mixed>>,failed:array<int,array<string,string>>,ressort:string,subsection:string,tags:string[],place:string,image_kind:string,image_query:string[],image_sensitivity:string,image_scene:string,image_ok:bool,image_reason:string}
 	 */
 	public static function verify( array $answer, array $sources, array $ressorts = array(), array $focus_slugs = array() ): array {
 		$sources = array_values( $sources );
@@ -364,6 +374,7 @@ final class Checker {
 			'image_sensitivity' => $briefing['image_sensitivity'],
 			'image_scene'       => $briefing['image_scene'],
 			'image_ok'          => $briefing['image_ok'],
+			'image_reason'      => $briefing['image_reason'],
 			'subsection'        => $subsection,
 			'title'             => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['title'] ?? '' ) ) ) ), 0, 200 ),
 			'headline_long'     => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['headline_long'] ?? '' ) ) ) ), 0, 400 ),
@@ -509,6 +520,7 @@ final class Checker {
 			'image_sensitivity' => $result['image_sensitivity'],
 			'image_scene'       => $result['image_scene'],
 			'image_ok'          => $result['image_ok'],
+			'image_reason'      => $result['image_reason'],
 			'subsection'        => $result['subsection'],
 			'tags'              => $result['tags'],
 			'focus'             => $result['focus'] ?? array(),
