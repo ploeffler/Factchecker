@@ -20,7 +20,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Searches Commons, keeps only files with an allowed licence, an author and
  * enough quality, and remembers each answer so the same place is never
- * queried twice in a week.
+ * queried twice in a week. A Q-ID from Wikidata sharpens the search, and a
+ * place that comes up again and again gets a picture that was not used lately.
  */
 final class Commons implements Driver {
 
@@ -31,10 +32,15 @@ final class Commons implements Driver {
 	public const CC_BY_SA_OPTION = 'factchecker_image_cc_by_sa';
 	public const PURPOSE         = 'image-search';
 
-	private const CACHE_HIT   = 7 * DAY_IN_SECONDS;
-	private const CACHE_MISS  = DAY_IN_SECONDS;
-	private const CACHE_ERROR = HOUR_IN_SECONDS;
+	/** A hit is kept for a week, a search without hits for a day, an error for an hour. */
+	public const CACHE_HIT   = 7 * DAY_IN_SECONDS;
+	public const CACHE_MISS  = DAY_IN_SECONDS;
+	public const CACHE_ERROR = HOUR_IN_SECONDS;
+
 	private const MAX_RESULTS = 10;
+	// A used file stays avoided for a month; only the last few are remembered, so a search can still rotate.
+	private const RECENT_TTL  = 30 * DAY_IN_SECONDS;
+	private const RECENT_KEEP = 5;
 	private const MIN_WIDTH   = 1200;
 	private const MIN_RATIO   = 1.3;
 	private const TIMEOUT     = 8;
@@ -164,18 +170,22 @@ final class Commons implements Driver {
 	}
 
 	/**
-	 * Address of the Commons search for one term.
+	 * Address of the Commons search for one term or one Q-ID.
+	 *
+	 * A Q-ID searches the files that depict that item; the term then only ranks the answer.
 	 *
 	 * @param string $query Search term.
+	 * @param string $qid   Q-ID of the place, empty for a text search.
 	 */
-	public static function search_url( string $query ): string {
+	public static function search_url( string $query, string $qid = '' ): string {
+		$search = self::is_qid( $qid ) ? 'haswbstatement:P180=' . $qid : trim( $query );
 		$params = array(
 			'action'        => 'query',
 			'format'        => 'json',
 			'formatversion' => '2',
 			'generator'     => 'search',
 			'gsrnamespace'  => '6',
-			'gsrsearch'     => trim( $query ) . ' filetype:bitmap',
+			'gsrsearch'     => $search . ' filetype:bitmap',
 			'gsrlimit'      => (string) self::MAX_RESULTS,
 			'prop'          => 'imageinfo',
 			'iiprop'        => 'url|size|mime|extmetadata',
@@ -187,34 +197,46 @@ final class Commons implements Driver {
 	/**
 	 * First usable file for the search terms, most concrete term first.
 	 *
-	 * @param string[] $queries Up to three search terms.
+	 * A term with a Q-ID is searched by that ID first and by its text after an
+	 * empty answer; a file that was used lately gives way to an unused one.
+	 *
+	 * @param string[]             $queries Up to three search terms.
+	 * @param array<string,string> $qids    Q-ID per search term; a term without an entry is searched as text.
 	 * @return array{title:string,page:string,url:string,author:string,license:string,license_url:string,width:int,height:int,score:int}|null
 	 */
-	public static function find( array $queries ): ?array {
+	public static function find( array $queries, array $qids = array() ): ?array {
 		if ( ! self::available() ) {
 			return null;
 		}
 		foreach ( array_slice( array_values( array_filter( array_map( 'strval', $queries ) ) ), 0, 3 ) as $query ) {
-			$hits = self::search( $query );
-			if ( $hits ) {
-				return $hits[0];
+			$qid = self::qid_of( $query, $qids );
+			foreach ( '' !== $qid ? array( $qid, '' ) : array( '' ) as $id ) {
+				$hits = self::search( $query, $id );
+				if ( ! $hits ) {
+					continue;
+				}
+				$hit = self::pick( $hits, $query, $id );
+				self::remember( $query, $id, (string) $hit['title'] );
+				return $hit;
 			}
 		}
 		return null;
 	}
 
 	/**
-	 * Usable files for one search term, best first (cached for seven days, a miss for one day).
+	 * Usable files for one search term or Q-ID, best first (cached for seven days, a miss for one day).
 	 *
 	 * @param string $query Search term.
+	 * @param string $qid   Q-ID of the place, empty for a text search.
 	 * @return array<int,array{title:string,page:string,url:string,author:string,license:string,license_url:string,width:int,height:int,score:int}>
 	 */
-	public static function search( string $query ): array {
+	public static function search( string $query, string $qid = '' ): array {
 		$query = trim( $query );
-		if ( '' === $query ) {
+		$qid   = self::is_qid( $qid ) ? $qid : '';
+		if ( '' === $query && '' === $qid ) {
 			return array();
 		}
-		$key    = self::cache_key( $query );
+		$key    = self::cache_key( $query, $qid );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return (array) ( $cached['hits'] ?? array() );
@@ -226,7 +248,7 @@ final class Commons implements Driver {
 		try {
 			$data = Gate::call(
 				$connections[0],
-				static fn(): array => self::request( self::search_url( $query ) ),
+				static fn(): array => self::request( self::search_url( $query, $qid ) ),
 				0.0
 			);
 			$hits = self::parse( $data, $query );
@@ -239,12 +261,104 @@ final class Commons implements Driver {
 	}
 
 	/**
-	 * Cache key of a search term (also follows the CC BY-SA switch).
+	 * Cache key of a search term or Q-ID (also follows the CC BY-SA switch).
+	 *
+	 * A Q-ID alone determines the request, so terms that share it share the entry.
 	 *
 	 * @param string $query Search term.
+	 * @param string $qid   Q-ID of the place, empty for a text search.
 	 */
-	public static function cache_key( string $query ): string {
-		return 'fc_commons_' . md5( mb_strtolower( trim( $query ) ) . '|' . ( self::cc_by_sa() ? 'sa' : 'no-sa' ) );
+	public static function cache_key( string $query, string $qid = '' ): string {
+		$part = self::is_qid( $qid ) ? 'qid:' . $qid : 'term:' . mb_strtolower( trim( $query ) );
+		return 'fc_commons_' . md5( $part . '|' . ( self::cc_by_sa() ? 'sa' : 'no-sa' ) );
+	}
+
+	/**
+	 * Whether a value is a Wikidata item ID (Q and digits, no leading zero).
+	 *
+	 * @param string $qid Candidate.
+	 */
+	public static function is_qid( string $qid ): bool {
+		return (bool) preg_match( '/^Q[1-9][0-9]*$/', $qid );
+	}
+
+	/**
+	 * Q-ID that belongs to one search term, empty when none is given.
+	 *
+	 * @param string               $query Search term.
+	 * @param array<string,string> $qids  Q-ID per search term.
+	 */
+	private static function qid_of( string $query, array $qids ): string {
+		foreach ( $qids as $term => $qid ) {
+			if ( is_string( $term ) && is_string( $qid ) && 0 === strcasecmp( trim( $term ), $query ) && self::is_qid( $qid ) ) {
+				return $qid;
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Best hit that was not used lately; when every hit was used, the best one starts a new round.
+	 *
+	 * @param array<int,array{title:string,page:string,url:string,author:string,license:string,license_url:string,width:int,height:int,score:int}> $hits Usable files, best first.
+	 * @param string $query Search term.
+	 * @param string $qid   Q-ID of the place, empty for a text search.
+	 * @return array{title:string,page:string,url:string,author:string,license:string,license_url:string,width:int,height:int,score:int}
+	 */
+	private static function pick( array $hits, string $query, string $qid ): array {
+		$recent = self::recent( $query, $qid );
+		foreach ( $hits as $hit ) {
+			if ( ! isset( $recent[ (string) $hit['title'] ] ) ) {
+				return $hit;
+			}
+		}
+		return $hits[0];
+	}
+
+	/**
+	 * Notes that a file was used for a search term or Q-ID.
+	 *
+	 * @param string $query Search term.
+	 * @param string $qid   Q-ID of the place, empty for a text search.
+	 * @param string $title File title.
+	 */
+	private static function remember( string $query, string $qid, string $title ): void {
+		$recent           = self::recent( $query, $qid );
+		$recent[ $title ] = time();
+		arsort( $recent );
+		set_transient( self::recent_key( $query, $qid ), array_slice( $recent, 0, self::RECENT_KEEP, true ), self::RECENT_TTL );
+	}
+
+	/**
+	 * Files used for a search term within the last month, newest first.
+	 *
+	 * @param string $query Search term.
+	 * @param string $qid   Q-ID of the place, empty for a text search.
+	 * @return array<string,int> File title => time of use.
+	 */
+	private static function recent( string $query, string $qid ): array {
+		$used = get_transient( self::recent_key( $query, $qid ) );
+		if ( ! is_array( $used ) ) {
+			return array();
+		}
+		$now    = time();
+		$recent = array();
+		foreach ( $used as $title => $when ) {
+			if ( is_string( $title ) && is_int( $when ) && $now - $when < self::RECENT_TTL ) {
+				$recent[ $title ] = $when;
+			}
+		}
+		return $recent;
+	}
+
+	/**
+	 * Key of the list of recently used files for a search term or Q-ID.
+	 *
+	 * @param string $query Search term.
+	 * @param string $qid   Q-ID of the place, empty for a text search.
+	 */
+	private static function recent_key( string $query, string $qid ): string {
+		return self::cache_key( $query, $qid ) . '_used';
 	}
 
 	/**
