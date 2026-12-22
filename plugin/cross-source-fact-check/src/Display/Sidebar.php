@@ -1,8 +1,10 @@
 <?php
 /**
  * Building blocks for the sidebar of the single view: rating, sources, basis of the
- * check, state of the check and topics of the shown post. Each is a classic widget,
- * a block and a shortcode that share this base. They only show what is already stored.
+ * check, state of the check, topics and related reports of the shown post, plus the
+ * summary that comes with its widget (see SidebarWidget::SUMMARY). Each is a classic
+ * widget, a block and a shortcode that share this base. They only show what is
+ * already stored.
  *
  * @package Factchecker
  */
@@ -23,6 +25,9 @@ final class Sidebar {
 
 	public const SLUGS = array( 'rating', 'sources', 'basis', 'status', 'topics', 'related' );
 
+	/** Slug of the summary; it comes with the widget (see SidebarWidget::SUMMARY). */
+	public const SUMMARY = 'summary';
+
 	/** @var array<int,array<string,mixed>|null> Context by post id, per request. */
 	private static array $cache = array();
 
@@ -37,10 +42,21 @@ final class Sidebar {
 	/**
 	 * Definition of a building block.
 	 *
+	 * The summary (SUMMARY) is no part of SLUGS: it belongs to the widget and is
+	 * registered next to the blocks in init().
+	 *
 	 * @param string $slug Slug.
 	 * @return array{title:string,description:string,icon:string,count:int}
 	 */
 	public static function part( string $slug ): array {
+		if ( self::SUMMARY === $slug ) {
+			return array(
+				'title'       => __( 'Summary', 'cross-source-fact-check' ),
+				'description' => __( 'Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims.', 'cross-source-fact-check' ),
+				'icon'        => 'chart-pie',
+				'count'       => 0,
+			);
+		}
 		$parts = array(
 			'rating'  => array(
 				'title'       => __( 'Rating', 'cross-source-fact-check' ),
@@ -89,44 +105,55 @@ final class Sidebar {
 		wp_register_script( 'factchecker-sidebar-block', plugins_url( 'assets/sidebar-blocks.js', FACTCHECKER_FILE ), array( 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-components', 'wp-block-editor', 'wp-server-side-render' ), FACTCHECKER_VERSION, true );
 		$defs = array();
 		foreach ( self::SLUGS as $slug ) {
-			$part   = self::part( $slug );
-			$defs[] = array(
-				'slug'        => $slug,
-				'title'       => $part['title'],
-				'description' => $part['description'],
-				'icon'        => $part['icon'],
-				'count'       => $part['count'],
-			);
-			add_shortcode(
-				'factchecker_' . $slug,
-				static fn( $atts ): string => self::shortcode( $slug, $atts )
-			);
-			register_block_type(
-				'factchecker/' . $slug,
-				array(
-					'editor_script'   => 'factchecker-sidebar-block',
-					'style'           => Frontend::STYLE,
-					'uses_context'    => array( 'postId' ),
-					'render_callback' => static fn( $attributes, $content = '', $block = null ): string => self::block( $slug, (array) $attributes, $block ),
-					'attributes'      => array(
-						'title'   => array(
-							'type'    => 'string',
-							'default' => $part['title'],
-						),
-						'compact' => array(
-							'type'    => 'boolean',
-							'default' => false,
-						),
-						'count'   => array(
-							'type'    => 'number',
-							'default' => $part['count'],
-						),
-					),
-				)
-			);
+			$defs[] = self::register_part( $slug );
 		}
+		$defs[] = self::register_part( self::SUMMARY );
 		wp_add_inline_script( 'factchecker-sidebar-block', 'window.factcheckerSidebar = ' . wp_json_encode( $defs ) . ';', 'before' );
 		wp_set_script_translations( 'factchecker-sidebar-block', 'cross-source-fact-check', FACTCHECKER_DIR . 'languages' );
+	}
+
+	/**
+	 * Shortcode and block of one building block, plus its definition for the editor.
+	 *
+	 * @param string $slug Building block.
+	 * @return array<string,mixed> Definition for the editor script.
+	 */
+	private static function register_part( string $slug ): array {
+		$part = self::part( $slug );
+		add_shortcode(
+			'factchecker_' . $slug,
+			static fn( $atts ): string => self::shortcode( $slug, $atts )
+		);
+		register_block_type(
+			'factchecker/' . $slug,
+			array(
+				'editor_script'   => 'factchecker-sidebar-block',
+				'style'           => Frontend::STYLE,
+				'uses_context'    => array( 'postId' ),
+				'render_callback' => static fn( $attributes, $content = '', $block = null ): string => self::block( $slug, (array) $attributes, $block ),
+				'attributes'      => array(
+					'title'   => array(
+						'type'    => 'string',
+						'default' => $part['title'],
+					),
+					'compact' => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+					'count'   => array(
+						'type'    => 'number',
+						'default' => $part['count'],
+					),
+				),
+			)
+		);
+		return array(
+			'slug'        => $slug,
+			'title'       => $part['title'],
+			'description' => $part['description'],
+			'icon'        => $part['icon'],
+			'count'       => $part['count'],
+		);
 	}
 
 	/**
@@ -257,7 +284,7 @@ final class Sidebar {
 	 */
 	public static function render( string $slug, array $settings, int $post_id ): string {
 		$ctx = $post_id ? self::context( $post_id ) : null;
-		if ( null === $ctx || ! in_array( $slug, self::SLUGS, true ) ) {
+		if ( null === $ctx || ( ! in_array( $slug, self::SLUGS, true ) && self::SUMMARY !== $slug ) ) {
 			return '';
 		}
 		$inner = self::inner( $slug, $ctx, $settings );
@@ -283,6 +310,8 @@ final class Sidebar {
 	public static function inner( string $slug, array $ctx, array $settings = array() ): string {
 		$count = (int) ( $settings['count'] ?? self::part( $slug )['count'] );
 		switch ( $slug ) {
+			case self::SUMMARY:
+				return SidebarWidget::inner( (int) $ctx['post_id'] );
 			case 'rating':
 				return self::rating( $ctx );
 			case 'sources':
