@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Dutch (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
+"PO-Revision-Date: 2026-12-22T11:39:52+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -380,7 +380,7 @@ msgid "Posts are fetched every 15 minutes. What is changed here is overwritten b
 msgstr "Berichten worden elke 15 minuten opgehaald. Wat hier is gewijzigd, wordt door de uitvoerder overschreven."
 
 #: src/Admin/ConnectionsPage.php:713
-#: src/Admin/SourcesDrawer.php:164
+#: src/Admin/SourcesDrawer.php:168
 msgid "Fetch now"
 msgstr "Nu ophalen"
 
@@ -537,7 +537,7 @@ msgid "Last error:"
 msgstr "Laatste fout:"
 
 #: src/Admin/ConnectionsPage.php:1093
-#: src/Admin/SourcesDrawer.php:156
+#: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
@@ -601,7 +601,7 @@ msgstr "Het laagste nummer wordt eerst geprobeerd, de andere dienen als terugval
 #. translators: %s: currency code
 #: src/Admin/ConnectionsPage.php:1168
 #: src/Admin/HelpPage.php:115
-#: src/Admin/SourcesDrawer.php:163
+#: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
 #: src/Connectors/Admin.php:530
 msgid "Save"
@@ -864,8 +864,8 @@ msgstr "Ankergesprek bestaat, status van de sandbox: %s."
 #: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:483
-#: src/Publish/Renderer.php:541
-#: src/Publish/Renderer.php:544
+#: src/Publish/Renderer.php:656
+#: src/Publish/Renderer.php:659
 #: src/Sources/SourcePostType.php:152
 #: src/Sources/SourcePostType.php:169
 #: src/Sources/SourcePostType.php:189
@@ -878,6 +878,7 @@ msgstr "Ankergesprek: kon niet worden vastgesteld."
 
 #. translators: %s: model
 #: src/Admin/ConnectionsPage.php:1511
+#: src/Publish/Renderer.php:268
 #, php-format
 msgid "Model: %s"
 msgstr "Model: %s"
@@ -1037,24 +1038,24 @@ msgid "Privacy"
 msgstr "Privacy"
 
 #: src/Admin/EventsPage.php:72
-#: src/Publish/Renderer.php:391
-#: src/Publish/Renderer.php:459
+#: src/Publish/Renderer.php:497
+#: src/Publish/Renderer.php:565
 msgid "supports"
 msgstr "ondersteunt"
 
 #: src/Admin/EventsPage.php:73
-#: src/Publish/Renderer.php:392
-#: src/Publish/Renderer.php:459
+#: src/Publish/Renderer.php:498
+#: src/Publish/Renderer.php:565
 msgid "contradicts"
 msgstr "spreekt tegen"
 
 #: src/Admin/EventsPage.php:76
-#: src/Publish/Renderer.php:196
+#: src/Publish/Renderer.php:302
 msgid "other media contradict the secured source"
 msgstr "andere media spreken de beveiligde bron tegen"
 
 #: src/Admin/EventsPage.php:77
-#: src/Publish/Renderer.php:197
+#: src/Publish/Renderer.php:303
 msgid "a secured source contradicts"
 msgstr "een beveiligde bron spreekt tegen"
 
@@ -1068,7 +1069,7 @@ msgstr "\"%s\""
 #. translators: %d: number of outlets
 #: src/Admin/EventsPage.php:106
 #: src/Display/Sidebar.php:392
-#: src/Publish/Renderer.php:166
+#: src/Publish/Renderer.php:170
 #, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
@@ -1077,7 +1078,7 @@ msgstr[1] "%d media"
 
 #. translators: %d: number of secured sources
 #: src/Admin/EventsPage.php:110
-#: src/Publish/Renderer.php:173
+#: src/Publish/Renderer.php:177
 #, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
@@ -1086,14 +1087,14 @@ msgstr[1] "%d beveiligde bronnen"
 
 #. translators: %s: owners
 #: src/Admin/EventsPage.php:114
-#: src/Publish/Renderer.php:177
+#: src/Publish/Renderer.php:198
 #, php-format
 msgid "Owners: %s"
 msgstr "Eigenaren: %s"
 
 #. translators: %s: countries
 #: src/Admin/EventsPage.php:118
-#: src/Publish/Renderer.php:181
+#: src/Publish/Renderer.php:202
 #, php-format
 msgid "Countries: %s"
 msgstr "Landen: %s"
@@ -1174,6 +1175,7 @@ msgid "Pair"
 msgstr "Paar"
 
 #: src/Admin/EventsPage.php:209
+#: src/Publish/Renderer.php:601
 msgid "Text"
 msgstr "Tekst"
 
@@ -2036,7 +2038,7 @@ msgstr "Bovenliggende categorie"
 
 #: src/Admin/SettingsPage.php:753
 #: src/Admin/SettingsPage.php:859
-#: src/Admin/SourcesDrawer.php:159
+#: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– geen –"
 
@@ -2362,7 +2364,7 @@ msgstr "Alle mappen"
 
 #: src/Admin/SourcesAdmin.php:134
 #: src/Admin/SourcesAdmin.php:405
-#: src/Admin/SourcesDrawer.php:160
+#: src/Admin/SourcesDrawer.php:164
 msgid "Active"
 msgstr "Actief"
 
@@ -2439,7 +2441,7 @@ msgid "off"
 msgstr "uit"
 
 #: src/Admin/SourcesAdmin.php:406
-#: src/Admin/SourcesDrawer.php:162
+#: src/Admin/SourcesDrawer.php:166
 msgid "Load article text"
 msgstr "Artikeltekst laden"
 
@@ -2498,13 +2500,13 @@ msgid "Language (e.g. de)"
 msgstr "Taal (bijv. de)"
 
 #: src/Admin/SourcesAdmin.php:530
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Funding"
 msgstr "Financiering"
 
 #: src/Admin/SourcesAdmin.php:532
-#: src/Publish/Renderer.php:485
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:592
+#: src/Publish/Renderer.php:601
 msgid "Type"
 msgstr "Type"
 
@@ -2551,7 +2553,7 @@ msgid "Posts from events in which this source reports go to this section. \"Auto
 msgstr "Berichten van gebeurtenissen waarover deze bron bericht, komen in deze sectie. \"Automatisch\" laat de feedcategorieën, het adres en de AI beslissen."
 
 #: src/Admin/SourcesAdmin.php:552
-#: src/Admin/SourcesDrawer.php:168
+#: src/Admin/SourcesDrawer.php:172
 msgid "Image rights"
 msgstr "Beeldrechten"
 
@@ -2620,6 +2622,7 @@ msgid "Secured sources are official primary sources such as police, authorities,
 msgstr "Beveiligde bronnen zijn officiële primaire bronnen zoals politie, autoriteiten, rechtbanken of statistiekbureaus. Wat een beveiligde bron bevestigt, geldt in de controle als bewezen; als andere media dit tegenspreken, wordt dat gemarkeerd."
 
 #: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesDrawer.php:174
 #: src/Admin/StatsPage.php:277
 msgid "Reason"
 msgstr "Reden"
@@ -2629,6 +2632,7 @@ msgid "e.g. state police, official press releases"
 msgstr "bijv. staatspolitie, officiële persberichten"
 
 #: src/Admin/SourcesAdmin.php:630
+#: src/Admin/SourcesDrawer.php:267
 msgid "Only administrators can change the classification."
 msgstr "Alleen beheerders kunnen de indeling wijzigen."
 
@@ -2637,7 +2641,7 @@ msgid "Changes"
 msgstr "Wijzigingen"
 
 #: src/Admin/SourcesAdmin.php:687
-#: src/Admin/SourcesDrawer.php:183
+#: src/Admin/SourcesDrawer.php:192
 msgid "Not fetched yet."
 msgstr "Nog niet opgehaald."
 
@@ -2700,7 +2704,7 @@ msgid "not fetched yet"
 msgstr "nog niet opgehaald"
 
 #: src/Admin/SourcesAdmin.php:806
-#: src/Admin/SourcesDrawer.php:190
+#: src/Admin/SourcesDrawer.php:197
 msgid "error"
 msgstr "fout"
 
@@ -2727,8 +2731,8 @@ msgid "%d new"
 msgstr "%d nieuw"
 
 #: src/Admin/SourcesAdmin.php:842
-#: src/Publish/Renderer.php:404
-#: src/Publish/Renderer.php:504
+#: src/Publish/Renderer.php:510
+#: src/Publish/Renderer.php:611
 msgid "secured"
 msgstr "beveiligd"
 
@@ -2756,7 +2760,7 @@ msgstr "Bestaande bronnen overschrijven met de instellingen uit het bestand (all
 
 #: src/Admin/SourcesAdmin.php:872
 #: src/Admin/SourcesAdmin.php:958
-#: src/Admin/SourcesDrawer.php:158
+#: src/Admin/SourcesDrawer.php:162
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Map"
@@ -2914,68 +2918,89 @@ msgstr "Bezig …"
 msgid "Close"
 msgstr "Sluiten"
 
-#: src/Admin/SourcesDrawer.php:157
+#: src/Admin/SourcesDrawer.php:161
 msgid "Feed address"
 msgstr "Feedadres"
 
-#: src/Admin/SourcesDrawer.php:161
+#: src/Admin/SourcesDrawer.php:165
 msgid "Fetch every (minutes)"
 msgstr "Ophalen elke (minuten)"
 
-#: src/Admin/SourcesDrawer.php:165
+#: src/Admin/SourcesDrawer.php:169
 msgid "Test feed"
 msgstr "Feed testen"
 
-#: src/Admin/SourcesDrawer.php:166
+#: src/Admin/SourcesDrawer.php:170
 msgid "Advanced settings …"
 msgstr "Geavanceerde instellingen …"
 
-#: src/Admin/SourcesDrawer.php:167
+#: src/Admin/SourcesDrawer.php:171
 msgid "This is a web source: its address and rules are in the advanced settings."
 msgstr "Dit is een webbron: het adres en de regels staan in de geavanceerde instellingen."
 
+#: src/Admin/SourcesDrawer.php:173
+msgid "Secured source (official or primary source)"
+msgstr "Beveiligde bron (officiële of primaire bron)"
+
+#: src/Admin/SourcesDrawer.php:175
+msgid "A reason is required to classify a source as secured. Only secured sources can serve as anchors."
+msgstr "Een reden is vereist om een bron als beveiligd te classificeren. Alleen beveiligde bronnen kunnen als anker dienen."
+
 #. translators: %s: date and time
-#: src/Admin/SourcesDrawer.php:188
+#: src/Admin/SourcesDrawer.php:195
 #, php-format
 msgid "Last fetch %s: ok."
 msgstr "Laatste ophaalactie %s: ok."
 
-#: src/Admin/SourcesDrawer.php:190
+#: src/Admin/SourcesDrawer.php:197
 msgid "failed, trying again"
 msgstr "mislukt, wordt opnieuw geprobeerd"
 
 #. translators: 1: date and time, 2: error or failed, 3: message
-#: src/Admin/SourcesDrawer.php:192
+#: src/Admin/SourcesDrawer.php:199
 #, php-format
 msgid "Last fetch %1$s: %2$s – %3$s"
 msgstr "Laatste ophaalactie %1$s: %2$s – %3$s"
 
+#: src/Admin/SourcesDrawer.php:207
+#, php-format
+msgid "Secured source: %s."
+msgstr "Beveiligde bron: %s."
+
+#: src/Admin/SourcesDrawer.php:208
+msgid "Secured source."
+msgstr "Beveiligde bron."
+
+#: src/Admin/SourcesDrawer.php:270
+msgid "A reason is required to classify a source as secured."
+msgstr "Een reden is vereist om een bron als beveiligd te classificeren."
+
 #. translators: %d: new reports
-#: src/Admin/SourcesDrawer.php:240
+#: src/Admin/SourcesDrawer.php:304
 #, php-format
 msgid "%d new report."
 msgid_plural "%d new reports."
 msgstr[0] "%d nieuw bericht."
 msgstr[1] "%d nieuwe berichten."
 
-#: src/Admin/SourcesDrawer.php:256
+#: src/Admin/SourcesDrawer.php:320
 msgid "This address cannot be fetched."
 msgstr "Dit adres kan niet worden opgehaald."
 
 #. translators: %s: error
-#: src/Admin/SourcesDrawer.php:264
+#: src/Admin/SourcesDrawer.php:328
 #, php-format
 msgid "Test failed: %s"
 msgstr "Test mislukt: %s"
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:271
+#: src/Admin/SourcesDrawer.php:335
 #, php-format
 msgid "The feed works. Newest item: \"%s\""
 msgstr "De feed werkt. Nieuwste item: \"%s\""
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:272
+#: src/Admin/SourcesDrawer.php:336
 msgid "The feed can be read but has no items."
 msgstr "De feed kan worden gelezen maar bevat geen items."
 
@@ -3242,7 +3267,7 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Voor sites zonder RSS: een sitemap, een nieuwssitemap of de voorpagina. U ziet welke artikelen zouden worden opgehaald voordat de bron wordt opgeslagen. Met JavaScript gebouwde pagina's worden niet ondersteund."
 
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Publish/Renderer.php:461
+#: src/Publish/Renderer.php:567
 msgid "Article"
 msgstr "Artikel"
 
@@ -3893,6 +3918,20 @@ msgstr "Pauzeren"
 msgid "Play"
 msgstr "Afspelen"
 
+#: src/Check/Anchor.php:64
+msgid "Classified as secured by an administrator."
+msgstr "Door een beheerder als beveiligd geclassificeerd."
+
+#. translators: %s: name of the authority or institution
+#: src/Check/Anchor.php:77
+#, php-format
+msgid "Official source from the authority feeds: %s"
+msgstr "Officiële bron uit de autoriteitsfeeds: %s"
+
+#: src/Check/Anchor.php:178
+msgid "authority"
+msgstr "autoriteit"
+
 #: src/Check/CheckStage.php:42
 msgid "Check from this many outlets (secured sources are always checked)"
 msgstr "Controleren vanaf zoveel media (beveiligde bronnen worden altijd gecontroleerd)"
@@ -3908,6 +3947,27 @@ msgstr "Hooguit zoveel controles in 24 uur"
 #: src/Check/CheckStage.php:237
 msgid "Event not found."
 msgstr "Gebeurtenis niet gevonden."
+
+#: src/Check/ClaimStatus.php:40
+msgid "Covered"
+msgstr "Gedekt"
+
+#: src/Check/ClaimStatus.php:41
+msgid "Partially covered"
+msgstr "Gedeeltelijk gedekt"
+
+#: src/Check/ClaimStatus.php:42
+msgid "Contradicted"
+msgstr "Weersproken"
+
+#: src/Check/ClaimStatus.php:43
+msgid "Conflicting"
+msgstr "Tegenstrijdig"
+
+#: src/Check/ClaimStatus.php:44
+#: src/Check/Rating.php:33
+msgid "Not verifiable"
+msgstr "Niet verifieerbaar"
 
 #: src/Check/Length.php:43
 msgid "short: summary only"
@@ -3936,10 +3996,6 @@ msgstr "Officieel bevestigd"
 #: src/Check/Rating.php:32
 msgid "Contradictory"
 msgstr "Tegenstrijdig"
-
-#: src/Check/Rating.php:33
-msgid "Not verifiable"
-msgstr "Niet verifieerbaar"
 
 #: src/Check/Rating.php:34
 msgid "Held"
@@ -4207,15 +4263,14 @@ msgid "Claims backed"
 msgstr "Onderbouwde beweringen"
 
 #: src/Display/EventList.php:324
-#: src/Publish/Renderer.php:65
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Automatische consistentie- en bewijscontrole over de genoemde bronnen, geen onafhankelijke vaststelling van de waarheid."
 
 #: src/Display/EventList.php:372
 #: src/Focus/Page.php:187
 #: src/Publish/Categories.php:203
-#: src/Publish/Renderer.php:486
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:593
+#: src/Publish/Renderer.php:601
 msgid "Country"
 msgstr "Land"
 
@@ -4342,7 +4397,7 @@ msgid "Full texts of the sources were evaluated."
 msgstr "Volledige teksten van de bronnen zijn beoordeeld."
 
 #: src/Display/Sidebar.php:366
-#: src/Publish/Renderer.php:46
+#: src/Publish/Renderer.php:47
 msgid "The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation."
 msgstr "De bronnen van deze gebeurtenis waren alleen als teasers of metadata beschikbaar, dus de controle is beperkt en deze media tellen niet als onafhankelijke bevestiging."
 
@@ -5602,110 +5657,157 @@ msgstr "De media geven verschillende aantallen (%1$s): %2$s."
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Ander verhaal: \"%1$s\" versus \"%2$s\""
 
-#: src/Publish/Renderer.php:42
+#: src/Publish/Renderer.php:43
 #: src/Related/Related.php:268
 msgid "Continued from:"
 msgstr "Vervolg van:"
 
-#: src/Publish/Renderer.php:147
+#: src/Publish/Renderer.php:149
 msgid "Check held: the evidence could not be found verbatim in the sources."
 msgstr "Controle vastgehouden: het bewijs kon niet letterlijk in de bronnen worden gevonden."
 
-#: src/Publish/Renderer.php:150
+#: src/Publish/Renderer.php:152
 msgid "Preliminary headline, check in progress."
 msgstr "Voorlopige kop, controle bezig."
 
-#: src/Publish/Renderer.php:150
+#: src/Publish/Renderer.php:152
 msgid "Check in progress."
 msgstr "Controle bezig."
 
 #. translators: %s: rating
-#: src/Publish/Renderer.php:153
+#: src/Publish/Renderer.php:155
 #, php-format
 msgid "Rating: %s"
 msgstr "Beoordeling: %s"
 
 #. translators: %d: number of independent texts
-#: src/Publish/Renderer.php:169
+#: src/Publish/Renderer.php:173
 #, php-format
 msgid "%d independent texts"
 msgstr "%d onafhankelijke teksten"
 
-#: src/Publish/Renderer.php:184
+#. translators: %d: number of anchor sources
+#: src/Publish/Renderer.php:182
+#, php-format
+msgid "%d anchor"
+msgid_plural "%d anchors"
+msgstr[0] "%d anker"
+msgstr[1] "%d ankers"
+
+#. translators: %s: text tier counts
+#: src/Publish/Renderer.php:193
+#, php-format
+msgid "Text tiers: %s"
+msgstr "Tekstniveaus: %s"
+
+#: src/Publish/Renderer.php:205
 msgid "all sources belong to one owner"
 msgstr "alle bronnen behoren tot één eigenaar"
 
-#: src/Publish/Renderer.php:198
+#. translators: %s: check date
+#: src/Publish/Renderer.php:264
+#, php-format
+msgid "Date: %s"
+msgstr "Datum: %s"
+
+#: src/Publish/Renderer.php:264
+#: src/Publish/Renderer.php:268
+msgid "not recorded"
+msgstr "niet vastgelegd"
+
+#. translators: %d: number of sources
+#: src/Publish/Renderer.php:266
+#, php-format
+msgid "%d source"
+msgid_plural "%d sources"
+msgstr[0] "%d bron"
+msgstr[1] "%d bronnen"
+
+#. translators: %s: rule version
+#: src/Publish/Renderer.php:270
+#, php-format
+msgid "Rule version: %s"
+msgstr "Regelversie: %s"
+
+#: src/Publish/Renderer.php:272
+msgid "Check state"
+msgstr "Status van de controle"
+
+#: src/Publish/Renderer.php:292
+msgid "Automatic review of the source situation. No determination of truth. Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Automatische controle van de bronnensituatie. Geen vaststelling van de waarheid. Automatische controle van overeenstemming en bewijs tussen de genoemde bronnen, geen onafhankelijke vaststelling van de waarheid."
+
+#: src/Publish/Renderer.php:304
 msgid "only teasers or metadata, no full text"
 msgstr "alleen teasers of metadata, geen volledige tekst"
 
-#: src/Publish/Renderer.php:228
+#: src/Publish/Renderer.php:334
 msgid "Check in progress"
 msgstr "Controle bezig"
 
-#: src/Publish/Renderer.php:317
+#: src/Publish/Renderer.php:423
 msgid "Overall rating"
 msgstr "Eindbeoordeling"
 
-#: src/Publish/Renderer.php:329
+#: src/Publish/Renderer.php:435
 msgid "Claims"
 msgstr "Beweringen"
 
-#: src/Publish/Renderer.php:335
+#: src/Publish/Renderer.php:441
 msgid "Outlets / independent texts"
 msgstr "Media / onafhankelijke teksten"
 
 #. translators: 1: news agency, 2: list of outlets
-#: src/Publish/Renderer.php:340
+#: src/Publish/Renderer.php:446
 #, php-format
 msgid "Same report (%1$s): %2$s"
 msgstr "Hetzelfde bericht (%1$s): %2$s"
 
 #. translators: %s: list of outlets
-#: src/Publish/Renderer.php:343
+#: src/Publish/Renderer.php:449
 #, php-format
 msgid "Same report or shared template: %s"
 msgstr "Hetzelfde bericht of gedeeld sjabloon: %s"
 
-#: src/Publish/Renderer.php:345
+#: src/Publish/Renderer.php:451
 msgid "Common origin"
 msgstr "Gemeenschappelijke oorsprong"
 
-#: src/Publish/Renderer.php:347
+#: src/Publish/Renderer.php:453
 msgid "Secured sources · countries"
 msgstr "Beveiligde bronnen · landen"
 
-#: src/Publish/Renderer.php:365
+#: src/Publish/Renderer.php:471
 msgid "Reported differently"
 msgstr "Anders gemeld"
 
-#: src/Publish/Renderer.php:379
+#: src/Publish/Renderer.php:485
 msgid "Basis of the check:"
 msgstr "Grondslag van de controle:"
 
-#: src/Publish/Renderer.php:379
+#: src/Publish/Renderer.php:485
 msgid "These outlets could only be compared on that basis; no paywall was bypassed."
 msgstr "Deze media konden alleen op die grondslag worden vergeleken; er is geen betaalmuur omzeild."
 
-#: src/Publish/Renderer.php:393
+#: src/Publish/Renderer.php:499
 msgid "does not mention it"
 msgstr "vermeldt het niet"
 
-#: src/Publish/Renderer.php:395
-#: src/Publish/Renderer.php:402
+#: src/Publish/Renderer.php:501
+#: src/Publish/Renderer.php:508
 msgid "Evidence matrix"
 msgstr "Bewijsmatrix"
 
-#: src/Publish/Renderer.php:396
+#: src/Publish/Renderer.php:502
 msgid "Which source supports or contradicts which claim."
 msgstr "Welke bron welke bewering ondersteunt of tegenspreekt."
 
-#: src/Publish/Renderer.php:402
+#: src/Publish/Renderer.php:508
 msgid "Claim"
 msgstr "Bewering"
 
 #. translators: %d: number of further sources
-#: src/Publish/Renderer.php:408
+#: src/Publish/Renderer.php:514
 #, php-format
 msgid "+%d more"
 msgid_plural "+%d more"
@@ -5713,37 +5815,41 @@ msgstr[0] "+%d meer"
 msgstr[1] "+%d meer"
 
 #. translators: 1: claim number, 2: number of quotes
-#: src/Publish/Renderer.php:466
+#: src/Publish/Renderer.php:572
 #, php-format
 msgid "Evidence for claim %1$d (%2$d)"
 msgstr "Bewijs voor bewering %1$d (%2$d)"
 
-#: src/Publish/Renderer.php:481
+#: src/Publish/Renderer.php:588
 msgid "Coverage"
 msgstr "Dekking"
 
-#: src/Publish/Renderer.php:482
+#: src/Publish/Renderer.php:589
 msgid "Sources are described by verifiable attributes, not by political leaning."
 msgstr "Bronnen worden beschreven met verifieerbare kenmerken, niet met politieke richting."
 
-#: src/Publish/Renderer.php:493
+#: src/Publish/Renderer.php:600
 msgid "Who reports"
 msgstr "Wie bericht"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Outlet"
 msgstr "Medium"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Owner"
 msgstr "Eigenaar"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "First report"
 msgstr "Eerste bericht"
 
+#: src/Publish/Renderer.php:614
+msgid "anchor"
+msgstr "anker"
+
 #. translators: %d: number of further articles
-#: src/Publish/Renderer.php:509
+#: src/Publish/Renderer.php:620
 #, php-format
 msgid "+%d article"
 msgid_plural "+%d articles"
@@ -5751,7 +5857,7 @@ msgstr[0] "+%d artikel"
 msgstr[1] "+%d artikelen"
 
 #. translators: 1: outlets, 2: owner
-#: src/Publish/Renderer.php:523
+#: src/Publish/Renderer.php:638
 #, php-format
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s behoren tot dezelfde eigenaar (%2$s)."

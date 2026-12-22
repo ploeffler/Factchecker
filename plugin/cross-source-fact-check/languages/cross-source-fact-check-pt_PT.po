@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Portuguese (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
+"PO-Revision-Date: 2026-12-22T11:39:52+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -380,7 +380,7 @@ msgid "Posts are fetched every 15 minutes. What is changed here is overwritten b
 msgstr "As publicações são obtidas a cada 15 minutos. O que for alterado aqui é substituído pelo executor."
 
 #: src/Admin/ConnectionsPage.php:713
-#: src/Admin/SourcesDrawer.php:164
+#: src/Admin/SourcesDrawer.php:168
 msgid "Fetch now"
 msgstr "Obter agora"
 
@@ -537,7 +537,7 @@ msgid "Last error:"
 msgstr "Último erro:"
 
 #: src/Admin/ConnectionsPage.php:1093
-#: src/Admin/SourcesDrawer.php:156
+#: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
@@ -601,7 +601,7 @@ msgstr "O número mais baixo é tentado primeiro, os restantes servem de alterna
 #. translators: %s: currency code
 #: src/Admin/ConnectionsPage.php:1168
 #: src/Admin/HelpPage.php:115
-#: src/Admin/SourcesDrawer.php:163
+#: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
 #: src/Connectors/Admin.php:530
 msgid "Save"
@@ -864,8 +864,8 @@ msgstr "A conversa âncora existe, estado da sandbox: %s."
 #: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:483
-#: src/Publish/Renderer.php:541
-#: src/Publish/Renderer.php:544
+#: src/Publish/Renderer.php:656
+#: src/Publish/Renderer.php:659
 #: src/Sources/SourcePostType.php:152
 #: src/Sources/SourcePostType.php:169
 #: src/Sources/SourcePostType.php:189
@@ -878,6 +878,7 @@ msgstr "Conversa âncora: não foi possível determinar."
 
 #. translators: %s: model
 #: src/Admin/ConnectionsPage.php:1511
+#: src/Publish/Renderer.php:268
 #, php-format
 msgid "Model: %s"
 msgstr "Modelo: %s"
@@ -1037,24 +1038,24 @@ msgid "Privacy"
 msgstr "Privacidade"
 
 #: src/Admin/EventsPage.php:72
-#: src/Publish/Renderer.php:391
-#: src/Publish/Renderer.php:459
+#: src/Publish/Renderer.php:497
+#: src/Publish/Renderer.php:565
 msgid "supports"
 msgstr "apoia"
 
 #: src/Admin/EventsPage.php:73
-#: src/Publish/Renderer.php:392
-#: src/Publish/Renderer.php:459
+#: src/Publish/Renderer.php:498
+#: src/Publish/Renderer.php:565
 msgid "contradicts"
 msgstr "contradiz"
 
 #: src/Admin/EventsPage.php:76
-#: src/Publish/Renderer.php:196
+#: src/Publish/Renderer.php:302
 msgid "other media contradict the secured source"
 msgstr "outros meios contradizem a fonte segura"
 
 #: src/Admin/EventsPage.php:77
-#: src/Publish/Renderer.php:197
+#: src/Publish/Renderer.php:303
 msgid "a secured source contradicts"
 msgstr "uma fonte segura contradiz"
 
@@ -1068,7 +1069,7 @@ msgstr "\"%s\""
 #. translators: %d: number of outlets
 #: src/Admin/EventsPage.php:106
 #: src/Display/Sidebar.php:392
-#: src/Publish/Renderer.php:166
+#: src/Publish/Renderer.php:170
 #, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
@@ -1077,7 +1078,7 @@ msgstr[1] "%d meios"
 
 #. translators: %d: number of secured sources
 #: src/Admin/EventsPage.php:110
-#: src/Publish/Renderer.php:173
+#: src/Publish/Renderer.php:177
 #, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
@@ -1086,14 +1087,14 @@ msgstr[1] "%d fontes seguras"
 
 #. translators: %s: owners
 #: src/Admin/EventsPage.php:114
-#: src/Publish/Renderer.php:177
+#: src/Publish/Renderer.php:198
 #, php-format
 msgid "Owners: %s"
 msgstr "Proprietários: %s"
 
 #. translators: %s: countries
 #: src/Admin/EventsPage.php:118
-#: src/Publish/Renderer.php:181
+#: src/Publish/Renderer.php:202
 #, php-format
 msgid "Countries: %s"
 msgstr "Países: %s"
@@ -1174,6 +1175,7 @@ msgid "Pair"
 msgstr "Par"
 
 #: src/Admin/EventsPage.php:209
+#: src/Publish/Renderer.php:601
 msgid "Text"
 msgstr "Texto"
 
@@ -2036,7 +2038,7 @@ msgstr "Categoria principal"
 
 #: src/Admin/SettingsPage.php:753
 #: src/Admin/SettingsPage.php:859
-#: src/Admin/SourcesDrawer.php:159
+#: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– nenhuma –"
 
@@ -2362,7 +2364,7 @@ msgstr "Todas as pastas"
 
 #: src/Admin/SourcesAdmin.php:134
 #: src/Admin/SourcesAdmin.php:405
-#: src/Admin/SourcesDrawer.php:160
+#: src/Admin/SourcesDrawer.php:164
 msgid "Active"
 msgstr "Ativas"
 
@@ -2439,7 +2441,7 @@ msgid "off"
 msgstr "desligado"
 
 #: src/Admin/SourcesAdmin.php:406
-#: src/Admin/SourcesDrawer.php:162
+#: src/Admin/SourcesDrawer.php:166
 msgid "Load article text"
 msgstr "Carregar texto do artigo"
 
@@ -2498,13 +2500,13 @@ msgid "Language (e.g. de)"
 msgstr "Idioma (p. ex. de)"
 
 #: src/Admin/SourcesAdmin.php:530
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Funding"
 msgstr "Financiamento"
 
 #: src/Admin/SourcesAdmin.php:532
-#: src/Publish/Renderer.php:485
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:592
+#: src/Publish/Renderer.php:601
 msgid "Type"
 msgstr "Tipo"
 
@@ -2551,7 +2553,7 @@ msgid "Posts from events in which this source reports go to this section. \"Auto
 msgstr "As publicações de acontecimentos em que esta fonte noticia vão para esta secção. \"Automático\" deixa as categorias do feed, o endereço e a IA decidir."
 
 #: src/Admin/SourcesAdmin.php:552
-#: src/Admin/SourcesDrawer.php:168
+#: src/Admin/SourcesDrawer.php:172
 msgid "Image rights"
 msgstr "Direitos de imagem"
 
@@ -2620,6 +2622,7 @@ msgid "Secured sources are official primary sources such as police, authorities,
 msgstr "As fontes seguras são fontes primárias oficiais como a polícia, autoridades, tribunais ou institutos de estatística. O que uma fonte segura confirma conta como comprovado na verificação; se outros meios a contradisserem, isso é assinalado."
 
 #: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesDrawer.php:174
 #: src/Admin/StatsPage.php:277
 msgid "Reason"
 msgstr "Motivo"
@@ -2629,6 +2632,7 @@ msgid "e.g. state police, official press releases"
 msgstr "p. ex. polícia estadual, comunicados de imprensa oficiais"
 
 #: src/Admin/SourcesAdmin.php:630
+#: src/Admin/SourcesDrawer.php:267
 msgid "Only administrators can change the classification."
 msgstr "Só os administradores podem alterar a classificação."
 
@@ -2637,7 +2641,7 @@ msgid "Changes"
 msgstr "Alterações"
 
 #: src/Admin/SourcesAdmin.php:687
-#: src/Admin/SourcesDrawer.php:183
+#: src/Admin/SourcesDrawer.php:192
 msgid "Not fetched yet."
 msgstr "Ainda não obtido."
 
@@ -2700,7 +2704,7 @@ msgid "not fetched yet"
 msgstr "ainda não obtido"
 
 #: src/Admin/SourcesAdmin.php:806
-#: src/Admin/SourcesDrawer.php:190
+#: src/Admin/SourcesDrawer.php:197
 msgid "error"
 msgstr "erro"
 
@@ -2727,8 +2731,8 @@ msgid "%d new"
 msgstr "%d novas"
 
 #: src/Admin/SourcesAdmin.php:842
-#: src/Publish/Renderer.php:404
-#: src/Publish/Renderer.php:504
+#: src/Publish/Renderer.php:510
+#: src/Publish/Renderer.php:611
 msgid "secured"
 msgstr "segura"
 
@@ -2756,7 +2760,7 @@ msgstr "Substituir as fontes existentes pelas definições do ficheiro (apenas p
 
 #: src/Admin/SourcesAdmin.php:872
 #: src/Admin/SourcesAdmin.php:958
-#: src/Admin/SourcesDrawer.php:158
+#: src/Admin/SourcesDrawer.php:162
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Pasta"
@@ -2914,68 +2918,89 @@ msgstr "A trabalhar …"
 msgid "Close"
 msgstr "Fechar"
 
-#: src/Admin/SourcesDrawer.php:157
+#: src/Admin/SourcesDrawer.php:161
 msgid "Feed address"
 msgstr "Endereço do feed"
 
-#: src/Admin/SourcesDrawer.php:161
+#: src/Admin/SourcesDrawer.php:165
 msgid "Fetch every (minutes)"
 msgstr "Obter a cada (minutos)"
 
-#: src/Admin/SourcesDrawer.php:165
+#: src/Admin/SourcesDrawer.php:169
 msgid "Test feed"
 msgstr "Testar feed"
 
-#: src/Admin/SourcesDrawer.php:166
+#: src/Admin/SourcesDrawer.php:170
 msgid "Advanced settings …"
 msgstr "Definições avançadas …"
 
-#: src/Admin/SourcesDrawer.php:167
+#: src/Admin/SourcesDrawer.php:171
 msgid "This is a web source: its address and rules are in the advanced settings."
 msgstr "Esta é uma fonte web: o seu endereço e regras estão nas definições avançadas."
 
+#: src/Admin/SourcesDrawer.php:173
+msgid "Secured source (official or primary source)"
+msgstr "Fonte segura (fonte oficial ou primária)"
+
+#: src/Admin/SourcesDrawer.php:175
+msgid "A reason is required to classify a source as secured. Only secured sources can serve as anchors."
+msgstr "É necessária uma justificação para classificar uma fonte como segura. Apenas fontes seguras podem servir de âncora."
+
 #. translators: %s: date and time
-#: src/Admin/SourcesDrawer.php:188
+#: src/Admin/SourcesDrawer.php:195
 #, php-format
 msgid "Last fetch %s: ok."
 msgstr "Última obtenção %s: ok."
 
-#: src/Admin/SourcesDrawer.php:190
+#: src/Admin/SourcesDrawer.php:197
 msgid "failed, trying again"
 msgstr "falhou, nova tentativa"
 
 #. translators: 1: date and time, 2: error or failed, 3: message
-#: src/Admin/SourcesDrawer.php:192
+#: src/Admin/SourcesDrawer.php:199
 #, php-format
 msgid "Last fetch %1$s: %2$s – %3$s"
 msgstr "Última obtenção %1$s: %2$s – %3$s"
 
+#: src/Admin/SourcesDrawer.php:207
+#, php-format
+msgid "Secured source: %s."
+msgstr "Fonte segura: %s."
+
+#: src/Admin/SourcesDrawer.php:208
+msgid "Secured source."
+msgstr "Fonte segura."
+
+#: src/Admin/SourcesDrawer.php:270
+msgid "A reason is required to classify a source as secured."
+msgstr "É necessária uma justificação para classificar uma fonte como segura."
+
 #. translators: %d: new reports
-#: src/Admin/SourcesDrawer.php:240
+#: src/Admin/SourcesDrawer.php:304
 #, php-format
 msgid "%d new report."
 msgid_plural "%d new reports."
 msgstr[0] "%d nova notícia."
 msgstr[1] "%d novas notícias."
 
-#: src/Admin/SourcesDrawer.php:256
+#: src/Admin/SourcesDrawer.php:320
 msgid "This address cannot be fetched."
 msgstr "Este endereço não pode ser obtido."
 
 #. translators: %s: error
-#: src/Admin/SourcesDrawer.php:264
+#: src/Admin/SourcesDrawer.php:328
 #, php-format
 msgid "Test failed: %s"
 msgstr "Teste falhado: %s"
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:271
+#: src/Admin/SourcesDrawer.php:335
 #, php-format
 msgid "The feed works. Newest item: \"%s\""
 msgstr "O feed funciona. Item mais recente: \"%s\""
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:272
+#: src/Admin/SourcesDrawer.php:336
 msgid "The feed can be read but has no items."
 msgstr "O feed pode ser lido mas não tem itens."
 
@@ -3242,7 +3267,7 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Para sites sem RSS: um sitemap, um sitemap de notícias ou a página inicial. Vê que artigos seriam obtidos antes de a fonte ser guardada. Páginas criadas com JavaScript não são suportadas."
 
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Publish/Renderer.php:461
+#: src/Publish/Renderer.php:567
 msgid "Article"
 msgstr "Artigo"
 
@@ -3893,6 +3918,20 @@ msgstr "Pausa"
 msgid "Play"
 msgstr "Reproduzir"
 
+#: src/Check/Anchor.php:64
+msgid "Classified as secured by an administrator."
+msgstr "Classificada como segura por um administrador."
+
+#. translators: %s: name of the authority or institution
+#: src/Check/Anchor.php:77
+#, php-format
+msgid "Official source from the authority feeds: %s"
+msgstr "Fonte oficial dos canais das autoridades: %s"
+
+#: src/Check/Anchor.php:178
+msgid "authority"
+msgstr "autoridade"
+
 #: src/Check/CheckStage.php:42
 msgid "Check from this many outlets (secured sources are always checked)"
 msgstr "Verificar a partir de tantos meios (as fontes seguras são sempre verificadas)"
@@ -3908,6 +3947,27 @@ msgstr "No máximo tantas verificações em 24 horas"
 #: src/Check/CheckStage.php:237
 msgid "Event not found."
 msgstr "Acontecimento não encontrado."
+
+#: src/Check/ClaimStatus.php:40
+msgid "Covered"
+msgstr "Coberto"
+
+#: src/Check/ClaimStatus.php:41
+msgid "Partially covered"
+msgstr "Parcialmente coberto"
+
+#: src/Check/ClaimStatus.php:42
+msgid "Contradicted"
+msgstr "Contradito"
+
+#: src/Check/ClaimStatus.php:43
+msgid "Conflicting"
+msgstr "Contraditório"
+
+#: src/Check/ClaimStatus.php:44
+#: src/Check/Rating.php:33
+msgid "Not verifiable"
+msgstr "Não verificável"
 
 #: src/Check/Length.php:43
 msgid "short: summary only"
@@ -3936,10 +3996,6 @@ msgstr "Confirmado oficialmente"
 #: src/Check/Rating.php:32
 msgid "Contradictory"
 msgstr "Contraditório"
-
-#: src/Check/Rating.php:33
-msgid "Not verifiable"
-msgstr "Não verificável"
 
 #: src/Check/Rating.php:34
 msgid "Held"
@@ -4207,15 +4263,14 @@ msgid "Claims backed"
 msgstr "Alegações fundamentadas"
 
 #: src/Display/EventList.php:324
-#: src/Publish/Renderer.php:65
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Verificação automática de coerência e de provas nas fontes indicadas, não uma determinação independente da verdade."
 
 #: src/Display/EventList.php:372
 #: src/Focus/Page.php:187
 #: src/Publish/Categories.php:203
-#: src/Publish/Renderer.php:486
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:593
+#: src/Publish/Renderer.php:601
 msgid "Country"
 msgstr "País"
 
@@ -4342,7 +4397,7 @@ msgid "Full texts of the sources were evaluated."
 msgstr "Foram avaliados os textos integrais das fontes."
 
 #: src/Display/Sidebar.php:366
-#: src/Publish/Renderer.php:46
+#: src/Publish/Renderer.php:47
 msgid "The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation."
 msgstr "As fontes deste acontecimento só estavam disponíveis como teasers ou metadados, pelo que a verificação é limitada e estes meios não contam como confirmação independente."
 
@@ -5602,110 +5657,157 @@ msgstr "Os meios indicam números diferentes (%1$s): %2$s."
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Relato diferente: \"%1$s\" versus \"%2$s\""
 
-#: src/Publish/Renderer.php:42
+#: src/Publish/Renderer.php:43
 #: src/Related/Related.php:268
 msgid "Continued from:"
 msgstr "Continuação de:"
 
-#: src/Publish/Renderer.php:147
+#: src/Publish/Renderer.php:149
 msgid "Check held: the evidence could not be found verbatim in the sources."
 msgstr "Verificação retida: as provas não puderam ser encontradas literalmente nas fontes."
 
-#: src/Publish/Renderer.php:150
+#: src/Publish/Renderer.php:152
 msgid "Preliminary headline, check in progress."
 msgstr "Título provisório, verificação em curso."
 
-#: src/Publish/Renderer.php:150
+#: src/Publish/Renderer.php:152
 msgid "Check in progress."
 msgstr "Verificação em curso."
 
 #. translators: %s: rating
-#: src/Publish/Renderer.php:153
+#: src/Publish/Renderer.php:155
 #, php-format
 msgid "Rating: %s"
 msgstr "Classificação: %s"
 
 #. translators: %d: number of independent texts
-#: src/Publish/Renderer.php:169
+#: src/Publish/Renderer.php:173
 #, php-format
 msgid "%d independent texts"
 msgstr "%d textos independentes"
 
-#: src/Publish/Renderer.php:184
+#. translators: %d: number of anchor sources
+#: src/Publish/Renderer.php:182
+#, php-format
+msgid "%d anchor"
+msgid_plural "%d anchors"
+msgstr[0] "%d âncora"
+msgstr[1] "%d âncoras"
+
+#. translators: %s: text tier counts
+#: src/Publish/Renderer.php:193
+#, php-format
+msgid "Text tiers: %s"
+msgstr "Níveis de texto: %s"
+
+#: src/Publish/Renderer.php:205
 msgid "all sources belong to one owner"
 msgstr "todas as fontes pertencem a um só proprietário"
 
-#: src/Publish/Renderer.php:198
+#. translators: %s: check date
+#: src/Publish/Renderer.php:264
+#, php-format
+msgid "Date: %s"
+msgstr "Data: %s"
+
+#: src/Publish/Renderer.php:264
+#: src/Publish/Renderer.php:268
+msgid "not recorded"
+msgstr "não registado"
+
+#. translators: %d: number of sources
+#: src/Publish/Renderer.php:266
+#, php-format
+msgid "%d source"
+msgid_plural "%d sources"
+msgstr[0] "%d fonte"
+msgstr[1] "%d fontes"
+
+#. translators: %s: rule version
+#: src/Publish/Renderer.php:270
+#, php-format
+msgid "Rule version: %s"
+msgstr "Versão das regras: %s"
+
+#: src/Publish/Renderer.php:272
+msgid "Check state"
+msgstr "Estado da verificação"
+
+#: src/Publish/Renderer.php:292
+msgid "Automatic review of the source situation. No determination of truth. Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Revisão automática da situação das fontes. Sem determinação da verdade. Verificação automática de coerência e provas entre as fontes listadas, não uma determinação independente da verdade."
+
+#: src/Publish/Renderer.php:304
 msgid "only teasers or metadata, no full text"
 msgstr "apenas teasers ou metadados, sem texto integral"
 
-#: src/Publish/Renderer.php:228
+#: src/Publish/Renderer.php:334
 msgid "Check in progress"
 msgstr "Verificação em curso"
 
-#: src/Publish/Renderer.php:317
+#: src/Publish/Renderer.php:423
 msgid "Overall rating"
 msgstr "Classificação global"
 
-#: src/Publish/Renderer.php:329
+#: src/Publish/Renderer.php:435
 msgid "Claims"
 msgstr "Alegações"
 
-#: src/Publish/Renderer.php:335
+#: src/Publish/Renderer.php:441
 msgid "Outlets / independent texts"
 msgstr "Meios / textos independentes"
 
 #. translators: 1: news agency, 2: list of outlets
-#: src/Publish/Renderer.php:340
+#: src/Publish/Renderer.php:446
 #, php-format
 msgid "Same report (%1$s): %2$s"
 msgstr "Mesma notícia (%1$s): %2$s"
 
 #. translators: %s: list of outlets
-#: src/Publish/Renderer.php:343
+#: src/Publish/Renderer.php:449
 #, php-format
 msgid "Same report or shared template: %s"
 msgstr "Mesma notícia ou modelo partilhado: %s"
 
-#: src/Publish/Renderer.php:345
+#: src/Publish/Renderer.php:451
 msgid "Common origin"
 msgstr "Origem comum"
 
-#: src/Publish/Renderer.php:347
+#: src/Publish/Renderer.php:453
 msgid "Secured sources · countries"
 msgstr "Fontes seguras · países"
 
-#: src/Publish/Renderer.php:365
+#: src/Publish/Renderer.php:471
 msgid "Reported differently"
 msgstr "Relatado de forma diferente"
 
-#: src/Publish/Renderer.php:379
+#: src/Publish/Renderer.php:485
 msgid "Basis of the check:"
 msgstr "Base da verificação:"
 
-#: src/Publish/Renderer.php:379
+#: src/Publish/Renderer.php:485
 msgid "These outlets could only be compared on that basis; no paywall was bypassed."
 msgstr "Estes meios só puderam ser comparados com base nisso; nenhum paywall foi contornado."
 
-#: src/Publish/Renderer.php:393
+#: src/Publish/Renderer.php:499
 msgid "does not mention it"
 msgstr "não o menciona"
 
-#: src/Publish/Renderer.php:395
-#: src/Publish/Renderer.php:402
+#: src/Publish/Renderer.php:501
+#: src/Publish/Renderer.php:508
 msgid "Evidence matrix"
 msgstr "Matriz de provas"
 
-#: src/Publish/Renderer.php:396
+#: src/Publish/Renderer.php:502
 msgid "Which source supports or contradicts which claim."
 msgstr "Que fonte apoia ou contradiz que alegação."
 
-#: src/Publish/Renderer.php:402
+#: src/Publish/Renderer.php:508
 msgid "Claim"
 msgstr "Alegação"
 
 #. translators: %d: number of further sources
-#: src/Publish/Renderer.php:408
+#: src/Publish/Renderer.php:514
 #, php-format
 msgid "+%d more"
 msgid_plural "+%d more"
@@ -5713,37 +5815,41 @@ msgstr[0] "+%d mais"
 msgstr[1] "+%d mais"
 
 #. translators: 1: claim number, 2: number of quotes
-#: src/Publish/Renderer.php:466
+#: src/Publish/Renderer.php:572
 #, php-format
 msgid "Evidence for claim %1$d (%2$d)"
 msgstr "Provas para a alegação %1$d (%2$d)"
 
-#: src/Publish/Renderer.php:481
+#: src/Publish/Renderer.php:588
 msgid "Coverage"
 msgstr "Cobertura"
 
-#: src/Publish/Renderer.php:482
+#: src/Publish/Renderer.php:589
 msgid "Sources are described by verifiable attributes, not by political leaning."
 msgstr "As fontes são descritas por atributos verificáveis, não por orientação política."
 
-#: src/Publish/Renderer.php:493
+#: src/Publish/Renderer.php:600
 msgid "Who reports"
 msgstr "Quem noticia"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Outlet"
 msgstr "Meio"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Owner"
 msgstr "Proprietário"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "First report"
 msgstr "Primeira notícia"
 
+#: src/Publish/Renderer.php:614
+msgid "anchor"
+msgstr "âncora"
+
 #. translators: %d: number of further articles
-#: src/Publish/Renderer.php:509
+#: src/Publish/Renderer.php:620
 #, php-format
 msgid "+%d article"
 msgid_plural "+%d articles"
@@ -5751,7 +5857,7 @@ msgstr[0] "+%d artigo"
 msgstr[1] "+%d artigos"
 
 #. translators: 1: outlets, 2: owner
-#: src/Publish/Renderer.php:523
+#: src/Publish/Renderer.php:638
 #, php-format
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s pertencem ao mesmo proprietário (%2$s)."
