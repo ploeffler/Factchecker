@@ -556,15 +556,31 @@ final class Images {
 	}
 
 	/**
-	 * Neutral scene for the AI image, derived when the briefing leaves it empty.
+	 * Neutral scene for the AI image, derived when the briefing leaves it empty or
+	 * names the scene of the incident.
 	 *
 	 * Violence and topics without a recognisable kind get a picture of the place
 	 * only (no damage, no people, no event); people topics never get one.
+	 * Minors and missing persons get the town only: the scene of the briefing may
+	 * name the street or the building of the incident, so it is never used.
 	 *
 	 * @param array<string,mixed> $details Stored check details.
+	 * @param string              $title   Headline.
 	 * @return array{scene:string,place:bool} Scene ('' when none is allowed) and whether it is a place picture.
 	 */
 	public static function neutral_scene( array $details, string $title = '' ): array {
+		$place = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
+		if ( self::person_topic( $title ) ) {
+			return '' === $place
+				? array(
+					'scene' => '',
+					'place' => false,
+				)
+				: array(
+					'scene' => self::town_scene( $place ),
+					'place' => true,
+				);
+		}
 		$scene = trim( (string) ( $details['image_scene'] ?? '' ) );
 		if ( '' !== $scene ) {
 			return array(
@@ -572,10 +588,8 @@ final class Images {
 				'place' => false,
 			);
 		}
-		$place  = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
-		$people = 'people' === (string) ( $details['image_sensitivity'] ?? 'none' );
-		if ( $people && ! ( '' !== $place && self::person_topic( $title ) ) ) {
-			// Portraits and persons stay out; minors and missing persons get the place only.
+		if ( 'people' === (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
+			// Portraits and persons stay out.
 			return array(
 				'scene' => '',
 				'place' => false,
@@ -597,6 +611,16 @@ final class Images {
 			'scene' => 'exterior of an ordinary administration building in daylight, empty of any figures, without text',
 			'place' => false,
 		);
+	}
+
+	/**
+	 * Neutral town view for a minor or a missing person: the town only, never the
+	 * street or the building of the incident.
+	 *
+	 * @param string $place City or town of the event.
+	 */
+	private static function town_scene( string $place ): string {
+		return 'typical daytime townscape of ' . $place . ', an ordinary place without recognisable landmarks, undamaged and empty of any figures, never the street or the building of the incident';
 	}
 
 	/**
@@ -664,13 +688,15 @@ final class Images {
 		// No source photo of minors or missing persons: those rights and the person's rights are not ours to take.
 		$source = self::person_topic( $title ) ? null : self::pick( $articles );
 
-		$neutral    = self::neutral_scene( $details, $title );
-		$scene      = $neutral['scene'];
-		$restricted = self::restricted( $details );
-		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
+		$neutral  = self::neutral_scene( $details, $title );
+		$scene    = $neutral['scene'];
+		$suitable = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
 		if ( $override && ! $suitable ) {
 			$suitable = self::overridable( $title, $scene, (string) ( $details['image_sensitivity'] ?? 'none' ) );
 		}
+		// Minors and missing persons keep the neutral place picture in a sensitive topic: it shows no person.
+		$place_only = $neutral['place'] && self::person_topic( $title ) && $suitable;
+		$restricted = self::restricted( $details ) && ! $place_only;
 
 		$ai_able = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$queries = self::commons_queries( $details );
@@ -780,11 +806,13 @@ final class Images {
 		foreach ( $articles as $i => $row ) {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
-		$title      = (string) get_the_title( $post_id );
-		$neutral    = self::neutral_scene( $details, $title );
-		$scene      = $neutral['scene'];
-		$restricted = self::restricted( $details );
-		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
+		$title    = (string) get_the_title( $post_id );
+		$neutral  = self::neutral_scene( $details, $title );
+		$scene    = $neutral['scene'];
+		$suitable = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
+		// Minors and missing persons keep the neutral place picture in a sensitive topic: it shows no person.
+		$place_only = $neutral['place'] && self::person_topic( $title ) && $suitable;
+		$restricted = self::restricted( $details ) && ! $place_only;
 		$ai_able    = ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$source     = ! self::person_topic( $title ) && null !== self::pick( $articles );
 		$queries    = self::commons_queries( $details );
