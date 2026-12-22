@@ -110,4 +110,18 @@ final class SettingsTabsTest extends TestCase {
 		$js = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/admin-settings.js' );
 		$this->assertStringContainsString( "var panels = \$\$('.fc-panel', document);", $js );
 	}
+
+	/**
+	 * Regression 1.16.0: the repair buttons redirected to the old "Sections" tab, so the repair tab never stayed open.
+	 * The redirect target and the link on the Focus tab must both point to the tab that holds the repair tools.
+	 */
+	public function test_repair_redirect_and_links_point_to_the_repair_tab(): void {
+		$this->assertSame( 'page=factchecker-settings&tab=repair#fc-repair', Repair::SETTINGS_QUERY );
+		$this->assertArrayHasKey( 'repair', SettingsPage::tabs() );
+		$src = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/src/Publish/Repair.php' );
+		$this->assertStringContainsString( "admin_url( 'admin.php?' . self::SETTINGS_QUERY )", $src );
+		$this->assertStringNotContainsString( 'tab=sections', $src );
+		$focus = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/src/Admin/SettingsPage.php' );
+		$this->assertStringNotContainsString( 'tab=sections#fc-repair', $focus );
+	}
 }
