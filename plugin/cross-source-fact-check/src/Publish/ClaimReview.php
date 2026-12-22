@@ -10,6 +10,14 @@
  * sources, model and rule version. Posts from before 1.1 get them on their
  * first view; data stored before statuses existed stays readable.
  *
+ * A check is not repeated while nothing changed: fingerprint() hashes the post
+ * text, the source state and the rule version, so the same text with the same
+ * sources under the same rules never causes a new call (needs_check()). Claims
+ * that wait for the daily limit are stored as pending and are checked again
+ * once the limit allows it. Hand-edited posts keep their text and their stored
+ * review. The search log of the external evidence search (Stufe 4) belongs to
+ * the Prüfstand: which search ran, which hits it found.
+ *
  * @package Factchecker
  */
 
@@ -31,7 +39,8 @@ final class ClaimReview {
 
 	public const OPTION   = 'factchecker_claimreview';
 	public const META     = '_fc_claimreview';
-	private const VERSION = 2;
+	public const KEY      = '_fc_claimreview_key';
+	private const VERSION = 3;
 
 	/**
 	 * Version of the claim status rules, stored with every check.
@@ -69,19 +78,24 @@ final class ClaimReview {
 	 * carries its status from the fixed rules; the check state is stored once
 	 * per post.
 	 *
+	 * While the daily limit blocks the check, the claims are kept without a
+	 * rating and with the status pending, so the post shows "Ausstehend"
+	 * instead of a partial status and the next run picks them up again.
+	 *
 	 * @param array<string,mixed> $data Event data from Publisher::data().
-	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>}
+	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>,log:array{search:string[],hits:string[]}}
 	 */
 	public static function claims( array $data ): array {
 		$context  = self::context( $data );
 		$clusters = $context[0];
 		$anchors  = $context[1];
 		$weak     = $context[2];
+		$pending  = self::is_pending( $data );
 		$claims   = array();
-		if ( 'checked' === ( $data['status'] ?? '' ) ) {
+		if ( 'checked' === ( $data['status'] ?? '' ) || $pending ) {
 			foreach ( (array) ( $data['claims'] ?? array() ) as $claim ) {
 				$text = trim( (string) ( $claim['text'] ?? '' ) );
-				if ( '' === $text || ! isset( self::SCALE[ $claim['rating'] ?? '' ] ) ) {
+				if ( '' === $text || ( ! $pending && ! isset( self::SCALE[ $claim['rating'] ?? '' ] ) ) ) {
 					continue;
 				}
 				$appearance = array();
@@ -116,16 +130,17 @@ final class ClaimReview {
 					),
 					$clusters,
 					$anchors,
-					$weak
+					$weak,
+					$pending
 				);
 				$claims[] = array(
 					'text'        => $text,
-					'rating'      => (string) $claim['rating'],
+					'rating'      => $pending ? '' : (string) $claim['rating'],
 					'status'      => $status['status'],
 					'rule'        => $status['rule'],
 					'flags'       => $status['flags'],
 					'independent' => $status['independent'],
-					'appearance'  => array_values( $appearance ),
+					'appearance'  => $pending ? array() : array_values( $appearance ),
 				);
 			}
 		}
@@ -133,7 +148,21 @@ final class ClaimReview {
 			'v'      => self::VERSION,
 			'check'  => self::check_data( $data ),
 			'claims' => $claims,
+			'log'    => self::log_clean( (array) ( $data['log'] ?? array() ) ),
 		);
+	}
+
+	/**
+	 * Whether the check of an event waits for the daily limit (Ausstehend).
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 */
+	private static function is_pending( array $data ): bool {
+		$check = (array) ( $data['check'] ?? array() );
+		if ( ! empty( $data['pending'] ) || ! empty( $data['limit_reached'] ) || ! empty( $check['pending'] ) ) {
+			return true;
+		}
+		return ClaimStatus::PENDING === (string) ( $data['status'] ?? '' );
 	}
 
 	/**
@@ -181,10 +210,11 @@ final class ClaimReview {
 	}
 
 	/**
-	 * Prüfstand of a stored claim review: date, sources, model and rule version.
+	 * Prüfstand of a stored claim review: date, sources, model, rule version and
+	 * whether the check still waits for the daily limit.
 	 *
 	 * @param array<string,mixed> $data Event data.
-	 * @return array{date:string,sources:int,model:string,rules:string}
+	 * @return array{date:string,sources:int,model:string,rules:string,pending:bool}
 	 */
 	private static function check_data( array $data ): array {
 		$check = (array) ( $data['check'] ?? array() );
@@ -193,6 +223,7 @@ final class ClaimReview {
 			'sources' => array_key_exists( 'sources', $check ) ? (int) $check['sources'] : count( (array) ( $data['sources'] ?? array() ) ),
 			'model'   => (string) ( $check['model'] ?? $data['model'] ?? '' ),
 			'rules'   => (string) ( $check['rules'] ?? self::RULES ),
+			'pending' => self::is_pending( $data ),
 		);
 	}
 
@@ -329,13 +360,21 @@ final class ClaimReview {
 	}
 
 	/**
-	 * Stores the claims with a post.
+	 * Stores the claims with a post. An unchanged state keeps its stored review,
+	 * so the Prüfstand keeps its date; a hand-edited post stays untouched.
 	 *
 	 * @param int                 $post_id Post id.
 	 * @param array<string,mixed> $data    Event data.
 	 */
 	public static function save( int $post_id, array $data ): void {
+		if ( self::edited( $post_id ) ) {
+			return;
+		}
+		if ( ! self::is_pending( $data ) && '' !== (string) get_post_meta( $post_id, self::META, true ) && self::unchanged( (string) get_post_meta( $post_id, self::KEY, true ), $data ) ) {
+			return;
+		}
 		self::write( $post_id, self::build( $post_id, $data ) );
+		update_post_meta( $post_id, self::KEY, self::fingerprint( $data ) );
 	}
 
 	/**
@@ -350,20 +389,200 @@ final class ClaimReview {
 	}
 
 	/**
-	 * Stored check state of a post: date, sources, model and rule version.
+	 * Stored check state of a post: date, sources, model, rule version, pending
+	 * state and the search log.
 	 *
 	 * @param int $post_id Post id.
 	 * @return array<string,mixed>
 	 */
 	public static function check( int $post_id ): array {
-		return self::document( $post_id )['check'];
+		$document = self::document( $post_id );
+		return (array) $document['check'] + array( 'log' => $document['log'] );
 	}
 
 	/**
-	 * Full stored document of a post, built from its event if missing.
+	 * Cache key of a check: a hash over post text, source state and rule version.
+	 *
+	 * Same text, same sources and same rules give the same key, so an unchanged
+	 * state never causes a new call. The order of the sources does not matter;
+	 * the text tier, the number of reports per source and the copies of one
+	 * agency report do, because they change what counts as covered.
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 * @param string              $text Post text; empty takes summary and body from the data.
+	 */
+	public static function fingerprint( array $data, string $text = '' ): string {
+		if ( '' === trim( $text ) ) {
+			$text = (string) ( $data['body'] ?? '' ) . "\n" . (string) ( $data['summary'] ?? '' );
+		}
+		$sources = array();
+		foreach ( (array) ( $data['sources'] ?? array() ) as $source ) {
+			$sources[] = implode(
+				'|',
+				array(
+					(string) ( $source['key'] ?? '' ),
+					(string) ( $source['publisher'] ?? '' ),
+					(string) ( $source['tier'] ?? Tier::FULL ),
+					empty( $source['secured'] ) ? '0' : '1',
+					(string) ( $source['count'] ?? 1 ),
+				)
+			);
+		}
+		sort( $sources );
+		$shared = array();
+		foreach ( (array) ( $data['shared'] ?? array() ) as $group ) {
+			$names = array_map( 'strval', (array) ( $group['publishers'] ?? array() ) );
+			sort( $names );
+			$shared[] = implode( ',', $names );
+		}
+		sort( $shared );
+		return md5(
+			implode(
+				"\0",
+				array(
+					self::RULES,
+					(string) self::VERSION,
+					trim( $text ),
+					implode( "\n", $sources ),
+					implode( "\n", $shared ),
+				)
+			)
+		);
+	}
+
+	/**
+	 * Whether a stored cache key still matches the input, so no new call is due.
+	 *
+	 * @param string              $stored Stored key of the post.
+	 * @param array<string,mixed> $data   Event data.
+	 * @param string              $text   Post text; empty takes summary and body from the data.
+	 */
+	public static function unchanged( string $stored, array $data, string $text = '' ): bool {
+		return '' !== $stored && hash_equals( $stored, self::fingerprint( $data, $text ) );
+	}
+
+	/**
+	 * Whether the stored check of a post still matches the event, so no new call
+	 * is due. A pending check (daily limit) is never current: it was not finished
+	 * and runs again once the limit allows it. A hand-edited post stays untouched
+	 * and is not checked again either.
+	 *
+	 * @param int                 $post_id Post id.
+	 * @param array<string,mixed> $data    Event data.
+	 */
+	public static function current( int $post_id, array $data ): bool {
+		if ( self::edited( $post_id ) ) {
+			return true;
+		}
+		if ( self::pending( $post_id ) ) {
+			return false;
+		}
+		return self::unchanged( (string) get_post_meta( $post_id, self::KEY, true ), $data );
+	}
+
+	/**
+	 * Whether a new check is due: changed post text, changed sources, a new rule
+	 * version, or a check that still waits for the daily limit.
+	 *
+	 * @param int                 $post_id Post id.
+	 * @param array<string,mixed> $data    Event data.
+	 */
+	public static function needs_check( int $post_id, array $data ): bool {
+		return ! self::current( $post_id, $data );
+	}
+
+	/**
+	 * Whether the stored check of a post waits for the daily limit (Ausstehend).
+	 *
+	 * Reads the stored review only, so asking before a run has no side effect.
 	 *
 	 * @param int $post_id Post id.
-	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>}
+	 */
+	public static function pending( int $post_id ): bool {
+		$stored = json_decode( (string) get_post_meta( $post_id, self::META, true ), true );
+		return is_array( $stored ) && is_array( $stored['check'] ?? null ) && ! empty( $stored['check']['pending'] );
+	}
+
+	/**
+	 * Whether the post was edited by hand after the plugin wrote it.
+	 *
+	 * Such a post keeps its text and its stored review; the check neither
+	 * overwrites the review nor starts again for it.
+	 *
+	 * @param int $post_id Post id.
+	 */
+	public static function edited( int $post_id ): bool {
+		$saved = (string) get_post_meta( $post_id, '_fc_saved_hash', true );
+		if ( '' === $saved || '' === (string) get_post_meta( $post_id, '_fc_content_hash', true ) ) {
+			return false;
+		}
+		return md5( (string) get_post_field( 'post_content', $post_id, 'raw' ) ) !== $saved;
+	}
+
+	/**
+	 * Search log at the Prüfstand: which search ran, which hits it found.
+	 *
+	 * Filled by the external evidence search (Stufe 4); empty until then.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array{search:string[],hits:string[]}
+	 */
+	public static function log( int $post_id ): array {
+		return self::document( $post_id )['log'];
+	}
+
+	/**
+	 * Adds one entry to the search log at the Prüfstand.
+	 *
+	 * @param int      $post_id Post id.
+	 * @param string[] $search  Searches that ran, for example "yep: Unfall A1".
+	 * @param string[] $hits    Hits they found, for example a URL.
+	 */
+	public static function record_log( int $post_id, array $search, array $hits ): void {
+		$document        = self::document( $post_id );
+		$document['log'] = array(
+			'search' => self::log_list( array_merge( $document['log']['search'], $search ) ),
+			'hits'   => self::log_list( array_merge( $document['log']['hits'], $hits ) ),
+		);
+		self::write( $post_id, $document );
+	}
+
+	/**
+	 * Clean log of a check: searches and hits, empty if none.
+	 *
+	 * @param array<string,mixed> $log Log with the keys "search" and "hits".
+	 * @return array{search:string[],hits:string[]}
+	 */
+	private static function log_clean( array $log ): array {
+		return array(
+			'search' => self::log_list( (array) ( $log['search'] ?? array() ) ),
+			'hits'   => self::log_list( (array) ( $log['hits'] ?? array() ) ),
+		);
+	}
+
+	/**
+	 * Clean log lines: text only, no duplicates, in the order they came in.
+	 *
+	 * @param array<mixed,mixed> $lines Log lines.
+	 * @return string[]
+	 */
+	private static function log_list( array $lines ): array {
+		$out = array();
+		foreach ( $lines as $line ) {
+			$line = trim( (string) $line );
+			if ( '' !== $line && ! in_array( $line, $out, true ) ) {
+				$out[] = $line;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Full stored document of a post, built from its event if missing. A
+	 * hand-edited post keeps its stored review instead of a rebuilt one.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>,log:array{search:string[],hits:string[]}}
 	 */
 	private static function document( int $post_id ): array {
 		$stored  = json_decode( (string) get_post_meta( $post_id, self::META, true ), true );
@@ -373,17 +592,18 @@ final class ClaimReview {
 				'v'      => $version,
 				'check'  => (array) ( $stored['check'] ?? array() ),
 				'claims' => (array) $stored['claims'],
+				'log'    => self::log_clean( (array) ( $stored['log'] ?? array() ) ),
 			);
 		}
 		$event = Store::event( (int) get_post_meta( $post_id, '_fc_event_id', true ) );
 		if ( ! $event || (int) $event->post_id !== $post_id ) {
 			// Older posts of a running story: their claims are no longer known.
 			$document = self::claims( array() );
-			self::write( $post_id, $document );
+			self::keep( $post_id, $document );
 			return $document;
 		}
 		$document = self::build( $post_id, Publisher::data( $event ) );
-		self::write( $post_id, $document );
+		self::keep( $post_id, $document );
 		return $document;
 	}
 
@@ -392,13 +612,25 @@ final class ClaimReview {
 	 *
 	 * @param int                 $post_id Post id.
 	 * @param array<string,mixed> $data    Event data.
-	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>}
+	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>,log:array{search:string[],hits:string[]}}
 	 */
 	private static function build( int $post_id, array $data ): array {
 		if ( ! isset( $data['check'] ) || ! is_array( $data['check'] ) ) {
 			$data['check'] = self::check_state( $post_id );
 		}
 		return self::claims( $data );
+	}
+
+	/**
+	 * Stores the document with a post unless the post was edited by hand.
+	 *
+	 * @param int                 $post_id  Post id.
+	 * @param array<string,mixed> $document Claim review document.
+	 */
+	private static function keep( int $post_id, array $document ): void {
+		if ( ! self::edited( $post_id ) ) {
+			self::write( $post_id, $document );
+		}
 	}
 
 	/**
