@@ -60,6 +60,8 @@ final class TranslationTest extends TestCase {
 			'bg_BG' => array( 'bg_BG', 2 ),
 			'es_ES' => array( 'es_ES', 2 ),
 			'it_IT' => array( 'it_IT', 2 ),
+			'da_DK' => array( 'da_DK', 2 ),
+			'sv_SE' => array( 'sv_SE', 2 ),
 		);
 	}
 
@@ -89,7 +91,7 @@ final class TranslationTest extends TestCase {
 	}
 
 	public function test_machine_translations_carry_a_notice(): void {
-		foreach ( array( 'fr_FR', 'hu_HU', 'pl_PL', 'sk_SK', 'cs_CZ', 'hr', 'es_ES', 'it_IT', 'nl_NL', 'pt_PT', 'ro_RO', 'bg_BG' ) as $locale ) {
+		foreach ( array( 'fr_FR', 'hu_HU', 'pl_PL', 'sk_SK', 'cs_CZ', 'hr', 'es_ES', 'it_IT', 'nl_NL', 'pt_PT', 'ro_RO', 'bg_BG', 'da_DK', 'sv_SE' ) as $locale ) {
 			$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
 			$this->assertStringContainsString( 'Machine translation', $header );
 		}
@@ -101,6 +103,15 @@ final class TranslationTest extends TestCase {
 		foreach ( array( 'ro' => 'ro_RO', 'bg' => 'bg_BG' ) as $code => $locale ) {
 			$this->assertSame( $locale, \Factchecker\Lang\Target::locales()[ $code ] );
 			$this->assertFileExists( self::DIR . "cross-source-fact-check-$locale.mo" );
+		}
+	}
+
+	public function test_danish_and_swedish_carry_their_locale_and_plural_rule(): void {
+		foreach ( array( 'da_DK' => 'Danish', 'sv_SE' => 'Swedish' ) as $locale => $name ) {
+			$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
+			$this->assertStringContainsString( "Language: $locale", $header );
+			$this->assertStringContainsString( "Language-Team: $name (machine translation)", $header );
+			$this->assertStringContainsString( 'nplurals=2; plural=(n != 1);', $header );
 		}
 	}
 
