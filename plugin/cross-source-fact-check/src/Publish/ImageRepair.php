@@ -1,11 +1,14 @@
 <?php
 /**
- * Repair task "Fill in missing featured images". Preview first, then apply:
- * the free default image (or source image) comes first for every post, AI
- * images only within the daily limit of the image connection and never above
- * it. Work is done in small packages with a time limit per click and goes on
- * with the next click. Posts an editor changed and images set by hand are
- * left alone.
+ * Repair tasks around the featured images. "Fill in missing featured images":
+ * preview first, then apply: the free default image (or source image) comes
+ * first for every post, AI images only within the daily limit of the image
+ * connection and never above it. "Replace source images with unclear rights":
+ * a post whose image comes from a source without approved image rights gets
+ * an image of an approved source, a Commons image, an AI image or the default
+ * image in that order, and the original stays in the media library. Both
+ * tasks work in small packages with a time limit per click and go on with the
+ * next click. Posts an editor changed and images set by hand are left alone.
  *
  * @package Factchecker
  */
@@ -14,6 +17,7 @@ namespace Factchecker\Publish;
 
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Usage;
+use Factchecker\Data\Store;
 use Factchecker\Publish\Image\Fal;
 use Factchecker\Publish\Image\OpenAIImage;
 
@@ -25,6 +29,7 @@ defined( 'ABSPATH' ) || exit;
 final class ImageRepair {
 
 	public const TASK          = 'images';
+	public const TASK_RIGHTS   = 'image_rights';
 	public const META          = '_fc_image_repair';
 	public const TIME_BUDGET_S = 60;
 	public const SHOWN         = 50;
@@ -32,7 +37,7 @@ final class ImageRepair {
 	private const POOL         = 3000;
 
 	/**
-	 * Hooks the task into the repair list.
+	 * Hooks the tasks into the repair list.
 	 */
 	public static function register(): void {
 		add_filter( 'factchecker_repair_tasks', array( self::class, 'add_task' ) );
@@ -42,20 +47,31 @@ final class ImageRepair {
 			10,
 			2
 		);
+		add_filter(
+			'factchecker_repair_run_' . self::TASK_RIGHTS,
+			static fn( $count, $apply ) => self::run_rights( (bool) $apply ),
+			10,
+			2
+		);
 		add_filter( 'factchecker_repair_after_' . self::TASK, array( self::class, 'detail_html' ) );
+		add_filter( 'factchecker_repair_after_' . self::TASK_RIGHTS, array( self::class, 'rights_detail_html' ) );
 		add_filter( 'factchecker_repair_form_' . self::TASK, array( self::class, 'form_html' ), 10, 2 );
 	}
 
 	/**
-	 * Repair task entry.
+	 * Repair task entries.
 	 *
 	 * @param array<string,array{label:string,text:string}> $tasks Tasks.
 	 * @return array<string,array{label:string,text:string}>
 	 */
 	public static function add_task( array $tasks ): array {
-		$tasks[ self::TASK ] = array(
+		$tasks[ self::TASK ]        = array(
 			'label' => __( 'Fill in missing featured images', 'cross-source-fact-check' ),
 			'text'  => __( 'Finds published posts without a featured image. Apply sets the free default or source image first; AI images only within the daily limit of the image connection, in small packages (click again to go on). Images you set yourself and posts you edited are skipped.', 'cross-source-fact-check' ),
+		);
+		$tasks[ self::TASK_RIGHTS ] = array(
+			'label' => __( 'Replace source images with unclear rights', 'cross-source-fact-check' ),
+			'text'  => __( 'Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library.', 'cross-source-fact-check' ),
 		);
 		return $tasks;
 	}
@@ -81,6 +97,24 @@ final class ImageRepair {
 			return true; // Got the default image from an earlier click of this repair and waits for a better one.
 		}
 		return $replace && ( '' === $row['mark'] || $now - (int) $row['mark'] >= self::RETRY_AFTER );
+	}
+
+	/**
+	 * Whether a featured image has to be replaced: it is a source image and the
+	 * rights of its source are unknown or blocked. Images set by hand, images
+	 * from Commons and AI images stay.
+	 *
+	 * @param array{kind:string,rights:string,mark:string,locked:bool} $row Featured image: kind ('' | source | commons | ai), rights of its source ('' | approved | unknown | blocked), repair marker ('' | pending | time), edited by hand.
+	 * @param int                                                      $now Time.
+	 */
+	public static function unclear( array $row, int $now ): bool {
+		if ( $row['locked'] || 'source' !== $row['kind'] || 'approved' === $row['rights'] ) {
+			return false;
+		}
+		if ( 'pending' === $row['mark'] ) {
+			return true; // Got the default image from an earlier click of this repair and waits for a better one.
+		}
+		return '' === $row['mark'] || $now - (int) $row['mark'] >= self::RETRY_AFTER;
 	}
 
 	/**
@@ -115,11 +149,12 @@ final class ImageRepair {
 	 * @param array<int,array{plan:string,topic_blocked:bool}> $routes Way per post.
 	 * @param int|null                                         $room   AI images still allowed today; null = no limit.
 	 * @param float|null                                       $price  Price of one AI image.
-	 * @return array{source:int,default:int,ai:int,ai_over:int,none:int,topic:int,usd:float|null}
+	 * @return array{source:int,commons:int,default:int,ai:int,ai_over:int,none:int,topic:int,usd:float|null}
 	 */
 	public static function summarize( array $routes, ?int $room, ?float $price ): array {
 		$sum = array(
 			'source'  => 0,
+			'commons' => 0,
 			'default' => 0,
 			'ai'      => 0,
 			'ai_over' => 0,
@@ -158,6 +193,7 @@ final class ImageRepair {
 		}
 		return array(
 			'source'  => __( 'source image', 'cross-source-fact-check' ),
+			'commons' => __( 'Commons image', 'cross-source-fact-check' ),
 			'ai'      => __( 'AI image', 'cross-source-fact-check' ),
 			'default' => __( 'default image', 'cross-source-fact-check' ),
 		)[ $route['plan'] ] ?? __( 'no image possible', 'cross-source-fact-check' );
@@ -199,13 +235,12 @@ final class ImageRepair {
 	}
 
 	/**
-	 * Posts that take part, newest first.
+	 * Posts of the period that belong to an event, newest first.
 	 *
-	 * @param int  $days    Period in days (0 = all).
-	 * @param bool $replace Also default images.
+	 * @param int $days Period in days (0 = all).
 	 * @return array<int,int> Post id => event id.
 	 */
-	private static function posts( int $days, bool $replace ): array {
+	private static function pool( int $days ): array {
 		$args = array(
 			'post_type'      => 'post',
 			'post_status'    => 'publish',
@@ -226,19 +261,97 @@ final class ImageRepair {
 		}
 		$out = array();
 		foreach ( get_posts( $args ) as $id ) {
-			$id    = (int) $id;
-			$thumb = (int) get_post_thumbnail_id( $id );
-			$row   = array(
-				'has_thumb'  => $thumb > 0,
-				'is_default' => $thumb > 0 && Images::is_default( $thumb ),
-				'mark'       => (string) get_post_meta( $id, self::META, true ),
-				'locked'     => self::locked( $id ),
-			);
-			if ( self::eligible( $row, $replace, time() ) ) {
-				$out[ $id ] = (int) get_post_meta( $id, '_fc_event_id', true );
+			$out[ (int) $id ] = (int) get_post_meta( (int) $id, '_fc_event_id', true );
+		}
+		return $out;
+	}
+
+	/**
+	 * Posts without an image (or with the default image) that take part, newest first.
+	 *
+	 * @param int  $days    Period in days (0 = all).
+	 * @param bool $replace Also default images.
+	 * @return array<int,int> Post id => event id.
+	 */
+	private static function posts( int $days, bool $replace ): array {
+		$out = array();
+		foreach ( self::pool( $days ) as $id => $event ) {
+			if ( self::eligible( self::row( $id ), $replace, time() ) ) {
+				$out[ $id ] = $event;
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Posts with a source image whose source has no approved image rights, newest first.
+	 *
+	 * @param int $days Period in days (0 = all).
+	 * @return array<int,int> Post id => event id.
+	 */
+	private static function posts_unclear( int $days ): array {
+		$out = array();
+		foreach ( self::pool( $days ) as $id => $event ) {
+			if ( self::unclear( self::rights_row( $id, $event ), time() ) ) {
+				$out[ $id ] = $event;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * State of a post for the missing-images task.
+	 *
+	 * @param int $id Post.
+	 * @return array{has_thumb:bool,is_default:bool,mark:string,locked:bool}
+	 */
+	private static function row( int $id ): array {
+		$thumb = (int) get_post_thumbnail_id( $id );
+		return array(
+			'has_thumb'  => $thumb > 0,
+			'is_default' => $thumb > 0 && Images::is_default( $thumb ),
+			'mark'       => (string) get_post_meta( $id, self::META, true ),
+			'locked'     => self::locked( $id ),
+		);
+	}
+
+	/**
+	 * State of the featured image of a post for the rights task.
+	 *
+	 * @param int $id    Post.
+	 * @param int $event Event.
+	 * @return array{kind:string,rights:string,mark:string,locked:bool}
+	 */
+	private static function rights_row( int $id, int $event ): array {
+		$thumb = (int) get_post_thumbnail_id( $id );
+		$kind  = $thumb > 0 ? (string) get_post_meta( $thumb, Images::META, true ) : '';
+		return array(
+			'kind'   => $kind,
+			'rights' => 'source' === $kind ? self::image_rights( $thumb, $event ) : '',
+			'mark'   => (string) get_post_meta( $id, self::META, true ),
+			'locked' => self::locked( $id ),
+		);
+	}
+
+	/**
+	 * Rights of the source that delivered a source image: the article the image
+	 * came from is looked up in the event and its source asked. An image whose
+	 * origin is no longer known counts as unclear.
+	 *
+	 * @param int $attachment Featured image.
+	 * @param int $event      Event.
+	 */
+	private static function image_rights( int $attachment, int $event ): string {
+		$page = rtrim( (string) get_post_meta( $attachment, '_fc_image_page', true ), '/' );
+		if ( '' === $page ) {
+			return 'unknown';
+		}
+		foreach ( Store::event_articles( $event ) as $article ) {
+			if ( rtrim( (string) ( $article['url'] ?? '' ), '/' ) === $page ) {
+				return Images::rights( (int) ( $article['source_id'] ?? 0 ) );
+			}
+		}
+		return 'unknown';
 	}
 
 	/**
@@ -252,7 +365,7 @@ final class ImageRepair {
 	}
 
 	/**
-	 * Runs the task.
+	 * Runs the task "fill in missing featured images".
 	 *
 	 * @param bool                         $apply   False only counts.
 	 * @param array{days:int,replace:bool} $options Options of the click.
@@ -268,6 +381,39 @@ final class ImageRepair {
 	}
 
 	/**
+	 * Runs the task "replace source images with unclear rights".
+	 *
+	 * @param bool $apply False only counts.
+	 * @return int Posts that get (or would get) a new image.
+	 */
+	public static function run_rights( bool $apply ): int {
+		if ( 'off' === Images::mode() ) {
+			self::remember( array( 'off' => true ), true );
+			return 0;
+		}
+		$posts = self::posts_unclear( 0 );
+		return $apply ? self::apply_unclear( $posts ) : self::preview_unclear( $posts );
+	}
+
+	/**
+	 * Stage a post would get now (source, commons, ai, default or none) and whether the topic filter ruled out an AI image.
+	 *
+	 * @param int $id    Post.
+	 * @param int $event Event.
+	 * @return array{plan:string,topic_blocked:bool}
+	 */
+	private static function plan_for( int $id, int $event ): array {
+		$route = Images::route( $id, $event ) ?? array(
+			'plan'          => 'none',
+			'topic_blocked' => false,
+		);
+		if ( 'none' === $route['plan'] && Images::default_id() > 0 ) {
+			$route['plan'] = 'default';
+		}
+		return $route;
+	}
+
+	/**
 	 * Preview: the way of each post, summary, cost and the room of today.
 	 *
 	 * @param array<int,int>               $posts   Post id => event id.
@@ -278,13 +424,7 @@ final class ImageRepair {
 		$routes = array();
 		$rows   = array();
 		foreach ( $posts as $id => $event ) {
-			$route = Images::route( $id, $event ) ?? array(
-				'plan'          => 'none',
-				'topic_blocked' => false,
-			);
-			if ( 'none' === $route['plan'] && Images::default_id() > 0 ) {
-				$route['plan'] = 'default';
-			}
+			$route         = self::plan_for( $id, $event );
 			$routes[ $id ] = $route;
 			if ( count( $rows ) < self::SHOWN ) {
 				$rows[] = array(
@@ -370,12 +510,127 @@ final class ImageRepair {
 	}
 
 	/**
+	 * Preview of the rights task: the new stage of each post, summary, cost and the room of today.
+	 *
+	 * @param array<int,int> $posts Post id => event id.
+	 */
+	private static function preview_unclear( array $posts ): int {
+		$conn   = self::connection();
+		$routes = array();
+		$rows   = array();
+		foreach ( $posts as $id => $event ) {
+			$route         = self::plan_for( $id, $event );
+			$routes[ $id ] = $route;
+			if ( count( $rows ) < self::SHOWN ) {
+				$rows[] = array(
+					'id'    => $id,
+					'title' => (string) get_the_title( $id ),
+					'label' => self::label( $route ),
+				);
+			}
+		}
+		$sum = self::summarize( $routes, $conn ? $conn['room'] : 0, $conn ? $conn['price'] : null );
+		self::remember(
+			array(
+				'apply'   => false,
+				'rows'    => $rows,
+				'total'   => count( $posts ),
+				'sum'     => $sum,
+				'room'    => $conn ? $conn['room'] : 0,
+				'ai_able' => null !== $conn,
+			),
+			true
+		);
+		return count( $posts );
+	}
+
+	/**
+	 * Apply of the rights task: the default image first, so the post never stays
+	 * without an image, then the fixed order within the time limit and the daily
+	 * limit. The original image stays in the media library.
+	 *
+	 * @param array<int,int> $posts Post id => event id.
+	 */
+	private static function apply_unclear( array $posts ): int {
+		$start        = microtime( true );
+		$done         = 0;
+		$better       = 0;
+		$default_only = 0;
+		$left         = 0;
+		foreach ( $posts as $id => $event ) {
+			if ( microtime( true ) - $start > self::TIME_BUDGET_S ) {
+				++$left;
+				continue;
+			}
+			$default = Images::default_id();
+			$route   = self::plan_for( $id, $event );
+			if ( 'none' === $route['plan'] && $default <= 0 ) {
+				continue; // Nothing to put in its place: the image stays.
+			}
+			if ( 'ai' === $route['plan'] ) {
+				$conn = self::connection();
+				if ( ! $conn || 0 === $conn['room'] ) {
+					if ( $default <= 0 ) {
+						++$left;
+						continue; // Only an AI image would help and today's limit is used up.
+					}
+					self::swap( $id, $default );
+					Images::trace( $id, 'rights repair: daily limit reached, default image set' );
+					++$done;
+					++$default_only;
+					continue;
+				}
+			}
+			self::swap( $id, $default );
+			Images::ensure( $id, $event, true, true );
+			$after = (int) get_post_thumbnail_id( $id );
+			$ok    = $after > 0 && ! Images::is_default( $after );
+			update_post_meta( $id, self::META, $ok ? (string) time() : 'pending' );
+			Images::trace( $id, 'rights repair: ' . ( $ok ? 'image replaced' : 'no better image, default image stays' ) . ' (plan ' . $route['plan'] . ')' );
+			++$done;
+			if ( $ok ) {
+				++$better;
+			} else {
+				++$default_only;
+			}
+		}
+		self::remember(
+			array(
+				'apply'        => true,
+				'done'         => $done,
+				'better'       => $better,
+				'default_only' => $default_only,
+				'left'         => $left,
+			),
+			true
+		);
+		return $done;
+	}
+
+	/**
+	 * Puts the default image in place of the current one and marks the post as
+	 * waiting for a better image.
+	 *
+	 * @param int $id       Post.
+	 * @param int $fallback Default attachment (0 = none).
+	 */
+	private static function swap( int $id, int $fallback ): void {
+		if ( $fallback > 0 ) {
+			set_post_thumbnail( $id, $fallback );
+		} else {
+			delete_post_thumbnail( $id );
+		}
+		update_post_meta( $id, self::META, 'pending' );
+	}
+
+	/**
 	 * Keeps the details of the last click for the screen.
 	 *
 	 * @param array<string,mixed> $detail Details.
+	 * @param bool                $rights Rights task instead of the missing-images task.
 	 */
-	private static function remember( array $detail ): void {
-		set_transient( 'factchecker_image_repair_' . get_current_user_id(), $detail, HOUR_IN_SECONDS );
+	private static function remember( array $detail, bool $rights = false ): void {
+		set_transient( 'factchecker_image_repair_' . ( $rights ? 'rights_' : '' ) . get_current_user_id(), $detail, HOUR_IN_SECONDS );
 	}
 
 	/**
@@ -419,19 +674,63 @@ final class ImageRepair {
 		/* translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today */
 		$line  = sprintf( __( '%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow\'s limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s.', 'cross-source-fact-check' ), (int) $d['total'], (int) $s['source'], (int) $s['default'], (int) $s['ai'], (int) $s['ai_over'], (int) $s['topic'], $cost, $room );
 		$html .= '<p role="status">' . esc_html( $line ) . '</p>';
+		if ( (int) $s['commons'] > 0 ) {
+			/* translators: %d: number of posts */
+			$html .= '<p role="status">' . esc_html( sprintf( __( '%d get a Commons image.', 'cross-source-fact-check' ), (int) $s['commons'] ) ) . '</p>';
+		}
 		if ( empty( $d['ai_able'] ) ) {
 			$html .= '<p class="description">' . esc_html__( 'No image connection can run now (key, limit or daily limit): only default and source images are possible.', 'cross-source-fact-check' ) . '</p>';
 		}
-		if ( ! empty( $d['rows'] ) ) {
-			$html .= '<table class="widefat striped" style="max-width:50em"><tbody>';
-			foreach ( (array) $d['rows'] as $row ) {
-				$html .= '<tr><td><a href="' . esc_url( (string) get_permalink( (int) $row['id'] ) ) . '">' . esc_html( (string) $row['title'] ) . '</a></td><td>' . esc_html( (string) $row['label'] ) . '</td></tr>';
-			}
-			$html .= '</tbody></table>';
-			if ( (int) $d['total'] > count( (array) $d['rows'] ) ) {
-				/* translators: %d: number of posts shown */
-				$html .= '<p class="description">' . esc_html( sprintf( __( 'The first %d posts are listed.', 'cross-source-fact-check' ), count( (array) $d['rows'] ) ) ) . '</p>';
-			}
+		return $html . self::table_html( $d );
+	}
+
+	/**
+	 * Result of the last click of the rights task below the task.
+	 *
+	 * @param string $html Markup so far.
+	 */
+	public static function rights_detail_html( string $html ): string {
+		$d = get_transient( 'factchecker_image_repair_rights_' . get_current_user_id() );
+		if ( ! is_array( $d ) ) {
+			return $html;
+		}
+		if ( ! empty( $d['off'] ) ) {
+			return $html . '<p role="status">' . esc_html__( 'Featured images are switched off (Images tab). Nothing to do.', 'cross-source-fact-check' ) . '</p>';
+		}
+		if ( ! empty( $d['apply'] ) ) {
+			/* translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting */
+			$line = sprintf( __( 'New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today\'s AI limit is used up). %4$d posts still wait: click Apply again to go on.', 'cross-source-fact-check' ), (int) $d['done'], (int) $d['better'], (int) $d['default_only'], (int) $d['left'] );
+			return $html . '<p role="status">' . esc_html( $line ) . '</p>';
+		}
+		$s    = (array) $d['sum'];
+		$cost = null !== $s['usd'] ? sprintf( /* translators: %s: USD */ __( 'about %s USD', 'cross-source-fact-check' ), number_format_i18n( (float) $s['usd'], 3 ) ) : __( 'price unknown', 'cross-source-fact-check' );
+		$room = null === $d['room'] ? __( 'no limit', 'cross-source-fact-check' ) : (string) (int) $d['room'];
+		/* translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today */
+		$line  = sprintf( __( '%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow\'s limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s.', 'cross-source-fact-check' ), (int) $d['total'], (int) $s['source'], (int) $s['commons'], (int) $s['default'], (int) $s['ai'], (int) $s['ai_over'], (int) $s['topic'], $cost, $room );
+		$html .= '<p role="status">' . esc_html( $line ) . '</p>';
+		if ( empty( $d['ai_able'] ) ) {
+			$html .= '<p class="description">' . esc_html__( 'No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible.', 'cross-source-fact-check' ) . '</p>';
+		}
+		return $html . self::table_html( $d );
+	}
+
+	/**
+	 * Table of the posts of the last preview with their new stage.
+	 *
+	 * @param array<string,mixed> $d Details of the click.
+	 */
+	private static function table_html( array $d ): string {
+		if ( empty( $d['rows'] ) ) {
+			return '';
+		}
+		$html = '<table class="widefat striped" style="max-width:50em"><tbody>';
+		foreach ( (array) $d['rows'] as $row ) {
+			$html .= '<tr><td><a href="' . esc_url( (string) get_permalink( (int) $row['id'] ) ) . '">' . esc_html( (string) $row['title'] ) . '</a></td><td>' . esc_html( (string) $row['label'] ) . '</td></tr>';
+		}
+		$html .= '</tbody></table>';
+		if ( (int) $d['total'] > count( (array) $d['rows'] ) ) {
+			/* translators: %d: number of posts shown */
+			$html .= '<p class="description">' . esc_html( sprintf( __( 'The first %d posts are listed.', 'cross-source-fact-check' ), count( (array) $d['rows'] ) ) ) . '</p>';
 		}
 		return $html;
 	}
