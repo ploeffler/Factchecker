@@ -111,6 +111,12 @@ final class SettingsTabsTest extends TestCase {
 		$this->assertStringContainsString( "var panels = \$\$('.fc-panel', document);", $js );
 	}
 
+	public function test_repair_tasks_are_striped_table_rows(): void {
+		$html = Repair::render();
+		$this->assertStringContainsString( 'class="widefat striped fc-repair-list"', $html );
+		$this->assertStringNotContainsString( '<li>', $html );
+	}
+
 	/**
 	 * Regression 1.16.0: the repair buttons redirected to the old "Sections" tab, so the repair tab never stayed open.
 	 * The redirect target and the link on the Focus tab must both point to the tab that holds the repair tools.

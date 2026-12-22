@@ -252,10 +252,10 @@ final class Repair {
 		self::forget_forms();
 		$last = get_transient( self::ACTION . '_' . get_current_user_id() );
 		$out  = '<div id="fc-repair" class="fc-repair"><h3>' . esc_html__( 'Repair existing posts', 'cross-source-fact-check' ) . '</h3>';
-		$out .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p><ul>';
+		$out .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p><table class="widefat striped fc-repair-list" style="max-width:50em"><tbody>';
 		foreach ( self::tasks() as $key => $task ) {
 			$form = (string) apply_filters( 'factchecker_repair_form_' . $key, '' );
-			$out .= '<li><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] ) . ' ';
+			$out .= '<tr><td><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] ) . ' ';
 			$has  = is_array( $last ) && $last['task'] === $key;
 			if ( '' === $form ) {
 				$out .= '<a class="button" href="' . esc_url( self::url( $key, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
@@ -285,9 +285,9 @@ final class Repair {
 				}
 				$out .= (string) apply_filters( 'factchecker_repair_after_' . $key, '' );
 			}
-			$out .= '</li>';
+			$out .= '</td></tr>';
 		}
-		return $out . '</ul></div>';
+		return $out . '</tbody></table></div>';
 	}
 
 	/**
