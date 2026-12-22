@@ -193,7 +193,8 @@ final class CommonsTest extends TestCase {
 
 	public function test_search_is_cached_and_uses_the_user_agent(): void {
 		$this->connect();
-		$this->reply( 200, self::answer( array( self::page() ) ) );
+		// A title that names the search term clears the minimum relevance (see Commons::MIN_SCORE).
+		$this->reply( 200, self::answer( array( self::page( array( 'title' => 'File:Rathaus Graz.jpg' ) ) ) ) );
 		$this->assertCount( 1, Commons::search( 'Rathaus Graz' ) );
 		$this->assertCount( 1, $GLOBALS['fc_http_log'] );
 		$this->assertStringContainsString( 'admin@example.org', $GLOBALS['fc_http_log'][0][2]['headers']['User-Agent'] );
