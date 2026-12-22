@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Dutch (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T07:13:48+00:00\n"
+"PO-Revision-Date: 2026-12-22T09:20:32+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -54,14 +54,14 @@ msgid "Sources"
 msgstr "Bronnen"
 
 #: src/Admin/Branding.php:48
-#: src/Admin/SourcesAdmin.php:469
+#: src/Admin/SourcesAdmin.php:470
 #: src/Sources/Folders.php:30
 #: src/Sources/Folders.php:32
 msgid "Folders"
 msgstr "Mappen"
 
 #: src/Admin/Branding.php:49
-#: src/Admin/SourcesAdmin.php:470
+#: src/Admin/SourcesAdmin.php:471
 msgid "Import / export"
 msgstr "Importeren / exporteren"
 
@@ -198,10 +198,10 @@ msgstr "Limiet overgenomen uit de update, controleer deze."
 #: src/Admin/EventsPage.php:244
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
-#: src/Admin/SourcesAdmin.php:898
-#: src/Admin/SourcesAdmin.php:970
-#: src/Admin/SourcesAdmin.php:1023
-#: src/Admin/SourcesDrawer.php:113
+#: src/Admin/SourcesAdmin.php:920
+#: src/Admin/SourcesAdmin.php:992
+#: src/Admin/SourcesAdmin.php:1045
+#: src/Admin/SourcesDrawer.php:114
 #: src/Admin/StatsPage.php:83
 #: src/Admin/StatsPage.php:100
 #: src/Admin/WebSourcesAdmin.php:130
@@ -228,7 +228,7 @@ msgstr "Verbinding niet gevonden."
 
 #: src/Admin/ConnectionsPage.php:443
 #: src/Admin/HelpPage.php:93
-#: src/Admin/SourcesDrawer.php:67
+#: src/Admin/SourcesDrawer.php:68
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Opgeslagen."
@@ -380,7 +380,7 @@ msgid "Posts are fetched every 15 minutes. What is changed here is overwritten b
 msgstr "Berichten worden elke 15 minuten opgehaald. Wat hier is gewijzigd, wordt door de uitvoerder overschreven."
 
 #: src/Admin/ConnectionsPage.php:713
-#: src/Admin/SourcesDrawer.php:162
+#: src/Admin/SourcesDrawer.php:164
 msgid "Fetch now"
 msgstr "Nu ophalen"
 
@@ -537,7 +537,7 @@ msgid "Last error:"
 msgstr "Laatste fout:"
 
 #: src/Admin/ConnectionsPage.php:1093
-#: src/Admin/SourcesDrawer.php:154
+#: src/Admin/SourcesDrawer.php:156
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
@@ -601,7 +601,7 @@ msgstr "Het laagste nummer wordt eerst geprobeerd, de andere dienen als terugval
 #. translators: %s: currency code
 #: src/Admin/ConnectionsPage.php:1168
 #: src/Admin/HelpPage.php:115
-#: src/Admin/SourcesDrawer.php:161
+#: src/Admin/SourcesDrawer.php:163
 #: src/Connectors/Admin.php:450
 #: src/Connectors/Admin.php:530
 msgid "Save"
@@ -860,7 +860,8 @@ msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Ankergesprek bestaat, status van de sandbox: %s."
 
 #: src/Admin/ConnectionsPage.php:1504
-#: src/Admin/SourcesAdmin.php:817
+#: src/Admin/SourcesAdmin.php:489
+#: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:483
 #: src/Publish/Renderer.php:541
@@ -1846,7 +1847,7 @@ msgstr "Standaard: %1$d (toegestaan: %2$d tot %3$d)."
 
 #: src/Admin/SettingsPage.php:536
 #: src/Admin/SettingsPage.php:1059
-#: src/Admin/SourcesAdmin.php:400
+#: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "aan"
 
@@ -2035,7 +2036,7 @@ msgstr "Bovenliggende categorie"
 
 #: src/Admin/SettingsPage.php:753
 #: src/Admin/SettingsPage.php:859
-#: src/Admin/SourcesDrawer.php:157
+#: src/Admin/SourcesDrawer.php:159
 msgid "– none –"
 msgstr "– geen –"
 
@@ -2349,430 +2350,447 @@ msgstr "Zoekinstellingen"
 msgid "Search settings …"
 msgstr "Zoekinstellingen …"
 
-#: src/Admin/SourcesAdmin.php:65
+#: src/Admin/SourcesAdmin.php:66
 msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched."
 msgstr "Eén regel per regel: \"keyword: tekst\", \"section: naam\", \"language: de\" of \"age: 7d\" (h, d, w). Een voorafgaande min sluit uit: \"-keyword: horoscoop\". Meerdere insluitregels van hetzelfde type zijn alternatieven, verschillende typen moeten allemaal overeenkomen; elke uitsluitregel laat het item vallen. Items zonder sectie, taal of datum worden niet door regels daarover verwijderd. Regels die met # beginnen, zijn opmerkingen. Regels gelden wanneer feeds worden opgehaald."
 
-#: src/Admin/SourcesAdmin.php:92
-#: src/Admin/SourcesAdmin.php:942
+#: src/Admin/SourcesAdmin.php:93
+#: src/Admin/SourcesAdmin.php:964
 #: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Alle mappen"
 
-#: src/Admin/SourcesAdmin.php:133
-#: src/Admin/SourcesAdmin.php:404
-#: src/Admin/SourcesDrawer.php:158
+#: src/Admin/SourcesAdmin.php:134
+#: src/Admin/SourcesAdmin.php:405
+#: src/Admin/SourcesDrawer.php:160
 msgid "Active"
 msgstr "Actief"
 
-#: src/Admin/SourcesAdmin.php:134
+#: src/Admin/SourcesAdmin.php:135
 msgid "Inactive"
 msgstr "Inactief"
 
-#: src/Admin/SourcesAdmin.php:135
+#: src/Admin/SourcesAdmin.php:136
 msgid "With errors"
 msgstr "Met fouten"
 
-#: src/Admin/SourcesAdmin.php:136
+#: src/Admin/SourcesAdmin.php:137
 msgid "Not fetched for a day"
 msgstr "Een dag niet opgehaald"
 
-#: src/Admin/SourcesAdmin.php:243
+#: src/Admin/SourcesAdmin.php:244
 msgid "All languages"
 msgstr "Alle talen"
 
-#: src/Admin/SourcesAdmin.php:244
+#: src/Admin/SourcesAdmin.php:245
 msgid "All countries"
 msgstr "Alle landen"
 
-#: src/Admin/SourcesAdmin.php:332
+#: src/Admin/SourcesAdmin.php:333
 msgid "Activate"
 msgstr "Activeren"
 
-#: src/Admin/SourcesAdmin.php:333
+#: src/Admin/SourcesAdmin.php:334
 msgid "Deactivate"
 msgstr "Deactiveren"
 
-#: src/Admin/SourcesAdmin.php:334
+#: src/Admin/SourcesAdmin.php:335
 msgid "Load article text: on"
 msgstr "Artikeltekst laden: aan"
 
-#: src/Admin/SourcesAdmin.php:335
+#: src/Admin/SourcesAdmin.php:336
 msgid "Load article text: off"
 msgstr "Artikeltekst laden: uit"
 
-#: src/Admin/SourcesAdmin.php:336
+#: src/Admin/SourcesAdmin.php:337
 msgid "Fetch every 15 minutes"
 msgstr "Elke 15 minuten ophalen"
 
-#: src/Admin/SourcesAdmin.php:337
+#: src/Admin/SourcesAdmin.php:338
 msgid "Fetch every 30 minutes"
 msgstr "Elke 30 minuten ophalen"
 
-#: src/Admin/SourcesAdmin.php:338
+#: src/Admin/SourcesAdmin.php:339
 msgid "Fetch every hour"
 msgstr "Elk uur ophalen"
 
-#: src/Admin/SourcesAdmin.php:339
+#: src/Admin/SourcesAdmin.php:340
 msgid "Fetch every 6 hours"
 msgstr "Elke 6 uur ophalen"
 
-#: src/Admin/SourcesAdmin.php:340
+#: src/Admin/SourcesAdmin.php:341
 msgid "Reset fetch errors"
 msgstr "Ophaalfouten resetten"
 
-#: src/Admin/SourcesAdmin.php:374
-#: src/Admin/SourcesAdmin.php:386
-#: src/Admin/SourcesAdmin.php:538
+#: src/Admin/SourcesAdmin.php:375
+#: src/Admin/SourcesAdmin.php:387
+#: src/Admin/SourcesAdmin.php:556
 msgid "Filter rules"
 msgstr "Filterregels"
 
-#: src/Admin/SourcesAdmin.php:399
+#: src/Admin/SourcesAdmin.php:400
 msgid "– leave unchanged –"
 msgstr "– ongewijzigd laten –"
 
-#: src/Admin/SourcesAdmin.php:401
-#: src/Admin/SourcesAdmin.php:803
+#: src/Admin/SourcesAdmin.php:402
+#: src/Admin/SourcesAdmin.php:825
 #: src/Connectors/Admin.php:553
 msgid "off"
 msgstr "uit"
 
-#: src/Admin/SourcesAdmin.php:405
-#: src/Admin/SourcesDrawer.php:160
+#: src/Admin/SourcesAdmin.php:406
+#: src/Admin/SourcesDrawer.php:162
 msgid "Load article text"
 msgstr "Artikeltekst laden"
 
-#: src/Admin/SourcesAdmin.php:415
-#: src/Admin/SourcesAdmin.php:528
+#: src/Admin/SourcesAdmin.php:416
+#: src/Admin/SourcesAdmin.php:543
 msgid "Fetch interval (minutes)"
 msgstr "Ophaalinterval (minuten)"
 
-#: src/Admin/SourcesAdmin.php:417
+#: src/Admin/SourcesAdmin.php:418
 msgid "Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are."
 msgstr "Waarden die u hier kiest, worden bij het opslaan op alle bronnen in deze map en de submappen toegepast. Leeg of ongewijzigd laat ze zoals ze zijn."
 
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:455
+#: src/Admin/SourcesAdmin.php:456
 #, php-format
 msgid "%d source updated."
 msgid_plural "%d sources updated."
 msgstr[0] "%d bron bijgewerkt."
 msgstr[1] "%d bronnen bijgewerkt."
 
-#: src/Admin/SourcesAdmin.php:470
-#: src/Admin/SourcesAdmin.php:836
+#: src/Admin/SourcesAdmin.php:471
+#: src/Admin/SourcesAdmin.php:858
 msgid "Import and export sources"
 msgstr "Bronnen importeren en exporteren"
 
-#: src/Admin/SourcesAdmin.php:477
+#: src/Admin/SourcesAdmin.php:478
 msgid "Feed and source details"
 msgstr "Feed- en brongegevens"
 
-#: src/Admin/SourcesAdmin.php:504
+#: src/Admin/SourcesAdmin.php:490
+msgid "approved"
+msgstr "goedgekeurd"
+
+
+#: src/Admin/SourcesAdmin.php:491
+msgid "blocked"
+msgstr "geblokkeerd"
+
+
+#: src/Admin/SourcesAdmin.php:519
 msgid "Feed URL or address"
 msgstr "Feed-URL of adres"
 
-#: src/Admin/SourcesAdmin.php:505
+#: src/Admin/SourcesAdmin.php:520
 msgid "Website"
 msgstr "Website"
 
-#: src/Admin/SourcesAdmin.php:506
+#: src/Admin/SourcesAdmin.php:521
 msgid "Owner/publisher"
 msgstr "Eigenaar/uitgever"
 
-#: src/Admin/SourcesAdmin.php:507
+#: src/Admin/SourcesAdmin.php:522
 msgid "Country (ISO code, e.g. AT)"
 msgstr "Land (ISO-code, bijv. AT)"
 
-#: src/Admin/SourcesAdmin.php:508
+#: src/Admin/SourcesAdmin.php:523
 msgid "Language (e.g. de)"
 msgstr "Taal (bijv. de)"
 
-#: src/Admin/SourcesAdmin.php:515
+#: src/Admin/SourcesAdmin.php:530
 #: src/Publish/Renderer.php:494
 msgid "Funding"
 msgstr "Financiering"
 
-#: src/Admin/SourcesAdmin.php:517
+#: src/Admin/SourcesAdmin.php:532
 #: src/Publish/Renderer.php:485
 #: src/Publish/Renderer.php:494
 msgid "Type"
 msgstr "Type"
 
-#: src/Admin/SourcesAdmin.php:519
+#: src/Admin/SourcesAdmin.php:534
 msgid "Role"
 msgstr "Rol"
 
-#: src/Admin/SourcesAdmin.php:521
+#: src/Admin/SourcesAdmin.php:536
 msgid "Alert feeds are collected but not grouped, not counted as breaking news and not checked."
 msgstr "Waarschuwingsfeeds worden verzameld, maar niet gegroepeerd, niet meegeteld als breaking news en niet gecontroleerd."
 
-#: src/Admin/SourcesAdmin.php:522
-#: src/Admin/SourcesAdmin.php:866
+#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:888
 msgid "Terms of use"
 msgstr "Gebruiksvoorwaarden"
 
-#: src/Admin/SourcesAdmin.php:526
+#: src/Admin/SourcesAdmin.php:541
 msgid "Press council"
 msgstr "Persraad"
 
-#: src/Admin/SourcesAdmin.php:529
+#: src/Admin/SourcesAdmin.php:544
 msgid "Front page limit"
 msgstr "Limiet voor de voorpagina"
 
-#: src/Admin/SourcesAdmin.php:529
+#: src/Admin/SourcesAdmin.php:544
 #: src/Display/EventsWidget.php:96
 msgid "default"
 msgstr "standaard"
 
-#: src/Admin/SourcesAdmin.php:529
+#: src/Admin/SourcesAdmin.php:544
 msgid "At most this many recent posts of this source on the front page. Empty uses the setting of the Posts tab, 0 means no limit."
 msgstr "Hooguit zoveel recente berichten van deze bron op de voorpagina. Leeg gebruikt de instelling van het tabblad Berichten, 0 betekent geen limiet."
 
-#: src/Admin/SourcesAdmin.php:530
+#: src/Admin/SourcesAdmin.php:545
 msgid "– automatic –"
 msgstr "– automatisch –"
 
-#: src/Admin/SourcesAdmin.php:534
+#: src/Admin/SourcesAdmin.php:549
 msgid "Fixed section"
 msgstr "Vaste sectie"
 
-#: src/Admin/SourcesAdmin.php:536
+#: src/Admin/SourcesAdmin.php:551
 msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
 msgstr "Berichten van gebeurtenissen waarover deze bron bericht, komen in deze sectie. \"Automatisch\" laat de feedcategorieën, het adres en de AI beslissen."
 
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:552
+#: src/Admin/SourcesDrawer.php:168
+msgid "Image rights"
+msgstr "Beeldrechten"
+
+
+#: src/Admin/SourcesAdmin.php:554
+msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
+msgstr "Alleen bronnen met goedgekeurde beeldrechten leveren de uitgelichte afbeelding; onbekende en geblokkeerde bronnen leveren er geen. Dit vervangt de oude schakelaar 'geen afbeeldingen'."
+
+
+#: src/Admin/SourcesAdmin.php:555
 msgid "Options"
 msgstr "Opties"
 
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:555
 msgid "active"
 msgstr "actief"
 
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:555
 msgid "Load the article text from the linked page when the feed only has teasers"
 msgstr "De artikeltekst van de gelinkte pagina laden wanneer de feed alleen teasers heeft"
 
-#: src/Admin/SourcesAdmin.php:537
-msgid "Do not use images of this source as featured image"
-msgstr "Afbeeldingen van deze bron niet als uitgelichte afbeelding gebruiken"
-
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:555
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Breaking-feed: elk nieuw bericht ervan telt als laatste nieuws"
 
-#: src/Admin/SourcesAdmin.php:542
+#: src/Admin/SourcesAdmin.php:560
 msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
 msgstr "Eigenaar, financiering, type, land en persraad zijn controleerbare feiten over de bron. Factchecker gebruikt ze om te tonen hoe breed een gebeurtenis wordt gedekt en wijst bronnen niet aan een politiek kamp toe."
 
 #. translators: 1: articles with full text, 2: only teaser, 3: only metadata
-#: src/Admin/SourcesAdmin.php:562
+#: src/Admin/SourcesAdmin.php:580
 #, php-format
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr "Laatste artikelen: %1$d volledige tekst, %2$d alleen teaser, %3$d alleen metadata."
 
 #. translators: 1: successful downloads, 2: all downloads
-#: src/Admin/SourcesAdmin.php:583
+#: src/Admin/SourcesAdmin.php:601
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr "Artikeltekst: werkt (%1$d van %2$d pagina's)."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:586
+#: src/Admin/SourcesAdmin.php:604
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr "Artikeltekst: slechts gedeeltelijk (%1$d van %2$d pagina's)%3$s."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:589
+#: src/Admin/SourcesAdmin.php:607
 #, php-format
 msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
 msgstr "Artikeltekst: werkt niet (%1$d van %2$d pagina's)%3$s. In plaats daarvan wordt de feedtekst gebruikt."
 
-#: src/Admin/SourcesAdmin.php:591
+#: src/Admin/SourcesAdmin.php:609
 msgid "Article text: not enough pages tried yet."
 msgstr "Artikeltekst: nog niet genoeg pagina's geprobeerd."
 
-#: src/Admin/SourcesAdmin.php:605
+#: src/Admin/SourcesAdmin.php:623
 msgid "Reliability"
 msgstr "Betrouwbaarheid"
 
-#: src/Admin/SourcesAdmin.php:605
+#: src/Admin/SourcesAdmin.php:623
 msgid "Classification"
 msgstr "Indeling"
 
-#: src/Admin/SourcesAdmin.php:609
+#: src/Admin/SourcesAdmin.php:627
 msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
 msgstr "Beveiligde bronnen zijn officiële primaire bronnen zoals politie, autoriteiten, rechtbanken of statistiekbureaus. Wat een beveiligde bron bevestigt, geldt in de controle als bewezen; als andere media dit tegenspreken, wordt dat gemarkeerd."
 
-#: src/Admin/SourcesAdmin.php:610
+#: src/Admin/SourcesAdmin.php:628
 #: src/Admin/StatsPage.php:277
 msgid "Reason"
 msgstr "Reden"
 
-#: src/Admin/SourcesAdmin.php:610
+#: src/Admin/SourcesAdmin.php:628
 msgid "e.g. state police, official press releases"
 msgstr "bijv. staatspolitie, officiële persberichten"
 
-#: src/Admin/SourcesAdmin.php:612
+#: src/Admin/SourcesAdmin.php:630
 msgid "Only administrators can change the classification."
 msgstr "Alleen beheerders kunnen de indeling wijzigen."
 
-#: src/Admin/SourcesAdmin.php:616
+#: src/Admin/SourcesAdmin.php:634
 msgid "Changes"
 msgstr "Wijzigingen"
 
-#: src/Admin/SourcesAdmin.php:669
-#: src/Admin/SourcesDrawer.php:179
+#: src/Admin/SourcesAdmin.php:687
+#: src/Admin/SourcesDrawer.php:183
 msgid "Not fetched yet."
 msgstr "Nog niet opgehaald."
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:676
+#: src/Admin/SourcesAdmin.php:694
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "Laatste ophaalactie %1$s: %2$d items, waarvan %3$d nieuw."
 
-#: src/Admin/SourcesAdmin.php:681
+#: src/Admin/SourcesAdmin.php:699
 msgid "Error:"
 msgstr "Fout:"
 
-#: src/Admin/SourcesAdmin.php:681
+#: src/Admin/SourcesAdmin.php:699
 msgid "Fetch failed:"
 msgstr "Ophalen mislukt:"
 
 #. translators: %d: failed fetches in a row
-#: src/Admin/SourcesAdmin.php:681
-#: src/Admin/SourcesAdmin.php:794
+#: src/Admin/SourcesAdmin.php:699
+#: src/Admin/SourcesAdmin.php:816
 #, php-format
 msgid "%d failure in a row"
 msgid_plural "%d failures in a row"
 msgstr[0] "%d mislukking op rij"
 msgstr[1] "%d mislukkingen op rij"
 
-#: src/Admin/SourcesAdmin.php:727
+#: src/Admin/SourcesAdmin.php:749
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr "\"Beveiligd\" heeft een reden nodig. De indeling is niet gewijzigd."
 
-#: src/Admin/SourcesAdmin.php:749
+#: src/Admin/SourcesAdmin.php:771
 msgid "Feed"
 msgstr "Feed"
 
-#: src/Admin/SourcesAdmin.php:750
+#: src/Admin/SourcesAdmin.php:772
 msgid "Last fetch"
 msgstr "Laatste ophaalactie"
 
-#: src/Admin/SourcesAdmin.php:751
+#: src/Admin/SourcesAdmin.php:773
 msgid "Stored reports"
 msgstr "Opgeslagen berichten"
 
-#: src/Admin/SourcesAdmin.php:752
+#: src/Admin/SourcesAdmin.php:774
 msgid "Article text"
 msgstr "Artikeltekst"
 
-#: src/Admin/SourcesAdmin.php:753
-#: src/Admin/SourcesDrawer.php:85
+#: src/Admin/SourcesAdmin.php:775
+#: src/Admin/SourcesDrawer.php:86
 #: src/Help/View.php:89
 msgid "Details"
 msgstr "Details"
 
-#: src/Admin/SourcesAdmin.php:773
-#: src/Admin/SourcesAdmin.php:782
+#: src/Admin/SourcesAdmin.php:795
+#: src/Admin/SourcesAdmin.php:804
 msgid "inactive"
 msgstr "inactief"
 
-#: src/Admin/SourcesAdmin.php:783
+#: src/Admin/SourcesAdmin.php:805
 msgid "not fetched yet"
 msgstr "nog niet opgehaald"
 
-#: src/Admin/SourcesAdmin.php:784
-#: src/Admin/SourcesDrawer.php:186
+#: src/Admin/SourcesAdmin.php:806
+#: src/Admin/SourcesDrawer.php:190
 msgid "error"
 msgstr "fout"
 
-#: src/Admin/SourcesAdmin.php:785
+#: src/Admin/SourcesAdmin.php:807
 msgid "last fetch failed"
 msgstr "laatste ophaalactie mislukt"
 
-#: src/Admin/SourcesAdmin.php:786
+#: src/Admin/SourcesAdmin.php:808
 msgid "not fetched for a long time"
 msgstr "lange tijd niet opgehaald"
 
-#: src/Admin/SourcesAdmin.php:787
+#: src/Admin/SourcesAdmin.php:809
 msgid "ok"
 msgstr "ok"
 
-#: src/Admin/SourcesAdmin.php:796
+#: src/Admin/SourcesAdmin.php:818
 msgid "Fetch failed, trying again"
 msgstr "Ophalen mislukt, wordt opnieuw geprobeerd"
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:798
+#: src/Admin/SourcesAdmin.php:820
 #, php-format
 msgid "%d new"
 msgstr "%d nieuw"
 
-#: src/Admin/SourcesAdmin.php:820
+#: src/Admin/SourcesAdmin.php:842
 #: src/Publish/Renderer.php:404
 #: src/Publish/Renderer.php:504
 msgid "secured"
 msgstr "beveiligd"
 
-#: src/Admin/SourcesAdmin.php:842
-#: src/Admin/SourcesAdmin.php:852
+#: src/Admin/SourcesAdmin.php:864
+#: src/Admin/SourcesAdmin.php:874
 msgid "Import"
 msgstr "Importeren"
 
-#: src/Admin/SourcesAdmin.php:843
+#: src/Admin/SourcesAdmin.php:865
 msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
 msgstr "Plak feedadressen of gewone webpagina's (één per regel) of upload een OPML-bestand uit een feedreader of een Factchecker-export (OPML of JSON, met alle instellingen). Bij webpagina's vindt Factchecker de aangekondigde feed zelf. Bestaande feeds worden overgeslagen, tenzij u kiest ze te overschrijven. Er is geen limiet."
 
-#: src/Admin/SourcesAdmin.php:847
+#: src/Admin/SourcesAdmin.php:869
 #: src/Admin/WebSourcesAdmin.php:113
 msgid "Addresses"
 msgstr "Adressen"
 
-#: src/Admin/SourcesAdmin.php:848
+#: src/Admin/SourcesAdmin.php:870
 msgid "OPML file"
 msgstr "OPML-bestand"
 
-#: src/Admin/SourcesAdmin.php:849
+#: src/Admin/SourcesAdmin.php:871
 msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
 msgstr "Bestaande bronnen overschrijven met de instellingen uit het bestand (alleen voor Factchecker-exports)"
 
-#: src/Admin/SourcesAdmin.php:850
-#: src/Admin/SourcesAdmin.php:936
-#: src/Admin/SourcesDrawer.php:156
+#: src/Admin/SourcesAdmin.php:872
+#: src/Admin/SourcesAdmin.php:958
+#: src/Admin/SourcesDrawer.php:158
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Map"
 
-#: src/Admin/SourcesAdmin.php:850
+#: src/Admin/SourcesAdmin.php:872
 msgid "optional, e.g. Austria"
 msgstr "optioneel, bijv. Oostenrijk"
 
-#: src/Admin/SourcesAdmin.php:850
+#: src/Admin/SourcesAdmin.php:872
 msgid "Folders from an OPML file are created automatically."
 msgstr "Mappen uit een OPML-bestand worden automatisch aangemaakt."
 
-#: src/Admin/SourcesAdmin.php:851
+#: src/Admin/SourcesAdmin.php:873
 msgid "Load article text from linked pages"
 msgstr "Artikeltekst van gelinkte pagina's laden"
 
-#: src/Admin/SourcesAdmin.php:863
+#: src/Admin/SourcesAdmin.php:885
 msgid "Ready-made source lists"
 msgstr "Kant-en-klare bronnenlijsten"
 
-#: src/Admin/SourcesAdmin.php:864
+#: src/Admin/SourcesAdmin.php:886
 msgid "Researched feeds of authorities and news agencies, with owner, funding, country and classification. Official sources are marked as secured. Sources you already have are not changed. You can delete or deactivate every source afterwards."
 msgstr "Onderzochte feeds van overheden en nieuwsagentschappen, met eigenaar, financiering, land en indeling. Officiële bronnen zijn als beveiligd gemarkeerd. Bronnen die je al hebt, worden niet gewijzigd. Je kunt daarna elke bron verwijderen of deactiveren."
 
-#: src/Admin/SourcesAdmin.php:865
+#: src/Admin/SourcesAdmin.php:887
 msgid "Alert feeds (civil protection, weather, CERT, product warnings) are collected, but they are not grouped, not counted as breaking news and not checked like news. They only keep the warnings available; they do not turn into posts."
 msgstr "Waarschuwingsfeeds (bescherming van de bevolking, weer, CERT, productwaarschuwingen) worden verzameld, maar niet gegroepeerd, niet meegeteld als breaking news en niet als nieuws gecontroleerd. Ze houden de waarschuwingen alleen beschikbaar; er worden geen berichten van."
 
 #. translators: %d: number of feeds
-#: src/Admin/SourcesAdmin.php:875
+#: src/Admin/SourcesAdmin.php:897
 #, php-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -2780,188 +2798,188 @@ msgstr[0] "%d feed"
 msgstr[1] "%d feeds"
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:880
+#: src/Admin/SourcesAdmin.php:902
 #, php-format
 msgid "%d alert feed"
 msgid_plural "%d alert feeds"
 msgstr[0] "%d waarschuwingsfeed"
 msgstr[1] "%d waarschuwingsfeeds"
 
-#: src/Admin/SourcesAdmin.php:884
+#: src/Admin/SourcesAdmin.php:906
 msgid "Countries and institutions"
 msgstr "Landen en instellingen"
 
-#: src/Admin/SourcesAdmin.php:888
+#: src/Admin/SourcesAdmin.php:910
 msgid "Nothing selected imports all. Hold Ctrl or Cmd to select several."
 msgstr "Zonder selectie wordt alles geïmporteerd. Houd Ctrl of Cmd ingedrukt om er meerdere te selecteren."
 
-#: src/Admin/SourcesAdmin.php:889
+#: src/Admin/SourcesAdmin.php:911
 msgid "Import selected lists"
 msgstr "Geselecteerde lijsten importeren"
 
-#: src/Admin/SourcesAdmin.php:904
+#: src/Admin/SourcesAdmin.php:926
 msgid "Select at least one list."
 msgstr "Selecteer minstens één lijst."
 
 #. translators: 1: created, 2: skipped
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:909
-#: src/Admin/SourcesAdmin.php:1086
+#: src/Admin/SourcesAdmin.php:931
+#: src/Admin/SourcesAdmin.php:1108
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "%1$d bronnen aangemaakt, %2$d bestonden al."
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:915
+#: src/Admin/SourcesAdmin.php:937
 #, php-format
 msgid "%d of them are alert feeds (collected, not checked as news)."
 msgstr "%d daarvan zijn waarschuwingsfeeds (verzameld, niet als nieuws gecontroleerd)."
 
 #. translators: %d: number of inactive sources
-#: src/Admin/SourcesAdmin.php:919
+#: src/Admin/SourcesAdmin.php:941
 #, php-format
 msgid "%d are inactive (outdated or unconfirmed feed)."
 msgstr "%d zijn inactief (verouderde of onbevestigde feed)."
 
-#: src/Admin/SourcesAdmin.php:931
-#: src/Admin/SourcesAdmin.php:1010
+#: src/Admin/SourcesAdmin.php:953
+#: src/Admin/SourcesAdmin.php:1032
 msgid "Export"
 msgstr "Exporteren"
 
-#: src/Admin/SourcesAdmin.php:931
+#: src/Admin/SourcesAdmin.php:953
 msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
 msgstr "Downloadt alle bronnen met hun instellingen, mappen en indeling, zonder sleutels, plug-inopties of ophaalstatus. Importeer het bestand op een andere site om ze ongewijzigd te herstellen."
 
-#: src/Admin/SourcesAdmin.php:935
+#: src/Admin/SourcesAdmin.php:957
 msgid "JSON (all settings)"
 msgstr "JSON (alle instellingen)"
 
-#: src/Admin/SourcesAdmin.php:935
+#: src/Admin/SourcesAdmin.php:957
 msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
 msgstr "OPML met mappen (bruikbaar in elke feedreader, instellingen in een extra naamruimte)"
 
-#: src/Admin/SourcesAdmin.php:948
+#: src/Admin/SourcesAdmin.php:970
 msgid "Download export"
 msgstr "Export downloaden"
 
-#: src/Admin/SourcesAdmin.php:960
+#: src/Admin/SourcesAdmin.php:982
 msgid "Export sources"
 msgstr "Bronnen exporteren"
 
-#: src/Admin/SourcesAdmin.php:960
+#: src/Admin/SourcesAdmin.php:982
 msgid "Import sources"
 msgstr "Bronnen importeren"
 
-#: src/Admin/SourcesAdmin.php:1005
+#: src/Admin/SourcesAdmin.php:1027
 msgid "Addresses with credentials"
 msgstr "Adressen met inloggegevens"
 
-#: src/Admin/SourcesAdmin.php:1005
+#: src/Admin/SourcesAdmin.php:1027
 msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
 msgstr "Sommige feedadressen bevatten een gebruikersnaam, een wachtwoord of een toegangstoken. In een gedeeld bestand zouden anderen daarmee toegang krijgen tot uw accounts. Moeten ze toch worden geëxporteerd?"
 
-#: src/Admin/SourcesAdmin.php:1006
+#: src/Admin/SourcesAdmin.php:1028
 msgid "Export without credentials (recommended)"
 msgstr "Zonder inloggegevens exporteren (aanbevolen)"
 
-#: src/Admin/SourcesAdmin.php:1007
+#: src/Admin/SourcesAdmin.php:1029
 msgid "Include credentials"
 msgstr "Inloggegevens opnemen"
 
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:1092
+#: src/Admin/SourcesAdmin.php:1114
 #, php-format
 msgid "%d existing sources updated."
 msgstr "%d bestaande bronnen bijgewerkt."
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:1096
+#: src/Admin/SourcesAdmin.php:1118
 #, php-format
 msgid "No feed found at: %s."
 msgstr "Geen feed gevonden op: %s."
 
-#: src/Admin/SourcesAdmin.php:1096
+#: src/Admin/SourcesAdmin.php:1118
 msgid "For a page without a feed use \"Source without a feed\" below."
 msgstr "Gebruik voor een pagina zonder feed hieronder \"Bron zonder feed\"."
 
-#: src/Admin/SourcesDrawer.php:66
+#: src/Admin/SourcesDrawer.php:67
 msgid "Loading …"
 msgstr "Laden …"
 
-#: src/Admin/SourcesDrawer.php:68
+#: src/Admin/SourcesDrawer.php:69
 msgid "Something went wrong. Please try again."
 msgstr "Er is iets misgegaan. Probeer het opnieuw."
 
-#: src/Admin/SourcesDrawer.php:69
+#: src/Admin/SourcesDrawer.php:70
 msgid "Working …"
 msgstr "Bezig …"
 
-#: src/Admin/SourcesDrawer.php:99
+#: src/Admin/SourcesDrawer.php:100
 msgid "Close"
 msgstr "Sluiten"
 
-#: src/Admin/SourcesDrawer.php:155
+#: src/Admin/SourcesDrawer.php:157
 msgid "Feed address"
 msgstr "Feedadres"
 
-#: src/Admin/SourcesDrawer.php:159
+#: src/Admin/SourcesDrawer.php:161
 msgid "Fetch every (minutes)"
 msgstr "Ophalen elke (minuten)"
 
-#: src/Admin/SourcesDrawer.php:163
+#: src/Admin/SourcesDrawer.php:165
 msgid "Test feed"
 msgstr "Feed testen"
 
-#: src/Admin/SourcesDrawer.php:164
+#: src/Admin/SourcesDrawer.php:166
 msgid "Advanced settings …"
 msgstr "Geavanceerde instellingen …"
 
-#: src/Admin/SourcesDrawer.php:165
+#: src/Admin/SourcesDrawer.php:167
 msgid "This is a web source: its address and rules are in the advanced settings."
 msgstr "Dit is een webbron: het adres en de regels staan in de geavanceerde instellingen."
 
 #. translators: %s: date and time
-#: src/Admin/SourcesDrawer.php:184
+#: src/Admin/SourcesDrawer.php:188
 #, php-format
 msgid "Last fetch %s: ok."
 msgstr "Laatste ophaalactie %s: ok."
 
-#: src/Admin/SourcesDrawer.php:186
+#: src/Admin/SourcesDrawer.php:190
 msgid "failed, trying again"
 msgstr "mislukt, wordt opnieuw geprobeerd"
 
 #. translators: 1: date and time, 2: error or failed, 3: message
-#: src/Admin/SourcesDrawer.php:188
+#: src/Admin/SourcesDrawer.php:192
 #, php-format
 msgid "Last fetch %1$s: %2$s – %3$s"
 msgstr "Laatste ophaalactie %1$s: %2$s – %3$s"
 
 #. translators: %d: new reports
-#: src/Admin/SourcesDrawer.php:236
+#: src/Admin/SourcesDrawer.php:240
 #, php-format
 msgid "%d new report."
 msgid_plural "%d new reports."
 msgstr[0] "%d nieuw bericht."
 msgstr[1] "%d nieuwe berichten."
 
-#: src/Admin/SourcesDrawer.php:252
+#: src/Admin/SourcesDrawer.php:256
 msgid "This address cannot be fetched."
 msgstr "Dit adres kan niet worden opgehaald."
 
 #. translators: %s: error
-#: src/Admin/SourcesDrawer.php:260
+#: src/Admin/SourcesDrawer.php:264
 #, php-format
 msgid "Test failed: %s"
 msgstr "Test mislukt: %s"
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:267
+#: src/Admin/SourcesDrawer.php:271
 #, php-format
 msgid "The feed works. Newest item: \"%s\""
 msgstr "De feed werkt. Nieuwste item: \"%s\""
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:268
+#: src/Admin/SourcesDrawer.php:272
 msgid "The feed can be read but has no items."
 msgstr "De feed kan worden gelezen maar bevat geen items."
 
@@ -3000,7 +3018,7 @@ msgstr "Kwaliteit van de AI-controle"
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
 #: src/Focus/Page.php:200
-#: src/Publish/ImageRepair.php:392
+#: src/Publish/ImageRepair.php:823
 #, php-format
 msgid "Last %d days"
 msgstr "Laatste %d dagen"
@@ -4213,7 +4231,7 @@ msgstr "Gebeurtenissen filteren"
 #: src/Display/EventList.php:377
 #: src/Focus/Page.php:189
 #: src/Focus/Page.php:197
-#: src/Publish/ImageRepair.php:392
+#: src/Publish/ImageRepair.php:823
 msgid "All"
 msgstr "Alle"
 
@@ -4652,7 +4670,7 @@ msgid "claims backed: %s"
 msgstr "onderbouwde beweringen: %s"
 
 #: src/Focus/Page.php:197
-#: src/Publish/ImageRepair.php:390
+#: src/Publish/ImageRepair.php:821
 msgid "Period"
 msgstr "Periode"
 
@@ -4713,7 +4731,9 @@ msgstr "Niets te controleren: in de periode is geen bericht over dat niet is toe
 
 #. translators: %s: USD
 #: src/Focus/Reassign.php:599
-#: src/Publish/ImageRepair.php:417
+#: src/Publish/ImageRepair.php:848
+#: src/Publish/ImageRepair.php:882
+#: src/Publish/ImageRepair.php:918
 #, php-format
 msgid "about %s USD"
 msgstr "ongeveer %s USD"
@@ -5333,157 +5353,232 @@ msgstr "Nieuws"
 msgid "Image size"
 msgstr "Afbeeldingsformaat"
 
-#: src/Publish/ImageRepair.php:57
+#: src/Publish/ImageRepair.php:84
 msgid "Fill in missing featured images"
 msgstr "Ontbrekende uitgelichte afbeeldingen aanvullen"
 
-#: src/Publish/ImageRepair.php:58
+#: src/Publish/ImageRepair.php:85
 msgid "Finds published posts without a featured image. Apply sets the free default or source image first; AI images only within the daily limit of the image connection, in small packages (click again to go on). Images you set yourself and posts you edited are skipped."
 msgstr "Zoekt gepubliceerde berichten zonder uitgelichte afbeelding. ‘Toepassen’ stelt eerst de gratis standaard- of bronafbeelding in; AI-afbeeldingen alleen binnen de daglimiet van de afbeeldingsverbinding, in kleine pakketten (klik opnieuw om door te gaan). Afbeeldingen die je zelf hebt ingesteld en berichten die je hebt bewerkt, worden overgeslagen."
 
-#: src/Publish/ImageRepair.php:157
+#: src/Publish/ImageRepair.php:88
+msgid "Replace source images with unclear rights"
+msgstr "Bronafbeeldingen met onduidelijke rechten vervangen"
+
+
+#: src/Publish/ImageRepair.php:89
+msgid "Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library."
+msgstr "Vindt berichten waarvan de uitgelichte afbeelding een bronafbeelding is van een bron zonder goedgekeurde beeldrechten. Toepassen vervangt die in de vaste volgorde: een afbeelding van een goedgekeurde bron, dan Wikimedia Commons, dan een AI-afbeelding (binnen het daglimiet van de afbeeldingsverbinding) en de standaardafbeelding als laatste redmiddel, in kleine pakketten (klik opnieuw om door te gaan). Afbeeldingen die u zelf hebt ingesteld, worden overgeslagen en de originele afbeelding blijft in de mediabibliotheek."
+
+
+#: src/Publish/ImageRepair.php:92
+msgid "Catch up the picture briefing of older posts"
+msgstr "Beeldbriefing van oudere berichten inhalen"
+
+
+#: src/Publish/ImageRepair.php:93
+msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
+msgstr "Vindt berichten waarvan de controle van vóór de beeldbriefing is. Het voorbeeld toont het aantal AI-aanroepen en de geschatte kosten voordat er iets wordt gevraagd. Toepassen vraagt één keer per bericht, alleen met de kop en de samenvatting, en slaat de briefing op in de controle (tot 20 berichten per klik, klik opnieuw om door te gaan). Berichten zonder controle worden overgeslagen en niets draait vanzelf."
+
+
+#: src/Publish/ImageRepair.php:211
 msgid "default image (no AI image because of the topic filter)"
 msgstr "standaardafbeelding (geen AI-afbeelding vanwege het themafilter)"
 
-#: src/Publish/ImageRepair.php:160
+#: src/Publish/ImageRepair.php:214
 msgid "source image"
 msgstr "bronafbeelding"
 
-#: src/Publish/ImageRepair.php:161
-#: src/Publish/Images.php:371
+#: src/Publish/ImageRepair.php:215
+msgid "Commons image"
+msgstr "Commons-afbeelding"
+
+
+#: src/Publish/ImageRepair.php:216
+#: src/Publish/Images.php:423
 msgid "AI image"
 msgstr "AI-afbeelding"
 
-#: src/Publish/ImageRepair.php:162
+#: src/Publish/ImageRepair.php:217
 msgid "default image"
 msgstr "standaardafbeelding"
 
-#: src/Publish/ImageRepair.php:163
+#: src/Publish/ImageRepair.php:218
 msgid "no image possible"
 msgstr "geen afbeelding mogelijk"
 
-#: src/Publish/ImageRepair.php:395
+#: src/Publish/ImageRepair.php:702
+msgid "no picture briefing yet"
+msgstr "nog geen beeldbriefing"
+
+
+#: src/Publish/ImageRepair.php:826
 msgid "Replace default images by AI images"
 msgstr "Standaardafbeeldingen vervangen door AI-afbeeldingen"
 
-#: src/Publish/ImageRepair.php:409
+#: src/Publish/ImageRepair.php:840
+#: src/Publish/ImageRepair.php:874
+#: src/Publish/ImageRepair.php:905
 msgid "Featured images are switched off (Images tab). Nothing to do."
 msgstr "Uitgelichte afbeeldingen staan uit (tabblad Afbeeldingen). Niets te doen."
 
 #. translators: 1: posts that got the default or source image, 2: posts that got a better image, 3: posts still waiting
-#: src/Publish/ImageRepair.php:413
+#: src/Publish/ImageRepair.php:844
 #, php-format
 msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
 msgstr "Standaardafbeelding ingesteld bij %1$d berichten, betere afbeelding (bron of AI) bij %2$d. %3$d berichten wachten nog: klik opnieuw op ‘Toepassen’ om door te gaan (AI-afbeeldingen alleen binnen de daglimiet)."
 
 #. translators: %s: USD
-#: src/Publish/ImageRepair.php:417
+#: src/Publish/ImageRepair.php:848
+#: src/Publish/ImageRepair.php:882
+#: src/Publish/ImageRepair.php:919
 msgid "price unknown"
 msgstr "prijs onbekend"
 
-#: src/Publish/ImageRepair.php:418
+#: src/Publish/ImageRepair.php:849
+#: src/Publish/ImageRepair.php:883
 msgid "no limit"
 msgstr "geen limiet"
 
 #. translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today
-#: src/Publish/ImageRepair.php:420
+#: src/Publish/ImageRepair.php:851
 #, php-format
 msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
 msgstr "%1$d berichten zonder uitgelichte afbeelding: %2$d krijgen een bronafbeelding, %3$d de standaardafbeelding, %4$d een AI-afbeelding (%5$d meer zouden op de limiet van morgen wachten, %6$d krijgen vanwege het themafilter geen AI-afbeelding). Kosten van de AI-afbeeldingen %7$s. Vandaag nog mogelijke AI-afbeeldingen: %8$s."
 
-#: src/Publish/ImageRepair.php:423
+#. translators: %d: number of posts
+#: src/Publish/ImageRepair.php:855
+#, php-format
+msgid "%d get a Commons image."
+msgstr "%d krijgen een Commons-afbeelding."
+
+
+#: src/Publish/ImageRepair.php:858
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Geen afbeeldingsverbinding kan nu draaien (sleutel, limiet of daglimiet): alleen standaard- en bronafbeeldingen zijn mogelijk."
 
+#. translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting
+#: src/Publish/ImageRepair.php:878
+#, php-format
+msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
+msgstr "Nieuwe afbeelding bij %1$d berichten (het origineel blijft in de mediabibliotheek): %2$d kregen een bron-, Commons- of AI-afbeelding, %3$d alleen de standaardafbeelding (nog geen betere afbeelding of het AI-limiet van vandaag is op). %4$d berichten wachten nog: klik opnieuw op Toepassen om door te gaan."
+
+
+#. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
+#: src/Publish/ImageRepair.php:885
+#, php-format
+msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
+msgstr "%1$d berichten met een bronafbeelding zonder goedgekeurde beeldrechten: %2$d krijgen een afbeelding van een goedgekeurde bron, %3$d een Commons-afbeelding, %4$d de standaardafbeelding, %5$d een AI-afbeelding (%6$d meer zouden op het limiet van morgen wachten, %7$d krijgen geen AI-afbeelding door het themafilter). Kosten van de AI-afbeeldingen %8$s. Vandaag nog mogelijke AI-afbeeldingen: %9$s."
+
+
+#: src/Publish/ImageRepair.php:888
+msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
+msgstr "Geen afbeeldingsverbinding kan nu draaien (sleutel, limiet of daglimiet): alleen standaard-, bron- en Commons-afbeeldingen zijn mogelijk."
+
+
+#. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
+#: src/Publish/ImageRepair.php:909
+#, php-format
+msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
+msgstr "Beeldbriefing toegevoegd voor %1$d berichten (elk één AI-aanroep). %2$d berichten wachten nog: klik opnieuw op Toepassen om door te gaan. %3$d berichten zijn mislukt."
+
+
+#. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
+#: src/Publish/ImageRepair.php:922
+#, php-format
+msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
+msgstr "%1$d berichten zonder beeldbriefing: elk één AI-aanroep (alleen kop en samenvatting), samen ongeveer %2$d invoer- en %3$d uitvoertokens, %4$s (model %5$s). Er wordt nog niets gevraagd: Toepassen start de aanroepen, tot 20 per klik."
+
+
 #. translators: %d: number of posts shown
-#: src/Publish/ImageRepair.php:433
+#: src/Publish/ImageRepair.php:943
 #, php-format
 msgid "The first %d posts are listed."
 msgstr "De eerste %d berichten worden getoond."
 
-#: src/Publish/Images.php:52
+#: src/Publish/Images.php:53
 msgid "AI image first, otherwise the image of a source"
 msgstr "Eerst AI-afbeelding, anders de afbeelding van een bron"
 
-#: src/Publish/Images.php:53
+#: src/Publish/Images.php:54
 msgid "image of a source, otherwise an AI image"
 msgstr "afbeelding van een bron, anders een AI-afbeelding"
 
-#: src/Publish/Images.php:54
+#: src/Publish/Images.php:55
 msgid "image of a source only"
 msgstr "alleen afbeelding van een bron"
 
-#: src/Publish/Images.php:55
+#: src/Publish/Images.php:56
 msgid "no featured images"
 msgstr "geen uitgelichte afbeeldingen"
 
-#: src/Publish/Images.php:155
+#: src/Publish/Images.php:156
 msgid "Light mosaic"
 msgstr "Licht mozaïek"
 
-#: src/Publish/Images.php:156
+#: src/Publish/Images.php:157
 msgid "Network (dark)"
 msgstr "Netwerk (donker)"
 
-#: src/Publish/Images.php:157
+#: src/Publish/Images.php:158
 msgid "Convergence (dark)"
 msgstr "Convergentie (donker)"
 
-#: src/Publish/Images.php:210
+#: src/Publish/Images.php:211
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: standaardafbeelding"
 
-#: src/Publish/Images.php:213
+#: src/Publish/Images.php:214
 msgid "Neutral decorative image"
 msgstr "Neutrale decoratieve afbeelding"
 
-#: src/Publish/Images.php:343
+#: src/Publish/Images.php:395
 msgid "AI-generated image:"
 msgstr "AI-gegenereerde afbeelding:"
 
-#: src/Publish/Images.php:354
+#: src/Publish/Images.php:406
 msgid "AI-generated image, not a real photo."
 msgstr "AI-gegenereerde afbeelding, geen echte foto."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:358
+#: src/Publish/Images.php:410
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Afbeelding: %s (bronafbeelding, auteursrecht bij de eigenaar)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:375
+#: src/Publish/Images.php:427
 #, php-format
 msgid "Image: %s"
 msgstr "Afbeelding: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:388
+#: src/Publish/Images.php:440
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Illustratie. Foto: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:398
+#: src/Publish/Images.php:450
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Illustratie: %s"
 
-#: src/Publish/Images.php:412
+#: src/Publish/Images.php:464
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:414
+#: src/Publish/Images.php:466
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Illustratie. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:724
+#: src/Publish/Images.php:776
 msgid "The AI mark could not be added to the image."
 msgstr "De AI-markering kon niet aan de afbeelding worden toegevoegd."
 
-#: src/Publish/Images.php:734
+#: src/Publish/Images.php:786
 msgid "The image service returned no usable image."
 msgstr "De afbeeldingsdienst gaf geen bruikbare afbeelding terug."
 
