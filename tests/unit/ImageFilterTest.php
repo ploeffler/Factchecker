@@ -616,4 +616,157 @@ final class ImageFilterTest extends TestCase {
                 $this->assertFalse( $briefing['image_ok'] );
                 $this->assertTrue( Images::restricted( $briefing ) );
         }
+
+        /**
+         * The decision of ensure()/route() after P17-7 and P17-8, without WordPress, a source image or an AI call.
+         *
+         * @param string              $title   Headline.
+         * @param array<string,mixed> $details Stored check details.
+         * @return array{scene:string,place:bool,suitable:bool,place_only:bool,restricted:bool,plan:string}
+         */
+        private static function decide_neutral( string $title, array $details ): array {
+                $neutral    = Images::neutral_scene( $details, $title );
+                $scene      = (string) $neutral['scene'];
+                $suitable   = Images::topic_suitable(
+                        $title,
+                        $scene,
+                        ! empty( $details['image_ok'] ),
+                        (string) ( $details['image_sensitivity'] ?? 'none' ),
+                        (string) ( $details['image_kind'] ?? '' ),
+                        (bool) $neutral['place']
+                );
+                $place_only = $neutral['place'] && Images::person_topic( $title ) && $suitable;
+                $restricted = Images::restricted( $details ) && ! $place_only;
+                $queries    = Images::commons_queries( $details );
+                $plan       = Images::plan( 'source_ai', false, ! $restricted && $suitable, true, (bool) $queries, $restricted );
+                return array(
+                        'scene'      => $scene,
+                        'place'      => (bool) $neutral['place'],
+                        'suitable'   => $suitable,
+                        'place_only' => $place_only,
+                        'restricted' => $restricted,
+                        'plan'       => $plan,
+                );
+        }
+
+        public function test_a_police_report_without_persons_gets_an_ai_image(): void {
+                $title   = 'Polizei meldet Einbruchserie in Neustrelitz';
+                $details = array(
+                        'image_kind'        => 'place',
+                        'image_query'       => array(),
+                        'image_sensitivity' => 'none',
+                        'image_scene'       => 'police station facade in a small town, empty forecourt',
+                        'image_ok'          => true,
+                        'image_reason'      => 'Ort ohne Personenbezug',
+                        'place'             => 'Neustrelitz',
+                );
+                $decision = self::decide_neutral( $title, $details );
+
+                $this->assertFalse( Images::person_topic( $title ), 'police alone is no person topic' );
+                $this->assertSame( $details['image_scene'], $decision['scene'] );
+                $this->assertFalse( $decision['place'] );
+                $this->assertTrue( $decision['suitable'] );
+                $this->assertFalse( $decision['restricted'] );
+                $this->assertSame( 'ai', $decision['plan'] );
+        }
+
+        public function test_a_missing_person_gets_only_a_neutral_town_picture(): void {
+                $title   = '15-Jährige aus Neustrelitz vermisst, Polizei bittet um Hinweise';
+                $details = array(
+                        'image_kind'        => 'place',
+                        'image_query'       => array( 'Neustrelitz' ),
+                        'image_sensitivity' => 'people',
+                        'image_scene'       => 'Street in Neustrelitz where the girl was last seen',
+                        'image_ok'          => false,
+                        'image_reason'      => 'Personenbezug',
+                        'place'             => 'Neustrelitz',
+                );
+                $decision = self::decide_neutral( $title, $details );
+
+                $this->assertTrue( Images::person_topic( $title ) );
+                $this->assertTrue( $decision['place'], 'only a place picture is allowed' );
+                $this->assertStringContainsString( 'Neustrelitz', $decision['scene'] );
+                $this->assertStringNotContainsString( 'last seen', $decision['scene'], 'the scene of the incident is never used' );
+                $this->assertTrue( $decision['suitable'] );
+                $this->assertTrue( $decision['place_only'] );
+                $this->assertTrue( Images::restricted( $details ), 'people stays restricted as such' );
+                $this->assertFalse( $decision['restricted'], 'the neutral place picture is allowed despite the restriction' );
+                $this->assertSame( 'ai', $decision['plan'] );
+        }
+
+        public function test_a_missing_person_without_a_place_stays_blocked(): void {
+                $title   = '15-Jährige aus Neustrelitz vermisst';
+                $details = array(
+                        'image_kind'        => 'place',
+                        'image_query'       => array(),
+                        'image_sensitivity' => 'people',
+                        'image_scene'       => 'Street in Neustrelitz where the girl was last seen',
+                        'image_ok'          => false,
+                        'image_reason'      => 'Personenbezug',
+                        'place'             => '',
+                );
+                $decision = self::decide_neutral( $title, $details );
+
+                $this->assertSame( '', $decision['scene'], 'without a known place there is no picture' );
+                $this->assertFalse( $decision['place'] );
+                $this->assertFalse( $decision['suitable'] );
+                $this->assertFalse( $decision['place_only'] );
+                $this->assertTrue( $decision['restricted'] );
+                $this->assertSame( 'default', $decision['plan'] );
+        }
+
+        public function test_violence_stays_blocked_even_with_a_place_picture(): void {
+                $title   = 'Zwei Tote nach Brand in Neustrelitz';
+                $details = array(
+                        'image_kind'        => 'place',
+                        'image_query'       => array( 'Neustrelitz' ),
+                        'image_sensitivity' => 'violence',
+                        'image_scene'       => '',
+                        'image_ok'          => false,
+                        'image_reason'      => 'Gewalt: nur der Ort, kein Bild vom Tatort',
+                        'place'             => 'Neustrelitz',
+                );
+                $decision = self::decide_neutral( $title, $details );
+
+                $this->assertTrue( $decision['place'], 'violence with a known place gets a neutral place picture' );
+                $this->assertStringContainsString( 'Neustrelitz', $decision['scene'] );
+                $this->assertFalse( $decision['suitable'], 'victims and the dead stay blocked' );
+                $this->assertFalse( $decision['place_only'] );
+                $this->assertTrue( $decision['restricted'] );
+                $this->assertSame( 'default', $decision['plan'] );
+        }
+
+        public function test_persons_stay_blocked_with_a_place_picture(): void {
+                $title   = 'Ministerin besucht Neustrelitz';
+                $details = array(
+                        'image_kind'        => 'institution',
+                        'image_query'       => array( 'Rathaus Neustrelitz' ),
+                        'image_sensitivity' => 'people',
+                        'image_scene'       => '',
+                        'image_ok'          => true,
+                        'image_reason'      => 'Personenbezug',
+                        'place'             => 'Neustrelitz',
+                );
+                $decision = self::decide_neutral( $title, $details );
+
+                $this->assertSame( '', $decision['scene'], 'portraits and persons never get a place picture' );
+                $this->assertFalse( $decision['place'] );
+                $this->assertFalse( $decision['suitable'] );
+                $this->assertTrue( $decision['restricted'] );
+                $this->assertSame( 'default', $decision['plan'] );
+        }
+
+        public function test_a_person_in_the_police_scene_stays_blocked(): void {
+                $this->assertFalse(
+                        Images::topic_suitable(
+                                'Polizei bittet um Hinweise nach Einbruch',
+                                'A police officer at the barrier',
+                                true,
+                                'none',
+                                'place',
+                                true
+                        ),
+                        'a place picture with a person in the scene is still no AI image'
+                );
+        }
 }
