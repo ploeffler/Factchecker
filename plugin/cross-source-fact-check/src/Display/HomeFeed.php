@@ -90,8 +90,9 @@ final class HomeFeed {
 		if ( 'list5' === $kind ) {
 			$items = '';
 			foreach ( $posts as $post ) {
-				$sub    = wp_trim_words( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), 22 );
-				$items .= '<li><a class="fc-feed-list__title" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a>' . ( '' !== $sub ? '<span class="fc-feed-list__sub">' . esc_html( $sub ) . '</span>' : '' ) . '</li>';
+				$sub    = wp_trim_words( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), 35 );
+				$date   = get_the_date( '', $post );
+				$items .= '<li><a class="fc-feed-list__title" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a><span class="fc-feed-list__date">' . esc_html( $date ) . '</span>' . ( '' !== $sub ? '<span class="fc-feed-list__sub">' . esc_html( $sub ) . '</span>' : '' ) . '</li>';
 			}
 			return '<ul class="fc-feed-list">' . $items . '</ul>';
 		}
