@@ -12,6 +12,7 @@ use Factchecker\Data\Store;
 use Factchecker\Fetch\FullText;
 use Factchecker\Fetch\Tier;
 use Factchecker\Fetch\Url;
+use Factchecker\Publish\Images;
 use Factchecker\Sources\Catalog;
 use Factchecker\Sources\Discovery;
 use Factchecker\Sources\Exporter;
@@ -478,6 +479,20 @@ final class SourcesAdmin {
 	}
 
 	/**
+	 * Choices for the image rights of a source. The keys are the values
+	 * Images::rights() reads; unknown is the default.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function image_rights_options(): array {
+		return array(
+			'unknown'  => __( 'unknown', 'cross-source-fact-check' ),
+			'approved' => __( 'approved', 'cross-source-fact-check' ),
+			'blocked'  => __( 'blocked', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
 	 * Renders a select element.
 	 *
 	 * @param string               $name    Field name.
@@ -534,7 +549,10 @@ final class SourcesAdmin {
 		echo '<tr><th><label for="fc_section">' . esc_html__( 'Fixed section', 'cross-source-fact-check' ) . '</label></th><td>';
 		self::select( 'fc_section', $paths, (string) $m( 'fc_section' ) );
 		echo '<p class="description">' . esc_html__( 'Posts from events in which this source reports go to this section. "Automatic" lets the feed categories, the address and the AI decide.', 'cross-source-fact-check' ) . '</p></td></tr>';
-		echo '<tr><th>' . esc_html__( 'Options', 'cross-source-fact-check' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'active', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Load the article text from the linked page when the feed only has teasers', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_no_image" value="1"' . checked( (bool) $m( 'fc_no_image' ), true, false ) . '> ' . esc_html__( 'Do not use images of this source as featured image', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_breaking_feed" value="1"' . checked( (bool) $m( 'fc_breaking_feed' ), true, false ) . '> ' . esc_html__( 'Breaking feed: every new report from it counts as breaking news', 'cross-source-fact-check' ) . '</label></td></tr>';
+		echo '<tr><th><label for="' . esc_attr( Images::RIGHTS_META ) . '">' . esc_html__( 'Image rights', 'cross-source-fact-check' ) . '</label></th><td>';
+		self::select( Images::RIGHTS_META, self::image_rights_options(), Images::rights( $post->ID ) );
+		echo '<p class="description">' . esc_html__( 'Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old "no images" switch.', 'cross-source-fact-check' ) . '</p></td></tr>';
+		echo '<tr><th>' . esc_html__( 'Options', 'cross-source-fact-check' ) . '</th><td><label><input type="checkbox" name="fc_active" value="1"' . checked( (bool) $m( 'fc_active' ), true, false ) . '> ' . esc_html__( 'active', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_fulltext" value="1"' . checked( (bool) $m( 'fc_fulltext' ), true, false ) . '> ' . esc_html__( 'Load the article text from the linked page when the feed only has teasers', 'cross-source-fact-check' ) . '</label><br><label><input type="checkbox" name="fc_breaking_feed" value="1"' . checked( (bool) $m( 'fc_breaking_feed' ), true, false ) . '> ' . esc_html__( 'Breaking feed: every new report from it counts as breaking news', 'cross-source-fact-check' ) . '</label></td></tr>';
 		echo '<tr><th><label for="fc_filter_rules">' . esc_html__( 'Filter rules', 'cross-source-fact-check' ) . '</label></th><td><textarea class="large-text code" rows="3" id="fc_filter_rules" name="fc_filter_rules">' . esc_textarea( (string) $m( 'fc_filter_rules' ) ) . '</textarea>';
 		self::rules_help();
 		echo '</td></tr></table>';
@@ -721,7 +739,11 @@ final class SourcesAdmin {
 		\Factchecker\Display\Limits::flush();
 		update_post_meta( $post_id, 'fc_active', '1' === $value( 'fc_active' ) );
 		update_post_meta( $post_id, 'fc_fulltext', '1' === $value( 'fc_fulltext' ) );
-		update_post_meta( $post_id, 'fc_no_image', '1' === $value( 'fc_no_image' ) );
+		$rights = $value( Images::RIGHTS_META );
+		$rights = isset( self::image_rights_options()[ $rights ] ) ? $rights : 'unknown';
+		update_post_meta( $post_id, Images::RIGHTS_META, $rights );
+		// Images::rights() still reads the old switch first, so it has to stay in step with the choice.
+		update_post_meta( $post_id, 'fc_no_image', 'blocked' === $rights );
 		update_post_meta( $post_id, 'fc_breaking_feed', '1' === $value( 'fc_breaking_feed' ) );
 		if ( isset( $_POST['fc_reliability'] ) && ! self::set_reliability( $post_id, $value( 'fc_reliability' ), $value( 'fc_reliability_note' ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 			set_transient( 'factchecker_source_notice_' . get_current_user_id(), __( '"Secured" needs a reason. The classification was not changed.', 'cross-source-fact-check' ), MINUTE_IN_SECONDS );
