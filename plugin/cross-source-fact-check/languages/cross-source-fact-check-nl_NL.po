@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Dutch (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T09:20:32+00:00\n"
+"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -2473,11 +2473,9 @@ msgstr "Feed- en brongegevens"
 msgid "approved"
 msgstr "goedgekeurd"
 
-
 #: src/Admin/SourcesAdmin.php:491
 msgid "blocked"
 msgstr "geblokkeerd"
-
 
 #: src/Admin/SourcesAdmin.php:519
 msgid "Feed URL or address"
@@ -2557,11 +2555,9 @@ msgstr "Berichten van gebeurtenissen waarover deze bron bericht, komen in deze s
 msgid "Image rights"
 msgstr "Beeldrechten"
 
-
 #: src/Admin/SourcesAdmin.php:554
 msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
 msgstr "Alleen bronnen met goedgekeurde beeldrechten leveren de uitgelichte afbeelding; onbekende en geblokkeerde bronnen leveren er geen. Dit vervangt de oude schakelaar 'geen afbeeldingen'."
-
 
 #: src/Admin/SourcesAdmin.php:555
 msgid "Options"
@@ -5365,21 +5361,17 @@ msgstr "Zoekt gepubliceerde berichten zonder uitgelichte afbeelding. ‘Toepasse
 msgid "Replace source images with unclear rights"
 msgstr "Bronafbeeldingen met onduidelijke rechten vervangen"
 
-
 #: src/Publish/ImageRepair.php:89
 msgid "Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library."
 msgstr "Vindt berichten waarvan de uitgelichte afbeelding een bronafbeelding is van een bron zonder goedgekeurde beeldrechten. Toepassen vervangt die in de vaste volgorde: een afbeelding van een goedgekeurde bron, dan Wikimedia Commons, dan een AI-afbeelding (binnen het daglimiet van de afbeeldingsverbinding) en de standaardafbeelding als laatste redmiddel, in kleine pakketten (klik opnieuw om door te gaan). Afbeeldingen die u zelf hebt ingesteld, worden overgeslagen en de originele afbeelding blijft in de mediabibliotheek."
-
 
 #: src/Publish/ImageRepair.php:92
 msgid "Catch up the picture briefing of older posts"
 msgstr "Beeldbriefing van oudere berichten inhalen"
 
-
 #: src/Publish/ImageRepair.php:93
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Vindt berichten waarvan de controle van vóór de beeldbriefing is. Het voorbeeld toont het aantal AI-aanroepen en de geschatte kosten voordat er iets wordt gevraagd. Toepassen vraagt één keer per bericht, alleen met de kop en de samenvatting, en slaat de briefing op in de controle (tot 20 berichten per klik, klik opnieuw om door te gaan). Berichten zonder controle worden overgeslagen en niets draait vanzelf."
-
 
 #: src/Publish/ImageRepair.php:211
 msgid "default image (no AI image because of the topic filter)"
@@ -5392,7 +5384,6 @@ msgstr "bronafbeelding"
 #: src/Publish/ImageRepair.php:215
 msgid "Commons image"
 msgstr "Commons-afbeelding"
-
 
 #: src/Publish/ImageRepair.php:216
 #: src/Publish/Images.php:423
@@ -5410,7 +5401,6 @@ msgstr "geen afbeelding mogelijk"
 #: src/Publish/ImageRepair.php:702
 msgid "no picture briefing yet"
 msgstr "nog geen beeldbriefing"
-
 
 #: src/Publish/ImageRepair.php:826
 msgid "Replace default images by AI images"
@@ -5452,7 +5442,6 @@ msgstr "%1$d berichten zonder uitgelichte afbeelding: %2$d krijgen een bronafbee
 msgid "%d get a Commons image."
 msgstr "%d krijgen een Commons-afbeelding."
 
-
 #: src/Publish/ImageRepair.php:858
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Geen afbeeldingsverbinding kan nu draaien (sleutel, limiet of daglimiet): alleen standaard- en bronafbeeldingen zijn mogelijk."
@@ -5463,18 +5452,15 @@ msgstr "Geen afbeeldingsverbinding kan nu draaien (sleutel, limiet of daglimiet)
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Nieuwe afbeelding bij %1$d berichten (het origineel blijft in de mediabibliotheek): %2$d kregen een bron-, Commons- of AI-afbeelding, %3$d alleen de standaardafbeelding (nog geen betere afbeelding of het AI-limiet van vandaag is op). %4$d berichten wachten nog: klik opnieuw op Toepassen om door te gaan."
 
-
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
 #: src/Publish/ImageRepair.php:885
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d berichten met een bronafbeelding zonder goedgekeurde beeldrechten: %2$d krijgen een afbeelding van een goedgekeurde bron, %3$d een Commons-afbeelding, %4$d de standaardafbeelding, %5$d een AI-afbeelding (%6$d meer zouden op het limiet van morgen wachten, %7$d krijgen geen AI-afbeelding door het themafilter). Kosten van de AI-afbeeldingen %8$s. Vandaag nog mogelijke AI-afbeeldingen: %9$s."
 
-
 #: src/Publish/ImageRepair.php:888
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Geen afbeeldingsverbinding kan nu draaien (sleutel, limiet of daglimiet): alleen standaard-, bron- en Commons-afbeeldingen zijn mogelijk."
-
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
 #: src/Publish/ImageRepair.php:909
@@ -5482,13 +5468,11 @@ msgstr "Geen afbeeldingsverbinding kan nu draaien (sleutel, limiet of daglimiet)
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Beeldbriefing toegevoegd voor %1$d berichten (elk één AI-aanroep). %2$d berichten wachten nog: klik opnieuw op Toepassen om door te gaan. %3$d berichten zijn mislukt."
 
-
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
 #: src/Publish/ImageRepair.php:922
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d berichten zonder beeldbriefing: elk één AI-aanroep (alleen kop en samenvatting), samen ongeveer %2$d invoer- en %3$d uitvoertokens, %4$s (model %5$s). Er wordt nog niets gevraagd: Toepassen start de aanroepen, tot 20 per klik."
-
 
 #. translators: %d: number of posts shown
 #: src/Publish/ImageRepair.php:943

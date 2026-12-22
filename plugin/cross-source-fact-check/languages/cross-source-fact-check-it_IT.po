@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Italian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T09:20:31+00:00\n"
+"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -2473,11 +2473,9 @@ msgstr "Dettagli del feed e della fonte"
 msgid "approved"
 msgstr "approvato"
 
-
 #: src/Admin/SourcesAdmin.php:491
 msgid "blocked"
 msgstr "bloccato"
-
 
 #: src/Admin/SourcesAdmin.php:519
 msgid "Feed URL or address"
@@ -2557,11 +2555,9 @@ msgstr "Gli articoli degli eventi in cui riferisce questa fonte vanno in questa 
 msgid "Image rights"
 msgstr "Diritti d'immagine"
 
-
 #: src/Admin/SourcesAdmin.php:554
 msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
 msgstr "Solo le fonti con diritti d'immagine approvati forniscono l'immagine in evidenza; le fonti sconosciute o bloccate non ne forniscono alcuna. Sostituisce il vecchio interruttore «nessuna immagine»."
-
 
 #: src/Admin/SourcesAdmin.php:555
 msgid "Options"
@@ -5365,21 +5361,17 @@ msgstr "Trova gli articoli pubblicati senza immagine in evidenza. «Applica» im
 msgid "Replace source images with unclear rights"
 msgstr "Sostituisci le immagini di fonte con diritti incerti"
 
-
 #: src/Publish/ImageRepair.php:89
 msgid "Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library."
 msgstr "Trova gli articoli la cui immagine in evidenza è un'immagine di una fonte senza diritti d'immagine approvati. Applica la sostituisce nell'ordine fisso: un'immagine di una fonte approvata, poi Wikimedia Commons, poi un'immagine IA (entro il limite giornaliero della connessione immagini) e l'immagine predefinita come ultima risorsa, in piccoli pacchetti (fai clic di nuovo per continuare). Le immagini impostate da te vengono saltate e l'immagine originale resta nella libreria multimediale."
-
 
 #: src/Publish/ImageRepair.php:92
 msgid "Catch up the picture briefing of older posts"
 msgstr "Recupera il briefing immagine degli articoli più vecchi"
 
-
 #: src/Publish/ImageRepair.php:93
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Trova gli articoli la cui verifica precede il briefing immagine. L'anteprima mostra il numero di chiamate IA e il costo stimato prima di chiedere qualsiasi cosa. Applica effettua una chiamata per articolo, solo con titolo e riassunto, e salva il briefing nella verifica (fino a 20 articoli per clic, fai clic di nuovo per continuare). Gli articoli senza verifica vengono saltati e nulla viene eseguito da solo."
-
 
 #: src/Publish/ImageRepair.php:211
 msgid "default image (no AI image because of the topic filter)"
@@ -5392,7 +5384,6 @@ msgstr "immagine della fonte"
 #: src/Publish/ImageRepair.php:215
 msgid "Commons image"
 msgstr "Immagine Commons"
-
 
 #: src/Publish/ImageRepair.php:216
 #: src/Publish/Images.php:423
@@ -5410,7 +5401,6 @@ msgstr "nessuna immagine possibile"
 #: src/Publish/ImageRepair.php:702
 msgid "no picture briefing yet"
 msgstr "ancora nessun briefing immagine"
-
 
 #: src/Publish/ImageRepair.php:826
 msgid "Replace default images by AI images"
@@ -5452,7 +5442,6 @@ msgstr "%1$d articoli senza immagine in evidenza: %2$d ricevono un'immagine dell
 msgid "%d get a Commons image."
 msgstr "%d ricevono un'immagine Commons."
 
-
 #: src/Publish/ImageRepair.php:858
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Nessuna connessione immagini può funzionare ora (chiave, limite o limite giornaliero): sono possibili solo immagini predefinite e della fonte."
@@ -5463,18 +5452,15 @@ msgstr "Nessuna connessione immagini può funzionare ora (chiave, limite o limit
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Nuova immagine su %1$d articoli (l'originale resta nella libreria multimediale): %2$d hanno ricevuto un'immagine di fonte, Commons o IA, %3$d solo l'immagine predefinita (ancora nessuna immagine migliore o il limite IA di oggi è esaurito). %4$d articoli attendono ancora: fai clic di nuovo su Applica per continuare."
 
-
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
 #: src/Publish/ImageRepair.php:885
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d articoli con un'immagine di fonte senza diritti d'immagine approvati: %2$d ricevono un'immagine di una fonte approvata, %3$d un'immagine Commons, %4$d l'immagine predefinita, %5$d un'immagine IA (%6$d attenderebbero il limite di domani, %7$d non ricevono un'immagine IA per il filtro tematico). Costo delle immagini IA %8$s. Immagini IA ancora possibili oggi: %9$s."
 
-
 #: src/Publish/ImageRepair.php:888
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Nessuna connessione immagini può funzionare ora (chiave, limite o limite giornaliero): sono possibili solo immagini predefinite, di fonte e Commons."
-
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
 #: src/Publish/ImageRepair.php:909
@@ -5482,13 +5468,11 @@ msgstr "Nessuna connessione immagini può funzionare ora (chiave, limite o limit
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Briefing immagine aggiunto per %1$d articoli (una chiamata IA ciascuno). %2$d articoli attendono ancora: fai clic di nuovo su Applica per continuare. %3$d articoli non sono riusciti."
 
-
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
 #: src/Publish/ImageRepair.php:922
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d articoli senza briefing immagine: una chiamata IA ciascuno (solo titolo e riassunto), in totale circa %2$d token di input e %3$d di output, %4$s (modello %5$s). Non viene ancora chiesto nulla: Applica avvia le chiamate, fino a 20 per clic."
-
 
 #. translators: %d: number of posts shown
 #: src/Publish/ImageRepair.php:943

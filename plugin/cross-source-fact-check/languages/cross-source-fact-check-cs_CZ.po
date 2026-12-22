@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Czech (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T09:20:31+00:00\n"
+"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -2478,11 +2478,9 @@ msgstr "Podrobnosti o kanálu a zdroji"
 msgid "approved"
 msgstr "schváleno"
 
-
 #: src/Admin/SourcesAdmin.php:491
 msgid "blocked"
 msgstr "zablokováno"
-
 
 #: src/Admin/SourcesAdmin.php:519
 msgid "Feed URL or address"
@@ -2562,11 +2560,9 @@ msgstr "Příspěvky z událostí, o kterých tento zdroj informuje, jdou do té
 msgid "Image rights"
 msgstr "Práva k obrázku"
 
-
 #: src/Admin/SourcesAdmin.php:554
 msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
 msgstr "Obrázek náhledu dodávají pouze zdroje se schválenými právy k obrázku; neznámé a zablokované zdroje nedodají žádný. Nahrazuje to starý přepínač „žádné obrázky“."
-
 
 #: src/Admin/SourcesAdmin.php:555
 msgid "Options"
@@ -5379,21 +5375,17 @@ msgstr "Najde zveřejněné příspěvky bez náhledového obrázku. „Použít
 msgid "Replace source images with unclear rights"
 msgstr "Nahradit obrázky zdrojů s nejasnými právy"
 
-
 #: src/Publish/ImageRepair.php:89
 msgid "Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library."
 msgstr "Najde příspěvky, jejichž obrázek náhledu je obrázkem zdroje bez schválených práv k obrázku. Použít jej nahradí v pevném pořadí: obrázek schváleného zdroje, poté Wikimedia Commons, poté obrázek AI (v denním limitu obrazového připojení) a nakonec výchozí obrázek, v malých dávkách (kliknutím znovu pokračujte). Obrázky, které nastavíte sami, se přeskakují a původní obrázek zůstane v knihovně médií."
-
 
 #: src/Publish/ImageRepair.php:92
 msgid "Catch up the picture briefing of older posts"
 msgstr "Doplnit obrazový briefing starších příspěvků"
 
-
 #: src/Publish/ImageRepair.php:93
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Najde příspěvky, jejichž kontrola je starší než obrazový briefing. Náhled ukáže počet volání AI a odhadované náklady, než se na cokoli zeptá. Použít se zeptá jednou na příspěvek, pouze s titulkem a shrnutím, a uloží briefing do kontroly (až 20 příspěvků na kliknutí, kliknutím znovu pokračujte). Příspěvky bez kontroly se přeskakují a nic neběží samo."
-
 
 #: src/Publish/ImageRepair.php:211
 msgid "default image (no AI image because of the topic filter)"
@@ -5406,7 +5398,6 @@ msgstr "obrázek zdroje"
 #: src/Publish/ImageRepair.php:215
 msgid "Commons image"
 msgstr "Obrázek z Commons"
-
 
 #: src/Publish/ImageRepair.php:216
 #: src/Publish/Images.php:423
@@ -5424,7 +5415,6 @@ msgstr "žádný obrázek není možný"
 #: src/Publish/ImageRepair.php:702
 msgid "no picture briefing yet"
 msgstr "zatím žádný obrazový briefing"
-
 
 #: src/Publish/ImageRepair.php:826
 msgid "Replace default images by AI images"
@@ -5466,7 +5456,6 @@ msgstr "%1$d příspěvků bez náhledového obrázku: %2$d dostane obrázek zdr
 msgid "%d get a Commons image."
 msgstr "%d dostane obrázek z Commons."
 
-
 #: src/Publish/ImageRepair.php:858
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Žádné obrázkové připojení teď nemůže běžet (klíč, limit nebo denní limit): možné jsou jen výchozí obrázky a obrázky zdrojů."
@@ -5477,18 +5466,15 @@ msgstr "Žádné obrázkové připojení teď nemůže běžet (klíč, limit ne
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Nový obrázek u %1$d příspěvků (originál zůstane v knihovně médií): %2$d dostalo obrázek zdroje, Commons nebo AI, %3$d pouze výchozí obrázek (zatím žádný lepší obrázek nebo je dnešní limit AI vyčerpán). %4$d příspěvků stále čeká: klikněte znovu na Použít a pokračujte."
 
-
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
 #: src/Publish/ImageRepair.php:885
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d příspěvků s obrázkem zdroje bez schválených práv k obrázku: %2$d dostane obrázek schváleného zdroje, %3$d obrázek z Commons, %4$d výchozí obrázek, %5$d obrázek AI (%6$d dalších by čekalo na zítřejší limit, %7$d nedostane obrázek AI kvůli filtru témat). Náklady na obrázky AI %8$s. Dnes ještě možné obrázky AI: %9$s."
 
-
 #: src/Publish/ImageRepair.php:888
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Žádné obrazové připojení nyní nemůže běžet (klíč, limit nebo denní limit): možné jsou pouze výchozí, zdrojové a obrázky z Commons."
-
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
 #: src/Publish/ImageRepair.php:909
@@ -5496,13 +5482,11 @@ msgstr "Žádné obrazové připojení nyní nemůže běžet (klíč, limit neb
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Obrazový briefing doplněn u %1$d příspěvků (jedno volání AI každý). %2$d příspěvků stále čeká: klikněte znovu na Použít a pokračujte. %3$d příspěvků selhalo."
 
-
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
 #: src/Publish/ImageRepair.php:922
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d příspěvků bez obrazového briefingu: jedno volání AI každý (pouze titulek a shrnutí), celkem asi %2$d vstupních a %3$d výstupních tokenů, %4$s (model %5$s). Zatím se na nic neptá: Použít spustí volání, až 20 na kliknutí."
-
 
 #. translators: %d: number of posts shown
 #: src/Publish/ImageRepair.php:943
