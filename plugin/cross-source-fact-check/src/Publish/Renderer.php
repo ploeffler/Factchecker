@@ -9,6 +9,7 @@
 
 namespace Factchecker\Publish;
 
+use Factchecker\Check\Anchor;
 use Factchecker\Check\Length;
 use Factchecker\Check\Rating;
 use Factchecker\Fetch\Tier;
@@ -28,11 +29,11 @@ final class Renderer {
 	 *
 	 * Data keys: summary, rating, status (new, checked, held), claims (text,
 	 * rating, flags, evidence: publisher, stance, quote, url, source),
-	 * coverage (media, secured, owners, countries, independent), conflicts
-	 * (strings), articles (publisher, title, url, time), sources (key,
-	 * publisher, owner, financing, genre, country, secured, time, title, url,
-	 * count), previous (url, title). Without sources they are taken from the
-	 * articles.
+	 * coverage (media, secured, owners, countries, independent), check (date,
+	 * sources, model, rules), conflicts (strings), articles (publisher, title,
+	 * url, time), sources (key, publisher, owner, financing, genre, country,
+	 * secured, tier, time, title, url, count), previous (url, title). Without
+	 * sources they are taken from the articles.
 	 *
 	 * @param array<string,mixed> $data Event data.
 	 */
@@ -62,7 +63,8 @@ final class Renderer {
 			$html .= self::evidence( $claims );
 		}
 		$html .= self::coverage( (array) ( $data['coverage'] ?? array() ), $sources );
-		$html .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
+		$html .= self::check_state( $data, $sources );
+		$html .= self::disclaimer();
 		$out[] = "<!-- wp:html -->\n<div class=\"fc-report\">" . $html . "</div>\n<!-- /wp:html -->";
 		return implode( "\n\n", $out ) . "\n";
 	}
@@ -154,23 +156,42 @@ final class Renderer {
 	}
 
 	/**
-	 * Coverage as one line, e.g. "3 Medien · 1 gesicherte Quelle · Eigentümer: … · Länder: AT, DE".
+	 * Coverage as one line, e.g. "3 outlets · 1 anchor · Text tiers: 2 full text".
 	 *
-	 * @param array<string,mixed> $c Coverage.
+	 * @param array<string,mixed>            $c       Coverage.
+	 * @param array<int,array<string,mixed>> $sources Sources, for anchors and text tiers.
 	 */
-	public static function coverage_line( array $c ): string {
-		if ( empty( $c['media'] ) ) {
+	public static function coverage_line( array $c, array $sources = array() ): string {
+		$media = (int) ( $c['media'] ?? count( $sources ) );
+		if ( $media < 1 ) {
 			return '';
 		}
 		/* translators: %d: number of media */
-		$parts = array( sprintf( _n( '%d outlet', '%d outlets', (int) $c['media'], 'cross-source-fact-check' ), (int) $c['media'] ) );
-		if ( ! empty( $c['independent'] ) && (int) $c['independent'] < (int) $c['media'] ) {
+		$parts = array( sprintf( _n( '%d outlet', '%d outlets', $media, 'cross-source-fact-check' ), $media ) );
+		if ( ! empty( $c['independent'] ) && (int) $c['independent'] < $media ) {
 			/* translators: %d: number of independent texts */
 			$parts[] = sprintf( __( '%d independent texts', 'cross-source-fact-check' ), (int) $c['independent'] );
 		}
 		if ( ! empty( $c['secured'] ) ) {
 			/* translators: %d: number of secured sources */
 			$parts[] = sprintf( _n( '%d secured source', '%d secured sources', (int) $c['secured'], 'cross-source-fact-check' ), (int) $c['secured'] );
+		}
+		$counts = self::source_counts( $sources );
+		if ( $counts['anchors'] > 0 ) {
+			/* translators: %d: number of anchor sources */
+			$parts[] = sprintf( _n( '%d anchor', '%d anchors', $counts['anchors'], 'cross-source-fact-check' ), $counts['anchors'] );
+		}
+		if ( $sources ) {
+			$tiers = array();
+			foreach ( Tier::labels() as $tier => $label ) {
+				if ( ! empty( $counts[ $tier ] ) ) {
+					$tiers[] = $counts[ $tier ] . ' ' . $label;
+				}
+			}
+			if ( $tiers ) {
+				/* translators: %s: text tier counts */
+				$parts[] = sprintf( __( 'Text tiers: %s', 'cross-source-fact-check' ), implode( ', ', $tiers ) );
+			}
 		}
 		if ( ! empty( $c['owners'] ) ) {
 			/* translators: %s: owners */
@@ -180,10 +201,95 @@ final class Renderer {
 			/* translators: %s: countries */
 			$parts[] = sprintf( __( 'Countries: %s', 'cross-source-fact-check' ), implode( ', ', $c['countries'] ) );
 		}
-		if ( count( (array) ( $c['owners'] ?? array() ) ) === 1 && (int) $c['media'] > 1 ) {
+		if ( count( (array) ( $c['owners'] ?? array() ) ) === 1 && $media > 1 ) {
 			$parts[] = __( 'all sources belong to one owner', 'cross-source-fact-check' );
 		}
 		return implode( ' · ', $parts );
+	}
+
+	/**
+	 * Anchors and text tiers among the sources.
+	 *
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 * @return array{anchors:int,full:int,teaser:int,meta:int}
+	 */
+	private static function source_counts( array $sources ): array {
+		$counts = array(
+			'anchors'    => 0,
+			Tier::FULL   => 0,
+			Tier::TEASER => 0,
+			Tier::META   => 0,
+		);
+		foreach ( $sources as $source ) {
+			if ( self::anchor( $source )['anchor'] ) {
+				++$counts['anchors'];
+			}
+			$tier = (string) ( $source['tier'] ?? Tier::FULL );
+			if ( ! isset( $counts[ $tier ] ) ) {
+				$tier = Tier::FULL;
+			}
+			++$counts[ $tier ];
+		}
+		return $counts;
+	}
+
+	/**
+	 * Anchor decision of a source; the key "source-<id>" is resolved to its post.
+	 *
+	 * @param array<string,mixed> $source Source.
+	 * @return array{anchor:bool,kind:string,reason:string}
+	 */
+	private static function anchor( array $source ): array {
+		$key = (string) ( $source['key'] ?? '' );
+		if ( preg_match( '/^source-(\d+)$/', $key, $match ) ) {
+			$source['source_id'] = (int) $match[1];
+		}
+		return Anchor::classify( $source );
+	}
+
+	/**
+	 * Check state under the post: date, sources, model and rule version.
+	 *
+	 * @param array<string,mixed>            $data    Event data.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 */
+	private static function check_state( array $data, array $sources ): string {
+		$check = (array) ( $data['check'] ?? array() );
+		$date  = self::check_date( $check['date'] ?? $data['checked_at'] ?? '' );
+		$count = array_key_exists( 'sources', $check ) ? (int) $check['sources'] : count( $sources );
+		$model = (string) ( $check['model'] ?? $data['model'] ?? '' );
+		$rules = (string) ( $check['rules'] ?? ClaimReview::RULES );
+		$items = array(
+			/* translators: %s: check date */
+			sprintf( __( 'Date: %s', 'cross-source-fact-check' ), '' !== $date ? $date : __( 'not recorded', 'cross-source-fact-check' ) ),
+			/* translators: %d: number of sources */
+			sprintf( _n( '%d source', '%d sources', $count, 'cross-source-fact-check' ), $count ),
+			/* translators: %s: model */
+			sprintf( __( 'Model: %s', 'cross-source-fact-check' ), '' !== $model ? $model : __( 'not recorded', 'cross-source-fact-check' ) ),
+			/* translators: %s: rule version */
+			sprintf( __( 'Rule version: %s', 'cross-source-fact-check' ), $rules ),
+		);
+		return '<p class="fc-checkstate"><strong>' . esc_html__( 'Check state', 'cross-source-fact-check' ) . ':</strong> ' . esc_html( implode( ' · ', $items ) ) . '</p>';
+	}
+
+	/**
+	 * ISO date from a timestamp or a date string; empty for an unknown time.
+	 *
+	 * @param mixed $value Unix time or date string.
+	 */
+	private static function check_date( $value ): string {
+		if ( is_numeric( $value ) ) {
+			$time = (int) $value;
+			return $time > 0 ? (string) ( function_exists( 'wp_date' ) ? wp_date( 'c', $time ) : gmdate( 'c', $time ) ) : '';
+		}
+		return (string) $value;
+	}
+
+	/**
+	 * Always visible notice about what the check is and is not.
+	 */
+	private static function disclaimer(): string {
+		return '<p class="fc-disclaimer">' . esc_html__( 'Automatic review of the source situation. No determination of truth. Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
 	}
 
 	/**
@@ -478,8 +584,9 @@ final class Renderer {
 		if ( ! $sources ) {
 			return '';
 		}
+		$line  = self::coverage_line( $c, $sources );
 		$html  = '<h2 class="fc-heading">' . esc_html__( 'Coverage', 'cross-source-fact-check' ) . '</h2>';
-		$html .= '<p class="fc-legend">' . esc_html( self::coverage_line( $c ) ) . ( '' !== self::coverage_line( $c ) ? ' · ' : '' ) . esc_html__( 'Sources are described by verifiable attributes, not by political leaning.', 'cross-source-fact-check' ) . '</p>';
+		$html .= '<p class="fc-legend">' . esc_html( $line ) . ( '' !== $line ? ' · ' : '' ) . esc_html__( 'Sources are described by verifiable attributes, not by political leaning.', 'cross-source-fact-check' ) . '</p>';
 		$bars  = '';
 		foreach ( array(
 			'genre'   => __( 'Type', 'cross-source-fact-check' ),
@@ -491,7 +598,7 @@ final class Renderer {
 			$html .= '<div class="fc-bars">' . $bars . '</div>';
 		}
 		$html .= '<div class="fc-scroll" tabindex="0" role="region" aria-label="' . esc_attr__( 'Who reports', 'cross-source-fact-check' ) . '"><table class="fc-sources"><thead><tr>';
-		foreach ( array( __( 'Outlet', 'cross-source-fact-check' ), __( 'Owner', 'cross-source-fact-check' ), __( 'Funding', 'cross-source-fact-check' ), __( 'Type', 'cross-source-fact-check' ), __( 'Country', 'cross-source-fact-check' ), __( 'First report', 'cross-source-fact-check' ) ) as $head ) {
+		foreach ( array( __( 'Outlet', 'cross-source-fact-check' ), __( 'Owner', 'cross-source-fact-check' ), __( 'Funding', 'cross-source-fact-check' ), __( 'Type', 'cross-source-fact-check' ), __( 'Country', 'cross-source-fact-check' ), __( 'Text', 'cross-source-fact-check' ), __( 'First report', 'cross-source-fact-check' ) ) as $head ) {
 			$html .= '<th scope="col">' . esc_html( $head ) . '</th>';
 		}
 		$html  .= '</tr></thead><tbody>';
@@ -501,7 +608,11 @@ final class Renderer {
 			if ( '' !== $owner ) {
 				$owners[ $owner ][] = (string) $s['publisher'];
 			}
-			$name = esc_html( $s['publisher'] ) . ( ! empty( $s['secured'] ) ? ' <span class="fc-secured">' . esc_html__( 'secured', 'cross-source-fact-check' ) . '</span>' : '' );
+			$name   = esc_html( $s['publisher'] ) . ( ! empty( $s['secured'] ) ? ' <span class="fc-secured">' . esc_html__( 'secured', 'cross-source-fact-check' ) . '</span>' : '' );
+			$anchor = self::anchor( $s );
+			if ( ! empty( $anchor['anchor'] ) ) {
+				$name .= ' <span class="fc-anchor" title="' . esc_attr( $anchor['reason'] ) . '">' . esc_html__( 'anchor', 'cross-source-fact-check' ) . '</span>';
+			}
 			if ( '' !== (string) ( $s['url'] ?? '' ) ) {
 				$name .= '<br><a href="' . esc_url( $s['url'] ) . '" rel="nofollow noopener">' . esc_html( $s['title'] ) . '</a>';
 				if ( (int) ( $s['count'] ?? 1 ) > 1 ) {
@@ -510,10 +621,14 @@ final class Renderer {
 				}
 			}
 			$html .= '<tr><th scope="row">' . $name . '</th>';
-			foreach ( array( 'owner', 'financing', 'genre', 'country', 'time' ) as $field ) {
+			foreach ( array( 'owner', 'financing', 'genre', 'country' ) as $field ) {
 				$value = (string) ( $s[ $field ] ?? '' );
-				$html .= '<td' . ( 'time' === $field ? ' class="fc-nowrap"' : '' ) . '>' . ( '' !== $value ? esc_html( $value ) : '<span class="fc-muted">–</span>' ) . '</td>';
+				$html .= '<td>' . ( '' !== $value ? esc_html( $value ) : '<span class="fc-muted">–</span>' ) . '</td>';
 			}
+			$tier  = (string) ( $s['tier'] ?? Tier::FULL );
+			$html .= '<td>' . esc_html( Tier::labels()[ $tier ] ?? $tier ) . '</td>';
+			$value = (string) ( $s['time'] ?? '' );
+			$html .= '<td class="fc-nowrap">' . ( '' !== $value ? esc_html( $value ) : '<span class="fc-muted">–</span>' ) . '</td>';
 			$html .= '</tr>';
 		}
 		$html .= '</tbody></table></div>';
