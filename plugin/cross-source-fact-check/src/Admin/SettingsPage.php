@@ -346,6 +346,7 @@ final class SettingsPage {
 			'focus'    => __( 'Focus topics', 'cross-source-fact-check' ),
 			'filters'  => __( 'Filters', 'cross-source-fact-check' ),
 			'breaking' => __( 'Breaking news', 'cross-source-fact-check' ),
+			'repair'   => __( 'Repair', 'cross-source-fact-check' ),
 		);
 	}
 
@@ -780,6 +781,12 @@ final class SettingsPage {
 		echo '<tr class="fc-field"><th scope="row">' . esc_html__( 'Progress', 'cross-source-fact-check' ) . '</th><td>' . esc_html( sprintf( /* translators: 1: posts done, 2: all posts */ __( '%1$d of %2$d posts assigned.', 'cross-source-fact-check' ), $progress['done'], $progress['total'] ) ) . '</td></tr>';
 		self::part_end( true );
 		self::standard_names_table();
+	}
+
+	/**
+	 * Tab "Repair": the tools for existing posts.
+	 */
+	private static function tab_repair(): void {
 		echo \Factchecker\Publish\Repair::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 	}
 
