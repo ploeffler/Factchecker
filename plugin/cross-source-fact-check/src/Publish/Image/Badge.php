@@ -101,6 +101,7 @@ final class Badge {
 				$tw    = abs( $box[4] - $box[0] );
 			}
 			$x = (int) round( ( $w - $tw ) / 2 - min( $box[0], $box[6] ) );
+
 			$ascent  = -$box[7]; // Glyphs above the baseline.
 			$descent = $box[1]; // Glyphs below the baseline.
 			$y       = (int) round( $h - $bar / 2 - ( $descent - $ascent ) / 2 );
