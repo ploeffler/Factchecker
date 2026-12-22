@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Czech (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T17:05:58+00:00\n"
+"PO-Revision-Date: 2026-12-22T19:29:19+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -868,8 +868,8 @@ msgstr "Kotvicí konverzace existuje, stav sandboxu: %s."
 #: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:483
-#: src/Publish/Renderer.php:842
-#: src/Publish/Renderer.php:845
+#: src/Publish/Renderer.php:871
+#: src/Publish/Renderer.php:874
 #: src/Sources/SourcePostType.php:152
 #: src/Sources/SourcePostType.php:169
 #: src/Sources/SourcePostType.php:189
@@ -882,7 +882,7 @@ msgstr "Kotvicí konverzace: nepodařilo se ji zjistit."
 
 #. translators: %s: model
 #: src/Admin/ConnectionsPage.php:1511
-#: src/Publish/Renderer.php:271
+#: src/Publish/Renderer.php:300
 #, php-format
 msgid "Model: %s"
 msgstr "Model: %s"
@@ -1042,24 +1042,24 @@ msgid "Privacy"
 msgstr "Ochrana soukromí"
 
 #: src/Admin/EventsPage.php:72
-#: src/Publish/Renderer.php:678
-#: src/Publish/Renderer.php:751
+#: src/Publish/Renderer.php:707
+#: src/Publish/Renderer.php:780
 msgid "supports"
 msgstr "potvrzuje"
 
 #: src/Admin/EventsPage.php:73
-#: src/Publish/Renderer.php:679
-#: src/Publish/Renderer.php:751
+#: src/Publish/Renderer.php:708
+#: src/Publish/Renderer.php:780
 msgid "contradicts"
 msgstr "odporuje"
 
 #: src/Admin/EventsPage.php:76
-#: src/Publish/Renderer.php:305
+#: src/Publish/Renderer.php:334
 msgid "other media contradict the secured source"
 msgstr "jiná média odporují zajištěnému zdroji"
 
 #: src/Admin/EventsPage.php:77
-#: src/Publish/Renderer.php:306
+#: src/Publish/Renderer.php:335
 msgid "a secured source contradicts"
 msgstr "zajištěný zdroj odporuje"
 
@@ -1073,7 +1073,7 @@ msgstr "„%s“"
 #. translators: %d: number of outlets
 #: src/Admin/EventsPage.php:106
 #: src/Display/Sidebar.php:421
-#: src/Publish/Renderer.php:173
+#: src/Publish/Renderer.php:202
 #, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
@@ -1083,7 +1083,7 @@ msgstr[2] "%d médií"
 
 #. translators: %d: number of secured sources
 #: src/Admin/EventsPage.php:110
-#: src/Publish/Renderer.php:180
+#: src/Publish/Renderer.php:209
 #, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
@@ -1093,14 +1093,14 @@ msgstr[2] "%d zajištěných zdrojů"
 
 #. translators: %s: owners
 #: src/Admin/EventsPage.php:114
-#: src/Publish/Renderer.php:201
+#: src/Publish/Renderer.php:230
 #, php-format
 msgid "Owners: %s"
 msgstr "Vlastníci: %s"
 
 #. translators: %s: countries
 #: src/Admin/EventsPage.php:118
-#: src/Publish/Renderer.php:205
+#: src/Publish/Renderer.php:234
 #, php-format
 msgid "Countries: %s"
 msgstr "Země: %s"
@@ -1181,7 +1181,7 @@ msgid "Pair"
 msgstr "Dvojice"
 
 #: src/Admin/EventsPage.php:209
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:816
 msgid "Text"
 msgstr "Text"
 
@@ -1281,7 +1281,7 @@ msgstr "Událost"
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:186
+#: src/Focus/Page.php:187
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Hodnocení"
@@ -2197,13 +2197,13 @@ msgstr "Zatím žádná sledovaná témata."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:142
+#: src/Focus/Page.php:143
 msgid "closed"
 msgstr "uzavřeno"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:142
+#: src/Focus/Page.php:143
 msgid "running"
 msgstr "probíhá"
 
@@ -2517,13 +2517,13 @@ msgid "Language (e.g. de)"
 msgstr "Jazyk (např. de)"
 
 #: src/Admin/SourcesAdmin.php:530
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:816
 msgid "Funding"
 msgstr "Financování"
 
 #: src/Admin/SourcesAdmin.php:532
-#: src/Publish/Renderer.php:778
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:807
+#: src/Publish/Renderer.php:816
 msgid "Type"
 msgstr "Typ"
 
@@ -2749,8 +2749,8 @@ msgid "%d new"
 msgstr "%d nových"
 
 #: src/Admin/SourcesAdmin.php:842
-#: src/Publish/Renderer.php:691
-#: src/Publish/Renderer.php:797
+#: src/Publish/Renderer.php:720
+#: src/Publish/Renderer.php:826
 msgid "secured"
 msgstr "zajištěný"
 
@@ -3059,7 +3059,7 @@ msgstr "Kvalita kontroly pomocí AI"
 #. translators: %d: days
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:200
+#: src/Focus/Page.php:201
 #: src/Publish/ImageRepair.php:862
 #, php-format
 msgid "Last %d days"
@@ -3288,7 +3288,7 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Pro weby bez RSS: mapa webu, zpravodajská mapa webu nebo úvodní stránka. Před uložením zdroje uvidíte, které články by se stáhly. Stránky vytvořené pomocí JavaScriptu nejsou podporovány."
 
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Publish/Renderer.php:753
+#: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Článek"
 
@@ -4298,27 +4298,27 @@ msgid "Automatic consistency and evidence check across the sources listed, not a
 msgstr "Automatická kontrola konzistence a důkazů napříč uvedenými zdroji, nikoli nezávislé určení pravdy."
 
 #: src/Display/EventList.php:372
-#: src/Focus/Page.php:187
+#: src/Focus/Page.php:188
 #: src/Publish/Categories.php:203
-#: src/Publish/Renderer.php:779
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:808
+#: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Země"
 
 #: src/Display/EventList.php:374
-#: src/Focus/Page.php:184
+#: src/Focus/Page.php:185
 msgid "Filter events"
 msgstr "Filtrovat události"
 
 #: src/Display/EventList.php:377
-#: src/Focus/Page.php:189
-#: src/Focus/Page.php:197
+#: src/Focus/Page.php:190
+#: src/Focus/Page.php:198
 #: src/Publish/ImageRepair.php:862
 msgid "All"
 msgstr "Vše"
 
 #: src/Display/EventList.php:383
-#: src/Focus/Page.php:202
+#: src/Focus/Page.php:203
 msgid "Filter"
 msgstr "Filtrovat"
 
@@ -4497,7 +4497,7 @@ msgstr "Kompaktně (pro úzké sloupce)"
 
 #. translators: %d: number of claims
 #: src/Display/SidebarWidget.php:238
-#: src/Publish/Renderer.php:398
+#: src/Publish/Renderer.php:427
 #, php-format
 msgid "%d claim"
 msgid_plural "%d claims"
@@ -4764,7 +4764,7 @@ msgid "Add to menu"
 msgstr "Přidat do nabídky"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:147
+#: src/Focus/Page.php:148
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -4773,7 +4773,7 @@ msgstr[1] "%d události"
 msgstr[2] "%d událostí"
 
 #. translators: %d: number of reports
-#: src/Focus/Page.php:149
+#: src/Focus/Page.php:150
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
@@ -4782,17 +4782,17 @@ msgstr[1] "%d zprávy"
 msgstr[2] "%d zpráv"
 
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:152
+#: src/Focus/Page.php:153
 #, php-format
 msgid "claims backed: %s"
 msgstr "podložená tvrzení: %s"
 
-#: src/Focus/Page.php:197
+#: src/Focus/Page.php:198
 #: src/Publish/ImageRepair.php:860
 msgid "Period"
 msgstr "Období"
 
-#: src/Focus/Page.php:276
+#: src/Focus/Page.php:277
 msgid "Open the focus topic page"
 msgstr "Otevřít stránku sledovaného tématu"
 
@@ -5685,11 +5685,11 @@ msgstr "Wikimedia Commons"
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Ilustrační obrázek. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:785
+#: src/Publish/Images.php:833
 msgid "The AI mark could not be added to the image."
 msgstr "Označení AI se nepodařilo přidat k obrázku."
 
-#: src/Publish/Images.php:795
+#: src/Publish/Images.php:843
 msgid "The image service returned no usable image."
 msgstr "Obrazová služba nevrátila použitelný obrázek."
 
@@ -5734,32 +5734,38 @@ msgstr "Odlišná verze: „%1$s“ oproti „%2$s“"
 msgid "Continued from:"
 msgstr "Pokračování po:"
 
-#: src/Publish/Renderer.php:152
+#. translators: 1: source number, 2: outlet
+#: src/Publish/Renderer.php:120
+#, php-format
+msgid "[Q%1$d] %2$s"
+msgstr "[Q%1$d] %2$s"
+
+#: src/Publish/Renderer.php:181
 msgid "Check held: the evidence could not be found verbatim in the sources."
 msgstr "Kontrola zadržena: důkazy se nepodařilo doslovně najít ve zdrojích."
 
-#: src/Publish/Renderer.php:155
+#: src/Publish/Renderer.php:184
 msgid "Preliminary headline, check in progress."
 msgstr "Předběžný titulek, probíhá kontrola."
 
-#: src/Publish/Renderer.php:155
+#: src/Publish/Renderer.php:184
 msgid "Check in progress."
 msgstr "Probíhá kontrola."
 
 #. translators: %s: rating
-#: src/Publish/Renderer.php:158
+#: src/Publish/Renderer.php:187
 #, php-format
 msgid "Rating: %s"
 msgstr "Hodnocení: %s"
 
 #. translators: %d: number of independent texts
-#: src/Publish/Renderer.php:176
+#: src/Publish/Renderer.php:205
 #, php-format
 msgid "%d independent texts"
 msgstr "%d nezávislých textů"
 
 #. translators: %d: number of anchor sources
-#: src/Publish/Renderer.php:185
+#: src/Publish/Renderer.php:214
 #, php-format
 msgid "%d anchor"
 msgid_plural "%d anchors"
@@ -5768,28 +5774,28 @@ msgstr[1] "%d kotvy"
 msgstr[2] "%d kotev"
 
 #. translators: %s: text tier counts
-#: src/Publish/Renderer.php:196
+#: src/Publish/Renderer.php:225
 #, php-format
 msgid "Text tiers: %s"
 msgstr "Úrovně textu: %s"
 
-#: src/Publish/Renderer.php:208
+#: src/Publish/Renderer.php:237
 msgid "all sources belong to one owner"
 msgstr "všechny zdroje patří jednomu vlastníkovi"
 
 #. translators: %s: check date
-#: src/Publish/Renderer.php:267
+#: src/Publish/Renderer.php:296
 #, php-format
 msgid "Date: %s"
 msgstr "Datum: %s"
 
-#: src/Publish/Renderer.php:267
-#: src/Publish/Renderer.php:271
+#: src/Publish/Renderer.php:296
+#: src/Publish/Renderer.php:300
 msgid "not recorded"
 msgstr "nezaznamenáno"
 
 #. translators: %d: number of sources
-#: src/Publish/Renderer.php:269
+#: src/Publish/Renderer.php:298
 #, php-format
 msgid "%d source"
 msgid_plural "%d sources"
@@ -5798,96 +5804,96 @@ msgstr[1] "%d zdroje"
 msgstr[2] "%d zdrojů"
 
 #. translators: %s: rule version
-#: src/Publish/Renderer.php:273
+#: src/Publish/Renderer.php:302
 #, php-format
 msgid "Rule version: %s"
 msgstr "Verze pravidel: %s"
 
-#: src/Publish/Renderer.php:275
+#: src/Publish/Renderer.php:304
 msgid "Check state"
 msgstr "Stav kontroly"
 
-#: src/Publish/Renderer.php:295
+#: src/Publish/Renderer.php:324
 msgid "Automatic review of the source situation. No determination of truth. Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Automatická kontrola stavu zdrojů. Žádné určení pravdy. Automatická kontrola shody a důkazů napříč uvedenými zdroji, nikoli nezávislé určení pravdy."
 
-#: src/Publish/Renderer.php:307
+#: src/Publish/Renderer.php:336
 msgid "only teasers or metadata, no full text"
 msgstr "jen ukázky nebo metadata, bez celého textu"
 
-#: src/Publish/Renderer.php:337
+#: src/Publish/Renderer.php:366
 msgid "Check in progress"
 msgstr "Probíhá kontrola"
 
 #. translators: %s: date of the check
-#: src/Publish/Renderer.php:403
+#: src/Publish/Renderer.php:432
 #, php-format
 msgid "As of: %s"
 msgstr "K: %s"
 
-#: src/Publish/Renderer.php:604
+#: src/Publish/Renderer.php:633
 msgid "Overall rating"
 msgstr "Celkové hodnocení"
 
-#: src/Publish/Renderer.php:616
+#: src/Publish/Renderer.php:645
 msgid "Claims"
 msgstr "Tvrzení"
 
-#: src/Publish/Renderer.php:622
+#: src/Publish/Renderer.php:651
 msgid "Outlets / independent texts"
 msgstr "Média / nezávislé texty"
 
 #. translators: 1: news agency, 2: list of outlets
-#: src/Publish/Renderer.php:627
+#: src/Publish/Renderer.php:656
 #, php-format
 msgid "Same report (%1$s): %2$s"
 msgstr "Stejná zpráva (%1$s): %2$s"
 
 #. translators: %s: list of outlets
-#: src/Publish/Renderer.php:630
+#: src/Publish/Renderer.php:659
 #, php-format
 msgid "Same report or shared template: %s"
 msgstr "Stejná zpráva nebo společná šablona: %s"
 
-#: src/Publish/Renderer.php:632
+#: src/Publish/Renderer.php:661
 msgid "Common origin"
 msgstr "Společný původ"
 
-#: src/Publish/Renderer.php:634
+#: src/Publish/Renderer.php:663
 msgid "Secured sources · countries"
 msgstr "Zajištěné zdroje · země"
 
-#: src/Publish/Renderer.php:652
+#: src/Publish/Renderer.php:681
 msgid "Reported differently"
 msgstr "Podáno rozdílně"
 
-#: src/Publish/Renderer.php:666
+#: src/Publish/Renderer.php:695
 msgid "Basis of the check:"
 msgstr "Základ kontroly:"
 
-#: src/Publish/Renderer.php:666
+#: src/Publish/Renderer.php:695
 msgid "These outlets could only be compared on that basis; no paywall was bypassed."
 msgstr "Tato média bylo možné porovnat jen na tomto základě; žádná placená zeď nebyla obejita."
 
-#: src/Publish/Renderer.php:680
+#: src/Publish/Renderer.php:709
 msgid "does not mention it"
 msgstr "nezmiňuje to"
 
-#: src/Publish/Renderer.php:682
-#: src/Publish/Renderer.php:689
+#: src/Publish/Renderer.php:711
+#: src/Publish/Renderer.php:718
 msgid "Evidence matrix"
 msgstr "Matice důkazů"
 
-#: src/Publish/Renderer.php:683
+#: src/Publish/Renderer.php:712
 msgid "Which source supports or contradicts which claim."
 msgstr "Který zdroj podporuje nebo vyvrací které tvrzení."
 
-#: src/Publish/Renderer.php:689
+#: src/Publish/Renderer.php:718
 msgid "Claim"
 msgstr "Tvrzení"
 
 #. translators: %d: number of further sources
-#: src/Publish/Renderer.php:695
+#: src/Publish/Renderer.php:724
 #, php-format
 msgid "+%d more"
 msgid_plural "+%d more"
@@ -5896,41 +5902,41 @@ msgstr[1] "+%d další"
 msgstr[2] "+%d dalších"
 
 #. translators: 1: claim number, 2: number of quotes
-#: src/Publish/Renderer.php:758
+#: src/Publish/Renderer.php:787
 #, php-format
 msgid "Evidence for claim %1$d (%2$d)"
 msgstr "Důkazy pro tvrzení %1$d (%2$d)"
 
-#: src/Publish/Renderer.php:774
+#: src/Publish/Renderer.php:803
 msgid "Coverage"
 msgstr "Pokrytí"
 
-#: src/Publish/Renderer.php:775
+#: src/Publish/Renderer.php:804
 msgid "Sources are described by verifiable attributes, not by political leaning."
 msgstr "Zdroje jsou popsány ověřitelnými atributy, ne politickým zaměřením."
 
-#: src/Publish/Renderer.php:786
+#: src/Publish/Renderer.php:815
 msgid "Who reports"
 msgstr "Kdo informuje"
 
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:816
 msgid "Outlet"
 msgstr "Médium"
 
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:816
 msgid "Owner"
 msgstr "Vlastník"
 
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:816
 msgid "First report"
 msgstr "První zpráva"
 
-#: src/Publish/Renderer.php:800
+#: src/Publish/Renderer.php:829
 msgid "anchor"
 msgstr "kotva"
 
 #. translators: %d: number of further articles
-#: src/Publish/Renderer.php:806
+#: src/Publish/Renderer.php:835
 #, php-format
 msgid "+%d article"
 msgid_plural "+%d articles"
@@ -5939,7 +5945,7 @@ msgstr[1] "+%d články"
 msgstr[2] "+%d článků"
 
 #. translators: 1: outlets, 2: owner
-#: src/Publish/Renderer.php:824
+#: src/Publish/Renderer.php:853
 #, php-format
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s patří témuž vlastníkovi (%2$s)."

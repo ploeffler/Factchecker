@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -88,6 +88,12 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.16.0 =
+* Changed: images for violence and administrative topics use a neutral local scene instead of being left out.
+* New: the source name is shown as a bar at the bottom of images from secured sources.
+* New: the start page has a new grid and a feed with focus topics.
+* New: every source reference [Q1], [Q2] and so on links to its row in the source table.
 
 = 1.15.0 =
 * Changed: the image filter is looser. Only violence, victims, deaths and minors stay blocked; "no image" is no longer a block reason.
@@ -256,6 +262,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.16.0 =
+New start page layout and feed with focus topics, a source bar on images from secured sources, and neutral scenes for sensitive image topics. No database changes.
 
 = 1.15.0 =
 The image filter is looser: only violence, victims, deaths and minors stay blocked. The preview shows the reason of each image check. The repair block moved to its own "Repair" tab. Stage 3 and 4 may use external evidence search (Yep, Tavily) with a daily limit and price cap. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.
