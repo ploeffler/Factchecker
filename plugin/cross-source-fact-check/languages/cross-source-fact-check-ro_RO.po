@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Romanian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
+"PO-Revision-Date: 2026-12-22T11:39:52+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -380,7 +380,7 @@ msgid "Posts are fetched every 15 minutes. What is changed here is overwritten b
 msgstr "Articolele sunt preluate la fiecare 15 minute. Ce se modifică aici este suprascris de executor."
 
 #: src/Admin/ConnectionsPage.php:713
-#: src/Admin/SourcesDrawer.php:164
+#: src/Admin/SourcesDrawer.php:168
 msgid "Fetch now"
 msgstr "Preia acum"
 
@@ -537,7 +537,7 @@ msgid "Last error:"
 msgstr "Ultima eroare:"
 
 #: src/Admin/ConnectionsPage.php:1093
-#: src/Admin/SourcesDrawer.php:156
+#: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
@@ -601,7 +601,7 @@ msgstr "Cel mai mic număr este încercat primul, celelalte servesc drept rezerv
 #. translators: %s: currency code
 #: src/Admin/ConnectionsPage.php:1168
 #: src/Admin/HelpPage.php:115
-#: src/Admin/SourcesDrawer.php:163
+#: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
 #: src/Connectors/Admin.php:530
 msgid "Save"
@@ -866,8 +866,8 @@ msgstr "Conversația de ancorare există, starea sandbox-ului: %s."
 #: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:483
-#: src/Publish/Renderer.php:541
-#: src/Publish/Renderer.php:544
+#: src/Publish/Renderer.php:656
+#: src/Publish/Renderer.php:659
 #: src/Sources/SourcePostType.php:152
 #: src/Sources/SourcePostType.php:169
 #: src/Sources/SourcePostType.php:189
@@ -880,6 +880,7 @@ msgstr "Conversația de ancorare: nu a putut fi determinată."
 
 #. translators: %s: model
 #: src/Admin/ConnectionsPage.php:1511
+#: src/Publish/Renderer.php:268
 #, php-format
 msgid "Model: %s"
 msgstr "Model: %s"
@@ -1039,24 +1040,24 @@ msgid "Privacy"
 msgstr "Confidențialitate"
 
 #: src/Admin/EventsPage.php:72
-#: src/Publish/Renderer.php:391
-#: src/Publish/Renderer.php:459
+#: src/Publish/Renderer.php:497
+#: src/Publish/Renderer.php:565
 msgid "supports"
 msgstr "susține"
 
 #: src/Admin/EventsPage.php:73
-#: src/Publish/Renderer.php:392
-#: src/Publish/Renderer.php:459
+#: src/Publish/Renderer.php:498
+#: src/Publish/Renderer.php:565
 msgid "contradicts"
 msgstr "contrazice"
 
 #: src/Admin/EventsPage.php:76
-#: src/Publish/Renderer.php:196
+#: src/Publish/Renderer.php:302
 msgid "other media contradict the secured source"
 msgstr "alte publicații contrazic sursa verificată"
 
 #: src/Admin/EventsPage.php:77
-#: src/Publish/Renderer.php:197
+#: src/Publish/Renderer.php:303
 msgid "a secured source contradicts"
 msgstr "o sursă verificată contrazice"
 
@@ -1070,7 +1071,7 @@ msgstr "„%s”"
 #. translators: %d: number of outlets
 #: src/Admin/EventsPage.php:106
 #: src/Display/Sidebar.php:392
-#: src/Publish/Renderer.php:166
+#: src/Publish/Renderer.php:170
 #, php-format
 msgid "%d outlet"
 msgid_plural "%d outlets"
@@ -1080,7 +1081,7 @@ msgstr[2] "%d de publicații"
 
 #. translators: %d: number of secured sources
 #: src/Admin/EventsPage.php:110
-#: src/Publish/Renderer.php:173
+#: src/Publish/Renderer.php:177
 #, php-format
 msgid "%d secured source"
 msgid_plural "%d secured sources"
@@ -1090,14 +1091,14 @@ msgstr[2] "%d de surse verificate"
 
 #. translators: %s: owners
 #: src/Admin/EventsPage.php:114
-#: src/Publish/Renderer.php:177
+#: src/Publish/Renderer.php:198
 #, php-format
 msgid "Owners: %s"
 msgstr "Proprietari: %s"
 
 #. translators: %s: countries
 #: src/Admin/EventsPage.php:118
-#: src/Publish/Renderer.php:181
+#: src/Publish/Renderer.php:202
 #, php-format
 msgid "Countries: %s"
 msgstr "Țări: %s"
@@ -1178,6 +1179,7 @@ msgid "Pair"
 msgstr "Pereche"
 
 #: src/Admin/EventsPage.php:209
+#: src/Publish/Renderer.php:601
 msgid "Text"
 msgstr "Text"
 
@@ -2040,7 +2042,7 @@ msgstr "Categorie-părinte"
 
 #: src/Admin/SettingsPage.php:753
 #: src/Admin/SettingsPage.php:859
-#: src/Admin/SourcesDrawer.php:159
+#: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– niciuna –"
 
@@ -2366,7 +2368,7 @@ msgstr "Toate dosarele"
 
 #: src/Admin/SourcesAdmin.php:134
 #: src/Admin/SourcesAdmin.php:405
-#: src/Admin/SourcesDrawer.php:160
+#: src/Admin/SourcesDrawer.php:164
 msgid "Active"
 msgstr "Active"
 
@@ -2443,7 +2445,7 @@ msgid "off"
 msgstr "oprit"
 
 #: src/Admin/SourcesAdmin.php:406
-#: src/Admin/SourcesDrawer.php:162
+#: src/Admin/SourcesDrawer.php:166
 msgid "Load article text"
 msgstr "Încarcă textul articolului"
 
@@ -2503,13 +2505,13 @@ msgid "Language (e.g. de)"
 msgstr "Limba (de ex. de)"
 
 #: src/Admin/SourcesAdmin.php:530
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Funding"
 msgstr "Finanțare"
 
 #: src/Admin/SourcesAdmin.php:532
-#: src/Publish/Renderer.php:485
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:592
+#: src/Publish/Renderer.php:601
 msgid "Type"
 msgstr "Tip"
 
@@ -2556,7 +2558,7 @@ msgid "Posts from events in which this source reports go to this section. \"Auto
 msgstr "Articolele din evenimentele la care raportează această sursă merg în această secțiune. „Automat” lasă categoriile fluxului, adresa și AI-ul să decidă."
 
 #: src/Admin/SourcesAdmin.php:552
-#: src/Admin/SourcesDrawer.php:168
+#: src/Admin/SourcesDrawer.php:172
 msgid "Image rights"
 msgstr "Drepturi de imagine"
 
@@ -2625,6 +2627,7 @@ msgid "Secured sources are official primary sources such as police, authorities,
 msgstr "Sursele verificate sunt surse primare oficiale, precum poliția, autoritățile, instanțele sau oficiile de statistică. Ce confirmă o sursă verificată contează ca dovedit în verificare; dacă alte publicații o contrazic, acest lucru este marcat."
 
 #: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesDrawer.php:174
 #: src/Admin/StatsPage.php:277
 msgid "Reason"
 msgstr "Motiv"
@@ -2634,6 +2637,7 @@ msgid "e.g. state police, official press releases"
 msgstr "de ex. poliția de stat, comunicate de presă oficiale"
 
 #: src/Admin/SourcesAdmin.php:630
+#: src/Admin/SourcesDrawer.php:267
 msgid "Only administrators can change the classification."
 msgstr "Doar administratorii pot modifica clasificarea."
 
@@ -2642,7 +2646,7 @@ msgid "Changes"
 msgstr "Modificări"
 
 #: src/Admin/SourcesAdmin.php:687
-#: src/Admin/SourcesDrawer.php:183
+#: src/Admin/SourcesDrawer.php:192
 msgid "Not fetched yet."
 msgstr "Încă nepreluat."
 
@@ -2706,7 +2710,7 @@ msgid "not fetched yet"
 msgstr "încă nepreluat"
 
 #: src/Admin/SourcesAdmin.php:806
-#: src/Admin/SourcesDrawer.php:190
+#: src/Admin/SourcesDrawer.php:197
 msgid "error"
 msgstr "eroare"
 
@@ -2733,8 +2737,8 @@ msgid "%d new"
 msgstr "%d noi"
 
 #: src/Admin/SourcesAdmin.php:842
-#: src/Publish/Renderer.php:404
-#: src/Publish/Renderer.php:504
+#: src/Publish/Renderer.php:510
+#: src/Publish/Renderer.php:611
 msgid "secured"
 msgstr "verificată"
 
@@ -2762,7 +2766,7 @@ msgstr "Suprascrie sursele existente cu setările din fișier (doar pentru expor
 
 #: src/Admin/SourcesAdmin.php:872
 #: src/Admin/SourcesAdmin.php:958
-#: src/Admin/SourcesDrawer.php:158
+#: src/Admin/SourcesDrawer.php:162
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Dosar"
@@ -2922,44 +2926,65 @@ msgstr "Se lucrează …"
 msgid "Close"
 msgstr "Închide"
 
-#: src/Admin/SourcesDrawer.php:157
+#: src/Admin/SourcesDrawer.php:161
 msgid "Feed address"
 msgstr "Adresa fluxului"
 
-#: src/Admin/SourcesDrawer.php:161
+#: src/Admin/SourcesDrawer.php:165
 msgid "Fetch every (minutes)"
 msgstr "Preia la fiecare (minute)"
 
-#: src/Admin/SourcesDrawer.php:165
+#: src/Admin/SourcesDrawer.php:169
 msgid "Test feed"
 msgstr "Testează fluxul"
 
-#: src/Admin/SourcesDrawer.php:166
+#: src/Admin/SourcesDrawer.php:170
 msgid "Advanced settings …"
 msgstr "Setări avansate …"
 
-#: src/Admin/SourcesDrawer.php:167
+#: src/Admin/SourcesDrawer.php:171
 msgid "This is a web source: its address and rules are in the advanced settings."
 msgstr "Aceasta este o sursă web: adresa și regulile ei se află în setările avansate."
 
+#: src/Admin/SourcesDrawer.php:173
+msgid "Secured source (official or primary source)"
+msgstr "Sursă verificată (sursă oficială sau primară)"
+
+#: src/Admin/SourcesDrawer.php:175
+msgid "A reason is required to classify a source as secured. Only secured sources can serve as anchors."
+msgstr "Este necesară o justificare pentru a clasifica o sursă ca verificată. Numai sursele verificate pot servi drept ancoră."
+
 #. translators: %s: date and time
-#: src/Admin/SourcesDrawer.php:188
+#: src/Admin/SourcesDrawer.php:195
 #, php-format
 msgid "Last fetch %s: ok."
 msgstr "Ultima preluare %s: ok."
 
-#: src/Admin/SourcesDrawer.php:190
+#: src/Admin/SourcesDrawer.php:197
 msgid "failed, trying again"
 msgstr "eșuată, se încearcă din nou"
 
 #. translators: 1: date and time, 2: error or failed, 3: message
-#: src/Admin/SourcesDrawer.php:192
+#: src/Admin/SourcesDrawer.php:199
 #, php-format
 msgid "Last fetch %1$s: %2$s – %3$s"
 msgstr "Ultima preluare %1$s: %2$s – %3$s"
 
+#: src/Admin/SourcesDrawer.php:207
+#, php-format
+msgid "Secured source: %s."
+msgstr "Sursă verificată: %s."
+
+#: src/Admin/SourcesDrawer.php:208
+msgid "Secured source."
+msgstr "Sursă verificată."
+
+#: src/Admin/SourcesDrawer.php:270
+msgid "A reason is required to classify a source as secured."
+msgstr "Este necesară o justificare pentru a clasifica o sursă ca verificată."
+
 #. translators: %d: new reports
-#: src/Admin/SourcesDrawer.php:240
+#: src/Admin/SourcesDrawer.php:304
 #, php-format
 msgid "%d new report."
 msgid_plural "%d new reports."
@@ -2967,24 +2992,24 @@ msgstr[0] "%d relatare nouă."
 msgstr[1] "%d relatări noi."
 msgstr[2] "%d de relatări noi."
 
-#: src/Admin/SourcesDrawer.php:256
+#: src/Admin/SourcesDrawer.php:320
 msgid "This address cannot be fetched."
 msgstr "Această adresă nu poate fi preluată."
 
 #. translators: %s: error
-#: src/Admin/SourcesDrawer.php:264
+#: src/Admin/SourcesDrawer.php:328
 #, php-format
 msgid "Test failed: %s"
 msgstr "Test eșuat: %s"
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:271
+#: src/Admin/SourcesDrawer.php:335
 #, php-format
 msgid "The feed works. Newest item: \"%s\""
 msgstr "Fluxul funcționează. Cel mai recent element: „%s”"
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:272
+#: src/Admin/SourcesDrawer.php:336
 msgid "The feed can be read but has no items."
 msgstr "Fluxul poate fi citit, dar nu are elemente."
 
@@ -3251,7 +3276,7 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Pentru site-uri fără RSS: un sitemap, un sitemap de știri sau pagina principală. Vedeți ce articole ar fi preluate înainte ca sursa să fie salvată. Paginile construite cu JavaScript nu sunt acceptate."
 
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Publish/Renderer.php:461
+#: src/Publish/Renderer.php:567
 msgid "Article"
 msgstr "Articol"
 
@@ -3903,6 +3928,20 @@ msgstr "Pauză"
 msgid "Play"
 msgstr "Redare"
 
+#: src/Check/Anchor.php:64
+msgid "Classified as secured by an administrator."
+msgstr "Clasificată ca verificată de un administrator."
+
+#. translators: %s: name of the authority or institution
+#: src/Check/Anchor.php:77
+#, php-format
+msgid "Official source from the authority feeds: %s"
+msgstr "Sursă oficială din fluxurile autorităților: %s"
+
+#: src/Check/Anchor.php:178
+msgid "authority"
+msgstr "autoritate"
+
 #: src/Check/CheckStage.php:42
 msgid "Check from this many outlets (secured sources are always checked)"
 msgstr "Verifică de la atâtea publicații (sursele verificate sunt întotdeauna verificate)"
@@ -3918,6 +3957,27 @@ msgstr "Cel mult atâtea verificări în 24 de ore"
 #: src/Check/CheckStage.php:237
 msgid "Event not found."
 msgstr "Evenimentul nu a fost găsit."
+
+#: src/Check/ClaimStatus.php:40
+msgid "Covered"
+msgstr "Acoperit"
+
+#: src/Check/ClaimStatus.php:41
+msgid "Partially covered"
+msgstr "Parțial acoperit"
+
+#: src/Check/ClaimStatus.php:42
+msgid "Contradicted"
+msgstr "Contrazis"
+
+#: src/Check/ClaimStatus.php:43
+msgid "Conflicting"
+msgstr "Contradictoriu"
+
+#: src/Check/ClaimStatus.php:44
+#: src/Check/Rating.php:33
+msgid "Not verifiable"
+msgstr "Neverificabil"
 
 #: src/Check/Length.php:43
 msgid "short: summary only"
@@ -3946,10 +4006,6 @@ msgstr "Confirmat oficial"
 #: src/Check/Rating.php:32
 msgid "Contradictory"
 msgstr "Contradictoriu"
-
-#: src/Check/Rating.php:33
-msgid "Not verifiable"
-msgstr "Neverificabil"
 
 #: src/Check/Rating.php:34
 msgid "Held"
@@ -4217,15 +4273,14 @@ msgid "Claims backed"
 msgstr "Afirmații susținute"
 
 #: src/Display/EventList.php:324
-#: src/Publish/Renderer.php:65
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Verificare automată a consecvenței și a dovezilor între sursele listate, nu o stabilire independentă a adevărului."
 
 #: src/Display/EventList.php:372
 #: src/Focus/Page.php:187
 #: src/Publish/Categories.php:203
-#: src/Publish/Renderer.php:486
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:593
+#: src/Publish/Renderer.php:601
 msgid "Country"
 msgstr "Țara"
 
@@ -4353,7 +4408,7 @@ msgid "Full texts of the sources were evaluated."
 msgstr "Au fost evaluate textele integrale ale surselor."
 
 #: src/Display/Sidebar.php:366
-#: src/Publish/Renderer.php:46
+#: src/Publish/Renderer.php:47
 msgid "The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation."
 msgstr "Sursele acestui eveniment au fost disponibile doar ca teasere sau metadate, deci verificarea este limitată, iar aceste publicații nu contează ca o confirmare independentă."
 
@@ -5616,110 +5671,159 @@ msgstr "Publicațiile dau cifre diferite (%1$s): %2$s."
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Relatare diferită: „%1$s” față de „%2$s”"
 
-#: src/Publish/Renderer.php:42
+#: src/Publish/Renderer.php:43
 #: src/Related/Related.php:268
 msgid "Continued from:"
 msgstr "Continuare a:"
 
-#: src/Publish/Renderer.php:147
+#: src/Publish/Renderer.php:149
 msgid "Check held: the evidence could not be found verbatim in the sources."
 msgstr "Verificare reținută: dovezile nu au putut fi găsite textual în surse."
 
-#: src/Publish/Renderer.php:150
+#: src/Publish/Renderer.php:152
 msgid "Preliminary headline, check in progress."
 msgstr "Titlu provizoriu, verificare în curs."
 
-#: src/Publish/Renderer.php:150
+#: src/Publish/Renderer.php:152
 msgid "Check in progress."
 msgstr "Verificare în curs."
 
 #. translators: %s: rating
-#: src/Publish/Renderer.php:153
+#: src/Publish/Renderer.php:155
 #, php-format
 msgid "Rating: %s"
 msgstr "Evaluare: %s"
 
 #. translators: %d: number of independent texts
-#: src/Publish/Renderer.php:169
+#: src/Publish/Renderer.php:173
 #, php-format
 msgid "%d independent texts"
 msgstr "%d texte independente"
 
-#: src/Publish/Renderer.php:184
+#. translators: %d: number of anchor sources
+#: src/Publish/Renderer.php:182
+#, php-format
+msgid "%d anchor"
+msgid_plural "%d anchors"
+msgstr[0] "%d ancoră"
+msgstr[1] "%d ancore"
+msgstr[2] "%d de ancore"
+
+#. translators: %s: text tier counts
+#: src/Publish/Renderer.php:193
+#, php-format
+msgid "Text tiers: %s"
+msgstr "Niveluri de text: %s"
+
+#: src/Publish/Renderer.php:205
 msgid "all sources belong to one owner"
 msgstr "toate sursele aparțin aceluiași proprietar"
 
-#: src/Publish/Renderer.php:198
+#. translators: %s: check date
+#: src/Publish/Renderer.php:264
+#, php-format
+msgid "Date: %s"
+msgstr "Data: %s"
+
+#: src/Publish/Renderer.php:264
+#: src/Publish/Renderer.php:268
+msgid "not recorded"
+msgstr "nu este înregistrat"
+
+#. translators: %d: number of sources
+#: src/Publish/Renderer.php:266
+#, php-format
+msgid "%d source"
+msgid_plural "%d sources"
+msgstr[0] "%d sursă"
+msgstr[1] "%d surse"
+msgstr[2] "%d de surse"
+
+#. translators: %s: rule version
+#: src/Publish/Renderer.php:270
+#, php-format
+msgid "Rule version: %s"
+msgstr "Versiunea regulilor: %s"
+
+#: src/Publish/Renderer.php:272
+msgid "Check state"
+msgstr "Starea verificării"
+
+#: src/Publish/Renderer.php:292
+msgid "Automatic review of the source situation. No determination of truth. Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Verificare automată a situației surselor. Fără stabilirea adevărului. Verificare automată a concordanței și a dovezilor între sursele enumerate, nu o stabilire independentă a adevărului."
+
+#: src/Publish/Renderer.php:304
 msgid "only teasers or metadata, no full text"
 msgstr "doar teasere sau metadate, fără text integral"
 
-#: src/Publish/Renderer.php:228
+#: src/Publish/Renderer.php:334
 msgid "Check in progress"
 msgstr "Verificare în curs"
 
-#: src/Publish/Renderer.php:317
+#: src/Publish/Renderer.php:423
 msgid "Overall rating"
 msgstr "Evaluare generală"
 
-#: src/Publish/Renderer.php:329
+#: src/Publish/Renderer.php:435
 msgid "Claims"
 msgstr "Afirmații"
 
-#: src/Publish/Renderer.php:335
+#: src/Publish/Renderer.php:441
 msgid "Outlets / independent texts"
 msgstr "Publicații / texte independente"
 
 #. translators: 1: news agency, 2: list of outlets
-#: src/Publish/Renderer.php:340
+#: src/Publish/Renderer.php:446
 #, php-format
 msgid "Same report (%1$s): %2$s"
 msgstr "Aceeași relatare (%1$s): %2$s"
 
 #. translators: %s: list of outlets
-#: src/Publish/Renderer.php:343
+#: src/Publish/Renderer.php:449
 #, php-format
 msgid "Same report or shared template: %s"
 msgstr "Aceeași relatare sau șablon comun: %s"
 
-#: src/Publish/Renderer.php:345
+#: src/Publish/Renderer.php:451
 msgid "Common origin"
 msgstr "Origine comună"
 
-#: src/Publish/Renderer.php:347
+#: src/Publish/Renderer.php:453
 msgid "Secured sources · countries"
 msgstr "Surse verificate · țări"
 
-#: src/Publish/Renderer.php:365
+#: src/Publish/Renderer.php:471
 msgid "Reported differently"
 msgstr "Relatat diferit"
 
-#: src/Publish/Renderer.php:379
+#: src/Publish/Renderer.php:485
 msgid "Basis of the check:"
 msgstr "Baza verificării:"
 
-#: src/Publish/Renderer.php:379
+#: src/Publish/Renderer.php:485
 msgid "These outlets could only be compared on that basis; no paywall was bypassed."
 msgstr "Aceste publicații au putut fi comparate doar pe această bază; niciun paywall nu a fost ocolit."
 
-#: src/Publish/Renderer.php:393
+#: src/Publish/Renderer.php:499
 msgid "does not mention it"
 msgstr "nu menționează"
 
-#: src/Publish/Renderer.php:395
-#: src/Publish/Renderer.php:402
+#: src/Publish/Renderer.php:501
+#: src/Publish/Renderer.php:508
 msgid "Evidence matrix"
 msgstr "Matrice de dovezi"
 
-#: src/Publish/Renderer.php:396
+#: src/Publish/Renderer.php:502
 msgid "Which source supports or contradicts which claim."
 msgstr "Care sursă susține sau contrazice care afirmație."
 
-#: src/Publish/Renderer.php:402
+#: src/Publish/Renderer.php:508
 msgid "Claim"
 msgstr "Afirmație"
 
 #. translators: %d: number of further sources
-#: src/Publish/Renderer.php:408
+#: src/Publish/Renderer.php:514
 #, php-format
 msgid "+%d more"
 msgid_plural "+%d more"
@@ -5728,37 +5832,41 @@ msgstr[1] "+%d în plus"
 msgstr[2] "+%d în plus"
 
 #. translators: 1: claim number, 2: number of quotes
-#: src/Publish/Renderer.php:466
+#: src/Publish/Renderer.php:572
 #, php-format
 msgid "Evidence for claim %1$d (%2$d)"
 msgstr "Dovezi pentru afirmația %1$d (%2$d)"
 
-#: src/Publish/Renderer.php:481
+#: src/Publish/Renderer.php:588
 msgid "Coverage"
 msgstr "Acoperire"
 
-#: src/Publish/Renderer.php:482
+#: src/Publish/Renderer.php:589
 msgid "Sources are described by verifiable attributes, not by political leaning."
 msgstr "Sursele sunt descrise prin atribute verificabile, nu prin orientare politică."
 
-#: src/Publish/Renderer.php:493
+#: src/Publish/Renderer.php:600
 msgid "Who reports"
 msgstr "Cine relatează"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Outlet"
 msgstr "Publicație"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "Owner"
 msgstr "Proprietar"
 
-#: src/Publish/Renderer.php:494
+#: src/Publish/Renderer.php:601
 msgid "First report"
 msgstr "Prima relatare"
 
+#: src/Publish/Renderer.php:614
+msgid "anchor"
+msgstr "ancoră"
+
 #. translators: %d: number of further articles
-#: src/Publish/Renderer.php:509
+#: src/Publish/Renderer.php:620
 #, php-format
 msgid "+%d article"
 msgid_plural "+%d articles"
@@ -5767,7 +5875,7 @@ msgstr[1] "+%d articole"
 msgstr[2] "+%d de articole"
 
 #. translators: 1: outlets, 2: owner
-#: src/Publish/Renderer.php:523
+#: src/Publish/Renderer.php:638
 #, php-format
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s aparțin aceluiași proprietar (%2$s)."

@@ -89,6 +89,13 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.14.0 =
+* New: anchors. A source an administrator classifies as secured (with a required reason) or an official source from the authority feeds counts as the main evidence for a claim.
+* New: a status for every claim: "Covered", "Partially covered", "Contradicted", "Conflicting" or "Not verifiable", assigned by fixed rules from the verified evidence. The rules make no AI calls; teasers and metadata never count as covered.
+* New: every claim stores its status, the rule and its evidence. The check state (date, sources, model, rule version) is stored with the post; posts with older data stay readable.
+* New: the coverage line and the source table name anchors and the text tier of each source (full text, teaser, metadata).
+* New: the check state below the post, also for posts without a completed check, and an always-visible notice: "Automatic review of the source situation. No determination of truth."
+
 = 1.13.0 =
 * New: image rights per source ("unknown", "approved" or "blocked"). It replaces the old switch "Do not use images of this source"; an existing tick counts as "blocked".
 * New: only sources with "approved" image rights supply the featured image, and only photos of at least 1000 px width; logos, placeholders and the same image repeated by one source are rejected.
@@ -241,6 +248,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.14.0 =
+Anchors and a status for every claim are added. Existing posts and checks stay readable and unchanged; new checks store status, evidence and check state. No database changes.
 
 = 1.13.0 =
 Image rights per source: all sources start as unknown, so no source image is used until you approve a source. Everything new is off until you use it.
