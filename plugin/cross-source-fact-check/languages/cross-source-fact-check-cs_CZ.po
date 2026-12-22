@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Czech (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T16:52:38+00:00\n"
+"PO-Revision-Date: 2026-12-22T17:05:58+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -68,6 +68,8 @@ msgstr "Import / export"
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:104
 #: src/Admin/SettingsPage.php:1095
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Nastavení"
 
@@ -1320,6 +1322,7 @@ msgstr "Jak to funguje"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
+#: assets/how-block.js:3
 msgid "How does FactChecker work?"
 msgstr "Jak funguje FactChecker?"
 
@@ -1640,6 +1643,7 @@ msgstr "Filtry"
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
+#: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Aktuální zprávy"
 
@@ -1931,6 +1935,7 @@ msgstr "Počet slov je orientační pokyn pro AI, ne pevný limit. Delší texty
 
 #: src/Admin/SettingsPage.php:652
 #: src/Display/EventsWidget.php:91
+#: assets/events-block.js:50
 msgid "Display style"
 msgstr "Styl zobrazení"
 
@@ -2177,6 +2182,8 @@ msgstr "Příspěvek"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: assets/focus-block.js:5
+#: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Sledované téma"
 
@@ -2341,6 +2348,7 @@ msgid "Places, countries and institutions of your region, one per line; a traili
 msgstr "Místa, země a instituce vašeho regionu, jedno na řádek; koncová * nahrazuje libovolný konec. Naléhavé události tam (bouřky, výpadky proudu, velké mimořádné události …) se stanou aktuálními zprávami už od minimálního počtu médií. Prázdné pole pravidlo vypne."
 
 #: src/Admin/SettingsPage.php:1071
+#: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Běžící řádek"
 
@@ -3905,6 +3913,7 @@ msgstr "Předběžný titulek, probíhá kontrola"
 
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:149
+#: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Upozornění na aktuální zprávy"
 
@@ -4316,39 +4325,49 @@ msgstr "Filtrovat"
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
 msgid "Checked events"
 msgstr "Zkontrolované události"
 
 #: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Nejnovější události s hodnocením, tvrzeními a médii."
 
 #: src/Display/EventsWidget.php:69
 #: src/Display/SidebarWidget.php:81
+#: assets/sidebar-blocks.js:21
 msgid "Title"
 msgstr "Název"
 
 #: src/Display/EventsWidget.php:76
+#: assets/events-block.js:34
+#: assets/focus-block.js:31
 msgid "Number of events"
 msgstr "Počet událostí"
 
 #: src/Display/EventsWidget.php:85
+#: assets/events-block.js:43
 msgid "Let visitors filter by section, rating and country"
 msgstr "Nechat návštěvníky filtrovat podle rubriky, hodnocení a země"
 
 #: src/Display/EventsWidget.php:93
+#: assets/events-block.js:53
 msgid "As in the settings"
 msgstr "Jako v nastavení"
 
 #: src/Display/EventsWidget.php:100
+#: assets/events-block.js:83
 msgid "At most per source (0 = no limit)"
 msgstr "Nejvýše na zdroj (0 = bez limitu)"
 
 #: src/Display/EventsWidget.php:101
+#: assets/events-block.js:91
 msgid "At most per section (0 = no limit)"
 msgstr "Nejvýše na rubriku (0 = bez limitu)"
 
 #: src/Display/EventsWidget.php:116
+#: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Promíchat zdroje"
 
@@ -4467,10 +4486,12 @@ msgid "Fact check: %s"
 msgstr "Ověření faktů: %s"
 
 #: src/Display/SidebarWidget.php:89
+#: assets/sidebar-blocks.js:32
 msgid "Maximum number of entries"
 msgstr "Maximální počet položek"
 
 #: src/Display/SidebarWidget.php:99
+#: assets/sidebar-blocks.js:45
 msgid "Compact (for narrow columns)"
 msgstr "Kompaktně (pro úzké sloupce)"
 
@@ -4730,6 +4751,7 @@ msgstr "Použije pravidla klíčových slov všech sledovaných témat na stáva
 
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
+#: assets/focus-block.js:49
 msgid "Running focus topics"
 msgstr "Probíhající sledovaná témata"
 
@@ -6211,3 +6233,68 @@ msgstr "Nenalezeno žádné odpovídající vydání."
 #: src/Update/GitHubUpdater.php:218
 msgid "GitHub cannot be reached."
 msgstr "GitHub není dostupný."
+
+#: assets/banner-block.js:9
+msgid "Display"
+msgstr "Zobrazení"
+
+#: assets/banner-block.js:12
+msgid "List"
+msgstr "Seznam"
+
+#: assets/events-block.js:54
+msgid "Default"
+msgstr "Výchozí"
+
+#: assets/events-block.js:64
+msgid "Section (slug), empty for all"
+msgstr "Rubrika (slug), prázdné pro všechny"
+
+#: assets/events-block.js:65
+msgid "Rating (slug), empty for all"
+msgstr "Hodnocení (slug), prázdné pro všechny"
+
+#: assets/events-block.js:66
+msgid "Country (slug), empty for all"
+msgstr "Země (slug), prázdné pro všechny"
+
+#: assets/events-block.js:67
+msgid "Keywords (slugs separated by commas)"
+msgstr "Klíčová slova (slugy oddělené čárkami)"
+
+#: assets/events-block.js:68
+msgid "Focus topic (slug)"
+msgstr "Sledované téma (slug)"
+
+#: assets/events-block.js:106
+msgid "Only the last days (0 = all)"
+msgstr "Pouze poslední dny (0 = všechny)"
+
+#: assets/focus-block.js:6
+msgid "Header and timeline of the events of a focus topic."
+msgstr "Záhlaví a časová osa událostí sledovaného tématu."
+
+#: assets/focus-block.js:24
+msgid "Slug of the focus topic"
+msgstr "Slug sledovaného tématu"
+
+#: assets/keywords-block.js:4
+#: assets/keywords-block.js:35
+msgid "Top keywords"
+msgstr "Nejčastější klíčová slova"
+
+#: assets/keywords-block.js:36
+msgid "Number of keywords"
+msgstr "Počet klíčových slov"
+
+#: assets/keywords-block.js:37
+msgid "Days (0 = all)"
+msgstr "Dny (0 = všechny)"
+
+#: assets/keywords-block.js:38
+msgid "At least this many posts"
+msgstr "Alespoň tolik příspěvků"
+
+#: assets/keywords-block.js:40
+msgid "Show the number of posts"
+msgstr "Zobrazit počet příspěvků"

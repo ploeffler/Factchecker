@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Dutch (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T16:52:38+00:00\n"
+"PO-Revision-Date: 2026-12-22T17:05:57+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -68,6 +68,8 @@ msgstr "Importeren / exporteren"
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:104
 #: src/Admin/SettingsPage.php:1095
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Instellingen"
 
@@ -1316,6 +1318,7 @@ msgstr "Hoe het werkt"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
+#: assets/how-block.js:3
 msgid "How does FactChecker work?"
 msgstr "Hoe werkt FactChecker?"
 
@@ -1636,6 +1639,7 @@ msgstr "Filters"
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
+#: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Laatste nieuws"
 
@@ -1927,6 +1931,7 @@ msgstr "Het aantal woorden is een richtlijn voor de AI, geen harde limiet. Lange
 
 #: src/Admin/SettingsPage.php:652
 #: src/Display/EventsWidget.php:91
+#: assets/events-block.js:50
 msgid "Display style"
 msgstr "Weergavestijl"
 
@@ -2173,6 +2178,8 @@ msgstr "Bericht"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: assets/focus-block.js:5
+#: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Aandachtsthema"
 
@@ -2337,6 +2344,7 @@ msgid "Places, countries and institutions of your region, one per line; a traili
 msgstr "Plaatsen, landen en instellingen van uw regio, één per regel; een * aan het eind komt overeen met elk einde. Dringende gebeurtenissen daar (stormen, stroomuitval, grote noodgevallen …) worden laatste nieuws vanaf het minimumaantal media. Leeg schakelt de regel uit."
 
 #: src/Admin/SettingsPage.php:1071
+#: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
@@ -3895,6 +3903,7 @@ msgstr "Voorlopige kop, controle bezig"
 
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:149
+#: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Meldingen van laatste nieuws"
 
@@ -4306,39 +4315,49 @@ msgstr "Filteren"
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
 msgid "Checked events"
 msgstr "Gecontroleerde gebeurtenissen"
 
 #: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Laatste gebeurtenissen met beoordeling, beweringen en media."
 
 #: src/Display/EventsWidget.php:69
 #: src/Display/SidebarWidget.php:81
+#: assets/sidebar-blocks.js:21
 msgid "Title"
 msgstr "Titel"
 
 #: src/Display/EventsWidget.php:76
+#: assets/events-block.js:34
+#: assets/focus-block.js:31
 msgid "Number of events"
 msgstr "Aantal gebeurtenissen"
 
 #: src/Display/EventsWidget.php:85
+#: assets/events-block.js:43
 msgid "Let visitors filter by section, rating and country"
 msgstr "Bezoekers laten filteren op sectie, beoordeling en land"
 
 #: src/Display/EventsWidget.php:93
+#: assets/events-block.js:53
 msgid "As in the settings"
 msgstr "Zoals in de instellingen"
 
 #: src/Display/EventsWidget.php:100
+#: assets/events-block.js:83
 msgid "At most per source (0 = no limit)"
 msgstr "Maximaal per bron (0 = geen limiet)"
 
 #: src/Display/EventsWidget.php:101
+#: assets/events-block.js:91
 msgid "At most per section (0 = no limit)"
 msgstr "Maximaal per sectie (0 = geen limiet)"
 
 #: src/Display/EventsWidget.php:116
+#: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Bronnen mengen"
 
@@ -4456,10 +4475,12 @@ msgid "Fact check: %s"
 msgstr "Factcheck: %s"
 
 #: src/Display/SidebarWidget.php:89
+#: assets/sidebar-blocks.js:32
 msgid "Maximum number of entries"
 msgstr "Maximaal aantal items"
 
 #: src/Display/SidebarWidget.php:99
+#: assets/sidebar-blocks.js:45
 msgid "Compact (for narrow columns)"
 msgstr "Compact (voor smalle kolommen)"
 
@@ -4718,6 +4739,7 @@ msgstr "Past de trefwoordregels van alle aandachtsthema's toe op bestaande beric
 
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
+#: assets/focus-block.js:49
 msgid "Running focus topics"
 msgstr "Lopende aandachtsthema's"
 
@@ -6190,3 +6212,68 @@ msgstr "Geen passende release gevonden."
 #: src/Update/GitHubUpdater.php:218
 msgid "GitHub cannot be reached."
 msgstr "GitHub is niet bereikbaar."
+
+#: assets/banner-block.js:9
+msgid "Display"
+msgstr "Weergave"
+
+#: assets/banner-block.js:12
+msgid "List"
+msgstr "Lijst"
+
+#: assets/events-block.js:54
+msgid "Default"
+msgstr "Standaard"
+
+#: assets/events-block.js:64
+msgid "Section (slug), empty for all"
+msgstr "Sectie (slug), leeg voor alle"
+
+#: assets/events-block.js:65
+msgid "Rating (slug), empty for all"
+msgstr "Beoordeling (slug), leeg voor alle"
+
+#: assets/events-block.js:66
+msgid "Country (slug), empty for all"
+msgstr "Land (slug), leeg voor alle"
+
+#: assets/events-block.js:67
+msgid "Keywords (slugs separated by commas)"
+msgstr "Trefwoorden (slugs gescheiden door komma's)"
+
+#: assets/events-block.js:68
+msgid "Focus topic (slug)"
+msgstr "Aandachtsthema (slug)"
+
+#: assets/events-block.js:106
+msgid "Only the last days (0 = all)"
+msgstr "Alleen de laatste dagen (0 = alle)"
+
+#: assets/focus-block.js:6
+msgid "Header and timeline of the events of a focus topic."
+msgstr "Kop en tijdlijn van de gebeurtenissen van een aandachtsthema."
+
+#: assets/focus-block.js:24
+msgid "Slug of the focus topic"
+msgstr "Slug van het aandachtsthema"
+
+#: assets/keywords-block.js:4
+#: assets/keywords-block.js:35
+msgid "Top keywords"
+msgstr "Top-trefwoorden"
+
+#: assets/keywords-block.js:36
+msgid "Number of keywords"
+msgstr "Aantal trefwoorden"
+
+#: assets/keywords-block.js:37
+msgid "Days (0 = all)"
+msgstr "Dagen (0 = alle)"
+
+#: assets/keywords-block.js:38
+msgid "At least this many posts"
+msgstr "Ten minste zoveel berichten"
+
+#: assets/keywords-block.js:40
+msgid "Show the number of posts"
+msgstr "Het aantal berichten tonen"
