@@ -15,6 +15,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class HomeFeed {
 
+	/** @var int[] Article ids shown by the feed on this request. */
+	private static array $shown = array();
+
 	/** Rows of one cycle: cards in three columns, list of five titles, block of four cards. */
 	private const CYCLE = array( 'cards3', 'list5', 'cards4' );
 
@@ -30,6 +33,15 @@ final class HomeFeed {
 	 */
 	public static function init(): void {
 		add_shortcode( 'factchecker_home_feed', array( self::class, 'render' ) );
+	}
+
+	/**
+	 * Article ids the feed has shown on this request.
+	 *
+	 * @return int[]
+	 */
+	public static function shown_ids(): array {
+		return self::$shown;
 	}
 
 	/**
@@ -65,6 +77,8 @@ final class HomeFeed {
 		Frontend::enqueue();
 
 		$queue = array_values( $posts );
+		// Articles already shown by an earlier section of this page are left out.
+		$queue = array_values( array_filter( $queue, static fn( $post ) => ! in_array( (int) $post->ID, self::$shown, true ) ) );
 		$html  = '<div class="fc-feed">';
 		for ( $row = 0; $row < $rows && array() !== $queue; $row++ ) {
 			$kind = self::CYCLE[ $row % count( self::CYCLE ) ];
@@ -73,6 +87,7 @@ final class HomeFeed {
 			if ( array() === $take ) {
 				break;
 			}
+			self::$shown = array_merge( self::$shown, array_map( static fn( $post ) => (int) $post->ID, $take ) );
 			$html .= self::row( $kind, $take );
 		}
 		$html .= '</div>';

@@ -340,6 +340,7 @@ final class Page {
 			)
 		);
 		$used  = array_map( 'intval', is_array( $used ) ? $used : array() );
+		$used  = array_values( array_unique( array_merge( $used, \Factchecker\Display\HomeFeed::shown_ids() ) ) );
 		$terms = get_terms(
 			array(
 				'taxonomy'   => Focus::TAXONOMY,
