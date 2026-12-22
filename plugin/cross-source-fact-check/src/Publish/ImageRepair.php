@@ -11,7 +11,8 @@
  * one small model call (headline and summary only) that fills in the briefing
  * of its check, with the cost shown before the first call. All tasks work in
  * small packages with a time limit per click and go on with the next click.
- * Posts an editor changed and images set by hand are left alone.
+ * Posts an editor changed and images set by hand are left alone. The preview of
+ * the image tasks names the new stage and the reason of the check for each post.
  *
  * @package Factchecker
  */
@@ -491,6 +492,60 @@ final class ImageRepair {
 	}
 
 	/**
+	 * Rows of the preview: the first posts with their new stage and the reason of
+	 * the picture in their check.
+	 *
+	 * @param array<int,int>                                   $posts  Post id => event id.
+	 * @param array<int,array{plan:string,topic_blocked:bool}> $routes Way per post.
+	 * @return array<int,array{id:int,title:string,label:string,reason:string}>
+	 */
+	private static function rows( array $posts, array $routes ): array {
+		$rows  = array();
+		$shown = array();
+		foreach ( $posts as $id => $event ) {
+			if ( count( $rows ) >= self::SHOWN ) {
+				break;
+			}
+			$rows[]       = array(
+				'id'    => $id,
+				'title' => (string) get_the_title( $id ),
+				'label' => self::label( $routes[ $id ] ),
+			);
+			$shown[ $id ] = $event;
+		}
+		$reasons = self::reasons( $shown );
+		foreach ( $rows as $i => $row ) {
+			$rows[ $i ]['reason'] = $reasons[ $row['id'] ] ?? '';
+		}
+		return $rows;
+	}
+
+	/**
+	 * Reason of the picture in the check of each post ("image_reason"); '' when the
+	 * check has none (checks from before the reason).
+	 *
+	 * @param array<int,int> $posts Post id => event id.
+	 * @return array<int,string> Post id => reason.
+	 */
+	private static function reasons( array $posts ): array {
+		$check = array();
+		$ids   = array();
+		foreach ( $posts as $id => $event ) {
+			$row          = Store::event( $event );
+			$check[ $id ] = $row ? (int) ( $row->check_id ?? 0 ) : 0;
+			if ( $check[ $id ] > 0 ) {
+				$ids[ $check[ $id ] ] = true;
+			}
+		}
+		$details = $ids ? Store::check_details( array_keys( $ids ) ) : array();
+		$reasons = array();
+		foreach ( $check as $id => $check_id ) {
+			$reasons[ $id ] = $check_id > 0 ? trim( (string) ( $details[ $check_id ]['image_reason'] ?? '' ) ) : '';
+		}
+		return $reasons;
+	}
+
+	/**
 	 * Preview: the way of each post, summary, cost and the room of today.
 	 *
 	 * @param array<int,int>               $posts   Post id => event id.
@@ -499,19 +554,11 @@ final class ImageRepair {
 	private static function preview( array $posts, array $options ): int {
 		$conn   = self::connection();
 		$routes = array();
-		$rows   = array();
 		foreach ( $posts as $id => $event ) {
-			$route         = self::plan_for( $id, $event );
-			$routes[ $id ] = $route;
-			if ( count( $rows ) < self::SHOWN ) {
-				$rows[] = array(
-					'id'    => $id,
-					'title' => (string) get_the_title( $id ),
-					'label' => self::label( $route ),
-				);
-			}
+			$routes[ $id ] = self::plan_for( $id, $event );
 		}
-		$sum = self::summarize( $routes, $conn ? $conn['room'] : 0, $conn ? $conn['price'] : null );
+		$rows = self::rows( $posts, $routes );
+		$sum  = self::summarize( $routes, $conn ? $conn['room'] : 0, $conn ? $conn['price'] : null );
 		self::remember(
 			array(
 				'apply'   => false,
@@ -594,19 +641,11 @@ final class ImageRepair {
 	private static function preview_unclear( array $posts ): int {
 		$conn   = self::connection();
 		$routes = array();
-		$rows   = array();
 		foreach ( $posts as $id => $event ) {
-			$route         = self::plan_for( $id, $event );
-			$routes[ $id ] = $route;
-			if ( count( $rows ) < self::SHOWN ) {
-				$rows[] = array(
-					'id'    => $id,
-					'title' => (string) get_the_title( $id ),
-					'label' => self::label( $route ),
-				);
-			}
+			$routes[ $id ] = self::plan_for( $id, $event );
 		}
-		$sum = self::summarize( $routes, $conn ? $conn['room'] : 0, $conn ? $conn['price'] : null );
+		$rows = self::rows( $posts, $routes );
+		$sum  = self::summarize( $routes, $conn ? $conn['room'] : 0, $conn ? $conn['price'] : null );
 		self::remember(
 			array(
 				'apply'   => false,
@@ -857,7 +896,7 @@ final class ImageRepair {
 		if ( empty( $d['ai_able'] ) ) {
 			$html .= '<p class="description">' . esc_html__( 'No image connection can run now (key, limit or daily limit): only default and source images are possible.', 'cross-source-fact-check' ) . '</p>';
 		}
-		return $html . self::table_html( $d );
+		return $html . self::table_html( $d, true );
 	}
 
 	/**
@@ -887,7 +926,7 @@ final class ImageRepair {
 		if ( empty( $d['ai_able'] ) ) {
 			$html .= '<p class="description">' . esc_html__( 'No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible.', 'cross-source-fact-check' ) . '</p>';
 		}
-		return $html . self::table_html( $d );
+		return $html . self::table_html( $d, true );
 	}
 
 	/**
@@ -925,17 +964,33 @@ final class ImageRepair {
 	}
 
 	/**
-	 * Table of the posts of the last preview with their new stage.
+	 * Reason of a post for the preview, with a note when the check has none.
 	 *
-	 * @param array<string,mixed> $d Details of the click.
+	 * @param string $reason Reason of the check ('' = none).
 	 */
-	private static function table_html( array $d ): string {
+	private static function reason_text( string $reason ): string {
+		$reason = trim( $reason );
+		return '' !== $reason ? $reason : __( 'no reason in the check', 'cross-source-fact-check' );
+	}
+
+	/**
+	 * Table of the posts of the last preview with their new stage and, for the
+	 * image tasks, the reason of the picture in their check.
+	 *
+	 * @param array<string,mixed> $d      Details of the click.
+	 * @param bool                $reason Also show the reason of each post.
+	 */
+	private static function table_html( array $d, bool $reason = false ): string {
 		if ( empty( $d['rows'] ) ) {
 			return '';
 		}
 		$html = '<table class="widefat striped" style="max-width:50em"><tbody>';
 		foreach ( (array) $d['rows'] as $row ) {
-			$html .= '<tr><td><a href="' . esc_url( (string) get_permalink( (int) $row['id'] ) ) . '">' . esc_html( (string) $row['title'] ) . '</a></td><td>' . esc_html( (string) $row['label'] ) . '</td></tr>';
+			$html .= '<tr><td><a href="' . esc_url( (string) get_permalink( (int) $row['id'] ) ) . '">' . esc_html( (string) $row['title'] ) . '</a></td><td>' . esc_html( (string) $row['label'] ) . '</td>';
+			if ( $reason ) {
+				$html .= '<td>' . esc_html( self::reason_text( (string) ( $row['reason'] ?? '' ) ) ) . '</td>';
+			}
+			$html .= '</tr>';
 		}
 		$html .= '</tbody></table>';
 		if ( (int) $d['total'] > count( (array) $d['rows'] ) ) {
