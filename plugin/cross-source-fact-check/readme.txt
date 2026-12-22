@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.11.1
+Stable tag: 1.11.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -88,6 +88,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.11.2 =
+* Fix: saving the settings no longer lands on options.php; forms outside the settings form are focused correctly.
 
 = 1.11.1 =
 * Fix: events whose title stayed in the language of the source (for example a provisional breaking-news title) are brought into the target language; the new "Foreign-language titles" repair task (Settings, Repair) translates them in small batches with a preview. Ticker marks such as "++" are removed. Posts you edited are skipped.
