@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Romanian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T19:29:19+00:00\n"
+"PO-Revision-Date: 2026-12-22T21:47:53+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -212,7 +212,7 @@ msgstr "Limită preluată de la actualizare, vă rugăm s-o verificați."
 #: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:203
+#: src/Publish/Repair.php:208
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
@@ -542,6 +542,7 @@ msgstr "Ultima eroare:"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
+#: assets/focus-block.js:92
 msgid "Name"
 msgstr "Nume"
 
@@ -1281,7 +1282,7 @@ msgstr "Eveniment"
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:187
+#: src/Focus/Page.php:188
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Evaluare"
@@ -1362,8 +1363,8 @@ msgstr "Creează pagina (ca ciornă)"
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:256
-#: src/Publish/Repair.php:267
+#: src/Publish/Repair.php:261
+#: src/Publish/Repair.php:272
 msgid "Preview"
 msgstr "Previzualizare"
 
@@ -2197,13 +2198,13 @@ msgstr "Încă nu există teme de interes."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "closed"
 msgstr "închisă"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "running"
 msgstr "în desfășurare"
 
@@ -3059,8 +3060,8 @@ msgstr "Calitatea verificărilor AI"
 #. translators: %d: days
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:201
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:202
+#: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Ultimele %d zile"
@@ -4298,7 +4299,7 @@ msgid "Automatic consistency and evidence check across the sources listed, not a
 msgstr "Verificare automată a consecvenței și a dovezilor între sursele listate, nu o stabilire independentă a adevărului."
 
 #: src/Display/EventList.php:372
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:189
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
@@ -4306,19 +4307,19 @@ msgid "Country"
 msgstr "Țara"
 
 #: src/Display/EventList.php:374
-#: src/Focus/Page.php:185
+#: src/Focus/Page.php:186
 msgid "Filter events"
 msgstr "Filtrează evenimentele"
 
 #: src/Display/EventList.php:377
-#: src/Focus/Page.php:190
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:191
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Toate"
 
 #: src/Display/EventList.php:383
-#: src/Focus/Page.php:203
+#: src/Focus/Page.php:204
 msgid "Filter"
 msgstr "Filtrează"
 
@@ -4749,6 +4750,17 @@ msgstr "Atribuie articolele existente temelor de interes"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Aplică regulile de cuvinte-cheie ale tuturor temelor de interes articolelor existente. Nu se elimină nimic. Previzualizarea numără atribuirile care ar fi adăugate."
 
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:151
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d relatare"
+msgstr[1] "%d relatări"
+msgstr[2] "%d de relatări"
+
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
 #: assets/focus-block.js:49
@@ -4764,7 +4776,7 @@ msgid "Add to menu"
 msgstr "Adaugă în meniu"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:148
+#: src/Focus/Page.php:149
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -4772,27 +4784,18 @@ msgstr[0] "%d eveniment"
 msgstr[1] "%d evenimente"
 msgstr[2] "%d de evenimente"
 
-#. translators: %d: number of reports
-#: src/Focus/Page.php:150
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d relatare"
-msgstr[1] "%d relatări"
-msgstr[2] "%d de relatări"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:153
+#: src/Focus/Page.php:154
 #, php-format
 msgid "claims backed: %s"
 msgstr "afirmații susținute: %s"
 
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:860
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Perioadă"
 
-#: src/Focus/Page.php:277
+#: src/Focus/Page.php:278
 msgid "Open the focus topic page"
 msgstr "Deschide pagina temei de interes"
 
@@ -4849,9 +4852,9 @@ msgstr "Nimic de verificat: în perioadă nu a rămas niciun articol care să nu
 
 #. translators: %s: USD
 #: src/Focus/Reassign.php:599
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:957
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:967
 #, php-format
 msgid "about %s USD"
 msgstr "aproximativ %s USD"
@@ -5472,6 +5475,59 @@ msgstr "Știri"
 msgid "Image size"
 msgstr "Dimensiunea imaginii"
 
+#: src/Publish/ImageButton.php:41
+#: src/Publish/ImageButton.php:148
+msgid "Create image"
+msgstr "Creează imagine"
+
+#: src/Publish/ImageButton.php:63
+msgid "Violence, victims or the dead: no AI image."
+msgstr "Violență, victime sau morți: fără imagine AI."
+
+#: src/Publish/ImageButton.php:71
+msgid "Minors or missing persons without a known place: only a place picture is allowed, and there is no place."
+msgstr "Minori sau persoane dispărute fără un loc cunoscut: este permisă doar o imagine de loc, iar locul lipsește."
+
+#: src/Publish/ImageButton.php:77
+msgid "No picture type and no known place: no scene possible."
+msgstr "Fără tip de imagine și fără loc cunoscut: scenă imposibilă."
+
+#: src/Publish/ImageButton.php:83
+msgid "Topic filter: the model said no, or the scene names people."
+msgstr "Filtru de subiect: modelul a spus nu, sau scena numește persoane."
+
+#: src/Publish/ImageButton.php:91
+msgid "Tried less than 12 hours ago."
+msgstr "Încercat acum mai puțin de 12 ore."
+
+#: src/Publish/ImageButton.php:98
+msgid "The image connection has no key, is switched off or has reached its daily limit."
+msgstr "Conexiunea de imagini nu are cheie, este dezactivată sau a atins limita zilnică."
+
+#: src/Publish/ImageButton.php:105
+msgid "The server cannot draw the AI mark (GD functions missing)."
+msgstr "Serverul nu poate desena marcajul AI (lipsesc funcțiile GD)."
+
+#: src/Publish/ImageButton.php:119
+msgid "Not allowed."
+msgstr "Nu este permis."
+
+#: src/Publish/ImageButton.php:149
+msgid "Why there is no AI image yet"
+msgstr "De ce nu există încă o imagine AI"
+
+#: src/Publish/ImageButton.php:151
+msgid "can be overruled"
+msgstr "poate fi suprascris"
+
+#: src/Publish/ImageButton.php:154
+msgid "Try without overruling"
+msgstr "Încearcă fără suprascriere"
+
+#: src/Publish/ImageButton.php:156
+msgid "Overrule the soft reasons and try"
+msgstr "Suprascrie motivele moi și încearcă"
+
 #: src/Publish/ImageRepair.php:85
 msgid "Fill in missing featured images"
 msgstr "Completează imaginile reprezentative lipsă"
@@ -5496,124 +5552,124 @@ msgstr "Recuperează briefingul de imagine al articolelor mai vechi"
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Găsește articolele a căror verificare este anterioară briefingului de imagine. Previzualizarea arată numărul de apeluri AI și costul estimat înainte de a întreba ceva. Aplică întreabă o dată pe articol, doar cu titlul și rezumatul, și stochează briefingul în verificare (până la 20 de articole pe clic, faceți clic din nou pentru a continua). Articolele fără verificare sunt ignorate și nimic nu rulează de la sine."
 
-#: src/Publish/ImageRepair.php:212
+#: src/Publish/ImageRepair.php:221
 msgid "default image (no AI image because of the topic filter)"
 msgstr "imagine implicită (fără imagine AI din cauza filtrului de teme)"
 
-#: src/Publish/ImageRepair.php:215
+#: src/Publish/ImageRepair.php:224
 msgid "source image"
 msgstr "imaginea sursei"
 
-#: src/Publish/ImageRepair.php:216
+#: src/Publish/ImageRepair.php:225
 msgid "Commons image"
 msgstr "Imagine Commons"
 
-#: src/Publish/ImageRepair.php:217
-#: src/Publish/Images.php:427
+#: src/Publish/ImageRepair.php:226
+#: src/Publish/Images.php:429
 msgid "AI image"
 msgstr "Imagine AI"
 
-#: src/Publish/ImageRepair.php:218
+#: src/Publish/ImageRepair.php:227
 msgid "default image"
 msgstr "imagine implicită"
 
-#: src/Publish/ImageRepair.php:219
+#: src/Publish/ImageRepair.php:228
 msgid "no image possible"
 msgstr "nicio imagine posibilă"
 
-#: src/Publish/ImageRepair.php:741
+#: src/Publish/ImageRepair.php:751
 msgid "no picture briefing yet"
 msgstr "încă nu există briefing de imagine"
 
-#: src/Publish/ImageRepair.php:865
+#: src/Publish/ImageRepair.php:875
 msgid "Replace default images by AI images"
 msgstr "Înlocuiește imaginile implicite cu imagini AI"
 
-#: src/Publish/ImageRepair.php:879
-#: src/Publish/ImageRepair.php:913
-#: src/Publish/ImageRepair.php:944
+#: src/Publish/ImageRepair.php:889
+#: src/Publish/ImageRepair.php:923
+#: src/Publish/ImageRepair.php:954
 msgid "Featured images are switched off (Images tab). Nothing to do."
 msgstr "Imaginile reprezentative sunt dezactivate (fila Imagini). Nimic de făcut."
 
 #. translators: 1: posts that got the default or source image, 2: posts that got a better image, 3: posts still waiting
-#: src/Publish/ImageRepair.php:883
+#: src/Publish/ImageRepair.php:893
 #, php-format
 msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
 msgstr "Imagine implicită setată la %1$d articole, imagine mai bună (sursă sau AI) la %2$d. %3$d articole mai așteaptă: apasă din nou „Aplică” pentru a continua (imagini AI doar în limita zilnică)."
 
 #. translators: %s: USD
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:958
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:968
 msgid "price unknown"
 msgstr "preț necunoscut"
 
-#: src/Publish/ImageRepair.php:888
-#: src/Publish/ImageRepair.php:922
+#: src/Publish/ImageRepair.php:898
+#: src/Publish/ImageRepair.php:932
 msgid "no limit"
 msgstr "fără limită"
 
 #. translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today
-#: src/Publish/ImageRepair.php:890
+#: src/Publish/ImageRepair.php:900
 #, php-format
 msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
 msgstr "%1$d articole fără imagine reprezentativă: %2$d primesc imaginea sursei, %3$d imaginea implicită, %4$d o imagine AI (încă %5$d ar aștepta limita de mâine, %6$d nu primesc imagine AI din cauza filtrului de teme). Costul imaginilor AI: %7$s. Imagini AI încă posibile astăzi: %8$s."
 
 #. translators: %d: number of posts
-#: src/Publish/ImageRepair.php:894
+#: src/Publish/ImageRepair.php:904
 #, php-format
 msgid "%d get a Commons image."
 msgstr "%d primesc o imagine Commons."
 
-#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:907
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Nicio conexiune de imagini nu poate rula acum (cheie, limită sau limită zilnică): sunt posibile doar imaginile implicite și ale surselor."
 
 #. translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting
-#: src/Publish/ImageRepair.php:917
+#: src/Publish/ImageRepair.php:927
 #, php-format
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Imagine nouă la %1$d articole (originalul rămâne în biblioteca media): %2$d au primit o imagine sursă, Commons sau AI, %3$d doar imaginea implicită (încă nu există o imagine mai bună sau limita AI de azi este epuizată). %4$d articole încă așteaptă: faceți clic din nou pe Aplică pentru a continua."
 
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
-#: src/Publish/ImageRepair.php:924
+#: src/Publish/ImageRepair.php:934
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d articole cu o imagine sursă fără drepturi de imagine aprobate: %2$d primesc o imagine a unei surse aprobate, %3$d o imagine Commons, %4$d imaginea implicită, %5$d o imagine AI (%6$d ar aștepta limita de mâine, %7$d nu primesc imagine AI din cauza filtrului de teme). Costul imaginilor AI %8$s. Imagini AI încă posibile azi: %9$s."
 
-#: src/Publish/ImageRepair.php:927
+#: src/Publish/ImageRepair.php:937
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Nicio conexiune de imagini nu poate rula acum (cheie, limită sau limită zilnică): sunt posibile doar imagini implicite, sursă și Commons."
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
-#: src/Publish/ImageRepair.php:948
+#: src/Publish/ImageRepair.php:958
 #, php-format
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Briefing de imagine adăugat pentru %1$d articole (un apel AI fiecare). %2$d articole încă așteaptă: faceți clic din nou pe Aplică pentru a continua. %3$d articole au eșuat."
 
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
-#: src/Publish/ImageRepair.php:961
+#: src/Publish/ImageRepair.php:971
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d articole fără briefing de imagine: un apel AI fiecare (doar titlu și rezumat), în total aproximativ %2$d tokeni de intrare și %3$d de ieșire, %4$s (model %5$s). Încă nu se întreabă nimic: Aplică pornește apelurile, până la 20 pe clic."
 
-#: src/Publish/ImageRepair.php:973
+#: src/Publish/ImageRepair.php:983
 msgid "no reason in the check"
 msgstr "niciun motiv în verificare"
 
 #. translators: %d: number of posts shown
-#: src/Publish/ImageRepair.php:998
+#: src/Publish/ImageRepair.php:1008
 #, php-format
 msgid "The first %d posts are listed."
 msgstr "Sunt listate primele %d articole."
 
 #: src/Publish/Images.php:53
-msgid "AI image first, otherwise the image of a source"
-msgstr "Mai întâi imaginea AI, altfel imaginea unei surse"
+msgid "image of a source, otherwise an AI image, otherwise a Commons image"
+msgstr "imagine dintr-o sursă, altfel imagine AI, altfel imagine Commons"
 
 #: src/Publish/Images.php:54
-msgid "image of a source, otherwise an AI image"
-msgstr "imaginea unei surse, altfel o imagine AI"
+msgid "image of a source, otherwise a Commons image, otherwise an AI image"
+msgstr "imagine dintr-o sursă, altfel imagine Commons, altfel imagine AI"
 
 #: src/Publish/Images.php:55
 msgid "image of a source only"
@@ -5643,53 +5699,53 @@ msgstr "Cross-Source Fact Check: imagine implicită"
 msgid "Neutral decorative image"
 msgstr "Imagine decorativă neutră"
 
-#: src/Publish/Images.php:399
+#: src/Publish/Images.php:401
 msgid "AI-generated image:"
 msgstr "Imagine generată de AI:"
 
-#: src/Publish/Images.php:410
+#: src/Publish/Images.php:412
 msgid "AI-generated image, not a real photo."
 msgstr "Imagine generată de AI, nu o fotografie reală."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:414
+#: src/Publish/Images.php:416
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Imagine: %s (imagine a sursei, drepturile de autor aparțin proprietarului)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:431
+#: src/Publish/Images.php:433
 #, php-format
 msgid "Image: %s"
 msgstr "Imagine: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:444
+#: src/Publish/Images.php:446
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Imagine ilustrativă. Foto: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:454
+#: src/Publish/Images.php:456
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Imagine ilustrativă: %s"
 
-#: src/Publish/Images.php:468
+#: src/Publish/Images.php:470
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:470
+#: src/Publish/Images.php:472
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Imagine ilustrativă. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:833
+#: src/Publish/Images.php:878
 msgid "The AI mark could not be added to the image."
 msgstr "Marcajul AI nu a putut fi adăugat imaginii."
 
-#: src/Publish/Images.php:843
+#: src/Publish/Images.php:888
 msgid "The image service returned no usable image."
 msgstr "Serviciul de imagini nu a returnat nicio imagine utilizabilă."
 
@@ -5950,45 +6006,45 @@ msgstr[2] "+%d de articole"
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s aparțin aceluiași proprietar (%2$s)."
 
-#: src/Publish/Repair.php:43
+#: src/Publish/Repair.php:48
 msgid "Fix headings in posts"
 msgstr "Corectează titlurile din articole"
 
-#: src/Publish/Repair.php:44
+#: src/Publish/Repair.php:49
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr "Transformă liniile „## Titlu” afișate ca text simplu în titluri reale."
 
-#: src/Publish/Repair.php:47
+#: src/Publish/Repair.php:52
 msgid "Merge duplicate sections"
 msgstr "Îmbină secțiunile duplicate"
 
-#: src/Publish/Repair.php:48
+#: src/Publish/Repair.php:53
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr "Îmbină categoriile care înseamnă același lucru (de exemplu Sports și Sport) și mută articolele lor în cea care rămâne."
 
-#: src/Publish/Repair.php:51
+#: src/Publish/Repair.php:56
 msgid "Remove duplicate event posts"
 msgstr "Elimină articolele de eveniment duplicate"
 
-#: src/Publish/Repair.php:52
+#: src/Publish/Repair.php:57
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Dacă există mai multe articole pentru un eveniment, îl păstrează pe cel mai vechi și mută celelalte în coș (pot fi restaurate). Articolele de continuare și cele editate de dvs. sunt păstrate."
 
-#: src/Publish/Repair.php:249
+#: src/Publish/Repair.php:254
 msgid "Repair existing posts"
 msgstr "Repară articolele existente"
 
-#: src/Publish/Repair.php:250
+#: src/Publish/Repair.php:255
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Nimic de aici nu rulează de la sine. Mai întâi previzualizare, apoi aplicare. Articolele editate de dvs. sunt omise."
 
-#: src/Publish/Repair.php:268
-#: src/Publish/Repair.php:278
+#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:283
 msgid "Apply"
 msgstr "Aplică"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:278
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -5997,7 +6053,7 @@ msgstr[1] "%d articole corectate."
 msgstr[2] "%d de articole corectate."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:276
+#: src/Publish/Repair.php:281
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -6245,6 +6301,7 @@ msgid "Display"
 msgstr "Afișare"
 
 #: assets/banner-block.js:12
+#: assets/focus-block.js:101
 msgid "List"
 msgstr "Listă"
 
@@ -6284,6 +6341,99 @@ msgstr "Antet și cronologie ale evenimentelor unei teme de interes."
 msgid "Slug of the focus topic"
 msgstr "Slug-ul temei de interes"
 
+#: assets/focus-block.js:87
+#: assets/focus-block.js:118
+msgid "Focus topic list"
+msgstr "Lista subiectelor de focus"
+
+#: assets/focus-block.js:88
+msgid "Number of topics"
+msgstr "Numărul subiectelor"
+
+#: assets/focus-block.js:89
+msgid "Order"
+msgstr "Ordine"
+
+#: assets/focus-block.js:90
+msgid "Most reports"
+msgstr "Cele mai multe rapoarte"
+
+#: assets/focus-block.js:91
+msgid "Most recent"
+msgstr "Cele mai recente"
+
+#: assets/focus-block.js:94
+msgid "Topics shown"
+msgstr "Subiecte afișate"
+
+#: assets/focus-block.js:95
+msgid "All topics"
+msgstr "Toate subiectele"
+
+#: assets/focus-block.js:96
+msgid "Running topics only"
+msgstr "Doar subiectele în desfășurare"
+
+#: assets/focus-block.js:98
+msgid "Layout"
+msgstr "Aspect"
+
+#: assets/focus-block.js:99
+msgid "Simple list"
+msgstr "Listă simplă"
+
+#: assets/focus-block.js:100
+msgid "Grid"
+msgstr "Grilă"
+
+#: assets/focus-block.js:102
+msgid "Cards"
+msgstr "Carduri"
+
+#: assets/focus-block.js:104
+msgid "Columns (grid)"
+msgstr "Coloane (grilă)"
+
+#: assets/focus-block.js:105
+msgid "Show picture"
+msgstr "Afișează imaginea"
+
+#: assets/focus-block.js:106
+msgid "Picture shape"
+msgstr "Forma imaginii"
+
+#: assets/focus-block.js:107
+msgid "Wide"
+msgstr "Lată"
+
+#: assets/focus-block.js:108
+msgid "Square"
+msgstr "Pătrat"
+
+#: assets/focus-block.js:109
+msgid "Round"
+msgstr "Rotundă"
+
+#: assets/focus-block.js:111
+msgid "Show title"
+msgstr "Afișează titlul"
+
+#: assets/focus-block.js:112
+msgid "Show subtitle (description)"
+msgstr "Afișează subtitlul (descrierea)"
+
+#: assets/focus-block.js:113
+msgid "Show number of reports"
+msgstr "Afișează numărul de rapoarte"
+
+#: assets/focus-block.js:114
+msgid "Show date of latest report"
+msgstr "Afișează data celui mai recent raport"
+
+#: assets/focus-block.js:119
+msgid "Overview of the focus topics with pictures, titles and counters."
+msgstr "Prezentare a subiectelor de focus cu imagini, titluri și contoare."
+
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
 msgid "Top keywords"
@@ -6304,95 +6454,3 @@ msgstr "Cel puțin atâtea articole"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Afișează numărul de articole"
-
-#: assets/focus-block.js
-msgid "Focus topic list"
-msgstr "Lista subiectelor de focus"
-
-#: assets/focus-block.js
-msgid "Overview of the focus topics with pictures, titles and counters."
-msgstr "Prezentare a subiectelor de focus cu imagini, titluri și contoare."
-
-#: assets/focus-block.js
-msgid "Number of topics"
-msgstr "Numărul subiectelor"
-
-#: assets/focus-block.js
-msgid "Order"
-msgstr "Ordine"
-
-#: assets/focus-block.js
-msgid "Most reports"
-msgstr "Cele mai multe rapoarte"
-
-#: assets/focus-block.js
-msgid "Most recent"
-msgstr "Cele mai recente"
-
-#: assets/focus-block.js
-msgid "Topics shown"
-msgstr "Subiecte afișate"
-
-#: assets/focus-block.js
-msgid "All topics"
-msgstr "Toate subiectele"
-
-#: assets/focus-block.js
-msgid "Running topics only"
-msgstr "Doar subiectele în desfășurare"
-
-#: assets/focus-block.js
-msgid "Layout"
-msgstr "Aspect"
-
-#: assets/focus-block.js
-msgid "Grid"
-msgstr "Grilă"
-
-#: assets/focus-block.js
-msgid "Cards"
-msgstr "Carduri"
-
-#: assets/focus-block.js
-msgid "Columns (grid)"
-msgstr "Coloane (grilă)"
-
-#: assets/focus-block.js
-msgid "Show picture"
-msgstr "Afișează imaginea"
-
-#: assets/focus-block.js
-msgid "Picture shape"
-msgstr "Forma imaginii"
-
-#: assets/focus-block.js
-msgid "Wide"
-msgstr "Lată"
-
-#: assets/focus-block.js
-msgid "Square"
-msgstr "Pătrat"
-
-#: assets/focus-block.js
-msgid "Round"
-msgstr "Rotundă"
-
-#: assets/focus-block.js
-msgid "Show title"
-msgstr "Afișează titlul"
-
-#: assets/focus-block.js
-msgid "Show subtitle (description)"
-msgstr "Afișează subtitlul (descrierea)"
-
-#: assets/focus-block.js
-msgid "Show number of reports"
-msgstr "Afișează numărul de rapoarte"
-
-#: assets/focus-block.js
-msgid "Show date of latest report"
-msgstr "Afișează data celui mai recent raport"
-
-#: assets/focus-block.js
-msgid "Simple list"
-msgstr "Listă simplă"

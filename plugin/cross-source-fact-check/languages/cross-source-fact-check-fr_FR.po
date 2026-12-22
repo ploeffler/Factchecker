@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: French (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T19:29:19+00:00\n"
+"PO-Revision-Date: 2026-12-22T21:47:53+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -212,7 +212,7 @@ msgstr "Limite reprise lors de la mise à jour, merci de la vérifier."
 #: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:203
+#: src/Publish/Repair.php:208
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
@@ -542,6 +542,7 @@ msgstr "Dernière erreur :"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
+#: assets/focus-block.js:92
 msgid "Name"
 msgstr "Nom"
 
@@ -1277,7 +1278,7 @@ msgstr "Événement"
 #: src/Display/EventList.php:307
 #: src/Display/EventList.php:369
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:187
+#: src/Focus/Page.php:188
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Évaluation"
@@ -1358,8 +1359,8 @@ msgstr "Créer la page (en brouillon)"
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:256
-#: src/Publish/Repair.php:267
+#: src/Publish/Repair.php:261
+#: src/Publish/Repair.php:272
 msgid "Preview"
 msgstr "Aperçu"
 
@@ -2193,13 +2194,13 @@ msgstr "Aucun dossier thématique pour l’instant."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "closed"
 msgstr "clos"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:143
+#: src/Focus/Page.php:144
 msgid "running"
 msgstr "en cours"
 
@@ -3050,8 +3051,8 @@ msgstr "Qualité de la vérification par l'IA"
 #. translators: %d: days
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:201
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:202
+#: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "%d derniers jours"
@@ -4288,7 +4289,7 @@ msgid "Automatic consistency and evidence check across the sources listed, not a
 msgstr "Vérification automatique de la cohérence et des preuves à travers les sources indiquées, et non une détermination indépendante de la vérité."
 
 #: src/Display/EventList.php:372
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:189
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
@@ -4296,19 +4297,19 @@ msgid "Country"
 msgstr "Pays"
 
 #: src/Display/EventList.php:374
-#: src/Focus/Page.php:185
+#: src/Focus/Page.php:186
 msgid "Filter events"
 msgstr "Filtrer les événements"
 
 #: src/Display/EventList.php:377
-#: src/Focus/Page.php:190
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:862
+#: src/Focus/Page.php:191
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Tous"
 
 #: src/Display/EventList.php:383
-#: src/Focus/Page.php:203
+#: src/Focus/Page.php:204
 msgid "Filter"
 msgstr "Filtrer"
 
@@ -4737,6 +4738,16 @@ msgstr "Affecter les articles existants aux dossiers thématiques"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Applique les règles de mots-clés de tous les dossiers thématiques aux articles existants. Rien n’est retiré. L’aperçu compte les affectations qui seraient ajoutées."
 
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:151
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d article"
+msgstr[1] "%d articles"
+
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
 #: assets/focus-block.js:49
@@ -4752,33 +4763,25 @@ msgid "Add to menu"
 msgstr "Ajouter au menu"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:148
+#: src/Focus/Page.php:149
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
 msgstr[0] "%d événement"
 msgstr[1] "%d événements"
 
-#. translators: %d: number of reports
-#: src/Focus/Page.php:150
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d article"
-msgstr[1] "%d articles"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:153
+#: src/Focus/Page.php:154
 #, php-format
 msgid "claims backed: %s"
 msgstr "affirmations étayées : %s"
 
-#: src/Focus/Page.php:198
-#: src/Publish/ImageRepair.php:860
+#: src/Focus/Page.php:199
+#: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Période"
 
-#: src/Focus/Page.php:277
+#: src/Focus/Page.php:278
 msgid "Open the focus topic page"
 msgstr "Ouvrir la page du dossier thématique"
 
@@ -4835,9 +4838,9 @@ msgstr "Rien à vérifier : il ne reste aucun article de la période qui n’ait
 
 #. translators: %s: USD
 #: src/Focus/Reassign.php:599
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:957
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:967
 #, php-format
 msgid "about %s USD"
 msgstr "environ %s USD"
@@ -5457,6 +5460,59 @@ msgstr "Actualités"
 msgid "Image size"
 msgstr "Taille de l’image"
 
+#: src/Publish/ImageButton.php:41
+#: src/Publish/ImageButton.php:148
+msgid "Create image"
+msgstr "Créer une image"
+
+#: src/Publish/ImageButton.php:63
+msgid "Violence, victims or the dead: no AI image."
+msgstr "Violence, victimes ou morts : pas d'image IA."
+
+#: src/Publish/ImageButton.php:71
+msgid "Minors or missing persons without a known place: only a place picture is allowed, and there is no place."
+msgstr "Mineurs ou personnes disparues sans lieu connu : seule une image de lieu est autorisée, et il n'y a pas de lieu."
+
+#: src/Publish/ImageButton.php:77
+msgid "No picture type and no known place: no scene possible."
+msgstr "Aucun type d'image et aucun lieu connu : pas de scène possible."
+
+#: src/Publish/ImageButton.php:83
+msgid "Topic filter: the model said no, or the scene names people."
+msgstr "Filtre de sujet : le modèle a dit non, ou la scène nomme des personnes."
+
+#: src/Publish/ImageButton.php:91
+msgid "Tried less than 12 hours ago."
+msgstr "Tenté il y a moins de 12 heures."
+
+#: src/Publish/ImageButton.php:98
+msgid "The image connection has no key, is switched off or has reached its daily limit."
+msgstr "La connexion d'image n'a pas de clé, est désactivée ou a atteint sa limite quotidienne."
+
+#: src/Publish/ImageButton.php:105
+msgid "The server cannot draw the AI mark (GD functions missing)."
+msgstr "Le serveur ne peut pas dessiner le marquage IA (fonctions GD manquantes)."
+
+#: src/Publish/ImageButton.php:119
+msgid "Not allowed."
+msgstr "Non autorisé."
+
+#: src/Publish/ImageButton.php:149
+msgid "Why there is no AI image yet"
+msgstr "Pourquoi il n'y a pas encore d'image IA"
+
+#: src/Publish/ImageButton.php:151
+msgid "can be overruled"
+msgstr "peut être outrepassé"
+
+#: src/Publish/ImageButton.php:154
+msgid "Try without overruling"
+msgstr "Essayer sans outrepasser"
+
+#: src/Publish/ImageButton.php:156
+msgid "Overrule the soft reasons and try"
+msgstr "Outrepasser les motifs souples et essayer"
+
 #: src/Publish/ImageRepair.php:85
 msgid "Fill in missing featured images"
 msgstr "Compléter les images à la une manquantes"
@@ -5481,124 +5537,124 @@ msgstr "Rattraper le briefing d'image des publications plus anciennes"
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Trouve les publications dont la vérification précède le briefing d'image. L'aperçu montre le nombre d'appels IA et le coût estimé avant toute demande. Appliquer effectue un appel par publication, avec seulement le titre et le résumé, et enregistre le briefing dans la vérification (jusqu'à 20 publications par clic, cliquez à nouveau pour continuer). Les publications sans vérification sont ignorées et rien ne s'exécute tout seul."
 
-#: src/Publish/ImageRepair.php:212
+#: src/Publish/ImageRepair.php:221
 msgid "default image (no AI image because of the topic filter)"
 msgstr "image par défaut (pas d’image IA à cause du filtre de sujets)"
 
-#: src/Publish/ImageRepair.php:215
+#: src/Publish/ImageRepair.php:224
 msgid "source image"
 msgstr "image de la source"
 
-#: src/Publish/ImageRepair.php:216
+#: src/Publish/ImageRepair.php:225
 msgid "Commons image"
 msgstr "Image Commons"
 
-#: src/Publish/ImageRepair.php:217
-#: src/Publish/Images.php:427
+#: src/Publish/ImageRepair.php:226
+#: src/Publish/Images.php:429
 msgid "AI image"
 msgstr "Image IA"
 
-#: src/Publish/ImageRepair.php:218
+#: src/Publish/ImageRepair.php:227
 msgid "default image"
 msgstr "image par défaut"
 
-#: src/Publish/ImageRepair.php:219
+#: src/Publish/ImageRepair.php:228
 msgid "no image possible"
 msgstr "aucune image possible"
 
-#: src/Publish/ImageRepair.php:741
+#: src/Publish/ImageRepair.php:751
 msgid "no picture briefing yet"
 msgstr "pas encore de briefing d'image"
 
-#: src/Publish/ImageRepair.php:865
+#: src/Publish/ImageRepair.php:875
 msgid "Replace default images by AI images"
 msgstr "Remplacer les images par défaut par des images IA"
 
-#: src/Publish/ImageRepair.php:879
-#: src/Publish/ImageRepair.php:913
-#: src/Publish/ImageRepair.php:944
+#: src/Publish/ImageRepair.php:889
+#: src/Publish/ImageRepair.php:923
+#: src/Publish/ImageRepair.php:954
 msgid "Featured images are switched off (Images tab). Nothing to do."
 msgstr "Les images à la une sont désactivées (onglet Images). Rien à faire."
 
 #. translators: 1: posts that got the default or source image, 2: posts that got a better image, 3: posts still waiting
-#: src/Publish/ImageRepair.php:883
+#: src/Publish/ImageRepair.php:893
 #, php-format
 msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
 msgstr "Image par défaut définie sur %1$d articles, meilleure image (source ou IA) sur %2$d. %3$d articles attendent encore : cliquez à nouveau sur « Appliquer » pour continuer (images IA seulement dans la limite quotidienne)."
 
 #. translators: %s: USD
-#: src/Publish/ImageRepair.php:887
-#: src/Publish/ImageRepair.php:921
-#: src/Publish/ImageRepair.php:958
+#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:931
+#: src/Publish/ImageRepair.php:968
 msgid "price unknown"
 msgstr "prix inconnu"
 
-#: src/Publish/ImageRepair.php:888
-#: src/Publish/ImageRepair.php:922
+#: src/Publish/ImageRepair.php:898
+#: src/Publish/ImageRepair.php:932
 msgid "no limit"
 msgstr "aucune limite"
 
 #. translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today
-#: src/Publish/ImageRepair.php:890
+#: src/Publish/ImageRepair.php:900
 #, php-format
 msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
 msgstr "%1$d articles sans image à la une : %2$d reçoivent une image de la source, %3$d l’image par défaut, %4$d une image IA (%5$d de plus attendraient la limite de demain, %6$d n’ont pas d’image IA à cause du filtre de sujets). Coût des images IA : %7$s. Images IA encore possibles aujourd’hui : %8$s."
 
 #. translators: %d: number of posts
-#: src/Publish/ImageRepair.php:894
+#: src/Publish/ImageRepair.php:904
 #, php-format
 msgid "%d get a Commons image."
 msgstr "%d reçoivent une image Commons."
 
-#: src/Publish/ImageRepair.php:897
+#: src/Publish/ImageRepair.php:907
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Aucune connexion d’images ne peut fonctionner maintenant (clé, limite ou limite quotidienne) : seules les images par défaut et de source sont possibles."
 
 #. translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting
-#: src/Publish/ImageRepair.php:917
+#: src/Publish/ImageRepair.php:927
 #, php-format
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Nouvelle image pour %1$d publications (l'original reste dans la médiathèque) : %2$d ont reçu une image de source, Commons ou IA, %3$d seulement l'image par défaut (pas encore de meilleure image ou la limite IA du jour est épuisée). %4$d publications attendent encore : cliquez à nouveau sur Appliquer pour continuer."
 
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
-#: src/Publish/ImageRepair.php:924
+#: src/Publish/ImageRepair.php:934
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d publications avec une image de source sans droits d'image approuvés : %2$d reçoivent une image d'une source approuvée, %3$d une image Commons, %4$d l'image par défaut, %5$d une image IA (%6$d attendraient la limite de demain, %7$d ne reçoivent pas d'image IA à cause du filtre de thèmes). Coût des images IA %8$s. Images IA encore possibles aujourd'hui : %9$s."
 
-#: src/Publish/ImageRepair.php:927
+#: src/Publish/ImageRepair.php:937
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Aucune connexion d'images ne peut fonctionner maintenant (clé, limite ou limite quotidienne) : seules les images par défaut, de source et Commons sont possibles."
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
-#: src/Publish/ImageRepair.php:948
+#: src/Publish/ImageRepair.php:958
 #, php-format
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Briefing d'image ajouté pour %1$d publications (un appel IA chacune). %2$d publications attendent encore : cliquez à nouveau sur Appliquer pour continuer. %3$d publications ont échoué."
 
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
-#: src/Publish/ImageRepair.php:961
+#: src/Publish/ImageRepair.php:971
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d publications sans briefing d'image : un appel IA chacune (titre et résumé uniquement), environ %2$d tokens d'entrée et %3$d tokens de sortie au total, %4$s (modèle %5$s). Rien n'est encore demandé : Appliquer lance les appels, jusqu'à 20 par clic."
 
-#: src/Publish/ImageRepair.php:973
+#: src/Publish/ImageRepair.php:983
 msgid "no reason in the check"
 msgstr "aucune raison dans la vérification"
 
 #. translators: %d: number of posts shown
-#: src/Publish/ImageRepair.php:998
+#: src/Publish/ImageRepair.php:1008
 #, php-format
 msgid "The first %d posts are listed."
 msgstr "Les %d premiers articles sont listés."
 
 #: src/Publish/Images.php:53
-msgid "AI image first, otherwise the image of a source"
-msgstr "Image par IA d’abord, sinon l’image d’une source"
+msgid "image of a source, otherwise an AI image, otherwise a Commons image"
+msgstr "image d'une source, sinon une image IA, sinon une image Commons"
 
 #: src/Publish/Images.php:54
-msgid "image of a source, otherwise an AI image"
-msgstr "image d’une source, sinon image par IA"
+msgid "image of a source, otherwise a Commons image, otherwise an AI image"
+msgstr "image d'une source, sinon une image Commons, sinon une image IA"
 
 #: src/Publish/Images.php:55
 msgid "image of a source only"
@@ -5628,53 +5684,53 @@ msgstr "Cross-Source Fact Check : image par défaut"
 msgid "Neutral decorative image"
 msgstr "Image décorative neutre"
 
-#: src/Publish/Images.php:399
+#: src/Publish/Images.php:401
 msgid "AI-generated image:"
 msgstr "Image générée par IA :"
 
-#: src/Publish/Images.php:410
+#: src/Publish/Images.php:412
 msgid "AI-generated image, not a real photo."
 msgstr "Image générée par IA, pas une vraie photo."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:414
+#: src/Publish/Images.php:416
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Image : %s (image de la source, droits d’auteur chez le propriétaire)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:431
+#: src/Publish/Images.php:433
 #, php-format
 msgid "Image: %s"
 msgstr "Image : %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:444
+#: src/Publish/Images.php:446
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Image d’illustration. Photo : %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:454
+#: src/Publish/Images.php:456
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Image d’illustration : %s"
 
-#: src/Publish/Images.php:468
+#: src/Publish/Images.php:470
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:470
+#: src/Publish/Images.php:472
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Image d’illustration. Photo : %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:833
+#: src/Publish/Images.php:878
 msgid "The AI mark could not be added to the image."
 msgstr "La mention IA n’a pas pu être ajoutée à l’image."
 
-#: src/Publish/Images.php:843
+#: src/Publish/Images.php:888
 msgid "The image service returned no usable image."
 msgstr "Le service d’images n’a renvoyé aucune image utilisable."
 
@@ -5931,45 +5987,45 @@ msgstr[1] "+%d articles"
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s appartiennent au même propriétaire (%2$s)."
 
-#: src/Publish/Repair.php:43
+#: src/Publish/Repair.php:48
 msgid "Fix headings in posts"
 msgstr "Corriger les intertitres dans les articles"
 
-#: src/Publish/Repair.php:44
+#: src/Publish/Repair.php:49
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr "Transforme les lignes « ## Titre » affichées comme du texte brut en véritables intertitres."
 
-#: src/Publish/Repair.php:47
+#: src/Publish/Repair.php:52
 msgid "Merge duplicate sections"
 msgstr "Fusionner les rubriques en double"
 
-#: src/Publish/Repair.php:48
+#: src/Publish/Repair.php:53
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr "Fusionne les catégories qui ont le même sens (par exemple Sports et Sport) et déplace leurs articles vers celle qui est conservée."
 
-#: src/Publish/Repair.php:51
+#: src/Publish/Repair.php:56
 msgid "Remove duplicate event posts"
 msgstr "Supprimer les articles en double d'un événement"
 
-#: src/Publish/Repair.php:52
+#: src/Publish/Repair.php:57
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Si plusieurs articles existent pour un événement, conserve le plus ancien et place les autres dans la corbeille (ils peuvent être restaurés). Les articles de suivi et ceux que vous avez modifiés vous-même sont conservés."
 
-#: src/Publish/Repair.php:249
+#: src/Publish/Repair.php:254
 msgid "Repair existing posts"
 msgstr "Réparer les articles existants"
 
-#: src/Publish/Repair.php:250
+#: src/Publish/Repair.php:255
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Rien ici ne s’exécute tout seul. Prévisualisez d’abord, puis appliquez. Les articles que vous avez modifiés vous-même sont ignorés."
 
-#: src/Publish/Repair.php:268
-#: src/Publish/Repair.php:278
+#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:283
 msgid "Apply"
 msgstr "Appliquer"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:273
+#: src/Publish/Repair.php:278
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -5977,7 +6033,7 @@ msgstr[0] "%d article corrigé."
 msgstr[1] "%d articles corrigés."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:276
+#: src/Publish/Repair.php:281
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -6224,6 +6280,7 @@ msgid "Display"
 msgstr "Affichage"
 
 #: assets/banner-block.js:12
+#: assets/focus-block.js:101
 msgid "List"
 msgstr "Liste"
 
@@ -6263,6 +6320,99 @@ msgstr "En-tête et chronologie des événements d’un dossier thématique."
 msgid "Slug of the focus topic"
 msgstr "Slug du dossier thématique"
 
+#: assets/focus-block.js:87
+#: assets/focus-block.js:118
+msgid "Focus topic list"
+msgstr "Liste des thèmes"
+
+#: assets/focus-block.js:88
+msgid "Number of topics"
+msgstr "Nombre de thèmes"
+
+#: assets/focus-block.js:89
+msgid "Order"
+msgstr "Tri"
+
+#: assets/focus-block.js:90
+msgid "Most reports"
+msgstr "Le plus d'articles"
+
+#: assets/focus-block.js:91
+msgid "Most recent"
+msgstr "Le plus récent"
+
+#: assets/focus-block.js:94
+msgid "Topics shown"
+msgstr "Thèmes affichés"
+
+#: assets/focus-block.js:95
+msgid "All topics"
+msgstr "Tous les thèmes"
+
+#: assets/focus-block.js:96
+msgid "Running topics only"
+msgstr "Thèmes en cours uniquement"
+
+#: assets/focus-block.js:98
+msgid "Layout"
+msgstr "Mise en page"
+
+#: assets/focus-block.js:99
+msgid "Simple list"
+msgstr "Liste simple"
+
+#: assets/focus-block.js:100
+msgid "Grid"
+msgstr "Grille"
+
+#: assets/focus-block.js:102
+msgid "Cards"
+msgstr "Cartes"
+
+#: assets/focus-block.js:104
+msgid "Columns (grid)"
+msgstr "Colonnes (grille)"
+
+#: assets/focus-block.js:105
+msgid "Show picture"
+msgstr "Afficher l'image"
+
+#: assets/focus-block.js:106
+msgid "Picture shape"
+msgstr "Forme de l'image"
+
+#: assets/focus-block.js:107
+msgid "Wide"
+msgstr "Large"
+
+#: assets/focus-block.js:108
+msgid "Square"
+msgstr "Carré"
+
+#: assets/focus-block.js:109
+msgid "Round"
+msgstr "Rond"
+
+#: assets/focus-block.js:111
+msgid "Show title"
+msgstr "Afficher le titre"
+
+#: assets/focus-block.js:112
+msgid "Show subtitle (description)"
+msgstr "Afficher le sous-titre (description)"
+
+#: assets/focus-block.js:113
+msgid "Show number of reports"
+msgstr "Afficher le nombre de rapports"
+
+#: assets/focus-block.js:114
+msgid "Show date of latest report"
+msgstr "Afficher la date du dernier rapport"
+
+#: assets/focus-block.js:119
+msgid "Overview of the focus topics with pictures, titles and counters."
+msgstr "Aperçu des thèmes avec images, titres et compteurs."
+
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
 msgid "Top keywords"
@@ -6283,95 +6433,3 @@ msgstr "Au moins ce nombre d’articles"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Afficher le nombre d’articles"
-
-#: assets/focus-block.js
-msgid "Focus topic list"
-msgstr "Liste des thèmes"
-
-#: assets/focus-block.js
-msgid "Overview of the focus topics with pictures, titles and counters."
-msgstr "Aperçu des thèmes avec images, titres et compteurs."
-
-#: assets/focus-block.js
-msgid "Number of topics"
-msgstr "Nombre de thèmes"
-
-#: assets/focus-block.js
-msgid "Order"
-msgstr "Tri"
-
-#: assets/focus-block.js
-msgid "Most reports"
-msgstr "Le plus d'articles"
-
-#: assets/focus-block.js
-msgid "Most recent"
-msgstr "Le plus récent"
-
-#: assets/focus-block.js
-msgid "Topics shown"
-msgstr "Thèmes affichés"
-
-#: assets/focus-block.js
-msgid "All topics"
-msgstr "Tous les thèmes"
-
-#: assets/focus-block.js
-msgid "Running topics only"
-msgstr "Thèmes en cours uniquement"
-
-#: assets/focus-block.js
-msgid "Layout"
-msgstr "Mise en page"
-
-#: assets/focus-block.js
-msgid "Grid"
-msgstr "Grille"
-
-#: assets/focus-block.js
-msgid "Cards"
-msgstr "Cartes"
-
-#: assets/focus-block.js
-msgid "Columns (grid)"
-msgstr "Colonnes (grille)"
-
-#: assets/focus-block.js
-msgid "Show picture"
-msgstr "Afficher l'image"
-
-#: assets/focus-block.js
-msgid "Picture shape"
-msgstr "Forme de l'image"
-
-#: assets/focus-block.js
-msgid "Wide"
-msgstr "Large"
-
-#: assets/focus-block.js
-msgid "Square"
-msgstr "Carré"
-
-#: assets/focus-block.js
-msgid "Round"
-msgstr "Rond"
-
-#: assets/focus-block.js
-msgid "Show title"
-msgstr "Afficher le titre"
-
-#: assets/focus-block.js
-msgid "Show subtitle (description)"
-msgstr "Afficher le sous-titre (description)"
-
-#: assets/focus-block.js
-msgid "Show number of reports"
-msgstr "Afficher le nombre de rapports"
-
-#: assets/focus-block.js
-msgid "Show date of latest report"
-msgstr "Afficher la date du dernier rapport"
-
-#: assets/focus-block.js
-msgid "Simple list"
-msgstr "Liste simple"
