@@ -23,4 +23,4 @@ Vorbereitetes Testset aus 50 Beiträgen der Live-Seite https://factchecker.e-pro
 - `widersprochen`: Die Quellen widersprechen sich.
 - `nicht belegbar`: Keine Quelle gefunden.
 
-Die Einstufung übernimmt die bestehende automatische Prüfung der Live-Seite (Feld `_fc_claimreview`). Die Zuordnung zu den Status steht oben. Die Ergebnisse sind Entwürfe und keine unabhängige Wahrheitsfeststellung.
+Die Einstufung entsteht aus einem automatischen Textabgleich der Quellen-Artikel mit jeder Aussage (Kernbegriffe und Zahlen). Die bestehende Live-Einstufung wird nicht übernommen. Die Zuordnung steht oben. Die Ergebnisse sind Entwürfe und keine unabhängige Wahrheitsfeststellung.
