@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Bulgarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T11:39:52+00:00\n"
+"PO-Revision-Date: 2026-12-22T12:42:32+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -68,6 +68,8 @@ msgstr "Импорт / експорт"
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:104
 #: src/Admin/SettingsPage.php:1088
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Настройки"
 
@@ -1316,6 +1318,7 @@ msgstr "Как работи"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
+#: assets/how-block.js:3
 msgid "How does FactChecker work?"
 msgstr "Как работи FactChecker?"
 
@@ -1636,6 +1639,7 @@ msgstr "Филтри"
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
+#: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Извънредни новини"
 
@@ -1923,6 +1927,7 @@ msgstr "Броят думи е ориентир за ИИ, а не твърд л
 
 #: src/Admin/SettingsPage.php:651
 #: src/Display/EventsWidget.php:91
+#: assets/events-block.js:50
 msgid "Display style"
 msgstr "Стил на показване"
 
@@ -2169,6 +2174,8 @@ msgstr "Публикация"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: assets/focus-block.js:5
+#: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Тема на фокус"
 
@@ -2333,6 +2340,7 @@ msgid "Places, countries and institutions of your region, one per line; a traili
 msgstr "Места, държави и институции във вашия регион, по една на ред; * накрая съвпада с всякакво окончание. Спешни събития там (бури, спирания на тока, големи извънредни ситуации …) стават извънредни новини от минималния брой медии. Празно изключва правилото."
 
 #: src/Admin/SettingsPage.php:1064
+#: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Лента с новини"
 
@@ -3891,6 +3899,7 @@ msgstr "Предварително заглавие, проверката е в 
 
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:149
+#: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Известия за извънредни новини"
 
@@ -4294,39 +4303,49 @@ msgstr "Филтрирай"
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
 msgid "Checked events"
 msgstr "Проверени събития"
 
 #: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Последни събития с оценка, твърдения и медии."
 
 #: src/Display/EventsWidget.php:69
 #: src/Display/SidebarWidget.php:78
+#: assets/sidebar-blocks.js:21
 msgid "Title"
 msgstr "Заглавие"
 
 #: src/Display/EventsWidget.php:76
+#: assets/events-block.js:34
+#: assets/focus-block.js:31
 msgid "Number of events"
 msgstr "Брой събития"
 
 #: src/Display/EventsWidget.php:85
+#: assets/events-block.js:43
 msgid "Let visitors filter by section, rating and country"
 msgstr "Позволи на посетителите да филтрират по рубрика, оценка и държава"
 
 #: src/Display/EventsWidget.php:93
+#: assets/events-block.js:53
 msgid "As in the settings"
 msgstr "Както в настройките"
 
 #: src/Display/EventsWidget.php:100
+#: assets/events-block.js:83
 msgid "At most per source (0 = no limit)"
 msgstr "Най-много на източник (0 = без лимит)"
 
 #: src/Display/EventsWidget.php:101
+#: assets/events-block.js:91
 msgid "At most per section (0 = no limit)"
 msgstr "Най-много на рубрика (0 = без лимит)"
 
 #: src/Display/EventsWidget.php:116
+#: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Размествай източниците"
 
@@ -4434,10 +4453,12 @@ msgid "Fact check: %s"
 msgstr "Проверка на факти: %s"
 
 #: src/Display/SidebarWidget.php:86
+#: assets/sidebar-blocks.js:32
 msgid "Maximum number of entries"
 msgstr "Максимален брой записи"
 
 #: src/Display/SidebarWidget.php:96
+#: assets/sidebar-blocks.js:45
 msgid "Compact (for narrow columns)"
 msgstr "Компактно (за тесни колони)"
 
@@ -4687,6 +4708,7 @@ msgstr "Прилага правилата за ключови думи на вс
 
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
+#: assets/focus-block.js:49
 msgid "Running focus topics"
 msgstr "Текущи теми на фокус"
 
@@ -6149,3 +6171,68 @@ msgstr "Не е намерена подходяща версия."
 #: src/Update/GitHubUpdater.php:218
 msgid "GitHub cannot be reached."
 msgstr "GitHub не може да бъде достигнат."
+
+#: assets/banner-block.js:9
+msgid "Display"
+msgstr "Показване"
+
+#: assets/banner-block.js:12
+msgid "List"
+msgstr "Списък"
+
+#: assets/events-block.js:54
+msgid "Default"
+msgstr "По подразбиране"
+
+#: assets/events-block.js:64
+msgid "Section (slug), empty for all"
+msgstr "Рубрика (slug), празно за всички"
+
+#: assets/events-block.js:65
+msgid "Rating (slug), empty for all"
+msgstr "Оценка (slug), празно за всички"
+
+#: assets/events-block.js:66
+msgid "Country (slug), empty for all"
+msgstr "Държава (slug), празно за всички"
+
+#: assets/events-block.js:67
+msgid "Keywords (slugs separated by commas)"
+msgstr "Ключови думи (slug-ове, разделени със запетаи)"
+
+#: assets/events-block.js:68
+msgid "Focus topic (slug)"
+msgstr "Тема на фокус (slug)"
+
+#: assets/events-block.js:106
+msgid "Only the last days (0 = all)"
+msgstr "Само последните дни (0 = всички)"
+
+#: assets/focus-block.js:6
+msgid "Header and timeline of the events of a focus topic."
+msgstr "Заглавна част и хронология на събитията на тема на фокус."
+
+#: assets/focus-block.js:24
+msgid "Slug of the focus topic"
+msgstr "Slug на темата на фокус"
+
+#: assets/keywords-block.js:4
+#: assets/keywords-block.js:35
+msgid "Top keywords"
+msgstr "Топ ключови думи"
+
+#: assets/keywords-block.js:36
+msgid "Number of keywords"
+msgstr "Брой ключови думи"
+
+#: assets/keywords-block.js:37
+msgid "Days (0 = all)"
+msgstr "Дни (0 = всички)"
+
+#: assets/keywords-block.js:38
+msgid "At least this many posts"
+msgstr "Поне толкова публикации"
+
+#: assets/keywords-block.js:40
+msgid "Show the number of posts"
+msgstr "Показване на броя публикации"

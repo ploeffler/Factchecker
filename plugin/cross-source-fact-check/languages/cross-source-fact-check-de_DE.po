@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Deutsch\n"
 "Last-Translator: ploeffler\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T11:39:52+00:00\n"
+"PO-Revision-Date: 2026-12-22T12:42:32+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -68,6 +68,8 @@ msgstr "Import / Export"
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:104
 #: src/Admin/SettingsPage.php:1088
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -1316,6 +1318,7 @@ msgstr "So funktioniert es"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
+#: assets/how-block.js:3
 msgid "How does FactChecker work?"
 msgstr "Wie funktioniert FactChecker?"
 
@@ -1636,6 +1639,7 @@ msgstr "Filter"
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
+#: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Eilmeldung"
 
@@ -1923,6 +1927,7 @@ msgstr "Die Wortzahl ist eine Vorgabe an die KI, keine harte Grenze. Längere Te
 
 #: src/Admin/SettingsPage.php:651
 #: src/Display/EventsWidget.php:91
+#: assets/events-block.js:50
 msgid "Display style"
 msgstr "Darstellungsform"
 
@@ -2169,6 +2174,8 @@ msgstr "Beitrag"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: assets/focus-block.js:5
+#: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Schwerpunktthema"
 
@@ -2333,6 +2340,7 @@ msgid "Places, countries and institutions of your region, one per line; a traili
 msgstr "Orte, Länder und Institutionen deiner Region, eines je Zeile; * am Ende passt auf jede Endung. Dringende Ereignisse (Unwetter, Stromausfall, Großeinsatz …) dort werden ab der Mindestzahl an Medien zur Eilmeldung. Leer schaltet die Regel ab."
 
 #: src/Admin/SettingsPage.php:1064
+#: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
@@ -3891,6 +3899,7 @@ msgstr "Vorläufige Schlagzeile, Prüfung läuft"
 
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:149
+#: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Eilmeldungen"
 
@@ -4294,39 +4303,49 @@ msgstr "Filtern"
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
 msgid "Checked events"
 msgstr "Geprüfte Ereignisse"
 
 #: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Aktuelle Ereignisse mit Bewertung, Aussagen und Medien."
 
 #: src/Display/EventsWidget.php:69
 #: src/Display/SidebarWidget.php:78
+#: assets/sidebar-blocks.js:21
 msgid "Title"
 msgstr "Titel"
 
 #: src/Display/EventsWidget.php:76
+#: assets/events-block.js:34
+#: assets/focus-block.js:31
 msgid "Number of events"
 msgstr "Anzahl der Ereignisse"
 
 #: src/Display/EventsWidget.php:85
+#: assets/events-block.js:43
 msgid "Let visitors filter by section, rating and country"
 msgstr "Besucher können nach Ressort, Bewertung und Land filtern"
 
 #: src/Display/EventsWidget.php:93
+#: assets/events-block.js:53
 msgid "As in the settings"
 msgstr "Wie in den Einstellungen"
 
 #: src/Display/EventsWidget.php:100
+#: assets/events-block.js:83
 msgid "At most per source (0 = no limit)"
 msgstr "Höchstens pro Quelle (0 = kein Limit)"
 
 #: src/Display/EventsWidget.php:101
+#: assets/events-block.js:91
 msgid "At most per section (0 = no limit)"
 msgstr "Höchstens pro Ressort (0 = kein Limit)"
 
 #: src/Display/EventsWidget.php:116
+#: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Quellen mischen"
 
@@ -4434,10 +4453,12 @@ msgid "Fact check: %s"
 msgstr "Faktencheck: %s"
 
 #: src/Display/SidebarWidget.php:86
+#: assets/sidebar-blocks.js:32
 msgid "Maximum number of entries"
 msgstr "Höchstzahl der Einträge"
 
 #: src/Display/SidebarWidget.php:96
+#: assets/sidebar-blocks.js:45
 msgid "Compact (for narrow columns)"
 msgstr "Kompakt (für schmale Spalten)"
 
@@ -4687,6 +4708,7 @@ msgstr "Wendet die Stichwortregeln aller Schwerpunktthemen auf vorhandene Beitr�
 
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
+#: assets/focus-block.js:49
 msgid "Running focus topics"
 msgstr "Laufende Schwerpunktthemen"
 
@@ -6149,3 +6171,68 @@ msgstr "Kein passendes Release gefunden."
 #: src/Update/GitHubUpdater.php:218
 msgid "GitHub cannot be reached."
 msgstr "GitHub ist nicht erreichbar."
+
+#: assets/banner-block.js:9
+msgid "Display"
+msgstr "Anzeige"
+
+#: assets/banner-block.js:12
+msgid "List"
+msgstr "Liste"
+
+#: assets/events-block.js:54
+msgid "Default"
+msgstr "Standard"
+
+#: assets/events-block.js:64
+msgid "Section (slug), empty for all"
+msgstr "Ressort (Slug), leer für alle"
+
+#: assets/events-block.js:65
+msgid "Rating (slug), empty for all"
+msgstr "Bewertung (Slug), leer für alle"
+
+#: assets/events-block.js:66
+msgid "Country (slug), empty for all"
+msgstr "Land (Slug), leer für alle"
+
+#: assets/events-block.js:67
+msgid "Keywords (slugs separated by commas)"
+msgstr "Stichwörter (Slugs durch Kommas getrennt)"
+
+#: assets/events-block.js:68
+msgid "Focus topic (slug)"
+msgstr "Schwerpunktthema (Slug)"
+
+#: assets/events-block.js:106
+msgid "Only the last days (0 = all)"
+msgstr "Nur die letzten Tage (0 = alle)"
+
+#: assets/focus-block.js:6
+msgid "Header and timeline of the events of a focus topic."
+msgstr "Kopfbereich und Zeitleiste der Ereignisse eines Schwerpunktthemas."
+
+#: assets/focus-block.js:24
+msgid "Slug of the focus topic"
+msgstr "Slug des Schwerpunktthemas"
+
+#: assets/keywords-block.js:4
+#: assets/keywords-block.js:35
+msgid "Top keywords"
+msgstr "Top-Stichwörter"
+
+#: assets/keywords-block.js:36
+msgid "Number of keywords"
+msgstr "Anzahl der Stichwörter"
+
+#: assets/keywords-block.js:37
+msgid "Days (0 = all)"
+msgstr "Tage (0 = alle)"
+
+#: assets/keywords-block.js:38
+msgid "At least this many posts"
+msgstr "Mindestens so viele Beiträge"
+
+#: assets/keywords-block.js:40
+msgid "Show the number of posts"
+msgstr "Anzahl der Beiträge anzeigen"

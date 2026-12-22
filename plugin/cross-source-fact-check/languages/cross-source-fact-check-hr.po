@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Croatian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T11:39:52+00:00\n"
+"PO-Revision-Date: 2026-12-22T12:42:32+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -68,6 +68,8 @@ msgstr "Uvoz / izvoz"
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:104
 #: src/Admin/SettingsPage.php:1088
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Postavke"
 
@@ -1320,6 +1322,7 @@ msgstr "Kako funkcionira"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
+#: assets/how-block.js:3
 msgid "How does FactChecker work?"
 msgstr "Kako funkcionira FactChecker?"
 
@@ -1640,6 +1643,7 @@ msgstr "Filtri"
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
+#: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Aktualne vijesti"
 
@@ -1927,6 +1931,7 @@ msgstr "Broj riječi je smjernica za umjetnu inteligenciju, a ne čvrsto ograni�
 
 #: src/Admin/SettingsPage.php:651
 #: src/Display/EventsWidget.php:91
+#: assets/events-block.js:50
 msgid "Display style"
 msgstr "Stil prikaza"
 
@@ -2173,6 +2178,8 @@ msgstr "Objava"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: assets/focus-block.js:5
+#: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Fokusna tema"
 
@@ -2337,6 +2344,7 @@ msgid "Places, countries and institutions of your region, one per line; a traili
 msgstr "Mjesta, zemlje i institucije vaše regije, jedno po retku; završna * zamjenjuje bilo koji završetak. Hitni događaji tamo (oluje, nestanci struje, velike izvanredne situacije …) postaju aktualne vijesti već od minimalnog broja medijskih kuća. Prazno isključuje pravilo."
 
 #: src/Admin/SettingsPage.php:1064
+#: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
@@ -3901,6 +3909,7 @@ msgstr "Preliminarni naslov, provjera u tijeku"
 
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:149
+#: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Upozorenja o aktualnim vijestima"
 
@@ -4304,39 +4313,49 @@ msgstr "Filtriraj"
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
 msgid "Checked events"
 msgstr "Provjereni događaji"
 
 #: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Najnoviji događaji s ocjenom, tvrdnjama i medijskim kućama."
 
 #: src/Display/EventsWidget.php:69
 #: src/Display/SidebarWidget.php:78
+#: assets/sidebar-blocks.js:21
 msgid "Title"
 msgstr "Naslov"
 
 #: src/Display/EventsWidget.php:76
+#: assets/events-block.js:34
+#: assets/focus-block.js:31
 msgid "Number of events"
 msgstr "Broj događaja"
 
 #: src/Display/EventsWidget.php:85
+#: assets/events-block.js:43
 msgid "Let visitors filter by section, rating and country"
 msgstr "Neka posjetitelji filtriraju po rubrici, ocjeni i zemlji"
 
 #: src/Display/EventsWidget.php:93
+#: assets/events-block.js:53
 msgid "As in the settings"
 msgstr "Kao u postavkama"
 
 #: src/Display/EventsWidget.php:100
+#: assets/events-block.js:83
 msgid "At most per source (0 = no limit)"
 msgstr "Najviše po izvoru (0 = bez ograničenja)"
 
 #: src/Display/EventsWidget.php:101
+#: assets/events-block.js:91
 msgid "At most per section (0 = no limit)"
 msgstr "Najviše po rubrici (0 = bez ograničenja)"
 
 #: src/Display/EventsWidget.php:116
+#: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Izmiješaj izvore"
 
@@ -4445,10 +4464,12 @@ msgid "Fact check: %s"
 msgstr "Provjera činjenica: %s"
 
 #: src/Display/SidebarWidget.php:86
+#: assets/sidebar-blocks.js:32
 msgid "Maximum number of entries"
 msgstr "Najveći broj stavki"
 
 #: src/Display/SidebarWidget.php:96
+#: assets/sidebar-blocks.js:45
 msgid "Compact (for narrow columns)"
 msgstr "Kompaktno (za uske stupce)"
 
@@ -4698,6 +4719,7 @@ msgstr "Primjenjuje pravila ključnih riječi svih fokusnih tema na postojeće o
 
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
+#: assets/focus-block.js:49
 msgid "Running focus topics"
 msgstr "Aktivne fokusne teme"
 
@@ -6169,3 +6191,68 @@ msgstr "Nije pronađeno odgovarajuće izdanje."
 #: src/Update/GitHubUpdater.php:218
 msgid "GitHub cannot be reached."
 msgstr "GitHub nije dostupan."
+
+#: assets/banner-block.js:9
+msgid "Display"
+msgstr "Prikaz"
+
+#: assets/banner-block.js:12
+msgid "List"
+msgstr "Popis"
+
+#: assets/events-block.js:54
+msgid "Default"
+msgstr "Zadano"
+
+#: assets/events-block.js:64
+msgid "Section (slug), empty for all"
+msgstr "Rubrika (slug), prazno za sve"
+
+#: assets/events-block.js:65
+msgid "Rating (slug), empty for all"
+msgstr "Ocjena (slug), prazno za sve"
+
+#: assets/events-block.js:66
+msgid "Country (slug), empty for all"
+msgstr "Zemlja (slug), prazno za sve"
+
+#: assets/events-block.js:67
+msgid "Keywords (slugs separated by commas)"
+msgstr "Ključne riječi (slugovi odvojeni zarezima)"
+
+#: assets/events-block.js:68
+msgid "Focus topic (slug)"
+msgstr "Fokusna tema (slug)"
+
+#: assets/events-block.js:106
+msgid "Only the last days (0 = all)"
+msgstr "Samo posljednji dani (0 = svi)"
+
+#: assets/focus-block.js:6
+msgid "Header and timeline of the events of a focus topic."
+msgstr "Zaglavlje i vremenska crta događaja fokusne teme."
+
+#: assets/focus-block.js:24
+msgid "Slug of the focus topic"
+msgstr "Slug fokusne teme"
+
+#: assets/keywords-block.js:4
+#: assets/keywords-block.js:35
+msgid "Top keywords"
+msgstr "Glavne ključne riječi"
+
+#: assets/keywords-block.js:36
+msgid "Number of keywords"
+msgstr "Broj ključnih riječi"
+
+#: assets/keywords-block.js:37
+msgid "Days (0 = all)"
+msgstr "Dani (0 = svi)"
+
+#: assets/keywords-block.js:38
+msgid "At least this many posts"
+msgstr "Najmanje toliko objava"
+
+#: assets/keywords-block.js:40
+msgid "Show the number of posts"
+msgstr "Prikaži broj objava"
