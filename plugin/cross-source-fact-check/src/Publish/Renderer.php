@@ -1,8 +1,9 @@
 <?php
 /**
- * Post content for an event, laid out as a check report: lead (long headline), result
- * overview, evidence matrix (claim by source), quotes per claim to expand,
- * coverage by verifiable source attributes and the disclaimer.
+ * Post content for an event, laid out as a check report: lead (long headline), the
+ * Ampel summary of the claim statuses, result overview, evidence matrix (claim by
+ * source), quotes per claim to expand, coverage by verifiable source attributes
+ * and the disclaimer.
  *
  * @package Factchecker
  */
@@ -10,6 +11,7 @@
 namespace Factchecker\Publish;
 
 use Factchecker\Check\Anchor;
+use Factchecker\Check\ClaimStatus;
 use Factchecker\Check\Length;
 use Factchecker\Check\Rating;
 use Factchecker\Fetch\Tier;
@@ -28,7 +30,7 @@ final class Renderer {
 	 * Renders the post body.
 	 *
 	 * Data keys: summary, rating, status (new, checked, held), claims (text,
-	 * rating, flags, evidence: publisher, stance, quote, url, source),
+	 * rating, status, flags, evidence: publisher, stance, quote, url, source),
 	 * coverage (media, secured, owners, countries, independent), check (date,
 	 * sources, model, rules), conflicts (strings), articles (publisher, title,
 	 * url, time), sources (key, publisher, owner, financing, genre, country,
@@ -54,8 +56,9 @@ final class Renderer {
 		}
 		$out     = array_merge( $out, self::body( (string) ( $data['body'] ?? '' ) ) );
 		$sources = self::sources( $data );
-		$claims  = (array) ( $data['claims'] ?? array() );
-		$html    = self::overview( $data, $claims );
+		$claims  = self::claims_with_status( (array) ( $data['claims'] ?? array() ), $data );
+		$html    = self::summary( $data, $claims );
+		$html   .= self::overview( $data, $claims );
 		$html   .= self::conflicts( (array) ( $data['conflicts'] ?? array() ) );
 		$html   .= self::tier_note( $sources );
 		if ( $claims ) {
@@ -336,6 +339,184 @@ final class Renderer {
 	}
 
 	/**
+	 * Ampel: symbol and colour per status. The label is always written out, so the
+	 * colour is never the only carrier.
+	 */
+	public const AMPEL = array(
+		ClaimStatus::COVERED      => array( '✓', '--fc-official', '--fc-official-bg' ),
+		ClaimStatus::PARTIAL      => array( '◐', '--fc-single', '--fc-single-bg' ),
+		ClaimStatus::CONTRADICTED => array( '✕', '--fc-contradictory', '--fc-contradictory-bg' ),
+		ClaimStatus::CONFLICTING  => array( '✕', '--fc-contradictory', '--fc-contradictory-bg' ),
+		ClaimStatus::UNVERIFIABLE => array( '?', '--fc-neutral', '--fc-neutral-bg' ),
+		ClaimStatus::PENDING      => array( '?', '--fc-neutral', '--fc-neutral-bg' ),
+	);
+
+	/**
+	 * Status as an Ampel badge: symbol, label and colour.
+	 *
+	 * @param string $status Status key, empty while the check runs.
+	 * @param string $text   Text, the status label by default.
+	 */
+	public static function status_badge( string $status, string $text = '' ): string {
+		$key   = '' === $status ? ClaimStatus::PENDING : ( in_array( $status, ClaimStatus::KEYS, true ) ? $status : ClaimStatus::UNVERIFIABLE );
+		$ampel = self::AMPEL[ $key ];
+		$text  = '' !== $text ? $text : ClaimStatus::label( $key );
+		return '<span class="fc-badge fc-status" style="color:var(' . $ampel[1] . ');background:var(' . $ampel[2] . ')"><span aria-hidden="true">' . esc_html( $ampel[0] ) . '</span> ' . esc_html( $text ) . '</span>';
+	}
+
+	/**
+	 * Summary above the report block: one count per Ampel status, including the
+	 * statuses that do not occur, plus pending when the check waits for the daily
+	 * limit, and the date of the check.
+	 *
+	 * @param array<string,mixed>            $data   Event data.
+	 * @param array<int,array<string,mixed>> $claims Claims with status.
+	 */
+	public static function summary( array $data, array $claims ): string {
+		if ( ! $claims ) {
+			return '';
+		}
+		$counts = array_fill_keys( ClaimStatus::KEYS, 0 );
+		foreach ( $claims as $claim ) {
+			$status = (string) ( $claim['status'] ?? '' );
+			++$counts[ in_array( $status, ClaimStatus::KEYS, true ) ? $status : ClaimStatus::UNVERIFIABLE ];
+		}
+		$groups = array(
+			ClaimStatus::COVERED      => $counts[ ClaimStatus::COVERED ],
+			ClaimStatus::PARTIAL      => $counts[ ClaimStatus::PARTIAL ],
+			ClaimStatus::CONTRADICTED => $counts[ ClaimStatus::CONTRADICTED ] + $counts[ ClaimStatus::CONFLICTING ],
+			ClaimStatus::UNVERIFIABLE => $counts[ ClaimStatus::UNVERIFIABLE ],
+		);
+		if ( 0 < $counts[ ClaimStatus::PENDING ] ) {
+			$groups[ ClaimStatus::PENDING ] = $counts[ ClaimStatus::PENDING ];
+		}
+		$parts = array();
+		foreach ( $groups as $status => $count ) {
+			$parts[] = self::status_badge( $status, $count . ' ' . ClaimStatus::label( $status ) );
+		}
+		/* translators: %d: number of claims */
+		$head = sprintf( _n( '%d claim', '%d claims', count( $claims ), 'cross-source-fact-check' ), count( $claims ) );
+		$html = '<p class="fc-summary"><strong>' . esc_html( $head . ':' ) . '</strong> ' . implode( ' · ', $parts );
+		$date = self::summary_date( $data );
+		if ( '' !== $date ) {
+			/* translators: %s: date of the check */
+			$html .= ' <span class="fc-muted">' . esc_html( sprintf( __( 'As of: %s', 'cross-source-fact-check' ), $date ) ) . '</span>';
+		}
+		return $html . '</p>';
+	}
+
+	/**
+	 * Date of the check for the summary, empty when none is recorded.
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 */
+	private static function summary_date( array $data ): string {
+		$check = (array) ( $data['check'] ?? array() );
+		$value = $check['date'] ?? $data['checked_at'] ?? '';
+		$time  = is_numeric( $value ) ? (int) $value : (int) strtotime( (string) $value );
+		if ( $time < 1 ) {
+			return is_numeric( $value ) ? '' : (string) $value;
+		}
+		return (string) ( function_exists( 'wp_date' ) ? wp_date( 'j.n.Y', $time ) : gmdate( 'j.n.Y', $time ) );
+	}
+
+	/**
+	 * Claims with their status: a status stored with the review wins, otherwise
+	 * the fixed rules decide from the evidence.
+	 *
+	 * @param array<int,array<string,mixed>> $claims Claims.
+	 * @param array<string,mixed>            $data   Event data.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private static function claims_with_status( array $claims, array $data ): array {
+		$context = self::status_context( $data );
+		$pending = self::pending( $data );
+		foreach ( $claims as $i => $claim ) {
+			$stored = (string) ( $claim['status'] ?? '' );
+			if ( in_array( $stored, ClaimStatus::KEYS, true ) ) {
+				$claims[ $i ]['status'] = $stored;
+				continue;
+			}
+			$claims[ $i ]['status'] = self::status_from_rules( (array) $claim, $context, $pending );
+		}
+		return $claims;
+	}
+
+	/**
+	 * Status of one claim from the fixed rules of ClaimStatus.
+	 *
+	 * @param array<string,mixed> $claim   Claim with evidence.
+	 * @param array<mixed>        $context Clusters, anchors and teaser sources.
+	 * @param bool                $pending Whether the daily limit blocks the check.
+	 */
+	private static function status_from_rules( array $claim, array $context, bool $pending ): string {
+		$evidence = array();
+		foreach ( (array) ( $claim['evidence'] ?? array() ) as $e ) {
+			$evidence[] = array(
+				'source_id' => (string) ( $e['source'] ?? $e['source_id'] ?? '' ),
+				'stance'    => (string) ( $e['stance'] ?? '' ),
+				'quote'     => (string) ( $e['quote'] ?? '' ),
+			);
+		}
+		$status = ClaimStatus::status(
+			array(
+				'kind'     => (string) ( $claim['kind'] ?? 'tatsache' ),
+				'evidence' => $evidence,
+			),
+			$context[0],
+			$context[1],
+			$context[2],
+			$pending
+		);
+		return (string) $status['status'];
+	}
+
+	/**
+	 * Independence clusters, anchors and teaser sources by source key, as the
+	 * stored review uses them.
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 * @return array{0:array<string,string>,1:array<string,bool>,2:array<string,bool>}
+	 */
+	private static function status_context( array $data ): array {
+		$clusters   = array();
+		$anchors    = array();
+		$weak       = array();
+		$publishers = array();
+		foreach ( self::sources( $data ) as $source ) {
+			$key = (string) ( $source['key'] ?? '' );
+			if ( '' === $key ) {
+				continue;
+			}
+			$weak[ $key ]       = Tier::FULL !== (string) ( $source['tier'] ?? Tier::FULL );
+			$anchors[ $key ]    = self::anchor( $source )['anchor'];
+			$clusters[ $key ]   = $key;
+			$publishers[ $key ] = (string) ( $source['publisher'] ?? '' );
+		}
+		foreach ( (array) ( $data['shared'] ?? array() ) as $group ) {
+			$names = array_map( 'strval', (array) ( $group['publishers'] ?? array() ) );
+			$keys  = array_keys( array_intersect( $publishers, $names ) );
+			if ( count( $keys ) < 2 ) {
+				continue;
+			}
+			foreach ( $keys as $key ) {
+				$clusters[ $key ] = (string) $keys[0];
+			}
+		}
+		return array( $clusters, $anchors, $weak );
+	}
+
+	/**
+	 * Whether the check waits for the daily limit, so no claim is decided.
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 */
+	private static function pending( array $data ): bool {
+		$check = (array) ( $data['check'] ?? array() );
+		return ! empty( $data['pending'] ) || ! empty( $data['limit_reached'] ) || ! empty( $check['pending'] ) || ClaimStatus::PENDING === (string) ( $data['status'] ?? '' );
+	}
+
+	/**
 	 * Sources of the event, from the data or derived from the articles.
 	 *
 	 * @param array<string,mixed> $data Event data.
@@ -519,7 +700,12 @@ final class Renderer {
 			foreach ( (array) ( $claim['flags'] ?? array() ) as $flag ) {
 				$text .= '<br><small class="fc-flag">' . esc_html( self::flag( $flag ) ) . '</small>';
 			}
-			$html .= '<tr><th scope="row">' . $text . '<br>' . self::badge( (string) $claim['rating'] ) . '</th>';
+			$status = (string) ( $claim['status'] ?? '' );
+			$state  = self::status_badge( $status );
+			if ( '' !== (string) ( $claim['rating'] ?? '' ) && Rating::label( (string) $claim['rating'] ) !== ClaimStatus::label( $status ) ) {
+				$state .= ' ' . self::badge( (string) $claim['rating'] );
+			}
+			$html .= '<tr><th scope="row">' . $text . '<br>' . $state . '</th>';
 			foreach ( $shown as $source ) {
 				$stance = self::stance( $claim, $source );
 				$html  .= '<td class="fc-cell fc-m-' . $stance . '"><span aria-hidden="true">' . $marks[ $stance ][0] . '</span><span class="fc-sr">' . esc_html( $marks[ $stance ][1] ) . '</span></td>';
