@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Croatian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T09:20:31+00:00\n"
+"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -2478,11 +2478,9 @@ msgstr "Pojedinosti o feedu i izvoru"
 msgid "approved"
 msgstr "odobreno"
 
-
 #: src/Admin/SourcesAdmin.php:491
 msgid "blocked"
 msgstr "blokirano"
-
 
 #: src/Admin/SourcesAdmin.php:519
 msgid "Feed URL or address"
@@ -2562,11 +2560,9 @@ msgstr "Objave iz događaja o kojima ovaj izvor izvještava idu u ovu rubriku. �
 msgid "Image rights"
 msgstr "Prava na sliku"
 
-
 #: src/Admin/SourcesAdmin.php:554
 msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
 msgstr "Samo izvori s odobrenim pravima na sliku daju istaknutu sliku; nepoznati i blokirani izvori ne daju nijednu. To zamjenjuje stari prekidač „bez slika“."
-
 
 #: src/Admin/SourcesAdmin.php:555
 msgid "Options"
@@ -5379,21 +5375,17 @@ msgstr "Pronalazi objavljene objave bez istaknute slike. „Primijeni” prvo po
 msgid "Replace source images with unclear rights"
 msgstr "Zamijeni slike izvora s nejasnim pravima"
 
-
 #: src/Publish/ImageRepair.php:89
 msgid "Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library."
 msgstr "Pronalazi objave čija je istaknuta slika slika izvora bez odobrenih prava na sliku. Primijeni je zamjenjuje u fiksnom redoslijedu: slika odobrenog izvora, zatim Wikimedia Commons, zatim AI slika (unutar dnevne granice veze za slike) i zadana slika kao posljednja mogućnost, u malim paketima (kliknite ponovno za nastavak). Slike koje sami postavite preskaču se, a izvorna slika ostaje u medijskoj knjižnici."
-
 
 #: src/Publish/ImageRepair.php:92
 msgid "Catch up the picture briefing of older posts"
 msgstr "Nadoknadi opis slike starijih objava"
 
-
 #: src/Publish/ImageRepair.php:93
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Pronalazi objave čija je provjera starija od opisa slike. Pregled pokazuje broj AI poziva i procijenjeni trošak prije nego što se išta pita. Primijeni pita jednom po objavi, samo s naslovom i sažetkom, i sprema opis u provjeru (do 20 objava po kliku, kliknite ponovno za nastavak). Objave bez provjere preskaču se i ništa se ne pokreće samo."
-
 
 #: src/Publish/ImageRepair.php:211
 msgid "default image (no AI image because of the topic filter)"
@@ -5406,7 +5398,6 @@ msgstr "slika izvora"
 #: src/Publish/ImageRepair.php:215
 msgid "Commons image"
 msgstr "Commons slika"
-
 
 #: src/Publish/ImageRepair.php:216
 #: src/Publish/Images.php:423
@@ -5424,7 +5415,6 @@ msgstr "nije moguća nijedna slika"
 #: src/Publish/ImageRepair.php:702
 msgid "no picture briefing yet"
 msgstr "još nema opisa slike"
-
 
 #: src/Publish/ImageRepair.php:826
 msgid "Replace default images by AI images"
@@ -5466,7 +5456,6 @@ msgstr "%1$d objava bez istaknute slike: %2$d dobiva sliku izvora, %3$d zadanu s
 msgid "%d get a Commons image."
 msgstr "%d dobivaju Commons sliku."
 
-
 #: src/Publish/ImageRepair.php:858
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Nijedna veza za slike sada ne može raditi (ključ, granica ili dnevna granica): moguće su samo zadane slike i slike izvora."
@@ -5477,18 +5466,15 @@ msgstr "Nijedna veza za slike sada ne može raditi (ključ, granica ili dnevna g
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Nova slika na %1$d objava (izvorna ostaje u medijskoj knjižnici): %2$d dobilo je sliku izvora, Commons ili AI, %3$d samo zadanu sliku (još nema bolje slike ili je današnja AI granica iskorištena). %4$d objava još čeka: kliknite ponovno Primijeni za nastavak."
 
-
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
 #: src/Publish/ImageRepair.php:885
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d objava sa slikom izvora bez odobrenih prava na sliku: %2$d dobiva sliku odobrenog izvora, %3$d Commons sliku, %4$d zadanu sliku, %5$d AI sliku (%6$d više čekalo bi sutrašnju granicu, %7$d ne dobiva AI sliku zbog filtra tema). Trošak AI slika %8$s. AI slike još moguće danas: %9$s."
 
-
 #: src/Publish/ImageRepair.php:888
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Nijedna veza za slike sada ne može raditi (ključ, granica ili dnevna granica): moguće su samo zadane, izvorne i Commons slike."
-
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
 #: src/Publish/ImageRepair.php:909
@@ -5496,13 +5482,11 @@ msgstr "Nijedna veza za slike sada ne može raditi (ključ, granica ili dnevna g
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Opis slike dodan za %1$d objava (po jedan AI poziv). %2$d objava još čeka: kliknite ponovno Primijeni za nastavak. %3$d objava nije uspjelo."
 
-
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
 #: src/Publish/ImageRepair.php:922
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d objava bez opisa slike: po jedan AI poziv (samo naslov i sažetak), ukupno oko %2$d ulaznih i %3$d izlaznih tokena, %4$s (model %5$s). Još se ništa ne pita: Primijeni pokreće pozive, do 20 po kliku."
-
 
 #. translators: %d: number of posts shown
 #: src/Publish/ImageRepair.php:943

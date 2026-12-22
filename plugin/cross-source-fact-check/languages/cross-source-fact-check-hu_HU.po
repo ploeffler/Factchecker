@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Hungarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T09:20:31+00:00\n"
+"PO-Revision-Date: 2026-12-22T10:04:35+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -2473,11 +2473,9 @@ msgstr "Hírforrás és forrás részletei"
 msgid "approved"
 msgstr "jóváhagyva"
 
-
 #: src/Admin/SourcesAdmin.php:491
 msgid "blocked"
 msgstr "blokkolva"
-
 
 #: src/Admin/SourcesAdmin.php:519
 msgid "Feed URL or address"
@@ -2557,11 +2555,9 @@ msgstr "Azok a bejegyzések, amelyek olyan eseményekből származnak, amelyekr�
 msgid "Image rights"
 msgstr "Képhjogok"
 
-
 #: src/Admin/SourcesAdmin.php:554
 msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
 msgstr "Csak a jóváhagyott képhjogokkal rendelkező források adnak kiemelt képet; az ismeretlen és blokkolt források egyet sem. Ez helyettesíti a régi „nincs kép” kapcsolót."
-
 
 #: src/Admin/SourcesAdmin.php:555
 msgid "Options"
@@ -5365,21 +5361,17 @@ msgstr "Megkeresi a kiemelt kép nélküli közzétett bejegyzéseket. Az „Alk
 msgid "Replace source images with unclear rights"
 msgstr "A bizonytalan jogú forrásképek cseréje"
 
-
 #: src/Publish/ImageRepair.php:89
 msgid "Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library."
 msgstr "Megkeresi azokat a bejegyzéseket, amelyek kiemelt képe jóváhagyott képhjogok nélküli forrásból származó forráskép. Az Alkalmaz a rögzített sorrendben cseréli: jóváhagyott forrás képe, majd Wikimedia Commons, majd AI-kép (a képkapcsolat napi limitjén belül) és végül az alapértelmezett kép, kis csomagokban (kattintson újra a folytatáshoz). Az Ön által beállított képek kimaradnak, és az eredeti kép a médiatárban marad."
-
 
 #: src/Publish/ImageRepair.php:92
 msgid "Catch up the picture briefing of older posts"
 msgstr "A régebbi bejegyzések képi eligazításának pótlása"
 
-
 #: src/Publish/ImageRepair.php:93
 msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
 msgstr "Megkeresi azokat a bejegyzéseket, amelyek ellenőrzése a képi eligazítás előtti. Az előnézet megmutatja az AI-hívások számát és a becsült költséget, mielőtt bármit kérdezne. Az Alkalmaz bejegyzésenként egyszer kérdez, csak a címmel és az összefoglalóval, és eltárolja az eligazítást az ellenőrzésben (kattintásonként legfeljebb 20 bejegyzés, kattintson újra a folytatáshoz). Az ellenőrzés nélküli bejegyzések kimaradnak, és semmi nem fut magától."
-
 
 #: src/Publish/ImageRepair.php:211
 msgid "default image (no AI image because of the topic filter)"
@@ -5392,7 +5384,6 @@ msgstr "forráskép"
 #: src/Publish/ImageRepair.php:215
 msgid "Commons image"
 msgstr "Commons-kép"
-
 
 #: src/Publish/ImageRepair.php:216
 #: src/Publish/Images.php:423
@@ -5410,7 +5401,6 @@ msgstr "nem lehetséges kép"
 #: src/Publish/ImageRepair.php:702
 msgid "no picture briefing yet"
 msgstr "még nincs képi eligazítás"
-
 
 #: src/Publish/ImageRepair.php:826
 msgid "Replace default images by AI images"
@@ -5452,7 +5442,6 @@ msgstr "%1$d bejegyzés kiemelt kép nélkül: %2$d forrásképet kap, %3$d az a
 msgid "%d get a Commons image."
 msgstr "%d Commons-képet kap."
 
-
 #: src/Publish/ImageRepair.php:858
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Jelenleg egyetlen képkapcsolat sem futhat (kulcs, korlát vagy napi korlát): csak alapértelmezett és forrásképek lehetségesek."
@@ -5463,18 +5452,15 @@ msgstr "Jelenleg egyetlen képkapcsolat sem futhat (kulcs, korlát vagy napi kor
 msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
 msgstr "Új kép %1$d bejegyzésen (az eredeti a médiatárban marad): %2$d forrás-, Commons- vagy AI-képet kapott, %3$d csak az alapértelmezett képet (még nincs jobb kép, vagy a mai AI-limit elfogyott). %4$d bejegyzés még vár: kattintson újra az Alkalmaz gombra a folytatáshoz."
 
-
 #. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
 #: src/Publish/ImageRepair.php:885
 #, php-format
 msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
 msgstr "%1$d bejegyzés jóváhagyott képhjogok nélküli forrásképpel: %2$d jóváhagyott forrás képét kapja, %3$d Commons-képet, %4$d az alapértelmezett képet, %5$d AI-képet (%6$d további várna a holnapi limitre, %7$d nem kap AI-képet a témaszűrő miatt). Az AI-képek költsége %8$s. Ma még lehetséges AI-képek: %9$s."
 
-
 #: src/Publish/ImageRepair.php:888
 msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
 msgstr "Most egyetlen képkapcsolat sem futhat (kulcs, limit vagy napi limit): csak alapértelmezett, forrás- és Commons-képek lehetségesek."
-
 
 #. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
 #: src/Publish/ImageRepair.php:909
@@ -5482,13 +5468,11 @@ msgstr "Most egyetlen képkapcsolat sem futhat (kulcs, limit vagy napi limit): c
 msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
 msgstr "Képi eligazítás hozzáadva %1$d bejegyzéshez (egy-egy AI-hívás). %2$d bejegyzés még vár: kattintson újra az Alkalmaz gombra a folytatáshoz. %3$d bejegyzés sikertelen."
 
-
 #. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
 #: src/Publish/ImageRepair.php:922
 #, php-format
 msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
 msgstr "%1$d bejegyzés képi eligazítás nélkül: egy-egy AI-hívás (csak cím és összefoglaló), összesen körülbelül %2$d bemeneti és %3$d kimeneti token, %4$s (modell: %5$s). Még semmit nem kérdez: az Alkalmaz elindítja a hívásokat, kattintásonként legfeljebb 20-at."
-
 
 #. translators: %d: number of posts shown
 #: src/Publish/ImageRepair.php:943

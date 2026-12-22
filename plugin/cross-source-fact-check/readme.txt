@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -241,6 +241,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.13.0 =
+Image rights per source: all sources start as unknown, so no source image is used until you approve a source. Everything new is off until you use it.
 
 = 1.12.0 =
 New image source order with switches per step; the old modes stay as presets, so existing settings keep working. Images without a licensed source are no longer used as a default. Everything new is off until you use it.
