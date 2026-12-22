@@ -58,25 +58,53 @@ final class ImageButton {
 		$sens    = (string) ( $details['image_sensitivity'] ?? 'none' );
 		$out     = array();
 		if ( preg_match( Images::TOPIC_BLOCK, $title ) ) {
-			$out[] = array( 'code' => 'sensitive', 'text' => __( 'Violence, victims or the dead: no AI image.', 'cross-source-fact-check' ), 'overridable' => false );
+			$out[] = array(
+				'code'        => 'sensitive',
+				'text'        => __( 'Violence, victims or the dead: no AI image.', 'cross-source-fact-check' ),
+				'overridable' => false,
+			);
 		}
 		if ( '' === $scene && Images::person_topic( $title ) ) {
 			// Minors and missing persons get a neutral place picture only; without a known place there is nothing to show.
-			$out[] = array( 'code' => 'person', 'text' => __( 'Minors or missing persons without a known place: only a place picture is allowed, and there is no place.', 'cross-source-fact-check' ), 'overridable' => false );
+			$out[] = array(
+				'code'        => 'person',
+				'text'        => __( 'Minors or missing persons without a known place: only a place picture is allowed, and there is no place.', 'cross-source-fact-check' ),
+				'overridable' => false,
+			);
 		} elseif ( '' === $scene ) {
-			$out[] = array( 'code' => 'no_scene', 'text' => __( 'No picture type and no known place: no scene possible.', 'cross-source-fact-check' ), 'overridable' => false );
+			$out[] = array(
+				'code'        => 'no_scene',
+				'text'        => __( 'No picture type and no known place: no scene possible.', 'cross-source-fact-check' ),
+				'overridable' => false,
+			);
 		} elseif ( ! Images::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), $sens, (string) ( $details['image_kind'] ?? '' ), $neutral['place'] ) ) {
-			$out[] = array( 'code' => 'topic', 'text' => __( 'Topic filter: the model said no, or the scene names people.', 'cross-source-fact-check' ), 'overridable' => Images::overridable( $title, $scene, $sens ) );
+			$out[] = array(
+				'code'        => 'topic',
+				'text'        => __( 'Topic filter: the model said no, or the scene names people.', 'cross-source-fact-check' ),
+				'overridable' => Images::overridable( $title, $scene, $sens ),
+			);
 		}
 		$tried = (int) get_post_meta( $post_id, '_fc_image_tried', true );
 		if ( $tried && time() - $tried < 12 * HOUR_IN_SECONDS ) {
-			$out[] = array( 'code' => 'retry', 'text' => __( 'Tried less than 12 hours ago.', 'cross-source-fact-check' ), 'overridable' => true );
+			$out[] = array(
+				'code'        => 'retry',
+				'text'        => __( 'Tried less than 12 hours ago.', 'cross-source-fact-check' ),
+				'overridable' => true,
+			);
 		}
 		if ( ! Images::ai_ready() ) {
-			$out[] = array( 'code' => 'limit', 'text' => __( 'The image connection has no key, is switched off or has reached its daily limit.', 'cross-source-fact-check' ), 'overridable' => false );
+			$out[] = array(
+				'code'        => 'limit',
+				'text'        => __( 'The image connection has no key, is switched off or has reached its daily limit.', 'cross-source-fact-check' ),
+				'overridable' => false,
+			);
 		}
 		if ( ! Badge::available() ) {
-			$out[] = array( 'code' => 'badge', 'text' => __( 'The server cannot draw the AI mark (GD functions missing).', 'cross-source-fact-check' ), 'overridable' => false );
+			$out[] = array(
+				'code'        => 'badge',
+				'text'        => __( 'The server cannot draw the AI mark (GD functions missing).', 'cross-source-fact-check' ),
+				'overridable' => false,
+			);
 		}
 		return $out;
 	}
@@ -110,7 +138,12 @@ final class ImageButton {
 	 * @param array<int,array{code:string,text:string,overridable:bool}> $reasons Reasons.
 	 */
 	private static function explain( int $id, array $reasons ): void {
-		$base = array( 'action' => self::ACTION, 'post' => $id, '_wpnonce' => wp_create_nonce( self::ACTION . '_' . $id ), 'confirm' => 1 );
+		$base = array(
+			'action'   => self::ACTION,
+			'post'     => $id,
+			'_wpnonce' => wp_create_nonce( self::ACTION . '_' . $id ),
+			'confirm'  => 1,
+		);
 		$can  = array_filter( $reasons, static fn( array $r ): bool => $r['overridable'] );
 		echo '<div class="wrap"><h1>' . esc_html__( 'Create image', 'cross-source-fact-check' ) . '</h1>';
 		echo '<details open><summary>' . esc_html__( 'Why there is no AI image yet', 'cross-source-fact-check' ) . '</summary><ul>';

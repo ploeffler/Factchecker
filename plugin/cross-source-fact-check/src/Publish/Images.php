@@ -669,9 +669,10 @@ final class Images {
 		if ( $override && ! $suitable ) {
 			$suitable = self::overridable( $title, $scene, (string) ( $details['image_sensitivity'] ?? 'none' ) );
 		}
-		$ai_able    = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
-		$queries    = self::commons_queries( $details );
-		$order      = self::order(
+
+		$ai_able = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
+		$queries = self::commons_queries( $details );
+		$order   = self::order(
 			self::mode(),
 			array(
 				'source'  => null !== $source,
