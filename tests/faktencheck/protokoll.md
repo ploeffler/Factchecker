@@ -13,3 +13,4 @@
 - Alle Einträge: `bestaetigt: false`
 
 - Bestätigung: Peter hat alle 50 Einträge bestätigt (2026-12-22). Beitrag 984 wurde von KI „nicht belegbar“ auf „gedeckt“ korrigiert.
+- Gesamteinstufung: Peter hat 926 und 735 von „nicht belegbar“ auf „teilweise“ gesetzt (2026-12-22).
