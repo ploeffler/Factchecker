@@ -38,6 +38,7 @@ final class Page {
 	public static function init(): void {
 		add_shortcode( 'factchecker_focus', array( self::class, 'render' ) );
 		add_shortcode( 'factchecker_focus_running', array( self::class, 'running' ) );
+		add_shortcode( 'factchecker_focus_home', array( self::class, 'home' ) );
 		wp_register_script( 'factchecker-focus-block', plugins_url( 'assets/focus-block.js', FACTCHECKER_FILE ), array( 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-components', 'wp-block-editor', 'wp-server-side-render' ), FACTCHECKER_VERSION, true );
 		wp_set_script_translations( 'factchecker-focus-block', 'cross-source-fact-check', FACTCHECKER_DIR . 'languages' );
 		register_block_type(
@@ -310,5 +311,144 @@ final class Page {
 			$items .= '<li><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a> <span class="fc-muted">(' . (int) $term->count . ')</span></li>';
 		}
 		return '' === $items ? '' : '<ul class="fc-focus-running">' . $items . '</ul>';
+	}
+
+	/**
+	 * Section for the front page, placed below the grid: two rows of two topic cards
+	 * (titles only, at most five each), then two wide cards (image left, title right,
+	 * a box with at most five titles beside it). An article appears only once in it,
+	 * and the newest articles of the grid above are left out.
+	 *
+	 * Shortcode [factchecker_focus_home grid="10"]; grid is the number of cards above.
+	 *
+	 * @param array<string,mixed>|string $atts Attributes.
+	 * @return string
+	 */
+	public static function home( $atts = array() ): string {
+		$atts  = array_merge(
+			array( 'grid' => 10 ),
+			is_array( $atts ) ? $atts : array()
+		);
+		$used  = get_posts(
+			array(
+				'post_type'              => 'post',
+				'post_status'            => 'publish',
+				'posts_per_page'         => max( 0, (int) $atts['grid'] ),
+				'fields'                 => 'ids',
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false,
+			)
+		);
+		$used  = array_map( 'intval', is_array( $used ) ? $used : array() );
+		$used  = array_values( array_unique( array_merge( $used, \Factchecker\Display\HomeFeed::shown_ids() ) ) );
+		$terms = get_terms(
+			array(
+				'taxonomy'   => Focus::TAXONOMY,
+				'hide_empty' => true,
+				'orderby'    => 'count',
+				'order'      => 'DESC',
+			)
+		);
+		if ( ! is_array( $terms ) || array() === $terms ) {
+			return '';
+		}
+		Frontend::enqueue();
+
+		// Each topic gets its own list of up to five titles; an article already used is skipped.
+		$lists = array();
+		foreach ( $terms as $term ) {
+			if ( count( $lists ) >= 6 ) {
+				break;
+			}
+			$query = new \WP_Query(
+				array(
+					'post_type'              => 'post',
+					'post_status'            => 'publish',
+					'posts_per_page'         => 5,
+					'post__not_in'           => $used,
+					'no_found_rows'          => true,
+					'update_post_term_cache' => false,
+					'tax_query'              => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one focus topic.
+						array(
+							'taxonomy' => Focus::TAXONOMY,
+							'field'    => 'term_id',
+							'terms'    => (int) $term->term_id,
+						),
+					),
+				)
+			);
+			if ( ! $query->have_posts() ) {
+				continue;
+			}
+			$posts   = $query->posts;
+			$ids     = array_map( 'intval', wp_list_pluck( $posts, 'ID' ) );
+			$used    = array_merge( $used, $ids );
+			$lists[] = array(
+				'term'  => $term,
+				'posts' => $posts,
+			);
+		}
+		if ( count( $lists ) < 2 ) {
+			return '';
+		}
+
+		$pairs = array_slice( $lists, 0, 4 );
+		$wide  = array_slice( $lists, 4, 2 );
+
+		$html  = '<div class="fc-focus-home">';
+		$html .= '<div class="fc-focus-pairs">';
+		foreach ( $pairs as $block ) {
+			$html .= self::topic_card( $block['term'], $block['posts'] );
+		}
+		$html .= '</div>';
+		foreach ( $wide as $block ) {
+			$html .= self::wide_card( $block['term'], $block['posts'] );
+		}
+		$html .= '</div>';
+		return $html;
+	}
+
+	/**
+	 * Topic card with the titles of up to five articles.
+	 *
+	 * @param \WP_Term  $term  Topic.
+	 * @param \WP_Post[] $posts Articles.
+	 * @return string
+	 */
+	private static function topic_card( \WP_Term $term, array $posts ): string {
+		$items = '';
+		foreach ( $posts as $post ) {
+			$items .= '<li><a href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a></li>';
+		}
+		return '<section class="fc-focus-topic"><h3><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a></h3><ul>' . $items . '</ul></section>';
+	}
+
+	/**
+	 * Wide card: image and topic title on the left, a box with up to five titles on the right.
+	 *
+	 * @param \WP_Term  $term  Topic.
+	 * @param \WP_Post[] $posts Articles.
+	 * @return string
+	 */
+	private static function wide_card( \WP_Term $term, array $posts ): string {
+		$image = '';
+		foreach ( $posts as $post ) {
+			if ( has_post_thumbnail( $post ) ) {
+				$image = get_the_post_thumbnail(
+					$post,
+					'medium_large',
+					array(
+						'alt'     => '',
+						'loading' => 'lazy',
+					)
+				);
+				break;
+			}
+		}
+		$items = '';
+		foreach ( $posts as $post ) {
+			$items .= '<li><a href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a></li>';
+		}
+		return '<section class="fc-focus-wide"><a class="fc-focus-wide__media" href="' . esc_url( (string) get_term_link( $term ) ) . '">' . $image . '</a><h3 class="fc-focus-wide__title"><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a></h3><ul class="fc-focus-wide__list">' . $items . '</ul></section>';
 	}
 }
