@@ -148,6 +148,99 @@ final class Style {
 	}
 
 	/**
+	 * CSS of the focus topic list: rows with a picture are about twice as high,
+	 * the subtitle sits small under the title, the accordion arrow stays on the right.
+	 */
+	public static function focus_list_css(): string {
+		return <<<'CSS'
+.fc-focus-list--list .fc-focus-list__item {
+	min-height: 2.6em;
+}
+.fc-focus-list--list .fc-focus-list__item:has(.fc-focus-list__media) {
+	min-height: 5.2em;
+	align-items: center;
+}
+.fc-focus-list__sub {
+	display: -webkit-box;
+	font-size: .8em;
+	line-height: 1.35;
+	margin-top: .15em;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+.fc-focus-list details {
+	margin-top: .5em;
+	border-top: 1px solid var(--fc-line);
+}
+.fc-focus-list details > summary {
+	display: flex;
+	align-items: center;
+	gap: .5em;
+	padding: .45em 0;
+	font-weight: 600;
+	line-height: 1.3;
+	list-style: none;
+	cursor: pointer;
+}
+.fc-focus-list details > summary::-webkit-details-marker {
+	display: none;
+}
+.fc-focus-list details > summary::after {
+	content: "";
+	flex: 0 0 auto;
+	width: .5em;
+	height: .5em;
+	margin-inline-start: auto;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform .15s ease-in-out;
+}
+.fc-focus-list details[open] > summary::after {
+	transform: rotate(-135deg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-focus-list details > summary::after {
+		transition: none;
+	}
+}
+@media (max-width: 600px) {
+	.fc-focus-list--grid,
+	.fc-focus-list--cards {
+		gap: .9em;
+	}
+	.fc-focus-list--list .fc-focus-list__media {
+		flex-basis: 6.5em;
+	}
+	.fc-focus-list--list .fc-focus-list__item:has(.fc-focus-list__media) {
+		min-height: 4.4em;
+	}
+	.fc-focus-list details > summary {
+		width: 100%;
+	}
+}
+CSS;
+	}
+
+	/**
+	 * Adds the focus list CSS to the frontend stylesheet, which prints it only where it is loaded.
+	 */
+	public static function focus_list_style(): void {
+		if ( ! wp_style_is( Frontend::STYLE, 'registered' ) ) {
+			return;
+		}
+		wp_add_inline_style( Frontend::STYLE, self::focus_list_css() );
+	}
+
+	/**
+	 * Hooks the focus list style.
+	 */
+	public static function register(): void {
+		add_action( 'wp_enqueue_scripts', array( self::class, 'focus_list_style' ), 20 );
+	}
+
+	/**
 	 * Preview of a style with the sample report, in a light and a dark frame.
 	 *
 	 * @param string $style Style key.
@@ -166,3 +259,6 @@ final class Style {
 		return $out . '</div>';
 	}
 }
+
+// Issue #347 allows this file only, so the class hooks its focus list style itself.
+Style::register();
