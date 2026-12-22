@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.11.2
+Stable tag: 1.12.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -88,6 +88,15 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.12.0 =
+* New: a daily start counter for OpenHands sessions with a cost hint (quota), and a session limit with a model handover.
+* New: a health block for the OpenHands connection (shows what is missing before a run starts).
+* New: alarm feeds can be assigned to an existing event as an official confirmation (1.11 decision #213).
+* New: the image briefing for event images, with a rule that blocks violent scenes.
+* New: Wikimedia Commons as an image source (licensed images only).
+* New: a clear order of image sources with one switch per step (licensed source image, Commons, AI scene, default image last). The four old modes stay as presets. Sensitive topics use only the licensed step or the default image.
+* New: the sandbox can be warmed up when a run starts.
 
 = 1.11.2 =
 * Fix: saving the settings no longer lands on options.php; forms outside the settings form are focused correctly.
@@ -224,6 +233,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.12.0 =
+New image source order with switches per step; the old modes stay as presets, so existing settings keep working. Images without a licensed source are no longer used as a default. Everything new is off until you use it.
 
 = 1.11.2 =
 Fix for the settings save, nothing else changes.
