@@ -325,11 +325,11 @@ final class Page {
 	 * @return string
 	 */
 	public static function home( $atts = array() ): string {
-		$atts = array_merge(
+		$atts  = array_merge(
 			array( 'grid' => 10 ),
 			is_array( $atts ) ? $atts : array()
 		);
-		$used = get_posts(
+		$used  = get_posts(
 			array(
 				'post_type'              => 'post',
 				'post_status'            => 'publish',
@@ -380,9 +380,9 @@ final class Page {
 			if ( ! $query->have_posts() ) {
 				continue;
 			}
-			$posts = $query->posts;
-			$ids   = array_map( 'intval', wp_list_pluck( $posts, 'ID' ) );
-			$used  = array_merge( $used, $ids );
+			$posts   = $query->posts;
+			$ids     = array_map( 'intval', wp_list_pluck( $posts, 'ID' ) );
+			$used    = array_merge( $used, $ids );
 			$lists[] = array(
 				'term'  => $term,
 				'posts' => $posts,
@@ -395,7 +395,7 @@ final class Page {
 		$pairs = array_slice( $lists, 0, 4 );
 		$wide  = array_slice( $lists, 4, 2 );
 
-		$html = '<div class="fc-focus-home">';
+		$html  = '<div class="fc-focus-home">';
 		$html .= '<div class="fc-focus-pairs">';
 		foreach ( $pairs as $block ) {
 			$html .= self::topic_card( $block['term'], $block['posts'] );
@@ -434,7 +434,14 @@ final class Page {
 		$image = '';
 		foreach ( $posts as $post ) {
 			if ( has_post_thumbnail( $post ) ) {
-				$image = get_the_post_thumbnail( $post, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
+				$image = get_the_post_thumbnail(
+					$post,
+					'medium_large',
+					array(
+						'alt'     => '',
+						'loading' => 'lazy',
+					)
+				);
 				break;
 			}
 		}

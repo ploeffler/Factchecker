@@ -88,7 +88,7 @@ final class HomeFeed {
 				break;
 			}
 			self::$shown = array_merge( self::$shown, array_map( static fn( $post ) => (int) $post->ID, $take ) );
-			$html .= self::row( $kind, $take );
+			$html       .= self::row( $kind, $take );
 		}
 		$html .= '</div>';
 		return $html;
@@ -126,7 +126,15 @@ final class HomeFeed {
 	 * @return string
 	 */
 	private static function card( \WP_Post $post ): string {
-		$image = has_post_thumbnail( $post ) ? get_the_post_thumbnail( $post, 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'class' => 'fc-feed-card__img' ) ) : '';
+		$image = has_post_thumbnail( $post ) ? get_the_post_thumbnail(
+			$post,
+			'medium_large',
+			array(
+				'alt'     => '',
+				'loading' => 'lazy',
+				'class'   => 'fc-feed-card__img',
+			)
+		) : '';
 		return '<article class="fc-feed-card"><a class="fc-feed-card__media" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . $image . '</a><h3 class="fc-feed-card__title"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a></h3><time class="fc-feed-card__date" datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( get_the_date( '', $post ) ) . '</time></article>';
 	}
 }
