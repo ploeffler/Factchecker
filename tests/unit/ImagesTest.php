@@ -251,4 +251,63 @@ final class ImagesTest extends TestCase {
 		$this->assertGreaterThan( strpos( $code, 'self::generate(' ), strpos( $code, "'_fc_image_tried', time()" ), 'the try is noted after the AI call' );
 		$this->assertGreaterThan( strpos( $code, 'self::download(' ), strpos( $code, "'_fc_image_tried', time()" ), 'the try is noted after the download' );
 	}
+
+	public function test_source_images_come_only_from_released_sources(): void {
+		$GLOBALS['fc_test_meta'] = array(
+			1 => array( 'fc_image_rights' => 'approved' ),
+			2 => array( 'fc_image_rights' => 'blocked' ),
+			3 => array(),
+		);
+		$row = static fn( int $id, string $image ): array => array(
+			'image_url' => $image,
+			'publisher' => 's' . $id,
+			'source_id' => $id,
+			'url'       => 'https://s' . $id . '.example/1',
+		);
+		$this->assertSame( 's1', Images::pick( array( $row( 1, 'https://s1.example/2024/05/tracks.jpg' ) ) )['publisher'], 'a released source delivers its image' );
+		$this->assertNull( Images::pick( array( $row( 2, 'https://s2.example/2024/05/tracks.jpg' ) ) ), 'a blocked source delivers no source image' );
+		$this->assertNull( Images::pick( array( $row( 3, 'https://s3.example/2024/05/tracks.jpg' ) ) ), 'an unknown source delivers no source image' );
+		$GLOBALS['fc_test_meta'] = array();
+	}
+
+	public function test_logos_and_placeholders_are_no_source_image(): void {
+		$all = static fn( int $id ): bool => true;
+		$row = static fn( string $image ): array => array(
+			'image_url' => $image,
+			'publisher' => 'a',
+			'source_id' => 1,
+			'url'       => 'https://a.example/1',
+		);
+		foreach ( array( 'https://a.example/logo.png', 'https://a.example/2024/05/Logo-1200x675.png', 'https://a.example/placeholder.jpg', 'https://a.example/img/platzhalter.png', 'https://a.example/assets/site-icon.svg.png', 'https://a.example/no-image.jpg', 'https://a.example/favicon.png' ) as $url ) {
+			$this->assertTrue( Images::placeholder( $url ), $url );
+			$this->assertNull( Images::pick( array( $row( $url ) ), $all ), $url );
+		}
+		foreach ( array( 'https://a.example/2024/05/railway-tracks.jpg', 'https://a.example/fotos/logistik-halle.jpg', 'https://a.example/bilder/kathedrale.png?w=1200' ) as $url ) {
+			$this->assertFalse( Images::placeholder( $url ), $url );
+			$this->assertNotNull( Images::pick( array( $row( $url ) ), $all ), $url );
+		}
+	}
+
+	public function test_an_image_a_source_uses_twice_is_its_placeholder(): void {
+		$all = static fn( int $id ): bool => true;
+		$row = static fn( int $id, string $image, string $url ): array => array(
+			'image_url' => $image,
+			'publisher' => 's' . $id,
+			'source_id' => $id,
+			'url'       => $url,
+		);
+		$shared = $row( 1, 'https://a.example/2024/05/social.jpg', 'https://a.example/1' );
+		$again  = $row( 1, 'https://a.example/2024/05/social.jpg?w=600', 'https://a.example/2' );
+		$photo  = $row( 2, 'https://b.example/2024/05/tracks.jpg', 'https://b.example/1' );
+		$this->assertNull( Images::pick( array( $shared, $again ), $all ), 'the same image for two articles of one source is a placeholder' );
+		$this->assertSame( 's2', Images::pick( array( $shared, $again, $photo ), $all )['publisher'] );
+		$this->assertSame( 's1', Images::pick( array( $shared, $row( 3, 'https://a.example/2024/05/social.jpg', 'https://c.example/1' ) ), $all )['publisher'], 'the same image from two sources is no placeholder' );
+	}
+
+	public function test_source_images_need_at_least_1000_pixels(): void {
+		$this->assertSame( 1000, Images::MIN_WIDTH );
+		$m    = new ReflectionMethod( Images::class, 'download' );
+		$code = implode( '', array_slice( file( $m->getFileName() ), $m->getStartLine() - 1, $m->getEndLine() - $m->getStartLine() + 1 ) );
+		$this->assertStringContainsString( '$info[0] < self::MIN_WIDTH', $code, 'the download rejects images narrower than the minimum' );
+	}
 }
