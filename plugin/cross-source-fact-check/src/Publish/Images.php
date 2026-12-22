@@ -642,7 +642,11 @@ final class Images {
 		$id = 0;
 		foreach ( $order as $stage ) {
 			if ( 'source' === $stage && $source ) {
-				$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
+				$tmp = self::download( $source['url'] );
+				if ( '' !== $tmp && ! empty( $source['secured'] ) ) {
+					Badge::source_bar( $tmp, (string) $source['publisher'] ); // Name of a secured source along the bottom edge.
+				}
+				$id = self::sideload( $tmp, $post_id, $source['url'], $title );
 				if ( $id ) {
 					self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
 					break;

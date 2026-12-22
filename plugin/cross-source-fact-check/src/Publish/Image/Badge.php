@@ -63,6 +63,54 @@ final class Badge {
 	}
 
 	/**
+	 * Draws a dark bar with the name of the source along the bottom edge (source images from secured sources).
+	 *
+	 * The text uses GD's built-in font, so it is limited to Latin-1; other letters become "?".
+	 *
+	 * @param string $file Image file (JPEG, PNG, WebP, GIF), replaced by a PNG.
+	 * @param string $text Source name.
+	 * @return bool Whether the bar is in the file.
+	 */
+	public static function source_bar( string $file, string $text ): bool {
+		$text = trim( preg_replace( '/\s+/u', ' ', $text ) );
+		if ( ! self::available() || '' === $text ) {
+			return false;
+		}
+		$raw = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- temporary local file.
+		$img = false !== $raw ? @imagecreatefromstring( $raw ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- broken files are rejected.
+		if ( ! $img ) {
+			return false;
+		}
+		$w   = imagesx( $img );
+		$h   = imagesy( $img );
+		$bar = max( 20, (int) round( $w * 0.045 ) );
+		imagealphablending( $img, true );
+		imagefilledrectangle( $img, 0, $h - $bar, $w - 1, $h - 1, imagecolorallocatealpha( $img, 20, 20, 28, 12 ) );
+		// Text: drawn small with the built-in font, then scaled up to the bar.
+		$font  = 5;
+		$latin = mb_convert_encoding( mb_substr( $text, 0, 120 ), 'ISO-8859-1', 'UTF-8' );
+		$tw    = max( 1, strlen( $latin ) * imagefontwidth( $font ) );
+		$th    = imagefontheight( $font );
+		$small = imagecreatetruecolor( $tw, $th );
+		imagefill( $small, 0, 0, imagecolorallocate( $small, 0, 0, 0 ) );
+		imagestring( $small, $font, 0, 0, $latin, imagecolorallocate( $small, 255, 255, 255 ) );
+		$th_out = (int) round( $bar * 0.5 );
+		$tw_out = (int) round( $tw * $th_out / $th );
+		$max_w  = $w - 2 * self::margin( $w );
+		if ( $tw_out > $max_w ) {
+			$tw_out = $max_w;
+			$th_out = (int) round( $th * $tw_out / $tw );
+		}
+		$x = (int) round( ( $w - $tw_out ) / 2 );
+		$y = (int) round( $h - $bar + ( $bar - $th_out ) / 2 );
+		imagecopyresampled( $img, $small, $x, $y, 0, 0, $tw_out, $th_out, $tw, $th );
+		imagedestroy( $small );
+		$ok = imagepng( $img, $file, 6 );
+		imagedestroy( $img );
+		return $ok;
+	}
+
+	/**
 	 * Distance of the mark from the top and left edge: a safe zone, because
 	 * themes crop the picture (object-fit: cover) in cards and lists, a 16:9
 	 * picture in a 4:3 card loses 12.5 % on each side.
