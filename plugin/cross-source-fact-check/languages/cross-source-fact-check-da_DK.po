@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Danish (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T11:39:53+00:00\n"
+"PO-Revision-Date: 2026-12-22T12:42:32+00:00\n"
 "POT-Creation-Date: 2026-12-22T09:24:52+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.12.0\n"
@@ -68,6 +68,8 @@ msgstr "Import / eksport"
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:104
 #: src/Admin/SettingsPage.php:1088
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Indstillinger"
 
@@ -1316,6 +1318,7 @@ msgstr "Sådan fungerer det"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
+#: assets/how-block.js:3
 msgid "How does FactChecker work?"
 msgstr "Hvordan fungerer FactChecker?"
 
@@ -1636,6 +1639,7 @@ msgstr "Filtre"
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
+#: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Breaking news"
 
@@ -1923,6 +1927,7 @@ msgstr "Ordtallet er en rettesnor for AI'en, ikke en hård grænse. Længere tek
 
 #: src/Admin/SettingsPage.php:651
 #: src/Display/EventsWidget.php:91
+#: assets/events-block.js:50
 msgid "Display style"
 msgstr "Visningsstil"
 
@@ -2169,6 +2174,8 @@ msgstr "Indlæg"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: assets/focus-block.js:5
+#: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Fokusemne"
 
@@ -2333,6 +2340,7 @@ msgid "Places, countries and institutions of your region, one per line; a traili
 msgstr "Steder, lande og institutioner i din region, ét pr. linje; en afsluttende * matcher enhver slutning. Akutte begivenheder der (storme, strømafbrydelser, større nødsituationer …) bliver breaking news fra det mindste antal medier. Tomt felt slår reglen fra."
 
 #: src/Admin/SettingsPage.php:1064
+#: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
@@ -3891,6 +3899,7 @@ msgstr "Foreløbig overskrift, kontrol i gang"
 
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:149
+#: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Breaking news-alarmer"
 
@@ -4294,39 +4303,49 @@ msgstr "Filter"
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
 msgid "Checked events"
 msgstr "Kontrollerede begivenheder"
 
 #: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Seneste begivenheder med vurdering, udsagn og medier."
 
 #: src/Display/EventsWidget.php:69
 #: src/Display/SidebarWidget.php:78
+#: assets/sidebar-blocks.js:21
 msgid "Title"
 msgstr "Titel"
 
 #: src/Display/EventsWidget.php:76
+#: assets/events-block.js:34
+#: assets/focus-block.js:31
 msgid "Number of events"
 msgstr "Antal begivenheder"
 
 #: src/Display/EventsWidget.php:85
+#: assets/events-block.js:43
 msgid "Let visitors filter by section, rating and country"
 msgstr "Lad besøgende filtrere efter afsnit, vurdering og land"
 
 #: src/Display/EventsWidget.php:93
+#: assets/events-block.js:53
 msgid "As in the settings"
 msgstr "Som i indstillingerne"
 
 #: src/Display/EventsWidget.php:100
+#: assets/events-block.js:83
 msgid "At most per source (0 = no limit)"
 msgstr "Højst pr. kilde (0 = ingen grænse)"
 
 #: src/Display/EventsWidget.php:101
+#: assets/events-block.js:91
 msgid "At most per section (0 = no limit)"
 msgstr "Højst pr. afsnit (0 = ingen grænse)"
 
 #: src/Display/EventsWidget.php:116
+#: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Bland kilder"
 
@@ -4434,10 +4453,12 @@ msgid "Fact check: %s"
 msgstr "Faktatjek: %s"
 
 #: src/Display/SidebarWidget.php:86
+#: assets/sidebar-blocks.js:32
 msgid "Maximum number of entries"
 msgstr "Maksimalt antal poster"
 
 #: src/Display/SidebarWidget.php:96
+#: assets/sidebar-blocks.js:45
 msgid "Compact (for narrow columns)"
 msgstr "Kompakt (til smalle kolonner)"
 
@@ -4687,6 +4708,7 @@ msgstr "Anvender nøgleordreglerne for alle fokusemner på eksisterende indlæg.
 
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
+#: assets/focus-block.js:49
 msgid "Running focus topics"
 msgstr "Aktive fokusemner"
 
@@ -6149,3 +6171,68 @@ msgstr "Ingen passende udgivelse fundet."
 #: src/Update/GitHubUpdater.php:218
 msgid "GitHub cannot be reached."
 msgstr "GitHub kan ikke nås."
+
+#: assets/banner-block.js:9
+msgid "Display"
+msgstr "Visning"
+
+#: assets/banner-block.js:12
+msgid "List"
+msgstr "Liste"
+
+#: assets/events-block.js:54
+msgid "Default"
+msgstr "Standard"
+
+#: assets/events-block.js:64
+msgid "Section (slug), empty for all"
+msgstr "Afsnit (slug), tom for alle"
+
+#: assets/events-block.js:65
+msgid "Rating (slug), empty for all"
+msgstr "Vurdering (slug), tom for alle"
+
+#: assets/events-block.js:66
+msgid "Country (slug), empty for all"
+msgstr "Land (slug), tom for alle"
+
+#: assets/events-block.js:67
+msgid "Keywords (slugs separated by commas)"
+msgstr "Nøgleord (slugs adskilt af kommaer)"
+
+#: assets/events-block.js:68
+msgid "Focus topic (slug)"
+msgstr "Fokusemne (slug)"
+
+#: assets/events-block.js:106
+msgid "Only the last days (0 = all)"
+msgstr "Kun de sidste dage (0 = alle)"
+
+#: assets/focus-block.js:6
+msgid "Header and timeline of the events of a focus topic."
+msgstr "Overskrift og tidslinje for begivenhederne i et fokusemne."
+
+#: assets/focus-block.js:24
+msgid "Slug of the focus topic"
+msgstr "Slug på fokusemnet"
+
+#: assets/keywords-block.js:4
+#: assets/keywords-block.js:35
+msgid "Top keywords"
+msgstr "Topnøgleord"
+
+#: assets/keywords-block.js:36
+msgid "Number of keywords"
+msgstr "Antal nøgleord"
+
+#: assets/keywords-block.js:37
+msgid "Days (0 = all)"
+msgstr "Dage (0 = alle)"
+
+#: assets/keywords-block.js:38
+msgid "At least this many posts"
+msgstr "Mindst så mange indlæg"
+
+#: assets/keywords-block.js:40
+msgid "Show the number of posts"
+msgstr "Vis antallet af indlæg"

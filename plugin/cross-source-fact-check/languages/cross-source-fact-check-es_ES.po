@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Spanish (Spain) (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T11:39:52+00:00\n"
+"PO-Revision-Date: 2026-12-22T12:42:32+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -68,6 +68,8 @@ msgstr "Importar / exportar"
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:104
 #: src/Admin/SettingsPage.php:1088
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -1316,6 +1318,7 @@ msgstr "Cómo funciona"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
+#: assets/how-block.js:3
 msgid "How does FactChecker work?"
 msgstr "¿Cómo funciona FactChecker?"
 
@@ -1636,6 +1639,7 @@ msgstr "Filtros"
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
+#: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Última hora"
 
@@ -1923,6 +1927,7 @@ msgstr "El número de palabras es una orientación para la IA, no un límite est
 
 #: src/Admin/SettingsPage.php:651
 #: src/Display/EventsWidget.php:91
+#: assets/events-block.js:50
 msgid "Display style"
 msgstr "Estilo de visualización"
 
@@ -2169,6 +2174,8 @@ msgstr "Entrada"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: assets/focus-block.js:5
+#: assets/focus-block.js:22
 msgid "Focus topic"
 msgstr "Tema destacado"
 
@@ -2333,6 +2340,7 @@ msgid "Places, countries and institutions of your region, one per line; a traili
 msgstr "Lugares, países e instituciones de su región, uno por línea; un * final coincide con cualquier terminación. Los eventos urgentes allí (tormentas, cortes de electricidad, grandes emergencias …) se convierten en última hora a partir del número mínimo de medios. Si se deja vacío, la regla se desactiva."
 
 #: src/Admin/SettingsPage.php:1064
+#: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
@@ -3891,6 +3899,7 @@ msgstr "Titular provisional, verificación en curso"
 
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:149
+#: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Alertas de última hora"
 
@@ -4294,39 +4303,49 @@ msgstr "Filtrar"
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
 msgid "Checked events"
 msgstr "Eventos verificados"
 
 #: src/Display/EventsWidget.php:25
+#: assets/events-block.js:6
 msgid "Latest events with rating, claims and outlets."
 msgstr "Últimos eventos con valoración, afirmaciones y medios."
 
 #: src/Display/EventsWidget.php:69
 #: src/Display/SidebarWidget.php:78
+#: assets/sidebar-blocks.js:21
 msgid "Title"
 msgstr "Título"
 
 #: src/Display/EventsWidget.php:76
+#: assets/events-block.js:34
+#: assets/focus-block.js:31
 msgid "Number of events"
 msgstr "Número de eventos"
 
 #: src/Display/EventsWidget.php:85
+#: assets/events-block.js:43
 msgid "Let visitors filter by section, rating and country"
 msgstr "Permitir a los visitantes filtrar por sección, valoración y país"
 
 #: src/Display/EventsWidget.php:93
+#: assets/events-block.js:53
 msgid "As in the settings"
 msgstr "Como en los ajustes"
 
 #: src/Display/EventsWidget.php:100
+#: assets/events-block.js:83
 msgid "At most per source (0 = no limit)"
 msgstr "Máximo por fuente (0 = sin límite)"
 
 #: src/Display/EventsWidget.php:101
+#: assets/events-block.js:91
 msgid "At most per section (0 = no limit)"
 msgstr "Máximo por sección (0 = sin límite)"
 
 #: src/Display/EventsWidget.php:116
+#: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Mezclar fuentes"
 
@@ -4434,10 +4453,12 @@ msgid "Fact check: %s"
 msgstr "Verificación de hechos: %s"
 
 #: src/Display/SidebarWidget.php:86
+#: assets/sidebar-blocks.js:32
 msgid "Maximum number of entries"
 msgstr "Número máximo de entradas"
 
 #: src/Display/SidebarWidget.php:96
+#: assets/sidebar-blocks.js:45
 msgid "Compact (for narrow columns)"
 msgstr "Compacto (para columnas estrechas)"
 
@@ -4687,6 +4708,7 @@ msgstr "Aplica las reglas de palabras clave de todos los temas de seguimiento a 
 
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
+#: assets/focus-block.js:49
 msgid "Running focus topics"
 msgstr "Temas destacados en curso"
 
@@ -6149,3 +6171,68 @@ msgstr "No se ha encontrado ninguna versión coincidente."
 #: src/Update/GitHubUpdater.php:218
 msgid "GitHub cannot be reached."
 msgstr "No se puede acceder a GitHub."
+
+#: assets/banner-block.js:9
+msgid "Display"
+msgstr "Visualización"
+
+#: assets/banner-block.js:12
+msgid "List"
+msgstr "Lista"
+
+#: assets/events-block.js:54
+msgid "Default"
+msgstr "Predeterminado"
+
+#: assets/events-block.js:64
+msgid "Section (slug), empty for all"
+msgstr "Sección (slug), vacío para todas"
+
+#: assets/events-block.js:65
+msgid "Rating (slug), empty for all"
+msgstr "Valoración (slug), vacío para todas"
+
+#: assets/events-block.js:66
+msgid "Country (slug), empty for all"
+msgstr "País (slug), vacío para todos"
+
+#: assets/events-block.js:67
+msgid "Keywords (slugs separated by commas)"
+msgstr "Palabras clave (slugs separados por comas)"
+
+#: assets/events-block.js:68
+msgid "Focus topic (slug)"
+msgstr "Tema destacado (slug)"
+
+#: assets/events-block.js:106
+msgid "Only the last days (0 = all)"
+msgstr "Solo los últimos días (0 = todos)"
+
+#: assets/focus-block.js:6
+msgid "Header and timeline of the events of a focus topic."
+msgstr "Encabezado y cronología de los eventos de un tema destacado."
+
+#: assets/focus-block.js:24
+msgid "Slug of the focus topic"
+msgstr "Slug del tema destacado"
+
+#: assets/keywords-block.js:4
+#: assets/keywords-block.js:35
+msgid "Top keywords"
+msgstr "Palabras clave principales"
+
+#: assets/keywords-block.js:36
+msgid "Number of keywords"
+msgstr "Número de palabras clave"
+
+#: assets/keywords-block.js:37
+msgid "Days (0 = all)"
+msgstr "Días (0 = todos)"
+
+#: assets/keywords-block.js:38
+msgid "At least this many posts"
+msgstr "Al menos esta cantidad de entradas"
+
+#: assets/keywords-block.js:40
+msgid "Show the number of posts"
+msgstr "Mostrar el número de entradas"
