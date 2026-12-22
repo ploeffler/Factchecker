@@ -490,7 +490,12 @@ final class Images {
 	 * Words that make a topic unsuitable for an AI image, on top of the
 	 * judgement of the language model: violence, victims, the dead and minors.
 	 */
-	public const TOPIC_BLOCK = '/(*UCP)\b(missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|kinder|kind(?!\s+of\b)|minderjährig\w*|jugendliche[rn]?|schüler\w*|(?:straf|mord|gerichts|schau)prozess\w*|prozess\s+gegen|killed|dead(?!\s+(?:end|line|heat|sea))|victims?|abuse|murder\w*|shooting|(?:armed|knife|terror\w*|gun|bomb|rocket|missile|drone|mass)\s+attacks?|attacks?\s+on\s+(?:civilians|police|soldiers|school)|child\w*|minors?|polizei\w*|police)\b/iu';
+	public const TOPIC_BLOCK = '/(*UCP)\b(missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|(?:straf|mord|gerichts|schau)prozess\w*|prozess\s+gegen|killed|dead(?!\s+(?:end|line|heat|sea))|victims?|abuse|murder\w*|shooting|(?:armed|knife|terror\w*|gun|bomb|rocket|missile|drone|mass)\s+attacks?|attacks?\s+on\s+(?:civilians|police|soldiers|school))\b/iu';
+
+	/**
+	 * Minors and missing persons: no picture of the person, only a neutral place picture when the place is known.
+	 */
+	public const PERSON_TOPIC = '/(*UCP)\b(kinder|kind(?!\s+of\b)|minderjährig\w*|jugendliche[rn]?|schüler\w*|child\w*|minors?|vermisst\w*|vermissung\w*|\d{1,2}[- ]?jährig\w*)\b/iu';
 
 	/**
 	 * Whether the topic may get an AI image at all.
@@ -505,18 +510,34 @@ final class Images {
 		if ( '' === trim( $scene ) ) {
 			return false;
 		}
-		// Violence only with a neutral picture of the place (see neutral_scene()); the model's "no" for violence is then not decisive.
+		// Violence and people only with a neutral picture of the place (see neutral_scene()); the model's "no" is then not decisive.
 		if ( 'violence' === $sensitivity && ! $place_scene ) {
 			return false;
 		}
 		// Only a briefing that names no kind at all loses the model's "no"; people keep it.
-		if ( 'violence' !== $sensitivity && ! $ok && ! ( 'none' === $kind && 'none' === $sensitivity ) ) {
+		if ( ! $place_scene && 'violence' !== $sensitivity && ! $ok && ! ( 'none' === $kind && 'none' === $sensitivity ) ) {
 			return false;
 		}
-		if ( preg_match( self::TOPIC_BLOCK, $title ) || preg_match( '/(*UCP)\b(man|men|woman|women|person|people|crowd|child|children|boy|girl|face|faces|portrait|soldier|police officer|president|minister)\b/iu', $scene ) ) {
+		if ( preg_match( self::TOPIC_BLOCK, $title ) ) {
+			return false;
+		}
+		// Minors and missing persons: a place picture only, and only when neutral_scene() made one.
+		if ( ! $place_scene && self::person_topic( $title ) ) {
+			return false;
+		}
+		if ( preg_match( '/(*UCP)\b(man|men|woman|women|person|people|crowd|child|children|boy|girl|face|faces|portrait|soldier|police officer|president|minister)\b/iu', $scene ) ) {
 			return false;
 		}
 		return true;
+	}
+
+	/**
+	 * Whether the title is about minors or a missing person (no picture of that person, ever).
+	 *
+	 * @param string $title Headline.
+	 */
+	public static function person_topic( string $title ): bool {
+		return (bool) preg_match( self::PERSON_TOPIC, $title ) || (bool) preg_match( '/(*UCP)\b\d{1,2}[- ]?jährig\w*/iu', $title );
 	}
 
 	/**
@@ -528,7 +549,7 @@ final class Images {
 	 * @param array<string,mixed> $details Stored check details.
 	 * @return array{scene:string,place:bool} Scene ('' when none is allowed) and whether it is a place picture.
 	 */
-	public static function neutral_scene( array $details ): array {
+	public static function neutral_scene( array $details, string $title = '' ): array {
 		$scene = trim( (string) ( $details['image_scene'] ?? '' ) );
 		if ( '' !== $scene ) {
 			return array(
@@ -536,13 +557,15 @@ final class Images {
 				'place' => false,
 			);
 		}
-		if ( 'people' === (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
+		$place  = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
+		$people = 'people' === (string) ( $details['image_sensitivity'] ?? 'none' );
+		if ( $people && ! ( '' !== $place && self::person_topic( $title ) ) ) {
+			// Portraits and persons stay out; minors and missing persons get the place only.
 			return array(
 				'scene' => '',
 				'place' => false,
 			);
 		}
-		$place = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
 		if ( '' !== $place ) {
 			return array(
 				'scene' => 'typical daytime view of ' . $place . ', an ordinary street or landscape without recognisable landmarks, undamaged and empty of any figures',
@@ -621,9 +644,12 @@ final class Images {
 		foreach ( $articles as $i => $row ) {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
-		$source     = self::pick( $articles );
-		$title      = (string) get_the_title( $post_id );
-		$neutral    = self::neutral_scene( $details );
+		$title = (string) get_the_title( $post_id );
+
+		// No source photo of minors or missing persons: those rights and the person's rights are not ours to take.
+		$source = self::person_topic( $title ) ? null : self::pick( $articles );
+
+		$neutral    = self::neutral_scene( $details, $title );
 		$scene      = $neutral['scene'];
 		$restricted = self::restricted( $details );
 		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
@@ -736,12 +762,12 @@ final class Images {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
 		$title      = (string) get_the_title( $post_id );
-		$neutral    = self::neutral_scene( $details );
+		$neutral    = self::neutral_scene( $details, $title );
 		$scene      = $neutral['scene'];
 		$restricted = self::restricted( $details );
 		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
 		$ai_able    = ! $restricted && self::ai_ready() && Badge::available() && $suitable;
-		$source     = null !== self::pick( $articles );
+		$source     = ! self::person_topic( $title ) && null !== self::pick( $articles );
 		$queries    = self::commons_queries( $details );
 		$commons    = (bool) $queries;
 		$plan       = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0, $commons, $restricted );
