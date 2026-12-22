@@ -110,4 +110,10 @@ final class SettingsTabsTest extends TestCase {
 		$js = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/admin-settings.js' );
 		$this->assertStringContainsString( "var panels = \$\$('.fc-panel', document);", $js );
 	}
+
+	public function test_repair_tasks_are_striped_table_rows(): void {
+		$html = Repair::render();
+		$this->assertStringContainsString( 'class="widefat striped fc-repair-list"', $html );
+		$this->assertStringNotContainsString( '<li>', $html );
+	}
 }
