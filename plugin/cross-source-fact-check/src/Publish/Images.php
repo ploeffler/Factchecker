@@ -644,9 +644,11 @@ final class Images {
 		foreach ( $articles as $i => $row ) {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
-		$title      = (string) get_the_title( $post_id );
+		$title = (string) get_the_title( $post_id );
+
 		// No source photo of minors or missing persons: those rights and the person's rights are not ours to take.
-		$source     = self::person_topic( $title ) ? null : self::pick( $articles );
+		$source = self::person_topic( $title ) ? null : self::pick( $articles );
+
 		$neutral    = self::neutral_scene( $details, $title );
 		$scene      = $neutral['scene'];
 		$restricted = self::restricted( $details );
