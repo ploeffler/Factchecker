@@ -136,12 +136,16 @@ final class Images {
 	/**
 	 * Whether only an approved source image or the default image may be used:
 	 * sensitive topics (violence, people) and topics the check ruled out.
+	 * A briefing without a kind of picture ("none") no longer blocks the topic.
 	 *
 	 * @param array<string,mixed> $details Stored check details.
 	 */
 	public static function restricted( array $details ): bool {
 		if ( 'none' !== (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
 			return true;
+		}
+		if ( 'none' === (string) ( $details['image_kind'] ?? '' ) ) {
+			return false;
 		}
 		return isset( $details['image_ok'] ) && ! $details['image_ok'];
 	}
@@ -484,9 +488,9 @@ final class Images {
 
 	/**
 	 * Words that make a topic unsuitable for an AI image, on top of the
-	 * judgement of the language model: persons, scandals, violence, victims, minors.
+	 * judgement of the language model: violence, victims, the dead and minors.
 	 */
-	public const TOPIC_BLOCK = '/(*UCP)\b(skandal\w*|affäre|missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|kinder|kind(?!\s+of\b)|minderjährig\w*|jugendliche[rn]?|schüler\w*|(?:straf|mord|gerichts|schau)prozess\w*|prozess\s+gegen|angeklagt\w*|festgenommen|verhaftet|killed|dead(?!\s+(?:end|line|heat|sea))|victims?|abuse|scandal|murder\w*|shooting|(?:armed|knife|terror\w*|gun|bomb|rocket|missile|drone|mass)\s+attacks?|attacks?\s+on\s+(?:civilians|police|soldiers|school)|child\w*|minors?|arrested|(?:murder|criminal|court)\s+trial)\b/iu';
+	public const TOPIC_BLOCK = '/(*UCP)\b(missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|kinder|kind(?!\s+of\b)|minderjährig\w*|jugendliche[rn]?|schüler\w*|(?:straf|mord|gerichts|schau)prozess\w*|prozess\s+gegen|killed|dead(?!\s+(?:end|line|heat|sea))|victims?|abuse|murder\w*|shooting|(?:armed|knife|terror\w*|gun|bomb|rocket|missile|drone|mass)\s+attacks?|attacks?\s+on\s+(?:civilians|police|soldiers|school)|child\w*|minors?)\b/iu';
 
 	/**
 	 * Whether the topic may get an AI image at all.
@@ -495,9 +499,14 @@ final class Images {
 	 * @param string $scene       Scene the model described.
 	 * @param bool   $ok          The model\'s own verdict (image_ok).
 	 * @param string $sensitivity Briefing verdict (image_sensitivity); violence never gets an AI image.
+	 * @param string $kind        Briefing kind (image_kind); "none" no longer rules the topic out.
 	 */
-	public static function topic_suitable( string $title, string $scene, bool $ok, string $sensitivity = 'none' ): bool {
-		if ( ! $ok || 'violence' === $sensitivity || '' === trim( $scene ) ) {
+	public static function topic_suitable( string $title, string $scene, bool $ok, string $sensitivity = 'none', string $kind = '' ): bool {
+		if ( 'violence' === $sensitivity || '' === trim( $scene ) ) {
+			return false;
+		}
+		// Only a briefing that names no kind at all loses the model's "no"; people and violence keep it.
+		if ( ! $ok && ! ( 'none' === $kind && 'none' === $sensitivity ) ) {
 			return false;
 		}
 		if ( preg_match( self::TOPIC_BLOCK, $title ) || preg_match( '/(*UCP)\b(man|men|woman|women|person|people|crowd|child|children|boy|girl|face|faces|portrait|soldier|police officer|president|minister)\b/iu', $scene ) ) {
@@ -570,7 +579,7 @@ final class Images {
 		$title      = (string) get_the_title( $post_id );
 		$scene      = (string) ( $details['image_scene'] ?? '' );
 		$restricted = self::restricted( $details );
-		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
+		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ) );
 		$ai_able    = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$queries    = self::commons_queries( $details );
 		$order      = self::order(
@@ -682,7 +691,7 @@ final class Images {
 		$title      = (string) get_the_title( $post_id );
 		$scene      = (string) ( $details['image_scene'] ?? '' );
 		$restricted = self::restricted( $details );
-		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
+		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ) );
 		$ai_able    = ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$source     = null !== self::pick( $articles );
 		$queries    = self::commons_queries( $details );
