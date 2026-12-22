@@ -11,3 +11,5 @@
 - Ergebnis je Aussage: gedeckt 114, teilweise 104, widersprochen 0, nicht belegbar 58
 - Fehler: keine API-Fehler. Einzelne Quellen waren nicht abrufbar (zum Beispiel 403).
 - Alle Einträge: `bestaetigt: false`
+
+- Bestätigung: Peter hat alle 50 Einträge bestätigt (2026-12-22). Beitrag 984 wurde von KI „nicht belegbar“ auf „gedeckt“ korrigiert.
