@@ -5,16 +5,22 @@
  * as the places where the claim appeared.
  *
  * The claims are stored with the post when it is published, so the page
- * head needs no extra queries. Posts from before 1.1 get them on their
- * first view.
+ * head needs no extra queries. Each stored claim carries its status from the
+ * fixed rules (ClaimStatus), and the document carries the check state: date,
+ * sources, model and rule version. Posts from before 1.1 get them on their
+ * first view; data stored before statuses existed stays readable.
  *
  * @package Factchecker
  */
 
 namespace Factchecker\Publish;
 
+use Factchecker\Check\Anchor;
+use Factchecker\Check\ClaimStatus;
 use Factchecker\Check\Rating;
+use Factchecker\Data\Schema;
 use Factchecker\Data\Store;
+use Factchecker\Fetch\Tier;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +31,12 @@ final class ClaimReview {
 
 	public const OPTION   = 'factchecker_claimreview';
 	public const META     = '_fc_claimreview';
-	private const VERSION = 1;
+	private const VERSION = 2;
+
+	/**
+	 * Version of the claim status rules, stored with every check.
+	 */
+	public const RULES = '1.14';
 
 	/**
 	 * Rating scale: worst 1 (contradictory) to best 4 (officially confirmed).
@@ -54,13 +65,19 @@ final class ClaimReview {
 
 	/**
 	 * Compact claims to store with a post: only checked events, only claims
-	 * with a rating on the scale, only evidence with an address.
+	 * with a rating on the scale, only evidence with an address. Every claim
+	 * carries its status from the fixed rules; the check state is stored once
+	 * per post.
 	 *
 	 * @param array<string,mixed> $data Event data from Publisher::data().
-	 * @return array{v:int,claims:array<int,array<string,mixed>>}
+	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>}
 	 */
 	public static function claims( array $data ): array {
-		$claims = array();
+		$context  = self::context( $data );
+		$clusters = $context[0];
+		$anchors  = $context[1];
+		$weak     = $context[2];
+		$claims   = array();
 		if ( 'checked' === ( $data['status'] ?? '' ) ) {
 			foreach ( (array) ( $data['claims'] ?? array() ) as $claim ) {
 				$text = trim( (string) ( $claim['text'] ?? '' ) );
@@ -68,9 +85,23 @@ final class ClaimReview {
 					continue;
 				}
 				$appearance = array();
+				$evidence   = array();
 				foreach ( (array) ( $claim['evidence'] ?? array() ) as $e ) {
-					$url = (string) ( $e['url'] ?? '' );
-					if ( '' === $url || isset( $appearance[ $url ] ) || ! in_array( $e['stance'] ?? '', array( 'stuetzt', 'widerspricht' ), true ) ) {
+					$source = (string) ( $e['source'] ?? $e['source_id'] ?? '' );
+					if ( '' === $source ) {
+						$source = (string) ( $e['url'] ?? '' );
+					}
+					if ( '' === $source ) {
+						$source = (string) ( $e['publisher'] ?? '' );
+					}
+					$url        = (string) ( $e['url'] ?? '' );
+					$stance     = (string) ( $e['stance'] ?? '' );
+					$evidence[] = array(
+						'source_id' => $source,
+						'stance'    => $stance,
+						'quote'     => (string) ( $e['quote'] ?? '' ),
+					);
+					if ( '' === $url || isset( $appearance[ $url ] ) || ! in_array( $stance, array( 'stuetzt', 'widerspricht' ), true ) ) {
 						continue;
 					}
 					$appearance[ $url ] = array(
@@ -78,17 +109,139 @@ final class ClaimReview {
 						'publisher' => (string) ( $e['publisher'] ?? '' ),
 					);
 				}
+				$status   = ClaimStatus::status(
+					array(
+						'kind'     => (string) ( $claim['kind'] ?? 'tatsache' ),
+						'evidence' => $evidence,
+					),
+					$clusters,
+					$anchors,
+					$weak
+				);
 				$claims[] = array(
-					'text'       => $text,
-					'rating'     => (string) $claim['rating'],
-					'appearance' => array_values( $appearance ),
+					'text'        => $text,
+					'rating'      => (string) $claim['rating'],
+					'status'      => $status['status'],
+					'rule'        => $status['rule'],
+					'flags'       => $status['flags'],
+					'independent' => $status['independent'],
+					'appearance'  => array_values( $appearance ),
 				);
 			}
 		}
 		return array(
 			'v'      => self::VERSION,
+			'check'  => self::check_data( $data ),
 			'claims' => $claims,
 		);
+	}
+
+	/**
+	 * Independence clusters, anchors and text tiers by source key.
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 * @return array{0:array<string,string>,1:array<string,bool>,2:array<string,bool>}
+	 */
+	private static function context( array $data ): array {
+		$clusters   = array();
+		$anchors    = array();
+		$weak       = array();
+		$publishers = array();
+		foreach ( (array) ( $data['sources'] ?? array() ) as $source ) {
+			$key = (string) ( $source['key'] ?? '' );
+			if ( '' === $key ) {
+				continue;
+			}
+			$tier               = (string) ( $source['tier'] ?? Tier::FULL );
+			$weak[ $key ]       = Tier::FULL !== $tier;
+			$anchors[ $key ]    = ! empty( $source['secured'] ) || self::is_anchor( $key );
+			$clusters[ $key ]   = $key;
+			$publishers[ $key ] = (string) ( $source['publisher'] ?? '' );
+		}
+		foreach ( (array) ( $data['shared'] ?? array() ) as $group ) {
+			$names = array_map( 'strval', (array) ( $group['publishers'] ?? array() ) );
+			$keys  = array_keys( array_intersect( $publishers, $names ) );
+			if ( count( $keys ) < 2 ) {
+				continue;
+			}
+			foreach ( $keys as $key ) {
+				$clusters[ $key ] = (string) $keys[0];
+			}
+		}
+		return array( $clusters, $anchors, $weak );
+	}
+
+	/**
+	 * Whether a source key names an anchor source.
+	 *
+	 * @param string $key Source key, "source-<id>" or "publisher-<name>".
+	 */
+	private static function is_anchor( string $key ): bool {
+		return 1 === preg_match( '/^source-(\d+)$/', $key, $match ) && Anchor::is_anchor( (int) $match[1] );
+	}
+
+	/**
+	 * Prüfstand of a stored claim review: date, sources, model and rule version.
+	 *
+	 * @param array<string,mixed> $data Event data.
+	 * @return array{date:string,sources:int,model:string,rules:string}
+	 */
+	private static function check_data( array $data ): array {
+		$check = (array) ( $data['check'] ?? array() );
+		return array(
+			'date'    => self::date( $check['date'] ?? $data['checked_at'] ?? '' ),
+			'sources' => array_key_exists( 'sources', $check ) ? (int) $check['sources'] : count( (array) ( $data['sources'] ?? array() ) ),
+			'model'   => (string) ( $check['model'] ?? $data['model'] ?? '' ),
+			'rules'   => (string) ( $check['rules'] ?? self::RULES ),
+		);
+	}
+
+	/**
+	 * ISO date from a timestamp or a date string; empty for an unknown time.
+	 *
+	 * @param mixed $value Unix time or date string.
+	 */
+	private static function date( $value ): string {
+		if ( is_numeric( $value ) ) {
+			$time = (int) $value;
+			return $time > 0 ? (string) ( function_exists( 'wp_date' ) ? wp_date( 'c', $time ) : gmdate( 'c', $time ) ) : '';
+		}
+		return (string) $value;
+	}
+
+	/**
+	 * Prüfstand of the event behind a post.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array<string,mixed>
+	 */
+	private static function check_state( int $post_id ): array {
+		$event_id = (int) get_post_meta( $post_id, '_fc_event_id', true );
+		$event    = $event_id ? Store::event( $event_id ) : null;
+		if ( ! $event ) {
+			return array();
+		}
+		return array(
+			'date'    => self::date( (int) $event->checked_at ),
+			'sources' => (int) $event->publisher_count,
+			'model'   => self::check_model( (int) $event->check_id ),
+			'rules'   => self::RULES,
+		);
+	}
+
+	/**
+	 * Model of a stored check.
+	 *
+	 * @param int $check_id Check id.
+	 */
+	private static function check_model( int $check_id ): string {
+		if ( $check_id <= 0 ) {
+			return '';
+		}
+		global $wpdb;
+		$table = Schema::table( 'checks' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name comes from Schema::table().
+		return (string) $wpdb->get_var( $wpdb->prepare( "SELECT model FROM {$table} WHERE id = %d", $check_id ) );
 	}
 
 	/**
@@ -106,16 +259,16 @@ final class ClaimReview {
 		);
 		$nodes  = array();
 		foreach ( $claims as $claim ) {
-			if ( ! isset( self::SCALE[ $claim['rating'] ] ) ) {
+			if ( ! isset( self::SCALE[ $claim['rating'] ?? '' ] ) ) {
 				continue;
 			}
 			$item = array( '@type' => 'Claim' );
-			foreach ( (array) $claim['appearance'] as $a ) {
+			foreach ( (array) ( $claim['appearance'] ?? array() ) as $a ) {
 				$work = array(
 					'@type' => 'CreativeWork',
-					'url'   => (string) $a['url'],
+					'url'   => (string) ( $a['url'] ?? '' ),
 				);
-				if ( '' !== (string) $a['publisher'] ) {
+				if ( '' !== (string) ( $a['publisher'] ?? '' ) ) {
 					$work['author'] = array(
 						'@type' => 'Organization',
 						'name'  => (string) $a['publisher'],
@@ -129,16 +282,16 @@ final class ClaimReview {
 			$node = array(
 				'@type'         => 'ClaimReview',
 				'url'           => (string) $context['url'],
-				'claimReviewed' => (string) $claim['text'],
+				'claimReviewed' => (string) ( $claim['text'] ?? '' ),
 				'itemReviewed'  => $item,
 				'author'        => $author,
 				'datePublished' => (string) $context['date_published'],
 				'reviewRating'  => array(
 					'@type'         => 'Rating',
-					'ratingValue'   => self::SCALE[ $claim['rating'] ],
+					'ratingValue'   => self::SCALE[ $claim['rating'] ?? '' ],
 					'bestRating'    => max( self::SCALE ),
 					'worstRating'   => min( self::SCALE ),
-					'alternateName' => Rating::label( (string) $claim['rating'] ),
+					'alternateName' => Rating::label( (string) ( $claim['rating'] ?? '' ) ),
 				),
 			);
 			if ( '' !== (string) ( $context['date_modified'] ?? '' ) ) {
@@ -182,29 +335,80 @@ final class ClaimReview {
 	 * @param array<string,mixed> $data    Event data.
 	 */
 	public static function save( int $post_id, array $data ): void {
-		update_post_meta( $post_id, self::META, wp_slash( (string) wp_json_encode( self::claims( $data ) ) ) );
+		self::write( $post_id, self::build( $post_id, $data ) );
 	}
 
 	/**
-	 * Stored claims of a post, built from its event if missing.
+	 * Stored claims of a post, built from its event if missing. Data written
+	 * before statuses existed stays readable.
 	 *
 	 * @param int $post_id Post id.
 	 * @return array<int,array<string,mixed>>
 	 */
 	public static function stored( int $post_id ): array {
-		$stored = json_decode( (string) get_post_meta( $post_id, self::META, true ), true );
-		if ( is_array( $stored ) && self::VERSION === ( $stored['v'] ?? 0 ) ) {
-			return (array) $stored['claims'];
+		return self::document( $post_id )['claims'];
+	}
+
+	/**
+	 * Stored check state of a post: date, sources, model and rule version.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array<string,mixed>
+	 */
+	public static function check( int $post_id ): array {
+		return self::document( $post_id )['check'];
+	}
+
+	/**
+	 * Full stored document of a post, built from its event if missing.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>}
+	 */
+	private static function document( int $post_id ): array {
+		$stored  = json_decode( (string) get_post_meta( $post_id, self::META, true ), true );
+		$version = is_array( $stored ) ? (int) ( $stored['v'] ?? 0 ) : 0;
+		if ( is_array( $stored ) && isset( $stored['claims'] ) && is_array( $stored['claims'] ) && $version >= 1 && $version <= self::VERSION ) {
+			return array(
+				'v'      => $version,
+				'check'  => (array) ( $stored['check'] ?? array() ),
+				'claims' => (array) $stored['claims'],
+			);
 		}
 		$event = Store::event( (int) get_post_meta( $post_id, '_fc_event_id', true ) );
 		if ( ! $event || (int) $event->post_id !== $post_id ) {
 			// Older posts of a running story: their claims are no longer known.
-			update_post_meta( $post_id, self::META, wp_slash( (string) wp_json_encode( self::claims( array() ) ) ) );
-			return array();
+			$document = self::claims( array() );
+			self::write( $post_id, $document );
+			return $document;
 		}
-		$data = Publisher::data( $event );
-		self::save( $post_id, $data );
-		return self::claims( $data )['claims'];
+		$document = self::build( $post_id, Publisher::data( $event ) );
+		self::write( $post_id, $document );
+		return $document;
+	}
+
+	/**
+	 * Claim review document for event data, with the check state of the post.
+	 *
+	 * @param int                 $post_id Post id.
+	 * @param array<string,mixed> $data    Event data.
+	 * @return array{v:int,check:array<string,mixed>,claims:array<int,array<string,mixed>>}
+	 */
+	private static function build( int $post_id, array $data ): array {
+		if ( ! isset( $data['check'] ) || ! is_array( $data['check'] ) ) {
+			$data['check'] = self::check_state( $post_id );
+		}
+		return self::claims( $data );
+	}
+
+	/**
+	 * Stores the document with a post.
+	 *
+	 * @param int                 $post_id  Post id.
+	 * @param array<string,mixed> $document Claim review document.
+	 */
+	private static function write( int $post_id, array $document ): void {
+		update_post_meta( $post_id, self::META, wp_slash( (string) wp_json_encode( $document ) ) );
 	}
 
 	/**
