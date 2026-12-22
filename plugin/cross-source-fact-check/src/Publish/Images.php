@@ -38,6 +38,7 @@ final class Images {
 	public const RIGHTS_META    = 'fc_image_rights';
 	public const BUILTIN_META   = '_fc_builtin_image';
 	public const META           = '_fc_image';
+	public const MIN_WIDTH      = 1000;
 	private const MAX_BYTES     = 5000000;
 	private const RETRY_AFTER   = 12 * HOUR_IN_SECONDS;
 	private const LOCK_FOR      = 10 * MINUTE_IN_SECONDS;
@@ -299,7 +300,8 @@ final class Images {
 
 	/**
 	 * Picks the image of a source: secured sources first, only sources with
-	 * approved image rights and only public https addresses.
+	 * approved image rights, only public https addresses and only photos of the
+	 * event (no logo, no placeholder).
 	 *
 	 * @param array<int,array<string,mixed>> $articles Article rows with image_url, publisher, source_id, url.
 	 * @param callable|null                  $allowed  Whether a source id may provide images; default checks its image rights.
@@ -307,11 +309,15 @@ final class Images {
 	 */
 	public static function pick( array $articles, ?callable $allowed = null ): ?array {
 		$allowed = $allowed ?? static fn( int $id ): bool => self::source_allowed( $id );
+		$repeats = self::repeats( $articles );
 		$best    = null;
 		foreach ( $articles as $row ) {
 			$image = (string) ( $row['image_url'] ?? '' );
 			$id    = (int) ( $row['source_id'] ?? 0 );
 			if ( '' === $image || ! str_starts_with( $image, 'https://' ) || ! $allowed( $id ) ) {
+				continue;
+			}
+			if ( self::placeholder( $image ) || ( $repeats[ self::image_key( $image, $id ) ] ?? 0 ) > 1 ) {
 				continue;
 			}
 			$secured = (bool) ( $row['secured'] ?? false );
@@ -329,6 +335,52 @@ final class Images {
 			'publisher' => $best['publisher'],
 			'page'      => $best['page'],
 		) : null;
+	}
+
+	/**
+	 * Whether an image address names a placeholder or a logo instead of a photo
+	 * of the event, judged by its file name.
+	 *
+	 * @param string $url Image address.
+	 */
+	public static function placeholder( string $url ): bool {
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$name = strtolower( rawurldecode( basename( $path ) ) );
+		return 1 === preg_match( '/(?:^|[^a-z0-9])(?:logos?|logotype|placeholder|platzhalter|spacer|blank|transparent|pixel|dummy|fallback|avatar|icons?|sprite|favicon|no[-_]?image|bild[-_]?fehlt)(?:[^a-z0-9]|$)/', $name );
+	}
+
+	/**
+	 * How often a source uses the same image in one event. A site shows its
+	 * placeholder or logo with many articles, a real photo only with its own.
+	 *
+	 * @param array<int,array<string,mixed>> $articles Article rows with image_url and source_id.
+	 * @return array<string,int> Key of the image (see image_key()) => number of articles.
+	 */
+	private static function repeats( array $articles ): array {
+		$count = array();
+		foreach ( $articles as $row ) {
+			$key = self::image_key( (string) ( $row['image_url'] ?? '' ), (int) ( $row['source_id'] ?? 0 ) );
+			if ( '' !== $key ) {
+				$count[ $key ] = ( $count[ $key ] ?? 0 ) + 1;
+			}
+		}
+		return $count;
+	}
+
+	/**
+	 * Key of an image for one source; the same file with another query string
+	 * counts as the same image.
+	 *
+	 * @param string $url       Image address.
+	 * @param int    $source_id Source id.
+	 */
+	private static function image_key( string $url, int $source_id ): string {
+		if ( '' === $url ) {
+			return '';
+		}
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		$path = strtolower( rawurldecode( (string) wp_parse_url( $url, PHP_URL_PATH ) ) );
+		return $source_id . '|' . $host . $path;
 	}
 
 	/**
@@ -688,7 +740,7 @@ final class Images {
 			return '';
 		}
 		$info = @getimagesize( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- invalid files are rejected below.
-		if ( ! $info || ! in_array( $info[2], array( IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_GIF ), true ) || filesize( $tmp ) > self::MAX_BYTES || $info[0] < 400 ) {
+		if ( ! $info || ! in_array( $info[2], array( IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_GIF ), true ) || filesize( $tmp ) > self::MAX_BYTES || $info[0] < self::MIN_WIDTH ) {
 			wp_delete_file( $tmp );
 			return '';
 		}
