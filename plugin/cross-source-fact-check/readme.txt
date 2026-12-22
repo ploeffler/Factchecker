@@ -89,6 +89,14 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Changelog ==
 
+= 1.15.0 =
+* Changed: the image filter is looser. Only violence, victims, deaths and minors stay blocked; "no image" is no longer a block reason.
+* New: each post shows the reason of the image check in the preview.
+* New: a separate "Repair" tab in the settings. The repair block moved out of the "Newsrooms" tab, its content is unchanged.
+* New: stage 3 keeps its results, re-checks on request and shows a traffic light and summary per post.
+* New: external evidence search (Yep, Tavily) for stages 3 and 4. It is limited per day and by a price cap.
+* New: tests for the image filter and for the new check stages.
+
 = 1.14.0 =
 * New: anchors. A source an administrator classifies as secured (with a required reason) or an official source from the authority feeds counts as the main evidence for a claim.
 * New: a status for every claim: "Covered", "Partially covered", "Contradicted", "Conflicting" or "Not verifiable", assigned by fixed rules from the verified evidence. The rules make no AI calls; teasers and metadata never count as covered.
