@@ -14,6 +14,7 @@ namespace Factchecker\Admin;
 use Factchecker\Fetch\Fetcher;
 use Factchecker\Fetch\Url;
 use Factchecker\Fetch\WebSource;
+use Factchecker\Publish\Images;
 use Factchecker\Sources\FailCount;
 use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
@@ -133,24 +134,25 @@ final class SourcesDrawer {
 		$error   = (string) get_post_meta( $post->ID, 'fc_last_error', true );
 		$fails   = FailCount::of( $post->ID );
 		return array(
-			'id'       => $post->ID,
-			'title'    => $post->post_title,
-			'feed_url' => (string) get_post_meta( $post->ID, 'fc_feed_url', true ),
-			'folder'   => is_array( $current ) && $current ? (int) $current[0] : 0,
-			'folders'  => array_map(
+			'id'             => $post->ID,
+			'title'          => $post->post_title,
+			'feed_url'       => (string) get_post_meta( $post->ID, 'fc_feed_url', true ),
+			'folder'         => is_array( $current ) && $current ? (int) $current[0] : 0,
+			'folders'        => array_map(
 				static fn( \WP_Term $t ): array => array(
 					'id'   => $t->term_id,
 					'name' => $t->name,
 				),
 				is_array( $folders ) ? $folders : array()
 			),
-			'active'   => (bool) get_post_meta( $post->ID, 'fc_active', true ),
-			'interval' => (int) ( get_post_meta( $post->ID, 'fc_fetch_interval', true ) ?: 15 ),
-			'fulltext' => (bool) get_post_meta( $post->ID, 'fc_fulltext', true ),
-			'web'      => WebSource::is_web( WebSource::type( get_post_meta( $post->ID, 'fc_source_type', true ) ) ),
-			'status'   => self::status_text( $last, $error, $fails ),
-			'edit_url' => get_edit_post_link( $post->ID, 'raw' ),
-			'labels'   => array(
+			'active'         => (bool) get_post_meta( $post->ID, 'fc_active', true ),
+			'interval'       => (int) ( get_post_meta( $post->ID, 'fc_fetch_interval', true ) ?: 15 ),
+			'fulltext'       => (bool) get_post_meta( $post->ID, 'fc_fulltext', true ),
+			'web'            => WebSource::is_web( WebSource::type( get_post_meta( $post->ID, 'fc_source_type', true ) ) ),
+			'status'         => self::status_text( $last, $error, $fails ),
+			'edit_url'       => get_edit_post_link( $post->ID, 'raw' ),
+			'rights'         => Images::rights( $post->ID ),
+			'labels'         => array(
 				'title'    => __( 'Name', 'cross-source-fact-check' ),
 				'feed'     => __( 'Feed address', 'cross-source-fact-check' ),
 				'folder'   => __( 'Folder', 'cross-source-fact-check' ),
@@ -163,7 +165,9 @@ final class SourcesDrawer {
 				'test'     => __( 'Test feed', 'cross-source-fact-check' ),
 				'advanced' => __( 'Advanced settings …', 'cross-source-fact-check' ),
 				'webnote'  => __( 'This is a web source: its address and rules are in the advanced settings.', 'cross-source-fact-check' ),
+				'rights'   => __( 'Image rights', 'cross-source-fact-check' ),
 			),
+			'rights_choices' => SourcesAdmin::image_rights_options(),
 		);
 	}
 
