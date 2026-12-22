@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Bulgarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T07:13:49+00:00\n"
+"PO-Revision-Date: 2026-12-22T09:20:31+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -54,14 +54,14 @@ msgid "Sources"
 msgstr "Източници"
 
 #: src/Admin/Branding.php:48
-#: src/Admin/SourcesAdmin.php:469
+#: src/Admin/SourcesAdmin.php:470
 #: src/Sources/Folders.php:30
 #: src/Sources/Folders.php:32
 msgid "Folders"
 msgstr "Папки"
 
 #: src/Admin/Branding.php:49
-#: src/Admin/SourcesAdmin.php:470
+#: src/Admin/SourcesAdmin.php:471
 msgid "Import / export"
 msgstr "Импорт / експорт"
 
@@ -198,10 +198,10 @@ msgstr "Лимитът е взет от актуализацията, моля, 
 #: src/Admin/EventsPage.php:244
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
-#: src/Admin/SourcesAdmin.php:898
-#: src/Admin/SourcesAdmin.php:970
-#: src/Admin/SourcesAdmin.php:1023
-#: src/Admin/SourcesDrawer.php:113
+#: src/Admin/SourcesAdmin.php:920
+#: src/Admin/SourcesAdmin.php:992
+#: src/Admin/SourcesAdmin.php:1045
+#: src/Admin/SourcesDrawer.php:114
 #: src/Admin/StatsPage.php:83
 #: src/Admin/StatsPage.php:100
 #: src/Admin/WebSourcesAdmin.php:130
@@ -228,7 +228,7 @@ msgstr "Връзката не е намерена."
 
 #: src/Admin/ConnectionsPage.php:443
 #: src/Admin/HelpPage.php:93
-#: src/Admin/SourcesDrawer.php:67
+#: src/Admin/SourcesDrawer.php:68
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Запазено."
@@ -380,7 +380,7 @@ msgid "Posts are fetched every 15 minutes. What is changed here is overwritten b
 msgstr "Публикациите се изтеглят на всеки 15 минути. Промените, направени тук, се презаписват от изпълнителя."
 
 #: src/Admin/ConnectionsPage.php:713
-#: src/Admin/SourcesDrawer.php:162
+#: src/Admin/SourcesDrawer.php:164
 msgid "Fetch now"
 msgstr "Изтегли сега"
 
@@ -537,7 +537,7 @@ msgid "Last error:"
 msgstr "Последна грешка:"
 
 #: src/Admin/ConnectionsPage.php:1093
-#: src/Admin/SourcesDrawer.php:154
+#: src/Admin/SourcesDrawer.php:156
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
 msgid "Name"
@@ -601,7 +601,7 @@ msgstr "Най-малкото число се опитва първо, оста�
 #. translators: %s: currency code
 #: src/Admin/ConnectionsPage.php:1168
 #: src/Admin/HelpPage.php:115
-#: src/Admin/SourcesDrawer.php:161
+#: src/Admin/SourcesDrawer.php:163
 #: src/Connectors/Admin.php:450
 #: src/Connectors/Admin.php:530
 msgid "Save"
@@ -860,7 +860,8 @@ msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Опорният разговор съществува, състояние на пясъчника: %s."
 
 #: src/Admin/ConnectionsPage.php:1504
-#: src/Admin/SourcesAdmin.php:817
+#: src/Admin/SourcesAdmin.php:489
+#: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:483
 #: src/Publish/Renderer.php:541
@@ -1846,7 +1847,7 @@ msgstr "По подразбиране: %1$d (позволено: от %2$d до 
 
 #: src/Admin/SettingsPage.php:536
 #: src/Admin/SettingsPage.php:1059
-#: src/Admin/SourcesAdmin.php:400
+#: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "включено"
 
@@ -2035,7 +2036,7 @@ msgstr "Родителска категория"
 
 #: src/Admin/SettingsPage.php:753
 #: src/Admin/SettingsPage.php:859
-#: src/Admin/SourcesDrawer.php:157
+#: src/Admin/SourcesDrawer.php:159
 msgid "– none –"
 msgstr "– няма –"
 
@@ -2349,430 +2350,447 @@ msgstr "Търсене в настройките"
 msgid "Search settings …"
 msgstr "Търсене в настройките …"
 
-#: src/Admin/SourcesAdmin.php:65
+#: src/Admin/SourcesAdmin.php:66
 msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\" or \"age: 7d\" (h, d, w). A leading minus excludes: \"-keyword: horoscope\". Several include rules of the same kind are alternatives, different kinds must all match; any exclude rule drops the item. Items without section, language or date are not dropped by rules about them. Lines starting with # are comments. Rules apply when feeds are fetched."
 msgstr "Едно правило на ред: „ключова дума: текст“, „рубрика: име“, „език: de“ или „възраст: 7d“ (h, d, w). Минус в началото изключва: „-ключова дума: хороскоп“. Няколко правила за включване от един и същ вид са алтернативи, различните видове трябва да съвпадат всички; всяко правило за изключване отхвърля записа. Записи без рубрика, език или дата не се отхвърлят от правила за тях. Редове, започващи с #, са коментари. Правилата се прилагат при изтегляне на емисиите."
 
-#: src/Admin/SourcesAdmin.php:92
-#: src/Admin/SourcesAdmin.php:942
+#: src/Admin/SourcesAdmin.php:93
+#: src/Admin/SourcesAdmin.php:964
 #: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Всички папки"
 
-#: src/Admin/SourcesAdmin.php:133
-#: src/Admin/SourcesAdmin.php:404
-#: src/Admin/SourcesDrawer.php:158
+#: src/Admin/SourcesAdmin.php:134
+#: src/Admin/SourcesAdmin.php:405
+#: src/Admin/SourcesDrawer.php:160
 msgid "Active"
 msgstr "Активни"
 
-#: src/Admin/SourcesAdmin.php:134
+#: src/Admin/SourcesAdmin.php:135
 msgid "Inactive"
 msgstr "Неактивни"
 
-#: src/Admin/SourcesAdmin.php:135
+#: src/Admin/SourcesAdmin.php:136
 msgid "With errors"
 msgstr "С грешки"
 
-#: src/Admin/SourcesAdmin.php:136
+#: src/Admin/SourcesAdmin.php:137
 msgid "Not fetched for a day"
 msgstr "Неизтеглени от един ден"
 
-#: src/Admin/SourcesAdmin.php:243
+#: src/Admin/SourcesAdmin.php:244
 msgid "All languages"
 msgstr "Всички езици"
 
-#: src/Admin/SourcesAdmin.php:244
+#: src/Admin/SourcesAdmin.php:245
 msgid "All countries"
 msgstr "Всички държави"
 
-#: src/Admin/SourcesAdmin.php:332
+#: src/Admin/SourcesAdmin.php:333
 msgid "Activate"
 msgstr "Активирай"
 
-#: src/Admin/SourcesAdmin.php:333
+#: src/Admin/SourcesAdmin.php:334
 msgid "Deactivate"
 msgstr "Деактивирай"
 
-#: src/Admin/SourcesAdmin.php:334
+#: src/Admin/SourcesAdmin.php:335
 msgid "Load article text: on"
 msgstr "Зареждане на текста на статията: включено"
 
-#: src/Admin/SourcesAdmin.php:335
+#: src/Admin/SourcesAdmin.php:336
 msgid "Load article text: off"
 msgstr "Зареждане на текста на статията: изключено"
 
-#: src/Admin/SourcesAdmin.php:336
+#: src/Admin/SourcesAdmin.php:337
 msgid "Fetch every 15 minutes"
 msgstr "Изтегляй на всеки 15 минути"
 
-#: src/Admin/SourcesAdmin.php:337
+#: src/Admin/SourcesAdmin.php:338
 msgid "Fetch every 30 minutes"
 msgstr "Изтегляй на всеки 30 минути"
 
-#: src/Admin/SourcesAdmin.php:338
+#: src/Admin/SourcesAdmin.php:339
 msgid "Fetch every hour"
 msgstr "Изтегляй всеки час"
 
-#: src/Admin/SourcesAdmin.php:339
+#: src/Admin/SourcesAdmin.php:340
 msgid "Fetch every 6 hours"
 msgstr "Изтегляй на всеки 6 часа"
 
-#: src/Admin/SourcesAdmin.php:340
+#: src/Admin/SourcesAdmin.php:341
 msgid "Reset fetch errors"
 msgstr "Нулирай грешките при изтегляне"
 
-#: src/Admin/SourcesAdmin.php:374
-#: src/Admin/SourcesAdmin.php:386
-#: src/Admin/SourcesAdmin.php:538
+#: src/Admin/SourcesAdmin.php:375
+#: src/Admin/SourcesAdmin.php:387
+#: src/Admin/SourcesAdmin.php:556
 msgid "Filter rules"
 msgstr "Правила за филтриране"
 
-#: src/Admin/SourcesAdmin.php:399
+#: src/Admin/SourcesAdmin.php:400
 msgid "– leave unchanged –"
 msgstr "– остави непроменено –"
 
-#: src/Admin/SourcesAdmin.php:401
-#: src/Admin/SourcesAdmin.php:803
+#: src/Admin/SourcesAdmin.php:402
+#: src/Admin/SourcesAdmin.php:825
 #: src/Connectors/Admin.php:553
 msgid "off"
 msgstr "изключено"
 
-#: src/Admin/SourcesAdmin.php:405
-#: src/Admin/SourcesDrawer.php:160
+#: src/Admin/SourcesAdmin.php:406
+#: src/Admin/SourcesDrawer.php:162
 msgid "Load article text"
 msgstr "Зареждане на текста на статията"
 
-#: src/Admin/SourcesAdmin.php:415
-#: src/Admin/SourcesAdmin.php:528
+#: src/Admin/SourcesAdmin.php:416
+#: src/Admin/SourcesAdmin.php:543
 msgid "Fetch interval (minutes)"
 msgstr "Интервал на изтегляне (минути)"
 
-#: src/Admin/SourcesAdmin.php:417
+#: src/Admin/SourcesAdmin.php:418
 msgid "Values you choose here are set on all sources in this folder and its subfolders when you save. Empty or unchanged leaves them as they are."
 msgstr "Стойностите, които изберете тук, се задават при запазване на всички източници в тази папка и нейните подпапки. Празно или непроменено ги оставя както са."
 
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:455
+#: src/Admin/SourcesAdmin.php:456
 #, php-format
 msgid "%d source updated."
 msgid_plural "%d sources updated."
 msgstr[0] "%d източник е актуализиран."
 msgstr[1] "%d източника са актуализирани."
 
-#: src/Admin/SourcesAdmin.php:470
-#: src/Admin/SourcesAdmin.php:836
+#: src/Admin/SourcesAdmin.php:471
+#: src/Admin/SourcesAdmin.php:858
 msgid "Import and export sources"
 msgstr "Импорт и експорт на източници"
 
-#: src/Admin/SourcesAdmin.php:477
+#: src/Admin/SourcesAdmin.php:478
 msgid "Feed and source details"
 msgstr "Подробности за емисията и източника"
 
-#: src/Admin/SourcesAdmin.php:504
+#: src/Admin/SourcesAdmin.php:490
+msgid "approved"
+msgstr "одобрено"
+
+
+#: src/Admin/SourcesAdmin.php:491
+msgid "blocked"
+msgstr "блокирано"
+
+
+#: src/Admin/SourcesAdmin.php:519
 msgid "Feed URL or address"
 msgstr "URL адрес на емисията или адрес"
 
-#: src/Admin/SourcesAdmin.php:505
+#: src/Admin/SourcesAdmin.php:520
 msgid "Website"
 msgstr "Уебсайт"
 
-#: src/Admin/SourcesAdmin.php:506
+#: src/Admin/SourcesAdmin.php:521
 msgid "Owner/publisher"
 msgstr "Собственик/издател"
 
-#: src/Admin/SourcesAdmin.php:507
+#: src/Admin/SourcesAdmin.php:522
 msgid "Country (ISO code, e.g. AT)"
 msgstr "Държава (ISO код, напр. AT)"
 
-#: src/Admin/SourcesAdmin.php:508
+#: src/Admin/SourcesAdmin.php:523
 msgid "Language (e.g. de)"
 msgstr "Език (напр. de)"
 
-#: src/Admin/SourcesAdmin.php:515
+#: src/Admin/SourcesAdmin.php:530
 #: src/Publish/Renderer.php:494
 msgid "Funding"
 msgstr "Финансиране"
 
-#: src/Admin/SourcesAdmin.php:517
+#: src/Admin/SourcesAdmin.php:532
 #: src/Publish/Renderer.php:485
 #: src/Publish/Renderer.php:494
 msgid "Type"
 msgstr "Тип"
 
-#: src/Admin/SourcesAdmin.php:519
+#: src/Admin/SourcesAdmin.php:534
 msgid "Role"
 msgstr "Роля"
 
-#: src/Admin/SourcesAdmin.php:521
+#: src/Admin/SourcesAdmin.php:536
 msgid "Alert feeds are collected but not grouped, not counted as breaking news and not checked."
 msgstr "Каналите за предупреждения се събират, но не се групират, не се броят като извънредни новини и не се проверяват."
 
-#: src/Admin/SourcesAdmin.php:522
-#: src/Admin/SourcesAdmin.php:866
+#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:888
 msgid "Terms of use"
 msgstr "Условия за ползване"
 
-#: src/Admin/SourcesAdmin.php:526
+#: src/Admin/SourcesAdmin.php:541
 msgid "Press council"
 msgstr "Съвет по печата"
 
-#: src/Admin/SourcesAdmin.php:529
+#: src/Admin/SourcesAdmin.php:544
 msgid "Front page limit"
 msgstr "Лимит за началната страница"
 
-#: src/Admin/SourcesAdmin.php:529
+#: src/Admin/SourcesAdmin.php:544
 #: src/Display/EventsWidget.php:96
 msgid "default"
 msgstr "по подразбиране"
 
-#: src/Admin/SourcesAdmin.php:529
+#: src/Admin/SourcesAdmin.php:544
 msgid "At most this many recent posts of this source on the front page. Empty uses the setting of the Posts tab, 0 means no limit."
 msgstr "Най-много толкова скорошни публикации от този източник на началната страница. Празно използва настройката от раздела Публикации, 0 означава без лимит."
 
-#: src/Admin/SourcesAdmin.php:530
+#: src/Admin/SourcesAdmin.php:545
 msgid "– automatic –"
 msgstr "– автоматично –"
 
-#: src/Admin/SourcesAdmin.php:534
+#: src/Admin/SourcesAdmin.php:549
 msgid "Fixed section"
 msgstr "Фиксирана рубрика"
 
-#: src/Admin/SourcesAdmin.php:536
+#: src/Admin/SourcesAdmin.php:551
 msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
 msgstr "Публикациите от събития, за които съобщава този източник, отиват в тази рубрика. „Автоматично“ оставя категориите на емисията, адреса и ИИ да решават."
 
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:552
+#: src/Admin/SourcesDrawer.php:168
+msgid "Image rights"
+msgstr "Права за изображение"
+
+
+#: src/Admin/SourcesAdmin.php:554
+msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
+msgstr "Само източници с одобрени права за изображение предоставят основното изображение; неизвестните и блокираните източници не предоставят никакво. Това замества стария превключвател „без изображения“."
+
+
+#: src/Admin/SourcesAdmin.php:555
 msgid "Options"
 msgstr "Опции"
 
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:555
 msgid "active"
 msgstr "активен"
 
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:555
 msgid "Load the article text from the linked page when the feed only has teasers"
 msgstr "Зареждай текста на статията от свързаната страница, когато емисията има само тийзъри"
 
-#: src/Admin/SourcesAdmin.php:537
-msgid "Do not use images of this source as featured image"
-msgstr "Не използвай изображенията на този източник като основно изображение"
-
-#: src/Admin/SourcesAdmin.php:537
+#: src/Admin/SourcesAdmin.php:555
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Емисия за извънредни новини: всяко ново съобщение от нея се брои за извънредна новина"
 
-#: src/Admin/SourcesAdmin.php:542
+#: src/Admin/SourcesAdmin.php:560
 msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
 msgstr "Собственикът, финансирането, типът, държавата и съветът по печата са проверими факти за източника. Factchecker ги използва, за да покаже колко широко е отразено едно събитие, и не причислява източници към политически лагер."
 
 #. translators: 1: articles with full text, 2: only teaser, 3: only metadata
-#: src/Admin/SourcesAdmin.php:562
+#: src/Admin/SourcesAdmin.php:580
 #, php-format
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr "Последни статии: %1$d пълен текст, %2$d само тийзър, %3$d само метаданни."
 
 #. translators: 1: successful downloads, 2: all downloads
-#: src/Admin/SourcesAdmin.php:583
+#: src/Admin/SourcesAdmin.php:601
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr "Текст на статията: работи (%1$d от %2$d страници)."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:586
+#: src/Admin/SourcesAdmin.php:604
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr "Текст на статията: само частично (%1$d от %2$d страници)%3$s."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:589
+#: src/Admin/SourcesAdmin.php:607
 #, php-format
 msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
 msgstr "Текст на статията: не работи (%1$d от %2$d страници)%3$s. Вместо това се използва текстът на емисията."
 
-#: src/Admin/SourcesAdmin.php:591
+#: src/Admin/SourcesAdmin.php:609
 msgid "Article text: not enough pages tried yet."
 msgstr "Текст на статията: още не са опитани достатъчно страници."
 
-#: src/Admin/SourcesAdmin.php:605
+#: src/Admin/SourcesAdmin.php:623
 msgid "Reliability"
 msgstr "Надеждност"
 
-#: src/Admin/SourcesAdmin.php:605
+#: src/Admin/SourcesAdmin.php:623
 msgid "Classification"
 msgstr "Класификация"
 
-#: src/Admin/SourcesAdmin.php:609
+#: src/Admin/SourcesAdmin.php:627
 msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
 msgstr "Сигурните източници са официални първични източници като полиция, институции, съдилища или статистически служби. Това, което сигурен източник потвърждава, се счита за доказано при проверката; ако други медии му противоречат, това се маркира."
 
-#: src/Admin/SourcesAdmin.php:610
+#: src/Admin/SourcesAdmin.php:628
 #: src/Admin/StatsPage.php:277
 msgid "Reason"
 msgstr "Причина"
 
-#: src/Admin/SourcesAdmin.php:610
+#: src/Admin/SourcesAdmin.php:628
 msgid "e.g. state police, official press releases"
 msgstr "напр. държавна полиция, официални прессъобщения"
 
-#: src/Admin/SourcesAdmin.php:612
+#: src/Admin/SourcesAdmin.php:630
 msgid "Only administrators can change the classification."
 msgstr "Само администратори могат да променят класификацията."
 
-#: src/Admin/SourcesAdmin.php:616
+#: src/Admin/SourcesAdmin.php:634
 msgid "Changes"
 msgstr "Промени"
 
-#: src/Admin/SourcesAdmin.php:669
-#: src/Admin/SourcesDrawer.php:179
+#: src/Admin/SourcesAdmin.php:687
+#: src/Admin/SourcesDrawer.php:183
 msgid "Not fetched yet."
 msgstr "Още не е изтеглено."
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:676
+#: src/Admin/SourcesAdmin.php:694
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "Последно изтегляне %1$s: %2$d записа, от които %3$d нови."
 
-#: src/Admin/SourcesAdmin.php:681
+#: src/Admin/SourcesAdmin.php:699
 msgid "Error:"
 msgstr "Грешка:"
 
-#: src/Admin/SourcesAdmin.php:681
+#: src/Admin/SourcesAdmin.php:699
 msgid "Fetch failed:"
 msgstr "Изтеглянето е неуспешно:"
 
 #. translators: %d: failed fetches in a row
-#: src/Admin/SourcesAdmin.php:681
-#: src/Admin/SourcesAdmin.php:794
+#: src/Admin/SourcesAdmin.php:699
+#: src/Admin/SourcesAdmin.php:816
 #, php-format
 msgid "%d failure in a row"
 msgid_plural "%d failures in a row"
 msgstr[0] "%d неуспех поред"
 msgstr[1] "%d неуспеха поред"
 
-#: src/Admin/SourcesAdmin.php:727
+#: src/Admin/SourcesAdmin.php:749
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr "„Сигурен“ изисква причина. Класификацията не е променена."
 
-#: src/Admin/SourcesAdmin.php:749
+#: src/Admin/SourcesAdmin.php:771
 msgid "Feed"
 msgstr "Емисия"
 
-#: src/Admin/SourcesAdmin.php:750
+#: src/Admin/SourcesAdmin.php:772
 msgid "Last fetch"
 msgstr "Последно изтегляне"
 
-#: src/Admin/SourcesAdmin.php:751
+#: src/Admin/SourcesAdmin.php:773
 msgid "Stored reports"
 msgstr "Съхранени съобщения"
 
-#: src/Admin/SourcesAdmin.php:752
+#: src/Admin/SourcesAdmin.php:774
 msgid "Article text"
 msgstr "Текст на статията"
 
-#: src/Admin/SourcesAdmin.php:753
-#: src/Admin/SourcesDrawer.php:85
+#: src/Admin/SourcesAdmin.php:775
+#: src/Admin/SourcesDrawer.php:86
 #: src/Help/View.php:89
 msgid "Details"
 msgstr "Подробности"
 
-#: src/Admin/SourcesAdmin.php:773
-#: src/Admin/SourcesAdmin.php:782
+#: src/Admin/SourcesAdmin.php:795
+#: src/Admin/SourcesAdmin.php:804
 msgid "inactive"
 msgstr "неактивен"
 
-#: src/Admin/SourcesAdmin.php:783
+#: src/Admin/SourcesAdmin.php:805
 msgid "not fetched yet"
 msgstr "още не е изтеглено"
 
-#: src/Admin/SourcesAdmin.php:784
-#: src/Admin/SourcesDrawer.php:186
+#: src/Admin/SourcesAdmin.php:806
+#: src/Admin/SourcesDrawer.php:190
 msgid "error"
 msgstr "грешка"
 
-#: src/Admin/SourcesAdmin.php:785
+#: src/Admin/SourcesAdmin.php:807
 msgid "last fetch failed"
 msgstr "последното изтегляне е неуспешно"
 
-#: src/Admin/SourcesAdmin.php:786
+#: src/Admin/SourcesAdmin.php:808
 msgid "not fetched for a long time"
 msgstr "не е изтегляно отдавна"
 
-#: src/Admin/SourcesAdmin.php:787
+#: src/Admin/SourcesAdmin.php:809
 msgid "ok"
 msgstr "ок"
 
-#: src/Admin/SourcesAdmin.php:796
+#: src/Admin/SourcesAdmin.php:818
 msgid "Fetch failed, trying again"
 msgstr "Изтеглянето е неуспешно, опитва се отново"
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:798
+#: src/Admin/SourcesAdmin.php:820
 #, php-format
 msgid "%d new"
 msgstr "%d нови"
 
-#: src/Admin/SourcesAdmin.php:820
+#: src/Admin/SourcesAdmin.php:842
 #: src/Publish/Renderer.php:404
 #: src/Publish/Renderer.php:504
 msgid "secured"
 msgstr "сигурен"
 
-#: src/Admin/SourcesAdmin.php:842
-#: src/Admin/SourcesAdmin.php:852
+#: src/Admin/SourcesAdmin.php:864
+#: src/Admin/SourcesAdmin.php:874
 msgid "Import"
 msgstr "Импорт"
 
-#: src/Admin/SourcesAdmin.php:843
+#: src/Admin/SourcesAdmin.php:865
 msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
 msgstr "Поставете адреси на емисии или обикновени уеб страници (по един на ред) или качете OPML файл от четец на емисии или от експорт на Factchecker (OPML или JSON, с всички настройки). За уеб страници Factchecker сам намира обявената емисия. Емисии, които вече съществуват, се пропускат, освен ако изберете да ги презапишете. Няма ограничение."
 
-#: src/Admin/SourcesAdmin.php:847
+#: src/Admin/SourcesAdmin.php:869
 #: src/Admin/WebSourcesAdmin.php:113
 msgid "Addresses"
 msgstr "Адреси"
 
-#: src/Admin/SourcesAdmin.php:848
+#: src/Admin/SourcesAdmin.php:870
 msgid "OPML file"
 msgstr "OPML файл"
 
-#: src/Admin/SourcesAdmin.php:849
+#: src/Admin/SourcesAdmin.php:871
 msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
 msgstr "Презапиши съществуващите източници с настройките от файла (само за експорти на Factchecker)"
 
-#: src/Admin/SourcesAdmin.php:850
-#: src/Admin/SourcesAdmin.php:936
-#: src/Admin/SourcesDrawer.php:156
+#: src/Admin/SourcesAdmin.php:872
+#: src/Admin/SourcesAdmin.php:958
+#: src/Admin/SourcesDrawer.php:158
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Папка"
 
-#: src/Admin/SourcesAdmin.php:850
+#: src/Admin/SourcesAdmin.php:872
 msgid "optional, e.g. Austria"
 msgstr "по избор, напр. Австрия"
 
-#: src/Admin/SourcesAdmin.php:850
+#: src/Admin/SourcesAdmin.php:872
 msgid "Folders from an OPML file are created automatically."
 msgstr "Папките от OPML файл се създават автоматично."
 
-#: src/Admin/SourcesAdmin.php:851
+#: src/Admin/SourcesAdmin.php:873
 msgid "Load article text from linked pages"
 msgstr "Зареждай текста на статията от свързаните страници"
 
-#: src/Admin/SourcesAdmin.php:863
+#: src/Admin/SourcesAdmin.php:885
 msgid "Ready-made source lists"
 msgstr "Готови списъци с източници"
 
-#: src/Admin/SourcesAdmin.php:864
+#: src/Admin/SourcesAdmin.php:886
 msgid "Researched feeds of authorities and news agencies, with owner, funding, country and classification. Official sources are marked as secured. Sources you already have are not changed. You can delete or deactivate every source afterwards."
 msgstr "Проучени канали на институции и новинарски агенции със собственик, финансиране, държава и класификация. Официалните източници са отбелязани като защитени. Източниците, които вече имате, не се променят. След това можете да изтриете или деактивирате всеки източник."
 
-#: src/Admin/SourcesAdmin.php:865
+#: src/Admin/SourcesAdmin.php:887
 msgid "Alert feeds (civil protection, weather, CERT, product warnings) are collected, but they are not grouped, not counted as breaking news and not checked like news. They only keep the warnings available; they do not turn into posts."
 msgstr "Каналите за предупреждения (гражданска защита, времето, CERT, предупреждения за продукти) се събират, но не се групират, не се броят като извънредни новини и не се проверяват като новини. Те само държат предупрежденията на разположение; не стават публикации."
 
 #. translators: %d: number of feeds
-#: src/Admin/SourcesAdmin.php:875
+#: src/Admin/SourcesAdmin.php:897
 #, php-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -2780,188 +2798,188 @@ msgstr[0] "%d канал"
 msgstr[1] "%d канала"
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:880
+#: src/Admin/SourcesAdmin.php:902
 #, php-format
 msgid "%d alert feed"
 msgid_plural "%d alert feeds"
 msgstr[0] "%d канал за предупреждения"
 msgstr[1] "%d канала за предупреждения"
 
-#: src/Admin/SourcesAdmin.php:884
+#: src/Admin/SourcesAdmin.php:906
 msgid "Countries and institutions"
 msgstr "Държави и институции"
 
-#: src/Admin/SourcesAdmin.php:888
+#: src/Admin/SourcesAdmin.php:910
 msgid "Nothing selected imports all. Hold Ctrl or Cmd to select several."
 msgstr "Без избор се внася всичко. Задръжте Ctrl или Cmd, за да изберете няколко."
 
-#: src/Admin/SourcesAdmin.php:889
+#: src/Admin/SourcesAdmin.php:911
 msgid "Import selected lists"
 msgstr "Внасяне на избраните списъци"
 
-#: src/Admin/SourcesAdmin.php:904
+#: src/Admin/SourcesAdmin.php:926
 msgid "Select at least one list."
 msgstr "Изберете поне един списък."
 
 #. translators: 1: created, 2: skipped
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:909
-#: src/Admin/SourcesAdmin.php:1086
+#: src/Admin/SourcesAdmin.php:931
+#: src/Admin/SourcesAdmin.php:1108
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "%1$d източника са създадени, %2$d вече съществуваха."
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:915
+#: src/Admin/SourcesAdmin.php:937
 #, php-format
 msgid "%d of them are alert feeds (collected, not checked as news)."
 msgstr "%d от тях са канали за предупреждения (събират се, не се проверяват като новини)."
 
 #. translators: %d: number of inactive sources
-#: src/Admin/SourcesAdmin.php:919
+#: src/Admin/SourcesAdmin.php:941
 #, php-format
 msgid "%d are inactive (outdated or unconfirmed feed)."
 msgstr "%d са неактивни (остарял или непотвърден канал)."
 
-#: src/Admin/SourcesAdmin.php:931
-#: src/Admin/SourcesAdmin.php:1010
+#: src/Admin/SourcesAdmin.php:953
+#: src/Admin/SourcesAdmin.php:1032
 msgid "Export"
 msgstr "Експорт"
 
-#: src/Admin/SourcesAdmin.php:931
+#: src/Admin/SourcesAdmin.php:953
 msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
 msgstr "Изтегля всички източници с настройките, папките и класификацията им, без ключове, опции на приставката или състояние на изтеглянето. Импортирайте файла на друг сайт, за да ги възстановите непроменени."
 
-#: src/Admin/SourcesAdmin.php:935
+#: src/Admin/SourcesAdmin.php:957
 msgid "JSON (all settings)"
 msgstr "JSON (всички настройки)"
 
-#: src/Admin/SourcesAdmin.php:935
+#: src/Admin/SourcesAdmin.php:957
 msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
 msgstr "OPML с папки (използваем във всеки четец на емисии, настройките в допълнително пространство от имена)"
 
-#: src/Admin/SourcesAdmin.php:948
+#: src/Admin/SourcesAdmin.php:970
 msgid "Download export"
 msgstr "Изтегли експорта"
 
-#: src/Admin/SourcesAdmin.php:960
+#: src/Admin/SourcesAdmin.php:982
 msgid "Export sources"
 msgstr "Експорт на източници"
 
-#: src/Admin/SourcesAdmin.php:960
+#: src/Admin/SourcesAdmin.php:982
 msgid "Import sources"
 msgstr "Импорт на източници"
 
-#: src/Admin/SourcesAdmin.php:1005
+#: src/Admin/SourcesAdmin.php:1027
 msgid "Addresses with credentials"
 msgstr "Адреси с данни за вход"
 
-#: src/Admin/SourcesAdmin.php:1005
+#: src/Admin/SourcesAdmin.php:1027
 msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
 msgstr "Някои адреси на емисии съдържат потребителско име, парола или токен за достъп. В споделен файл те биха дали на други достъп до вашите акаунти. Да бъдат ли експортирани въпреки това?"
 
-#: src/Admin/SourcesAdmin.php:1006
+#: src/Admin/SourcesAdmin.php:1028
 msgid "Export without credentials (recommended)"
 msgstr "Експорт без данни за вход (препоръчително)"
 
-#: src/Admin/SourcesAdmin.php:1007
+#: src/Admin/SourcesAdmin.php:1029
 msgid "Include credentials"
 msgstr "Включи данните за вход"
 
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:1092
+#: src/Admin/SourcesAdmin.php:1114
 #, php-format
 msgid "%d existing sources updated."
 msgstr "%d съществуващи източника са актуализирани."
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:1096
+#: src/Admin/SourcesAdmin.php:1118
 #, php-format
 msgid "No feed found at: %s."
 msgstr "Не е намерена емисия на: %s."
 
-#: src/Admin/SourcesAdmin.php:1096
+#: src/Admin/SourcesAdmin.php:1118
 msgid "For a page without a feed use \"Source without a feed\" below."
 msgstr "За страница без емисия използвайте по-долу „Източник без емисия“."
 
-#: src/Admin/SourcesDrawer.php:66
+#: src/Admin/SourcesDrawer.php:67
 msgid "Loading …"
 msgstr "Зареждане …"
 
-#: src/Admin/SourcesDrawer.php:68
+#: src/Admin/SourcesDrawer.php:69
 msgid "Something went wrong. Please try again."
 msgstr "Нещо се обърка. Моля, опитайте отново."
 
-#: src/Admin/SourcesDrawer.php:69
+#: src/Admin/SourcesDrawer.php:70
 msgid "Working …"
 msgstr "Работи се …"
 
-#: src/Admin/SourcesDrawer.php:99
+#: src/Admin/SourcesDrawer.php:100
 msgid "Close"
 msgstr "Затвори"
 
-#: src/Admin/SourcesDrawer.php:155
+#: src/Admin/SourcesDrawer.php:157
 msgid "Feed address"
 msgstr "Адрес на емисията"
 
-#: src/Admin/SourcesDrawer.php:159
+#: src/Admin/SourcesDrawer.php:161
 msgid "Fetch every (minutes)"
 msgstr "Изтегляй на всеки (минути)"
 
-#: src/Admin/SourcesDrawer.php:163
+#: src/Admin/SourcesDrawer.php:165
 msgid "Test feed"
 msgstr "Тествай емисията"
 
-#: src/Admin/SourcesDrawer.php:164
+#: src/Admin/SourcesDrawer.php:166
 msgid "Advanced settings …"
 msgstr "Разширени настройки …"
 
-#: src/Admin/SourcesDrawer.php:165
+#: src/Admin/SourcesDrawer.php:167
 msgid "This is a web source: its address and rules are in the advanced settings."
 msgstr "Това е уеб източник: адресът и правилата му са в разширените настройки."
 
 #. translators: %s: date and time
-#: src/Admin/SourcesDrawer.php:184
+#: src/Admin/SourcesDrawer.php:188
 #, php-format
 msgid "Last fetch %s: ok."
 msgstr "Последно изтегляне %s: ок."
 
-#: src/Admin/SourcesDrawer.php:186
+#: src/Admin/SourcesDrawer.php:190
 msgid "failed, trying again"
 msgstr "неуспешно, опитва се отново"
 
 #. translators: 1: date and time, 2: error or failed, 3: message
-#: src/Admin/SourcesDrawer.php:188
+#: src/Admin/SourcesDrawer.php:192
 #, php-format
 msgid "Last fetch %1$s: %2$s – %3$s"
 msgstr "Последно изтегляне %1$s: %2$s – %3$s"
 
 #. translators: %d: new reports
-#: src/Admin/SourcesDrawer.php:236
+#: src/Admin/SourcesDrawer.php:240
 #, php-format
 msgid "%d new report."
 msgid_plural "%d new reports."
 msgstr[0] "%d ново съобщение."
 msgstr[1] "%d нови съобщения."
 
-#: src/Admin/SourcesDrawer.php:252
+#: src/Admin/SourcesDrawer.php:256
 msgid "This address cannot be fetched."
 msgstr "Този адрес не може да бъде изтеглен."
 
 #. translators: %s: error
-#: src/Admin/SourcesDrawer.php:260
+#: src/Admin/SourcesDrawer.php:264
 #, php-format
 msgid "Test failed: %s"
 msgstr "Тестът е неуспешен: %s"
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:267
+#: src/Admin/SourcesDrawer.php:271
 #, php-format
 msgid "The feed works. Newest item: \"%s\""
 msgstr "Емисията работи. Най-новият запис: „%s“"
 
 #. translators: %s: headline of the newest item
-#: src/Admin/SourcesDrawer.php:268
+#: src/Admin/SourcesDrawer.php:272
 msgid "The feed can be read but has no items."
 msgstr "Емисията може да бъде прочетена, но няма записи."
 
@@ -3000,7 +3018,7 @@ msgstr "Качество на проверките от ИИ"
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:170
 #: src/Focus/Page.php:200
-#: src/Publish/ImageRepair.php:392
+#: src/Publish/ImageRepair.php:823
 #, php-format
 msgid "Last %d days"
 msgstr "Последните %d дни"
@@ -4213,7 +4231,7 @@ msgstr "Филтриране на събития"
 #: src/Display/EventList.php:377
 #: src/Focus/Page.php:189
 #: src/Focus/Page.php:197
-#: src/Publish/ImageRepair.php:392
+#: src/Publish/ImageRepair.php:823
 msgid "All"
 msgstr "Всички"
 
@@ -4652,7 +4670,7 @@ msgid "claims backed: %s"
 msgstr "подкрепени твърдения: %s"
 
 #: src/Focus/Page.php:197
-#: src/Publish/ImageRepair.php:390
+#: src/Publish/ImageRepair.php:821
 msgid "Period"
 msgstr "Период"
 
@@ -4713,7 +4731,9 @@ msgstr "Няма какво да се проверява: в периода не
 
 #. translators: %s: USD
 #: src/Focus/Reassign.php:599
-#: src/Publish/ImageRepair.php:417
+#: src/Publish/ImageRepair.php:848
+#: src/Publish/ImageRepair.php:882
+#: src/Publish/ImageRepair.php:918
 #, php-format
 msgid "about %s USD"
 msgstr "около %s USD"
@@ -5333,157 +5353,232 @@ msgstr "Новини"
 msgid "Image size"
 msgstr "Размер на изображението"
 
-#: src/Publish/ImageRepair.php:57
+#: src/Publish/ImageRepair.php:84
 msgid "Fill in missing featured images"
 msgstr "Допълване на липсващите основни изображения"
 
-#: src/Publish/ImageRepair.php:58
+#: src/Publish/ImageRepair.php:85
 msgid "Finds published posts without a featured image. Apply sets the free default or source image first; AI images only within the daily limit of the image connection, in small packages (click again to go on). Images you set yourself and posts you edited are skipped."
 msgstr "Намира публикувани публикации без основно изображение. „Прилагане“ първо задава безплатното изображение по подразбиране или изображението на източника; изображения от ИИ само в рамките на дневния лимит на връзката за изображения, на малки пакети (щракнете отново, за да продължите). Изображенията, които сте задали сами, и публикациите, които сте редактирали, се пропускат."
 
-#: src/Publish/ImageRepair.php:157
+#: src/Publish/ImageRepair.php:88
+msgid "Replace source images with unclear rights"
+msgstr "Замести изображенията от източници с неясни права"
+
+
+#: src/Publish/ImageRepair.php:89
+msgid "Finds posts whose featured image is a source image from a source without approved image rights. Apply replaces it in the fixed order: an image of an approved source, then Wikimedia Commons, then an AI image (within the daily limit of the image connection) and the default image as the last resort, in small packages (click again to go on). Images you set yourself are skipped and the original image stays in the media library."
+msgstr "Намира публикации, чието основно изображение е изображение от източник без одобрени права за изображение. Приложи го замества във фиксирания ред: изображение от одобрен източник, после Wikimedia Commons, после AI изображение (в дневния лимит на връзката за изображения) и изображението по подразбиране като последна възможност, на малки пакети (щракнете отново, за да продължите). Изображенията, които сами сте задали, се пропускат, а оригиналното изображение остава в медийната библиотека."
+
+
+#: src/Publish/ImageRepair.php:92
+msgid "Catch up the picture briefing of older posts"
+msgstr "Наваксай брифинга за изображение на по-стари публикации"
+
+
+#: src/Publish/ImageRepair.php:93
+msgid "Finds posts whose check is from before the picture briefing. Preview shows the number of AI calls and the estimated cost before anything is asked. Apply asks once per post, with the headline and the summary only, and stores the briefing in the check (up to 20 posts per click, click again to go on). Posts without a check are skipped and nothing runs by itself."
+msgstr "Намира публикации, чиято проверка е преди брифинга за изображение. Прегледът показва броя AI извиквания и приблизителната цена, преди да бъде попитано нещо. Приложи пита веднъж на публикация, само със заглавието и резюмето, и запазва брифинга в проверката (до 20 публикации на щракване, щракнете отново, за да продължите). Публикациите без проверка се пропускат и нищо не се изпълнява само."
+
+
+#: src/Publish/ImageRepair.php:211
 msgid "default image (no AI image because of the topic filter)"
 msgstr "изображение по подразбиране (без изображение от ИИ заради филтъра за теми)"
 
-#: src/Publish/ImageRepair.php:160
+#: src/Publish/ImageRepair.php:214
 msgid "source image"
 msgstr "изображение на източника"
 
-#: src/Publish/ImageRepair.php:161
-#: src/Publish/Images.php:371
+#: src/Publish/ImageRepair.php:215
+msgid "Commons image"
+msgstr "Изображение от Commons"
+
+
+#: src/Publish/ImageRepair.php:216
+#: src/Publish/Images.php:423
 msgid "AI image"
 msgstr "Изображение от ИИ"
 
-#: src/Publish/ImageRepair.php:162
+#: src/Publish/ImageRepair.php:217
 msgid "default image"
 msgstr "изображение по подразбиране"
 
-#: src/Publish/ImageRepair.php:163
+#: src/Publish/ImageRepair.php:218
 msgid "no image possible"
 msgstr "няма възможно изображение"
 
-#: src/Publish/ImageRepair.php:395
+#: src/Publish/ImageRepair.php:702
+msgid "no picture briefing yet"
+msgstr "още няма брифинг за изображение"
+
+
+#: src/Publish/ImageRepair.php:826
 msgid "Replace default images by AI images"
 msgstr "Замяна на изображенията по подразбиране с изображения от ИИ"
 
-#: src/Publish/ImageRepair.php:409
+#: src/Publish/ImageRepair.php:840
+#: src/Publish/ImageRepair.php:874
+#: src/Publish/ImageRepair.php:905
 msgid "Featured images are switched off (Images tab). Nothing to do."
 msgstr "Основните изображения са изключени (раздел „Изображения“). Няма какво да се прави."
 
 #. translators: 1: posts that got the default or source image, 2: posts that got a better image, 3: posts still waiting
-#: src/Publish/ImageRepair.php:413
+#: src/Publish/ImageRepair.php:844
 #, php-format
 msgid "Default image set on %1$d posts, better image (source or AI) on %2$d. %3$d posts still wait: click Apply again to go on (AI images only within the daily limit)."
 msgstr "Изображение по подразбиране е зададено при %1$d публикации, по-добро изображение (източник или ИИ) при %2$d. Още %3$d публикации чакат: щракнете отново върху „Прилагане“, за да продължите (изображения от ИИ само в рамките на дневния лимит)."
 
 #. translators: %s: USD
-#: src/Publish/ImageRepair.php:417
+#: src/Publish/ImageRepair.php:848
+#: src/Publish/ImageRepair.php:882
+#: src/Publish/ImageRepair.php:919
 msgid "price unknown"
 msgstr "цената е неизвестна"
 
-#: src/Publish/ImageRepair.php:418
+#: src/Publish/ImageRepair.php:849
+#: src/Publish/ImageRepair.php:883
 msgid "no limit"
 msgstr "без лимит"
 
 #. translators: 1: posts, 2: source images, 3: default images, 4: AI images, 5: AI images over today's limit, 6: posts the topic filter excludes from AI images, 7: cost, 8: AI images still free today
-#: src/Publish/ImageRepair.php:420
+#: src/Publish/ImageRepair.php:851
 #, php-format
 msgid "%1$d posts without a featured image: %2$d get a source image, %3$d the default image, %4$d an AI image (%5$d more would wait for tomorrow's limit, %6$d get no AI image because of the topic filter). Cost of the AI images %7$s. AI images still possible today: %8$s."
 msgstr "%1$d публикации без основно изображение: %2$d получават изображение на източника, %3$d изображението по подразбиране, %4$d изображение от ИИ (още %5$d биха чакали утрешния лимит, %6$d не получават изображение от ИИ заради филтъра за теми). Разход за изображенията от ИИ: %7$s. Изображения от ИИ, възможни още днес: %8$s."
 
-#: src/Publish/ImageRepair.php:423
+#. translators: %d: number of posts
+#: src/Publish/ImageRepair.php:855
+#, php-format
+msgid "%d get a Commons image."
+msgstr "%d получават изображение от Commons."
+
+
+#: src/Publish/ImageRepair.php:858
 msgid "No image connection can run now (key, limit or daily limit): only default and source images are possible."
 msgstr "Никоя връзка за изображения не може да работи сега (ключ, лимит или дневен лимит): възможни са само изображения по подразбиране и на източници."
 
+#. translators: 1: posts with a new image, 2: posts with a source, Commons or AI image, 3: posts with only the default image, 4: posts still waiting
+#: src/Publish/ImageRepair.php:878
+#, php-format
+msgid "New image on %1$d posts (the original stays in the media library): %2$d got a source, Commons or AI image, %3$d only the default image (no better image yet or today's AI limit is used up). %4$d posts still wait: click Apply again to go on."
+msgstr "Ново изображение на %1$d публикации (оригиналът остава в медийната библиотека): %2$d получиха изображение от източник, Commons или AI, %3$d само изображението по подразбиране (още няма по-добро изображение или днешният AI лимит е изчерпан). %4$d публикации още чакат: щракнете отново върху Приложи, за да продължите."
+
+
+#. translators: 1: posts, 2: source images, 3: Commons images, 4: default images, 5: AI images, 6: AI images over today's limit, 7: posts the topic filter excludes from AI images, 8: cost, 9: AI images still free today
+#: src/Publish/ImageRepair.php:885
+#, php-format
+msgid "%1$d posts with a source image without approved image rights: %2$d get an image of an approved source, %3$d a Commons image, %4$d the default image, %5$d an AI image (%6$d more would wait for tomorrow's limit, %7$d get no AI image because of the topic filter). Cost of the AI images %8$s. AI images still possible today: %9$s."
+msgstr "%1$d публикации с изображение от източник без одобрени права за изображение: %2$d получават изображение от одобрен източник, %3$d изображение от Commons, %4$d изображението по подразбиране, %5$d AI изображение (%6$d повече биха чакали утрешния лимит, %7$d не получават AI изображение заради филтъра за теми). Цена на AI изображенията %8$s. AI изображения, все още възможни днес: %9$s."
+
+
+#: src/Publish/ImageRepair.php:888
+msgid "No image connection can run now (key, limit or daily limit): only default, source and Commons images are possible."
+msgstr "Никаква връзка за изображения не може да работи сега (ключ, лимит или дневен лимит): възможни са само изображения по подразбиране, от източник и от Commons."
+
+
+#. translators: 1: posts with a new briefing, 2: posts still waiting, 3: posts that failed
+#: src/Publish/ImageRepair.php:909
+#, php-format
+msgid "Picture briefing added for %1$d posts (one AI call each). %2$d posts still wait: click Apply again to go on. %3$d posts failed."
+msgstr "Брифингът за изображение е добавен за %1$d публикации (по едно AI извикване). %2$d публикации още чакат: щракнете отново върху Приложи, за да продължите. %3$d публикации се провалиха."
+
+
+#. translators: 1: posts, 2: input tokens, 3: output tokens, 4: cost, 5: model
+#: src/Publish/ImageRepair.php:922
+#, php-format
+msgid "%1$d posts without a picture briefing: one AI call each (headline and summary only), about %2$d input and %3$d output tokens in total, %4$s (model %5$s). Nothing is asked yet: Apply starts the calls, up to 20 per click."
+msgstr "%1$d публикации без брифинг за изображение: по едно AI извикване (само заглавие и резюме), общо около %2$d входни и %3$d изходни токена, %4$s (модел %5$s). Още нищо не се пита: Приложи стартира извикванията, до 20 на щракване."
+
+
 #. translators: %d: number of posts shown
-#: src/Publish/ImageRepair.php:433
+#: src/Publish/ImageRepair.php:943
 #, php-format
 msgid "The first %d posts are listed."
 msgstr "Показани са първите %d публикации."
 
-#: src/Publish/Images.php:52
+#: src/Publish/Images.php:53
 msgid "AI image first, otherwise the image of a source"
 msgstr "Първо изображение от ИИ, иначе изображение на източник"
 
-#: src/Publish/Images.php:53
+#: src/Publish/Images.php:54
 msgid "image of a source, otherwise an AI image"
 msgstr "изображение на източник, иначе изображение от ИИ"
 
-#: src/Publish/Images.php:54
+#: src/Publish/Images.php:55
 msgid "image of a source only"
 msgstr "само изображение на източник"
 
-#: src/Publish/Images.php:55
+#: src/Publish/Images.php:56
 msgid "no featured images"
 msgstr "без основни изображения"
 
-#: src/Publish/Images.php:155
+#: src/Publish/Images.php:156
 msgid "Light mosaic"
 msgstr "Светла мозайка"
 
-#: src/Publish/Images.php:156
+#: src/Publish/Images.php:157
 msgid "Network (dark)"
 msgstr "Мрежа (тъмно)"
 
-#: src/Publish/Images.php:157
+#: src/Publish/Images.php:158
 msgid "Convergence (dark)"
 msgstr "Сходимост (тъмно)"
 
-#: src/Publish/Images.php:210
+#: src/Publish/Images.php:211
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: изображение по подразбиране"
 
-#: src/Publish/Images.php:213
+#: src/Publish/Images.php:214
 msgid "Neutral decorative image"
 msgstr "Неутрално декоративно изображение"
 
-#: src/Publish/Images.php:343
+#: src/Publish/Images.php:395
 msgid "AI-generated image:"
 msgstr "Изображение, генерирано от ИИ:"
 
-#: src/Publish/Images.php:354
+#: src/Publish/Images.php:406
 msgid "AI-generated image, not a real photo."
 msgstr "Изображение, генерирано от ИИ, не е истинска снимка."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:358
+#: src/Publish/Images.php:410
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Изображение: %s (изображение на източник, авторските права са на собственика)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:375
+#: src/Publish/Images.php:427
 #, php-format
 msgid "Image: %s"
 msgstr "Изображение: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:388
+#: src/Publish/Images.php:440
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Илюстративно изображение. Снимка: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:398
+#: src/Publish/Images.php:450
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Илюстративно изображение: %s"
 
-#: src/Publish/Images.php:412
+#: src/Publish/Images.php:464
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:414
+#: src/Publish/Images.php:466
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Илюстративно изображение. Снимка: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:724
+#: src/Publish/Images.php:776
 msgid "The AI mark could not be added to the image."
 msgstr "Маркировката за ИИ не можа да бъде добавена към изображението."
 
-#: src/Publish/Images.php:734
+#: src/Publish/Images.php:786
 msgid "The image service returned no usable image."
 msgstr "Услугата за изображения не върна използваемо изображение."
 
