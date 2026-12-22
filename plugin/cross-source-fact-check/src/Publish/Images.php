@@ -34,6 +34,8 @@ final class Images {
 	public const DEFAULT_OPTION = 'factchecker_image_default';
 	public const ERROR_OPTION   = 'factchecker_image_last_error';
 	public const BUILTIN_OPTION = 'factchecker_image_builtin';
+	public const STAGES_OPTION  = 'factchecker_image_stages';
+	public const RIGHTS_META    = 'fc_image_rights';
 	public const BUILTIN_META   = '_fc_builtin_image';
 	public const META           = '_fc_image';
 	private const MAX_BYTES     = 5000000;
@@ -41,7 +43,7 @@ final class Images {
 	private const LOCK_FOR      = 10 * MINUTE_IN_SECONDS;
 
 	/**
-	 * Modes.
+	 * Modes: the old names stay as presets for the stages of the order.
 	 *
 	 * @return array<string,string>
 	 */
@@ -52,6 +54,95 @@ final class Images {
 			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
 			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
 		);
+	}
+
+	/**
+	 * Stages each mode stands for. The order itself is fixed (source, Commons,
+	 * AI, default last), so both AI presets mean the same.
+	 *
+	 * @return array<string,array<string,bool>>
+	 */
+	public static function presets(): array {
+		return array(
+			'ai_first'  => array(
+				'source'  => true,
+				'commons' => true,
+				'ai'      => true,
+			),
+			'source_ai' => array(
+				'source'  => true,
+				'commons' => true,
+				'ai'      => true,
+			),
+			'source'    => array(
+				'source'  => true,
+				'commons' => false,
+				'ai'      => false,
+			),
+			'off'       => array(
+				'source'  => false,
+				'commons' => false,
+				'ai'      => false,
+			),
+		);
+	}
+
+	/**
+	 * Enabled stages: the checkboxes of the settings, otherwise the preset of the mode.
+	 *
+	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 * @return array<string,bool> source, commons and ai.
+	 */
+	public static function stages( ?string $mode = null ): array {
+		$mode  = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
+		$saved = get_option( self::STAGES_OPTION, array() );
+		if ( is_array( $saved ) && array_intersect_key( $saved, self::presets()[ $mode ] ) ) {
+			return array(
+				'source'  => ! empty( $saved['source'] ),
+				'commons' => ! empty( $saved['commons'] ),
+				'ai'      => ! empty( $saved['ai'] ),
+			);
+		}
+		return self::presets()[ $mode ];
+	}
+
+	/**
+	 * Image rights of a source: approved, blocked or unknown. Unknown is the
+	 * default, so a source delivers no image until its rights are approved.
+	 *
+	 * @param int $source_id Source id.
+	 */
+	public static function rights( int $source_id ): string {
+		if ( $source_id <= 0 ) {
+			return 'unknown';
+		}
+		if ( get_post_meta( $source_id, 'fc_no_image', true ) ) {
+			return 'blocked';
+		}
+		$rights = (string) get_post_meta( $source_id, self::RIGHTS_META, true );
+		return in_array( $rights, array( 'approved', 'blocked' ), true ) ? $rights : 'unknown';
+	}
+
+	/**
+	 * Whether a source may provide the featured image: its image rights are approved.
+	 *
+	 * @param int $source_id Source id.
+	 */
+	public static function source_allowed( int $source_id ): bool {
+		return 'approved' === self::rights( $source_id );
+	}
+
+	/**
+	 * Whether only an approved source image or the default image may be used:
+	 * sensitive topics (violence, people) and topics the check ruled out.
+	 *
+	 * @param array<string,mixed> $details Stored check details.
+	 */
+	public static function restricted( array $details ): bool {
+		if ( 'none' !== (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
+			return true;
+		}
+		return isset( $details['image_ok'] ) && ! $details['image_ok'];
 	}
 
 	/**
@@ -154,40 +245,68 @@ final class Images {
 	}
 
 	/**
-	 * Which image to use.
+	 * Which image to use. The order is fixed: an approved source image, then
+	 * Commons, then an AI image; the default image is always the last resort.
 	 *
-	 * @param string $mode         Mode.
-	 * @param bool   $has_source   A usable source image exists.
-	 * @param bool   $ai_ready     AI images are possible (key and daily limit left).
-	 * @param bool   $has_default  A default image is configured.
-	 * @return string source, ai, default or none.
+	 * @param string $mode        Mode (preset of the stages).
+	 * @param bool   $has_source  An approved source image exists.
+	 * @param bool   $ai_ready    AI images are possible (key, limit left, topic).
+	 * @param bool   $has_default A default image is configured.
+	 * @param bool   $has_commons There are search terms for Commons.
+	 * @param bool   $restricted  Sensitive topic: only source or default.
+	 * @return string source, commons, ai, default or none.
 	 */
-	public static function plan( string $mode, bool $has_source, bool $ai_ready, bool $has_default ): string {
-		if ( 'off' === $mode ) {
-			return 'none';
+	public static function plan( string $mode, bool $has_source, bool $ai_ready, bool $has_default, bool $has_commons = false, bool $restricted = false ): string {
+		$order = self::order(
+			$mode,
+			array(
+				'source'  => $has_source,
+				'commons' => $has_commons,
+				'ai'      => $ai_ready,
+			),
+			$restricted
+		);
+		if ( $order ) {
+			return $order[0];
 		}
-		if ( 'ai_first' === $mode && $ai_ready ) {
-			return 'ai';
-		}
-		if ( $has_source ) {
-			return 'source';
-		}
-		if ( 'source_ai' === $mode && $ai_ready ) {
-			return 'ai';
-		}
-		return $has_default ? 'default' : 'none';
+		return 'off' === $mode ? 'none' : ( $has_default ? 'default' : 'none' );
 	}
 
 	/**
-	 * Picks the image of a source: secured sources first, never from a
-	 * source that opted out, only public https addresses.
+	 * Stages to try, in this order; every stage may fail and hand over to the next.
+	 *
+	 * @param string             $mode       Mode (preset of the stages).
+	 * @param array<string,bool> $available  Stages that can deliver now.
+	 * @param bool               $restricted Sensitive topic: only source or default.
+	 * @return string[] source, commons and ai.
+	 */
+	public static function order( string $mode, array $available, bool $restricted = false ): array {
+		if ( 'off' === $mode ) {
+			return array();
+		}
+		$stages = self::stages( $mode );
+		if ( $restricted ) {
+			return $stages['source'] && ! empty( $available['source'] ) ? array( 'source' ) : array();
+		}
+		$order = array();
+		foreach ( array( 'source', 'commons', 'ai' ) as $stage ) {
+			if ( $stages[ $stage ] && ! empty( $available[ $stage ] ) ) {
+				$order[] = $stage;
+			}
+		}
+		return $order;
+	}
+
+	/**
+	 * Picks the image of a source: secured sources first, only sources with
+	 * approved image rights and only public https addresses.
 	 *
 	 * @param array<int,array<string,mixed>> $articles Article rows with image_url, publisher, source_id, url.
-	 * @param callable|null                  $allowed  Whether a source id may provide images; default checks the source setting.
+	 * @param callable|null                  $allowed  Whether a source id may provide images; default checks its image rights.
 	 * @return array{url:string,publisher:string,page:string}|null
 	 */
 	public static function pick( array $articles, ?callable $allowed = null ): ?array {
-		$allowed = $allowed ?? static fn( int $id ): bool => ! $id || ! get_post_meta( $id, 'fc_no_image', true );
+		$allowed = $allowed ?? static fn( int $id ): bool => self::source_allowed( $id );
 		$best    = null;
 		foreach ( $articles as $row ) {
 			$image = (string) ( $row['image_url'] ?? '' );
@@ -395,67 +514,74 @@ final class Images {
 		foreach ( $articles as $i => $row ) {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
-		$source  = self::pick( $articles );
-		$title   = (string) get_the_title( $post_id );
-		$scene   = (string) ( $details['image_scene'] ?? '' );
-		$ai_able = $allow_ai && self::ai_ready() && Badge::available() && self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
-		$queries = self::commons_queries( $details );
-		$commons = $queries && in_array( self::mode(), array( 'ai_first', 'source_ai' ), true );
-		$plan    = self::plan( self::mode(), null !== $source, $ai_able, $default > 0 );
-		self::trace( $post_id, sprintf( 'plan=%s mode=%s source=%s ai_able=%s commons=%s default=%d current=%d', $plan, self::mode(), $source ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $commons ? 'yes' : 'no', $default, $current ) );
+		$source     = self::pick( $articles );
+		$title      = (string) get_the_title( $post_id );
+		$scene      = (string) ( $details['image_scene'] ?? '' );
+		$restricted = self::restricted( $details );
+		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
+		$ai_able    = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
+		$queries    = self::commons_queries( $details );
+		$order      = self::order(
+			self::mode(),
+			array(
+				'source'  => null !== $source,
+				'commons' => (bool) $queries,
+				'ai'      => $ai_able,
+			),
+			$restricted
+		);
+		self::trace( $post_id, sprintf( 'order=%s mode=%s source=%s commons=%s ai_able=%s default=%d current=%d', implode( '>', $order ) ?: 'default', self::mode(), $source ? 'yes' : 'no', $queries ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
-		if ( 'source' === $plan && $source ) {
-			$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
-			if ( $id ) {
-				self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
-			} elseif ( $ai_able && in_array( self::mode(), array( 'source_ai', 'ai_first' ), true ) ) {
-				self::trace( $post_id, 'source image failed, trying AI' );
-				$plan = 'ai';
-			} else {
-				self::trace( $post_id, 'source image failed' );
-				$plan = $default ? 'default' : 'none';
-			}
-		}
-		if ( 0 === $id && $commons ) {
-			$hit = Commons::find( $queries );
-			if ( $hit ) {
-				$id = self::sideload( self::download( $hit['url'] ), $post_id, $hit['url'], $title );
+		foreach ( $order as $stage ) {
+			if ( 'source' === $stage && $source ) {
+				$id = self::sideload( self::download( $source['url'] ), $post_id, $source['url'], $title );
 				if ( $id ) {
-					self::mark(
-						$id,
-						'commons',
-						$title,
-						(string) $event->rating,
-						'Wikimedia Commons',
-						$hit['page'],
-						'',
-						'',
-						array(
-							'_fc_image_author'      => $hit['author'],
-							'_fc_image_license'     => $hit['license'],
-							'_fc_image_license_url' => $hit['license_url'],
-							'_fc_image_title'       => $hit['title'],
-						)
-					);
-					$plan = 'commons';
-				} else {
-					self::trace( $post_id, 'Commons image failed' );
+					self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
+					break;
+				}
+				self::trace( $post_id, 'source image failed, next stage' );
+			}
+			if ( 'commons' === $stage ) {
+				$hit = Commons::find( $queries );
+				if ( $hit ) {
+					$id = self::sideload( self::download( $hit['url'] ), $post_id, $hit['url'], $title );
+					if ( $id ) {
+						self::mark(
+							$id,
+							'commons',
+							$title,
+							(string) $event->rating,
+							'Wikimedia Commons',
+							$hit['page'],
+							'',
+							'',
+							array(
+								'_fc_image_author'      => $hit['author'],
+								'_fc_image_license'     => $hit['license'],
+								'_fc_image_license_url' => $hit['license_url'],
+								'_fc_image_title'       => $hit['title'],
+							)
+						);
+						break;
+					}
+					self::trace( $post_id, 'Commons image failed, next stage' );
 				}
 			}
-		}
-		if ( 'ai' === $plan ) {
-			$made = self::generate( $scene, (string) ( $details['place'] ?? '' ) );
-			$id   = $made ? self::sideload( $made['file'], $post_id, 'ki-illustration.png', $title ) : 0;
-			if ( $id ) {
-				self::mark( $id, 'ai', $title, (string) $event->rating, '', '', $made['provider'], $made['model'] );
-			} else {
-				self::trace( $post_id, 'AI image failed, keeping ' . ( $default ? 'default image' : 'no image' ) );
-				$plan = $default ? 'default' : 'none';
+			if ( 'ai' === $stage ) {
+				$made = self::generate( $scene, (string) ( $details['place'] ?? '' ) );
+				$id   = $made ? self::sideload( $made['file'], $post_id, 'ki-illustration.png', $title ) : 0;
+				if ( $id ) {
+					self::mark( $id, 'ai', $title, (string) $event->rating, '', '', $made['provider'], $made['model'] );
+					break;
+				}
+				self::trace( $post_id, 'AI image failed, next stage' );
 			}
 		}
 		if ( $id ) {
 			set_post_thumbnail( $post_id, $id ); // Replaces the default image.
 			self::trace( $post_id, 'image set: ' . $id );
+		} else {
+			self::trace( $post_id, 'no better image, keeping ' . ( $default ? 'the default image' : 'no image' ) );
 		}
 		// Noted only now: a run that died above is tried again soon instead of after 12 hours.
 		update_post_meta( $post_id, '_fc_image_tried', time() );
@@ -489,7 +615,7 @@ final class Images {
 	 *
 	 * @param int $event_id Event id.
 	 * @param int $post_id  Post id.
-	 * @return array{plan:string,topic_blocked:bool}|null Plan (source, ai, default, none) and whether the topic filter ruled out an AI image; null when the event is unknown.
+	 * @return array{plan:string,topic_blocked:bool}|null Plan (source, commons, ai, default, none) and whether the topic filter ruled out a stage; null when the event is unknown.
 	 */
 	public static function route( int $post_id, int $event_id ): ?array {
 		$event = Store::event( $event_id );
@@ -501,13 +627,18 @@ final class Images {
 		foreach ( $articles as $i => $row ) {
 			$articles[ $i ]['secured'] = (int) $row['source_id'] && SourcePostType::is_secured( (int) $row['source_id'] );
 		}
-		$suitable = self::topic_suitable( (string) get_the_title( $post_id ), (string) ( $details['image_scene'] ?? '' ), ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
-		$ai_able  = self::ai_ready() && Badge::available() && $suitable;
-		$source   = null !== self::pick( $articles );
-		$plan     = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0 );
+		$title      = (string) get_the_title( $post_id );
+		$scene      = (string) ( $details['image_scene'] ?? '' );
+		$restricted = self::restricted( $details );
+		$suitable   = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ) );
+		$ai_able    = ! $restricted && self::ai_ready() && Badge::available() && $suitable;
+		$source     = null !== self::pick( $articles );
+		$queries    = self::commons_queries( $details );
+		$commons    = (bool) $queries;
+		$plan       = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0, $commons, $restricted );
 		return array(
 			'plan'          => $plan,
-			'topic_blocked' => ! $suitable && ! $source && in_array( self::mode(), array( 'source_ai', 'ai_first' ), true ),
+			'topic_blocked' => ! $suitable && ! $source && ! $commons,
 		);
 	}
 
