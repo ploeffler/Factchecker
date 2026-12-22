@@ -252,23 +252,39 @@ final class GitHubUpdater {
 		if ( ! is_object( $transient ) || empty( $transient->checked ) ) {
 			return $transient;
 		}
-		$release = self::latest_release();
-		$item    = (object) array(
+		$installed = self::installed_version( $transient );
+		$release   = self::latest_release();
+		$item      = (object) array(
 			'id'          => 'github.com/' . self::REPO,
 			'slug'        => 'factchecker',
 			'plugin'      => self::basename(),
-			'new_version' => $release ? $release['version'] : FACTCHECKER_VERSION,
+			'new_version' => $release ? $release['version'] : $installed,
 			'url'         => $release ? $release['url'] : 'https://github.com/' . self::REPO,
 			'package'     => $release ? $release['package'] : '',
 			'icons'       => self::icons(),
 		);
-		if ( $release && version_compare( $release['version'], FACTCHECKER_VERSION, '>' ) ) {
+		if ( $release && version_compare( $release['version'], $installed, '>' ) ) {
 			$transient->response[ self::basename() ] = $item;
 		} else {
 			// Listing it as up to date also enables the auto-update toggle on the plugins screen.
 			$transient->no_update[ self::basename() ] = $item;
 		}
 		return $transient;
+	}
+
+	/**
+	 * Version of the plugin files on disk.
+	 *
+	 * WordPress reads it from the file header into $transient->checked, the same value it
+	 * uses for its own comparisons. The FACTCHECKER_VERSION constant can still hold the old
+	 * number right after an upgrade (stale PHP opcode cache, or the upgrade request itself),
+	 * and then the release that was just installed would be offered again.
+	 *
+	 * @param object $transient Update transient.
+	 */
+	private static function installed_version( $transient ): string {
+		$checked = (string) ( $transient->checked[ self::basename() ] ?? '' );
+		return '' !== $checked ? $checked : FACTCHECKER_VERSION;
 	}
 
 	/**
@@ -318,9 +334,11 @@ final class GitHubUpdater {
 	}
 
 	/**
-	 * Forgets the cached release after an update.
+	 * Forgets the cached release and the update list after any upgrade, so the next page
+	 * load rebuilds them from the installed version instead of showing the old offer again.
 	 */
 	public static function clear_cache(): void {
 		delete_site_transient( self::CACHE );
+		delete_site_transient( 'update_plugins' );
 	}
 }

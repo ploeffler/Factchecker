@@ -130,6 +130,37 @@ final class GitHubUpdaterTest extends TestCase {
 		$this->assertSame( 1, $GLOBALS['fc_wp']['http_calls'] );
 	}
 
+	private function transient_with_checked( string $version ): object {
+		return (object) array(
+			'checked'   => array( 'cross-source-fact-check/cross-source-fact-check.php' => $version ),
+			'response'  => array(),
+			'no_update' => array(),
+		);
+	}
+
+	public function test_update_not_offered_again_when_installed_header_is_current(): void {
+		// Constant still says 1.6.0 (stale), the header on disk already says 1.9.0 after the upgrade.
+		$this->reply( 200, $this->release( array( 'tag_name' => 'v1.9.0' ) ) );
+		$out = GitHubUpdater::inject_update( $this->transient_with_checked( '1.9.0' ) );
+		$this->assertArrayNotHasKey( 'cross-source-fact-check/cross-source-fact-check.php', $out->response );
+		$this->assertArrayHasKey( 'cross-source-fact-check/cross-source-fact-check.php', $out->no_update );
+	}
+
+	public function test_update_offered_when_installed_header_is_older(): void {
+		$this->reply( 200, $this->release( array( 'tag_name' => 'v1.9.0' ) ) );
+		$out = GitHubUpdater::inject_update( $this->transient_with_checked( '1.8.0' ) );
+		$this->assertArrayHasKey( 'cross-source-fact-check/cross-source-fact-check.php', $out->response );
+		$this->assertSame( '1.9.0', $out->response['cross-source-fact-check/cross-source-fact-check.php']->new_version );
+	}
+
+	public function test_clear_cache_also_drops_update_list(): void {
+		$GLOBALS['fc_wp']['transients']['factchecker_latest_release'] = array( 'version' => '1.9.0' );
+		$GLOBALS['fc_wp']['transients']['update_plugins']             = (object) array( 'response' => array() );
+		GitHubUpdater::clear_cache();
+		$this->assertArrayNotHasKey( 'factchecker_latest_release', $GLOBALS['fc_wp']['transients'] );
+		$this->assertArrayNotHasKey( 'update_plugins', $GLOBALS['fc_wp']['transients'] );
+	}
+
 	public function test_notice_texts(): void {
 		$this->assertSame( 'warning', GitHubUpdater::notice_text( array( 'status' => 'available', 'version' => '1.7.0' ) )[0] );
 		$this->assertStringContainsString( '1.7.0', GitHubUpdater::notice_text( array( 'status' => 'current', 'version' => '1.7.0' ) )[1] );
