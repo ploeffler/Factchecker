@@ -47,6 +47,7 @@ final class Plugin {
 		Breaking\Ticker::register();
 		Keywords\TopKeywords::register();
 		Display\Limits::register();
+		Display\Dedupe::register();
 		Display\SourceArchive::register();
 		Focus\Focus::register();
 		Related\Related::register();
