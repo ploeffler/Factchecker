@@ -101,4 +101,10 @@ final class AlertMatcherTest extends TestCase {
 		$second = self::event( 5, self::article( 'news', 'Unwetter in München: Straßen gesperrt' ), self::NOW - 2400, self::NOW - 2400 );
 		$this->assertSame( array( 3, 5 ), ( new AlertMatcher() )->matches( $alert, array( $hit, $miss, $second ) ) );
 	}
+
+	public function test_events_as_rows_from_the_store_are_accepted(): void {
+		$alert = self::article( 'alert', 'Unwetter in München: Straßen gesperrt' );
+		$event = (object) self::event( 7, self::article( 'news', 'Unwetter in München: Straßen gesperrt', 'In München sind Straßen nach Starkregen gesperrt.', 30 ), self::NOW - 1800, self::NOW - 1800 );
+		$this->assertSame( array( 7 ), ( new AlertMatcher() )->matches( $alert, array( $event ) ) );
+	}
 }

@@ -69,10 +69,10 @@ final class ImagesTest extends TestCase {
 		$this->assertSame( Images::presets()['source'], Images::stages( 'source' ) );
 		$this->assertSame( Images::presets()['source_ai'], Images::stages( 'unknown mode' ), 'an unknown mode falls back to the stored one' );
 		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => false, 'ai' => false ) );
-		$this->assertSame( array( 'source' => true, 'commons' => false, 'ai' => false ), Images::stages() );
+		$this->assertSame( array( 'source' => true, 'commons' => false, 'ai' => false, 'focus' => true ), Images::stages(), 'saved checkboxes without the focus stage keep the preset for it' );
 		$this->assertSame( array( 'source' ), Images::order( 'source_ai', array( 'source' => true, 'commons' => true, 'ai' => true ) ) );
-		update_option( Images::STAGES_OPTION, array( 'source' => false, 'commons' => false, 'ai' => false ) );
-		$this->assertSame( array( 'source' => false, 'commons' => false, 'ai' => false ), Images::stages(), 'every stage can be switched off' );
+		update_option( Images::STAGES_OPTION, array( 'source' => false, 'commons' => false, 'ai' => false, 'focus' => false ) );
+		$this->assertSame( array( 'source' => false, 'commons' => false, 'ai' => false, 'focus' => false ), Images::stages(), 'every stage can be switched off' );
 		$this->assertSame( 'default', Images::plan( 'source_ai', true, true, true, true ), 'with all stages off the default image is all there is' );
 		factchecker_test_reset();
 	}

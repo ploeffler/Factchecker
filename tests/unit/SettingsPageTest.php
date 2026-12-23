@@ -69,8 +69,10 @@ final class SettingsPageTest extends TestCase {
 				'source'  => true,
 				'commons' => true,
 				'ai'      => false,
+				'focus'   => true,
 			),
-			Images::stages()
+			Images::stages(),
+			'the focus stage has no checkbox yet and follows the preset'
 		);
 	}
 

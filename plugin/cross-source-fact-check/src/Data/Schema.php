@@ -14,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '9';
+	public const VERSION = '10';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
 	 * Table name with prefix.
 	 *
-	 * @param string $name articles, events, pairs, checks, claims, evidence, claim_reviews or claim_log.
+	 * @param string $name articles, events, pairs, checks, claims, evidence, claim_reviews, claim_log, stats, stat_pairs, stat_claims or stat_clusters.
 	 */
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -42,17 +42,19 @@ final class Schema {
 	public static function install(): void {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		$charset  = $wpdb->get_charset_collate();
-		$articles = self::table( 'articles' );
-		$events   = self::table( 'events' );
-		$pairs    = self::table( 'pairs' );
-		$claims   = self::table( 'claims' );
-		$evidence = self::table( 'evidence' );
-		$reviews  = self::table( 'claim_reviews' );
-		$log      = self::table( 'claim_log' );
-		$checks   = self::table( 'checks' );
-		$stats    = self::table( 'stats' );
-		$pairs_st = self::table( 'stat_pairs' );
+		$charset     = $wpdb->get_charset_collate();
+		$articles    = self::table( 'articles' );
+		$events      = self::table( 'events' );
+		$pairs       = self::table( 'pairs' );
+		$claims      = self::table( 'claims' );
+		$evidence    = self::table( 'evidence' );
+		$reviews     = self::table( 'claim_reviews' );
+		$log         = self::table( 'claim_log' );
+		$checks      = self::table( 'checks' );
+		$stats       = self::table( 'stats' );
+		$pairs_st    = self::table( 'stat_pairs' );
+		$claims_st   = self::table( 'stat_claims' );
+		$clusters_st = self::table( 'stat_clusters' );
 		dbDelta(
 			"CREATE TABLE {$articles} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -205,6 +207,37 @@ CREATE TABLE {$pairs_st} (
   n int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY  (day,source_id,from_id),
   KEY from_id (from_id)
+) {$charset};
+CREATE TABLE {$claims_st} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  day date NOT NULL,
+  event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  check_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  claim_key char(64) NOT NULL DEFAULT '',
+  source_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  rating varchar(20) NOT NULL DEFAULT '',
+  stance varchar(20) NOT NULL DEFAULT '',
+  quote_found tinyint(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id),
+  KEY day_source (day,source_id),
+  KEY event_id (event_id),
+  KEY claim_key (claim_key)
+) {$charset};
+CREATE TABLE {$clusters_st} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  day date NOT NULL,
+  event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  check_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  article_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  source_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  publisher varchar(190) NOT NULL DEFAULT '',
+  cluster_no int(10) unsigned NOT NULL DEFAULT 0,
+  published_at int(10) unsigned NOT NULL DEFAULT 0,
+  first_seen_at int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id),
+  UNIQUE KEY event_article (event_id,article_id),
+  KEY day_source (day,source_id),
+  KEY event_cluster (event_id,cluster_no)
 ) {$charset};"
 		);
 		update_option( self::OPTION, self::VERSION );
@@ -215,7 +248,7 @@ CREATE TABLE {$pairs_st} (
 	 */
 	public static function drop(): void {
 		global $wpdb;
-		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'claim_reviews', 'claim_log', 'stats', 'stat_pairs' ) as $name ) {
+		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'claim_reviews', 'claim_log', 'stats', 'stat_pairs', 'stat_claims', 'stat_clusters' ) as $name ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table( $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 		}
 		delete_option( self::OPTION );

@@ -16,8 +16,6 @@ final class RunLogTest extends TestCase {
 
         protected function setUp(): void {
                 factchecker_test_reset();
-                $GLOBALS['fc_scheduled'] = array();
-                $GLOBALS['fc_spawned']   = 0;
         }
 
         public function test_every_pipeline_stage_has_a_kind(): void {

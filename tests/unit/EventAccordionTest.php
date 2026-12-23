@@ -102,6 +102,25 @@ namespace Factchecker\Tests {
 			}
 			return array();
 		}
+
+		/**
+		 * Leaves the placeholders; the tests only check the layout.
+		 *
+		 * @param string $query SQL with placeholders.
+		 * @param mixed  ...$args Values.
+		 */
+		public function prepare( $query, ...$args ) {
+			return (string) $query;
+		}
+
+		/**
+		 * No event row for the single-event lookup.
+		 *
+		 * @param string $query SQL.
+		 */
+		public function get_row( $query ) {
+			return null;
+		}
 	}
 
 	final class EventAccordionTest extends TestCase {
@@ -420,6 +439,27 @@ namespace Factchecker\Tests {
 			$this->assertStringContainsString( '<details class="fc-accordion fc-events-more"><summary>1 more</summary>', $html );
 			$this->assertStringContainsString( '<thead><tr><th scope="col">Event</th>', $html );
 			$this->assertStringContainsString( '<tbody>', $html );
+		}
+
+		public function test_event_list_shows_the_official_confirmation_of_an_alert(): void {
+			$GLOBALS['fc_test_title'] = 'Unwetter in München';
+			$confirm                  = array( 7 => array( array( 'publisher' => 'DWD', 'url' => 'https://dwd.example/warnung' ) ) );
+
+			$html = self::call( 'table', array( new \WP_Post( 42 ) ), array( 42 => 7 ), array(), array(), false, false, true, $confirm );
+
+			$this->assertStringContainsString( '<p class="fc-confirmed">', $html );
+			$this->assertStringContainsString( 'Official confirmation by', $html );
+			$this->assertStringContainsString( 'DWD', $html );
+			$this->assertStringContainsString( 'fc-events-details-row', $html );
+		}
+
+		public function test_event_list_row_without_confirmation_has_no_details_row(): void {
+			$GLOBALS['fc_test_title'] = 'Unwetter in München';
+
+			$html = self::call( 'table', array( new \WP_Post( 42 ) ), array( 42 => 7 ), array(), array(), false, false, true );
+
+			$this->assertStringNotContainsString( 'fc-confirmed', $html );
+			$this->assertStringNotContainsString( 'fc-events-details-row', $html );
 		}
 	}
 }

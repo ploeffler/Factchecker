@@ -250,6 +250,41 @@ final class ConnectionsPage {
 	}
 
 	/**
+	 * "Balance or limit" of the OpenHands row from the figures of the API: sandbox starts
+	 * left today and, when read, the credit balance. The plugin's own call counter would
+	 * show zero forever because OpenHands does not run through Gate.
+	 *
+	 * @param array<string,mixed>|null $starts  Last known answer of /api/quota/status.
+	 * @param array<string,mixed>|null $credits Last known answer of /api/billing/credits.
+	 * @return array{kind:string,text:string,percent:float|null}
+	 */
+	public static function openhands_standing( ?array $starts, ?array $credits = null ): array {
+		$balance = null !== $credits && isset( $credits['usd'] )
+			/* translators: %s: credit balance in the site currency */
+			? ' · ' . sprintf( __( 'credit %s', 'cross-source-fact-check' ), Currency::format_usd( (float) $credits['usd'] ) )
+			: '';
+		if ( null === $starts ) {
+			return array(
+				'kind'    => 'unknown',
+				'text'    => __( 'Sandbox starts and credit: not read yet. Press "Check".', 'cross-source-fact-check' ) . $balance,
+				'percent' => null,
+			);
+		}
+		$remaining = (int) ( $starts['remaining'] ?? 0 );
+		$limit     = (int) ( $starts['daily_limit'] ?? 0 );
+		return array(
+			'kind'    => $remaining <= 0 ? 'full' : ( $remaining <= 3 ? 'high' : 'percent' ),
+			'text'    => sprintf(
+				/* translators: 1: starts left, 2: daily limit */
+				_n( '%1$s of %2$s sandbox start left today', '%1$s of %2$s sandbox starts left today', $limit, 'cross-source-fact-check' ),
+				self::num( (float) $remaining ),
+				self::num( (float) $limit )
+			) . $balance,
+			'percent' => $limit > 0 ? min( 100.0, max( 0.0, ( $limit - $remaining ) / $limit * 100 ) ) : null,
+		);
+	}
+
+	/**
 	 * Everything one row needs; also the answer of the status request.
 	 *
 	 * @param Connection  $c Connection.
@@ -270,10 +305,16 @@ final class ConnectionsPage {
 				$bits[] = sprintf( __( '%d ms', 'cross-source-fact-check' ), $s->latency_ms );
 			}
 		}
-		$blocked = '';
-		$code    = $c->enabled ? Gate::check( $c, 0.0 ) : null;
+		$is_openhands = OpenHands::id() === $c->driver;
+		$starts       = $is_openhands ? OpenHands::starts_stored() : null;
+		$credits      = $is_openhands ? OpenHands::credits_stored() : null;
+		$blocked      = '';
+		$code         = $c->enabled ? Gate::check( $c, 0.0 ) : null;
 		if ( null !== $code ) {
 			$blocked = Gate::reason_text( $code, $c );
+		}
+		if ( '' === $blocked && null !== $starts && (int) $starts['remaining'] <= 0 ) {
+			$blocked = __( 'No sandbox start left today. Running sessions stay usable.', 'cross-source-fact-check' );
 		}
 		$error = '';
 		if ( $s && null !== $s->error && '' !== $s->error ) {
@@ -282,18 +323,17 @@ final class ConnectionsPage {
 				$error .= ' (' . self::time( $s->error_at ) . ')';
 			}
 		}
-		$starts = OpenHands::id() === $c->driver ? OpenHands::starts_stored() : null;
 		return array(
 			'id'             => $c->id,
 			'state'          => $state,
 			'symbol'         => self::state_symbol( $state ),
 			'label'          => self::state_text( $state ),
 			'detail'         => implode( ' · ', $bits ),
-			'standing'       => self::standing( $c, $s ),
+			'standing'       => $is_openhands ? self::openhands_standing( $starts, $credits ) : self::standing( $c, $s ),
 			'blocked'        => $blocked,
 			'error'          => $error,
 			'adopted'        => $c->limit_adopted ? __( 'Limit taken over from the update, please review.', 'cross-source-fact-check' ) : '',
-			'starts'         => OpenHands::id() === $c->driver ? self::openhands_starts_lines( $starts ) : array(),
+			'starts'         => $is_openhands ? array_merge( self::openhands_starts_lines( $starts ), array( self::openhands_credits_line( $credits ) ) ) : array(),
 			'starts_blocked' => null !== $starts && (int) $starts['remaining'] <= 0,
 		);
 	}
@@ -1237,6 +1277,8 @@ final class ConnectionsPage {
 			<?php foreach ( self::openhands_starts_lines( $starts ) as $line ) : ?>
 				<p class="fc-starts fc-starts-<?php echo esc_attr( $line[0] ); ?>"><?php echo esc_html( $line[1] ); ?></p>
 			<?php endforeach; ?>
+			<?php $credit = self::openhands_credits_line( OpenHands::credits_stored() ); ?>
+			<p class="fc-starts fc-starts-<?php echo esc_attr( $credit[0] ); ?>"><?php echo esc_html( $credit[1] ); ?></p>
 		</div>
 		<?php $warm = Warmup::state(); ?>
 		<?php if ( $warm ) : ?>
@@ -1384,6 +1426,29 @@ final class ConnectionsPage {
 	}
 
 	/**
+	 * Credit balance from /api/billing/credits, last known. Shown next to the start counter
+	 * because a start costs one place and credits.
+	 *
+	 * @param array<string,mixed>|null $credits Last known answer of /api/billing/credits.
+	 * @return array{0:string,1:string} [kind ok|info, text].
+	 */
+	public static function openhands_credits_line( ?array $credits ): array {
+		if ( null === $credits || ! isset( $credits['usd'] ) ) {
+			return array( 'info', __( 'Credit balance: not read yet. Press "Check" to read it.', 'cross-source-fact-check' ) );
+		}
+		$text = sprintf(
+			/* translators: %s: credit balance in the site currency */
+			__( 'Credit balance: %s.', 'cross-source-fact-check' ),
+			Currency::format_usd( (float) $credits['usd'] )
+		);
+		if ( ! empty( $credits['fetched_at'] ) ) {
+			/* translators: %s: date and time of the last read */
+			$text .= ' ' . sprintf( __( 'Read at %s.', 'cross-source-fact-check' ), self::time( (int) $credits['fetched_at'] ) );
+		}
+		return array( 'info', $text );
+	}
+
+	/**
 	 * Whether a driver offers the read-only "Check key and rights".
 	 *
 	 * @param string $driver Driver id.
@@ -1484,6 +1549,31 @@ final class ConnectionsPage {
 			/* translators: %s: account */
 			$lines[] = array( 'info', sprintf( __( 'Account: %s', 'cross-source-fact-check' ), (string) $r['account'] ) );
 		}
+		if ( isset( $r['starts'] ) && is_array( $r['starts'] ) ) {
+			$remaining = (int) ( $r['starts']['remaining'] ?? 0 );
+			$limit     = (int) ( $r['starts']['daily_limit'] ?? 0 );
+			$lines[]   = array(
+				$remaining <= 3 ? 'warn' : 'ok',
+				sprintf(
+					/* translators: 1: starts left, 2: daily limit */
+					_n( '%1$s of %2$s sandbox start left today.', '%1$s of %2$s sandbox starts left today.', $limit, 'cross-source-fact-check' ),
+					self::num( (float) $remaining ),
+					self::num( (float) $limit )
+				),
+			);
+		}
+		if ( isset( $r['credits'] ) && is_numeric( $r['credits'] ) ) {
+			$credit = sprintf(
+				/* translators: %s: credit balance in the site currency */
+				__( 'Credit balance: %s.', 'cross-source-fact-check' ),
+				Currency::format_usd( (float) $r['credits'] )
+			);
+			if ( ! empty( $r['credits_at'] ) ) {
+				/* translators: %s: date and time of the last read */
+				$credit .= ' ' . sprintf( __( 'Last read at %s.', 'cross-source-fact-check' ), self::time( (int) $r['credits_at'] ) );
+			}
+			$lines[] = array( 'info', $credit );
+		}
 		$lines[] = array( 'info', __( 'Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides).', 'cross-source-fact-check' ) );
 		$anchor  = (string) ( $r['anchor'] ?? 'unknown' );
 		if ( 'missing' === $anchor ) {
@@ -1513,7 +1603,9 @@ final class ConnectionsPage {
 		$lines[] = array( 'info', ! empty( $r['tools'] ) ? __( 'Tools (connectors) are switched on in the settings of this connection.', 'cross-source-fact-check' ) : __( 'Tools (connectors) are switched off in the settings of this connection.', 'cross-source-fact-check' ) );
 		$rate    = (array) ( $r['rate'] ?? array() );
 		if ( ! $rate ) {
-			$lines[] = array( 'info', __( 'Rate limits and account balance: not queryable (the server sends none).', 'cross-source-fact-check' ) );
+			$lines[] = isset( $r['credits'] )
+				? array( 'info', __( 'Rate limits: not queryable (the server sends none).', 'cross-source-fact-check' ) )
+				: array( 'info', __( 'Rate limits and account balance: not queryable (the server sends none).', 'cross-source-fact-check' ) );
 		}
 		foreach ( $rate as $name => $value ) {
 			$lines[] = array( 'info', (string) $name . ': ' . (string) $value );
