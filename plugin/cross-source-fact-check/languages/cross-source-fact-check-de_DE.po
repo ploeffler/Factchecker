@@ -4382,15 +4382,21 @@ msgstr "teilweise stützt"
 msgid "No checked events match."
 msgstr "Keine geprüften Ereignisse gefunden."
 
-#. translators: %d: number of events in the accordion.
 #. translators: %d: number of events
-#: src/Display/EventList.php:340
 #: src/Focus/Page.php:159
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
 msgstr[0] "%d Ereignis"
 msgstr[1] "%d Ereignisse"
+
+#. translators: %d: number of further events in the accordion.
+#: src/Display/EventList.php:358
+#, php-format
+msgid "%d more"
+msgid_plural "%d more"
+msgstr[0] "%d weiteres"
+msgstr[1] "%d weitere"
 
 #: src/Display/EventList.php:345
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
