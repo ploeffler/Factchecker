@@ -10,6 +10,7 @@ use Factchecker\Connections\Repository;
 use Factchecker\Connections\Status;
 use Factchecker\Connections\StatusStore;
 use Factchecker\Connections\Usage;
+use Factchecker\Publish\Image\Fal;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/Support/AdminWpStubs.php';
@@ -164,6 +165,25 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertStringContainsString( 'value=""', $html );
 		$this->assertStringContainsString( 'saved – leave empty to keep it', $html );
 		$this->assertStringContainsString( 'unlimited', $html, 'Ollama shows unlimited' );
+	}
+
+	public function test_image_size_select_lists_all_presets_without_a_request(): void {
+		require_once __DIR__ . '/Support/HttpStubs.php';
+		$GLOBALS['fc_http_queue'] = array();
+		$GLOBALS['fc_http_log']   = array();
+		Fal::register();
+		Repository::save( new Connection( '', 'fal', 'fal.ai', true, array( 'image' ), array( 'key' => 'fal-key', 'size' => 'square_hd' ), 5 ) );
+
+		$html = $this->page( array( 'section' => 'image' ) );
+
+		$this->assertSame( array(), $GLOBALS['fc_http_log'], 'rendering the page makes no request' );
+		$this->assertSame( 1, preg_match( '#<select id="fc-fal-1-size" name="f\[size\]">(.*?)</select>#s', $html, $m ), 'the size dropdown is rendered' );
+		$this->assertSame( 3, substr_count( $m[1], '<option' ) );
+		foreach ( array( 'landscape_16_9' => '1024 × 576', 'landscape_4_3' => '1024 × 768', 'square_hd' => '1024 × 1024' ) as $value => $label ) {
+			$this->assertStringContainsString( '<option value="' . $value . '"', $m[1] );
+			$this->assertStringContainsString( $label, $m[1] );
+		}
+		$this->assertMatchesRegularExpression( '#<option value="square_hd"\s+selected="selected">#', $m[1], 'the saved size is selected' );
 	}
 
 	private function page( array $get ): string {

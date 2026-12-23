@@ -68,7 +68,7 @@ final class Fal implements Driver {
 		return array(
 			'key'   => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
 			'model' => array( __( 'Model', 'cross-source-fact-check' ), 'text', self::DEFAULT_MODEL ),
-			'size'  => array( __( 'Image size', 'cross-source-fact-check' ), 'select', self::DEFAULT_SIZE ),
+			'size'  => array( __( 'Image size', 'cross-source-fact-check' ), 'select', self::DEFAULT_SIZE, self::sizes() ),
 		);
 	}
 
