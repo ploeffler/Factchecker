@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>alertswiss-2026-12-23-bern-wind-1</identifier>
+  <sender>alertswiss@example.org</sender>
+  <sent>2026-12-23T12:00:00+01:00</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <scope>Public</scope>
+  <references>alertswiss@example.org,alertswiss-2026-12-23-bern-wind-1,2026-12-23T06:00:00+01:00</references>
+  <info>
+    <language>de-CH</language>
+    <category>Met</category>
+    <event>Sturm</event>
+    <responseType>Prepare</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Severe</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-23T12:00:00+01:00</effective>
+    <onset>2026-12-23T13:00:00+01:00</onset>
+    <expires>2026-12-24T02:00:00+01:00</expires>
+    <senderName>Alertswiss (Beispiel)</senderName>
+    <headline>Sturm im Kanton Bern – Verstärkung erwartet</headline>
+    <description>Westwind mit Böen bis 100 km/h. Die Warnung wurde verstärkt und bis in die Nacht verlängert.</description>
+    <instruction>Lose Gegenstände sichern, Wälder meiden und Aufenthalte im Freien reduzieren.</instruction>
+    <web>https://alertswiss.example/warnungen/bern-wind-1</web>
+    <contact>alertswiss@example.org</contact>
+    <area>
+      <areaDesc>Kanton Bern</areaDesc>
+      <geocode>
+        <valueName>NUTS3</valueName>
+        <value>CH021</value>
+      </geocode>
+    </area>
+  </info>
+</alert>

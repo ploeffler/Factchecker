@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>AEMET-2026-12-23-01-0001</identifier>
+  <sender>avisos@aemet.example</sender>
+  <sent>2026-12-23T04:30:00+01:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>es-ES</language>
+    <category>Met</category>
+    <event>Aviso por fenómenos costeros</event>
+    <responseType>Avoid</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Extreme</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-12-23T05:00:00+01:00</effective>
+    <onset>2026-12-23T06:00:00+01:00</onset>
+    <expires>2026-12-23T18:00:00+01:00</expires>
+    <senderName>AEMET (ejemplo)</senderName>
+    <headline>Aviso rojo por fenómenos costeros en el litoral de Valencia</headline>
+    <description>Olas de 7 metros y viento de fuerza 9 en el litoral. Se esperan inundaciones localizadas en paseos marítimos.</description>
+    <instruction>No acercarse al litoral. Seguir las indicaciones de las autoridades locales.</instruction>
+    <web>https://aemet.example/avisos/2026-12-23-01</web>
+    <contact>avisos@aemet.example</contact>
+    <parameter>
+      <valueName>AEMET-Meteoalerta</valueName>
+      <value>rojo</value>
+    </parameter>
+    <area>
+      <areaDesc>Litoral mediterráneo de Valencia</areaDesc>
+      <polygon>39.00,-0.50 39.50,0.20 38.80,0.40 39.00,-0.50</polygon>
+      <geocode>
+        <valueName>NUTS3</valueName>
+        <value>ES523</value>
+      </geocode>
+    </area>
+  </info>
+</alert>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>alertswiss-2026-12-23-bern-wind-1</identifier>
+  <sender>alertswiss@example.org</sender>
+  <sent>2026-12-23T19:00:00+01:00</sent>
+  <status>Actual</status>
+  <msgType>Cancel</msgType>
+  <scope>Public</scope>
+  <references>alertswiss@example.org,alertswiss-2026-12-23-bern-wind-1,2026-12-23T06:00:00+01:00</references>
+  <info>
+    <language>de-CH</language>
+    <category>Met</category>
+    <event>Sturm</event>
+    <responseType>AllClear</responseType>
+    <urgency>Past</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-12-23T19:00:00+01:00</effective>
+    <onset>2026-12-23T19:00:00+01:00</onset>
+    <expires>2026-12-23T19:00:00+01:00</expires>
+    <senderName>Alertswiss (Beispiel)</senderName>
+    <headline>Aufhebung: Sturm im Kanton Bern</headline>
+    <description>Die Sturmwarnung für den Kanton Bern wird aufgehoben.</description>
+    <instruction>Keine besonderen Massnahmen mehr erforderlich.</instruction>
+    <web>https://alertswiss.example/warnungen/bern-wind-1</web>
+    <contact>alertswiss@example.org</contact>
+    <area>
+      <areaDesc>Kanton Bern</areaDesc>
+      <geocode>
+        <valueName>NUTS3</valueName>
+        <value>CH021</value>
+      </geocode>
+    </area>
+  </info>
+</alert>
