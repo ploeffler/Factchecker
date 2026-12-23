@@ -13,7 +13,9 @@ use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
 use Factchecker\Stats\Quality;
 use Factchecker\Stats\Report;
+use Factchecker\Stats\SourceQuality;
 use Factchecker\Stats\Table;
+use Factchecker\Sources\SourcePostType;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -134,12 +136,13 @@ final class StatsPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab.
 		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'sources';
 		$tabs = array(
-			'sources'  => __( 'Sources', 'cross-source-fact-check' ),
-			'cost'     => __( 'AI cost', 'cross-source-fact-check' ),
-			'breaking' => __( 'Breaking news', 'cross-source-fact-check' ),
-			'weak'     => __( 'Weak confirmation', 'cross-source-fact-check' ),
-			'runs'     => __( 'Run times and errors', 'cross-source-fact-check' ),
-			'quality'  => __( 'AI check quality', 'cross-source-fact-check' ),
+			'sources'        => __( 'Sources', 'cross-source-fact-check' ),
+			'source_quality' => __( 'Source reliability (test set)', 'cross-source-fact-check' ),
+			'cost'           => __( 'AI cost', 'cross-source-fact-check' ),
+			'breaking'       => __( 'Breaking news', 'cross-source-fact-check' ),
+			'weak'           => __( 'Weak confirmation', 'cross-source-fact-check' ),
+			'runs'           => __( 'Run times and errors', 'cross-source-fact-check' ),
+			'quality'        => __( 'AI check quality', 'cross-source-fact-check' ),
 		);
 		echo '<h2 class="nav-tab-wrapper">';
 		foreach ( $tabs as $key => $label ) {
@@ -148,6 +151,11 @@ final class StatsPage {
 		echo '</h2>';
 		if ( 'cost' === $tab ) {
 			self::render_cost();
+			echo '</div>';
+			return;
+		}
+		if ( 'source_quality' === $tab ) {
+			self::render_source_quality();
 			echo '</div>';
 			return;
 		}
@@ -243,6 +251,50 @@ final class StatsPage {
 			echo $parts ? implode( ', ', $parts ) : '–'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			echo '</p>';
 		}
+	}
+
+	/**
+	 * Tab "Source reliability (test set)": per source the confirmed labels of the test set.
+	 *
+	 * The measurement is stored by the command "wp factchecker sources-quality"; the page only reads it.
+	 */
+	private static function render_source_quality(): void {
+		$stored = SourceQuality::stored();
+		$rows   = isset( $stored['rows'] ) && is_array( $stored['rows'] ) ? array_values( array_filter( $stored['rows'], 'is_array' ) ) : array();
+		echo '<p class="description">' . esc_html__( 'Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims.', 'cross-source-fact-check' ) . '</p>';
+		if ( ! $rows ) {
+			echo '<p>' . esc_html__( 'No measurement stored yet. Run the command with a confirmed test set, then reload this page.', 'cross-source-fact-check' ) . '</p>';
+			echo '<p><code>wp factchecker sources-quality tests/faktencheck/ergebnis.json</code></p>';
+			return;
+		}
+		$min   = isset( $stored['min'] ) ? max( 1, (int) $stored['min'] ) : SourceQuality::MIN;
+		$parts = array();
+		if ( ! empty( $stored['at'] ) ) {
+			/* translators: %s: date and time */
+			$parts[] = sprintf( __( 'Measured at %s.', 'cross-source-fact-check' ), wp_date( 'Y-m-d H:i', (int) $stored['at'] ) );
+		}
+		/* translators: 1: number of confirmed posts, 2: number of skipped posts */
+		$parts[] = sprintf( __( 'Confirmed posts: %1$d, skipped: %2$d.', 'cross-source-fact-check' ), (int) ( $stored['confirmed'] ?? 0 ), (int) ( $stored['skipped'] ?? 0 ) );
+		/* translators: %d: minimum number of confirmed claims */
+		$parts[] = sprintf( __( 'Minimum per source: %d confirmed claims.', 'cross-source-fact-check' ), $min );
+		if ( ! empty( $stored['sha256'] ) ) {
+			$parts[] = 'SHA-256 ' . substr( (string) $stored['sha256'], 0, 12 );
+		}
+		echo '<p>' . esc_html( implode( ' ', $parts ) ) . '</p>';
+		$labels = SourcePostType::reliability_options();
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Source', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Reliability (set by hand)', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Confirmed claims', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Covered', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Partly', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Not verifiable', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Hit rate', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			$reliability = (string) ( $row['reliability'] ?? 'normal' );
+			echo '<tr><td>' . esc_html( (string) ( $row['source'] ?? '' ) ) . '</td><td>' . esc_html( (string) ( $labels[ $reliability ] ?? $reliability ) ) . '</td><td>' . (int) ( $row['claims'] ?? 0 ) . '</td><td>' . (int) ( $row['gedeckt'] ?? 0 ) . '</td><td>' . (int) ( $row['teilweise'] ?? 0 ) . '</td><td>' . (int) ( $row['nicht belegbar'] ?? 0 ) . '</td><td>' . esc_html( self::pct( isset( $row['hit_rate'] ) ? ( null === $row['hit_rate'] ? null : (float) $row['hit_rate'] ) : null ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		echo '<h3>' . esc_html__( 'By reliability', 'cross-source-fact-check' ) . '</h3><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Reliability (set by hand)', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Sources', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Confirmed claims', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Covered', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Partly', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Not verifiable', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Hit rate', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( SourceQuality::by_reliability( $rows, $min ) as $sum ) {
+			$reliability = (string) ( $sum['reliability'] ?? 'normal' );
+			echo '<tr><td>' . esc_html( (string) ( $labels[ $reliability ] ?? $reliability ) ) . '</td><td>' . (int) ( $sum['sources'] ?? 0 ) . '</td><td>' . (int) ( $sum['claims'] ?? 0 ) . '</td><td>' . (int) ( $sum['gedeckt'] ?? 0 ) . '</td><td>' . (int) ( $sum['teilweise'] ?? 0 ) . '</td><td>' . (int) ( $sum['nicht belegbar'] ?? 0 ) . '</td><td>' . esc_html( self::pct( isset( $sum['hit_rate'] ) ? ( null === $sum['hit_rate'] ? null : (float) $sum['hit_rate'] ) : null ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		echo '<p class="description">' . esc_html__( 'Claims confirmed as "not verifiable" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself.', 'cross-source-fact-check' ) . '</p>';
 	}
 
 	/**

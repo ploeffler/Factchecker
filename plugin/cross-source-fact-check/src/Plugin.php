@@ -36,6 +36,7 @@ final class Plugin {
 		Mirror\Puller::register();
 		Mirror\Reconcile::register();
 		Stats\Nightly::register();
+		Stats\SourceQualityCommand::register();
 		Run\Triggers::register();
 		Fetch\Fetcher::register();
 		Fetch\TextPriority::register();
