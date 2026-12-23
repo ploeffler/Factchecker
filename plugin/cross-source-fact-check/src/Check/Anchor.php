@@ -1,16 +1,24 @@
 <?php
 /**
- * Anchors: secured sources and official sources from the authority feeds.
+ * Anchors: secured sources and official sources from the authority feeds, and
+ * the evidence check for findings of the external search.
  *
  * An anchor counts as the main evidence for a claim. There are two kinds: a
  * source an administrator classified as secured (with a reason), and an
  * official source from the authority feed lists shipped with the plugin.
+ *
+ * A finding of the external evidence search counts as evidence only when the
+ * plugin has stored the text itself and the quote of the hit occurs verbatim in
+ * that stored text. Paywall and consent pages never count, so no barrier is
+ * bypassed.
  *
  * @package Factchecker
  */
 
 namespace Factchecker\Check;
 
+use Factchecker\Data\Store;
+use Factchecker\Fetch\FullText;
 use Factchecker\Sources\Catalog;
 
 defined( 'ABSPATH' ) || exit;
@@ -106,6 +114,65 @@ final class Anchor {
 	public static function is_official( $source ): bool {
 		$fields = self::fields( $source );
 		return null !== self::official_entry( $fields['feed_url'] ) || 'official' === $fields['genre'];
+	}
+
+	/**
+	 * Evidence from a finding of the external search, or the reason it is none.
+	 *
+	 * The finding counts only when the store returned an id, the stored row
+	 * carries a text the plugin fetched itself (text_origin external_search),
+	 * the text is no paywall or consent page and the quote occurs verbatim in
+	 * the stored text.
+	 *
+	 * @param int                      $article_id Id the store returned for the text.
+	 * @param string                   $quote      Quote of the hit.
+	 * @param array<string,mixed>|null $stored     Stored row with title, text and text_origin; null reads it by id.
+	 * @return array{evidence:array{source_id:int,stance:string,quote:string}|null,reason:string}
+	 */
+	public static function evidence( int $article_id, string $quote, ?array $stored = null ): array {
+		$quote = trim( $quote );
+		if ( 0 >= $article_id ) {
+			return self::no_evidence( 'not_stored' );
+		}
+		if ( null === $stored ) {
+			$stored = Store::article( $article_id );
+		}
+		$text = is_array( $stored ) ? (string) ( $stored['text'] ?? '' ) : '';
+		if ( '' === trim( $text ) || ExternalSearch::ORIGIN !== (string) ( $stored['text_origin'] ?? '' ) ) {
+			return self::no_evidence( 'not_stored' );
+		}
+		$barrier = FullText::barrier( array(), $text );
+		if ( null !== $barrier ) {
+			return self::no_evidence( $barrier );
+		}
+		$source = array(
+			'title' => (string) ( $stored['title'] ?? '' ),
+			'text'  => $text,
+		);
+		if ( ! Checker::quote_found( $quote, $source ) ) {
+			return self::no_evidence( 'quote' );
+		}
+		return array(
+			'evidence' => array(
+				'source_id' => $article_id,
+				'stance'    => ExternalSearch::STANCE,
+				'quote'     => $quote,
+			),
+			'reason'   => '',
+		);
+	}
+
+	/**
+	 * Empty evidence result with its reason: not_stored, quote, paywall or consent_or_login.
+	 *
+	 * @param string $reason Reason code.
+	 * @return array{evidence:null,reason:string}
+	 */
+	private static function no_evidence( string $reason ): array {
+		return array(
+			'evidence' => null,
+			'reason'   => $reason,
+		);
 	}
 
 	/**

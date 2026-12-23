@@ -35,8 +35,9 @@ defined( 'ABSPATH' ) || exit;
  * "search" receives (query, options) and returns the hits of Providers::search()
  * or null, "fetch" receives (url) and returns the article text or null,
  * "robots" receives (url) and returns whether the page may be fetched, "store"
- * receives the row of an article and returns its id. With an injected "search"
- * or "fetch" the availability check of the connections is skipped.
+ * receives the row of an article and returns its id, "load" receives that id and
+ * returns the stored row or null. With an injected "search" or "fetch" the
+ * availability check of the connections is skipped.
  */
 final class ExternalSearch {
 
@@ -125,8 +126,8 @@ final class ExternalSearch {
 	 *
 	 * A hit counts only when its host is on the allowlist and in the include_domains of
 	 * the search, robots.txt allows the page, the fetched text is no paywall or consent
-	 * page, the quote of the hit is found verbatim in the text and the plugin stored that
-	 * text itself (the stored row carries exactly the checked text).
+	 * page, the plugin stored that text itself and Anchor::evidence() finds the quote of
+	 * the hit verbatim in the stored row (the row read back by "load").
 	 *
 	 * @param int                 $article_id Article (Beitrag) id, the key of the daily limit.
 	 * @param string              $claim      Checkable claim.
@@ -235,6 +236,20 @@ final class ExternalSearch {
 				$result['protocol'][] = self::step( $url, $title, 'not_stored' );
 				continue;
 			}
+			try {
+				$stored_row = ( $services['load'] )( $stored );
+			} catch ( \Throwable $e ) {
+				$stored_row = null;
+			}
+			if ( ! is_array( $stored_row ) ) {
+				$result['protocol'][] = self::step( $url, $title, 'not_stored' );
+				continue;
+			}
+			$verified = Anchor::evidence( $stored, $quote, $stored_row );
+			if ( null === $verified['evidence'] ) {
+				$result['protocol'][] = self::step( $url, $title, $verified['reason'] );
+				continue;
+			}
 			$result['findings'][] = array(
 				'article_id' => $stored,
 				'url'        => $url,
@@ -243,11 +258,7 @@ final class ExternalSearch {
 				'quote'      => $quote,
 				'stance'     => self::STANCE,
 			);
-			$result['evidence'][] = array(
-				'source_id' => $stored,
-				'stance'    => self::STANCE,
-				'quote'     => $quote,
-			);
+			$result['evidence'][] = $verified['evidence'];
 			$result['protocol'][] = self::step( $url, $title, self::FOUND );
 		}
 		Budget::commit_evidence( $article_id, $estimate, self::search_cost() + $fetches * Tavily::PRICE );
@@ -365,6 +376,7 @@ final class ExternalSearch {
 			'fetch'  => static fn( string $url ): ?string => Providers::extract( $url ),
 			'robots' => static fn( string $url ): bool => Robots::url_allowed( $url ),
 			'store'  => static fn( array $row ): int => Store::insert_article( $row ),
+			'load'   => static fn( int $id ): ?array => Store::article( $id ),
 		);
 		return array_merge( $defaults, self::$services ?? array() );
 	}
