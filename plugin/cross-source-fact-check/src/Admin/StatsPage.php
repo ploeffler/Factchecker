@@ -9,6 +9,7 @@
 namespace Factchecker\Admin;
 
 use Factchecker\Check\Rating;
+use Factchecker\Stats\Coverage;
 use Factchecker\Stats\Evaluation;
 use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
@@ -263,6 +264,7 @@ final class StatsPage {
 			'weak'           => __( 'Weak confirmation', 'cross-source-fact-check' ),
 			'runs'           => __( 'Run times and errors', 'cross-source-fact-check' ),
 			'quality'        => __( 'AI check quality', 'cross-source-fact-check' ),
+			'coverage'       => __( 'Section coverage', 'cross-source-fact-check' ),
 		);
 		echo '<h2 class="nav-tab-wrapper">';
 		foreach ( $tabs as $key => $label ) {
@@ -286,6 +288,11 @@ final class StatsPage {
 		}
 		if ( in_array( $tab, array( 'weak', 'runs', 'quality' ), true ) ) {
 			self::render_quality_tab( $tab, $days );
+			echo '</div>';
+			return;
+		}
+		if ( 'coverage' === $tab ) {
+			self::render_coverage( $days );
 			echo '</div>';
 			return;
 		}
@@ -564,6 +571,68 @@ final class StatsPage {
 		}
 		foreach ( $rows as $r ) {
 			echo '<tr><td>' . esc_html( (string) $r['provider'] ) . '</td><td>' . esc_html( (string) $r['model'] ) . '</td><td>' . (int) $r['checks'] . '</td><td>' . (int) $r['corrected'] . ' (' . esc_html( self::pct( $r['share_corrected'] ) ) . ')</td><td>' . (int) $r['held'] . ' (' . esc_html( self::pct( $r['share_held'] ) ) . ')</td><td>' . (int) $r['no_json'] . ' (' . esc_html( self::pct( $r['share_no_json'] ) ) . ')</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Period selector of one tab (30 days standard, 90 days comparison, 7 days).
+	 *
+	 * @param int $days Selected period.
+	 */
+	private static function period_select( int $days ): void {
+		echo '<select name="days">';
+		foreach ( self::PERIODS as $d ) {
+			/* translators: %d: days */
+			echo '<option value="' . (int) $d . '"' . selected( $days, $d, false ) . '>' . esc_html( sprintf( __( 'Last %d days', 'cross-source-fact-check' ), $d ) ) . '</option>';
+		}
+		echo '</select>';
+	}
+
+	/**
+	 * W5: articles per source and section, and the sections that rest on one source only.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_coverage( int $days ): void {
+		list( $from, $to, $days ) = self::period( $days, time() );
+		$table                    = Coverage::table( Evaluation::stored( $days ) );
+		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="coverage">';
+		self::period_select( $days );
+		echo ' <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button></form>';
+		/* translators: 1: from date, 2: to date */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Articles per source and section from %1$s to %2$s, counted from the daily counters. A section with only one source is a gap: it rests on one outlet alone.', 'cross-source-fact-check' ), $from, $to ) ) . '</p>';
+		if ( ! $table['sources'] ) {
+			echo '<p>' . esc_html__( 'No articles in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$sections = array_slice( $table['sections'], 0, 12 );
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Source', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Articles', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $sections as $section ) {
+			echo '<th scope="col">' . esc_html( '' === $section ? __( '(no section)', 'cross-source-fact-check' ) : $section ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $table['sources'] as $source ) {
+			echo '<tr><td>' . esc_html( (string) $source['name'] ) . '</td><td>' . (int) $source['total'] . '</td>';
+			foreach ( $sections as $section ) {
+				$n = (int) ( $source['counts'][ $section ] ?? 0 );
+				echo '<td>' . ( $n > 0 ? (int) $n : '–' ) . '</td>';
+			}
+			echo '</tr>';
+		}
+		echo '</tbody></table>';
+		if ( count( $table['sections'] ) > count( $sections ) ) {
+			/* translators: %d: number of sections not shown */
+			echo '<p class="description">' . esc_html( sprintf( __( '%d further sections are not shown in the table.', 'cross-source-fact-check' ), count( $table['sections'] ) - count( $sections ) ) ) . '</p>';
+		}
+		echo '<h3>' . esc_html__( 'Sections with one source', 'cross-source-fact-check' ) . '</h3>';
+		if ( ! $table['gaps'] ) {
+			echo '<p>' . esc_html__( 'Every section has at least two sources in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Only source', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $table['gaps'] as $section => $names ) {
+			echo '<tr><td>' . esc_html( '' === $section ? __( '(no section)', 'cross-source-fact-check' ) : $section ) . '</td><td>' . esc_html( implode( ', ', $names ) ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 	}
