@@ -1,5 +1,18 @@
 msgid ""
-msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage: sv_SE\nLanguage-Team: Swedish (machine translation)\nLast-Translator: Machine translation (Claude), not yet reviewed by a native speaker\nMIME-Version: 1.0\nPO-Revision-Date: 2026-12-23T02:47:40+00:00\nPOT-Creation-Date: 2026-12-22T09:24:52+00:00\nPlural-Forms: nplurals=2; plural=(n != 1);\nProject-Id-Version: Cross-Source Fact Check 1.12.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\nX-Domain: cross-source-fact-check\nX-Generator: WP-CLI 3.0.1\n"
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv_SE\n"
+"Language-Team: Swedish (machine translation)\n"
+"Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-23T03:29:55+00:00\n"
+"POT-Creation-Date: 2026-12-22T09:24:52+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: Cross-Source Fact Check 1.12.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
+"X-Domain: cross-source-fact-check\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: cross-source-fact-check.php:3
@@ -54,8 +67,8 @@ msgid "Import / export"
 msgstr "Import / export"
 
 #: src/Admin/Branding.php:50
-#: src/Admin/SettingsPage.php:104
-#: src/Admin/SettingsPage.php:1095
+#: src/Admin/SettingsPage.php:106
+#: src/Admin/SettingsPage.php:1101
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
@@ -197,6 +210,7 @@ msgstr "Gränsen har tagits över från uppdateringen, granska den."
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
+#: src/Focus/Proposals.php:550
 #: src/Focus/Reassign.php:441
 #: src/Focus/Suggest.php:153
 #: src/OAuth/Admin.php:56
@@ -421,7 +435,7 @@ msgid "Connection"
 msgstr "Anslutning"
 
 #: src/Admin/ConnectionsPage.php:895
-#: src/Admin/SettingsPage.php:921
+#: src/Admin/SettingsPage.php:927
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Status"
@@ -1318,7 +1332,7 @@ msgid "Readers see this page without any technical detail. Add the shortcode [fa
 msgstr "Läsarna ser den här sidan utan tekniska detaljer. Lägg till shortcoden [factchecker_how] eller blocket \"Hur fungerar FactChecker?\" på valfri sida, eller skapa sidan här."
 
 #: src/Admin/HelpPage.php:98
-#: src/Admin/SettingsPage.php:343
+#: src/Admin/SettingsPage.php:345
 msgid "Sections"
 msgstr "Avsnitt"
 
@@ -1455,7 +1469,7 @@ msgstr "Radera permanent (kan inte ångras)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:905
+#: src/Admin/SettingsPage.php:911
 msgid "Confirm"
 msgstr "Bekräfta"
 
@@ -1492,140 +1506,145 @@ msgstr "raderat permanent"
 msgid "trash"
 msgstr "papperskorg"
 
-#: src/Admin/SettingsPage.php:62
+#: src/Admin/SettingsPage.php:63
 msgid "Run every this many minutes (page-view trigger and Docker cron)"
 msgstr "Kör var så många minut (sidvisningsutlösare och Docker-cron)"
 
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:64
 msgid "At most this many feeds per run"
 msgstr "Högst så många flöden per körning"
 
-#: src/Admin/SettingsPage.php:64
+#: src/Admin/SettingsPage.php:65
 msgid "Load at most this many article pages per run"
 msgstr "Läs in högst så många artikelsidor per körning"
 
-#: src/Admin/SettingsPage.php:65
+#: src/Admin/SettingsPage.php:66
 msgid "Grouping window in hours"
 msgstr "Grupperingsfönster i timmar"
 
-#: src/Admin/SettingsPage.php:66
+#: src/Admin/SettingsPage.php:67
 msgid "At most this many AI borderline cases per run"
 msgstr "Högst så många AI-gränsfall per körning"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:68
 msgid "Delete reports without a post after this many days"
 msgstr "Radera rapporter utan inlägg efter så många dagar"
 
-#: src/Admin/SettingsPage.php:68
+#: src/Admin/SettingsPage.php:69
 msgid "Default featured image (media ID, 0 = none)"
 msgstr "Standardutvald bild (media-ID, 0 = ingen)"
 
-#: src/Admin/SettingsPage.php:69
+#: src/Admin/SettingsPage.php:70
 msgid "At most this many new sub-sections per day"
 msgstr "Högst så många nya underavsnitt per dag"
 
-#: src/Admin/SettingsPage.php:70
+#: src/Admin/SettingsPage.php:71
 msgid "Menu placeholder \"Running focus topics\": at most this many entries (0 = all)"
 msgstr "Menuplatshållare \"Aktuella fokusämnen\": högst så många poster (0 = alla)"
 
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:72
 msgid "Title length (characters the AI aims for)"
 msgstr "Rubrikens längd (tecken som AI:n siktar på)"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:73
 msgid "Post from this many outlets (officially confirmed events always)"
 msgstr "Inlägg från så många medier (officiellt bekräftade händelser alltid)"
 
-#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:74
 msgid "Load at most this many pages of events with several outlets first"
 msgstr "Läs först in högst så många sidor med händelser från flera medier"
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:75
 msgid "Same origin: identical text at least (percent)"
 msgstr "Samma ursprung: identisk text minst (procent)"
 
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:76
 msgid "Same origin: opening sentences at least (percent, together with the facts)"
 msgstr "Samma ursprung: inledande meningar minst (procent, tillsammans med fakta)"
 
-#: src/Admin/SettingsPage.php:76
+#: src/Admin/SettingsPage.php:77
 msgid "Same origin: shared names and numbers at least (percent)"
 msgstr "Samma ursprung: gemensamma namn och siffror minst (procent)"
 
-#: src/Admin/SettingsPage.php:77
+#: src/Admin/SettingsPage.php:78
 msgid "Same origin with the same news agency: text at least (percent)"
 msgstr "Samma ursprung med samma nyhetsbyrå: text minst (procent)"
 
-#: src/Admin/SettingsPage.php:88
+#: src/Admin/SettingsPage.php:89
 msgid "Page views in frontend and admin start a due run"
 msgstr "Sidvisningar i frontend och admin startar en förfallen körning"
 
-#: src/Admin/SettingsPage.php:89
+#: src/Admin/SettingsPage.php:90
 msgid "Allow CC BY-SA images from Wikimedia Commons"
 msgstr "Tillåt CC BY-SA-bilder från Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:90
+#: src/Admin/SettingsPage.php:91
 msgid "Let the language model decide borderline grouping cases"
 msgstr "Låt språkmodellen avgöra gränsfall i grupperingen"
 
-#: src/Admin/SettingsPage.php:91
+#: src/Admin/SettingsPage.php:92
 msgid "Merge reports in different languages about the same event"
 msgstr "Slå rapporter på olika språk om samma händelse samman"
 
-#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:93
 msgid "Assign sub-sections to existing posts in the background"
 msgstr "Tilldela underavsnitt till befintliga inlägg i bakgrunden"
 
-#: src/Admin/SettingsPage.php:93
+#: src/Admin/SettingsPage.php:94
 msgid "Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)"
 msgstr "Städa händelsekort på startsidan och i arkiv (rubriker på upp till fyra rader, källhänvisning på en rad)"
 
-#: src/Admin/SettingsPage.php:94
+#: src/Admin/SettingsPage.php:95
 msgid "Show the similarity values of the reports in the events list (diagnostic, administrators only)"
 msgstr "Visa rapporternas likhetsvärden i händelselistan (diagnostik, endast administratörer)"
 
-#: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:96
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Lägg till faktagranskningsmarkering (schema.org ClaimReview) till händelseinlägg"
 
-#: src/Admin/SettingsPage.php:96
+#: src/Admin/SettingsPage.php:97
 msgid "Test mode: show the page \"Reset\" that sets the test system back to zero"
 msgstr "Testläge: visa sidan \"Återställ\" som sätter testsystemet tillbaka till noll"
 
-#: src/Admin/SettingsPage.php:340
+#: src/Admin/SettingsPage.php:98
+#: src/Admin/SettingsPage.php:902
+msgid "AI proposes new focus topics on click"
+msgstr "AI:n föreslår nya fokusämnen vid klick"
+
+#: src/Admin/SettingsPage.php:342
 msgid "Run"
 msgstr "Kör"
 
-#: src/Admin/SettingsPage.php:341
+#: src/Admin/SettingsPage.php:343
 msgid "Grouping & check"
 msgstr "Gruppering och kontroll"
 
-#: src/Admin/SettingsPage.php:342
-#: src/Admin/SettingsPage.php:921
+#: src/Admin/SettingsPage.php:344
+#: src/Admin/SettingsPage.php:927
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Inlägg"
 
-#: src/Admin/SettingsPage.php:344
+#: src/Admin/SettingsPage.php:346
 msgid "Rights & pages"
 msgstr "Rättigheter och sidor"
 
-#: src/Admin/SettingsPage.php:345
+#: src/Admin/SettingsPage.php:347
 msgid "Images"
 msgstr "Bilder"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:348
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
 msgid "Focus topics"
 msgstr "Fokusämnen"
 
-#: src/Admin/SettingsPage.php:347
+#: src/Admin/SettingsPage.php:349
 msgid "Filters"
 msgstr "Filter"
 
-#: src/Admin/SettingsPage.php:348
+#: src/Admin/SettingsPage.php:350
 #: src/Admin/StatsPage.php:142
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
@@ -1634,537 +1653,541 @@ msgstr "Filter"
 msgid "Breaking news"
 msgstr "Breaking news"
 
-#: src/Admin/SettingsPage.php:349
+#: src/Admin/SettingsPage.php:351
 msgid "Repair"
 msgstr "Reparation"
 
-#: src/Admin/SettingsPage.php:368
+#: src/Admin/SettingsPage.php:370
 msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
 msgstr "Hur ofta en körning startar: hämtning av flöden, gruppering, kontroll och publicering. Rekommenderat: 15."
 
-#: src/Admin/SettingsPage.php:368
-#: src/Admin/SettingsPage.php:1079
+#: src/Admin/SettingsPage.php:370
+#: src/Admin/SettingsPage.php:1085
 msgid "minutes"
 msgstr "minuter"
 
-#: src/Admin/SettingsPage.php:369
+#: src/Admin/SettingsPage.php:371
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
 msgstr "Begränsar belastningen av en körning. Flöden som inte hinns med hämtas i nästa körning."
 
-#: src/Admin/SettingsPage.php:369
+#: src/Admin/SettingsPage.php:371
 msgid "feeds"
 msgstr "flöden"
 
-#: src/Admin/SettingsPage.php:370
+#: src/Admin/SettingsPage.php:372
 msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
 msgstr "Bara för källor med \"läs in artikeltext\". 0 stänger av inläsning av artikelsidor."
 
-#: src/Admin/SettingsPage.php:370
+#: src/Admin/SettingsPage.php:372
 msgid "pages"
 msgstr "sidor"
 
-#: src/Admin/SettingsPage.php:371
+#: src/Admin/SettingsPage.php:373
 msgid "Reports that did not become a post are removed after this time. Posts stay."
 msgstr "Rapporter som inte blev ett inlägg tas bort efter den här tiden. Inlägg finns kvar."
 
-#: src/Admin/SettingsPage.php:371
+#: src/Admin/SettingsPage.php:373
 msgid "days"
 msgstr "dagar"
 
-#: src/Admin/SettingsPage.php:372
+#: src/Admin/SettingsPage.php:374
 msgid "Reports further apart than this are not put into one event."
 msgstr "Rapporter som ligger längre ifrån varandra än så här sätts inte i samma händelse."
 
-#: src/Admin/SettingsPage.php:372
-#: src/Admin/SettingsPage.php:1079
+#: src/Admin/SettingsPage.php:374
+#: src/Admin/SettingsPage.php:1085
 msgid "hours"
 msgstr "timmar"
 
-#: src/Admin/SettingsPage.php:373
+#: src/Admin/SettingsPage.php:375
 msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
 msgstr "Begränsar AI-anropen för gruppering i en körning. 0 frågar aldrig AI:n."
 
-#: src/Admin/SettingsPage.php:373
+#: src/Admin/SettingsPage.php:375
 msgid "cases"
 msgstr "fall"
 
-#: src/Admin/SettingsPage.php:374
+#: src/Admin/SettingsPage.php:376
 msgid "Events with fewer outlets wait for more reports before the AI checks them."
 msgstr "Händelser med färre medier väntar på fler rapporter innan AI:n kontrollerar dem."
 
-#: src/Admin/SettingsPage.php:374
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:376
+#: src/Admin/SettingsPage.php:388
 msgid "outlets"
 msgstr "medier"
 
-#: src/Admin/SettingsPage.php:375
+#: src/Admin/SettingsPage.php:377
 msgid "Protects your AI budget and keeps a run short."
 msgstr "Skyddar din AI-budget och håller en körning kort."
 
-#: src/Admin/SettingsPage.php:375
-#: src/Admin/SettingsPage.php:376
+#: src/Admin/SettingsPage.php:377
+#: src/Admin/SettingsPage.php:378
 msgid "checks"
 msgstr "kontroller"
 
-#: src/Admin/SettingsPage.php:376
+#: src/Admin/SettingsPage.php:378
 msgid "Hard limit per 24 hours, whatever the other settings say."
 msgstr "Hård gräns per 24 timmar, oavsett vad de andra inställningarna säger."
 
-#: src/Admin/SettingsPage.php:377
+#: src/Admin/SettingsPage.php:379
 msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Används när varken källorna eller AI:n levererar en bild."
 
-#: src/Admin/SettingsPage.php:378
+#: src/Admin/SettingsPage.php:380
 msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The default image is always the last resort. For sensitive topics (image_sensitivity \"violence\" or \"people\") only stage 1 with an approved source image and stage 4 run; for violence the AI stage always stays off."
 msgstr "Stegen körs uppifrån och ned; en steg som inte kan leverera lämnar över till nästa. Standardbilden är alltid den sista utvägen. Vid känsliga ämnen (image_sensitivity \"violence\" eller \"people\") körs bara steg 1 med en godkänd källbild och steg 4; vid violence är AI-steget alltid avstängt."
 
-#: src/Admin/SettingsPage.php:379
+#: src/Admin/SettingsPage.php:381
 msgid "Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site."
 msgstr "Används bara i user agent för begäranden till Wikimedia Commons, ingen annanstans. Tomt fält använder webbplatsens admin-e-post."
 
-#: src/Admin/SettingsPage.php:380
+#: src/Admin/SettingsPage.php:382
 msgid "CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files."
 msgstr "CC BY-SA kräver upphovsperson, licens och länk. Stäng av det för att bara använda CC0-, public domain- och CC BY-filer."
 
-#: src/Admin/SettingsPage.php:381
+#: src/Admin/SettingsPage.php:383
 msgid "Including the parent category: 3 means parent category, section and sub-section."
 msgstr "Inklusive överkategorin: 3 betyder överkategori, avsnitt och underavsnitt."
 
-#: src/Admin/SettingsPage.php:381
+#: src/Admin/SettingsPage.php:383
 msgid "levels"
 msgstr "nivåer"
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:384
 msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
 msgstr "När gränsen är nådd läggs ytterligare inlägg bara i avsnittet. 0 skapar inga nya underavsnitt."
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:384
 msgid "per day"
 msgstr "per dag"
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:385
 msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
 msgstr "Några inlägg per körning, med början med de äldsta. Inlägg vars kategorier du ändrat för hand rörs inte."
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:386
 msgid "The menu entry is added in Appearance → Menus, box \"Running focus topics\". The most active topics come first."
 msgstr "Menyposten läggs till under Utseende → Menyer, rutan \"Aktuella fokusämnen\". De mest aktiva ämnena kommer först."
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:386
 msgid "entries"
 msgstr "poster"
 
-#: src/Admin/SettingsPage.php:385
+#: src/Admin/SettingsPage.php:387
 msgid "Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post."
 msgstr "Längd som AI:n siktar på i inläggets korta titel. Titlar kapas aldrig; kort visar högst fyra rader. Den längre rubriken öppnar inlägget."
 
-#: src/Admin/SettingsPage.php:385
+#: src/Admin/SettingsPage.php:387
 msgid "characters"
 msgstr "tecken"
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:388
 msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
 msgstr "Händelser med färre medier väntar tills fler rapporterar; officiellt bekräftade händelser publiceras alltid."
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:389
 msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
 msgstr "Utan en systemcron håller detta insticksprogrammet igång. Med en extern cron kan du stänga av det."
 
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:390
 msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
 msgstr "Kandidater hittas via gemensamma namn och siffror; AI:n avgör, så detta fungerar bara medan AI:n avgör gränsfall. Varje par kostar två AI-anrop."
 
-#: src/Admin/SettingsPage.php:389
+#: src/Admin/SettingsPage.php:391
 msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
 msgstr "Rapporter som varken är klart lika eller klart olika avgörs av AI:n. Utan den förblir de åtskilda."
 
-#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:392
 msgid "Helps search engines show the rating. Does not change what visitors see."
 msgstr "Hjälper sökmotorer att visa bedömningen. Ändrar inte vad besökare ser."
 
-#: src/Admin/SettingsPage.php:391
+#: src/Admin/SettingsPage.php:393
 msgid "Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php."
 msgstr "Bara för test- och utvecklingssajter. Slå aldrig på det för en produktionssajt. Alternativt kan du sätta FACTCHECKER_ALLOW_RESET till true i wp-config.php."
 
-#: src/Admin/SettingsPage.php:449
+#: src/Admin/SettingsPage.php:394
+msgid "Shows the button \"Create proposal\" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again."
+msgstr "Visar knappen ”Skapa förslag” på fliken Fokusämnen. Ett AI-anrop per klick, högst fem förslag från händelserna de senaste 14 dagarna, var och ett under ett land. Inget skapas utan din bekräftelse; avvisade och befintliga fokusämnen föreslås inte igen."
+
+#: src/Admin/SettingsPage.php:453
 msgid "No setting matches your search."
 msgstr "Ingen inställning matchar din sökning."
 
-#: src/Admin/SettingsPage.php:450
-#: src/Admin/SettingsPage.php:1114
+#: src/Admin/SettingsPage.php:454
+#: src/Admin/SettingsPage.php:1120
 msgid "You have unsaved changes."
 msgstr "Du har ändringar som inte är sparade."
 
-#: src/Admin/SettingsPage.php:451
+#: src/Admin/SettingsPage.php:455
 msgid "Copied"
 msgstr "Kopierat"
 
-#: src/Admin/SettingsPage.php:452
+#: src/Admin/SettingsPage.php:456
 msgid "Choose default image"
 msgstr "Välj standardbild"
 
-#: src/Admin/SettingsPage.php:453
+#: src/Admin/SettingsPage.php:457
 msgid "Use this image"
 msgstr "Använd den här bilden"
 
-#: src/Admin/SettingsPage.php:454
-#: src/Admin/SettingsPage.php:976
+#: src/Admin/SettingsPage.php:458
+#: src/Admin/SettingsPage.php:982
 msgid "Remove"
 msgstr "Ta bort"
 
-#: src/Admin/SettingsPage.php:455
+#: src/Admin/SettingsPage.php:459
 msgid "Move up"
 msgstr "Flytta upp"
 
-#: src/Admin/SettingsPage.php:456
+#: src/Admin/SettingsPage.php:460
 msgid "Move down"
 msgstr "Flytta ned"
 
-#: src/Admin/SettingsPage.php:457
+#: src/Admin/SettingsPage.php:461
 msgid "Make a sub-section"
 msgstr "Gör ett underavsnitt"
 
-#: src/Admin/SettingsPage.php:458
+#: src/Admin/SettingsPage.php:462
 msgid "Move out of the sub-section"
 msgstr "Flytta ut ur underavsnittet"
 
-#: src/Admin/SettingsPage.php:459
+#: src/Admin/SettingsPage.php:463
 msgid "Add section"
 msgstr "Lägg till avsnitt"
 
-#: src/Admin/SettingsPage.php:460
+#: src/Admin/SettingsPage.php:464
 msgid "Section name"
 msgstr "Avsnittets namn"
 
-#: src/Admin/SettingsPage.php:461
+#: src/Admin/SettingsPage.php:465
 msgid "Drag to reorder"
 msgstr "Dra för att ändra ordningen"
 
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:525
+#: src/Admin/SettingsPage.php:529
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Standard: %1$d (tillåtet: %2$d till %3$d)."
 
-#: src/Admin/SettingsPage.php:537
-#: src/Admin/SettingsPage.php:1066
+#: src/Admin/SettingsPage.php:541
+#: src/Admin/SettingsPage.php:1072
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "på"
 
-#: src/Admin/SettingsPage.php:548
+#: src/Admin/SettingsPage.php:552
 msgid "Advanced settings"
 msgstr "Avancerade inställningar"
 
-#: src/Admin/SettingsPage.php:548
+#: src/Admin/SettingsPage.php:552
 msgid "Reset these fields to their defaults"
 msgstr "Återställ dessa fält till standard"
 
-#: src/Admin/SettingsPage.php:598
+#: src/Admin/SettingsPage.php:602
 msgid "External cron"
 msgstr "Extern cron"
 
-#: src/Admin/SettingsPage.php:598
+#: src/Admin/SettingsPage.php:602
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Den här adressen startar en körning, till exempel från en systemcron eller en uptime-tjänst. Den innehåller en hemlig nyckel."
 
-#: src/Admin/SettingsPage.php:599
+#: src/Admin/SettingsPage.php:603
 msgid "Copy"
 msgstr "Kopiera"
 
-#: src/Admin/SettingsPage.php:600
+#: src/Admin/SettingsPage.php:604
 msgid "Or on the server:"
 msgstr "Eller på servern:"
 
-#: src/Admin/SettingsPage.php:632
-#: src/Admin/SettingsPage.php:838
-#: src/Admin/SettingsPage.php:852
+#: src/Admin/SettingsPage.php:636
+#: src/Admin/SettingsPage.php:842
+#: src/Admin/SettingsPage.php:856
 msgid "Publishing"
 msgstr "Publicering"
 
-#: src/Admin/SettingsPage.php:635
+#: src/Admin/SettingsPage.php:639
 msgid "Publish from"
 msgstr "Publicera från"
 
-#: src/Admin/SettingsPage.php:635
+#: src/Admin/SettingsPage.php:639
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Inlägg som bara skrivits från teasers eller metadata markeras alltid. Officiellt bekräftade händelser och breaking news hålls inte tillbaka."
 
-#: src/Admin/SettingsPage.php:638
+#: src/Admin/SettingsPage.php:642
 msgid "Keyword aliases"
 msgstr "Nyckelordsalias"
 
-#: src/Admin/SettingsPage.php:640
+#: src/Admin/SettingsPage.php:644
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "En rad per nyckelord: den stavning som behålls först, sedan varianterna, åtskilda med \"=\" (till exempel \"USA = United States = Vereinigte Staaten\"). Nya inlägg använder den första stavningen; reparationsverktyget på fliken Avsnitt slår samman befintliga dubbletter."
 
-#: src/Admin/SettingsPage.php:641
+#: src/Admin/SettingsPage.php:645
 msgid "Language of posts"
 msgstr "Inläggens språk"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:649
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Den här sajtens språk (%s)"
 
-#: src/Admin/SettingsPage.php:650
+#: src/Admin/SettingsPage.php:654
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Sammanfattning, påståenden, avsnittsnamn och etiketter i inläggen skrivs på det här språket, oavsett vilket språk källorna använder. Citat stannar på sitt originalspråk. Etiketter som bedömningar översätts bara för språk som har en översättning av det här insticksprogrammet (engelska, tyska, franska, spanska, italienska, ungerska, polska, slovakiska, kroatiska, tjeckiska, nederländska, portugisiska, rumänska och bulgariska); AI-texten följer vilket språk som helst."
 
-#: src/Admin/SettingsPage.php:651
+#: src/Admin/SettingsPage.php:655
 msgid "Length of posts"
 msgstr "Inläggens längd"
 
-#: src/Admin/SettingsPage.php:651
+#: src/Admin/SettingsPage.php:655
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Ordmängden är en riktlinje för AI:n, inte en hård gräns. Längre texter använder bara påståenden från källorna och markerar dem med [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:652
+#: src/Admin/SettingsPage.php:656
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Visningsstil"
 
-#: src/Admin/SettingsPage.php:652
+#: src/Admin/SettingsPage.php:656
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Ändrar hur kontrollrapporter i inlägg och händelselistan ser ut, även för befintliga inlägg. Block, widgetar och shortcode-attributet style=\"a\" kan använda sin egen stil."
 
-#: src/Admin/SettingsPage.php:653
+#: src/Admin/SettingsPage.php:657
 msgid "Preview of the display styles"
 msgstr "Förhandsgranskning av visningsstilarna"
 
-#: src/Admin/SettingsPage.php:658
+#: src/Admin/SettingsPage.php:662
 msgid "Author of posts"
 msgstr "Inläggens författare"
 
-#: src/Admin/SettingsPage.php:664
+#: src/Admin/SettingsPage.php:668
 msgid "first administrator"
 msgstr "första administratör"
 
-#: src/Admin/SettingsPage.php:671
+#: src/Admin/SettingsPage.php:675
 msgid "Different length per language"
 msgstr "Olika längd per språk"
 
-#: src/Admin/SettingsPage.php:673
+#: src/Admin/SettingsPage.php:677
 msgid "Overrides the length above for posts in that language."
 msgstr "Åsidosätter längden ovan för inlägg på det språket."
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:694
 msgid "Language"
 msgstr "Språk"
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:694
 msgid "– language –"
 msgstr "– språk –"
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:698
 msgid "Length"
 msgstr "Längd"
 
-#: src/Admin/SettingsPage.php:700
+#: src/Admin/SettingsPage.php:704
 msgid "Add language"
 msgstr "Lägg till språk"
 
-#: src/Admin/SettingsPage.php:709
+#: src/Admin/SettingsPage.php:713
 msgid "Front page limits"
 msgstr "Gränser för startsidan"
 
-#: src/Admin/SettingsPage.php:710
+#: src/Admin/SettingsPage.php:714
 msgid "limit posts per source and section on the posts page"
 msgstr "begränsa inlägg per källa och avsnitt på inläggssidan"
 
-#: src/Admin/SettingsPage.php:712
+#: src/Admin/SettingsPage.php:716
 msgid "Per source"
 msgstr "Per källa"
 
-#: src/Admin/SettingsPage.php:713
+#: src/Admin/SettingsPage.php:717
 msgid "Per authority or police source"
 msgstr "Per myndighet eller poliskälla"
 
-#: src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:718
 msgid "Per section"
 msgstr "Per avsnitt"
 
-#: src/Admin/SettingsPage.php:715
+#: src/Admin/SettingsPage.php:719
 msgid "Within the last days"
 msgstr "Inom de senaste dagarna"
 
-#: src/Admin/SettingsPage.php:720
+#: src/Admin/SettingsPage.php:724
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "blanda källor så att inlägg från en källa inte följer på varandra"
 
-#: src/Admin/SettingsPage.php:721
+#: src/Admin/SettingsPage.php:725
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Bara inläggssidan påverkas. Inlägg över en gräns förblir publicerade och visas på kategorisidor, i sökningen och i arkiven. Breaking news och inlägg med flera medier räknas aldrig. 0 betyder ingen gräns; en källa kan ha sin egen gräns. Om du har en sidcache ska du rensa den efter att du ändrat dessa värden."
 
-#: src/Admin/SettingsPage.php:730
+#: src/Admin/SettingsPage.php:734
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Relaterade rapporter"
 
-#: src/Admin/SettingsPage.php:731
+#: src/Admin/SettingsPage.php:735
 msgid "show related reports at the end of each report"
 msgstr "visa relaterade rapporter i slutet av varje rapport"
 
-#: src/Admin/SettingsPage.php:732
+#: src/Admin/SettingsPage.php:736
 msgid "Number"
 msgstr "Antal"
 
-#: src/Admin/SettingsPage.php:733
+#: src/Admin/SettingsPage.php:737
 msgid "Look back (days, 0 = all)"
 msgstr "Blicka tillbaka (dagar, 0 = alla)"
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:738
 msgid "Minimum points"
 msgstr "Minsta poäng"
 
-#: src/Admin/SettingsPage.php:735
+#: src/Admin/SettingsPage.php:739
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Beräknas utifrån nyckelord, avsnitt, land, fokusämne och inläggens ålder, utan AI-anrop. Under minimum visas inget. Finns också som block, shortcode [factchecker_related] och widget \"Relaterade rapporter\"."
 
-#: src/Admin/SettingsPage.php:742
+#: src/Admin/SettingsPage.php:746
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "AI:n tilldelar varje händelse ett av dessa avsnitt och, där det passar, ett underavsnitt. \"Övrigt\" ingår alltid. Dra rader för att ändra ordningen, använd pilarna för att göra en rad till ett underavsnitt."
 
-#: src/Admin/SettingsPage.php:744
+#: src/Admin/SettingsPage.php:748
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Utan skriptet: ett avsnitt per rad, ett underavsnitt som \"Politik > Inrikes\"."
 
-#: src/Admin/SettingsPage.php:746
+#: src/Admin/SettingsPage.php:750
 msgid "Parent category"
 msgstr "Överkategori"
 
-#: src/Admin/SettingsPage.php:754
-#: src/Admin/SettingsPage.php:866
+#: src/Admin/SettingsPage.php:758
+#: src/Admin/SettingsPage.php:870
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– ingen –"
 
-#: src/Admin/SettingsPage.php:758
+#: src/Admin/SettingsPage.php:762
 msgid "All sections are children of this category."
 msgstr "Alla avsnitt är underkategorier till den här kategorin."
 
-#: src/Admin/SettingsPage.php:759
+#: src/Admin/SettingsPage.php:763
 msgid "Breaking news category"
 msgstr "Kategori för breaking news"
 
-#: src/Admin/SettingsPage.php:767
+#: src/Admin/SettingsPage.php:771
 msgid "– created automatically –"
 msgstr "– skapas automatiskt –"
 
-#: src/Admin/SettingsPage.php:771
+#: src/Admin/SettingsPage.php:775
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Inlägg om breaking news läggs i den här kategorin. Visningstid och de övriga inställningarna för breaking news finns på fliken Breaking news."
 
-#: src/Admin/SettingsPage.php:774
+#: src/Admin/SettingsPage.php:778
 msgid "Category levels"
 msgstr "Kategorinivåer"
 
-#: src/Admin/SettingsPage.php:776
+#: src/Admin/SettingsPage.php:780
 msgid "Never use as section"
 msgstr "Använd aldrig som avsnitt"
 
-#: src/Admin/SettingsPage.php:778
+#: src/Admin/SettingsPage.php:782
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Ett namn per rad, \"*\" matchar valfri ändelse. Flödeskategorier, adressnamn och AI-förslag med dessa namn blir aldrig ett underavsnitt."
 
-#: src/Admin/SettingsPage.php:781
+#: src/Admin/SettingsPage.php:785
 msgid "Progress"
 msgstr "Förlopp"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:781
+#: src/Admin/SettingsPage.php:785
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d av %2$d inlägg tilldelade."
 
-#: src/Admin/SettingsPage.php:807
+#: src/Admin/SettingsPage.php:811
 msgid "Standard section names"
 msgstr "Standardavsnittsnamn"
 
-#: src/Admin/SettingsPage.php:808
+#: src/Admin/SettingsPage.php:812
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Dessa namn betyder samma avsnitt på alla språk, så \"Sports\" och \"Sport\" aldrig blir två kategorier. Den andra kolumnen visar din kategori för det. För att slå samman kategorier som redan finns två gånger använder du \"Slå samman dubblerade avsnitt\" nedan."
 
-#: src/Admin/SettingsPage.php:809
+#: src/Admin/SettingsPage.php:813
 msgid "Recognised names"
 msgstr "Kända namn"
 
-#: src/Admin/SettingsPage.php:809
+#: src/Admin/SettingsPage.php:813
 msgid "Your category"
 msgstr "Din kategori"
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:816
 msgid "none yet"
 msgstr "ingen ännu"
 
-#: src/Admin/SettingsPage.php:831
+#: src/Admin/SettingsPage.php:835
 msgid "Groups, rights and default pages"
 msgstr "Grupper, rättigheter och standardsidor"
 
-#: src/Admin/SettingsPage.php:832
+#: src/Admin/SettingsPage.php:836
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Publicering: vid \"manuellt godkännande\" väntar nya inlägg i avsnittet som \"Väntar\"; den som publicerar ett blir dess författare, och grupperna med rätt att publicera får besked via e-post. Breaking news hålls aldrig tillbaka. Ett underavsnitt följer sitt överavsnitt."
 
-#: src/Admin/SettingsPage.php:833
+#: src/Admin/SettingsPage.php:837
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Per avsnitt kan du begränsa vilka grupper (användarroller) som ser dess händelser, kontrollerar dem och publicerar dess inlägg. Ett avsnitt utan post följer sitt överavsnitt; utan någon post ser alla med åtkomst till insticksprogrammet händelserna, bara administratörer kontrollerar, och publicering följer WordPress. Administratörer får alltid göra allt. Ändringar i avsnittslistan på fliken Avsnitt gäller här efter sparning."
 
-#: src/Admin/SettingsPage.php:834
+#: src/Admin/SettingsPage.php:838
 #: src/Admin/StatsPage.php:355
 #: src/Display/EventList.php:500
 #: src/Display/Sidebar.php:440
 msgid "Section"
 msgstr "Avsnitt"
 
-#: src/Admin/SettingsPage.php:838
+#: src/Admin/SettingsPage.php:842
 msgid "Default page"
 msgstr "Standardsida"
 
-#: src/Admin/SettingsPage.php:854
+#: src/Admin/SettingsPage.php:858
 msgid "– as parent section –"
 msgstr "– som överavsnitt –"
 
-#: src/Admin/SettingsPage.php:855
+#: src/Admin/SettingsPage.php:859
 msgid "automatic"
 msgstr "automatisk"
 
-#: src/Admin/SettingsPage.php:856
+#: src/Admin/SettingsPage.php:860
 msgid "manual approval"
 msgstr "manuellt godkännande"
 
-#: src/Admin/SettingsPage.php:883
+#: src/Admin/SettingsPage.php:887
 msgid "Create page with the events of this section"
 msgstr "Skapa sida med det här avsnittets händelser"
 
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:891
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Standardsidan ersätter avsnittets kategoriarkiv där insticksprogrammet länkar till den."
 
-#: src/Admin/SettingsPage.php:894
+#: src/Admin/SettingsPage.php:898
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Ett fokusämne samlar händelserna kring ett stort ämne (en konflikt, ett val) på sin egen sida. Nyckelordsregler tilldelar nya inlägg automatiskt; ett inlägg kan höra till flera fokusämnen. Visa ett med blocket eller shortcoden [factchecker_focus slug=\"…\"], de pågående med [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:895
+#: src/Admin/SettingsPage.php:899
 msgid "Manage focus topics"
 msgstr "Hantera fokusämnen"
 
-#: src/Admin/SettingsPage.php:895
+#: src/Admin/SettingsPage.php:899
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Tilldela befintliga inlägg enligt reglerna (förhandsgranska först)"
 
-#: src/Admin/SettingsPage.php:901
+#: src/Admin/SettingsPage.php:907
 msgid "Suggestions of the AI"
 msgstr "AI:ns förslag"
 
-#: src/Admin/SettingsPage.php:901
+#: src/Admin/SettingsPage.php:907
 msgid "Post"
 msgstr "Inlägg"
 
-#: src/Admin/SettingsPage.php:901
-#: src/Admin/SettingsPage.php:921
+#: src/Admin/SettingsPage.php:907
+#: src/Admin/SettingsPage.php:927
 #: src/Display/Sidebar.php:443
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
@@ -2174,184 +2197,185 @@ msgstr "Inlägg"
 msgid "Focus topic"
 msgstr "Fokusämne"
 
-#: src/Admin/SettingsPage.php:905
+#: src/Admin/SettingsPage.php:911
+#: src/Focus/Proposals.php:706
 msgid "Reject"
 msgstr "Avvisa"
 
-#: src/Admin/SettingsPage.php:918
+#: src/Admin/SettingsPage.php:924
 msgid "No focus topics yet."
 msgstr "Inga fokusämnen ännu."
 
-#: src/Admin/SettingsPage.php:924
+#: src/Admin/SettingsPage.php:930
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:154
 msgid "closed"
 msgstr "stängt"
 
-#: src/Admin/SettingsPage.php:924
+#: src/Admin/SettingsPage.php:930
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:154
 msgid "running"
 msgstr "pågående"
 
-#: src/Admin/SettingsPage.php:935
+#: src/Admin/SettingsPage.php:941
 msgid "1. Image of a source (only with approved image rights)"
 msgstr "1. Bild från en källa (bara med godkända bildrättigheter)"
 
-#: src/Admin/SettingsPage.php:936
+#: src/Admin/SettingsPage.php:942
 msgid "2. Free image from Wikimedia Commons"
 msgstr "2. Gratis bild från Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:937
+#: src/Admin/SettingsPage.php:943
 msgid "3. AI scene"
 msgstr "3. AI-scen"
 
-#: src/Admin/SettingsPage.php:940
+#: src/Admin/SettingsPage.php:946
 msgid "Order of the image sources"
 msgstr "Ordning för bildkällorna"
 
-#: src/Admin/SettingsPage.php:945
+#: src/Admin/SettingsPage.php:951
 msgid "4. Default image (always at the end)"
 msgstr "4. Standardbild (alltid sist)"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:956
+#: src/Admin/SettingsPage.php:962
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "AI-bilder: klart, primär leverantör %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:963
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "AI-bilder: inte möjligt. Konfigurera en bildanslutning (fal.ai eller OpenAI Images) med en nyckel och en gräns under Anslutningar."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:960
+#: src/Admin/SettingsPage.php:966
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Senaste fel (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:962
+#: src/Admin/SettingsPage.php:968
 msgid "Featured image"
 msgstr "Utvald bild"
 
-#: src/Admin/SettingsPage.php:962
+#: src/Admin/SettingsPage.php:968
 msgid "A preset fills in the stages below; the stages are what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
 msgstr "En förinställning fyller i stegen nedan; det är stegen som räknas. Källbilder visas med källhänvisning; upphovsrätten stannar hos ägaren, stäng av det per källa vid behov. AI-bilder kräver en bildanslutning med en nyckel och en gräns, markeras som AI-genererade i alt-text och bildtext och visar aldrig riktiga personer eller händelser. En utvald bild som du själv satt ersätts aldrig."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:966
+#: src/Admin/SettingsPage.php:972
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons: klart (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:967
+#: src/Admin/SettingsPage.php:973
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons: inte konfigurerat. Lägg till en anslutning för \"Bildsökning\" under Anslutningar."
 
-#: src/Admin/SettingsPage.php:968
+#: src/Admin/SettingsPage.php:974
 msgid "Free images from Wikimedia Commons"
 msgstr "Gratis bilder från Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:969
+#: src/Admin/SettingsPage.php:975
 msgid "Contact address"
 msgstr "Kontaktadress"
 
-#: src/Admin/SettingsPage.php:975
+#: src/Admin/SettingsPage.php:981
 msgid "Default featured image"
 msgstr "Standardutvald bild"
 
-#: src/Admin/SettingsPage.php:976
+#: src/Admin/SettingsPage.php:982
 msgid "Choose image"
 msgstr "Välj bild"
 
-#: src/Admin/SettingsPage.php:978
+#: src/Admin/SettingsPage.php:984
 msgid "Built-in default image"
 msgstr "Inbyggd standardbild"
 
-#: src/Admin/SettingsPage.php:984
+#: src/Admin/SettingsPage.php:990
 msgid "None"
 msgstr "Ingen"
 
-#: src/Admin/SettingsPage.php:985
+#: src/Admin/SettingsPage.php:991
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Neutrala bilder som följer med insticksprogrammet: inget foto, ingen text, inga personer. Används när ingen standardbild valts ovan."
 
-#: src/Admin/SettingsPage.php:994
+#: src/Admin/SettingsPage.php:1000
 msgid "Rules for all sources"
 msgstr "Regler för alla källor"
 
-#: src/Admin/SettingsPage.php:1000
+#: src/Admin/SettingsPage.php:1006
 msgid "External services (optional)"
 msgstr "Externa tjänster (valfritt)"
 
-#: src/Admin/SettingsPage.php:1002
+#: src/Admin/SettingsPage.php:1008
 msgid "Enter - to remove a saved key."
 msgstr "Ange - för att ta bort en sparad nyckel."
 
-#: src/Admin/SettingsPage.php:1013
+#: src/Admin/SettingsPage.php:1019
 msgid "Newest report at most this many minutes old"
 msgstr "Senaste rapport högst så många minuter gammal"
 
-#: src/Admin/SettingsPage.php:1014
+#: src/Admin/SettingsPage.php:1020
 msgid "Second source within this many minutes"
 msgstr "Andra källa inom så många minuter"
 
-#: src/Admin/SettingsPage.php:1015
+#: src/Admin/SettingsPage.php:1021
 msgid "Event began at most this many hours ago"
 msgstr "Händelsen började för högst så många timmar sedan"
 
-#: src/Admin/SettingsPage.php:1016
+#: src/Admin/SettingsPage.php:1022
 msgid "Show as breaking news for this many hours"
 msgstr "Visa som breaking news i så många timmar"
 
-#: src/Admin/SettingsPage.php:1017
+#: src/Admin/SettingsPage.php:1023
 msgid "At least this many outlets (except when marked)"
 msgstr "Minst så många medier (utom när markerat)"
 
-#: src/Admin/SettingsPage.php:1018
+#: src/Admin/SettingsPage.php:1024
 msgid "At most this many breaking news per day"
 msgstr "Högst så många breaking news per dag"
 
-#: src/Admin/SettingsPage.php:1019
+#: src/Admin/SettingsPage.php:1025
 msgid "At least this many minutes apart"
 msgstr "Minst så många minuter mellan"
 
-#: src/Admin/SettingsPage.php:1063
+#: src/Admin/SettingsPage.php:1069
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Breaking news publiceras direkt som ett inlägg med notisen \"Kontroll pågår\", i kategorin \"Breaking news\" och i bannern. Dess AI-kontroll kommer först. Markeringen slutar efter det angivna antalet timmar, inlägget finns kvar. Bara händelser som började nyligen räknas. Markera breaking-flöden på källan."
 
-#: src/Admin/SettingsPage.php:1065
+#: src/Admin/SettingsPage.php:1071
 msgid "Detection"
 msgstr "Identifiering"
 
-#: src/Admin/SettingsPage.php:1068
+#: src/Admin/SettingsPage.php:1074
 msgid "Region"
 msgstr "Region"
 
-#: src/Admin/SettingsPage.php:1070
+#: src/Admin/SettingsPage.php:1076
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Platser, länder och institutioner i din region, en per rad; en avslutande * matchar valfri ändelse. Akuta händelser där (stormar, strömavbrott, större nödlägen …) blir breaking news från det minsta antalet medier. Tomt fält stänger av regeln."
 
-#: src/Admin/SettingsPage.php:1071
+#: src/Admin/SettingsPage.php:1077
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
-#: src/Admin/SettingsPage.php:1072
+#: src/Admin/SettingsPage.php:1078
 msgid "show as a scrolling line below the header of every page"
 msgstr "visa som en rullande rad under sidhuvudet på varje sida"
 
-#: src/Admin/SettingsPage.php:1073
+#: src/Admin/SettingsPage.php:1079
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Annars var som helst med blocket \"Breaking news\" eller shortcoden [factchecker_breaking]; lägg till style=\"ticker\" för att visa den rullande raden där."
 
-#: src/Admin/SettingsPage.php:1098
+#: src/Admin/SettingsPage.php:1104
 msgid "Search settings"
 msgstr "Sökinställningar"
 
-#: src/Admin/SettingsPage.php:1098
+#: src/Admin/SettingsPage.php:1104
 msgid "Search settings …"
 msgstr "Sökinställningar …"
 
@@ -4378,6 +4402,7 @@ msgstr "Underbyggda påståenden"
 
 #: src/Display/EventList.php:506
 #: src/Focus/Page.php:199
+#: src/Focus/Proposals.php:695
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
@@ -4799,6 +4824,7 @@ msgid "To"
 msgstr "Till"
 
 #: src/Focus/Focus.php:109
+#: src/Focus/Proposals.php:700
 msgid "Keyword rules"
 msgstr "Nyckelordsregler"
 
@@ -4818,11 +4844,11 @@ msgstr "tilldela automatiskt"
 msgid "The AI suggests posts for a running focus topic while it checks them (no extra AI call). By default suggestions wait for your confirmation in the settings tab Focus topics; with this option they are assigned at once."
 msgstr "AI:n föreslår inlägg till ett pågående fokusämne medan den kontrollerar dem (inget extra AI-anrop). Som standard väntar förslagen på din bekräftelse på inställningsfliken Fokusämnen; med det här alternativet tilldelas de direkt."
 
-#: src/Focus/Focus.php:265
+#: src/Focus/Focus.php:295
 msgid "Assign existing posts to focus topics"
 msgstr "Tilldela befintliga inlägg till fokusämnen"
 
-#: src/Focus/Focus.php:266
+#: src/Focus/Focus.php:296
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Tillämpar nyckelordsreglerna för alla fokusämnen på befintliga inlägg. Inget tas bort. Förhandsgranskningen räknar de tilldelningar som skulle läggas till."
 
@@ -4854,6 +4880,50 @@ msgstr "Period"
 #: src/Focus/Page.php:292
 msgid "Open the focus topic page"
 msgstr "Öppna fokusämnets sida"
+
+#: src/Focus/Proposals.php:580
+msgid "No events of the last 14 days with at least three reports and a country were found."
+msgstr "Inga händelser från de senaste 14 dagarna med minst tre rapporter och ett land hittades."
+
+#: src/Focus/Proposals.php:584
+msgid "The AI proposed no new focus topic."
+msgstr "AI:n föreslog inget nytt fokusämne."
+
+#: src/Focus/Proposals.php:603
+msgid "The focus topic could not be created."
+msgstr "Fokusämnet kunde inte skapas."
+
+#: src/Focus/Proposals.php:678
+msgid "Propose new focus topics"
+msgstr "Föreslå nya fokusämnen"
+
+#: src/Focus/Proposals.php:680
+msgid "The AI proposal is switched off. Switch it on above to use it."
+msgstr "AI-förslaget är avstängt. Slå på det ovan för att använda det."
+
+#: src/Focus/Proposals.php:682
+msgid "One AI call per click. The AI proposes at most five new focus topics from the events of the last 14 days, each under one country, with a reason and keyword rules. Nothing is created, changed or assigned before you confirm it. The result is kept for 24 hours, so a second click does not cost again. Rejected and existing focus topics are not offered again."
+msgstr "Ett AI-anrop per klick. AI:n föreslår högst fem nya fokusämnen från händelserna de senaste 14 dagarna, var och en under ett land, med en motivering och nyckelordsregler. Inget skapas, ändras eller tilldelas innan du bekräftar. Resultatet sparas i 24 timmar, så ett andra klick kostar inget. Avvisade och befintliga fokusämnen föreslås inte igen."
+
+#: src/Focus/Proposals.php:683
+msgid "Create proposal"
+msgstr "Skapa förslag"
+
+#: src/Focus/Proposals.php:691
+msgid "No new proposals."
+msgstr "Inga nya förslag."
+
+#: src/Focus/Proposals.php:695
+msgid "Name and reason"
+msgstr "Namn och motivering"
+
+#: src/Focus/Proposals.php:695
+msgid "Examples"
+msgstr "Exempel"
+
+#: src/Focus/Proposals.php:706
+msgid "Create"
+msgstr "Skapa"
 
 #: src/Focus/Reassign.php:384
 msgid "The focus topic no longer exists."

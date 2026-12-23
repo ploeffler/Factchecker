@@ -94,6 +94,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 * New: the focus block offers three designs (A, B, C) with previews; B is recommended and is the default: small picture on the left, title and first sentence on the right, events across the full width. The shortcode `[factchecker_focus]` takes `design="a|b|c"`.
 * New: focus list rows are taller, can show the first sentence of the description and get an accordion arrow.
 * New: statistics tab "Source reliability (test set)" with a hit rate per source against the confirmed labels of the test set, separated by covered, partly and not verifiable. `wp factchecker sources-quality tests/faktencheck/ergebnis.json` stores the result; a share appears from 20 confirmed claims per source.
+* New: on request the AI proposes up to five new focus topics from the events of the last 14 days, each under one country ("Create proposal" in the settings tab Focus topics, off by default, one AI call per click, nothing is created before you confirm).
 * Changed: reports about missing persons and identifiable minors or victims get a neutral picture of the town only, never the street, the building of the incident, a person or a police vehicle in focus.
 
 = 1.17.0 =
@@ -280,7 +281,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 == Upgrade Notice ==
 
 = 1.17.1 =
-New options for the event list (picture, subtitle, link, accordion per event) and the focus block (design A, B or C), a taller focus list with subtitle, a statistics tab for the source reliability on the test set, and neutral town pictures for missing persons and minors. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.
+New options for the event list (picture, subtitle, link, accordion per event) and the focus block (design A, B or C), a taller focus list with subtitle, AI proposals for new focus topics on click, a statistics tab for the source reliability on the test set, and neutral town pictures for missing persons and minors. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.
 
 = 1.17.0 =
 Focus topic list with a shortcode and block, a per-post image check with reasons, and a repair table with Commons images. The image filter no longer blocks police pictures. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.
