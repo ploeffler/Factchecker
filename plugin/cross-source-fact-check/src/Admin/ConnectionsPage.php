@@ -1327,7 +1327,12 @@ final class ConnectionsPage {
 	 * @param Connection $c Connection.
 	 */
 	private static function render_health( Connection $c ): void {
-		$result  = Checks::get( $c->id, 'rights' );
+		$result = Checks::get( $c->id, 'rights' );
+		if ( null !== $result ) {
+			// The model is a local setting: show the current value even when the last check is older.
+			$result['model']         = trim( (string) $c->get( 'llm_model' ) );
+			$result['model_started'] = OpenHands::model_started();
+		}
 		$pending = null !== OpenHands::pending();
 		$health  = OpenHands::health( $result, $pending );
 		?>
@@ -1345,15 +1350,15 @@ final class ConnectionsPage {
 				<?php submit_button( __( 'Resume', 'cross-source-fact-check' ), 'secondary', 'submit', false ); ?>
 			</form>
 		<?php endif; ?>
-		<p class="description"><?php esc_html_e( 'Read from the last "Check key and rights". Nothing is repaired or deleted automatically: every action runs only on click.', 'cross-source-fact-check' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Read from the last "Check key and rights", including the running sessions. The model line follows the current setting. Nothing is repaired or deleted automatically: every action runs only on click.', 'cross-source-fact-check' ); ?></p>
 		<?php
 	}
 
 	/**
-	 * State and reason of the health block as one line.
+	 * State, reason and notes of the health block as lines.
 	 *
 	 * @param array<string,mixed> $health Result of OpenHands::health().
-	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|bad, text].
+	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|bad|info, text].
 	 */
 	public static function health_lines( array $health ): array {
 		$state  = (string) ( $health['state'] ?? 'limited' );
@@ -1367,12 +1372,18 @@ final class ConnectionsPage {
 			'limited' => 'warn',
 			'broken'  => 'bad',
 		);
-		return array(
+		$lines  = array(
 			array(
 				$kinds[ $state ] ?? 'warn',
 				( $labels[ $state ] ?? $labels['limited'] ) . ': ' . (string) ( $health['reason'] ?? '' ),
 			),
 		);
+		foreach ( (array) ( $health['notes'] ?? array() ) as $note ) {
+			if ( is_array( $note ) && isset( $note[0], $note[1] ) ) {
+				$lines[] = array( (string) $note[0], (string) $note[1] );
+			}
+		}
+		return $lines;
 	}
 
 	/**
@@ -1574,6 +1585,12 @@ final class ConnectionsPage {
 			}
 			$lines[] = array( 'info', $credit );
 		}
+		if ( array_key_exists( 'running', $r ) ) {
+			$session = OpenHands::session_note( $r['running'] );
+			if ( null !== $session ) {
+				$lines[] = $session;
+			}
+		}
 		$lines[] = array( 'info', __( 'Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides).', 'cross-source-fact-check' ) );
 		$anchor  = (string) ( $r['anchor'] ?? 'unknown' );
 		if ( 'missing' === $anchor ) {
@@ -1596,9 +1613,17 @@ final class ConnectionsPage {
 		} else {
 			$lines[] = array( 'info', __( 'Anchor conversation: could not be determined.', 'cross-source-fact-check' ) );
 		}
-		$model = (string) ( $r['model'] ?? '' );
-		/* translators: %s: model */
-		$lines[] = array( 'info', '' !== $model ? sprintf( __( 'Model: %s', 'cross-source-fact-check' ), $model ) : __( 'Model: account default (set in OpenHands).', 'cross-source-fact-check' ) );
+		$model   = trim( (string) ( $r['model'] ?? '' ) );
+		$started = $r['model_started'] ?? null;
+		if ( is_string( $started ) ) {
+			$note = OpenHands::model_note( $started, $model );
+			if ( null !== $note ) {
+				$lines[] = $note;
+			}
+		} else {
+			/* translators: %s: model */
+			$lines[] = array( 'info', '' !== $model ? sprintf( __( 'Model: %s', 'cross-source-fact-check' ), $model ) : __( 'Model: account default (set in OpenHands).', 'cross-source-fact-check' ) );
+		}
 		$lines[] = array( 'info', __( 'Model list and capabilities: not queryable (the OpenHands app API does not provide them).', 'cross-source-fact-check' ) );
 		$lines[] = array( 'info', ! empty( $r['tools'] ) ? __( 'Tools (connectors) are switched on in the settings of this connection.', 'cross-source-fact-check' ) : __( 'Tools (connectors) are switched off in the settings of this connection.', 'cross-source-fact-check' ) );
 		$rate    = (array) ( $r['rate'] ?? array() );
