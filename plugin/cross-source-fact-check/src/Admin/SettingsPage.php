@@ -29,6 +29,7 @@ use Factchecker\Publish\SectionNames;
 use Factchecker\Publish\Sections;
 use Factchecker\Publish\Backfill;
 use Factchecker\Focus\Menu;
+use Factchecker\Focus\Proposals;
 use Factchecker\Lang\Target;
 use Factchecker\Maintenance\Reset;
 use Factchecker\Run\Triggers;
@@ -94,6 +95,7 @@ final class SettingsPage {
 			Independence::OPTION_DEBUG     => array( false, __( 'Show the similarity values of the reports in the events list (diagnostic, administrators only)', 'cross-source-fact-check' ) ),
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 			Reset::MODE_OPTION             => array( false, __( 'Test mode: show the page "Reset" that sets the test system back to zero', 'cross-source-fact-check' ) ),
+			Proposals::OPTION              => array( false, __( 'AI proposes new focus topics on click', 'cross-source-fact-check' ) ),
 		);
 	}
 
@@ -389,6 +391,7 @@ final class SettingsPage {
 			'factchecker_pair_judge'           => array( __( 'Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart.', 'cross-source-fact-check' ), '', false ),
 			ClaimReview::OPTION                => array( __( 'Helps search engines show the rating. Does not change what visitors see.', 'cross-source-fact-check' ), '', true ),
 			Reset::MODE_OPTION                 => array( __( 'Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php.', 'cross-source-fact-check' ), '', true ),
+			Proposals::OPTION                  => array( __( 'Shows the button "Create proposal" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again.', 'cross-source-fact-check' ), '', false ),
 		);
 	}
 
@@ -419,6 +422,7 @@ final class SettingsPage {
 			Sections::BACKFILL_OPTION          => 'sections',
 			Categories::DEPTH_OPTION           => 'sections',
 			Menu::MAX_OPTION                   => 'focus',
+			Proposals::OPTION                  => 'focus',
 			Publisher::THRESHOLD_OPTION        => 'posts',
 			Publisher::TITLE_MAX_OPTION        => 'posts',
 			ClaimReview::OPTION                => 'posts',
@@ -895,7 +899,9 @@ final class SettingsPage {
 		echo '<p><a class="button" href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=' . \Factchecker\Focus\Focus::TAXONOMY ) ) . '">' . esc_html__( 'Manage focus topics', 'cross-source-fact-check' ) . '</a> <a href="' . esc_url( admin_url( 'admin.php?' . \Factchecker\Publish\Repair::SETTINGS_QUERY ) ) . '">' . esc_html__( 'Assign existing posts by the rules (preview first)', 'cross-source-fact-check' ) . '</a></p>';
 		self::part_start( false );
 		self::number_row( Menu::MAX_OPTION, self::numbers()[ Menu::MAX_OPTION ], self::numbers()[ Menu::MAX_OPTION ][3] );
+		self::switch_row( Proposals::OPTION, false, __( 'AI proposes new focus topics on click', 'cross-source-fact-check' ) );
 		self::part_end( false );
+		echo Proposals::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		$pending = \Factchecker\Focus\Suggest::pending();
 		if ( $pending ) {
 			echo '<h3>' . esc_html__( 'Suggestions of the AI', 'cross-source-fact-check' ) . '</h3><table class="widefat striped" style="max-width:50em"><thead><tr><th>' . esc_html__( 'Post', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th></th></tr></thead><tbody>';

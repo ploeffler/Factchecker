@@ -59,7 +59,7 @@ final class Focus {
 					'all_items'     => __( 'All focus topics', 'cross-source-fact-check' ),
 				),
 				'public'            => true,
-				'hierarchical'      => false,
+				'hierarchical'      => true,
 				'show_ui'           => true,
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
@@ -189,6 +189,36 @@ final class Focus {
 		}
 		$time = strtotime( $date . ' ' . ( $end ? '23:59:59' : '00:00:00' ) . ' ' . wp_timezone_string() );
 		return $time ? (int) $time : 0;
+	}
+
+	/**
+	 * Country term of a proposed focus topic; creates the country when missing.
+	 *
+	 * @param string $name Country name.
+	 */
+	public static function country_term( string $name ): ?\WP_Term {
+		$name = trim( wp_strip_all_tags( $name ) );
+		if ( '' === $name ) {
+			return null;
+		}
+		$term = get_term_by( 'name', $name, self::TAXONOMY );
+		if ( ! $term instanceof \WP_Term ) {
+			$term = get_term_by( 'slug', sanitize_title( $name ), self::TAXONOMY );
+		}
+		if ( $term instanceof \WP_Term ) {
+			return $term;
+		}
+		$created = wp_insert_term( $name, self::TAXONOMY );
+		if ( is_wp_error( $created ) ) {
+			return null;
+		}
+		$term = get_term( (int) ( $created['term_id'] ?? 0 ), self::TAXONOMY );
+		if ( ! $term instanceof \WP_Term ) {
+			return null;
+		}
+		update_term_meta( $term->term_id, 'fc_status', 'running' );
+		update_term_meta( $term->term_id, 'fc_auto', '0' );
+		return $term;
 	}
 
 	/**
