@@ -16,12 +16,13 @@ use Factchecker\Stats\Quality;
 use Factchecker\Stats\Report;
 use Factchecker\Stats\SourceQuality;
 use Factchecker\Stats\Table;
+use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Table, period, section filter, one source in detail, CSV export.
+ * Table, period, filters (section, folder, language, country), 30/90 comparison, one source in detail, CSV export.
  */
 final class StatsPage {
 
@@ -62,16 +63,109 @@ final class StatsPage {
 	}
 
 	/**
-	 * Rows of the table from the request values.
+	 * Rows of the table from the request values, narrowed by the filters.
 	 *
-	 * @param int    $days    Days.
-	 * @param string $ressort Section.
-	 * @param string $sort    Column.
-	 * @param bool   $desc    Descending.
+	 * @param int                  $days    Days.
+	 * @param array<string,string> $filters ressort, folder, language, country.
+	 * @param string               $sort    Column.
+	 * @param bool                 $desc    Descending.
 	 * @return array<int,array<string,mixed>>
 	 */
-	public static function rows( int $days, string $ressort, string $sort, bool $desc ): array {
-		return Report::sort( Report::by_source( Evaluation::stored( $days ), $ressort ), $sort, $desc );
+	public static function rows( int $days, array $filters, string $sort, bool $desc ): array {
+		$stored = Evaluation::stored( $days );
+		return Report::sort( Report::by_source( Report::filter( $stored, $filters, self::source_attributes( self::source_ids( $stored ) ) ) ), $sort, $desc );
+	}
+
+	/**
+	 * Filters of the page from the request: section, folder, language and country.
+	 *
+	 * @return array{ressort:string,folder:string,language:string,country:string}
+	 */
+	public static function request_filters(): array {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only filters, the export checks its nonce separately.
+		return array(
+			'ressort'  => isset( $_GET['ressort'] ) ? sanitize_text_field( wp_unslash( $_GET['ressort'] ) ) : '',
+			'folder'   => isset( $_GET['folder'] ) ? sanitize_title( wp_unslash( $_GET['folder'] ) ) : '',
+			'language' => isset( $_GET['language'] ) ? sanitize_text_field( wp_unslash( $_GET['language'] ) ) : '',
+			'country'  => isset( $_GET['country'] ) ? sanitize_text_field( wp_unslash( $_GET['country'] ) ) : '',
+		);
+		// phpcs:enable
+	}
+
+	/**
+	 * Distinct source ids of the rows.
+	 *
+	 * @param array<int,array<string,mixed>> $rows Counters.
+	 * @return int[]
+	 */
+	private static function source_ids( array $rows ): array {
+		$ids = array();
+		foreach ( $rows as $row ) {
+			$id = (int) ( $row['source_id'] ?? 0 );
+			if ( $id > 0 ) {
+				$ids[ $id ] = $id;
+			}
+		}
+		return array_values( $ids );
+	}
+
+	/**
+	 * Folder, language and country of the sources, for the filters and the table.
+	 *
+	 * @param int[] $source_ids Source ids.
+	 * @return array<int,array{folders:string[],language:string,country:string}>
+	 */
+	private static function source_attributes( array $source_ids ): array {
+		if ( ! $source_ids ) {
+			return array();
+		}
+		update_meta_cache( 'post', $source_ids );
+		$out = array();
+		foreach ( $source_ids as $id ) {
+			$terms            = wp_get_object_terms( (int) $id, Folders::TAXONOMY, array( 'fields' => 'slugs' ) );
+			$out[ (int) $id ] = array(
+				'folders'  => is_wp_error( $terms ) ? array() : array_map( 'strval', (array) $terms ),
+				'language' => (string) get_post_meta( (int) $id, 'fc_language', true ),
+				'country'  => (string) get_post_meta( (int) $id, 'fc_country', true ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Distinct values of one attribute across the sources, sorted.
+	 *
+	 * @param array<int,array<string,mixed>> $attributes By source id (see source_attributes()).
+	 * @param string                         $key        folders, language or country.
+	 * @return string[]
+	 */
+	private static function attribute_values( array $attributes, string $key ): array {
+		$values = array();
+		foreach ( $attributes as $attribute ) {
+			foreach ( (array) ( $attribute[ $key ] ?? array() ) as $value ) {
+				$value = (string) $value;
+				if ( '' !== $value ) {
+					$values[ $value ] = $value;
+				}
+			}
+		}
+		ksort( $values );
+		return array_values( $values );
+	}
+
+	/**
+	 * URL part with the set filters, empty values left out.
+	 *
+	 * @param array<string,string> $filters Filters.
+	 */
+	private static function filter_query( array $filters ): string {
+		$parts = array();
+		foreach ( array( 'ressort', 'folder', 'language', 'country' ) as $key ) {
+			if ( '' !== (string) ( $filters[ $key ] ?? '' ) ) {
+				$parts[] = $key . '=' . rawurlencode( (string) $filters[ $key ] );
+			}
+		}
+		return $parts ? '&' . implode( '&', $parts ) : '';
 	}
 
 	/**
@@ -91,12 +185,11 @@ final class StatsPage {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
 		}
 		check_admin_referer( 'factchecker_stats_csv' );
-		$days    = isset( $_GET['days'] ) ? (int) $_GET['days'] : self::DAYS_DEFAULT;
-		$ressort = isset( $_GET['ressort'] ) ? sanitize_text_field( wp_unslash( $_GET['ressort'] ) ) : '';
+		$days = isset( $_GET['days'] ) ? (int) $_GET['days'] : self::DAYS_DEFAULT;
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="source-evaluation.csv"' );
-		echo Report::csv( self::rows( $days, $ressort, 'name', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV, cells defused in Report::csv().
+		echo Report::csv( self::rows( $days, self::request_filters(), 'name', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV, cells defused in Report::csv().
 		exit;
 	}
 
@@ -122,17 +215,30 @@ final class StatsPage {
 			return;
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only filters.
-		$days    = isset( $_GET['days'] ) ? (int) $_GET['days'] : self::DAYS_DEFAULT;
-		$ressort = isset( $_GET['ressort'] ) ? sanitize_text_field( wp_unslash( $_GET['ressort'] ) ) : '';
-		$sort    = isset( $_GET['sort'] ) ? sanitize_key( wp_unslash( $_GET['sort'] ) ) : 'articles';
-		$desc    = ! isset( $_GET['dir'] ) || 'asc' !== $_GET['dir'];
-		$source  = isset( $_GET['source'] ) ? (int) $_GET['source'] : 0;
+		$days   = isset( $_GET['days'] ) ? (int) $_GET['days'] : self::DAYS_DEFAULT;
+		$sort   = isset( $_GET['sort'] ) ? sanitize_key( wp_unslash( $_GET['sort'] ) ) : 'articles';
+		$desc   = ! isset( $_GET['dir'] ) || 'asc' !== $_GET['dir'];
+		$source = isset( $_GET['source'] ) ? (int) $_GET['source'] : 0;
 		// phpcs:enable
+		$filters                  = self::request_filters();
 		list( $from, $to, $days ) = self::period( $days, time() );
 		$all                      = Evaluation::stored( $days );
-		$rows                     = Report::sort( Report::by_source( $all, $ressort ), $sort, $desc );
+		$attributes               = self::source_attributes( self::source_ids( $all ) );
+		$filtered                 = Report::filter( $all, $filters, $attributes );
+		$by_source                = Report::by_source( $filtered );
+		$rows                     = Report::sort( $by_source, $sort, $desc );
+		$volume                   = Report::volume( $filtered );
 		$ressorts                 = array_values( array_unique( array_filter( array_map( static fn( array $r ): string => (string) $r['ressort'], $all ) ) ) );
 		sort( $ressorts );
+		$folders      = self::attribute_values( $attributes, 'folders' );
+		$languages    = self::attribute_values( $attributes, 'language' );
+		$countries    = self::attribute_values( $attributes, 'country' );
+		$compare_rows = array();
+		if ( self::DAYS_DEFAULT === $days ) {
+			$longer       = Evaluation::stored( self::DAYS_COMPARE );
+			$longer_rows  = Report::by_source( Report::filter( $longer, $filters, self::source_attributes( self::source_ids( $longer ) ) ) );
+			$compare_rows = Report::comparison( $by_source, $longer_rows );
+		}
 		$state     = (array) get_option( Nightly::STATE, array() );
 		$generated = Evaluation::generated( $days );
 		echo '<div class="wrap"><h1>' . esc_html__( 'Source evaluation', 'cross-source-fact-check' ) . '</h1>';
@@ -193,11 +299,25 @@ final class StatsPage {
 		}
 		echo '</select> <select name="ressort"><option value="">' . esc_html__( 'All sections', 'cross-source-fact-check' ) . '</option>';
 		foreach ( $ressorts as $r ) {
-			echo '<option value="' . esc_attr( $r ) . '"' . selected( $ressort, $r, false ) . '>' . esc_html( $r ) . '</option>';
+			echo '<option value="' . esc_attr( $r ) . '"' . selected( $filters['ressort'], $r, false ) . '>' . esc_html( $r ) . '</option>';
+		}
+		echo '</select> <select name="folder"><option value="">' . esc_html__( 'All folders', 'cross-source-fact-check' ) . '</option>';
+		foreach ( $folders as $f ) {
+			echo '<option value="' . esc_attr( $f ) . '"' . selected( $filters['folder'], $f, false ) . '>' . esc_html( $f ) . '</option>';
+		}
+		echo '</select> <select name="language"><option value="">' . esc_html__( 'All languages', 'cross-source-fact-check' ) . '</option>';
+		foreach ( $languages as $l ) {
+			echo '<option value="' . esc_attr( $l ) . '"' . selected( $filters['language'], $l, false ) . '>' . esc_html( $l ) . '</option>';
+		}
+		echo '</select> <select name="country"><option value="">' . esc_html__( 'All countries', 'cross-source-fact-check' ) . '</option>';
+		foreach ( $countries as $c ) {
+			echo '<option value="' . esc_attr( $c ) . '"' . selected( $filters['country'], $c, false ) . '>' . esc_html( $c ) . '</option>';
 		}
 		echo '</select> <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button> ';
-		echo '<a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=factchecker_stats_csv&days=' . $days . '&ressort=' . rawurlencode( $ressort ) ), 'factchecker_stats_csv' ) ) . '">' . esc_html__( 'Export CSV', 'cross-source-fact-check' ) . '</a></form>';
-		$base  = admin_url( 'admin.php?page=' . self::SLUG . '&days=' . $days . '&ressort=' . rawurlencode( $ressort ) );
+		echo '<a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=factchecker_stats_csv&days=' . $days . self::filter_query( $filters ) ), 'factchecker_stats_csv' ) ) . '">' . esc_html__( 'Export CSV', 'cross-source-fact-check' ) . '</a></form>';
+		$base = admin_url( 'admin.php?page=' . self::SLUG . '&days=' . $days . self::filter_query( $filters ) );
+		/* translators: 1: number of sources, 2: number of articles, 3: number of statements, 4: from date, 5: to date, 6: days */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Data volume: %1$d sources, %2$d articles, %3$d statements from %4$s to %5$s (%6$d days). A share is only shown from 20 statements per source; below that it says "too little data".', 'cross-source-fact-check' ), $volume['sources'], $volume['articles'], $volume['statements'], $from, $to, $days ) ) . '</p>';
 		$heads = array(
 			'name'        => __( 'Source', 'cross-source-fact-check' ),
 			'articles'    => __( 'Articles', 'cross-source-fact-check' ),
@@ -222,9 +342,52 @@ final class StatsPage {
 		}
 		echo '</tbody></table>';
 		echo '<p class="description">' . esc_html__( 'Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count.', 'cross-source-fact-check' ) . '</p>';
+		self::render_comparison( $compare_rows );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="factchecker_stats_run">';
 		wp_nonce_field( 'factchecker_stats_run' );
 		echo '<button class="button">' . esc_html__( 'Calculate now', 'cross-source-fact-check' ) . '</button></form></div>';
+	}
+
+	/**
+	 * Standard period next to the longer comparison period, per source (#116, Peter 23.12.2026).
+	 *
+	 * @param array<int,array<string,mixed>> $rows Rows from Report::comparison().
+	 */
+	private static function render_comparison( array $rows ): void {
+		if ( ! $rows ) {
+			return;
+		}
+		/* translators: 1: standard period in days, 2: comparison period in days */
+		$title = sprintf( __( 'Comparison: last %1$d days against %2$d days', 'cross-source-fact-check' ), self::DAYS_DEFAULT, self::DAYS_COMPARE );
+		echo '<h2>' . esc_html( $title ) . '</h2>';
+		echo '<p class="description">' . esc_html__( 'The standard period next to the longer period. Figures follow the same minimum of 20 statements per source, so a cell can say "too little data".', 'cross-source-fact-check' ) . '</p>';
+		$metrics = array(
+			'articles'    => __( 'Articles', 'cross-source-fact-check' ),
+			'full_share'  => __( 'Full text', 'cross-source-fact-check' ),
+			'hit_rate'    => __( 'Statements confirmed', 'cross-source-fact-check' ),
+			'copy_share'  => __( 'Same wording', 'cross-source-fact-check' ),
+			'first_share' => __( 'Share of first', 'cross-source-fact-check' ),
+		);
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Source', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $metrics as $label ) {
+			/* translators: 1: metric, 2: standard period in days */
+			echo '<th scope="col">' . esc_html( sprintf( __( '%1$s (%2$d d)', 'cross-source-fact-check' ), $label, self::DAYS_DEFAULT ) ) . '</th>';
+			/* translators: 1: metric, 2: comparison period in days */
+			echo '<th scope="col">' . esc_html( sprintf( __( '%1$s (%2$d d)', 'cross-source-fact-check' ), $label, self::DAYS_COMPARE ) ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			echo '<tr><td>' . esc_html( (string) $row['name'] ) . '</td>';
+			foreach ( array_keys( $metrics ) as $key ) {
+				if ( 'articles' === $key ) {
+					echo '<td>' . (int) $row['articles']['current'] . '</td><td>' . (int) $row['articles']['compare'] . '</td>';
+				} else {
+					echo '<td>' . esc_html( self::pct( $row[ $key ]['current'] ) ) . '</td><td>' . esc_html( self::pct( $row[ $key ]['compare'] ) ) . '</td>';
+				}
+			}
+			echo '</tr>';
+		}
+		echo '</tbody></table>';
 	}
 
 	/**

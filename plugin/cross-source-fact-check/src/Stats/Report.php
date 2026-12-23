@@ -102,6 +102,111 @@ final class Report {
 	}
 
 	/**
+	 * Rows of one period narrowed by section, folder, language and country. Empty filters keep everything.
+	 * A row whose source has no attribute for a set filter is dropped, so the page never shows a source that
+	 * does not belong to the chosen group.
+	 *
+	 * @param array<int,array<string,mixed>> $rows       Counters (see Table::rows()).
+	 * @param array<string,string>           $filters    ressort, folder, language, country; empty = all.
+	 * @param array<int,array<string,mixed>> $attributes By source id: folders (slugs), language, country.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function filter( array $rows, array $filters, array $attributes ): array {
+		$ressort  = (string) ( $filters['ressort'] ?? '' );
+		$folder   = (string) ( $filters['folder'] ?? '' );
+		$language = (string) ( $filters['language'] ?? '' );
+		$country  = (string) ( $filters['country'] ?? '' );
+		if ( '' === $ressort && '' === $folder && '' === $language && '' === $country ) {
+			return array_values( $rows );
+		}
+		$out = array();
+		foreach ( $rows as $row ) {
+			if ( '' !== $ressort && (string) ( $row['ressort'] ?? '' ) !== $ressort ) {
+				continue;
+			}
+			$of_source = (array) ( $attributes[ (int) ( $row['source_id'] ?? 0 ) ] ?? array() );
+			if ( '' !== $folder && ! in_array( $folder, (array) ( $of_source['folders'] ?? array() ), true ) ) {
+				continue;
+			}
+			if ( '' !== $language && (string) ( $of_source['language'] ?? '' ) !== $language ) {
+				continue;
+			}
+			if ( '' !== $country && (string) ( $of_source['country'] ?? '' ) !== $country ) {
+				continue;
+			}
+			$out[] = $row;
+		}
+		return $out;
+	}
+
+	/**
+	 * How much data the rows rest on: sources, articles, statements, checked articles and events.
+	 * The page names these numbers next to the shares, so a figure is never read without its base.
+	 *
+	 * @param array<int,array<string,mixed>> $rows Counters (see Table::rows()).
+	 * @return array{sources:int,articles:int,statements:int,checked:int,events:int}
+	 */
+	public static function volume( array $rows ): array {
+		$sources    = array();
+		$articles   = 0;
+		$statements = 0;
+		$checked    = 0;
+		$events     = 0;
+		foreach ( $rows as $row ) {
+			$sources[ (int) ( $row['source_id'] ?? 0 ) ] = true;
+
+			$articles   += (int) ( $row['articles'] ?? 0 );
+			$statements += (int) ( $row['supports'] ?? 0 );
+			$checked    += (int) ( $row['checked'] ?? 0 );
+			$events     += (int) ( $row['events'] ?? 0 );
+		}
+		return array(
+			'sources'    => count( $sources ),
+			'articles'   => $articles,
+			'statements' => $statements,
+			'checked'    => $checked,
+			'events'     => $events,
+		);
+	}
+
+	/**
+	 * Pairs the figures of the standard period with the longer comparison period, per source.
+	 *
+	 * @param array<int,array<string,mixed>> $current By source, from by_source() of the standard period.
+	 * @param array<int,array<string,mixed>> $compare By source, from by_source() of the comparison period.
+	 * @return array<int,array<string,mixed>> List: source_id, name, articles (current/compare), full_share, hit_rate, copy_share, first_share.
+	 */
+	public static function comparison( array $current, array $compare ): array {
+		$ids = array_unique( array_merge( array_keys( $current ), array_keys( $compare ) ) );
+		$out = array();
+		foreach ( $ids as $id ) {
+			$id  = (int) $id;
+			$a   = (array) ( $current[ $id ] ?? array() );
+			$b   = (array) ( $compare[ $id ] ?? array() );
+			$row = array(
+				'source_id' => $id,
+				'name'      => (string) ( $a['name'] ?? $b['name'] ?? '#' . $id ),
+				'articles'  => array(
+					'current' => (int) ( $a['articles'] ?? 0 ),
+					'compare' => (int) ( $b['articles'] ?? 0 ),
+				),
+			);
+			foreach ( array( 'full_share', 'hit_rate', 'copy_share', 'first_share' ) as $metric ) {
+				$row[ $metric ] = array(
+					'current' => $a[ $metric ] ?? null,
+					'compare' => $b[ $metric ] ?? null,
+				);
+			}
+			$out[] = $row;
+		}
+		usort(
+			$out,
+			static fn( array $x, array $y ): int => ( (int) $y['articles']['current'] <=> (int) $x['articles']['current'] ) ?: strcasecmp( (string) $x['name'], (string) $y['name'] )
+		);
+		return $out;
+	}
+
+	/**
 	 * Median of whole numbers, null for an empty list.
 	 *
 	 * @param int[] $values Values.
