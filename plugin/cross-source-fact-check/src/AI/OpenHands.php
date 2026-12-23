@@ -28,6 +28,7 @@ final class OpenHands extends Base {
 	public const OPT_UI_URL       = 'factchecker_openhands_ui_url';
 	public const OPT_ALLOWED      = 'factchecker_openhands_allowed';
 	public const OPT_STARTS       = 'factchecker_openhands_starts';
+	public const OPT_CREDITS      = 'factchecker_openhands_credits';
 
 	public const OPT_PENDING = 'factchecker_openhands_pending';
 
@@ -150,6 +151,9 @@ final class OpenHands extends Base {
 				}
 				$self->starts();
 				$own = ! str_contains( $self->base(), 'all-hands.dev' );
+				if ( ! $own ) {
+					$self->credits();
+				}
 				return array(
 					'account' => is_array( $me ) ? (string) ( $me['email'] ?? $me['login'] ?? $me['name'] ?? '' ) : null,
 					'model'   => '' !== $self->model() ? $self->model() : null,
@@ -161,10 +165,11 @@ final class OpenHands extends Base {
 
 	/**
 	 * Sandbox starts today from GET /api/quota/status. The answer is kept for the tab,
-	 * so the counter shows the last known value without a request of its own.
+	 * so the counter shows the last known value without a request of its own. The day is
+	 * stored with the numbers: starts of an earlier day are never carried over.
 	 *
 	 * @param int $timeout Seconds.
-	 * @return array{daily_limit:int,used_today:int,remaining:int,reset_at:string,fetched_at:int}|null
+	 * @return array{daily_limit:int,used_today:int,remaining:int,reset_at:string,fetched_at:int,day:string}|null
 	 */
 	public function starts( int $timeout = 8 ): ?array {
 		try {
@@ -187,19 +192,69 @@ final class OpenHands extends Base {
 			'remaining'   => max( 0, $remaining ),
 			'reset_at'    => is_string( $data['reset_at'] ?? null ) ? (string) $data['reset_at'] : '',
 			'fetched_at'  => self::now(),
+			'day'         => gmdate( 'Y-m-d' ),
 		);
 		update_option( self::OPT_STARTS, $starts, false );
 		return $starts;
 	}
 
 	/**
-	 * Last known sandbox starts from the stored answer.
+	 * Last known sandbox starts of today from the stored answer; null when the stored
+	 * numbers belong to an earlier day.
 	 *
-	 * @return array{daily_limit:int,used_today:int,remaining:int,reset_at:string,fetched_at:int}|null
+	 * @return array{daily_limit:int,used_today:int,remaining:int,reset_at:string,fetched_at:int,day:string}|null
 	 */
 	public static function starts_stored(): ?array {
 		$starts = get_option( self::OPT_STARTS, null );
-		return is_array( $starts ) && isset( $starts['daily_limit'], $starts['used_today'], $starts['remaining'] ) ? $starts : null;
+		if ( ! is_array( $starts ) || ! isset( $starts['daily_limit'], $starts['used_today'], $starts['remaining'] ) ) {
+			return null;
+		}
+		return ( $starts['day'] ?? '' ) === gmdate( 'Y-m-d' ) ? $starts : null;
+	}
+
+	/**
+	 * Credit balance in USD from GET /api/billing/credits. The last known value is kept
+	 * for the tab; a failed read returns null and leaves the stored value untouched.
+	 *
+	 * @param int $timeout Seconds.
+	 * @return array{usd:float,fetched_at:int}|null
+	 */
+	public function credits( int $timeout = 8 ): ?array {
+		try {
+			list( $status, $data ) = Http::request( 'GET', $this->base() . '/api/billing/credits', $this->headers(), null, $timeout );
+		} catch ( AiException $e ) {
+			return null;
+		}
+		if ( $status < 200 || $status >= 300 || ! is_array( $data ) ) {
+			return null;
+		}
+		// The API names the amount "credits", "balance" or "remaining" depending on the account.
+		$usd = null;
+		foreach ( array( 'credits', 'balance', 'remaining' ) as $field ) {
+			if ( isset( $data[ $field ] ) && is_numeric( $data[ $field ] ) ) {
+				$usd = (float) $data[ $field ];
+				break;
+			}
+		}
+		if ( null === $usd ) {
+			return null;
+		}
+		$credits = array(
+			'usd'        => $usd,
+			'fetched_at' => self::now(),
+		);
+		update_option( self::OPT_CREDITS, $credits, false );
+		return $credits;
+	}
+
+	/**
+	 * Last known credit balance from the stored answer.
+	 *
+	 * @return array{usd:float,fetched_at:int}|null
+	 */
+	public static function credits_stored(): ?array {
+		$credits = get_option( self::OPT_CREDITS, null );
+		return is_array( $credits ) && isset( $credits['usd'] ) ? $credits : null;
 	}
 
 	/**
@@ -1100,6 +1155,9 @@ final class OpenHands extends Base {
 			'tools'       => $tools,
 			'rate'        => array(),
 			'calls_limit' => null,
+			'starts'      => null,
+			'credits'     => null,
+			'credits_at'  => 0,
 		);
 		if ( 'empty' === $result['kind'] ) {
 			return $result;
@@ -1122,7 +1180,18 @@ final class OpenHands extends Base {
 		}
 		$result['account']     = is_array( $me ) ? (string) ( $me['email'] ?? $me['login'] ?? $me['name'] ?? '' ) : '';
 		$result['calls_limit'] = $this->connection->limit_calls;
-		$id                    = (string) get_option( self::OPT_CONVERSATION, '' );
+		if ( ! empty( $result['cloud'] ) ) {
+			$starts = $this->starts( 15 );
+			if ( null !== $starts ) {
+				$result['starts'] = $starts;
+			}
+			$credits = $this->credits( 15 );
+			if ( null !== $credits ) {
+				$result['credits']    = $credits['usd'];
+				$result['credits_at'] = $credits['fetched_at'];
+			}
+		}
+		$id = (string) get_option( self::OPT_CONVERSATION, '' );
 		if ( '' === $id ) {
 			$result['anchor'] = 'missing';
 			return $result;
