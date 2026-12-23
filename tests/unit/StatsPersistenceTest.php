@@ -111,6 +111,7 @@ final class StatsPersistenceTest extends TestCase {
 			'status'     => 'checked',
 			'details'    => (string) wp_json_encode(
 				array(
+					'ressort'  => 'Politik',
 					'clusters' => array( 11 => 1, 12 => 1, 13 => 2 ),
 				)
 			),
@@ -143,6 +144,7 @@ final class StatsPersistenceTest extends TestCase {
 		$claim_rows = $this->rows( 'wp_fc_stat_claims' );
 		$this->assertCount( 2, $claim_rows, 'one row per found quote and source' );
 		$this->assertSame( '2026-12-20', $claim_rows[0][1]['day'] );
+			$this->assertSame( 'Politik', $claim_rows[0][1]['ressort'], 'the section is kept for the per-section figures' );
 		$this->assertSame( 1, $claim_rows[0][1]['check_id'] );
 		$this->assertSame( Review::key( 7, 'Erste Aussage' ), $claim_rows[0][1]['claim_key'] );
 		$this->assertSame( 101, $claim_rows[0][1]['source_id'], 'the row names the source, not the article' );
@@ -157,7 +159,8 @@ final class StatsPersistenceTest extends TestCase {
 
 		$cluster_rows = $this->rows( 'wp_fc_stat_clusters' );
 		$this->assertCount( 3, $cluster_rows );
-		$this->assertSame( 11, $cluster_rows[0][1]['article_id'] );
+		$this->assertSame( 'Politik', $cluster_rows[0][1]['ressort'], 'the section is kept for the per-section figures' );
+			$this->assertSame( 11, $cluster_rows[0][1]['article_id'] );
 		$this->assertSame( 101, $cluster_rows[0][1]['source_id'] );
 		$this->assertSame( 'Quelle A', $cluster_rows[0][1]['publisher'] );
 		$this->assertSame( 1, $cluster_rows[0][1]['cluster_no'] );

@@ -658,9 +658,10 @@ final class Store {
 		}
 		$details  = isset( $check['details'] ) ? (array) json_decode( (string) $check['details'], true ) : array();
 		$day      = gmdate( 'Y-m-d', (int) ( $check['started_at'] ?? 0 ) ?: time() );
+		$ressort  = (string) ( $details['ressort'] ?? '' );
 		$articles = self::articles_of( array( $event_id ) )[ $event_id ] ?? array();
-		self::save_stat_claims( $event_id, $check_id, $day, $claims, $articles );
-		self::save_stat_clusters( $event_id, $check_id, $day, (array) ( $details['clusters'] ?? array() ), $articles );
+		self::save_stat_claims( $event_id, $check_id, $day, $ressort, $claims, $articles );
+		self::save_stat_clusters( $event_id, $check_id, $day, $ressort, (array) ( $details['clusters'] ?? array() ), $articles );
 		$wpdb->update( Schema::table( 'events' ), $event + array( 'check_id' => $check_id ), array( 'id' => $event_id ) );
 		return $check_id;
 	}
@@ -672,10 +673,11 @@ final class Store {
 	 * @param int                            $event_id Event id.
 	 * @param int                            $check_id Check id.
 	 * @param string                         $day      Date Y-m-d (UTC).
+	 * @param string                         $ressort  Section of the check.
 	 * @param array<int,array<string,mixed>> $claims   Rated claims with evidence.
 	 * @param object[]                       $articles Articles of the event, to map article ids to source ids.
 	 */
-	private static function save_stat_claims( int $event_id, int $check_id, string $day, array $claims, array $articles ): void {
+	private static function save_stat_claims( int $event_id, int $check_id, string $day, string $ressort, array $claims, array $articles ): void {
 		global $wpdb;
 		$table = Schema::table( 'stat_claims' );
 		$wpdb->delete( $table, array( 'event_id' => $event_id ) );
@@ -692,6 +694,7 @@ final class Store {
 					$table,
 					array(
 						'day'         => $day,
+						'ressort'     => mb_substr( $ressort, 0, 60 ),
 						'event_id'    => $event_id,
 						'check_id'    => $check_id,
 						'claim_key'   => $key,
@@ -712,10 +715,11 @@ final class Store {
 	 * @param int              $event_id Event id.
 	 * @param int              $check_id Check id.
 	 * @param string           $day      Date Y-m-d (UTC).
+	 * @param string           $ressort  Section of the check.
 	 * @param array<mixed,int> $clusters Cluster number by article id.
 	 * @param object[]         $articles Articles of the event.
 	 */
-	private static function save_stat_clusters( int $event_id, int $check_id, string $day, array $clusters, array $articles ): void {
+	private static function save_stat_clusters( int $event_id, int $check_id, string $day, string $ressort, array $clusters, array $articles ): void {
 		global $wpdb;
 		$table = Schema::table( 'stat_clusters' );
 		$wpdb->delete( $table, array( 'event_id' => $event_id ) );
@@ -736,6 +740,7 @@ final class Store {
 				$table,
 				array(
 					'day'           => $day,
+					'ressort'       => mb_substr( $ressort, 0, 60 ),
 					'event_id'      => $event_id,
 					'check_id'      => $check_id,
 					'article_id'    => $article_id,

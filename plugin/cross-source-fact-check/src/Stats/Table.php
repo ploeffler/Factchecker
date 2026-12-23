@@ -19,7 +19,15 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Table {
 
-	private const COLUMNS = array( 'articles', 'full_text', 'teaser', 'meta', 'checked', 'templates', 'derived', 'events', 'firsts', 'supports', 'confirmed', 'contradicted', 'disputes' );
+	/**
+	 * Counter columns, shared by the daily counters and the stored evaluation.
+	 */
+	public const COUNTERS = array( 'articles', 'full_text', 'teaser', 'meta', 'checked', 'templates', 'derived', 'events', 'firsts', 'supports', 'confirmed', 'contradicted', 'disputes' );
+
+	/**
+	 * Most lags kept per source and period; the median uses this sample.
+	 */
+	public const MAX_LAGS = 2000;
 
 	/**
 	 * Replaces all counters of one day.
@@ -42,7 +50,7 @@ final class Table {
 				'publisher' => mb_substr( (string) $row['publisher'], 0, 190 ),
 				'lags'      => implode( ',', array_slice( array_map( 'intval', (array) $row['lags'] ), 0, 200 ) ),
 			);
-			foreach ( self::COLUMNS as $column ) {
+			foreach ( self::COUNTERS as $column ) {
 				$data[ $column ] = (int) $row[ $column ];
 			}
 			$wpdb->insert( $stats, $data );
@@ -98,5 +106,70 @@ final class Table {
 			),
 			$rows
 		);
+	}
+
+	/**
+	 * Replaces the stored evaluation of one period.
+	 *
+	 * @param int                               $days      Period in days.
+	 * @param array<string,array<string,mixed>> $rows      Summed rows (see Evaluation::sum()).
+	 * @param int                               $generated Time of the calculation.
+	 * @return int Rows written.
+	 */
+	public static function replace_report( int $days, array $rows, int $generated ): int {
+		global $wpdb;
+		$table   = Schema::table( 'stat_report' );
+		$written = 0;
+		$wpdb->delete( $table, array( 'period' => $days ) );
+		foreach ( $rows as $row ) {
+			$data = array(
+				'period'       => $days,
+				'ressort'      => mb_substr( (string) $row['ressort'], 0, 60 ),
+				'source_id'    => (int) $row['source_id'],
+				'publisher'    => mb_substr( (string) $row['publisher'], 0, 190 ),
+				'lags'         => implode( ',', array_slice( array_map( 'intval', (array) $row['lags'] ), 0, self::MAX_LAGS ) ),
+				'generated_at' => $generated,
+			);
+			foreach ( self::COUNTERS as $column ) {
+				$data[ $column ] = (int) $row[ $column ];
+			}
+			$wpdb->replace( $table, $data );
+			++$written;
+		}
+		return $written;
+	}
+
+	/**
+	 * Stored evaluation of one period, in the shape of rows().
+	 *
+	 * @param int $days Period in days.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function report( int $days ): array {
+		global $wpdb;
+		$table = Schema::table( 'stat_report' );
+		$rows  = (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE period = %d ORDER BY source_id, ressort", $days ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $rows as &$row ) {
+			foreach ( self::COUNTERS as $column ) {
+				$row[ $column ] = (int) $row[ $column ];
+			}
+			$row['period']       = (int) $row['period'];
+			$row['source_id']    = (int) $row['source_id'];
+			$row['generated_at'] = (int) $row['generated_at'];
+			$row['lags']         = '' === (string) $row['lags'] ? array() : array_map( 'intval', explode( ',', (string) $row['lags'] ) );
+		}
+		unset( $row );
+		return $rows;
+	}
+
+	/**
+	 * Time of the last stored evaluation of a period, 0 = never calculated.
+	 *
+	 * @param int $days Period in days.
+	 */
+	public static function report_generated( int $days ): int {
+		global $wpdb;
+		$table = Schema::table( 'stat_report' );
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(generated_at) FROM {$table} WHERE period = %d", $days ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 }
