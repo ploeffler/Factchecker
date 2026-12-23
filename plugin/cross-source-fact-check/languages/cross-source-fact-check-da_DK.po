@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Danish (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T17:28:56+00:00\n"
+"PO-Revision-Date: 2026-12-23T22:49:53+00:00\n"
 "POT-Creation-Date: 2026-12-22T09:24:52+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.12.0\n"
@@ -37,16 +37,21 @@ msgstr "ploeffler"
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:42
 #: src/Admin/EventsPage.php:411
-#: src/Admin/StatsPage.php:329
-#: src/Admin/StatsPage.php:333
-#: src/Admin/StatsPage.php:355
-#: src/Admin/StatsPage.php:359
+#: src/Admin/StatsPage.php:496
+#: src/Admin/StatsPage.php:668
+#: src/Admin/StatsPage.php:672
+#: src/Admin/StatsPage.php:694
+#: src/Admin/StatsPage.php:698
+#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:839
 msgid "Events"
 msgstr "Begivenheder"
 
 #: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:139
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:266
+#: src/Admin/StatsPage.php:574
+#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:832
 #: src/Display/Sidebar.php:68
 #: src/Display/SourceArchive.php:47
 #: src/Sources/SourcePostType.php:28
@@ -68,7 +73,7 @@ msgstr "Import / eksport"
 
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:108
-#: src/Admin/SettingsPage.php:1151
+#: src/Admin/SettingsPage.php:1176
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
@@ -76,8 +81,8 @@ msgstr "Indstillinger"
 
 #: src/Admin/Branding.php:51
 #: src/Admin/ConnectionsPage.php:68
-#: src/Admin/ConnectionsPage.php:819
-#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:859
+#: src/Admin/ConnectionsPage.php:909
 msgid "Connections"
 msgstr "Forbindelser"
 
@@ -128,7 +133,7 @@ msgstr "OK"
 
 #: src/Admin/ConnectionsPage.php:134
 #: src/Admin/EventsPage.php:257
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 msgid "Error"
 msgstr "Fejl"
 
@@ -188,17 +193,40 @@ msgstr "egen tæller"
 msgid "Limit missing"
 msgstr "Grænse mangler"
 
+#: src/Admin/ConnectionsPage.php:264
+#, php-format
+msgid "credit %s"
+msgstr "Kredit %s"
+
+#: src/Admin/ConnectionsPage.php:269
+msgid "Sandbox starts and credit: not read yet. Press \"Check\"."
+msgstr "Sandbox-starts og kredit: ikke læst endnu. Tryk \"Kontrollér\"."
+
+#. translators: 1: starts left, 2: daily limit
+#: src/Admin/ConnectionsPage.php:279
+#: src/Admin/ConnectionsPage.php:1418
+#, php-format
+msgid "%1$s of %2$s sandbox start left today"
+msgid_plural "%1$s of %2$s sandbox starts left today"
+msgstr[0] "%1$s af %2$s sandkassestart tilbage i dag"
+msgstr[1] "%1$s af %2$s sandkassestarter tilbage i dag"
+
 #. translators: %d: milliseconds
-#: src/Admin/ConnectionsPage.php:270
+#: src/Admin/ConnectionsPage.php:305
 #, php-format
 msgid "%d ms"
 msgstr "%d ms"
 
-#: src/Admin/ConnectionsPage.php:295
+#: src/Admin/ConnectionsPage.php:317
+#: src/Admin/ConnectionsPage.php:1425
+msgid "No sandbox start left today. Running sessions stay usable."
+msgstr "Ingen sandkassestart tilbage i dag. Kørende sessioner kan stadig bruges."
+
+#: src/Admin/ConnectionsPage.php:335
 msgid "Limit taken over from the update, please review."
 msgstr "Grænsen er overtaget fra opdateringen, gennemgå den venligst."
 
-#: src/Admin/ConnectionsPage.php:398
+#: src/Admin/ConnectionsPage.php:438
 #: src/Admin/EventsPage.php:321
 #: src/Admin/EventsPage.php:342
 #: src/Admin/HelpPage.php:44
@@ -207,8 +235,8 @@ msgstr "Grænsen er overtaget fra opdateringen, gennemgå den venligst."
 #: src/Admin/SourcesAdmin.php:992
 #: src/Admin/SourcesAdmin.php:1045
 #: src/Admin/SourcesDrawer.php:114
-#: src/Admin/StatsPage.php:85
-#: src/Admin/StatsPage.php:102
+#: src/Admin/StatsPage.php:192
+#: src/Admin/StatsPage.php:208
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
@@ -222,328 +250,329 @@ msgstr "Grænsen er overtaget fra opdateringen, gennemgå den venligst."
 msgid "You are not allowed to do this."
 msgstr "Du har ikke tilladelse til dette."
 
-#: src/Admin/ConnectionsPage.php:438
-#: src/Admin/ConnectionsPage.php:481
-#: src/Admin/ConnectionsPage.php:511
-#: src/Admin/ConnectionsPage.php:525
-#: src/Admin/ConnectionsPage.php:540
-#: src/Admin/ConnectionsPage.php:569
-#: src/Admin/ConnectionsPage.php:748
+#: src/Admin/ConnectionsPage.php:478
+#: src/Admin/ConnectionsPage.php:521
+#: src/Admin/ConnectionsPage.php:551
+#: src/Admin/ConnectionsPage.php:565
+#: src/Admin/ConnectionsPage.php:580
+#: src/Admin/ConnectionsPage.php:609
+#: src/Admin/ConnectionsPage.php:788
 msgid "Connection not found."
 msgstr "Forbindelsen blev ikke fundet."
 
-#: src/Admin/ConnectionsPage.php:443
+#: src/Admin/ConnectionsPage.php:483
 #: src/Admin/HelpPage.php:93
 #: src/Admin/SourcesDrawer.php:68
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Gemt."
 
-#: src/Admin/ConnectionsPage.php:457
+#: src/Admin/ConnectionsPage.php:497
 msgid "Unknown kind of connection."
 msgstr "Ukendt type forbindelse."
 
-#: src/Admin/ConnectionsPage.php:460
+#: src/Admin/ConnectionsPage.php:500
 msgid "Connection added. Enter the key and set a limit."
 msgstr "Forbindelse tilføjet. Indtast nøglen og angiv en grænse."
 
-#: src/Admin/ConnectionsPage.php:470
+#: src/Admin/ConnectionsPage.php:510
 msgid "Connection removed."
 msgstr "Forbindelse fjernet."
 
-#: src/Admin/ConnectionsPage.php:484
+#: src/Admin/ConnectionsPage.php:524
 msgid "This connection is now in use."
 msgstr "Denne forbindelse er nu i brug."
 
-#: src/Admin/ConnectionsPage.php:497
+#: src/Admin/ConnectionsPage.php:537
 msgid "Unknown currency."
 msgstr "Ukendt valuta."
 
-#: src/Admin/ConnectionsPage.php:501
+#: src/Admin/ConnectionsPage.php:541
 msgid "Currency saved."
 msgstr "Valuta gemt."
 
-#: src/Admin/ConnectionsPage.php:515
+#: src/Admin/ConnectionsPage.php:555
 msgid "Key and rights checked."
 msgstr "Nøgle og rettigheder kontrolleret."
 
-#: src/Admin/ConnectionsPage.php:530
+#: src/Admin/ConnectionsPage.php:570
 msgid "Connector tested with OpenAI."
 msgstr "Connector testet med OpenAI."
 
-#: src/Admin/ConnectionsPage.php:559
+#: src/Admin/ConnectionsPage.php:599
 msgid "Connectors checked."
 msgstr "Connectors kontrolleret."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:577
+#: src/Admin/ConnectionsPage.php:617
 #, php-format
 msgid "Fetched: %d posts."
 msgstr "Hentet: %d indlæg."
 
-#: src/Admin/ConnectionsPage.php:584
+#: src/Admin/ConnectionsPage.php:624
 msgid "A new pickup key was created. It is shown once below; the old key no longer works."
 msgstr "Der er oprettet en ny afhentningsnøgle. Den vises kun én gang nedenfor; den gamle nøgle virker ikke længere."
 
 #. translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:590
+#: src/Admin/ConnectionsPage.php:630
 #, php-format
 msgid "Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued."
 msgstr "Sammenlignet. Mangler der: %1$d, forskellige: %2$d, til papirkurven: %3$d, opryddede: %4$d. Reparationer er sat i kø."
 
 #. translators: %d: number of entries
-#: src/Admin/ConnectionsPage.php:597
+#: src/Admin/ConnectionsPage.php:637
 #, php-format
 msgid "%d entries are tried again."
 msgstr "%d poster forsøges igen."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:601
+#: src/Admin/ConnectionsPage.php:641
 #, php-format
 msgid "%d posts are queued for transfer."
 msgstr "%d indlæg er sat i kø til overførsel."
 
 #. translators: 1: sent, 2: failed
-#: src/Admin/ConnectionsPage.php:605
+#: src/Admin/ConnectionsPage.php:645
 #, php-format
 msgid "Sent: %1$d, failed: %2$d."
 msgstr "Sendt: %1$d, mislykkedes: %2$d."
 
 #. translators: %d: failures in a row
-#: src/Admin/ConnectionsPage.php:618
+#: src/Admin/ConnectionsPage.php:658
 #, php-format
 msgid "Error: the last %d transfers in a row failed."
 msgstr "Fejl: de sidste %d overførsler i træk mislykkedes."
 
-#: src/Admin/ConnectionsPage.php:620
+#: src/Admin/ConnectionsPage.php:660
 msgid "Warning: a transfer failed; it is tried again automatically."
 msgstr "Advarsel: en overførsel mislykkedes; den forsøges igen automatisk."
 
 #. translators: 1: queued, 2: waiting for retry
-#: src/Admin/ConnectionsPage.php:626
+#: src/Admin/ConnectionsPage.php:666
 #, php-format
 msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
 msgstr "I køen: %1$d. Stoppet efter for mange forsøg: %2$d."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:629
+#: src/Admin/ConnectionsPage.php:669
 #, php-format
 msgid "Last successful transfer: %s."
 msgstr "Seneste vellykkede overførsel: %s."
 
-#: src/Admin/ConnectionsPage.php:651
-#: src/Admin/ConnectionsPage.php:698
+#: src/Admin/ConnectionsPage.php:691
+#: src/Admin/ConnectionsPage.php:738
 #: src/Mirror/Display.php:73
 msgid "Transfer"
 msgstr "Overførsel"
 
-#: src/Admin/ConnectionsPage.php:662
+#: src/Admin/ConnectionsPage.php:702
 msgid "Create pickup key"
 msgstr "Opret afhentningsnøgle"
 
-#: src/Admin/ConnectionsPage.php:662
+#: src/Admin/ConnectionsPage.php:702
 msgid "Create a new pickup key"
 msgstr "Opret en ny afhentningsnøgle"
 
-#: src/Admin/ConnectionsPage.php:664
+#: src/Admin/ConnectionsPage.php:704
 msgid "Send now"
 msgstr "Send nu"
 
-#: src/Admin/ConnectionsPage.php:665
+#: src/Admin/ConnectionsPage.php:705
 msgid "Retry"
 msgstr "Prøv igen"
 
-#: src/Admin/ConnectionsPage.php:666
+#: src/Admin/ConnectionsPage.php:706
 msgid "Queue all posts"
 msgstr "Sæt alle indlæg i kø"
 
-#: src/Admin/ConnectionsPage.php:667
+#: src/Admin/ConnectionsPage.php:707
 msgid "Compare now"
 msgstr "Sammenlign nu"
 
-#: src/Admin/ConnectionsPage.php:671
+#: src/Admin/ConnectionsPage.php:711
 msgid "Pickup key (shown once, enter it on the display instance):"
 msgstr "Afhentningsnøgle (vises kun én gang, indtast den på visningsinstansen):"
 
 #. translators: 1: date and time, 2: missing, 3: different, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:678
+#: src/Admin/ConnectionsPage.php:718
 #, php-format
 msgid "Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d."
 msgstr "Seneste sammenligning: %1$s. Mangler der: %2$d, forskellige: %3$d, opryddede: %4$d."
 
-#: src/Admin/ConnectionsPage.php:685
+#: src/Admin/ConnectionsPage.php:725
 msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
 msgstr "Ændringer sendes ca. et minut efter, at de er foretaget. Sletning af et indlæg her flytter det til papirkurven på visningsinstansen. Det, der ændres på visningsinstansen, bliver overskrevet."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:742
 #, php-format
 msgid "Last successful pull: %s."
 msgstr "Seneste vellykkede hentning: %s."
 
-#: src/Admin/ConnectionsPage.php:707
+#: src/Admin/ConnectionsPage.php:747
 msgid "Posts are fetched every 15 minutes. What is changed here is overwritten by the executor."
 msgstr "Indlæg hentes hvert 15. minut. Det, der ændres her, bliver overskrevet af køreren."
 
-#: src/Admin/ConnectionsPage.php:713
+#: src/Admin/ConnectionsPage.php:753
 #: src/Admin/SourcesDrawer.php:168
 msgid "Fetch now"
 msgstr "Hent nu"
 
-#: src/Admin/ConnectionsPage.php:728
+#: src/Admin/ConnectionsPage.php:768
 msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
 msgstr "Intet genopbygget: bekræft først den nye sandkasse og den nye basissession."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:734
+#: src/Admin/ConnectionsPage.php:774
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Oprettede sandkassen %1$s og ankersamtalen %2$s."
 
 #. translators: %s: sandbox id
-#: src/Admin/ConnectionsPage.php:753
+#: src/Admin/ConnectionsPage.php:793
 #, php-format
 msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
 msgstr "Sandkassen %s vågner. \"Kontrollér nøgle og rettigheder\" viser den nye tilstand."
 
-#: src/Admin/ConnectionsPage.php:807
-#: src/Admin/ConnectionsPage.php:830
+#: src/Admin/ConnectionsPage.php:847
+#: src/Admin/ConnectionsPage.php:870
 msgid "Overview"
 msgstr "Oversigt"
 
-#: src/Admin/ConnectionsPage.php:808
+#: src/Admin/ConnectionsPage.php:848
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Connectors"
 
-#: src/Admin/ConnectionsPage.php:809
-#: src/Admin/ConnectionsPage.php:1136
-#: src/Admin/ConnectionsPage.php:1702
+#: src/Admin/ConnectionsPage.php:849
+#: src/Admin/ConnectionsPage.php:1176
+#: src/Admin/ConnectionsPage.php:1819
 msgid "Currency"
 msgstr "Valuta"
 
-#: src/Admin/ConnectionsPage.php:825
+#: src/Admin/ConnectionsPage.php:865
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "Tjenester, der koster penge, kører først, når der er angivet en grænse. Kontroller her er gratis. Nøgler vises aldrig igen efter lagring."
 
-#: src/Admin/ConnectionsPage.php:887
+#: src/Admin/ConnectionsPage.php:927
 msgid "No connection yet. Add one below."
 msgstr "Ingen forbindelse endnu. Tilføj en nedenfor."
 
-#: src/Admin/ConnectionsPage.php:894
-#: src/Admin/StatsPage.php:306
+#: src/Admin/ConnectionsPage.php:934
+#: src/Admin/StatsPage.php:645
 msgid "Connection"
 msgstr "Forbindelse"
 
-#: src/Admin/ConnectionsPage.php:895
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/ConnectionsPage.php:935
+#: src/Admin/SettingsPage.php:989
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Status"
 
-#: src/Admin/ConnectionsPage.php:896
+#: src/Admin/ConnectionsPage.php:936
 msgid "Account, model, response time"
 msgstr "Konto, model, svartid"
 
-#: src/Admin/ConnectionsPage.php:897
+#: src/Admin/ConnectionsPage.php:937
 msgid "Balance or limit"
 msgstr "Saldo eller grænse"
 
-#: src/Admin/ConnectionsPage.php:898
+#: src/Admin/ConnectionsPage.php:938
 msgid "Last error"
 msgstr "Seneste fejl"
 
-#: src/Admin/ConnectionsPage.php:899
+#: src/Admin/ConnectionsPage.php:939
 msgid "Actions"
 msgstr "Handlinger"
 
-#: src/Admin/ConnectionsPage.php:910
-#: src/Admin/ConnectionsPage.php:983
+#: src/Admin/ConnectionsPage.php:950
+#: src/Admin/ConnectionsPage.php:1023
 msgid "in use"
 msgstr "i brug"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:913
+#: src/Admin/ConnectionsPage.php:953
 #, php-format
 msgid "Linked: %s"
 msgstr "Forbundet: %s"
 
-#: src/Admin/ConnectionsPage.php:920
-#: src/Admin/ConnectionsPage.php:1169
+#: src/Admin/ConnectionsPage.php:960
+#: src/Admin/ConnectionsPage.php:1209
 #: src/Run/RunLog.php:33
 msgid "Check"
 msgstr "Kontrollér"
 
-#: src/Admin/ConnectionsPage.php:925
+#: src/Admin/ConnectionsPage.php:965
 msgid "Check all"
 msgstr "Kontrollér alle"
 
-#: src/Admin/ConnectionsPage.php:971
+#: src/Admin/ConnectionsPage.php:1011
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Disse direkte forbindelser er erstatningen. Pluginnet prøver først connectorene (se Connectors) og bruger kun disse, når ingen connector kan svare. Direkte forbindelser fjernes i en senere version."
 
-#: src/Admin/ConnectionsPage.php:995
+#: src/Admin/ConnectionsPage.php:1035
 msgid "No connection of this kind yet."
 msgstr "Ingen forbindelse af denne type endnu."
 
-#: src/Admin/ConnectionsPage.php:1001
+#: src/Admin/ConnectionsPage.php:1041
 msgid "Add a connection"
 msgstr "Tilføj en forbindelse"
 
-#: src/Admin/ConnectionsPage.php:1007
+#: src/Admin/ConnectionsPage.php:1047
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Navn (valgfrit)"
 
-#: src/Admin/ConnectionsPage.php:1008
+#: src/Admin/ConnectionsPage.php:1048
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Tilføj"
 
-#: src/Admin/ConnectionsPage.php:1026
+#: src/Admin/ConnectionsPage.php:1066
 msgid "Token use per model"
 msgstr "Tokenforbrug pr. model"
 
-#: src/Admin/ConnectionsPage.php:1028
-#: src/Admin/StatsPage.php:306
-#: src/Admin/StatsPage.php:369
-#: src/Admin/StatsPage.php:384
+#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:989
 #: src/Publish/Image/Fal.php:70
 #: src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Model"
 
-#: src/Admin/ConnectionsPage.php:1029
-#: src/Admin/StatsPage.php:306
+#: src/Admin/ConnectionsPage.php:1069
+#: src/Admin/StatsPage.php:645
 msgid "Calls"
 msgstr "Kald"
 
-#: src/Admin/ConnectionsPage.php:1030
+#: src/Admin/ConnectionsPage.php:1070
 msgid "Input tokens"
 msgstr "Inputtokens"
 
-#: src/Admin/ConnectionsPage.php:1031
+#: src/Admin/ConnectionsPage.php:1071
 msgid "Output tokens"
 msgstr "Outputtokens"
 
-#: src/Admin/ConnectionsPage.php:1032
+#: src/Admin/ConnectionsPage.php:1072
 msgid "of which thinking"
 msgstr "heraf tænkning"
 
-#: src/Admin/ConnectionsPage.php:1033
+#: src/Admin/ConnectionsPage.php:1073
 msgid "Average cost per call"
 msgstr "Gennemsnitlig pris pr. kald"
 
-#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1108
 msgid "Saving this form confirms it."
 msgstr "Lagring af denne formular bekræfter den."
 
-#: src/Admin/ConnectionsPage.php:1076
+#: src/Admin/ConnectionsPage.php:1116
 msgid "Last error:"
 msgstr "Seneste fejl:"
 
-#: src/Admin/ConnectionsPage.php:1093
+#: src/Admin/ConnectionsPage.php:1133
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
@@ -551,63 +580,63 @@ msgstr "Seneste fejl:"
 msgid "Name"
 msgstr "Navn"
 
-#: src/Admin/ConnectionsPage.php:1097
+#: src/Admin/ConnectionsPage.php:1137
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Slået til"
 
-#: src/Admin/ConnectionsPage.php:1098
+#: src/Admin/ConnectionsPage.php:1138
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Brug denne forbindelse (nøglen bevares, når den slås fra)"
 
-#: src/Admin/ConnectionsPage.php:1107
+#: src/Admin/ConnectionsPage.php:1147
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "gemt – lad feltet være tomt for at beholde den"
 
-#: src/Admin/ConnectionsPage.php:1109
+#: src/Admin/ConnectionsPage.php:1149
 msgid "Delete the saved key"
 msgstr "Slet den gemte nøgle"
 
-#: src/Admin/ConnectionsPage.php:1124
+#: src/Admin/ConnectionsPage.php:1164
 msgid "Limit: calls per day"
 msgstr "Grænse: kald pr. dag"
 
-#: src/Admin/ConnectionsPage.php:1128
+#: src/Admin/ConnectionsPage.php:1168
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Denne tjeneste koster penge og kører først, når der er angivet en grænse (kald eller beløb)."
 
-#: src/Admin/ConnectionsPage.php:1128
+#: src/Admin/ConnectionsPage.php:1168
 msgid "Optional. This service runs without a limit."
 msgstr "Valgfrit. Denne tjeneste kører uden grænse."
 
-#: src/Admin/ConnectionsPage.php:1133
+#: src/Admin/ConnectionsPage.php:1173
 msgid "Limit: amount per day"
 msgstr "Grænse: beløb pr. dag"
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1146
+#: src/Admin/ConnectionsPage.php:1186
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Omtrentligt: 1 USD = %1$s %2$s pr. %3$s (kurs ved lagring)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1149
+#: src/Admin/ConnectionsPage.php:1189
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Udbydere fakturerer i amerikanske dollars. Omtrentligt: 1 USD = %1$s %2$s pr. %3$s (se Valuta nedenfor)."
 
-#: src/Admin/ConnectionsPage.php:1162
+#: src/Admin/ConnectionsPage.php:1202
 #: src/Admin/HelpPage.php:113
 msgid "Position"
 msgstr "Placering"
 
-#: src/Admin/ConnectionsPage.php:1164
+#: src/Admin/ConnectionsPage.php:1204
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Det laveste tal prøves først, de øvrige bruges som reserve."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1168
+#: src/Admin/ConnectionsPage.php:1208
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
@@ -615,170 +644,175 @@ msgstr "Det laveste tal prøves først, de øvrige bruges som reserve."
 msgid "Save"
 msgstr "Gem"
 
-#: src/Admin/ConnectionsPage.php:1178
+#: src/Admin/ConnectionsPage.php:1218
 msgid "This connection is in use."
 msgstr "Denne forbindelse er i brug."
 
-#: src/Admin/ConnectionsPage.php:1180
+#: src/Admin/ConnectionsPage.php:1220
 msgid "Use as the connection in use"
 msgstr "Brug som den aktive forbindelse"
 
-#: src/Admin/ConnectionsPage.php:1205
+#: src/Admin/ConnectionsPage.php:1245
 msgid "Remove this connection"
 msgstr "Fjern denne forbindelse"
 
-#: src/Admin/ConnectionsPage.php:1222
+#: src/Admin/ConnectionsPage.php:1262
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: sandkasse og ankersamtale"
 
-#: src/Admin/ConnectionsPage.php:1225
+#: src/Admin/ConnectionsPage.php:1265
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Ikke initialiseret endnu. Initialisering opretter en sandkasse og starter en ankersamtale på den, som modtager alle kontrolanmodninger."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1229
+#: src/Admin/ConnectionsPage.php:1269
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Sandkasse %1$s, ankersamtale %2$s."
 
-#: src/Admin/ConnectionsPage.php:1232
+#: src/Admin/ConnectionsPage.php:1272
 msgid "Open in OpenHands"
 msgstr "Åbn i OpenHands"
 
-#: src/Admin/ConnectionsPage.php:1244
+#: src/Admin/ConnectionsPage.php:1286
 msgid "Warm-up at run start:"
 msgstr "Opvarmning ved kørselsstart:"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1248
+#: src/Admin/ConnectionsPage.php:1290
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Seneste forsøg %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1257
+#: src/Admin/ConnectionsPage.php:1299
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Svar afventet siden %s UTC. Der sendes ingen ny opgave, mens der ventes; et sent svar samles op ved næste kørsel."
 
-#: src/Admin/ConnectionsPage.php:1266
+#: src/Admin/ConnectionsPage.php:1308
 msgid "Initialize"
 msgstr "Initialisér"
 
-#: src/Admin/ConnectionsPage.php:1270
+#: src/Admin/ConnectionsPage.php:1312
 msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
 msgstr "Ja, opret en ny sandkasse og en ny basissession. Den gamle sandkasse bliver i OpenHands."
 
-#: src/Admin/ConnectionsPage.php:1272
+#: src/Admin/ConnectionsPage.php:1314
 msgid "Rebuild"
 msgstr "Genopbyg"
 
-#: src/Admin/ConnectionsPage.php:1292
+#: src/Admin/ConnectionsPage.php:1339
 msgid "Health"
 msgstr "Sundhed"
 
-#: src/Admin/ConnectionsPage.php:1303
+#: src/Admin/ConnectionsPage.php:1350
 #: src/Focus/Reassign.php:577
 msgid "Resume"
 msgstr "Genoptag"
 
-#: src/Admin/ConnectionsPage.php:1306
-msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
-msgstr "Læst fra den seneste \"Kontrollér nøgle og rettigheder\". Intet repareres eller slettes automatisk: hver handling kører kun ved klik."
+#: src/Admin/ConnectionsPage.php:1353
+msgid "Read from the last \"Check key and rights\", including the running sessions. The model line follows the current setting. Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Læst ved den sidste \"Kontrollér nøgle og rettigheder\", inklusive de kørende sessioner. Modellinjen følger den aktuelle indstilling. Intet repareres eller slettes automatisk: hver handling kører kun ved klik."
 
-#: src/Admin/ConnectionsPage.php:1319
+#: src/Admin/ConnectionsPage.php:1366
 msgid "Ready"
 msgstr "Klar"
 
-#: src/Admin/ConnectionsPage.php:1320
+#: src/Admin/ConnectionsPage.php:1367
 msgid "Limited"
 msgstr "Begrænset"
 
-#: src/Admin/ConnectionsPage.php:1321
+#: src/Admin/ConnectionsPage.php:1368
 msgid "Out of order"
 msgstr "I uorden"
 
-#: src/Admin/ConnectionsPage.php:1356
+#: src/Admin/ConnectionsPage.php:1409
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Sandkassestart i dag: ikke læst endnu. Tryk på \"Kontrollér\" for at læse den daglige kvote."
 
-#. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:1365
-#, php-format
-msgid "%1$s of %2$s sandbox start left today"
-msgid_plural "%1$s of %2$s sandbox starts left today"
-msgstr[0] "%1$s af %2$s sandkassestart tilbage i dag"
-msgstr[1] "%1$s af %2$s sandkassestarter tilbage i dag"
-
-#: src/Admin/ConnectionsPage.php:1372
-msgid "No sandbox start left today. Running sessions stay usable."
-msgstr "Ingen sandkassestart tilbage i dag. Kørende sessioner kan stadig bruges."
-
 #. translators: %s: date and time of the reset
-#: src/Admin/ConnectionsPage.php:1376
+#: src/Admin/ConnectionsPage.php:1429
 #, php-format
 msgid "A new start is possible after the reset at %s."
 msgstr "En ny start er mulig efter nulstillingen kl. %s."
 
 #. translators: %d: daily limit
-#: src/Admin/ConnectionsPage.php:1381
+#: src/Admin/ConnectionsPage.php:1434
 #, php-format
 msgid "A new sandbox start counts as 1 of %d starts today."
 msgstr "En ny sandkassestart tæller som 1 af %d starter i dag."
 
-#: src/Admin/ConnectionsPage.php:1406
-#: src/Admin/ConnectionsPage.php:1467
-#: src/Admin/ConnectionsPage.php:1547
+#: src/Admin/ConnectionsPage.php:1448
+msgid "Credit balance: not read yet. Press \"Check\" to read it."
+msgstr "Kredit: ikke læst endnu. Tryk \"Kontrollér\" for at læse den."
+
+#. translators: %s: credit balance in the site currency
+#: src/Admin/ConnectionsPage.php:1452
+#: src/Admin/ConnectionsPage.php:1579
+#, php-format
+msgid "Credit balance: %s."
+msgstr "Kredit: %s."
+
+#. translators: %s: date and time of the last read
+#: src/Admin/ConnectionsPage.php:1457
+#, php-format
+msgid "Read at %s."
+msgstr "Læst den %s."
+
+#: src/Admin/ConnectionsPage.php:1482
+#: src/Admin/ConnectionsPage.php:1543
+#: src/Admin/ConnectionsPage.php:1664
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
-#: src/AI/OpenHands.php:456
+#: src/AI/OpenHands.php:538
 msgid "No key entered."
 msgstr "Ingen nøgle indtastet."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1413
-#: src/Admin/ConnectionsPage.php:1476
-#: src/Admin/ConnectionsPage.php:1560
-#: src/AI/OpenHands.php:460
+#: src/Admin/ConnectionsPage.php:1489
+#: src/Admin/ConnectionsPage.php:1552
+#: src/Admin/ConnectionsPage.php:1677
+#: src/AI/OpenHands.php:542
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Nøgle afvist (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1415
+#: src/Admin/ConnectionsPage.php:1491
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "Nøglen ser ud som en Admin-nøgle. Admin-nøgler er beregnet til at administrere organisationen; hvis OpenAI afviser den her, skal du oprette en normal projektnøgle."
 
-#: src/Admin/ConnectionsPage.php:1419
+#: src/Admin/ConnectionsPage.php:1495
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Serveren kan nås, nøglen (hvis nødvendig) blev accepteret."
 
-#: src/Admin/ConnectionsPage.php:1419
+#: src/Admin/ConnectionsPage.php:1495
 msgid "API key accepted: it can list models."
 msgstr "API-nøgle accepteret: den kan liste modeller."
 
-#: src/Admin/ConnectionsPage.php:1421
+#: src/Admin/ConnectionsPage.php:1497
 msgid "Key type: project key."
 msgstr "Nøgletype: projektnøgle."
 
-#: src/Admin/ConnectionsPage.php:1422
+#: src/Admin/ConnectionsPage.php:1498
 msgid "Key type: service account key."
 msgstr "Nøgletype: servicekontonøgle."
 
-#: src/Admin/ConnectionsPage.php:1423
+#: src/Admin/ConnectionsPage.php:1499
 msgid "Key type: older key (usable)."
 msgstr "Nøgletype: ældre nøgle (kan bruges)."
 
-#: src/Admin/ConnectionsPage.php:1428
+#: src/Admin/ConnectionsPage.php:1504
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "Nøglen ser ud som en Admin-nøgle. OpenAI accepterede den til modellisten, men den er beregnet til at administrere organisationen; brug en normal projektnøgle til kontroller."
 
-#: src/Admin/ConnectionsPage.php:1432
+#: src/Admin/ConnectionsPage.php:1508
 msgid "The model list is empty."
 msgstr "Modellisten er tom."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1435
-#: src/Admin/ConnectionsPage.php:1564
+#: src/Admin/ConnectionsPage.php:1511
+#: src/Admin/ConnectionsPage.php:1681
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -786,92 +820,106 @@ msgstr[0] "%d model tilgængelig."
 msgstr[1] "%d modeller tilgængelige."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1439
-#: src/Admin/ConnectionsPage.php:1567
+#: src/Admin/ConnectionsPage.php:1515
+#: src/Admin/ConnectionsPage.php:1684
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Den angivne model %s findes ikke på denne nøgles liste."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1442
+#: src/Admin/ConnectionsPage.php:1518
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Den angivne model %s findes på listen."
 
-#: src/Admin/ConnectionsPage.php:1444
+#: src/Admin/ConnectionsPage.php:1520
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Egenskaber og kontekststørrelse: kan ikke forespørges (denne API's modelliste indeholder dem ikke)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1447
+#: src/Admin/ConnectionsPage.php:1523
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Den angivne model lukkes den %s. Skift til en nyere i tide."
 
-#: src/Admin/ConnectionsPage.php:1451
+#: src/Admin/ConnectionsPage.php:1527
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Hastighedsgrænser: kan ikke forespørges (de følger med modelsvar, ikke med modellisten)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1479
+#: src/Admin/ConnectionsPage.php:1555
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "Serveren svarede med HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1482
+#: src/Admin/ConnectionsPage.php:1558
 msgid "Key accepted by OpenHands Cloud."
 msgstr "Nøgle accepteret af OpenHands Cloud."
 
-#: src/Admin/ConnectionsPage.php:1482
+#: src/Admin/ConnectionsPage.php:1558
 msgid "Key accepted by your own OpenHands server."
 msgstr "Nøgle accepteret af din egen OpenHands-server."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1485
+#: src/Admin/ConnectionsPage.php:1561
 #, php-format
 msgid "Account: %s"
 msgstr "Konto: %s"
 
-#: src/Admin/ConnectionsPage.php:1487
+#. translators: 1: starts left, 2: daily limit
+#: src/Admin/ConnectionsPage.php:1570
+#, php-format
+msgid "%1$s of %2$s sandbox start left today."
+msgid_plural "%1$s of %2$s sandbox starts left today."
+msgstr[0] "%1$s af %2$s sandbox-start tilbage i dag."
+msgstr[1] "%1$s af %2$s sandbox-starts tilbage i dag."
+
+#. translators: %s: date and time of the last read
+#: src/Admin/ConnectionsPage.php:1584
+#, php-format
+msgid "Last read at %s."
+msgstr "Sidst læst den %s."
+
+#: src/Admin/ConnectionsPage.php:1594
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Nøgletype: kan ikke forespørges (OpenHands-nøgler har intet præfiks, der kan læses; serverens svar afgør det)."
 
-#: src/Admin/ConnectionsPage.php:1490
-#: src/AI/OpenHands.php:464
-#: src/AI/Warmup.php:119
+#: src/Admin/ConnectionsPage.php:1597
+#: src/AI/OpenHands.php:546
+#: src/AI/Warmup.php:105
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Sandkasse og ankersamtale mangler: klik på \"Initialisér\"."
 
-#: src/Admin/ConnectionsPage.php:1492
-#: src/AI/Warmup.php:113
+#: src/Admin/ConnectionsPage.php:1599
+#: src/AI/Warmup.php:99
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "Ankersamtalen findes ikke længere: klik på \"Initialisér igen\"."
 
-#: src/Admin/ConnectionsPage.php:1496
+#: src/Admin/ConnectionsPage.php:1603
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "Ankersamtalen findes, sandkassen kører."
 
-#: src/Admin/ConnectionsPage.php:1498
+#: src/Admin/ConnectionsPage.php:1605
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "Ankersamtalen findes, sandkassen er sat på pause. Den vækkes af den næste kontrol; denne kontrol vækker den ikke."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1501
+#: src/Admin/ConnectionsPage.php:1608
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "Ankersamtalen findes, men sandkassen er i tilstanden %s: klik på \"Initialisér igen\"."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1504
+#: src/Admin/ConnectionsPage.php:1611
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Ankersamtalen findes, sandkassens tilstand: %s."
 
-#: src/Admin/ConnectionsPage.php:1504
+#: src/Admin/ConnectionsPage.php:1611
 #: src/Admin/SourcesAdmin.php:489
 #: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
-#: src/AI/OpenHands.php:483
+#: src/AI/OpenHands.php:565
 #: src/Publish/Renderer.php:871
 #: src/Publish/Renderer.php:874
 #: src/Sources/SourcePostType.php:152
@@ -880,168 +928,172 @@ msgstr "Ankersamtalen findes, sandkassens tilstand: %s."
 msgid "unknown"
 msgstr "ukendt"
 
-#: src/Admin/ConnectionsPage.php:1507
+#: src/Admin/ConnectionsPage.php:1614
 msgid "Anchor conversation: could not be determined."
 msgstr "Ankersamtale: kunne ikke fastslås."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1511
+#: src/Admin/ConnectionsPage.php:1625
 #: src/Publish/Renderer.php:300
 #, php-format
 msgid "Model: %s"
 msgstr "Model: %s"
 
-#: src/Admin/ConnectionsPage.php:1511
+#: src/Admin/ConnectionsPage.php:1625
 msgid "Model: account default (set in OpenHands)."
 msgstr "Model: kontoens standard (angivet i OpenHands)."
 
-#: src/Admin/ConnectionsPage.php:1512
+#: src/Admin/ConnectionsPage.php:1627
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Modelliste og egenskaber: kan ikke forespørges (OpenHands-appens API indeholder dem ikke)."
 
-#: src/Admin/ConnectionsPage.php:1513
+#: src/Admin/ConnectionsPage.php:1628
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Værktøjer (connectors) er slået til i indstillingerne for denne forbindelse."
 
-#: src/Admin/ConnectionsPage.php:1513
+#: src/Admin/ConnectionsPage.php:1628
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Værktøjer (connectors) er slået fra i indstillingerne for denne forbindelse."
 
-#: src/Admin/ConnectionsPage.php:1516
+#: src/Admin/ConnectionsPage.php:1632
+msgid "Rate limits: not queryable (the server sends none)."
+msgstr "Hastighedsgrænser: kan ikke forespørges (serveren sender ingen)."
+
+#: src/Admin/ConnectionsPage.php:1633
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Hastighedsgrænser og kontosaldo: kan ikke forespørges (serveren sender ingen)."
 
-#: src/Admin/ConnectionsPage.php:1522
+#: src/Admin/ConnectionsPage.php:1639
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Egen server: kører uden grænse fra dette plugin."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1525
+#: src/Admin/ConnectionsPage.php:1642
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Grænse fra dette plugin: %d kald pr. dag."
 
-#: src/Admin/ConnectionsPage.php:1550
+#: src/Admin/ConnectionsPage.php:1667
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Admin-nøgle: den administrerer organisationen, men kan ikke kalde Claude. Indtast en normal API-nøgle fra Console."
 
-#: src/Admin/ConnectionsPage.php:1553
+#: src/Admin/ConnectionsPage.php:1670
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Dette ser ud som et abonnements-login-token, ikke en API-nøgle. Indtast en API-nøgle fra Console."
 
-#: src/Admin/ConnectionsPage.php:1562
+#: src/Admin/ConnectionsPage.php:1679
 msgid "API key accepted: it can call Claude."
 msgstr "API-nøgle accepteret: den kan kalde Claude."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1570
+#: src/Admin/ConnectionsPage.php:1687
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s kan: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1574
+#: src/Admin/ConnectionsPage.php:1691
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Den angivne model udfases den %s. Skift til en nyere i tide."
 
-#: src/Admin/ConnectionsPage.php:1579
+#: src/Admin/ConnectionsPage.php:1696
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (beta): adgang tilgængelig (kun læsning kontrolleret; intet oprettes)."
 
-#: src/Admin/ConnectionsPage.php:1581
+#: src/Admin/ConnectionsPage.php:1698
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (beta): ikke aktiveret for denne nøgle."
 
-#: src/Admin/ConnectionsPage.php:1583
+#: src/Admin/ConnectionsPage.php:1700
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (beta): kunne ikke fastslås."
 
-#: src/Admin/ConnectionsPage.php:1599
+#: src/Admin/ConnectionsPage.php:1716
 msgid "Key and rights"
 msgstr "Nøgle og rettigheder"
 
-#: src/Admin/ConnectionsPage.php:1601
+#: src/Admin/ConnectionsPage.php:1718
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Ikke kontrolleret endnu. Kontrollen læser kun (nøgle, modeller, forbindelsens tilstand) og koster intet."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1611
-#: src/Admin/ConnectionsPage.php:1644
+#: src/Admin/ConnectionsPage.php:1728
+#: src/Admin/ConnectionsPage.php:1761
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Kontrolleret %s."
 
-#: src/Admin/ConnectionsPage.php:1619
+#: src/Admin/ConnectionsPage.php:1736
 msgid "Check key and rights"
 msgstr "Kontrollér nøgle og rettigheder"
 
-#: src/Admin/ConnectionsPage.php:1632
+#: src/Admin/ConnectionsPage.php:1749
 msgid "Linked connectors (MCP)"
 msgstr "Forbundne connectors (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1634
+#: src/Admin/ConnectionsPage.php:1751
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Ikke kontrolleret endnu. Kontrollen viser kun værktøjer; den laver intet modelkald og koster intet."
 
-#: src/Admin/ConnectionsPage.php:1652
+#: src/Admin/ConnectionsPage.php:1769
 msgid "Check connectors"
 msgstr "Kontrollér connectors"
 
-#: src/Admin/ConnectionsPage.php:1671
+#: src/Admin/ConnectionsPage.php:1788
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Connector via OpenAI (koster få tokens)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1681
+#: src/Admin/ConnectionsPage.php:1798
 #, php-format
 msgid "Tested %s."
 msgstr "Testet %s."
 
-#: src/Admin/ConnectionsPage.php:1685
+#: src/Admin/ConnectionsPage.php:1802
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Ikke testet endnu. Testen laver ét lille kald til OpenAI, som importerer de tilladte værktøjer; den bruger tokens, tæller som én kontrol med værktøjer i dag og overholder grænserne for denne forbindelse. Den kører kun, når du trykker på knappen."
 
-#: src/Admin/ConnectionsPage.php:1691
+#: src/Admin/ConnectionsPage.php:1808
 msgid "Test with OpenAI"
 msgstr "Test med OpenAI"
 
-#: src/Admin/ConnectionsPage.php:1708
+#: src/Admin/ConnectionsPage.php:1825
 msgid "Currency of limits"
 msgstr "Valuta for grænser"
 
-#: src/Admin/ConnectionsPage.php:1715
+#: src/Admin/ConnectionsPage.php:1832
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Forudindstillet ud fra webstedets sprog. Udbydere fakturerer i amerikanske dollars."
 
-#: src/Admin/ConnectionsPage.php:1719
+#: src/Admin/ConnectionsPage.php:1836
 msgid "Rate (units per 1 USD)"
 msgstr "Kurs (enheder pr. 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1725
+#: src/Admin/ConnectionsPage.php:1842
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Nu: 1 USD = %2$s %1$s pr. %3$s. Indbyggede omtrentlige værdier opdateres ikke automatisk; der er ingen live-opslag. Indtast den aktuelle kurs selv. Beløb i oversigten er omtrentlige (≈)."
 
-#: src/Admin/ConnectionsPage.php:1731
+#: src/Admin/ConnectionsPage.php:1848
 msgid "Save currency"
 msgstr "Gem valuta"
 
-#: src/Admin/ConnectionsPage.php:1741
+#: src/Admin/ConnectionsPage.php:1858
 msgid "External services"
 msgstr "Eksterne tjenester"
 
-#: src/Admin/ConnectionsPage.php:1742
+#: src/Admin/ConnectionsPage.php:1859
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Der sendes intet, før du indtaster en nøgle og slår en forbindelse til."
 
-#: src/Admin/ConnectionsPage.php:1749
+#: src/Admin/ConnectionsPage.php:1866
 msgid "Terms"
 msgstr "Vilkår"
 
-#: src/Admin/ConnectionsPage.php:1752
+#: src/Admin/ConnectionsPage.php:1869
 msgid "Privacy"
 msgstr "Privatliv"
 
@@ -1075,13 +1127,11 @@ msgstr "en sikret kilde modsiger"
 msgid "Editorial: %s"
 msgstr "Redaktionelt: %s"
 
-
 #. translators: %s: reason for hiding
 #: src/Admin/EventsPage.php:98
 #, php-format
 msgid "Hidden: %s"
 msgstr "Skjult: %s"
-
 
 #. translators: %s: quoted text
 #: src/Admin/EventsPage.php:104
@@ -1093,52 +1143,44 @@ msgstr "\"%s\""
 msgid "Note"
 msgstr "Note"
 
-
 #: src/Admin/EventsPage.php:131
 msgid "Show again"
 msgstr "Vis igen"
 
-
 #: src/Admin/EventsPage.php:133
 msgid "Reason for hiding (required)"
 msgstr "Årsag til skjul (påkrævet)"
-
 
 #: src/Admin/EventsPage.php:134
 #: assets/home-feed-block.js:86
 msgid "Hide"
 msgstr "Skjul"
 
-
 #: src/Admin/EventsPage.php:149
 msgid "Feedback"
 msgstr "Feedback"
-
 
 #: src/Admin/EventsPage.php:150
 msgid "Hidden"
 msgstr "Skjult"
 
-
 #: src/Admin/EventsPage.php:151
 msgid "Shown again"
 msgstr "Vist igen"
-
 
 #: src/Admin/EventsPage.php:153
 msgid "Changelog"
 msgstr "Ændringslog"
 
-
 #: src/Admin/EventsPage.php:154
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Time"
 msgstr "Tid"
 
 #: src/Admin/EventsPage.php:154
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Event"
 msgstr "Begivenhed"
 
@@ -1151,18 +1193,16 @@ msgstr "Udsagn"
 msgid "Action"
 msgstr "Handling"
 
-
 #: src/Admin/EventsPage.php:154
 #: src/Admin/SourcesAdmin.php:628
 #: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:329
+#: src/Admin/StatsPage.php:668
 msgid "Reason"
 msgstr "Begrundelse"
 
 #: src/Admin/EventsPage.php:154
 msgid "User"
 msgstr "Bruger"
-
 
 #. translators: %d: number of media
 #. translators: %d: number of outlets
@@ -1258,7 +1298,7 @@ msgstr "Anmodning"
 
 #: src/Admin/EventsPage.php:253
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 msgid "Result"
 msgstr "Resultat"
 
@@ -1322,21 +1362,17 @@ msgstr "Kontrollen mislykkedes:"
 msgid "The editorial feedback was saved."
 msgstr "Den redaktionelle feedback er gemt."
 
-
 #: src/Admin/EventsPage.php:361
 msgid "The claim is hidden and the reason is in the changelog."
 msgstr "Påstanden er skjult, og årsagen står i ændringsloggen."
-
 
 #: src/Admin/EventsPage.php:363
 msgid "The claim is visible again."
 msgstr "Påstanden er synlig igen."
 
-
 #: src/Admin/EventsPage.php:366
 msgid "Nothing was saved. Hiding a claim needs a reason; showing it needs an existing feedback entry."
 msgstr "Intet blev gemt. Skjul kræver en årsag; visning kræver en eksisterende feedback."
-
 
 #: src/Admin/EventsPage.php:384
 msgid "Stopped by the limit of checks per run."
@@ -1387,16 +1423,16 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Ingen begivenheder endnu. Tilføj kilder eller importér en OPML-liste."
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:378
-#: src/Display/EventList.php:515
+#: src/Display/EventList.php:381
+#: src/Display/EventList.php:520
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:198
+#: src/Focus/Page.php:211
 #: src/Publish/Categories.php:230
 msgid "Rating"
 msgstr "Vurdering"
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Outlets"
 msgstr "Medier"
 
@@ -1405,7 +1441,9 @@ msgid "Reports"
 msgstr "Rapporter"
 
 #: src/Admin/EventsPage.php:475
-#: src/Admin/StatsPage.php:193
+#: src/Admin/StatsPage.php:360
+#: src/Admin/StatsPage.php:463
+#: src/Admin/StatsPage.php:495
 msgid "First"
 msgstr "Første"
 
@@ -1577,7 +1615,7 @@ msgstr "Slet permanent (kan ikke fortrydes)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:973
 msgid "Confirm"
 msgstr "Bekræft"
 
@@ -1595,7 +1633,7 @@ msgid "Log"
 msgstr "Log"
 
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 msgid "When"
 msgstr "Hvornår"
 
@@ -1622,7 +1660,6 @@ msgstr "Kør hvert så mange minutter (sidevisnings-trigger og Docker-cron)"
 #: src/Admin/SettingsPage.php:65
 msgid "Keep this many runs in the history"
 msgstr "Behold så mange kørsler i historikken"
-
 
 #: src/Admin/SettingsPage.php:66
 msgid "At most this many feeds per run"
@@ -1721,7 +1758,7 @@ msgid "Test mode: show the page \"Reset\" that sets the test system back to zero
 msgstr "Testtilstand: vis siden \"Nulstil\", der sætter testsystemet tilbage til nul"
 
 #: src/Admin/SettingsPage.php:100
-#: src/Admin/SettingsPage.php:952
+#: src/Admin/SettingsPage.php:964
 msgid "AI proposes new focus topics on click"
 msgstr "AI'en foreslår nye fokusemner ved klik"
 
@@ -1733,13 +1770,13 @@ msgstr "Kør"
 msgid "Runs"
 msgstr "Kørsler"
 
-
 #: src/Admin/SettingsPage.php:355
 msgid "Grouping & check"
 msgstr "Gruppering og kontrol"
 
 #: src/Admin/SettingsPage.php:356
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/SettingsPage.php:989
+#: src/Admin/StatsPage.php:980
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Indlæg"
@@ -1749,6 +1786,8 @@ msgid "Rights & pages"
 msgstr "Rettigheder og sider"
 
 #: src/Admin/SettingsPage.php:359
+#: src/Admin/StatsPage.php:276
+#: src/Admin/StatsPage.php:989
 msgid "Images"
 msgstr "Billeder"
 
@@ -1765,7 +1804,7 @@ msgid "Filters"
 msgstr "Filtre"
 
 #: src/Admin/SettingsPage.php:362
-#: src/Admin/StatsPage.php:142
+#: src/Admin/StatsPage.php:269
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:446
@@ -1783,7 +1822,7 @@ msgid "How often a run starts: fetching feeds, grouping, checking and publishing
 msgstr "Hvor ofte en kørsel starter: hentning af feeds, gruppering, kontrol og publicering. Anbefalet: 15."
 
 #: src/Admin/SettingsPage.php:382
-#: src/Admin/SettingsPage.php:1135
+#: src/Admin/SettingsPage.php:1160
 msgid "minutes"
 msgstr "minutter"
 
@@ -1791,11 +1830,9 @@ msgstr "minutter"
 msgid "Every run of fetching, grouping, breaking news, checking and publishing adds one row to the Runs tab. Older rows are dropped."
 msgstr "Hver kørsel med hentning, gruppering, breaking news, kontrol og publicering tilføjer en række i fanen »Kørsler«. Ældre rækker fjernes."
 
-
 #: src/Admin/SettingsPage.php:383
 msgid "runs"
 msgstr "kørsler"
-
 
 #: src/Admin/SettingsPage.php:384
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
@@ -1826,7 +1863,7 @@ msgid "Reports further apart than this are not put into one event."
 msgstr "Rapporter, der ligger længere fra hinanden end dette, sættes ikke i samme begivenhed."
 
 #: src/Admin/SettingsPage.php:387
-#: src/Admin/SettingsPage.php:1135
+#: src/Admin/SettingsPage.php:1160
 msgid "hours"
 msgstr "timer"
 
@@ -1865,8 +1902,8 @@ msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Bruges, når hverken kilderne eller AI'en leverer et billede."
 
 #: src/Admin/SettingsPage.php:393
-msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The default image is always the last resort. For sensitive topics (image_sensitivity \"violence\" or \"people\") only stage 1 with an approved source image and stage 4 run; for violence the AI stage always stays off."
-msgstr "Trinnene kører oppefra og ned; et trin, der ikke kan levere, giver stafetten videre til det næste. Standardbilledet er altid den sidste udvej. Ved følsomme emner (image_sensitivity \"violence\" eller \"people\") kører kun trin 1 med et godkendt kildebillede og trin 4; ved violence er AI-trinnet altid slået fra."
+msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity \"violence\" or \"people\") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there."
+msgstr "Trinnene går fra top til bund; et trin, der ikke kan levere noget, giver videre til det næste. Listen er hele rækkefølgen: flyt et trin med pilene, og slå det fra med afkrydsningsfeltet. Standardbilledet er altid det sidste trin og kan hverken flyttes eller slås fra. Ved følsomme emner (image_sensitivity \"violence\" eller \"people\") kører kun kildebilledet med godkendte rettigheder og standardbilledet; fokus-trinnet og AI-trinnet kører aldrig der."
 
 #: src/Admin/SettingsPage.php:394
 msgid "Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site."
@@ -1945,7 +1982,7 @@ msgid "No setting matches your search."
 msgstr "Ingen indstilling matcher din søgning."
 
 #: src/Admin/SettingsPage.php:468
-#: src/Admin/SettingsPage.php:1170
+#: src/Admin/SettingsPage.php:1195
 msgid "You have unsaved changes."
 msgstr "Du har ændringer, der ikke er gemt."
 
@@ -1962,15 +1999,17 @@ msgid "Use this image"
 msgstr "Brug dette billede"
 
 #: src/Admin/SettingsPage.php:472
-#: src/Admin/SettingsPage.php:1032
+#: src/Admin/SettingsPage.php:1052
 msgid "Remove"
 msgstr "Fjern"
 
 #: src/Admin/SettingsPage.php:473
+#: src/Admin/SettingsPage.php:1016
 msgid "Move up"
 msgstr "Flyt op"
 
 #: src/Admin/SettingsPage.php:474
+#: src/Admin/SettingsPage.php:1016
 msgid "Move down"
 msgstr "Flyt ned"
 
@@ -1994,370 +2033,374 @@ msgstr "Afsnittets navn"
 msgid "Drag to reorder"
 msgstr "Træk for at ændre rækkefølgen"
 
+#: src/Admin/SettingsPage.php:488
+#: src/Publish/Images.php:201
+msgid "No featured images."
+msgstr "Ingen udvalgte billeder."
+
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:543
+#: src/Admin/SettingsPage.php:555
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Standard: %1$d (tilladt: %2$d til %3$d)."
 
-#: src/Admin/SettingsPage.php:555
-#: src/Admin/SettingsPage.php:1122
+#: src/Admin/SettingsPage.php:567
+#: src/Admin/SettingsPage.php:1147
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "til"
 
-#: src/Admin/SettingsPage.php:566
+#: src/Admin/SettingsPage.php:578
 msgid "Advanced settings"
 msgstr "Avancerede indstillinger"
 
-#: src/Admin/SettingsPage.php:566
+#: src/Admin/SettingsPage.php:578
 msgid "Reset these fields to their defaults"
 msgstr "Nulstil disse felter til standard"
 
-#: src/Admin/SettingsPage.php:616
+#: src/Admin/SettingsPage.php:628
 msgid "External cron"
 msgstr "Ekstern cron"
 
-#: src/Admin/SettingsPage.php:616
+#: src/Admin/SettingsPage.php:628
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Denne adresse starter en kørsel, f.eks. fra en system-cron eller en uptime-tjeneste. Den indeholder en hemmelig nøgle."
 
-#: src/Admin/SettingsPage.php:617
+#: src/Admin/SettingsPage.php:629
 msgid "Copy"
 msgstr "Kopiér"
 
-#: src/Admin/SettingsPage.php:618
+#: src/Admin/SettingsPage.php:630
 msgid "Or on the server:"
 msgstr "Eller på serveren:"
 
-#: src/Admin/SettingsPage.php:626
+#: src/Admin/SettingsPage.php:638
 msgid "Last runs"
 msgstr "Seneste kørsler"
 
-
-#: src/Admin/SettingsPage.php:627
+#: src/Admin/SettingsPage.php:639
 msgid "One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column."
 msgstr "Én række pr. kørsel af et trin, nyeste først. Kolonnen Resultat viser, hvad kørslen gjorde; fejl vises i den sidste kolonne."
 
-
-#: src/Admin/SettingsPage.php:630
+#: src/Admin/SettingsPage.php:642
 msgid "No runs recorded yet."
 msgstr "Ingen kørsler registreret endnu."
 
-
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 #: src/Admin/SourcesAdmin.php:532
+#: src/Admin/StatsPage.php:811
 #: src/Publish/Renderer.php:807
 #: src/Publish/Renderer.php:816
 msgid "Type"
 msgstr "Type"
 
-#: src/Admin/SettingsPage.php:675
-#: src/Admin/SettingsPage.php:892
-#: src/Admin/SettingsPage.php:906
+#: src/Admin/SettingsPage.php:687
+#: src/Admin/SettingsPage.php:904
+#: src/Admin/SettingsPage.php:918
 #: src/Run/RunLog.php:34
 msgid "Publishing"
 msgstr "Publicering"
 
-#: src/Admin/SettingsPage.php:678
+#: src/Admin/SettingsPage.php:690
 msgid "Publish from"
 msgstr "Publicer fra"
 
-#: src/Admin/SettingsPage.php:678
+#: src/Admin/SettingsPage.php:690
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Indlæg, der kun er skrevet ud fra teasere eller metadata, markeres altid. Officielt bekræftede begivenheder og breaking news holdes ikke tilbage."
 
-#: src/Admin/SettingsPage.php:682
+#: src/Admin/SettingsPage.php:694
 msgid "Keyword aliases"
 msgstr "Nøgleordaliaser"
 
-#: src/Admin/SettingsPage.php:684
+#: src/Admin/SettingsPage.php:696
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Én linje pr. nøgleord: den stavemåde, der bevares, først, derefter varianterne, adskilt med \"=\" (f.eks. \"USA = United States = Vereinigte Staaten\"). Nye indlæg bruger den første stavemåde; reparationsværktøjet på fanen Afsnit fletter eksisterende dubletter."
 
-#: src/Admin/SettingsPage.php:685
+#: src/Admin/SettingsPage.php:697
 msgid "Language of posts"
 msgstr "Indlæggenes sprog"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:689
+#: src/Admin/SettingsPage.php:701
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Dette websteds sprog (%s)"
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:706
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Resumé, påstande, afsnitsnavne og etiketter i indlæggene skrives på dette sprog, uanset hvilket sprog kilderne bruger. Citater forbliver på deres originalsprog. Etiketter som vurderinger oversættes kun for sprog med en oversættelse af dette plugin (engelsk, tysk, fransk, spansk, italiensk, ungarsk, polsk, slovakisk, kroatisk, tjekkisk, hollandsk, portugisisk, rumænsk og bulgarsk); AI-teksten følger ethvert sprog."
 
-#: src/Admin/SettingsPage.php:695
+#: src/Admin/SettingsPage.php:707
 msgid "Length of posts"
 msgstr "Indlæggenes længde"
 
-#: src/Admin/SettingsPage.php:695
+#: src/Admin/SettingsPage.php:707
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Ordtallet er en rettesnor for AI'en, ikke en hård grænse. Længere tekster bruger kun udsagn fra kilderne og markerer dem med [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:708
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Visningsstil"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:708
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Ændrer, hvordan kontrolrapporter i indlæg og begivenhedslisten ser ud, også for eksisterende indlæg. Blokke, widgets og shortcode-attributten style=\"a\" kan bruge deres egen stil."
 
-#: src/Admin/SettingsPage.php:697
+#: src/Admin/SettingsPage.php:709
 msgid "Preview of the display styles"
 msgstr "Forhåndsvisning af visningsstilene"
 
-#: src/Admin/SettingsPage.php:702
+#: src/Admin/SettingsPage.php:714
 msgid "Author of posts"
 msgstr "Indlæggenes forfatter"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:720
 msgid "first administrator"
 msgstr "første administrator"
 
-#: src/Admin/SettingsPage.php:715
+#: src/Admin/SettingsPage.php:727
 msgid "Different length per language"
 msgstr "Forskellig længde pr. sprog"
 
-#: src/Admin/SettingsPage.php:717
+#: src/Admin/SettingsPage.php:729
 msgid "Overrides the length above for posts in that language."
 msgstr "Tilsidesætter længden ovenfor for indlæg på dette sprog."
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:746
 msgid "Language"
 msgstr "Sprog"
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:746
 msgid "– language –"
 msgstr "– sprog –"
 
-#: src/Admin/SettingsPage.php:738
+#: src/Admin/SettingsPage.php:750
 msgid "Length"
 msgstr "Længde"
 
-#: src/Admin/SettingsPage.php:744
+#: src/Admin/SettingsPage.php:756
 msgid "Add language"
 msgstr "Tilføj sprog"
 
-#: src/Admin/SettingsPage.php:753
+#: src/Admin/SettingsPage.php:765
 msgid "Front page limits"
 msgstr "Grænser for forsiden"
 
-#: src/Admin/SettingsPage.php:754
+#: src/Admin/SettingsPage.php:766
 msgid "limit posts per source and section on the posts page"
 msgstr "begræns indlæg pr. kilde og afsnit på indlægssiden"
 
-#: src/Admin/SettingsPage.php:756
+#: src/Admin/SettingsPage.php:768
 msgid "Per source"
 msgstr "Pr. kilde"
 
-#: src/Admin/SettingsPage.php:757
+#: src/Admin/SettingsPage.php:769
 msgid "Per authority or police source"
 msgstr "Pr. myndighed eller politi-kilde"
 
-#: src/Admin/SettingsPage.php:758
+#: src/Admin/SettingsPage.php:770
 msgid "Per section"
 msgstr "Pr. afsnit"
 
-#: src/Admin/SettingsPage.php:759
+#: src/Admin/SettingsPage.php:771
 msgid "Within the last days"
 msgstr "Inden for de seneste dage"
 
-#: src/Admin/SettingsPage.php:764
+#: src/Admin/SettingsPage.php:776
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "bland kilder, så indlæg fra én kilde ikke følger efter hinanden"
 
-#: src/Admin/SettingsPage.php:765
+#: src/Admin/SettingsPage.php:777
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Kun indlægssiden påvirkes. Indlæg over en grænse forbliver publiceret og vises på kategorisider, i søgningen og i arkiverne. Breaking news og indlæg med flere medier tæller aldrig. 0 betyder ingen grænse; en kilde kan have sin egen grænse. Har du en sidecache, skal du rydde den, efter du har ændret disse værdier."
 
-#: src/Admin/SettingsPage.php:773
+#: src/Admin/SettingsPage.php:785
 msgid "Each post only once on the front page"
 msgstr "Hvert indlæg kun én gang på forsiden"
 
-
-#: src/Admin/SettingsPage.php:774
+#: src/Admin/SettingsPage.php:786
 msgid "leave posts out that an earlier query block of the front page has already shown"
 msgstr "udelad indlæg, som en tidligere forespørgselsblok på forsiden allerede har vist"
 
-
-#: src/Admin/SettingsPage.php:775
+#: src/Admin/SettingsPage.php:787
 msgid "Works on the start page and only for query blocks that carry the additional CSS class \"fc-dedupe\". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched."
 msgstr "Virker på forsiden og kun for forespørgselsblokke med den ekstra CSS-klasse »fc-dedupe«. Disse blokke har ikke længere brug for faste forskydninger; hver blok beholder sine egne filtre og fylder ledige pladser med de næste passende indlæg. Umærkede forespørgselsblokke, arkiverne og søgningen er uændrede."
 
-
-#: src/Admin/SettingsPage.php:784
+#: src/Admin/SettingsPage.php:796
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Relaterede rapporter"
 
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:797
 msgid "show related reports at the end of each report"
 msgstr "vis relaterede rapporter i slutningen af hver rapport"
 
-#: src/Admin/SettingsPage.php:786
+#: src/Admin/SettingsPage.php:798
 msgid "Number"
 msgstr "Antal"
 
-#: src/Admin/SettingsPage.php:787
+#: src/Admin/SettingsPage.php:799
 msgid "Look back (days, 0 = all)"
 msgstr "Se tilbage (dage, 0 = alle)"
 
-#: src/Admin/SettingsPage.php:788
+#: src/Admin/SettingsPage.php:800
 msgid "Minimum points"
 msgstr "Minimum point"
 
-#: src/Admin/SettingsPage.php:789
+#: src/Admin/SettingsPage.php:801
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Beregnes ud fra nøgleord, afsnit, land, fokusemne og indlæggenes alder, uden AI-kald. Under minimum vises intet. Findes også som blok, shortcode [factchecker_related] og widget \"Relaterede rapporter\"."
 
-#: src/Admin/SettingsPage.php:796
+#: src/Admin/SettingsPage.php:808
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "AI'en tildeler hver begivenhed et af disse afsnit og, hvor det passer, et underafsnit. \"Andet\" er altid med. Træk rækker for at ændre rækkefølgen, brug pilene for at gøre en række til et underafsnit."
 
-#: src/Admin/SettingsPage.php:798
+#: src/Admin/SettingsPage.php:810
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Uden scriptet: ét afsnit pr. linje, et underafsnit som \"Politik > Indland\"."
 
-#: src/Admin/SettingsPage.php:800
+#: src/Admin/SettingsPage.php:812
 msgid "Parent category"
 msgstr "Overkategori"
 
-#: src/Admin/SettingsPage.php:808
-#: src/Admin/SettingsPage.php:920
+#: src/Admin/SettingsPage.php:820
+#: src/Admin/SettingsPage.php:932
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– ingen –"
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:824
 msgid "All sections are children of this category."
 msgstr "Alle afsnit er underkategorier af denne kategori."
 
-#: src/Admin/SettingsPage.php:813
+#: src/Admin/SettingsPage.php:825
 msgid "Breaking news category"
 msgstr "Kategori for breaking news"
 
-#: src/Admin/SettingsPage.php:821
+#: src/Admin/SettingsPage.php:833
 msgid "– created automatically –"
 msgstr "– oprettes automatisk –"
 
-#: src/Admin/SettingsPage.php:825
+#: src/Admin/SettingsPage.php:837
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Indlæg om breaking news lægges i denne kategori. Visningstid og de øvrige indstillinger for breaking news findes på fanen Breaking news."
 
-#: src/Admin/SettingsPage.php:828
+#: src/Admin/SettingsPage.php:840
 msgid "Category levels"
 msgstr "Kategoriniveauer"
 
-#: src/Admin/SettingsPage.php:830
+#: src/Admin/SettingsPage.php:842
 msgid "Never use as section"
 msgstr "Brug aldrig som afsnit"
 
-#: src/Admin/SettingsPage.php:832
+#: src/Admin/SettingsPage.php:844
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Ét navn pr. linje, \"*\" matcher enhver slutning. Feedkategorier, adressenavne og AI-forslag med disse navne bliver aldrig et underafsnit."
 
-#: src/Admin/SettingsPage.php:835
+#: src/Admin/SettingsPage.php:847
 msgid "Progress"
 msgstr "Fremdrift"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:835
+#: src/Admin/SettingsPage.php:847
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d af %2$d indlæg tildelt."
 
-#: src/Admin/SettingsPage.php:861
+#: src/Admin/SettingsPage.php:873
 msgid "Standard section names"
 msgstr "Standardafsnitsnavne"
 
-#: src/Admin/SettingsPage.php:862
+#: src/Admin/SettingsPage.php:874
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Disse navne betyder samme afsnit på alle sprog, så \"Sports\" og \"Sport\" aldrig bliver to kategorier. Den anden kolonne viser din kategori for det. For at flette kategorier, der allerede findes to gange, skal du bruge \"Flet dublerede afsnit\" nedenfor."
 
-#: src/Admin/SettingsPage.php:863
+#: src/Admin/SettingsPage.php:875
 msgid "Recognised names"
 msgstr "Registrerede navne"
 
-#: src/Admin/SettingsPage.php:863
+#: src/Admin/SettingsPage.php:875
 msgid "Your category"
 msgstr "Din kategori"
 
-#: src/Admin/SettingsPage.php:866
+#: src/Admin/SettingsPage.php:878
 msgid "none yet"
 msgstr "ingen endnu"
 
-#: src/Admin/SettingsPage.php:885
+#: src/Admin/SettingsPage.php:897
 msgid "Groups, rights and default pages"
 msgstr "Grupper, rettigheder og standardsider"
 
-#: src/Admin/SettingsPage.php:886
+#: src/Admin/SettingsPage.php:898
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Publicering: ved \"manuel godkendelse\" venter nye indlæg i afsnittet som \"Afventer\"; den, der publicerer et, bliver dets forfatter, og grupperne med ret til at publicere får besked på mail. Breaking news holdes aldrig tilbage. Et underafsnit følger sit overafsnit."
 
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:899
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Pr. afsnit kan du begrænse, hvilke grupper (brugerroller) der ser dets begivenheder, kontrollerer dem og publicerer dets indlæg. Et afsnit uden post følger sit overafsnit; uden nogen post ser alle med adgang til pluginnet begivenhederne, kun administratorer kontrollerer, og publicering følger WordPress. Administratorer må altid gøre alt. Ændringer i afsnitslisten på fanen Afsnit gælder her efter lagring."
 
-#: src/Admin/SettingsPage.php:888
-#: src/Admin/StatsPage.php:355
-#: src/Display/EventList.php:512
+#: src/Admin/SettingsPage.php:900
+#: src/Admin/StatsPage.php:573
+#: src/Admin/StatsPage.php:694
+#: src/Admin/StatsPage.php:788
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:938
+#: src/Display/EventList.php:517
 #: src/Display/Sidebar.php:440
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Afsnit"
 
-#: src/Admin/SettingsPage.php:892
+#: src/Admin/SettingsPage.php:904
 msgid "Default page"
 msgstr "Standardside"
 
-#: src/Admin/SettingsPage.php:908
+#: src/Admin/SettingsPage.php:920
 msgid "– as parent section –"
 msgstr "– som overafsnit –"
 
-#: src/Admin/SettingsPage.php:909
+#: src/Admin/SettingsPage.php:921
 msgid "automatic"
 msgstr "automatisk"
 
-#: src/Admin/SettingsPage.php:910
+#: src/Admin/SettingsPage.php:922
 msgid "manual approval"
 msgstr "manuel godkendelse"
 
-#: src/Admin/SettingsPage.php:937
+#: src/Admin/SettingsPage.php:949
 msgid "Create page with the events of this section"
 msgstr "Opret side med dette afsnits begivenheder"
 
-#: src/Admin/SettingsPage.php:941
+#: src/Admin/SettingsPage.php:953
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Standardsiden erstatter afsnittets kategoriside, hvor pluginnet linker til den."
 
-#: src/Admin/SettingsPage.php:948
+#: src/Admin/SettingsPage.php:960
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Et fokusemne samler begivenhederne om et stort emne (en konflikt, et valg) på sin egen side. Nøgleordregler tildeler nye indlæg automatisk; et indlæg kan høre til flere fokusemner. Vis ét med blokken eller shortcoden [factchecker_focus slug=\"…\"], de aktive med [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:949
+#: src/Admin/SettingsPage.php:961
 msgid "Manage focus topics"
 msgstr "Administrer fokusemner"
 
-#: src/Admin/SettingsPage.php:949
+#: src/Admin/SettingsPage.php:961
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Tildel eksisterende indlæg efter reglerne (forhåndsvis først)"
 
-#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:969
 msgid "Suggestions of the AI"
 msgstr "AI'ens forslag"
 
-#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:969
 msgid "Post"
 msgstr "Indlæg"
 
-#: src/Admin/SettingsPage.php:957
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/SettingsPage.php:969
+#: src/Admin/SettingsPage.php:989
 #: src/Display/Sidebar.php:443
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
@@ -2368,185 +2411,189 @@ msgstr "Indlæg"
 msgid "Focus topic"
 msgstr "Fokusemne"
 
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:973
 #: src/Focus/Proposals.php:706
 msgid "Reject"
 msgstr "Afvis"
 
-#: src/Admin/SettingsPage.php:974
+#: src/Admin/SettingsPage.php:986
 msgid "No focus topics yet."
 msgstr "Ingen fokusemner endnu."
 
-#: src/Admin/SettingsPage.php:980
+#: src/Admin/SettingsPage.php:992
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:154
+#: src/Focus/Page.php:167
 msgid "closed"
 msgstr "lukket"
 
-#: src/Admin/SettingsPage.php:980
+#: src/Admin/SettingsPage.php:992
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:154
+#: src/Focus/Page.php:167
 msgid "running"
 msgstr "aktiv"
 
-#: src/Admin/SettingsPage.php:991
-msgid "1. Image of a source (only with approved image rights)"
-msgstr "1. Billede fra en kilde (kun med godkendte billedrettigheder)"
+#: src/Admin/SettingsPage.php:1005
+msgid "only with approved image rights"
+msgstr "kun med godkendte billedrettigheder"
 
-#: src/Admin/SettingsPage.php:992
-msgid "2. Free image from Wikimedia Commons"
-msgstr "2. Gratis billede fra Wikimedia Commons"
+#: src/Admin/SettingsPage.php:1006
+msgid "free image, with author and licence"
+msgstr "frit billede, med fotograf og licens"
 
-#: src/Admin/SettingsPage.php:993
-msgid "3. AI scene"
-msgstr "3. AI-scene"
+#: src/Admin/SettingsPage.php:1007
+msgid "marked as AI-generated"
+msgstr "markeret som AI-genereret"
 
-#: src/Admin/SettingsPage.php:996
+#: src/Admin/SettingsPage.php:1008
+msgid "image of a focus topic the post belongs to"
+msgstr "billede af et fokusemne, som indlægget hører til"
+
+#: src/Admin/SettingsPage.php:1010
 msgid "Order of the image sources"
 msgstr "Rækkefølge for billedkilderne"
 
-#: src/Admin/SettingsPage.php:1001
-msgid "4. Default image (always at the end)"
-msgstr "4. Standardbillede (altid til sidst)"
+#: src/Admin/SettingsPage.php:1019
+msgid "always at the end"
+msgstr "altid til sidst"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1012
+#: src/Admin/SettingsPage.php:1032
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "AI-billeder: klar, primær udbyder %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1013
+#: src/Admin/SettingsPage.php:1033
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "AI-billeder: ikke muligt. Opsæt en billedforbindelse (fal.ai eller OpenAI Images) med en nøgle og en grænse under Forbindelser."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:1016
+#: src/Admin/SettingsPage.php:1036
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Seneste fejl (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:1018
+#: src/Admin/SettingsPage.php:1038
 msgid "Featured image"
 msgstr "Fremhævet billede"
 
-#: src/Admin/SettingsPage.php:1018
-msgid "A preset fills in the stages below; the stages are what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
-msgstr "En forudindstilling udfylder trinnene nedenfor; det er trinnene, der tæller. Kildebilleder vises med kildeangivelse; ophavsretten forbliver hos ejeren, slå det fra pr. kilde om nødvendigt. AI-billeder kræver en billedforbindelse med en nøgle og en grænse, markeres som AI-genereret i alt-tekst og billedtekst og viser aldrig rigtige personer eller begivenheder. Et fremhævet billede, du selv har sat, erstattes aldrig."
+#: src/Admin/SettingsPage.php:1038
+msgid "A preset fills in the list below; the list is what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
+msgstr "En forudindstilling udfylder listen nedenfor; listen er det, der tæller. Kildebilleder vises med kreditering; ophavsretten bliver hos ejeren, slå den fra pr. kilde hvis nødvendigt. AI-billeder kræver en billedforbindelse med nøgle og grænse, markeres som AI-genereret i alt-tekst og billedtekst og viser aldrig rigtige personer eller begivenheder. Et udvalgt billede, du selv sætter, erstattes aldrig."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1022
+#: src/Admin/SettingsPage.php:1042
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons: klar (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1023
+#: src/Admin/SettingsPage.php:1043
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons: ikke opsat. Tilføj en forbindelse til \"Billedsøgning\" under Forbindelser."
 
-#: src/Admin/SettingsPage.php:1024
+#: src/Admin/SettingsPage.php:1044
 msgid "Free images from Wikimedia Commons"
 msgstr "Gratis billeder fra Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:1025
+#: src/Admin/SettingsPage.php:1045
 msgid "Contact address"
 msgstr "Kontaktadresse"
 
-#: src/Admin/SettingsPage.php:1031
+#: src/Admin/SettingsPage.php:1051
 msgid "Default featured image"
 msgstr "Standardfremhævet billede"
 
-#: src/Admin/SettingsPage.php:1032
+#: src/Admin/SettingsPage.php:1052
 msgid "Choose image"
 msgstr "Vælg billede"
 
-#: src/Admin/SettingsPage.php:1034
+#: src/Admin/SettingsPage.php:1054
 msgid "Built-in default image"
 msgstr "Indbygget standardbillede"
 
-#: src/Admin/SettingsPage.php:1040
+#: src/Admin/SettingsPage.php:1060
 msgid "None"
 msgstr "Intet"
 
-#: src/Admin/SettingsPage.php:1041
+#: src/Admin/SettingsPage.php:1061
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Neutrale billeder, der følger med pluginnet: intet foto, ingen tekst, ingen personer. Bruges, når der ikke er valgt et standardbillede ovenfor."
 
-#: src/Admin/SettingsPage.php:1050
+#: src/Admin/SettingsPage.php:1070
 msgid "Rules for all sources"
 msgstr "Regler for alle kilder"
 
-#: src/Admin/SettingsPage.php:1056
+#: src/Admin/SettingsPage.php:1076
 msgid "External services (optional)"
 msgstr "Eksterne tjenester (valgfrit)"
 
-#: src/Admin/SettingsPage.php:1058
+#: src/Admin/SettingsPage.php:1078
 msgid "Enter - to remove a saved key."
 msgstr "Indtast - for at fjerne en gemt nøgle."
 
-#: src/Admin/SettingsPage.php:1069
+#: src/Admin/SettingsPage.php:1089
 msgid "Newest report at most this many minutes old"
 msgstr "Nyeste rapport højst så mange minutter gammel"
 
-#: src/Admin/SettingsPage.php:1070
+#: src/Admin/SettingsPage.php:1090
 msgid "Second source within this many minutes"
 msgstr "Anden kilde inden for så mange minutter"
 
-#: src/Admin/SettingsPage.php:1071
+#: src/Admin/SettingsPage.php:1091
 msgid "Event began at most this many hours ago"
 msgstr "Begivenheden begyndte for højst så mange timer siden"
 
-#: src/Admin/SettingsPage.php:1072
+#: src/Admin/SettingsPage.php:1092
 msgid "Show as breaking news for this many hours"
 msgstr "Vis som breaking news i så mange timer"
 
-#: src/Admin/SettingsPage.php:1073
+#: src/Admin/SettingsPage.php:1093
 msgid "At least this many outlets (except when marked)"
 msgstr "Mindst så mange medier (undtagen når markeret)"
 
-#: src/Admin/SettingsPage.php:1074
+#: src/Admin/SettingsPage.php:1094
 msgid "At most this many breaking news per day"
 msgstr "Højst så mange breaking news pr. dag"
 
-#: src/Admin/SettingsPage.php:1075
+#: src/Admin/SettingsPage.php:1095
 msgid "At least this many minutes apart"
 msgstr "Mindst så mange minutter imellem"
 
-#: src/Admin/SettingsPage.php:1119
+#: src/Admin/SettingsPage.php:1144
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Breaking news publiceres straks som et indlæg med noten \"Kontrol i gang\", i kategorien \"Breaking news\" og i banneret. Dets AI-kontrol kommer først. Markeringen slutter efter det angivne antal timer, indlægget bliver. Kun begivenheder, der begyndte for nylig, tæller. Markér breaking-feeds på kilden."
 
-#: src/Admin/SettingsPage.php:1121
+#: src/Admin/SettingsPage.php:1146
 msgid "Detection"
 msgstr "Registrering"
 
-#: src/Admin/SettingsPage.php:1124
+#: src/Admin/SettingsPage.php:1149
 msgid "Region"
 msgstr "Region"
 
-#: src/Admin/SettingsPage.php:1126
+#: src/Admin/SettingsPage.php:1151
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Steder, lande og institutioner i din region, ét pr. linje; en afsluttende * matcher enhver slutning. Akutte begivenheder der (storme, strømafbrydelser, større nødsituationer …) bliver breaking news fra det mindste antal medier. Tomt felt slår reglen fra."
 
-#: src/Admin/SettingsPage.php:1127
+#: src/Admin/SettingsPage.php:1152
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
-#: src/Admin/SettingsPage.php:1128
+#: src/Admin/SettingsPage.php:1153
 msgid "show as a scrolling line below the header of every page"
 msgstr "vis som en rullende linje under headeren på hver side"
 
-#: src/Admin/SettingsPage.php:1129
+#: src/Admin/SettingsPage.php:1154
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Ellers overalt med blokken \"Breaking news\" eller shortcoden [factchecker_breaking]; tilføj style=\"ticker\" for at vise den rullende linje der."
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1179
 msgid "Search settings"
 msgstr "Søgeindstillinger"
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1179
 msgid "Search settings …"
 msgstr "Søgeindstillinger …"
 
@@ -2556,6 +2603,7 @@ msgstr "Én regel pr. linje: \"keyword: tekst\", \"section: navn\", \"language: 
 
 #: src/Admin/SourcesAdmin.php:93
 #: src/Admin/SourcesAdmin.php:964
+#: src/Admin/StatsPage.php:338
 #: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Alle mapper"
@@ -2579,10 +2627,12 @@ msgid "Not fetched for a day"
 msgstr "Ikke hentet i et døgn"
 
 #: src/Admin/SourcesAdmin.php:244
+#: src/Admin/StatsPage.php:342
 msgid "All languages"
 msgstr "Alle sprog"
 
 #: src/Admin/SourcesAdmin.php:245
+#: src/Admin/StatsPage.php:346
 msgid "All countries"
 msgstr "Alle lande"
 
@@ -2698,6 +2748,7 @@ msgid "Language (e.g. de)"
 msgstr "Sprog (f.eks. de)"
 
 #: src/Admin/SourcesAdmin.php:530
+#: src/Admin/StatsPage.php:810
 #: src/Publish/Renderer.php:816
 msgid "Funding"
 msgstr "Finansiering"
@@ -3190,288 +3241,628 @@ msgstr "Feedet virker. Nyeste element: \"%s\""
 msgid "The feed can be read but has no items."
 msgstr "Feedet kan læses, men har ingen elementer."
 
-#: src/Admin/StatsPage.php:42
-#: src/Admin/StatsPage.php:130
+#: src/Admin/StatsPage.php:55
+#: src/Admin/StatsPage.php:251
 msgid "Source evaluation"
 msgstr "Kildeevaluering"
 
-#: src/Admin/StatsPage.php:131
+#: src/Admin/StatsPage.php:252
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Nøgletal, ikke en dom over redaktionen. De tæller, hvordan kilder optrådte i kontrollerne i perioden; en andel vises først fra mindst 20 tilfælde, derunder står der \"for lidt data\". Beregnes om natten i baggrunden."
 
 #. translators: 1: last counted day, 2: date and time
-#: src/Admin/StatsPage.php:134
+#: src/Admin/StatsPage.php:255
 #, php-format
 msgid "Counted up to %1$s (updated %2$s)."
 msgstr "Optalt til og med %1$s (opdateret %2$s)."
 
-#: src/Admin/StatsPage.php:140
+#. translators: %s: date and time
+#: src/Admin/StatsPage.php:259
+#, php-format
+msgid "Key figures calculated at %s."
+msgstr "Nøgletal beregnet den %s."
+
+#: src/Admin/StatsPage.php:261
+msgid "The key figures are not calculated at night yet; until then they come straight from the daily counters."
+msgstr "Nøgletallene beregnes endnu ikke om natten; indtil da kommer de direkte fra dagstællerne."
+
+#: src/Admin/StatsPage.php:267
 msgid "Source reliability (test set)"
 msgstr "Kildernes pålidelighed (testsæt)"
 
-#: src/Admin/StatsPage.php:141
+#: src/Admin/StatsPage.php:268
 msgid "AI cost"
 msgstr "AI-omkostning"
 
-#: src/Admin/StatsPage.php:143
+#: src/Admin/StatsPage.php:270
 msgid "Weak confirmation"
 msgstr "Svag bekræftelse"
 
-#: src/Admin/StatsPage.php:144
+#: src/Admin/StatsPage.php:271
 msgid "Run times and errors"
 msgstr "Køretider og fejl"
 
-#: src/Admin/StatsPage.php:145
+#: src/Admin/StatsPage.php:272
 msgid "AI check quality"
 msgstr "AI-kontrollens kvalitet"
 
+#: src/Admin/StatsPage.php:273
+msgid "Section coverage"
+msgstr "Dækning pr. afsnit"
+
+#: src/Admin/StatsPage.php:274
+msgid "Countries and owners"
+msgstr "Lande og ejere"
+
+#: src/Admin/StatsPage.php:275
+msgid "Ratings over time"
+msgstr "Bedømmelser over tid"
+
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:178
-#: src/Focus/Page.php:212
+#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:742
+#: src/Focus/Page.php:225
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Seneste %d dage"
 
-#: src/Admin/StatsPage.php:180
+#: src/Admin/StatsPage.php:334
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Alle afsnit"
 
-#: src/Admin/StatsPage.php:184
+#: src/Admin/StatsPage.php:350
+#: src/Admin/StatsPage.php:757
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:911
+#: src/Admin/StatsPage.php:964
 #: assets/home-feed-block.js:85
 msgid "Show"
 msgstr "Vis"
 
-#: src/Admin/StatsPage.php:185
+#: src/Admin/StatsPage.php:351
 msgid "Export CSV"
 msgstr "Eksportér CSV"
 
-#: src/Admin/StatsPage.php:188
-#: src/Admin/StatsPage.php:285
+#. translators: 1: number of sources, 2: number of articles, 3: number of statements, 4: from date, 5: to date, 6: days
+#: src/Admin/StatsPage.php:353
+#, php-format
+msgid "Data volume: %1$d sources, %2$d articles, %3$d statements from %4$s to %5$s (%6$d days). A share is only shown from 20 statements per source; below that it says \"too little data\"."
+msgstr "Datamængde: %1$d kilder, %2$d artikler, %3$d udsagn fra %4$s til %5$s (%6$d dage). En andel vises først fra 20 udsagn pr. kilde; derunder står \"for lidt data\"."
+
+#: src/Admin/StatsPage.php:355
+#: src/Admin/StatsPage.php:404
+#: src/Admin/StatsPage.php:540
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:765
 #: src/Display/SourceArchive.php:48
 #: src/Sources/SourcePostType.php:29
 msgid "Source"
 msgstr "Kilde"
 
-#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:356
+#: src/Admin/StatsPage.php:398
+#: src/Admin/StatsPage.php:459
+#: src/Admin/StatsPage.php:492
+#: src/Admin/StatsPage.php:540
+#: src/Admin/StatsPage.php:765
+#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:871
 msgid "Articles"
 msgstr "Artikler"
 
-#: src/Admin/StatsPage.php:190
+#: src/Admin/StatsPage.php:357
+#: src/Admin/StatsPage.php:399
+#: src/Admin/StatsPage.php:460
+#: src/Admin/StatsPage.php:493
 msgid "Full text"
 msgstr "Fuld tekst"
 
-#: src/Admin/StatsPage.php:191
+#: src/Admin/StatsPage.php:358
+#: src/Admin/StatsPage.php:400
+#: src/Admin/StatsPage.php:461
 msgid "Statements confirmed"
 msgstr "Bekræftede udsagn"
 
-#: src/Admin/StatsPage.php:192
+#: src/Admin/StatsPage.php:359
+#: src/Admin/StatsPage.php:462
 msgid "Same wording as another source"
 msgstr "Samme ordlyd som en anden kilde"
 
-#: src/Admin/StatsPage.php:194
+#: src/Admin/StatsPage.php:361
+#: src/Admin/StatsPage.php:402
 msgid "Share of first"
 msgstr "Andel af først"
 
-#: src/Admin/StatsPage.php:195
+#: src/Admin/StatsPage.php:362
+#: src/Admin/StatsPage.php:464
+#: src/Admin/StatsPage.php:497
 msgid "Median lag (minutes)"
 msgstr "Medianforsinkelse (minutter)"
 
-#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:371
 msgid "No data yet. The counters are calculated at night; the button below starts the calculation now."
 msgstr "Ingen data endnu. Tællerne beregnes om natten; knappen nedenfor starter beregningen nu."
 
-#: src/Admin/StatsPage.php:210
+#: src/Admin/StatsPage.php:377
 msgid "Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count."
 msgstr "Hastighed bruger tiden i feedet, når den er plausibel, og ellers tidspunktet for den første hentning; begge afhænger af kilden og af, hvor ofte den hentes. Kun begivenheder med mindst to kilder tæller."
 
-#: src/Admin/StatsPage.php:213
+#: src/Admin/StatsPage.php:381
 msgid "Calculate now"
 msgstr "Beregn nu"
 
-#: src/Admin/StatsPage.php:243
+#. translators: 1: standard period in days, 2: comparison period in days
+#: src/Admin/StatsPage.php:394
+#, php-format
+msgid "Comparison: last %1$d days against %2$d days"
+msgstr "Sammenligning: seneste %1$d dage mod %2$d dage"
+
+#: src/Admin/StatsPage.php:396
+msgid "The standard period next to the longer period. Figures follow the same minimum of 20 statements per source, so a cell can say \"too little data\"."
+msgstr "Standardperioden ved siden af den længere periode. Tallene følger samme minimum på 20 udsagn pr. kilde, så en celle kan sige \"for lidt data\"."
+
+#: src/Admin/StatsPage.php:401
+msgid "Same wording"
+msgstr "Samme ordlyd"
+
+#. translators: 1: metric, 2: standard period in days
+#. translators: 1: metric, 2: comparison period in days
+#: src/Admin/StatsPage.php:407
+#: src/Admin/StatsPage.php:409
+#, php-format
+msgid "%1$s (%2$d d)"
+msgstr "%1$s (%2$d d)"
+
+#: src/Admin/StatsPage.php:451
+msgid "Back to all sources"
+msgstr "Tilbage til alle kilder"
+
+#: src/Admin/StatsPage.php:452
+msgid "Key figures, not a judgement of the newsroom. A share is only shown from at least 20 cases; below that it says \"too little data\". Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval."
+msgstr "Nøgletal, ikke en dom over redaktionen. En andel vises først fra 20 tilfælde; derunder står \"for lidt data\". Hurtighed bruger tiden i feedet, når den er plausibel, ellers tiden for den første hentning."
+
+#: src/Admin/StatsPage.php:454
+msgid "This source has no counted articles in the chosen period and filters."
+msgstr "Denne kilde har ingen talte artikler i den valgte periode og de valgte filtre."
+
+#: src/Admin/StatsPage.php:484
+msgid "History"
+msgstr "Historik"
+
+#: src/Admin/StatsPage.php:485
+msgid "Counters per day. The median lag stays empty on days without an event that has a second source."
+msgstr "Tællere pr. dag. Den mediane forsinkelse er tom på dage uden en begivenhed med en anden kilde."
+
+#: src/Admin/StatsPage.php:487
+msgid "No day counted in this period."
+msgstr "Ingen dag talt i denne periode."
+
+#: src/Admin/StatsPage.php:491
+msgid "Day"
+msgstr "Dag"
+
+#: src/Admin/StatsPage.php:494
+msgid "Statements"
+msgstr "Udsagn"
+
+#: src/Admin/StatsPage.php:521
+msgid "Same wording: pairs"
+msgstr "Samme ordlyd: par"
+
+#: src/Admin/StatsPage.php:522
+msgid "Articles in the same cluster: the oldest is the template, the others are derived. Pairs count which source took over from which; the share rests on the derived articles of this source and is only shown from 20 statements and 20 checked cases. A high share is a measurement, not a downgrade of the source."
+msgstr "Artikler i samme klynge: den ældste er skabelonen, de andre er afledt. Parrene tæller, hvilken kilde der overtog fra hvilken; andelen hviler på denne kildes afledte artikler og vises først fra 20 udsagn og 20 kontrollerede tilfælde. En høj andel er en måling, ikke en nedvurdering af kilden."
+
+#: src/Admin/StatsPage.php:523
 msgid "Takes over most often from"
 msgstr "Overtager oftest fra"
 
-#: src/Admin/StatsPage.php:244
+#: src/Admin/StatsPage.php:525
 msgid "Passes on most often to"
 msgstr "Videregiver oftest til"
 
-#: src/Admin/StatsPage.php:264
+#: src/Admin/StatsPage.php:537
+msgid "No pairs in this period."
+msgstr "Ingen par i denne periode."
+
+#: src/Admin/StatsPage.php:542
+msgid "Share of derived"
+msgstr "Andel afledt"
+
+#: src/Admin/StatsPage.php:564
+msgid "Events this source reported first"
+msgstr "Begivenheder, som denne kilde bragte først"
+
+#: src/Admin/StatsPage.php:565
+msgid "Only events with at least two sources count. \"Behind\" is the median of the other sources after the first one, in minutes. The time comes from the feed when it is plausible and otherwise from the first retrieval."
+msgstr "Kun begivenheder med mindst to kilder tæller. \"Bagefter\" er medianen af de andre kilder efter den første, i minutter. Tiden kommer fra feedet, når den er plausibel, ellers fra den første hentning."
+
+#: src/Admin/StatsPage.php:567
+msgid "No such event in this period."
+msgstr "Ingen sådan begivenhed i denne periode."
+
+#: src/Admin/StatsPage.php:571
+msgid "Date"
+msgstr "Dato"
+
+#: src/Admin/StatsPage.php:572
+msgid "Headline"
+msgstr "Overskrift"
+
+#: src/Admin/StatsPage.php:575
+msgid "Behind (minutes)"
+msgstr "Bagefter (minutter)"
+
+#: src/Admin/StatsPage.php:603
 msgid "Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims."
 msgstr "Målt på det håndbekræftede testsæt: hvor ofte en kilde bar en påstand, og hvordan den påstand blev bekræftet. Træfprocenten er andelen af dækkede påstande blandt alle bekræftede påstande, der nævner kilden. En andel vises først fra det angivne antal bekræftede påstande."
 
-#: src/Admin/StatsPage.php:266
+#: src/Admin/StatsPage.php:605
 msgid "No measurement stored yet. Run the command with a confirmed test set, then reload this page."
 msgstr "Der er endnu ikke gemt nogen måling. Kør kommandoen med et bekræftet testsæt, og genindlæs derefter denne side."
 
 #. translators: %s: date and time
-#: src/Admin/StatsPage.php:274
+#: src/Admin/StatsPage.php:613
 #, php-format
 msgid "Measured at %s."
 msgstr "Målt %s."
 
 #. translators: 1: number of confirmed posts, 2: number of skipped posts
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:616
 #, php-format
 msgid "Confirmed posts: %1$d, skipped: %2$d."
 msgstr "Bekræftede indlæg: %1$d, sprunget over: %2$d."
 
 #. translators: %d: minimum number of confirmed claims
-#: src/Admin/StatsPage.php:279
+#: src/Admin/StatsPage.php:618
 #, php-format
 msgid "Minimum per source: %d confirmed claims."
 msgstr "Mindst pr. kilde: %d bekræftede påstande."
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Reliability (set by hand)"
 msgstr "Pålidelighed (sat i hånden)"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Confirmed claims"
 msgstr "Bekræftede påstande"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:175
 msgid "Covered"
 msgstr "Dækket"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Partly"
 msgstr "Delvist"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
 #: src/Display/SidebarWidget.php:193
 msgid "Not verifiable"
 msgstr "Ikke verificerbar"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Hit rate"
 msgstr "Træfprocent"
 
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:630
 msgid "By reliability"
 msgstr "Efter pålidelighed"
 
-#: src/Admin/StatsPage.php:297
+#: src/Admin/StatsPage.php:636
 msgid "Claims confirmed as \"not verifiable\" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself."
 msgstr "Påstande, der er bekræftet som »ikke verificerbare«, nævner ingen kilde i testsættet, så den kolonne fyldes kun, når en rettelse beholder kilden. Pålideligheden sættes i hånden og kontrolleres ikke af selve målingen."
 
-#: src/Admin/StatsPage.php:305
+#: src/Admin/StatsPage.php:644
 msgid "Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both."
 msgstr "Målt ud fra de reelle kald, siden tokenoptællingen begyndte, prissat med den omtrentlige prisliste. Pr. kontrol = omkostning divideret med de afsluttede kontroller med denne model siden da; en kontrol med et nyt forsøg på en stærkere model tæller for begge."
 
-#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:645
 msgid "Tokens"
 msgstr "Tokens"
 
-#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:989
 msgid "Cost (USD)"
 msgstr "Omkostning (USD)"
 
-#: src/Admin/StatsPage.php:306
-#: src/Admin/StatsPage.php:369
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:723
 msgid "Checks"
 msgstr "Kontroller"
 
-#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:645
 msgid "Per check (USD)"
 msgstr "Pr. kontrol (USD)"
 
-#: src/Admin/StatsPage.php:308
+#: src/Admin/StatsPage.php:647
 msgid "No token use measured yet."
 msgstr "Intet tokenforbrug målt endnu."
 
-#: src/Admin/StatsPage.php:325
+#: src/Admin/StatsPage.php:664
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "En breaking-begivenhed tæller som ikke bekræftet, når dens kontrol endte modsigende, ikke verificerbar eller stoppet. En andel vises først fra mindst 20 kontrollerede begivenheder."
 
 #. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
-#: src/Admin/StatsPage.php:327
+#: src/Admin/StatsPage.php:666
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
 msgstr "Breaking-begivenheder: %1$d, kontrolleret: %2$d, ikke bekræftet: %3$d (%4$s)."
 
-#: src/Admin/StatsPage.php:329
+#: src/Admin/StatsPage.php:668
 msgid "Not confirmed"
 msgstr "Ikke bekræftet"
 
-#: src/Admin/StatsPage.php:352
+#: src/Admin/StatsPage.php:691
 msgid "Checked events that ended as \"Single source\" or rest on teasers only. A list to follow up, not a judgement of the sources."
 msgstr "Kontrollerede begivenheder, der endte som \"Enkelt kilde\" eller kun hviler på teasere. En liste til opfølgning, ikke en dom over kilderne."
 
 #. translators: %d: number of events
-#: src/Admin/StatsPage.php:354
+#: src/Admin/StatsPage.php:693
 #, php-format
 msgid "Events: %d"
 msgstr "Begivenheder: %d"
 
-#: src/Admin/StatsPage.php:361
+#: src/Admin/StatsPage.php:700
 msgid "Teaser only"
 msgstr "Kun teaser"
 
-#: src/Admin/StatsPage.php:361
+#: src/Admin/StatsPage.php:700
 #: src/Check/Rating.php:31
 msgid "Single source"
 msgstr "Enkelt kilde"
 
-#: src/Admin/StatsPage.php:368
+#: src/Admin/StatsPage.php:707
 msgid "Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Varighed og fejl i AI-kontrollerne pr. udbyder og model. Andele vises først fra mindst 20 kontroller."
 
-#: src/Admin/StatsPage.php:369
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:989
 msgid "Provider"
 msgstr "Udbyder"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "Median (s)"
 msgstr "Median (s)"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "90th percentile (s)"
 msgstr "90. percentil (s)"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "Errors"
 msgstr "Fejl"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "Kinds of error"
 msgstr "Fejltyper"
 
-#: src/Admin/StatsPage.php:371
-#: src/Admin/StatsPage.php:386
+#: src/Admin/StatsPage.php:710
+#: src/Admin/StatsPage.php:725
 msgid "No checks in this period."
 msgstr "Ingen kontroller i denne periode."
 
-#: src/Admin/StatsPage.php:383
+#: src/Admin/StatsPage.php:722
 msgid "How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Hvor ofte en kontrol krævede en anden runde, blev stoppet, fordi citater ikke blev fundet, eller ikke returnerede gyldig JSON, pr. udbyder og model. Andele vises først fra mindst 20 kontroller."
 
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:723
 msgid "Second round"
 msgstr "Anden runde"
 
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:723
 msgid "Held (quotes not found)"
 msgstr "Stoppet (citater ikke fundet)"
 
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:723
 msgid "No valid JSON"
 msgstr "Ingen gyldig JSON"
+
+#. translators: 1: from date, 2: to date
+#: src/Admin/StatsPage.php:759
+#, php-format
+msgid "Articles per source and section from %1$s to %2$s, counted from the daily counters. A section with only one source is a gap: it rests on one outlet alone."
+msgstr "Artikler pr. kilde og afsnit fra %1$s til %2$s, talt fra dagstællerne. Et afsnit med kun én kilde er et hul: det hviler på ét medie alene."
+
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:829
+msgid "No articles in this period."
+msgstr "Ingen artikler i denne periode."
+
+#. translators: 1: number of values, 2: section
+#: src/Admin/StatsPage.php:767
+#: src/Admin/StatsPage.php:790
+#: src/Admin/StatsPage.php:843
+#: src/Admin/StatsPage.php:847
+#: src/Admin/StatsPage.php:944
+msgid "(no section)"
+msgstr "(intet afsnit)"
+
+#. translators: %d: number of sections not shown
+#: src/Admin/StatsPage.php:781
+#, php-format
+msgid "%d further sections are not shown in the table."
+msgstr "%d flere afsnit vises ikke i tabellen."
+
+#: src/Admin/StatsPage.php:783
+msgid "Sections with one source"
+msgstr "Afsnit med én kilde"
+
+#: src/Admin/StatsPage.php:785
+msgid "Every section has at least two sources in this period."
+msgstr "Hvert afsnit har mindst to kilder i denne periode."
+
+#: src/Admin/StatsPage.php:788
+msgid "Only source"
+msgstr "Eneste kilde"
+
+#: src/Admin/StatsPage.php:808
+#: src/Display/EventList.php:523
+#: src/Focus/Page.php:212
+#: src/Focus/Proposals.php:695
+#: src/Publish/Categories.php:245
+#: src/Publish/Renderer.php:808
+#: src/Publish/Renderer.php:816
+msgid "Country"
+msgstr "Land"
+
+#: src/Admin/StatsPage.php:809
+#: src/Publish/Renderer.php:816
+msgid "Owner"
+msgstr "Ejer"
+
+#: src/Admin/StatsPage.php:816
+msgid "(not set)"
+msgstr "(ikke angivet)"
+
+#. translators: 1: attribute, 2: from date, 3: to date
+#: src/Admin/StatsPage.php:826
+#, php-format
+msgid "Distribution of the articles by %1$s from %2$s to %3$s. Sources without the attribute count as \"not set\". A share is only shown from 20 articles; the weekly figures come from the daily counters."
+msgstr "Fordeling af artiklerne efter %1$s fra %2$s til %3$s. Kilder uden attributten tæller som \"ikke angivet\". En andel vises først fra 20 artikler; ugetallene kommer fra dagstællerne."
+
+#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:980
+msgid "Share"
+msgstr "Andel"
+
+#: src/Admin/StatsPage.php:838
+#: src/Admin/StatsPage.php:937
+msgid "By section"
+msgstr "Pr. afsnit"
+
+#: src/Admin/StatsPage.php:847
+#, php-format
+msgid "%1$d further values in %2$s are not shown."
+msgstr "%1$d flere værdier i %2$s vises ikke."
+
+#: src/Admin/StatsPage.php:852
+#: src/Admin/StatsPage.php:922
+msgid "By week"
+msgstr "Pr. uge"
+
+#: src/Admin/StatsPage.php:855
+msgid "No daily counters in this period."
+msgstr "Ingen dagstællere i denne periode."
+
+#: src/Admin/StatsPage.php:867
+#: src/Admin/StatsPage.php:923
+msgid "Week"
+msgstr "Uge"
+
+#. translators: %d: number of values not shown
+#: src/Admin/StatsPage.php:883
+#, php-format
+msgid "%d further values are not shown in the weekly table."
+msgstr "%d flere værdier vises ikke i ugetabellen."
+
+#. translators: 1: from date, 2: to date
+#: src/Admin/StatsPage.php:913
+#, php-format
+msgid "Overall rating of the checked events from %1$s to %2$s, per week and section. A share is only shown from 20 checked events; below that the table names the count only."
+msgstr "Samlet bedømmelse af de kontrollerede begivenheder fra %1$s til %2$s, pr. uge og afsnit. En andel vises først fra 20 kontrollerede begivenheder; derunder nævner tabellen kun antallet."
+
+#: src/Admin/StatsPage.php:915
+msgid "No checked events in this period."
+msgstr "Ingen kontrollerede begivenheder i denne periode."
+
+#: src/Admin/StatsPage.php:927
+#: src/Admin/StatsPage.php:942
+#: src/Display/EventsWidget.php:23
+#: src/Display/EventsWidget.php:38
+#: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
+msgid "Checked events"
+msgstr "Kontrollerede begivenheder"
+
+#. translators: 1: from date, 2: to date
+#: src/Admin/StatsPage.php:966
+#, php-format
+msgid "Featured images of the posts published from %1$s to %2$s. A share is only shown from 20 posts. The cost is an estimate from the remembered price list; no request is made for it."
+msgstr "Udvalgte billeder til de publicerede indlæg fra %1$s til %2$s. En andel vises først fra 20 indlæg. Omkostningen er et skøn fra den gemte prisliste; der sendes ingen anmodning for det."
+
+#: src/Admin/StatsPage.php:968
+msgid "No published posts in this period."
+msgstr "Ingen publicerede indlæg i denne periode."
+
+#: src/Admin/StatsPage.php:972
+msgid "Image of a source"
+msgstr "Billede af en kilde"
+
+#: src/Admin/StatsPage.php:973
+#: src/Publish/Images.php:119
+#: src/Publish/Images.php:648
+msgid "Wikimedia Commons"
+msgstr "Wikimedia Commons"
+
+#: src/Admin/StatsPage.php:974
+#: src/Publish/ImageRepair.php:226
+#: src/Publish/Images.php:120
+#: src/Publish/Images.php:603
+msgid "AI image"
+msgstr "AI-billede"
+
+#: src/Admin/StatsPage.php:975
+msgid "Focus topic image"
+msgstr "Billede af fokusemnet"
+
+#: src/Admin/StatsPage.php:976
+#: src/Publish/Images.php:122
+msgid "Default image"
+msgstr "Standardbillede"
+
+#: src/Admin/StatsPage.php:977
+msgid "Set by hand"
+msgstr "Sat i hånden"
+
+#: src/Admin/StatsPage.php:978
+msgid "No image"
+msgstr "Intet billede"
+
+#: src/Admin/StatsPage.php:980
+msgid "Kind"
+msgstr "Art"
+
+#: src/Admin/StatsPage.php:986
+msgid "AI images"
+msgstr "AI-billeder"
+
+#. translators: 1: number of AI images, 2: number with a known price, 3: number without a known price, 4: estimated cost, 5: cost per image
+#: src/Admin/StatsPage.php:988
+#, php-format
+msgid "AI images: %1$d, with a known price: %2$d, without a known price: %3$d, estimated cost: %4$s USD, per image: %5$s USD."
+msgstr "AI-billeder: %1$d, med kendt pris: %2$d, uden kendt pris: %3$d, anslået pris: %4$s USD, pr. billede: %5$s USD."
+
+#: src/Admin/StatsPage.php:989
+msgid "With a known price"
+msgstr "Med kendt pris"
+
+#: src/Admin/StatsPage.php:989
+msgid "Per image (USD)"
+msgstr "Pr. billede (USD)"
+
+#: src/Admin/StatsPage.php:991
+msgid "No AI images in this period."
+msgstr "Ingen AI-billeder i denne periode."
+
+#: src/Admin/StatsPage.php:998
+msgid "The default image and \"no image\" are the visible trace of excluded topics and failed steps; the reason is not stored per post. The figures are key figures, not a judgement of the sources."
+msgstr "Standardbilledet og \"intet billede\" er det synlige spor af udelukkede emner og mislykkede trin; årsagen gemmes ikke pr. indlæg. Tallene er nøgletal, ikke en dom over kilderne."
 
 #: src/Admin/WebSourcesAdmin.php:43
 msgid "Feed (RSS or Atom)"
@@ -3560,7 +3951,7 @@ msgstr "Åbn Forbindelser"
 
 #: src/AI/Anthropic.php:42
 #: src/AI/OpenAI.php:34
-#: src/AI/OpenHands.php:80
+#: src/AI/OpenHands.php:84
 #: src/Fetch/Drivers/Tavily.php:58
 #: src/Fetch/Drivers/Yep.php:56
 #: src/Publish/Image/Fal.php:69
@@ -3760,7 +4151,7 @@ msgid "Allowed but not offered by the server: %s"
 msgstr "Tilladt, men tilbydes ikke af serveren: %s"
 
 #: src/AI/Http.php:98
-#: src/AI/OpenHands.php:818
+#: src/AI/OpenHands.php:983
 msgid "The answer contains no valid JSON."
 msgstr "Svaret indeholder ingen gyldig JSON."
 
@@ -3769,7 +4160,7 @@ msgid "Ollama (local)"
 msgstr "Ollama (lokal)"
 
 #: src/AI/Ollama.php:36
-#: src/AI/OpenHands.php:79
+#: src/AI/OpenHands.php:83
 msgid "Server URL"
 msgstr "Server-URL"
 
@@ -3903,203 +4294,235 @@ msgstr "Serveren kan nås, men modellen %s tilbydes ikke."
 msgid "Connected, %d models available."
 msgstr "Forbundet, %d modeller tilgængelige."
 
-#: src/AI/OpenHands.php:81
-msgid "Model as provider/model (empty = account default)"
-msgstr "Model som udbyder/model (tom = kontoens standard)"
+#: src/AI/OpenHands.php:85
+msgid "Model as provider/model (empty = account default). A change applies at the next \"Initialize\"; a running base session keeps its model."
+msgstr "Model som udbyder/model (tom = kontoens standard). En ændring gælder ved næste \"Initialisér\"; en kørende basissession beholder sin model."
 
-#: src/AI/OpenHands.php:83
+#: src/AI/OpenHands.php:87
 msgid "Tools: let the agent use the connectors set up in OpenHands (applies to the next \"Initialize\")"
 msgstr "Værktøjer: lad agenten bruge de connectore, der er opsat i OpenHands (gælder for næste \"Initialisér\")"
 
-#: src/AI/OpenHands.php:87
+#: src/AI/OpenHands.php:91
 msgid "Off (no tools)"
 msgstr "Fra (ingen værktøjer)"
 
-#: src/AI/OpenHands.php:88
+#: src/AI/OpenHands.php:92
 msgid "On"
 msgstr "Til"
 
-#: src/AI/OpenHands.php:92
+#: src/AI/OpenHands.php:96
 msgid "Waiting time for the start of sandbox and anchor conversation"
 msgstr "Ventetid på start af sandkasse og ankersamtale"
 
-#: src/AI/OpenHands.php:96
+#: src/AI/OpenHands.php:100
 msgid "2 minutes"
 msgstr "2 minutter"
 
-#: src/AI/OpenHands.php:97
+#: src/AI/OpenHands.php:101
 msgid "3 minutes (default)"
 msgstr "3 minutter (standard)"
 
-#: src/AI/OpenHands.php:98
-#: src/AI/OpenHands.php:107
+#: src/AI/OpenHands.php:102
+#: src/AI/OpenHands.php:111
 msgid "5 minutes"
 msgstr "5 minutter"
 
-#: src/AI/OpenHands.php:99
+#: src/AI/OpenHands.php:103
 msgid "10 minutes"
 msgstr "10 minutter"
 
-#: src/AI/OpenHands.php:103
+#: src/AI/OpenHands.php:107
 msgid "Waiting time for an answer without any sign of life in the event log (it restarts with every new event)"
 msgstr "Ventetid på et svar uden livstegn i hændelsesloggen (den starter forfra ved hver ny hændelse)"
 
-#: src/AI/OpenHands.php:108
+#: src/AI/OpenHands.php:112
 msgid "10 minutes (default)"
 msgstr "10 minutter (standard)"
 
-#: src/AI/OpenHands.php:109
+#: src/AI/OpenHands.php:113
 msgid "15 minutes"
 msgstr "15 minutter"
 
-#: src/AI/OpenHands.php:110
+#: src/AI/OpenHands.php:114
 msgid "30 minutes"
 msgstr "30 minutter"
 
-#: src/AI/OpenHands.php:124
+#: src/AI/OpenHands.php:128
 msgid "or your own server"
 msgstr "eller din egen server"
 
-#: src/AI/OpenHands.php:125
+#: src/AI/OpenHands.php:129
 msgid "Checks and grouping decisions by an agent in a sandbox conversation."
 msgstr "Kontroller og grupperingsbeslutninger med en agent i en sandkassesamtale."
 
-#: src/AI/OpenHands.php:126
+#: src/AI/OpenHands.php:130
 msgid "Titles and texts of the reports of an event, sent to a sandbox conversation in your account."
 msgstr "Titler og tekster på en begivenheds rapporter, sendt til en sandkassesamtale på din konto."
 
-#: src/AI/OpenHands.php:145
+#: src/AI/OpenHands.php:149
 msgid "Key valid. Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Nøgle gyldig. Sandkasse og ankersamtale mangler: klik på \"Initialisér\"."
 
-#: src/AI/OpenHands.php:149
+#: src/AI/OpenHands.php:153
 msgid "The anchor conversation no longer exists. Please initialize again."
 msgstr "Ankersamtalen findes ikke længere. Initialisér igen."
 
 #. translators: 1: number of running sessions, 2: limit
-#: src/AI/OpenHands.php:353
+#: src/AI/OpenHands.php:420
 #, php-format
 msgid "OpenHands: %1$d sessions are already running (limit %2$d). No new start; finish or delete a session first."
 msgstr "OpenHands: %1$d sessioner kører allerede (grænse %2$d). Ingen ny start; afslut eller slet først en session."
 
-#: src/AI/OpenHands.php:357
+#: src/AI/OpenHands.php:424
 msgid "OpenHands: no sandbox start left today. Running sessions stay usable; a new start is possible again after the reset."
 msgstr "OpenHands: ingen sandkassestart tilbage i dag. Kørende sessioner kan stadig bruges; en ny start er mulig igen efter nulstillingen."
 
-#: src/AI/OpenHands.php:362
+#: src/AI/OpenHands.php:429
 msgid "OpenHands: the sandbox was created without an ID."
 msgstr "OpenHands: sandkassen blev oprettet uden ID."
 
 #. translators: %s: error detail
-#: src/AI/OpenHands.php:416
+#: src/AI/OpenHands.php:484
 #, php-format
 msgid "OpenHands: start failed. %s"
 msgstr "OpenHands: starten mislykkedes. %s"
 
-#: src/AI/OpenHands.php:419
+#: src/AI/OpenHands.php:487
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: ankersamtalen starter ikke."
 
-#: src/AI/OpenHands.php:450
+#: src/AI/OpenHands.php:532
 msgid "Not checked yet: press \"Check key and rights\" to read the state."
 msgstr "Ikke kontrolleret endnu: tryk på \"Kontrollér nøgle og rettigheder\" for at læse tilstanden."
 
-#: src/AI/OpenHands.php:467
+#: src/AI/OpenHands.php:549
 msgid "The base session no longer exists: press \"Rebuild\"."
 msgstr "Basissessionen findes ikke længere: tryk på \"Genopbyg\"."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:472
+#: src/AI/OpenHands.php:554
 #, php-format
 msgid "The sandbox is in state %s: press \"Rebuild\"."
 msgstr "Sandkassen er i tilstanden %s: tryk på \"Genopbyg\"."
 
-#: src/AI/OpenHands.php:475
+#: src/AI/OpenHands.php:557
 msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
 msgstr "Basissessionen har ikke svaret på den seneste opgave endnu: et sent svar samles op ved næste kørsel."
 
-#: src/AI/OpenHands.php:478
+#: src/AI/OpenHands.php:560
 msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
 msgstr "Sandkassen er sat på pause: \"Genoptag\" vækker den, det gør den næste kontrol også."
 
-#: src/AI/OpenHands.php:481
+#: src/AI/OpenHands.php:563
 msgid "The sandbox is running and the base session answers."
 msgstr "Sandkassen kører, og basissessionen svarer."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:485
+#: src/AI/OpenHands.php:567
 #, php-format
 msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
 msgstr "Sandkassen er i tilstanden %s: tryk på \"Kontrollér nøgle og rettigheder\" for at læse den igen."
 
-#: src/AI/OpenHands.php:526
+#: src/AI/OpenHands.php:605
+msgid "Sessions: not readable right now (the session search did not answer)."
+msgstr "Sessioner: ikke læsbare lige nu (sessionsøgningen svarede ikke)."
+
+#. translators: 1: running sessions, 2: limit
+#: src/AI/OpenHands.php:613
+#, php-format
+msgid "Sessions: %1$d of %2$d running. No new start until one ends; running sessions stay usable."
+msgstr "Sessioner: %1$d af %2$d kører. Ingen ny start, før en slutter; kørende sessioner kan stadig bruges."
+
+#. translators: 1: running sessions, 2: limit
+#: src/AI/OpenHands.php:616
+#, php-format
+msgid "Sessions: %1$d of %2$d running."
+msgstr "Sessioner: %1$d af %2$d kører."
+
+#. translators: %s: model
+#: src/AI/OpenHands.php:637
+#, php-format
+msgid "Model: %s, handed over at the last start."
+msgstr "Model: %s, overgivet ved den sidste start."
+
+#. translators: 1: model at the last start, 2: model in the setting
+#: src/AI/OpenHands.php:640
+#, php-format
+msgid "Model handover: the base session was started with %1$s and keeps it. The setting now names %2$s: press \"Rebuild\" to start a new base session with %2$s."
+msgstr "Modeloverdragelse: basissessionen blev startet med %1$s og beholder det. Indstillingen nævner nu %2$s: tryk \"Genopbyg\" for at starte en ny basissession med %2$s."
+
+#: src/AI/OpenHands.php:649
+msgid "the account default"
+msgstr "kontoens standard"
+
+#: src/AI/OpenHands.php:691
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands er ikke initialiseret endnu (sandkasse og ankersamtale mangler)."
 
-#: src/AI/OpenHands.php:533
+#: src/AI/OpenHands.php:698
 msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
 msgstr "OpenHands: ankersamtalen findes ikke længere. Initialisér igen."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:541
+#: src/AI/OpenHands.php:706
 #, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr "OpenHands: sandkassen er i tilstanden %s. Initialisér igen."
 
-#: src/AI/OpenHands.php:549
+#: src/AI/OpenHands.php:714
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: sandkassen bliver ikke klar."
 
-#: src/AI/OpenHands.php:567
+#: src/AI/OpenHands.php:732
 msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
 msgstr "OpenHands: der findes endnu ingen sandkasse. Tryk på \"Genopbyg\" for at oprette en."
 
-#: src/AI/OpenHands.php:571
+#: src/AI/OpenHands.php:736
 msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
 msgstr "OpenHands: sandkassen findes ikke længere. Tryk på \"Genopbyg\"."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:575
+#: src/AI/OpenHands.php:740
 #, php-format
 msgid "OpenHands: waking the sandbox failed (HTTP %d)."
 msgstr "OpenHands: vækning af sandkassen mislykkedes (HTTP %d)."
 
-#: src/AI/OpenHands.php:744
+#: src/AI/OpenHands.php:909
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr "OpenHands: ankersamtalen er væk. Initialisér igen."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:748
+#: src/AI/OpenHands.php:913
 #, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr "OpenHands: afsendelsen mislykkedes (HTTP %d)."
 
 #. translators: %s: time of day
-#: src/AI/OpenHands.php:776
+#: src/AI/OpenHands.php:941
 #, php-format
 msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
 msgstr "OpenHands: svaret på en tidligere opgave afventes stadig (siden %s). Der sendes ingen ny opgave imens."
 
-#: src/AI/OpenHands.php:879
+#: src/AI/OpenHands.php:1044
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr "OpenHands: kørslen sluttede med en fejl (ConversationErrorEvent)."
 
 #. translators: %d: minutes
-#: src/AI/OpenHands.php:893
+#: src/AI/OpenHands.php:1058
 #, php-format
 msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
 msgstr "OpenHands: intet svar og intet livstegn i %d minutter. Opgaven forbliver afventende; en senere kørsel samler et sent svar op."
 
-#: src/AI/OpenHands.php:1149
+#: src/AI/OpenHands.php:1334
 msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
 msgstr "Nøgle gyldig. Sandkasse og ankersamtale mangler stadig: klik på \"Initialisér\"."
 
-#: src/AI/OpenHands.php:1153
+#: src/AI/OpenHands.php:1338
 msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
 msgstr "Nøgle gyldig, men ankersamtalen findes ikke længere. Initialisér igen."
 
 #. translators: 1: sandbox state, 2: seconds until the answer
-#: src/AI/OpenHands.php:1167
+#: src/AI/OpenHands.php:1352
 #, php-format
 msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
 msgstr "Nøgle gyldig, ankersamtalen findes, sandkasse %1$s, testopgaven blev besvaret efter %2$d s."
@@ -4114,30 +4537,30 @@ msgstr "Værktøjer er slået fra eller ufuldstændige: de kræver https-adresse
 msgid "Today: %1$d of %2$d checks with tools, %3$s of %4$s (approximate, converted from US dollars)."
 msgstr "I dag: %1$d af %2$d kontroller med værktøjer, %3$s af %4$s (omtrentligt, omregnet fra amerikanske dollars)."
 
-#: src/AI/Warmup.php:102
+#: src/AI/Warmup.php:88
 msgid "Sandbox and anchor conversation are running."
 msgstr "Sandkasse og ankersamtale kører."
 
-#: src/AI/Warmup.php:104
+#: src/AI/Warmup.php:90
 msgid "Sandbox and anchor conversation were sleeping and are being woken in the background."
 msgstr "Sandkasse og ankersamtale sov og vækkes i baggrunden."
 
 #. translators: %s: sandbox state
-#: src/AI/Warmup.php:107
+#: src/AI/Warmup.php:93
 #, php-format
 msgid "Sandbox is starting (state %s)."
 msgstr "Sandkassen starter (tilstand %s)."
 
-#: src/AI/Warmup.php:107
+#: src/AI/Warmup.php:93
 msgid "Sandbox is starting."
 msgstr "Sandkassen starter."
 
-#: src/AI/Warmup.php:110
+#: src/AI/Warmup.php:96
 msgid "No API key entered for OpenHands."
 msgstr "Ingen API-nøgle indtastet til OpenHands."
 
 #. translators: %s: sandbox state
-#: src/AI/Warmup.php:117
+#: src/AI/Warmup.php:103
 #, php-format
 msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Sandkassen er i tilstanden %s: klik på \"Initialisér igen\"."
@@ -4262,16 +4685,13 @@ msgstr "Stoppet"
 msgid "Correct"
 msgstr "Korrekt"
 
-
 #: src/Check/Review.php:52
 msgid "Wrong"
 msgstr "Forkert"
 
-
 #: src/Check/Review.php:53
 msgid "Not checkable"
 msgstr "Ikke kontrollerbar"
-
 
 #: src/Connections/Gate.php:64
 msgid "Connection is switched off."
@@ -4531,7 +4951,7 @@ msgstr "Officiel bekræftelse fra %s"
 #. translators: %d: number of reports
 #: src/Display/EventAccordion.php:65
 #: src/Focus/FocusList.php:277
-#: src/Focus/Page.php:161
+#: src/Focus/Page.php:174
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
@@ -4554,54 +4974,38 @@ msgstr "understøtter delvist"
 msgid "No checked events match."
 msgstr "Ingen kontrollerede begivenheder matcher."
 
-#: src/Display/EventList.php:336
+#: src/Display/EventList.php:337
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Automatisk konsistens- og beviskontrol på tværs af de nævnte kilder, ikke en uafhængig fastslåelse af sandheden."
 
 #. translators: %d: number of further events in the accordion.
-#: src/Display/EventList.php:358
+#: src/Display/EventList.php:360
 #, php-format
 msgid "%d more"
 msgid_plural "%d more"
 msgstr[0] "%d mere"
 msgstr[1] "%d mere"
 
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Claims backed"
 msgstr "Understøttede udsagn"
 
-#: src/Display/EventList.php:518
-#: src/Focus/Page.php:199
-#: src/Focus/Proposals.php:695
-#: src/Publish/Categories.php:245
-#: src/Publish/Renderer.php:808
-#: src/Publish/Renderer.php:816
-msgid "Country"
-msgstr "Land"
-
-#: src/Display/EventList.php:520
-#: src/Focus/Page.php:196
+#: src/Display/EventList.php:525
+#: src/Focus/Page.php:209
 msgid "Filter events"
 msgstr "Filtrer begivenheder"
 
-#: src/Display/EventList.php:523
-#: src/Focus/Page.php:201
-#: src/Focus/Page.php:209
+#: src/Display/EventList.php:528
+#: src/Focus/Page.php:214
+#: src/Focus/Page.php:222
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Alle"
 
-#: src/Display/EventList.php:529
-#: src/Focus/Page.php:214
+#: src/Display/EventList.php:534
+#: src/Focus/Page.php:227
 msgid "Filter"
 msgstr "Filter"
-
-#: src/Display/EventsWidget.php:23
-#: src/Display/EventsWidget.php:38
-#: src/Display/EventsWidget.php:63
-#: assets/events-block.js:5
-msgid "Checked events"
-msgstr "Kontrollerede begivenheder"
 
 #: src/Display/EventsWidget.php:25
 #: assets/events-block.js:6
@@ -5038,7 +5442,7 @@ msgid "Add to menu"
 msgstr "Føj til menu"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:159
+#: src/Focus/Page.php:172
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -5046,17 +5450,17 @@ msgstr[0] "%d begivenhed"
 msgstr[1] "%d begivenheder"
 
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:164
+#: src/Focus/Page.php:177
 #, php-format
 msgid "claims backed: %s"
 msgstr "understøttede udsagn: %s"
 
-#: src/Focus/Page.php:209
+#: src/Focus/Page.php:222
 #: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Periode"
 
-#: src/Focus/Page.php:292
+#: src/Focus/Page.php:305
 msgid "Open the focus topic page"
 msgstr "Åbn fokusemnets side"
 
@@ -5177,6 +5581,67 @@ msgstr "Forhåndsvisning for %1$s: %2$d af %3$d kandidatindlæg ville blive kont
 #: src/Focus/Reassign.php:606
 msgid "Start the check"
 msgstr "Start kontrollen"
+
+#: src/Frontend/BlocksyHome.php:53
+#: src/Frontend/BlocksyHome.php:133
+msgid "FactChecker Start Page"
+msgstr "FactChecker-startside"
+
+#: src/Frontend/BlocksyHome.php:54
+msgid "Takes effect with the Blocksy theme when the start page shows the latest posts. A static start page uses the page layout instead."
+msgstr "Virker med Blocksy-temaet, når startsiden viser de nyeste indlæg. En statisk startside bruger i stedet sidelayoutet."
+
+#: src/Frontend/BlocksyHome.php:62
+msgid "Start Page Layout"
+msgstr "Layout for startsiden"
+
+#: src/Frontend/BlocksyHome.php:64
+msgid "Choose what the Blocksy start page shows. \"Blog Posts\" keeps the theme listing; \"FactChecker Start Page\" replaces it with the feed [factchecker_home_feed]."
+msgstr "Vælg, hvad Blocksy-startsiden viser. \"Blogindlæg\" beholder temaets liste; \"FactChecker-startside\" erstatter den med feedet [factchecker_home_feed]."
+
+#: src/Frontend/BlocksyHome.php:82
+msgid "Start Page"
+msgstr "Startside"
+
+#: src/Frontend/BlocksyHome.php:103
+msgid "Show the feed automatically"
+msgstr "Vis feedet automatisk"
+
+#: src/Frontend/BlocksyHome.php:104
+msgid "Turn this off when you place the shortcode [factchecker_home_feed] or the block yourself."
+msgstr "Slå dette fra, når du selv placerer shortcoden [factchecker_home_feed] eller blokken."
+
+#: src/Frontend/BlocksyHome.php:129
+msgid "Blog Posts"
+msgstr "Blogindlæg"
+
+#: src/Frontend/BlocksyPost.php:56
+msgid "FactChecker Single Post"
+msgstr "FactChecker-enkeltindlæg"
+
+#: src/Frontend/BlocksyPost.php:57
+msgid "Takes effect with the Blocksy theme on single blog posts. Pages, archives and other post types keep their theme layout."
+msgstr "Virker med Blocksy-temaet på enkelte blogindlæg. Sider, arkiver og andre indlægstyper beholder temaets layout."
+
+#: src/Frontend/BlocksyPost.php:65
+msgid "Single Post Layout"
+msgstr "Layout for enkeltindlæg"
+
+#: src/Frontend/BlocksyPost.php:67
+msgid "Choose what a single blog post shows. \"Blocksy Post\" keeps the theme layout; \"FactChecker Post\" replaces it with the plugin layout."
+msgstr "Vælg, hvad et enkelt blogindlæg viser. \"Blocksy-indlæg\" beholder temaets layout; \"FactChecker-indlæg\" erstatter det med plugin'ets layout."
+
+#: src/Frontend/BlocksyPost.php:85
+msgid "Single Post"
+msgstr "Enkeltindlæg"
+
+#: src/Frontend/BlocksyPost.php:113
+msgid "Blocksy Post"
+msgstr "Blocksy-indlæg"
+
+#: src/Frontend/BlocksyPost.php:117
+msgid "FactChecker Post"
+msgstr "FactChecker-indlæg"
 
 #: src/Help/Content.php:47
 msgid "At the moment a model on our own server does this work, so the texts do not leave our infrastructure."
@@ -5375,7 +5840,6 @@ msgstr "Ventelister og rapporter fra seneste kørsel"
 #: src/Maintenance/Reset.php:44
 msgid "Approval queue, the summaries of the last runs and the run history."
 msgstr "Godkendelseskø, resuméerne af de seneste kørsler og kørselshistorikken."
-
 
 #: src/Maintenance/Reset.php:45
 msgid "Cost and usage counters"
@@ -5869,11 +6333,6 @@ msgstr "kildebillede"
 msgid "Commons image"
 msgstr "Commons-billede"
 
-#: src/Publish/ImageRepair.php:226
-#: src/Publish/Images.php:438
-msgid "AI image"
-msgstr "AI-billede"
-
 #: src/Publish/ImageRepair.php:227
 msgid "default image"
 msgstr "standardbillede"
@@ -5968,89 +6427,101 @@ msgstr "ingen grund i kontrollen"
 msgid "The first %d posts are listed."
 msgstr "De første %d indlæg er vist."
 
-#: src/Publish/Images.php:55
+#: src/Publish/Images.php:58
 msgid "image of a source, otherwise an AI image, otherwise a Commons image"
 msgstr "billede fra en kilde, ellers et AI-billede, ellers et Commons-billede"
 
-#: src/Publish/Images.php:56
+#: src/Publish/Images.php:59
 msgid "image of a source, otherwise a Commons image, otherwise an AI image"
 msgstr "billede fra en kilde, ellers et Commons-billede, ellers et AI-billede"
 
-#: src/Publish/Images.php:57
+#: src/Publish/Images.php:60
 msgid "image of a source only"
 msgstr "kun billede fra en kilde"
 
-#: src/Publish/Images.php:58
+#: src/Publish/Images.php:61
 msgid "no featured images"
 msgstr "ingen fremhævede billeder"
 
-#: src/Publish/Images.php:169
+#: src/Publish/Images.php:118
+msgid "Source image"
+msgstr "Kildebillede"
+
+#: src/Publish/Images.php:121
+msgid "Focus image"
+msgstr "Fokusbillede"
+
+#: src/Publish/Images.php:295
 msgid "Light mosaic"
 msgstr "Lys mosaik"
 
-#: src/Publish/Images.php:170
+#: src/Publish/Images.php:296
 msgid "Network (dark)"
 msgstr "Netværk (mørk)"
 
-#: src/Publish/Images.php:171
+#: src/Publish/Images.php:297
 msgid "Convergence (dark)"
 msgstr "Konvergens (mørk)"
 
-#: src/Publish/Images.php:224
+#: src/Publish/Images.php:350
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: standardbillede"
 
-#: src/Publish/Images.php:227
+#: src/Publish/Images.php:353
 msgid "Neutral decorative image"
 msgstr "Neutralt dekorativt billede"
 
-#: src/Publish/Images.php:410
+#: src/Publish/Images.php:571
 msgid "AI-generated image:"
 msgstr "AI-genereret billede:"
 
-#: src/Publish/Images.php:421
+#: src/Publish/Images.php:582
 msgid "AI-generated image, not a real photo."
 msgstr "AI-genereret billede, ikke et rigtigt foto."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:425
+#: src/Publish/Images.php:586
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Billede: %s (kildebillede, ophavsret hos ejeren)"
 
+#. translators: %s: focus topic
+#: src/Publish/Images.php:590
+#, php-format
+msgid "Image: %s (image of the focus topic)"
+msgstr "Billede: %s (billede af fokusemnet)"
+
 #. translators: %s: outlet
-#: src/Publish/Images.php:442
+#. translators: %s: focus topic
+#: src/Publish/Images.php:607
+#: src/Publish/Images.php:611
 #, php-format
 msgid "Image: %s"
 msgstr "Billede: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:455
+#: src/Publish/Images.php:624
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Symbolbillede. Foto: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:465
+#: src/Publish/Images.php:634
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Symbolbillede: %s"
 
-#: src/Publish/Images.php:479
-msgid "Wikimedia Commons"
-msgstr "Wikimedia Commons"
-
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:481
+#: src/Publish/Images.php:650
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Symbolbillede. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:1055
+#: src/Publish/Images.php:1235
 msgid "The AI mark could not be added to the image."
 msgstr "AI-markeringen kunne ikke tilføjes til billedet."
 
-#: src/Publish/Images.php:1065
+#: src/Publish/Images.php:1245
 msgid "The image service returned no usable image."
 msgstr "Billedtjenesten returnerede intet brugbart billede."
 
@@ -6278,10 +6749,6 @@ msgid "Outlet"
 msgstr "Medie"
 
 #: src/Publish/Renderer.php:816
-msgid "Owner"
-msgstr "Ejer"
-
-#: src/Publish/Renderer.php:816
 msgid "First report"
 msgstr "Første rapport"
 
@@ -6399,96 +6866,77 @@ msgstr "Beregner de relaterede rapporter for indlæg, der endnu ikke har nogen g
 msgid "Fetch"
 msgstr "Hentning"
 
-
 #: src/Run/RunLog.php:31
 msgid "Grouping"
 msgstr "Gruppering"
-
 
 #: src/Run/RunLog.php:46
 msgid "sources"
 msgstr "kilder"
 
-
 #: src/Run/RunLog.php:47
 msgid "new reports"
 msgstr "nye indlæg"
-
 
 #: src/Run/RunLog.php:48
 msgid "updated reports"
 msgstr "opdaterede indlæg"
 
-
 #: src/Run/RunLog.php:49
 msgid "article texts"
 msgstr "artikeltekster"
-
 
 #: src/Run/RunLog.php:50
 msgid "removed reports"
 msgstr "fjernede indlæg"
 
-
 #: src/Run/RunLog.php:53
 msgid "reports"
 msgstr "indlæg"
-
 
 #: src/Run/RunLog.php:54
 msgid "events"
 msgstr "begivenheder"
 
-
 #: src/Run/RunLog.php:55
 msgid "borderline cases decided by the AI"
 msgstr "grænsetilfælde afgjort af AI'en"
-
 
 #: src/Run/RunLog.php:56
 msgid "alerts assigned"
 msgstr "tildelte advarsler"
 
-
 #: src/Run/RunLog.php:59
 msgid "marks ended"
 msgstr "afsluttede markeringer"
-
 
 #: src/Run/RunLog.php:60
 msgid "provisional posts retried"
 msgstr "foreløbige indlæg forsøgt igen"
 
-
 #: src/Run/RunLog.php:63
 msgid "checked"
 msgstr "kontrolleret"
-
 
 #: src/Run/RunLog.php:64
 msgid "held"
 msgstr "tilbageholdt"
 
-
 #: src/Run/RunLog.php:65
 msgid "errors"
 msgstr "fejl"
-
 
 #: src/Run/RunLog.php:68
 msgid "created"
 msgstr "oprettet"
 
-
 #: src/Run/RunLog.php:69
 msgid "updated"
 msgstr "opdateret"
 
-
 #: src/Run/RunLog.php:70
 msgid "follow-ups"
 msgstr "opfølgninger"
-
 
 #: src/Run/Triggers.php:126
 msgid "Run finished."
@@ -6867,56 +7315,45 @@ msgstr "Oversigt over fokusemner med billeder, titler og tællere."
 msgid "Front page feed"
 msgstr "Forsidefeed"
 
-
 #: assets/home-feed-block.js:19
 msgid "Rows of cards and lists with the latest reports."
 msgstr "Rækker med kort og lister med de nyeste indlæg."
-
 
 #: assets/home-feed-block.js:43
 msgid "Rows"
 msgstr "Rækker"
 
-
 #: assets/home-feed-block.js:45
 msgid "Number of rows"
 msgstr "Antal rækker"
-
 
 #: assets/home-feed-block.js:52
 msgid "Cycle of rows"
 msgstr "Cyklus for rækker"
 
-
 #: assets/home-feed-block.js:55
 msgid "One row per entry: cards3 for three cards, list5 for five list lines. The cycle repeats until the number of rows is reached."
 msgstr "Én post pr. række: cards3 til tre kort, list5 til fem listelinjer. Cyklussen gentages, indtil antallet af rækker er nået."
-
 
 #: assets/home-feed-block.js:62
 msgid "Columns"
 msgstr "Kolonner"
 
-
 #: assets/home-feed-block.js:67
 msgid "0 keeps the default look: three columns, four cards side by side."
 msgstr "0 bevarer standardudseendet: tre kolonner, fire kort side om side."
-
 
 #: assets/home-feed-block.js:80
 msgid "Subtitle"
 msgstr "Undertekst"
 
-
 #: assets/home-feed-block.js:84
 msgid "Automatic: lists only"
 msgstr "Automatisk: kun lister"
 
-
 #: assets/home-feed-block.js:90
 msgid "Show date"
 msgstr "Vis dato"
-
 
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
