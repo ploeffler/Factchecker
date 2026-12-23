@@ -43,6 +43,15 @@ final class DisplayTest extends TestCase {
 		$this->assertSame( '<p>none</p>', Style::apply( '<p>none</p>' ) );
 	}
 
+	public function test_event_accordions_sit_side_by_side_over_the_full_row(): void {
+		$css = Style::focus_list_css();
+		$this->assertMatchesRegularExpression( '~\.fc-accordions\s*\{[^}]*display:\s*grid~', $css );
+		$this->assertMatchesRegularExpression( '~\.fc-accordions\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)~', $css );
+		$this->assertMatchesRegularExpression( '~@container \(max-width: 34rem\) \{[^}]*\.fc-accordions\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)~s', $css );
+		$this->assertStringContainsString( '.fc-events tr.fc-events-has-details > td', $css );
+		$this->assertStringContainsString( '.fc-events td.fc-events-details', $css );
+	}
+
 	public function test_preview_renders_every_style_in_light_and_dark(): void {
 		foreach ( array_keys( Style::choices() ) as $key ) {
 			$html = Style::preview( (string) $key );
