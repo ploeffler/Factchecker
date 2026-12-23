@@ -74,17 +74,52 @@ final class TranslationTest extends TestCase {
 		$pot = self::entries( self::DIR . 'cross-source-fact-check.pot' );
 		$po  = self::entries( self::DIR . "cross-source-fact-check-$locale.po" );
 		$this->assertNotEmpty( $pot );
-		foreach ( array_keys( $pot ) as $msgid ) {
-			$this->assertArrayHasKey( $msgid, $po, "$locale missing: $msgid" );
-			$this->assertCount( count( $pot[ $msgid ] ) > 1 ? $forms : 1, $po[ $msgid ], "$locale plural forms: $msgid" );
+		// Only the first offenders are compared: with more than 1500 strings, comparing the
+		// whole arrays costs more time than the check itself.
+		$missing = array();
+		$wrong   = array();
+		$empty   = array();
+		$marks   = array();
+		foreach ( $pot as $msgid => $forms_expected ) {
+			if ( ! isset( $po[ $msgid ] ) ) {
+				$missing[] = $msgid;
+				continue;
+			}
+			if ( count( $po[ $msgid ] ) !== ( count( $forms_expected ) > 1 ? $forms : 1 ) ) {
+				$wrong[] = $msgid;
+			}
 			foreach ( $po[ $msgid ] as $translation ) {
-				$this->assertNotSame( '', $translation, "$locale untranslated: $msgid" );
-				preg_match_all( '/%(\d\$)?[sd]/', $msgid, $a );
-				preg_match_all( '/%(\d\$)?[sd]/', $translation, $b );
-				$this->assertEqualsCanonicalizing( array_unique( $a[0] ), array_unique( $b[0] ), "$locale placeholders: $msgid" );
+				if ( '' === $translation ) {
+					$empty[] = $msgid;
+					continue;
+				}
+				preg_match_all( '/%(\d\$)?[sd]/', $msgid, $in_template );
+				preg_match_all( '/%(\d\$)?[sd]/', $translation, $in_translation );
+				$wanted = array_values( array_unique( $in_template[0] ) );
+				$found  = array_values( array_unique( $in_translation[0] ) );
+				sort( $wanted );
+				sort( $found );
+				if ( $wanted !== $found ) {
+					$marks[] = $msgid;
+				}
 			}
 		}
-		$this->assertSame( array_keys( $pot ), array_keys( array_intersect_key( $po, $pot ) ), "$locale has the same order and no extra strings" );
+		$this->assertSame( array(), array_slice( $missing, 0, 5 ), "$locale missing: " . implode( ' | ', array_slice( $missing, 0, 5 ) ) );
+		$this->assertSame( array(), array_slice( $wrong, 0, 5 ), "$locale plural forms: " . implode( ' | ', array_slice( $wrong, 0, 5 ) ) );
+		$this->assertSame( array(), array_slice( array_values( array_unique( $empty ) ), 0, 5 ), "$locale untranslated: " . implode( ' | ', array_slice( array_unique( $empty ), 0, 5 ) ) );
+		$this->assertSame( array(), array_slice( array_values( array_unique( $marks ) ), 0, 5 ), "$locale placeholders: " . implode( ' | ', array_slice( array_unique( $marks ), 0, 5 ) ) );
+		$extra = array_values( array_diff( array_keys( $po ), array_keys( $pot ) ) );
+		$this->assertSame( array(), array_slice( $extra, 0, 5 ), "$locale has strings the template does not: " . implode( ' | ', array_slice( $extra, 0, 5 ) ) );
+		// The order of the shared strings stays the order of the template.
+		$order = array_keys( array_intersect_key( $po, $pot ) );
+		$first = null;
+		foreach ( array_keys( $pot ) as $i => $msgid ) {
+			if ( ( $order[ $i ] ?? null ) !== $msgid ) {
+				$first = $msgid;
+				break;
+			}
+		}
+		$this->assertNull( $first, "$locale changes the order at: $first" );
 		$this->assertCount( count( $pot ), $po, "$locale has strings the template does not" );
 		$this->assertFileExists( self::DIR . "cross-source-fact-check-$locale.mo" );
 		$this->assertCount( 7, glob( self::DIR . "cross-source-fact-check-$locale-*.json" ), "$locale needs a JSON file per block script" );
