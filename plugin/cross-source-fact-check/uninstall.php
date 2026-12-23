@@ -18,6 +18,8 @@ delete_option( 'factchecker_last_group_summary' );
 delete_option( 'factchecker_last_check_summary' );
 delete_option( 'factchecker_last_publish_summary' );
 delete_option( 'factchecker_last_breaking_summary' );
+delete_option( 'factchecker_run_log' );
+delete_option( 'factchecker_run_log_limit' );
 delete_option( 'factchecker_claimreview' );
 delete_option( 'factchecker_target_language' );
 delete_option( 'factchecker_filter_rules' );

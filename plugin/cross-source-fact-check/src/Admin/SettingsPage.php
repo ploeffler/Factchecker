@@ -32,6 +32,7 @@ use Factchecker\Focus\Menu;
 use Factchecker\Focus\Proposals;
 use Factchecker\Lang\Target;
 use Factchecker\Maintenance\Reset;
+use Factchecker\Run\RunLog;
 use Factchecker\Run\Triggers;
 
 defined( 'ABSPATH' ) || exit;
@@ -61,6 +62,7 @@ final class SettingsPage {
 	public static function numbers(): array {
 		return array(
 			'factchecker_interval_minutes'          => array( 15, 1, 1440, __( 'Run every this many minutes (page-view trigger and Docker cron)', 'cross-source-fact-check' ) ),
+			RunLog::LIMIT_OPTION                    => array( RunLog::DEFAULT_LIMIT, 1, RunLog::MAX_LIMIT, __( 'Keep this many runs in the history', 'cross-source-fact-check' ) ),
 			'factchecker_fetch_batch'               => array( 20, 1, 500, __( 'At most this many feeds per run', 'cross-source-fact-check' ) ),
 			'factchecker_fulltext_per_run'          => array( 12, 0, 100, __( 'Load at most this many article pages per run', 'cross-source-fact-check' ) ),
 			'factchecker_group_window_hours'        => array( 48, 6, 336, __( 'Grouping window in hours', 'cross-source-fact-check' ) ),
@@ -349,6 +351,7 @@ final class SettingsPage {
 	public static function tabs(): array {
 		return array(
 			'run'      => __( 'Run', 'cross-source-fact-check' ),
+			'runs'     => __( 'Runs', 'cross-source-fact-check' ),
 			'check'    => __( 'Grouping & check', 'cross-source-fact-check' ),
 			'posts'    => __( 'Posts', 'cross-source-fact-check' ),
 			'sections' => __( 'Sections', 'cross-source-fact-check' ),
@@ -377,6 +380,7 @@ final class SettingsPage {
 	public static function info(): array {
 		return array(
 			'factchecker_interval_minutes'     => array( __( 'How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15.', 'cross-source-fact-check' ), __( 'minutes', 'cross-source-fact-check' ), false ),
+			RunLog::LIMIT_OPTION               => array( __( 'Every run of fetching, grouping, breaking news, checking and publishing adds one row to the Runs tab. Older rows are dropped.', 'cross-source-fact-check' ), __( 'runs', 'cross-source-fact-check' ), false ),
 			'factchecker_fetch_batch'          => array( __( 'Limits the load of one run. Feeds not reached are fetched in the next run.', 'cross-source-fact-check' ), __( 'feeds', 'cross-source-fact-check' ), true ),
 			'factchecker_fulltext_per_run'     => array( __( 'Only for sources with "load article text". 0 turns loading article pages off.', 'cross-source-fact-check' ), __( 'pages', 'cross-source-fact-check' ), true ),
 			'factchecker_retention_days'       => array( __( 'Reports that did not become a post are removed after this time. Posts stay.', 'cross-source-fact-check' ), __( 'days', 'cross-source-fact-check' ), true ),
@@ -412,6 +416,7 @@ final class SettingsPage {
 	private static function tab_of( string $option ): string {
 		$map = array(
 			'factchecker_interval_minutes'     => 'run',
+			RunLog::LIMIT_OPTION               => 'runs',
 			'factchecker_fetch_batch'          => 'run',
 			'factchecker_fulltext_per_run'     => 'run',
 			'factchecker_retention_days'       => 'run',
@@ -611,6 +616,31 @@ final class SettingsPage {
 		echo '<h2>' . esc_html__( 'External cron', 'cross-source-fact-check' ) . '</h2><p>' . esc_html__( 'This address starts a run, for example from a system cron or an uptime service. It contains a secret key.', 'cross-source-fact-check' ) . '</p>';
 		echo '<p><input type="text" readonly class="large-text code" id="fc_cron_url" value="' . esc_attr( $url ) . '"> <button type="button" class="button fc-copy" data-target="fc_cron_url">' . esc_html__( 'Copy', 'cross-source-fact-check' ) . '</button></p>';
 		echo '<p>' . esc_html__( 'Or on the server:', 'cross-source-fact-check' ) . ' <code>wp factchecker run</code></p>';
+	}
+
+	/**
+	 * Tab "Runs": the run history, newest first.
+	 */
+	private static function tab_runs(): void {
+		self::simple_fields( 'runs' );
+		echo '<h2>' . esc_html__( 'Last runs', 'cross-source-fact-check' ) . '</h2>';
+		echo '<p class="description">' . esc_html__( 'One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column.', 'cross-source-fact-check' ) . '</p>';
+		$rows = RunLog::all();
+		if ( ! $rows ) {
+			echo '<p>' . esc_html__( 'No runs recorded yet.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped fc-runs"><thead><tr><th>' . esc_html__( 'When', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Type', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Result', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Error', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			$parts = array();
+			foreach ( RunLog::fields()[ $row['type'] ] ?? array() as $key => $label ) {
+				if ( isset( $row['counts'][ $key ] ) ) {
+					$parts[] = $label . ': ' . number_format_i18n( $row['counts'][ $key ] );
+				}
+			}
+			echo '<tr><td>' . esc_html( wp_date( 'Y-m-d H:i', $row['at'] ) ) . '</td><td>' . esc_html( RunLog::types()[ $row['type'] ] ?? $row['type'] ) . '</td><td>' . esc_html( implode( ', ', $parts ) ) . '</td><td>' . esc_html( $row['error'] ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
 	}
 
 	/**

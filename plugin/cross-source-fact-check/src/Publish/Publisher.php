@@ -13,6 +13,7 @@ use Factchecker\Check\Rating;
 use Factchecker\Data\Store;
 use Factchecker\Fetch\Tier;
 use Factchecker\Sources\SourcePostType;
+use Factchecker\Run\RunLog;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -151,6 +152,7 @@ final class Publisher {
 			}
 		}
 		update_option( 'factchecker_last_publish_summary', $summary + array( 'at' => $now ), false );
+		RunLog::record( 'publish', $summary, $now );
 		return $summary;
 	}
 
