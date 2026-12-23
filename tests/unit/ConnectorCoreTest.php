@@ -152,6 +152,29 @@ final class ConnectorCoreTest extends TestCase {
 		$this->assertFalse( Budget::reserve( $a ) );
 	}
 
+	public function test_total_limit_without_scope_stays_the_global_limit(): void {
+		$this->assertSame( array( 'checks' => 0, 'cost' => '' ), Budget::total_limit() );
+		$this->assertSame( 0.0, Budget::total_cost_limit_usd() );
+		Budget::set_total_limit( 2, '0.1' );
+		$global = array( 'checks' => 2, 'cost' => '0.1' );
+		$this->assertSame( $global, Budget::total_limit() );
+		$this->assertSame( $global, Budget::total_limit( '' ), 'without a scope key the global limit applies' );
+		$this->assertSame( $global, Budget::total_limit( 'Politik' ), 'a scope without own limit uses the global one' );
+		$this->assertTrue( Budget::total_allows() );
+	}
+
+	public function test_scope_key_gets_its_own_limit_and_leaves_the_global_one(): void {
+		Budget::set_total_limit( 2, '0.1' );
+		Budget::set_total_limit( 5, '2', 'Politik' );
+		$this->assertSame( array( 'checks' => 5, 'cost' => '2' ), Budget::total_limit( 'Politik' ) );
+		$this->assertSame( array( 'checks' => 2, 'cost' => '0.1' ), Budget::total_limit(), 'the global limit is untouched' );
+		$this->assertEqualsWithDelta( 20 * Budget::total_cost_limit_usd(), Budget::total_cost_limit_usd( 'Politik' ), 0.000001 );
+		$stored = (array) $GLOBALS['factchecker_test_options'][ Budget::TOTAL_OPTION ];
+		$this->assertSame( 2, $stored['checks'], 'the global row stays as it was' );
+		$this->assertSame( '0.1', $stored['cost'] );
+		$this->assertSame( array( 'checks' => 5, 'cost' => '2' ), $stored[ Budget::SCOPES_KEY ]['Politik'] );
+	}
+
 	public function test_cost_reserve_and_commit(): void {
 		$a = Repository::save( $this->connector( array( 'per_day' => 10, 'cost_limit' => '1' ) ) );
 		$limit = $a->cost_limit_usd();

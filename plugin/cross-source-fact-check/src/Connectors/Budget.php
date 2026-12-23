@@ -24,6 +24,11 @@ final class Budget {
 	public const USAGE_OPTION = 'factchecker_connector_usage';
 	public const TOTAL_OPTION = 'factchecker_connector_total_limit';
 
+	/**
+	 * Own limits per scope (ressort) inside the total limit option.
+	 */
+	public const SCOPES_KEY = 'scopes';
+
 	public const EVIDENCE_OPTION = 'factchecker_evidence_limit';
 
 	/**
@@ -35,40 +40,50 @@ final class Budget {
 	public const EVIDENCE_DEFAULT_COST     = '0.20';
 
 	/**
-	 * Total limit over all connectors per day.
+	 * Total limit over all connectors per day, for one ressort when a scope key is given.
+	 * Without a scope key, and for a scope without own values, the global limit applies.
 	 *
+	 * @param string $scope Optional scope key (ressort).
 	 * @return array{checks:int,cost:string} Checks (0 = no cap) and cost in the site currency (empty/0 = no cap).
 	 */
-	public static function total_limit(): array {
-		$o = (array) get_option( self::TOTAL_OPTION, array() );
+	public static function total_limit( string $scope = '' ): array {
+		$o      = (array) get_option( self::TOTAL_OPTION, array() );
+		$scoped = '' !== $scope && isset( $o[ self::SCOPES_KEY ][ $scope ] );
+		$own    = $scoped ? (array) $o[ self::SCOPES_KEY ][ $scope ] : $o;
 		return array(
-			'checks' => max( 0, (int) ( $o['checks'] ?? 0 ) ),
-			'cost'   => (string) ( $o['cost'] ?? '' ),
+			'checks' => max( 0, (int) ( $own['checks'] ?? 0 ) ),
+			'cost'   => (string) ( $own['cost'] ?? '' ),
 		);
 	}
 
 	/**
-	 * Saves the total limit.
+	 * Saves the total limit, for one ressort when a scope key is given.
 	 *
 	 * @param int    $checks Checks per day, 0 = no cap.
 	 * @param string $cost   Cost per day in the site currency, empty or 0 = no cap.
+	 * @param string $scope  Optional scope key (ressort).
 	 */
-	public static function set_total_limit( int $checks, string $cost ): void {
-		update_option(
-			self::TOTAL_OPTION,
-			array(
-				'checks' => max( 0, $checks ),
-				'cost'   => $cost,
-			),
-			false
+	public static function set_total_limit( int $checks, string $cost, string $scope = '' ): void {
+		$row = array(
+			'checks' => max( 0, $checks ),
+			'cost'   => $cost,
 		);
+		if ( '' === $scope ) {
+			update_option( self::TOTAL_OPTION, $row, false );
+			return;
+		}
+		$o                               = (array) get_option( self::TOTAL_OPTION, array() );
+		$o[ self::SCOPES_KEY ][ $scope ] = $row;
+		update_option( self::TOTAL_OPTION, $o, false );
 	}
 
 	/**
-	 * Total cost limit in US dollars, 0 = no cap.
+	 * Total cost limit in US dollars, 0 = no cap, for one ressort when a scope key is given.
+	 *
+	 * @param string $scope Optional scope key (ressort).
 	 */
-	public static function total_cost_limit_usd(): float {
-		$amount = (float) str_replace( ',', '.', self::total_limit()['cost'] );
+	public static function total_cost_limit_usd( string $scope = '' ): float {
+		$amount = (float) str_replace( ',', '.', self::total_limit( $scope )['cost'] );
 		return $amount > 0 ? Currency::to_usd( $amount, Currency::code(), Currency::rate() ) : 0.0;
 	}
 

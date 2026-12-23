@@ -33,6 +33,14 @@ final class ImageBriefingTest extends TestCase {
 		);
 	}
 
+	public function test_fixed_style_block_is_used_unchanged(): void {
+		$this->assertStringStartsWith( 'show the place, institution, symbolism or setting', Checker::IMAGE_STYLE );
+		$this->assertStringEndsWith( 'never a police vehicle in focus. ', Checker::IMAGE_STYLE );
+		$this->assertStringContainsString( Checker::IMAGE_STYLE, Checker::IMAGE_INSTRUCTION, 'the style block is part of the briefing' );
+		$this->assertStringContainsString( Checker::IMAGE_STYLE, Checker::system( 'German', 60 ), 'and reaches the model' );
+		$this->assertSame( '255c23e31b148a8fad04798bf250d4bd', md5( Checker::IMAGE_INSTRUCTION ), 'the prompt text of 1.17.1, only moved into IMAGE_STYLE' );
+	}
+
 	public function test_briefing_names_kind_search_terms_and_sensitivity(): void {
 		$briefing = Checker::verify( self::answer(), array() );
 		$this->assertSame( 'institution', $briefing['image_kind'] );

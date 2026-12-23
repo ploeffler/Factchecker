@@ -165,6 +165,48 @@ final class Categories {
 	}
 
 	/**
+	 * Inherited setting of a ressort: its own value when it has one, else the value of
+	 * the nearest parent level, else the fallback. Read only, nothing is stored or
+	 * created; the values come from the caller, usually from an option.
+	 *
+	 * @param string               $path     Section path, e.g. "Politics > Domestic".
+	 * @param array<string,mixed>  $settings Values by section path.
+	 * @param mixed                $fallback Value when neither the section nor a parent has one.
+	 * @return mixed
+	 */
+	public static function inherited_setting( string $path, array $settings, mixed $fallback = null ): mixed {
+		foreach ( self::levels( $path ) as $level ) {
+			if ( array_key_exists( $level, $settings ) ) {
+				return $settings[ $level ];
+			}
+		}
+		return $fallback;
+	}
+
+	/**
+	 * A section path from the deepest level up to the top level, e.g. "Politics > Domestic",
+	 * "Politics".
+	 *
+	 * @param string $path Section path.
+	 * @return string[]
+	 */
+	private static function levels( string $path ): array {
+		$parts = array();
+		foreach ( explode( '>', $path ) as $part ) {
+			$part = trim( preg_replace( '/\s+/u', ' ', $part ) );
+			if ( '' !== $part ) {
+				$parts[] = $part;
+			}
+		}
+		$levels = array();
+		while ( $parts ) {
+			$levels[] = implode( self::SEPARATOR, $parts );
+			array_pop( $parts );
+		}
+		return $levels;
+	}
+
+	/**
 	 * Ressort names from text, one per line, without duplicates; sub-sections
 	 * are ignored.
 	 *
