@@ -390,7 +390,7 @@ final class SettingsPage {
 			'factchecker_check_per_run'        => array( __( 'Protects your AI budget and keeps a run short.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
 			'factchecker_check_daily_limit'    => array( __( 'Hard limit per 24 hours, whatever the other settings say.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
 			Images::DEFAULT_OPTION             => array( __( 'Used when neither the sources nor the AI supply an image.', 'cross-source-fact-check' ), '', true ),
-			Images::STAGES_OPTION              => array( __( 'The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The default image is always the last resort. For sensitive topics (image_sensitivity "violence" or "people") only stage 1 with an approved source image and stage 4 run; for violence the AI stage always stays off.', 'cross-source-fact-check' ), '', false ),
+			Images::STAGES_OPTION              => array( __( 'The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity "violence" or "people") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there.', 'cross-source-fact-check' ), '', false ),
 			Commons::EMAIL_OPTION              => array( __( 'Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site.', 'cross-source-fact-check' ), '', false ),
 			Commons::CC_BY_SA_OPTION           => array( __( 'CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files.', 'cross-source-fact-check' ), '', false ),
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
@@ -485,12 +485,24 @@ final class SettingsPage {
 			'( function () {' .
 				'var presets = ' . wp_json_encode( Images::presets() ) . ';' .
 				'var stages = ' . wp_json_encode( Images::STAGES_OPTION ) . ';' .
+				'var none = ' . wp_json_encode( __( 'No featured images.', 'cross-source-fact-check' ) ) . ';' .
 				'var sync = function ( mode ) {' .
 					'var chosen = presets[ mode ] || {};' .
+					'var list = document.getElementById( "fc-image-stages" );' .
+					'var fixed = list ? list.querySelector( ".fc-stage-fixed" ) : null;' .
+					'if ( list && fixed ) {' .
+						'Object.keys( chosen ).forEach( function ( stage ) {' .
+							'var row = list.querySelector( \'li[data-stage="\' + stage + \'"]\' );' .
+							'if ( row ) { list.insertBefore( row, fixed ); }' .
+						'} );' .
+					'}' .
 					'Object.keys( chosen ).forEach( function ( stage ) {' .
 						'var box = document.querySelector( \'input[name="\' + stages + \'[\' + stage + \']"]\' );' .
 						'if ( box ) { box.checked = !! chosen[ stage ]; }' .
 					'} );' .
+					'if ( list ) { list.dispatchEvent( new Event( "change" ) ); }' .
+					'var preview = document.getElementById( "fc-image-preview" );' .
+					'if ( preview && "off" === mode ) { preview.textContent = none; }' .
 				'};' .
 				'Array.prototype.forEach.call( document.querySelectorAll( \'input[name="' . esc_js( Images::MODE_OPTION ) . '"]\' ), function ( radio ) {' .
 					'radio.addEventListener( \'change\', function () { sync( radio.value ); } );' .
@@ -983,22 +995,30 @@ final class SettingsPage {
 	}
 
 	/**
-	 * The fixed order with one checkbox per stage; the default image is always last.
+	 * The sortable list of the image stages: one row per stage with its switch and
+	 * two arrows. The order of the rows is the order of the chain; the default image
+	 * is the last row, cannot be moved and cannot be switched off.
 	 */
 	private static function stages_row(): void {
-		$stages = Images::stages();
-		$labels = array(
-			'source'  => __( '1. Image of a source (only with approved image rights)', 'cross-source-fact-check' ),
-			'commons' => __( '2. Free image from Wikimedia Commons', 'cross-source-fact-check' ),
-			'ai'      => __( '3. AI scene', 'cross-source-fact-check' ),
+		$names = Images::stage_names();
+		$hints = array(
+			'source'  => __( 'only with approved image rights', 'cross-source-fact-check' ),
+			'commons' => __( 'free image, with author and licence', 'cross-source-fact-check' ),
+			'ai'      => __( 'marked as AI-generated', 'cross-source-fact-check' ),
+			'focus'   => __( 'image of a focus topic the post belongs to', 'cross-source-fact-check' ),
 		);
-		$preset = Images::presets()[ Images::mode() ];
 		self::row_start( __( 'Order of the image sources', 'cross-source-fact-check' ) );
-		foreach ( $labels as $stage => $label ) {
+		echo '<ol class="fc-stages" id="fc-image-stages">';
+		$no = 0;
+		foreach ( Images::stage_map() as $stage => $on ) {
+			++$no;
 			$name = Images::STAGES_OPTION . '[' . $stage . ']';
-			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0"><label style="display:block;margin-bottom:4px"><input type="checkbox" id="fc_image_stage_' . esc_attr( $stage ) . '" name="' . esc_attr( $name ) . '" value="1" data-default="' . (int) $preset[ $stage ] . '"' . checked( $stages[ $stage ], true, false ) . '> ' . esc_html( $label ) . '</label>';
+			echo '<li class="fc-stage" data-stage="' . esc_attr( $stage ) . '" data-name="' . esc_attr( $names[ $stage ] ) . '"><span class="fc-stage-no">' . (int) $no . '.</span> <input type="hidden" name="' . esc_attr( $name ) . '" value="0"><label><input type="checkbox" id="fc_image_stage_' . esc_attr( $stage ) . '" name="' . esc_attr( $name ) . '" value="1"' . checked( $on, true, false ) . '> ' . esc_html( $names[ $stage ] ) . ' <span class="description">' . esc_html( $hints[ $stage ] ) . '</span></label> <button type="button" class="button-link fc-stage-up" aria-label="' . esc_attr__( 'Move up', 'cross-source-fact-check' ) . '">↑</button> <button type="button" class="button-link fc-stage-down" aria-label="' . esc_attr__( 'Move down', 'cross-source-fact-check' ) . '">↓</button></li>';
 		}
-		echo '<label style="display:block"><input type="checkbox" checked disabled> ' . esc_html__( '4. Default image (always at the end)', 'cross-source-fact-check' ) . '</label>';
+		++$no;
+		echo '<li class="fc-stage fc-stage-fixed" data-name="' . esc_attr( $names['default'] ) . '"><span class="fc-stage-no">' . (int) $no . '.</span> <label><input type="checkbox" checked disabled> ' . esc_html( $names['default'] ) . ' <span class="description">' . esc_html__( 'always at the end', 'cross-source-fact-check' ) . '</span></label></li>';
+		echo '</ol>';
+		echo '<p class="description fc-stage-preview" id="fc-image-preview">' . esc_html( Images::preview() ) . '</p>';
 		self::row_end( self::info()[ Images::STAGES_OPTION ][0] );
 	}
 
@@ -1015,7 +1035,7 @@ final class SettingsPage {
 		if ( ! empty( $error['message'] ) ) {
 			$state .= ' ' . sprintf( /* translators: 1: time, 2: message */ __( 'Last error (%1$s): %2$s', 'cross-source-fact-check' ), wp_date( 'j.n. H:i', (int) $error['at'] ), $error['message'] );
 		}
-		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( 'A preset fills in the stages below; the stages are what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
+		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( 'A preset fills in the list below; the list is what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
 		self::stages_row();
 		$commons = Commons::usable();
 		$search  = $commons
@@ -1077,18 +1097,23 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Cleans the stage checkboxes: only the three stages of the fixed order are stored.
+	 * Cleans the list of the image stages: only known stages, the order of the form
+	 * counts. The default image is no stage of the list; it stays at the end whatever
+	 * the form sends.
 	 *
 	 * @param mixed $value Submitted value.
-	 * @return array<string,bool> source, commons and ai.
+	 * @return array<string,bool> Stage => switched on, in the submitted order.
 	 */
 	public static function sanitize_stages( $value ): array {
 		$value = is_array( $value ) ? $value : array();
-		return array(
-			'source'  => ! empty( $value['source'] ),
-			'commons' => ! empty( $value['commons'] ),
-			'ai'      => ! empty( $value['ai'] ),
-		);
+		$clean = array();
+		foreach ( $value as $stage => $on ) {
+			if ( ! is_string( $stage ) || ! in_array( $stage, Images::stage_keys(), true ) ) {
+				continue;
+			}
+			$clean[ $stage ] = ! empty( $on );
+		}
+		return $clean;
 	}
 
 	/**

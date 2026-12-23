@@ -38,6 +38,7 @@ final class Images {
 	public const ERROR_OPTION       = 'factchecker_image_last_error';
 	public const BUILTIN_OPTION     = 'factchecker_image_builtin';
 	public const STAGES_OPTION      = 'factchecker_image_stages';
+	public const MIGRATED_OPTION    = 'factchecker_image_stages_migrated';
 	public const PERSON_RULE_OPTION = 'factchecker_image_public_person_rule'; // Off until the legal review is documented (#372, Peter 23.12.2026).
 	public const RIGHTS_META        = 'fc_image_rights';
 	public const BUILTIN_META       = '_fc_builtin_image';
@@ -62,8 +63,9 @@ final class Images {
 	}
 
 	/**
-	 * Stages each mode stands for. The order is source, Commons, AI, focus, default
-	 * last, except "AI first", which puts the AI image before Commons.
+	 * Stages each mode stands for, in the order of the chain: source, Commons, AI,
+	 * focus, with the default image last. "AI first" puts the AI image before
+	 * Commons. A mode only fills in the list of the settings; the list is what counts.
 	 *
 	 * @return array<string,array<string,bool>>
 	 */
@@ -71,8 +73,8 @@ final class Images {
 		return array(
 			'ai_first'  => array(
 				'source'  => true,
-				'commons' => true,
 				'ai'      => true,
+				'commons' => true,
 				'focus'   => true,
 			),
 			'source_ai' => array(
@@ -97,25 +99,140 @@ final class Images {
 	}
 
 	/**
-	 * Enabled stages: the checkboxes of the settings, otherwise the preset of the mode.
+	 * Stages of the image chain, without the default image: it is always the last
+	 * stage, cannot be moved and cannot be switched off.
+	 *
+	 * @return string[]
+	 */
+	public static function stage_keys(): array {
+		return array( 'source', 'commons', 'ai', 'focus' );
+	}
+
+	/**
+	 * Short names of the stages, for the list and the preview.
+	 *
+	 * @return array<string,string> Stage => name; "default" is the fixed last stage.
+	 */
+	public static function stage_names(): array {
+		return array(
+			'source'  => __( 'Source image', 'cross-source-fact-check' ),
+			'commons' => __( 'Wikimedia Commons', 'cross-source-fact-check' ),
+			'ai'      => __( 'AI image', 'cross-source-fact-check' ),
+			'focus'   => __( 'Focus image', 'cross-source-fact-check' ),
+			'default' => __( 'Default image', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * The stages with their switches, in the order of the chain. The key order of
+	 * the stored option is the order, so a later reordering of the settings survives.
+	 * Only known stages count, whatever the database holds. The switches travel with
+	 * the order: a list with every stage switched off is still a saved list, an empty
+	 * option means "never saved" and leaves the preset in charge.
+	 *
+	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 * @return array<string,bool> Stage => switched on, in the order of the chain.
+	 */
+	public static function stage_map( ?string $mode = null ): array {
+		$mode  = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
+		$saved = get_option( self::STAGES_OPTION, array() );
+		$map   = array();
+		foreach ( is_array( $saved ) ? $saved : array() as $stage => $on ) {
+			if ( is_string( $stage ) && in_array( $stage, self::stage_keys(), true ) ) {
+				$map[ $stage ] = ! empty( $on );
+			}
+		}
+		if ( ! $map ) {
+			return self::presets()[ $mode ];
+		}
+		// Settings saved before the focus stage existed keep the preset for it, so the
+		// stage starts on. It joins the list at the end, as every stage a list lacks.
+		foreach ( self::stage_keys() as $stage ) {
+			if ( ! array_key_exists( $stage, $map ) ) {
+				$map[ $stage ] = 'focus' === $stage && ! empty( self::presets()[ $mode ][ $stage ] );
+			}
+		}
+		return $map;
+	}
+
+	/**
+	 * Enabled stages: the flags of the stored list, otherwise the preset of the mode.
 	 *
 	 * @param string|null $mode Mode (preset); null = the stored mode.
 	 * @return array<string,bool> source, commons, ai and focus.
 	 */
 	public static function stages( ?string $mode = null ): array {
-		$mode  = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
-		$saved = get_option( self::STAGES_OPTION, array() );
-		if ( is_array( $saved ) && array_intersect_key( $saved, self::presets()[ $mode ] ) ) {
-			$preset = self::presets()[ $mode ];
-			return array(
-				'source'  => ! empty( $saved['source'] ),
-				'commons' => ! empty( $saved['commons'] ),
-				'ai'      => ! empty( $saved['ai'] ),
-				// Settings saved before the focus stage existed keep the preset, so the stage starts on.
-				'focus'   => array_key_exists( 'focus', $saved ) ? ! empty( $saved['focus'] ) : $preset['focus'],
-			);
+		$map = self::stage_map( $mode );
+		$out = array();
+		foreach ( self::stage_keys() as $stage ) {
+			$out[ $stage ] = ! empty( $map[ $stage ] );
 		}
-		return self::presets()[ $mode ];
+		return $out;
+	}
+
+	/**
+	 * Stages to try, in the stored order, without the ones that are switched off.
+	 *
+	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 * @return string[] source, commons, ai and focus.
+	 */
+	public static function sequence( ?string $mode = null ): array {
+		$mode = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
+		if ( 'off' === $mode ) {
+			return array();
+		}
+		$out = array();
+		foreach ( self::stage_map( $mode ) as $stage => $on ) {
+			if ( $on ) {
+				$out[] = $stage;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The chain as a line of text for the settings, the default image at the end.
+	 *
+	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 */
+	public static function preview( ?string $mode = null ): string {
+		$mode = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
+		if ( 'off' === $mode ) {
+			return __( 'No featured images.', 'cross-source-fact-check' );
+		}
+		$names   = self::stage_names();
+		$order   = self::sequence( $mode );
+		$order[] = 'default';
+		$parts   = array();
+		foreach ( $order as $i => $stage ) {
+			$parts[] = ( $i + 1 ) . '. ' . $names[ $stage ];
+		}
+		return implode( ' → ', $parts );
+	}
+
+	/**
+	 * Takes the three checkboxes of 1.18 over into the ordered list, once. The old
+	 * chain stays as it was, except "AI first", which now carries the AI image before
+	 * Commons in the list. Runs again only on a site without the marker.
+	 */
+	public static function migrate(): void {
+		if ( get_option( self::MIGRATED_OPTION ) ) {
+			return;
+		}
+		$saved = get_option( self::STAGES_OPTION, array() );
+		if ( is_array( $saved ) && $saved ) {
+			$preset = self::presets()[ self::mode() ];
+			$order  = array();
+			foreach ( array_keys( $preset ) as $stage ) {
+				if ( array_key_exists( $stage, $saved ) ) {
+					$order[ $stage ] = ! empty( $saved[ $stage ] );
+				} elseif ( 'focus' === $stage ) {
+					$order[ $stage ] = ! empty( $preset[ $stage ] );
+				}
+			}
+			update_option( self::STAGES_OPTION, $order );
+		}
+		update_option( self::MIGRATED_OPTION, '1', false );
 	}
 
 	/**
@@ -262,15 +379,16 @@ final class Images {
 		Fal::register();
 		OpenAIImage::register();
 		Commons::register();
+		add_action( 'init', array( self::class, 'migrate' ), 100 );
 		add_filter( 'post_thumbnail_html', array( self::class, 'credit' ), 10, 5 );
 		add_filter( 'wp_get_attachment_caption', array( self::class, 'hide_stored_caption' ), 10, 2 );
 		add_action( 'before_delete_post', array( self::class, 'cleanup' ) );
 	}
 
 	/**
-	 * Which image to use. The order is fixed: an approved source image, then
-	 * Commons, then an AI image, then the image of the focus topic; the default
-	 * image is always the last resort.
+	 * Which image to use. The order comes from the list of the settings: an approved
+	 * source image, Commons, an AI image and the image of the focus topic, in the
+	 * order the list gives; the default image is always the last resort.
 	 *
 	 * @param string $mode        Mode (preset of the stages).
 	 * @param bool   $has_source  An approved source image exists.
@@ -310,16 +428,13 @@ final class Images {
 		if ( 'off' === $mode ) {
 			return array();
 		}
-		$stages = self::stages( $mode );
 		if ( $restricted ) {
+			$stages = self::stages( $mode );
 			return $stages['source'] && ! empty( $available['source'] ) ? array( 'source' ) : array();
 		}
 		$order = array();
-		// The order is fixed for the Commons-first modes; "AI first" puts the AI image before Commons.
-		// The focus image comes last: it is the general picture of the topic, not of the event.
-		$sequence = 'ai_first' === $mode ? array( 'source', 'ai', 'commons', 'focus' ) : array( 'source', 'commons', 'ai', 'focus' );
-		foreach ( $sequence as $stage ) {
-			if ( $stages[ $stage ] && ! empty( $available[ $stage ] ) ) {
+		foreach ( self::sequence( $mode ) as $stage ) {
+			if ( ! empty( $available[ $stage ] ) ) {
 				$order[] = $stage;
 			}
 		}
