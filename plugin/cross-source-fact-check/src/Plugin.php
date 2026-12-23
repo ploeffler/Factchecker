@@ -55,6 +55,7 @@ final class Plugin {
 		Focus\FocusList::register();
 		Display\HomeFeed::register();
 		Frontend\BlocksyHome::register();
+		Frontend\BlocksyPost::register();
 		Frontend\BlocksyHeader::register();
 		Focus\Menu::register();
 		Focus\Suggest::register();

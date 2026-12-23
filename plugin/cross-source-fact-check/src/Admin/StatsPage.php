@@ -320,8 +320,11 @@ final class StatsPage {
 			echo '</div>';
 			return;
 		}
+		$base = admin_url( 'admin.php?page=' . self::SLUG . '&days=' . $days . self::filter_query( $filters ) );
 		if ( $source > 0 ) {
-			self::render_source( $source, $from, $to, $rows );
+			self::render_source( $source, $from, $to, $rows, $all, $base );
+			echo '</div>';
+			return;
 		}
 		echo '<form method="get"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><select name="days">';
 		foreach ( self::PERIODS as $d ) {
@@ -346,7 +349,6 @@ final class StatsPage {
 		}
 		echo '</select> <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button> ';
 		echo '<a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=factchecker_stats_csv&days=' . $days . self::filter_query( $filters ) ), 'factchecker_stats_csv' ) ) . '">' . esc_html__( 'Export CSV', 'cross-source-fact-check' ) . '</a></form>';
-		$base = admin_url( 'admin.php?page=' . self::SLUG . '&days=' . $days . self::filter_query( $filters ) );
 		/* translators: 1: number of sources, 2: number of articles, 3: number of statements, 4: from date, 5: to date, 6: days */
 		echo '<p class="description">' . esc_html( sprintf( __( 'Data volume: %1$d sources, %2$d articles, %3$d statements from %4$s to %5$s (%6$d days). A share is only shown from 20 statements per source; below that it says "too little data".', 'cross-source-fact-check' ), $volume['sources'], $volume['articles'], $volume['statements'], $from, $to, $days ) ) . '</p>';
 		$heads = array(
@@ -422,43 +424,172 @@ final class StatsPage {
 	}
 
 	/**
-	 * Detail block of one source: who it takes over from and who takes over from it.
+	 * Detail view of one source: period figures, day-by-day history, word-equality pairs and the events the source
+	 * reported first (#116, P19-06). Reads only stored counters and the durable cluster rows, nothing is counted here.
 	 *
 	 * @param int                            $source Source id.
 	 * @param string                         $from   From date.
 	 * @param string                         $to     To date.
-	 * @param array<int,array<string,mixed>> $rows   Table rows (for names).
+	 * @param array<int,array<string,mixed>> $rows   Filtered table rows (period figures and names).
+	 * @param array<int,array<string,mixed>> $all    All rows of the period (names of the pair partners).
+	 * @param string                         $base   URL back to the table with the chosen period and filters.
 	 */
-	private static function render_source( int $source, string $from, string $to, array $rows ): void {
+	private static function render_source( int $source, string $from, string $to, array $rows, array $all, string $base ): void {
 		$names = array();
+		foreach ( $all as $r ) {
+			$id           = (int) $r['source_id'];
+			$names[ $id ] = '' !== (string) ( $r['publisher'] ?? '' ) ? (string) $r['publisher'] : '#' . $id;
+		}
+		$current = null;
 		foreach ( $rows as $r ) {
 			$names[ (int) $r['source_id'] ] = (string) $r['name'];
-		}
-		$takes = array();
-		$gives = array();
-		foreach ( Table::pairs( $from, $to ) as $p ) {
-			if ( $p['source_id'] === $source ) {
-				$takes[ $p['from_id'] ] = $p['n'];
-			}
-			if ( $p['from_id'] === $source ) {
-				$gives[ $p['source_id'] ] = $p['n'];
+			if ( (int) $r['source_id'] === $source ) {
+				$current = $r;
 			}
 		}
-		arsort( $takes );
-		arsort( $gives );
-		echo '<h2>' . esc_html( $names[ $source ] ?? '#' . $source ) . '</h2>';
-		foreach ( array(
-			__( 'Takes over most often from', 'cross-source-fact-check' ) => $takes,
-			__( 'Passes on most often to', 'cross-source-fact-check' )     => $gives,
-		) as $label => $list ) {
-			echo '<p><strong>' . esc_html( $label ) . ':</strong> ';
-			$parts = array();
-			foreach ( array_slice( $list, 0, 5, true ) as $id => $n ) {
-				$parts[] = esc_html( ( $names[ $id ] ?? '#' . $id ) . ' (' . $n . ')' );
-			}
-			echo $parts ? implode( ', ', $parts ) : '–'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-			echo '</p>';
+		echo '<h2>' . esc_html( (string) ( $current['name'] ?? $names[ $source ] ?? '#' . $source ) ) . '</h2>';
+		echo '<p><a href="' . esc_url( $base ) . '">' . esc_html__( 'Back to all sources', 'cross-source-fact-check' ) . '</a></p>';
+		echo '<p class="description">' . esc_html__( 'Key figures, not a judgement of the newsroom. A share is only shown from at least 20 cases; below that it says "too little data". Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval.', 'cross-source-fact-check' ) . '</p>';
+		if ( ! $current ) {
+			echo '<p>' . esc_html__( 'This source has no counted articles in the chosen period and filters.', 'cross-source-fact-check' ) . '</p>';
+			return;
 		}
+		echo '<table class="widefat striped"><tbody>';
+		$summary = array(
+			__( 'Articles', 'cross-source-fact-check' )  => (string) (int) $current['articles'],
+			__( 'Full text', 'cross-source-fact-check' ) => self::pct( $current['full_share'] ),
+			__( 'Statements confirmed', 'cross-source-fact-check' ) => self::pct( $current['hit_rate'] ) . ' (' . (int) $current['supports'] . ')',
+			__( 'Same wording as another source', 'cross-source-fact-check' ) => self::pct( $current['copy_share'] ),
+			__( 'First', 'cross-source-fact-check' )     => (int) $current['firsts'] . ' / ' . (int) $current['events'] . ' (' . self::pct( $current['first_share'] ) . ')',
+			__( 'Median lag (minutes)', 'cross-source-fact-check' ) => null === $current['median_lag'] ? '–' : number_format_i18n( (float) $current['median_lag'], 0 ),
+		);
+		foreach ( $summary as $label => $value ) {
+			echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( (string) $value ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		self::render_history( $source, $from, $to );
+		self::render_pairs( $source, $from, $to, $names, $current['enough_statements'] ? (int) $current['derived'] : 0 );
+		self::render_firsts( $source, $from, $to );
+	}
+
+	/**
+	 * Day-by-day counters of the source.
+	 *
+	 * @param int    $source Source id.
+	 * @param string $from   From date.
+	 * @param string $to     To date.
+	 */
+	private static function render_history( int $source, string $from, string $to ): void {
+		$history = Report::history( Table::source_rows( $source, $from, $to ), $source );
+		echo '<h3>' . esc_html__( 'History', 'cross-source-fact-check' ) . '</h3>';
+		echo '<p class="description">' . esc_html__( 'Counters per day. The median lag stays empty on days without an event that has a second source.', 'cross-source-fact-check' ) . '</p>';
+		if ( ! $history ) {
+			echo '<p>' . esc_html__( 'No day counted in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$heads = array(
+			__( 'Day', 'cross-source-fact-check' ),
+			__( 'Articles', 'cross-source-fact-check' ),
+			__( 'Full text', 'cross-source-fact-check' ),
+			__( 'Statements', 'cross-source-fact-check' ),
+			__( 'First', 'cross-source-fact-check' ),
+			__( 'Events', 'cross-source-fact-check' ),
+			__( 'Median lag (minutes)', 'cross-source-fact-check' ),
+		);
+		echo '<table class="widefat striped"><thead><tr>';
+		foreach ( $heads as $head ) {
+			echo '<th scope="col">' . esc_html( $head ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $history as $day ) {
+			echo '<tr><td>' . esc_html( (string) $day['day'] ) . '</td><td>' . (int) $day['articles'] . '</td><td>' . (int) $day['full_text'] . '</td><td>' . (int) $day['supports'] . '</td><td>' . (int) $day['firsts'] . '</td><td>' . (int) $day['events'] . '</td><td>' . ( null === $day['median_lag'] ? '–' : esc_html( number_format_i18n( (float) $day['median_lag'], 0 ) ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Word-equality pairs of the source: from whom it takes over and to whom it passes on.
+	 *
+	 * @param int                $source  Source id.
+	 * @param string             $from    From date.
+	 * @param string             $to      To date.
+	 * @param array<int,string>  $names   Source id => name.
+	 * @param int                $derived Derived articles of the source in the period.
+	 */
+	private static function render_pairs( int $source, string $from, string $to, array $names, int $derived ): void {
+		$pairs = Report::pair_rows( Table::source_pairs( $source, $from, $to ), $source, $names, $derived );
+		echo '<h3>' . esc_html__( 'Same wording: pairs', 'cross-source-fact-check' ) . '</h3>';
+		echo '<p class="description">' . esc_html__( 'Articles in the same cluster: the oldest is the template, the others are derived. Pairs count which source took over from which; the share rests on the derived articles of this source and is only shown from 20 statements and 20 checked cases. A high share is a measurement, not a downgrade of the source.', 'cross-source-fact-check' ) . '</p>';
+		echo '<h4>' . esc_html__( 'Takes over most often from', 'cross-source-fact-check' ) . '</h4>';
+		self::render_pair_table( $pairs['takes'], true );
+		echo '<h4>' . esc_html__( 'Passes on most often to', 'cross-source-fact-check' ) . '</h4>';
+		self::render_pair_table( $pairs['gives'], false );
+	}
+
+	/**
+	 * One pair table, most frequent partner first.
+	 *
+	 * @param array<int,array<string,mixed>> $partners   Pair rows of Report::pair_rows().
+	 * @param bool                           $with_share Show the share column.
+	 */
+	private static function render_pair_table( array $partners, bool $with_share ): void {
+		if ( ! $partners ) {
+			echo '<p>' . esc_html__( 'No pairs in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Source', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Articles', 'cross-source-fact-check' ) . '</th>';
+		if ( $with_share ) {
+			echo '<th scope="col">' . esc_html__( 'Share of derived', 'cross-source-fact-check' ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( array_slice( $partners, 0, 10 ) as $pair ) {
+			echo '<tr><td>' . esc_html( (string) $pair['name'] ) . '</td><td>' . (int) $pair['n'] . '</td>';
+			if ( $with_share ) {
+				echo '<td>' . esc_html( self::pct( $pair['share'] ?? null ) ) . '</td>';
+			}
+			echo '</tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Events in which the source reported first.
+	 *
+	 * @param int    $source Source id.
+	 * @param string $from   From date.
+	 * @param string $to     To date.
+	 */
+	private static function render_firsts( int $source, string $from, string $to ): void {
+		$events = Report::first_events( Table::source_event_members( $source, $from, $to ), $source, 20 );
+		echo '<h3>' . esc_html__( 'Events this source reported first', 'cross-source-fact-check' ) . '</h3>';
+		echo '<p class="description">' . esc_html__( 'Only events with at least two sources count. "Behind" is the median of the other sources after the first one, in minutes. The time comes from the feed when it is plausible and otherwise from the first retrieval.', 'cross-source-fact-check' ) . '</p>';
+		if ( ! $events ) {
+			echo '<p>' . esc_html__( 'No such event in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$heads = array(
+			__( 'Date', 'cross-source-fact-check' ),
+			__( 'Headline', 'cross-source-fact-check' ),
+			__( 'Section', 'cross-source-fact-check' ),
+			__( 'Sources', 'cross-source-fact-check' ),
+			__( 'Behind (minutes)', 'cross-source-fact-check' ),
+		);
+		echo '<table class="widefat striped"><thead><tr>';
+		foreach ( $heads as $head ) {
+			echo '<th scope="col">' . esc_html( $head ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $events as $event ) {
+			$headline = (string) $event['headline'];
+			echo '<tr><td>' . esc_html( wp_date( 'Y-m-d H:i', (int) $event['at'] ) ) . '</td><td>';
+			if ( (int) $event['post_id'] > 0 && '' !== $headline ) {
+				echo '<a href="' . esc_url( (string) get_permalink( (int) $event['post_id'] ) ) . '">' . esc_html( $headline ) . '</a>';
+			} else {
+				echo esc_html( '' === $headline ? '–' : $headline );
+			}
+			echo '</td><td>' . esc_html( '' === (string) $event['ressort'] ? '–' : (string) $event['ressort'] ) . '</td><td>' . (int) $event['sources'] . '</td><td>' . ( null === $event['lag'] ? '–' : esc_html( number_format_i18n( (float) $event['lag'], 0 ) ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
 	}
 
 	/**
