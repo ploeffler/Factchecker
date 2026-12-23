@@ -720,6 +720,49 @@
 	margin: 0;
 }
 
+/* Focus topic block, layout B: small picture on the left, title and the first
+   sentence of the summary on the right, the rest of the summary and the event
+   list below over the full width. */
+.fc-focus--b .fc-focus-head {
+	display: grid;
+	grid-template-columns: 28.5% minmax(0, 1fr);
+	gap: 1.25em;
+	align-items: start;
+	margin-bottom: 1em;
+}
+.fc-focus--b .fc-focus-image {
+	margin-bottom: 0;
+}
+.fc-focus--b .fc-focus-head__text {
+	min-width: 0;
+}
+.fc-focus--b .fc-focus-head__text:only-child {
+	grid-column: 1 / -1;
+}
+.fc-focus--b .fc-focus-title {
+	margin: 0;
+}
+.fc-focus--b .fc-focus-lead {
+	margin: .35em 0 0;
+	font-size: .9em;
+	line-height: 1.35;
+	opacity: .85;
+}
+.fc-focus--b .fc-focus-description {
+	margin: 0 0 1em;
+}
+.fc-focus--b .fc-events {
+	width: 100%;
+}
+.fc-events-more table {
+	margin-top: .5em;
+}
+@media (max-width: 600px) {
+	.fc-focus--b .fc-focus-head {
+		grid-template-columns: 1fr;
+	}
+}
+
 /* Related reports */
 .fc-side-related {
 	margin-top: 2em;
