@@ -41,8 +41,8 @@ final class Runner {
 		}
 		set_transient( self::LOCK, $trigger, self::LOCK_TTL );
 		try {
-			// Plan the wake-up first: it then runs beside the feeds instead of blocking the run.
-			Warmup::schedule( $stages );
+			// Wake the sandbox first: its start then runs beside fetching the feeds.
+			Warmup::before_stages( $stages );
 			foreach ( array_intersect( self::STAGES, $stages ) as $stage ) {
 				/**
 				 * Fires for one pipeline stage.
