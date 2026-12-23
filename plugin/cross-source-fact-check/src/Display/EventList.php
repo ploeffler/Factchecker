@@ -98,6 +98,18 @@ final class EventList {
 						'type'    => 'boolean',
 						'default' => false,
 					),
+					'image'       => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+					'subtitle'    => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+					'link'        => array(
+						'type'    => 'boolean',
+						'default' => true,
+					),
 				),
 			)
 		);
@@ -111,7 +123,7 @@ final class EventList {
 	}
 
 	/**
-	 * Shortcode [factchecker_events count="10" filters="1" ressort="" rating="" country="" style="" tag="" days="0" focus=""]; style is mixed, a, b or c, empty for the setting; tag takes keyword slugs separated by commas, days limits the period, focus is the slug of a focus topic.
+	 * Shortcode [factchecker_events count="10" filters="1" ressort="" rating="" country="" style="" tag="" days="0" focus=""]; style is mixed, a, b or c, empty for the setting; tag takes keyword slugs separated by commas, days limits the period, focus is the slug of a focus topic; image="1" shows the featured image, subtitle="1" the excerpt, link="0" turns the link to the page off.
 	 *
 	 * @param array<string,string>|string $atts Attributes.
 	 */
@@ -130,6 +142,9 @@ final class EventList {
 				'per_source'  => 0,
 				'per_ressort' => 0,
 				'mix'         => '0',
+				'image'       => '0',
+				'subtitle'    => '0',
+				'link'        => '1',
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::SHORTCODE
@@ -148,6 +163,9 @@ final class EventList {
 				'per_source'  => (int) $atts['per_source'],
 				'per_ressort' => (int) $atts['per_ressort'],
 				'mix'         => ! in_array( strtolower( (string) $atts['mix'] ), array( '0', 'false', 'no', '' ), true ),
+				'image'       => ! in_array( strtolower( (string) $atts['image'] ), array( '0', 'false', 'no', '' ), true ),
+				'subtitle'    => ! in_array( strtolower( (string) $atts['subtitle'] ), array( '0', 'false', 'no', '' ), true ),
+				'link'        => ! in_array( strtolower( (string) $atts['link'] ), array( '0', 'false', 'no', '' ), true ),
 			)
 		);
 	}
@@ -172,6 +190,9 @@ final class EventList {
 				'per_source'  => (int) ( $attributes['per_source'] ?? 0 ),
 				'per_ressort' => (int) ( $attributes['per_ressort'] ?? 0 ),
 				'mix'         => ! empty( $attributes['mix'] ),
+				'image'       => ! empty( $attributes['image'] ),
+				'subtitle'    => ! empty( $attributes['subtitle'] ),
+				'link'        => ! empty( $attributes['link'] ?? true ),
 			)
 		);
 	}
@@ -275,14 +296,17 @@ final class EventList {
 	/**
 	 * The list.
 	 *
-	 * @param array<string,mixed> $args count, filters, ressort, rating, country, style.
+	 * @param array<string,mixed> $args count, filters, ressort, rating, country, style, tag, days, focus, per_source, per_ressort, mix, image, subtitle, link.
 	 */
 	public static function render( array $args ): string {
 		Frontend::enqueue();
-		$filters = self::filters( $args );
-		$count   = (int) ( $args['count'] ?? 10 );
-		$limited = (int) ( $args['per_source'] ?? 0 ) > 0 || (int) ( $args['per_ressort'] ?? 0 ) > 0 || ! empty( $args['mix'] );
-		$posts   = get_posts( self::query_args( $limited ? min( 50, $count * 3 ) : $count, $filters ) );
+		$filters  = self::filters( $args );
+		$count    = (int) ( $args['count'] ?? 10 );
+		$image    = self::flag( $args['image'] ?? false, false );
+		$subtitle = self::flag( $args['subtitle'] ?? false, false );
+		$link     = self::flag( $args['link'] ?? true, true );
+		$limited  = (int) ( $args['per_source'] ?? 0 ) > 0 || (int) ( $args['per_ressort'] ?? 0 ) > 0 || ! empty( $args['mix'] );
+		$posts    = get_posts( self::query_args( $limited ? min( 50, $count * 3 ) : $count, $filters ) );
 		if ( $limited && $posts ) {
 			$by_id = array();
 			foreach ( $posts as $post ) {
@@ -303,8 +327,10 @@ final class EventList {
 		foreach ( $posts as $post ) {
 			$events[ $post->ID ] = (int) get_post_meta( $post->ID, '_fc_event_id', true );
 		}
-		$claims = Store::claims_of( array_values( array_filter( $events ) ) );
-		$html  .= '<table><thead><tr><th scope="col">' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Rating', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Claims backed', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Outlets', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Time', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		$event_ids = array_values( array_filter( $events ) );
+		$claims    = Store::claims_of( $event_ids );
+		$articles  = Store::articles_of( $event_ids );
+		$html     .= '<table><thead><tr><th scope="col">' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Rating', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Claims backed', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Outlets', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Time', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
 		foreach ( $posts as $post ) {
 			$event     = $events[ $post->ID ] ? Store::event( $events[ $post->ID ] ) : null;
 			$checked   = $event && 'checked' === $event->status && '' !== (string) $event->rating;
@@ -314,7 +340,7 @@ final class EventList {
 			if ( is_array( $countries ) && $countries ) {
 				$outlets .= ( '' !== $outlets ? ' · ' : '' ) . implode( ' ', $countries );
 			}
-			$html .= '<tr><td class="fc-events-title"><a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a>' . self::basis_badge( $post->ID ) . '</td>';
+			$html .= '<tr><td class="fc-events-title">' . self::title_cell( $post, $articles[ $events[ $post->ID ] ] ?? array(), $claims[ $events[ $post->ID ] ] ?? array(), $image, $subtitle, $link ) . '</td>';
 			$html .= '<td>' . $rating . '</td>';
 			$html .= '<td class="fc-nowrap">' . esc_html( self::backed( $claims[ $events[ $post->ID ] ] ?? array() ) ) . '</td>';
 			$html .= '<td class="fc-nowrap">' . esc_html( $outlets ) . '</td>';
@@ -323,6 +349,88 @@ final class EventList {
 		$html .= '</tbody></table>';
 		$html .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
 		return $html . '</div>';
+	}
+
+	/**
+	 * Title cell of one row: title with the optional link, small featured image,
+	 * subtitle from the excerpt and the accordions of the event on the right.
+	 * Without image, subtitle and accordion content it returns the former markup.
+	 *
+	 * @param \WP_Post                               $post     Post of the event.
+	 * @param array<int,object|array<string,mixed>> $articles Articles of the event.
+	 * @param array<int,object|array<string,mixed>> $claims   Claims of the event.
+	 * @param bool                                  $image    Show the featured image.
+	 * @param bool                                  $subtitle Show the excerpt as subtitle.
+	 * @param bool                                  $link     Link the title to the post.
+	 */
+	private static function title_cell( \WP_Post $post, array $articles, array $claims, bool $image, bool $subtitle, bool $link ): string {
+		$title = esc_html( get_the_title( $post ) );
+		$name  = $link
+			? '<a href="' . esc_url( get_permalink( $post ) ) . '">' . $title . '</a>'
+			: '<span class="fc-events-name">' . $title . '</span>';
+		$name .= self::basis_badge( $post->ID );
+
+		$text = $name;
+		if ( $subtitle ) {
+			$excerpt = trim( wp_trim_words( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), 22 ) );
+			if ( '' !== $excerpt ) {
+				$text .= '<span class="fc-events-sub" style="display:block;margin-top:.2em;font-size:.85em;line-height:1.35;opacity:.8">' . esc_html( $excerpt ) . '</span>';
+			}
+		}
+
+		$media      = $image && has_post_thumbnail( $post ) ? get_the_post_thumbnail(
+			$post,
+			'thumbnail',
+			array(
+				'alt'     => '',
+				'loading' => 'lazy',
+				'style'   => 'display:block;width:4em;height:auto',
+			)
+		) : '';
+		$accordions = self::accordions( $articles, $claims );
+		if ( '' === $media && '' === $accordions ) {
+			return $text;
+		}
+		$html = '<div class="fc-events-row" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6em 1em">';
+		if ( '' !== $media ) {
+			$html .= '<span class="fc-events-media" style="flex:0 0 auto">' . $media . '</span>';
+		}
+		$html .= '<div class="fc-events-text" style="flex:1 1 12em;min-width:0">' . $text . '</div>';
+		if ( '' !== $accordions ) {
+			$html .= '<div class="fc-events-details" style="flex:1 1 16em;min-width:10em;margin-inline-start:auto">' . $accordions . '</div>';
+		}
+		return $html . '</div>';
+	}
+
+	/**
+	 * Both accordions of one event with the data of the list, each one only when it has content.
+	 *
+	 * @param array<int,object|array<string,mixed>> $articles Articles of the event.
+	 * @param array<int,object|array<string,mixed>> $claims   Claims of the event.
+	 */
+	private static function accordions( array $articles, array $claims ): string {
+		$html = EventAccordion::messages_from( $articles ) . EventAccordion::claims_from( $claims, $articles );
+		return '' === $html ? '' : '<div class="fc-accordions">' . $html . '</div>';
+	}
+
+	/**
+	 * Reads a yes or no value: true, 1, "1", "yes", "true" are yes; false, 0, "0", "no", "false", "" are no.
+	 *
+	 * @param mixed $value    Value.
+	 * @param bool  $fallback Value when unknown.
+	 */
+	private static function flag( $value, bool $fallback ): bool {
+		if ( is_bool( $value ) ) {
+			return $value;
+		}
+		$text = strtolower( trim( (string) $value ) );
+		if ( in_array( $text, array( '1', 'yes', 'true' ), true ) ) {
+			return true;
+		}
+		if ( in_array( $text, array( '0', 'no', 'false', '' ), true ) ) {
+			return false;
+		}
+		return $fallback;
 	}
 
 	/**
