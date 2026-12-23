@@ -1,0 +1,66 @@
+/*
+ * Language switch in the Blocksy header.
+ */
+.fc-language {
+	position: relative;
+	font-size: .9em;
+}
+.fc-language__details {
+	position: relative;
+}
+.fc-language__summary {
+	display: inline-flex;
+	align-items: center;
+	gap: .35em;
+	cursor: pointer;
+	list-style: none;
+}
+.fc-language__summary::-webkit-details-marker {
+	display: none;
+}
+.fc-language__summary::after {
+	content: "\25BE";
+	font-size: .75em;
+	line-height: 1;
+}
+.fc-language__details[open] .fc-language__summary::after {
+	transform: rotate(180deg);
+}
+.fc-language__list {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	gap: .15em;
+	min-width: 10em;
+	margin: .45em 0 0;
+	padding: .5em .75em;
+	list-style: none;
+	background: var(--theme-palette-color-8, #fff);
+	border-radius: 4px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+}
+.fc-language__item {
+	margin: 0;
+}
+.fc-language__link {
+	display: block;
+	padding: .15em 0;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.fc-language__link:hover,
+.fc-language__link:focus {
+	text-decoration: underline;
+}
+.fc-language__current {
+	display: block;
+	padding: .15em 0;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.fc-language--code .fc-language__list {
+	min-width: 0;
+}
