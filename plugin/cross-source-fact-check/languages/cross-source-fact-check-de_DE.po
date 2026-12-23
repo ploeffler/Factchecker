@@ -1,18 +1,6 @@
+# Die neuen Texte aus 1.17.1 sind KI-Übersetzungen (Claude) und noch nicht muttersprachlich geprüft.
 msgid ""
-msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: de_DE\n"
-"Language-Team: Deutsch\n"
-"Last-Translator: ploeffler\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T21:47:53+00:00\n"
-"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
-"X-Domain: cross-source-fact-check\n"
-"X-Generator: WP-CLI 3.0.1\n"
+msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage: de_DE\nLanguage-Team: Deutsch\nLast-Translator: ploeffler\nMIME-Version: 1.0\nPO-Revision-Date: 2026-12-23T02:47:40+00:00\nPOT-Creation-Date: 2026-12-21T15:10:24+00:00\nPlural-Forms: nplurals=2; plural=(n != 1);\nProject-Id-Version: Cross-Source Fact Check 1.11.1\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\nX-Domain: cross-source-fact-check\nX-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: cross-source-fact-check.php:3
@@ -37,15 +25,16 @@ msgstr "ploeffler"
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
 #: src/Admin/EventsPage.php:295
-#: src/Admin/StatsPage.php:277
-#: src/Admin/StatsPage.php:281
-#: src/Admin/StatsPage.php:303
-#: src/Admin/StatsPage.php:307
+#: src/Admin/StatsPage.php:329
+#: src/Admin/StatsPage.php:333
+#: src/Admin/StatsPage.php:355
+#: src/Admin/StatsPage.php:359
 msgid "Events"
 msgstr "Ereignisse"
 
 #: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:137
+#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:291
 #: src/Display/Sidebar.php:68
 #: src/Display/SourceArchive.php:47
 #: src/Sources/SourcePostType.php:28
@@ -204,8 +193,8 @@ msgstr "Limit aus dem Update übernommen, bitte prüfen."
 #: src/Admin/SourcesAdmin.php:992
 #: src/Admin/SourcesAdmin.php:1045
 #: src/Admin/SourcesDrawer.php:114
-#: src/Admin/StatsPage.php:83
-#: src/Admin/StatsPage.php:100
+#: src/Admin/StatsPage.php:85
+#: src/Admin/StatsPage.php:102
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
@@ -428,7 +417,7 @@ msgid "No connection yet. Add one below."
 msgstr "Noch keine Verbindung. Füge unten eine hinzu."
 
 #: src/Admin/ConnectionsPage.php:894
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Connection"
 msgstr "Verbindung"
 
@@ -501,16 +490,16 @@ msgid "Token use per model"
 msgstr "Token-Verbrauch pro Modell"
 
 #: src/Admin/ConnectionsPage.php:1028
-#: src/Admin/StatsPage.php:254
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 #: src/Publish/Image/Fal.php:70
 #: src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Modell"
 
 #: src/Admin/ConnectionsPage.php:1029
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Calls"
 msgstr "Aufrufe"
 
@@ -542,7 +531,7 @@ msgstr "Letzter Fehler:"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
-#: assets/focus-block.js:92
+#: assets/focus-block.js:188
 msgid "Name"
 msgstr "Name"
 
@@ -1041,12 +1030,14 @@ msgid "Privacy"
 msgstr "Datenschutz"
 
 #: src/Admin/EventsPage.php:72
+#: src/Display/EventAccordion.php:153
 #: src/Publish/Renderer.php:707
 #: src/Publish/Renderer.php:780
 msgid "supports"
 msgstr "stützt"
 
 #: src/Admin/EventsPage.php:73
+#: src/Display/EventAccordion.php:155
 #: src/Publish/Renderer.php:708
 #: src/Publish/Renderer.php:780
 msgid "contradicts"
@@ -1270,21 +1261,21 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Noch keine Ereignisse. Lege Quellen an oder importiere eine OPML-Liste."
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Event"
 msgstr "Ereignis"
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
-#: src/Display/EventList.php:369
+#: src/Display/EventList.php:361
+#: src/Display/EventList.php:503
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:198
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Bewertung"
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Outlets"
 msgstr "Medien"
 
@@ -1293,7 +1284,7 @@ msgid "Reports"
 msgstr "Meldungen"
 
 #: src/Admin/EventsPage.php:354
-#: src/Admin/StatsPage.php:185
+#: src/Admin/StatsPage.php:193
 msgid "First"
 msgstr "Zuerst"
 
@@ -1636,7 +1627,7 @@ msgid "Filters"
 msgstr "Filter"
 
 #: src/Admin/SettingsPage.php:348
-#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:142
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
@@ -2123,8 +2114,8 @@ msgid "Per section you can limit which groups (user roles) see its events, check
 msgstr "Pro Ressort können Sie begrenzen, welche Gruppen (Benutzerrollen) dessen Ereignisse sehen, prüfen und dessen Beiträge veröffentlichen dürfen. Ein Ressort ohne Eintrag folgt seinem übergeordneten Ressort; ohne jeden Eintrag sehen alle mit Zugriff auf das Plugin die Ereignisse, nur Administratoren prüfen, und die Veröffentlichung folgt WordPress. Administratoren dürfen immer alles. Änderungen an der Ressortliste im Tab Ressorts gelten hier nach dem Speichern."
 
 #: src/Admin/SettingsPage.php:834
-#: src/Admin/StatsPage.php:303
-#: src/Display/EventList.php:366
+#: src/Admin/StatsPage.php:355
+#: src/Display/EventList.php:500
 #: src/Display/Sidebar.php:440
 msgid "Section"
 msgstr "Ressort"
@@ -2179,8 +2170,8 @@ msgstr "Beitrag"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
-#: assets/focus-block.js:5
-#: assets/focus-block.js:22
+#: assets/focus-block.js:99
+#: assets/focus-block.js:117
 msgid "Focus topic"
 msgstr "Schwerpunktthema"
 
@@ -2194,13 +2185,13 @@ msgstr "Noch keine Schwerpunktthemen."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:144
+#: src/Focus/Page.php:154
 msgid "closed"
 msgstr "abgeschlossen"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:144
+#: src/Focus/Page.php:154
 msgid "running"
 msgstr "laufend"
 
@@ -2636,7 +2627,7 @@ msgstr "Gesichert sind amtliche Primärquellen wie Polizei, Behörden, Gerichte 
 
 #: src/Admin/SourcesAdmin.php:628
 #: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:329
 msgid "Reason"
 msgstr "Begründung"
 
@@ -3017,210 +3008,284 @@ msgstr "Der Feed funktioniert. Neuester Eintrag: „%s“"
 msgid "The feed can be read but has no items."
 msgstr "Der Feed ist lesbar, enthält aber keine Einträge."
 
-#: src/Admin/StatsPage.php:40
-#: src/Admin/StatsPage.php:128
+#: src/Admin/StatsPage.php:42
+#: src/Admin/StatsPage.php:130
 msgid "Source evaluation"
 msgstr "Quellenbewertung"
 
-#: src/Admin/StatsPage.php:129
+#: src/Admin/StatsPage.php:131
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Kennzahlen, kein Urteil über die Redaktion. Sie zählen, wie Quellen in den Prüfungen des Zeitraums vorkamen; ein Anteil wird erst ab 20 Fällen angezeigt, darunter steht \"zu wenig Daten\". Wird nachts im Hintergrund berechnet."
 
 #. translators: 1: last counted day, 2: date and time
-#: src/Admin/StatsPage.php:132
+#: src/Admin/StatsPage.php:134
 #, php-format
 msgid "Counted up to %1$s (updated %2$s)."
 msgstr "Gezählt bis %1$s (aktualisiert %2$s)."
 
-#: src/Admin/StatsPage.php:138
+#: src/Admin/StatsPage.php:140
+msgid "Source reliability (test set)"
+msgstr "Zuverlässigkeit der Quellen (Testset)"
+
+#: src/Admin/StatsPage.php:141
 msgid "AI cost"
 msgstr "KI-Kosten"
 
-#: src/Admin/StatsPage.php:140
+#: src/Admin/StatsPage.php:143
 msgid "Weak confirmation"
 msgstr "Schwache Bestätigung"
 
-#: src/Admin/StatsPage.php:141
+#: src/Admin/StatsPage.php:144
 msgid "Run times and errors"
 msgstr "Laufzeiten und Fehler"
 
-#: src/Admin/StatsPage.php:142
+#: src/Admin/StatsPage.php:145
 msgid "AI check quality"
 msgstr "Qualität der KI-Prüfung"
 
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:202
+#: src/Admin/StatsPage.php:178
+#: src/Focus/Page.php:212
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Letzte %d Tage"
 
-#: src/Admin/StatsPage.php:172
+#: src/Admin/StatsPage.php:180
 msgid "All sections"
 msgstr "Alle Ressorts"
 
-#: src/Admin/StatsPage.php:176
+#: src/Admin/StatsPage.php:184
 msgid "Show"
 msgstr "Anzeigen"
 
-#: src/Admin/StatsPage.php:177
+#: src/Admin/StatsPage.php:185
 msgid "Export CSV"
 msgstr "CSV exportieren"
 
-#: src/Admin/StatsPage.php:180
+#: src/Admin/StatsPage.php:188
+#: src/Admin/StatsPage.php:285
 #: src/Display/SourceArchive.php:48
 #: src/Sources/SourcePostType.php:29
 msgid "Source"
 msgstr "Quelle"
 
-#: src/Admin/StatsPage.php:181
+#: src/Admin/StatsPage.php:189
 msgid "Articles"
 msgstr "Artikel"
 
-#: src/Admin/StatsPage.php:182
+#: src/Admin/StatsPage.php:190
 msgid "Full text"
 msgstr "Volltext"
 
-#: src/Admin/StatsPage.php:183
+#: src/Admin/StatsPage.php:191
 msgid "Statements confirmed"
 msgstr "Bestätigte Aussagen"
 
-#: src/Admin/StatsPage.php:184
+#: src/Admin/StatsPage.php:192
 msgid "Same wording as another source"
 msgstr "Gleicher Wortlaut wie eine andere Quelle"
 
-#: src/Admin/StatsPage.php:186
+#: src/Admin/StatsPage.php:194
 msgid "Share of first"
 msgstr "Anteil als Erste"
 
-#: src/Admin/StatsPage.php:187
+#: src/Admin/StatsPage.php:195
 msgid "Median lag (minutes)"
 msgstr "Mediane Verzögerung (Minuten)"
 
-#: src/Admin/StatsPage.php:196
+#: src/Admin/StatsPage.php:204
 msgid "No data yet. The counters are calculated at night; the button below starts the calculation now."
 msgstr "Noch keine Daten. Die Zähler werden nachts berechnet; die Schaltfläche unten startet die Berechnung jetzt."
 
-#: src/Admin/StatsPage.php:202
+#: src/Admin/StatsPage.php:210
 msgid "Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count."
 msgstr "Die Geschwindigkeit nutzt die Zeit im Feed, wenn sie plausibel ist, sonst den Zeitpunkt des ersten Abrufs; beides hängt von der Quelle und der Abrufhäufigkeit ab. Es zählen nur Ereignisse mit mindestens zwei Quellen."
 
-#: src/Admin/StatsPage.php:205
+#: src/Admin/StatsPage.php:213
 msgid "Calculate now"
 msgstr "Jetzt berechnen"
 
-#: src/Admin/StatsPage.php:235
+#: src/Admin/StatsPage.php:243
 msgid "Takes over most often from"
 msgstr "Übernimmt am häufigsten von"
 
-#: src/Admin/StatsPage.php:236
+#: src/Admin/StatsPage.php:244
 msgid "Passes on most often to"
 msgstr "Gibt am häufigsten weiter an"
 
-#: src/Admin/StatsPage.php:253
+#: src/Admin/StatsPage.php:264
+msgid "Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims."
+msgstr "Auf dem von Hand bestätigten Testset gemessen: wie oft eine Quelle eine Aussage trug und wie diese Aussage bestätigt wurde. Die Trefferquote ist der Anteil gedeckter Aussagen an allen bestätigten Aussagen, die die Quelle nennen. Ein Anteil erscheint erst ab der angegebenen Zahl bestätigter Aussagen."
+
+#: src/Admin/StatsPage.php:266
+msgid "No measurement stored yet. Run the command with a confirmed test set, then reload this page."
+msgstr "Noch keine Messung gespeichert. Den Befehl mit einem bestätigten Testset ausführen und diese Seite neu laden."
+
+#. translators: %s: date and time
+#: src/Admin/StatsPage.php:274
+#, php-format
+msgid "Measured at %s."
+msgstr "Gemessen am %s."
+
+#. translators: 1: number of confirmed posts, 2: number of skipped posts
+#: src/Admin/StatsPage.php:277
+#, php-format
+msgid "Confirmed posts: %1$d, skipped: %2$d."
+msgstr "Bestätigte Beiträge: %1$d, übersprungen: %2$d."
+
+#. translators: %d: minimum number of confirmed claims
+#: src/Admin/StatsPage.php:279
+#, php-format
+msgid "Minimum per source: %d confirmed claims."
+msgstr "Mindestens je Quelle: %d bestätigte Aussagen."
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Reliability (set by hand)"
+msgstr "Zuverlässigkeit (von Hand gesetzt)"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Confirmed claims"
+msgstr "Bestätigte Aussagen"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+#: src/Check/ClaimStatus.php:72
+#: src/Display/SidebarWidget.php:175
+msgid "Covered"
+msgstr "Gedeckt"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Partly"
+msgstr "Teilweise"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+#: src/Check/ClaimStatus.php:76
+#: src/Check/Rating.php:33
+#: src/Display/SidebarWidget.php:193
+msgid "Not verifiable"
+msgstr "Nicht prüfbar"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Hit rate"
+msgstr "Trefferquote"
+
+#: src/Admin/StatsPage.php:291
+msgid "By reliability"
+msgstr "Nach Zuverlässigkeit"
+
+#: src/Admin/StatsPage.php:297
+msgid "Claims confirmed as \"not verifiable\" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself."
+msgstr "Als „nicht prüfbar“ bestätigte Aussagen nennen im Testset keine Quelle; diese Spalte füllt sich nur, wenn eine Korrektur die Quelle behält. Die Zuverlässigkeit wird von Hand gesetzt und von der Messung selbst nicht geprüft."
+
+#: src/Admin/StatsPage.php:305
 msgid "Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both."
 msgstr "Gemessen an den echten Aufrufen seit Beginn der Token-Zählung, bewertet mit der ungefähren Preisliste. Pro Prüfung = Kosten geteilt durch die seither abgeschlossenen Prüfungen mit diesem Modell; eine Prüfung mit Wiederholung auf einem stärkeren Modell zählt für beide."
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Tokens"
 msgstr "Token"
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Cost (USD)"
 msgstr "Kosten (USD)"
 
-#: src/Admin/StatsPage.php:254
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 msgid "Checks"
 msgstr "Prüfungen"
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Per check (USD)"
 msgstr "Pro Prüfung (USD)"
 
-#: src/Admin/StatsPage.php:256
+#: src/Admin/StatsPage.php:308
 msgid "No token use measured yet."
 msgstr "Noch kein Token-Verbrauch gemessen."
 
-#: src/Admin/StatsPage.php:273
+#: src/Admin/StatsPage.php:325
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "Ein Eilmeldungsereignis gilt als nicht bestätigt, wenn seine Prüfung widersprüchlich, nicht überprüfbar oder zurückgehalten endete. Ein Anteil wird erst ab 20 geprüften Ereignissen angezeigt."
 
 #. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
-#: src/Admin/StatsPage.php:275
+#: src/Admin/StatsPage.php:327
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
 msgstr "Eilmeldungsereignisse: %1$d, geprüft: %2$d, nicht bestätigt: %3$d (%4$s)."
 
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:329
 msgid "Not confirmed"
 msgstr "Nicht bestätigt"
 
-#: src/Admin/StatsPage.php:300
+#: src/Admin/StatsPage.php:352
 msgid "Checked events that ended as \"Single source\" or rest on teasers only. A list to follow up, not a judgement of the sources."
 msgstr "Geprüfte Ereignisse, die als „Einzelquelle“ endeten oder nur auf Teasern beruhen. Eine Liste zum Nachfassen, kein Urteil über die Quellen."
 
 #. translators: %d: number of events
-#: src/Admin/StatsPage.php:302
+#: src/Admin/StatsPage.php:354
 #, php-format
 msgid "Events: %d"
 msgstr "Ereignisse: %d"
 
-#: src/Admin/StatsPage.php:309
+#: src/Admin/StatsPage.php:361
 msgid "Teaser only"
 msgstr "Nur Teaser"
 
-#: src/Admin/StatsPage.php:309
+#: src/Admin/StatsPage.php:361
 #: src/Check/Rating.php:31
 msgid "Single source"
 msgstr "Einzelquelle"
 
-#: src/Admin/StatsPage.php:316
+#: src/Admin/StatsPage.php:368
 msgid "Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Dauer und Fehler der KI-Prüfungen je Anbieter und Modell. Anteile werden erst ab 20 Prüfungen angezeigt."
 
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 msgid "Provider"
 msgstr "Anbieter"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Median (s)"
 msgstr "Median (s)"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "90th percentile (s)"
 msgstr "90. Perzentil (s)"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Errors"
 msgstr "Fehler"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Kinds of error"
 msgstr "Fehlerarten"
 
-#: src/Admin/StatsPage.php:319
-#: src/Admin/StatsPage.php:334
+#: src/Admin/StatsPage.php:371
+#: src/Admin/StatsPage.php:386
 msgid "No checks in this period."
 msgstr "Keine Prüfungen in diesem Zeitraum."
 
-#: src/Admin/StatsPage.php:331
+#: src/Admin/StatsPage.php:383
 msgid "How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Wie oft eine Prüfung eine zweite Runde brauchte, zurückgehalten wurde, weil Zitate nicht gefunden wurden, oder kein gültiges JSON lieferte, je Anbieter und Modell. Anteile werden erst ab 20 Prüfungen angezeigt."
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "Second round"
 msgstr "Zweite Runde"
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "Held (quotes not found)"
 msgstr "Zurückgehalten (Zitate nicht gefunden)"
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "No valid JSON"
 msgstr "Kein gültiges JSON"
 
@@ -3280,12 +3345,13 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Für Seiten ohne RSS: eine Sitemap, eine News-Sitemap oder die Startseite. Du siehst vor dem Speichern, welche Artikel geholt würden. Mit JavaScript aufgebaute Seiten werden nicht unterstützt."
 
 #: src/Admin/WebSourcesAdmin.php:167
+#: src/Display/EventAccordion.php:139
 #: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Artikel"
 
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Time"
 msgstr "Zeit"
 
@@ -3962,11 +4028,6 @@ msgstr "Höchstens so viele Prüfungen in 24 Stunden"
 msgid "Event not found."
 msgstr "Ereignis nicht gefunden."
 
-#: src/Check/ClaimStatus.php:72
-#: src/Display/SidebarWidget.php:175
-msgid "Covered"
-msgstr "Gedeckt"
-
 #: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:181
 msgid "Partially covered"
@@ -3980,12 +4041,6 @@ msgstr "Widersprochen"
 #: src/Check/ClaimStatus.php:75
 msgid "Conflicting"
 msgstr "Widersprüchlich"
-
-#: src/Check/ClaimStatus.php:76
-#: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
-msgid "Not verifiable"
-msgstr "Nicht prüfbar"
 
 #: src/Check/ClaimStatus.php:77
 msgid "Pending"
@@ -4276,40 +4331,74 @@ msgstr "„%s“ als Konnektor übernehmen (ohne Token)"
 msgid "Official confirmation by %s"
 msgstr "Amtliche Bestätigung durch %s"
 
-#: src/Display/EventList.php:299
+#. translators: %d: number of reports of an event.
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Display/EventAccordion.php:65
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:161
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d Meldung"
+msgstr[1] "%d Meldungen"
+
+#. translators: %d: number of claims with evidence of an event.
+#: src/Display/EventAccordion.php:108
+#, php-format
+msgid "%d claim with evidence"
+msgid_plural "%d claims with evidence"
+msgstr[0] "%d Aussage mit Beleg"
+msgstr[1] "%d Aussagen mit Beleg"
+
+#: src/Display/EventAccordion.php:154
+msgid "partly supports"
+msgstr "teilweise stützt"
+
+#: src/Display/EventList.php:324
 msgid "No checked events match."
 msgstr "Keine geprüften Ereignisse gefunden."
 
-#: src/Display/EventList.php:307
-msgid "Claims backed"
-msgstr "Belegte Aussagen"
+#. translators: %d: number of events in the accordion.
+#. translators: %d: number of events
+#: src/Display/EventList.php:340
+#: src/Focus/Page.php:159
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d Ereignis"
+msgstr[1] "%d Ereignisse"
 
-#: src/Display/EventList.php:324
+#: src/Display/EventList.php:345
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Automatische Konsistenz- und Belegprüfung über die genannten Quellen, keine unabhängige Wahrheitsfeststellung."
 
-#: src/Display/EventList.php:372
-#: src/Focus/Page.php:189
+#: src/Display/EventList.php:361
+msgid "Claims backed"
+msgstr "Belegte Aussagen"
+
+#: src/Display/EventList.php:506
+#: src/Focus/Page.php:199
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Land"
 
-#: src/Display/EventList.php:374
-#: src/Focus/Page.php:186
+#: src/Display/EventList.php:508
+#: src/Focus/Page.php:196
 msgid "Filter events"
 msgstr "Ereignisse filtern"
 
-#: src/Display/EventList.php:377
-#: src/Focus/Page.php:191
-#: src/Focus/Page.php:199
+#: src/Display/EventList.php:511
+#: src/Focus/Page.php:201
+#: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Alle"
 
-#: src/Display/EventList.php:383
-#: src/Focus/Page.php:204
+#: src/Display/EventList.php:517
+#: src/Focus/Page.php:214
 msgid "Filter"
 msgstr "Filtern"
 
@@ -4333,7 +4422,7 @@ msgstr "Titel"
 
 #: src/Display/EventsWidget.php:76
 #: assets/events-block.js:34
-#: assets/focus-block.js:31
+#: assets/focus-block.js:126
 msgid "Number of events"
 msgstr "Anzahl der Ereignisse"
 
@@ -4542,11 +4631,11 @@ msgstr "Zehn Personen wurden verletzt."
 msgid "The road was closed for three hours."
 msgstr "Die Straße war drei Stunden gesperrt."
 
-#: src/Display/Style.php:161
+#: src/Display/Style.php:275
 msgid "Light"
 msgstr "Hell"
 
-#: src/Display/Style.php:162
+#: src/Display/Style.php:276
 msgid "Dark"
 msgstr "Dunkel"
 
@@ -4738,19 +4827,9 @@ msgstr "Vorhandene Beiträge Schwerpunktthemen zuordnen"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Wendet die Stichwortregeln aller Schwerpunktthemen auf vorhandene Beiträge an. Es wird nichts entfernt. Die Vorschau zählt die Zuordnungen, die hinzukämen."
 
-#. translators: %d: number of reports of a focus topic.
-#. translators: %d: number of reports
-#: src/Focus/FocusList.php:277
-#: src/Focus/Page.php:151
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d Meldung"
-msgstr[1] "%d Meldungen"
-
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
-#: assets/focus-block.js:49
+#: assets/focus-block.js:145
 msgid "Running focus topics"
 msgstr "Laufende Schwerpunktthemen"
 
@@ -4762,26 +4841,18 @@ msgstr "Der Eintrag erhält die laufenden Schwerpunktthemen als Unterpunkte, das
 msgid "Add to menu"
 msgstr "Zum Menü hinzufügen"
 
-#. translators: %d: number of events
-#: src/Focus/Page.php:149
-#, php-format
-msgid "%d event"
-msgid_plural "%d events"
-msgstr[0] "%d Ereignis"
-msgstr[1] "%d Ereignisse"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:154
+#: src/Focus/Page.php:164
 #, php-format
 msgid "claims backed: %s"
 msgstr "Aussagen belegt: %s"
 
-#: src/Focus/Page.php:199
+#: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Zeitraum"
 
-#: src/Focus/Page.php:278
+#: src/Focus/Page.php:292
 msgid "Open the focus topic page"
 msgstr "Seite des Schwerpunktthemas öffnen"
 
@@ -5726,11 +5797,11 @@ msgstr "Wikimedia Commons"
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:878
+#: src/Publish/Images.php:906
 msgid "The AI mark could not be added to the image."
 msgstr "Die KI-Kennzeichnung konnte dem Bild nicht hinzugefügt werden."
 
-#: src/Publish/Images.php:888
+#: src/Publish/Images.php:916
 msgid "The image service returned no usable image."
 msgstr "Der Bilddienst hat kein brauchbares Bild geliefert."
 
@@ -6280,7 +6351,7 @@ msgid "Display"
 msgstr "Anzeige"
 
 #: assets/banner-block.js:12
-#: assets/focus-block.js:101
+#: assets/focus-block.js:197
 msgid "List"
 msgstr "Liste"
 
@@ -6312,104 +6383,140 @@ msgstr "Schwerpunktthema (Slug)"
 msgid "Only the last days (0 = all)"
 msgstr "Nur die letzten Tage (0 = alle)"
 
-#: assets/focus-block.js:6
+#: assets/focus-block.js:10
+msgid "A – Picture on top"
+msgstr "A – Bild oben"
+
+#: assets/focus-block.js:11
+msgid "Large picture above, then title, status line and the events (the classic output)."
+msgstr "Großes Bild oben, darunter Titel, Statuszeile und die Ereignisse (die klassische Ausgabe)."
+
+#: assets/focus-block.js:24
+msgid "B – Picture on the left"
+msgstr "B – Bild links"
+
+#: assets/focus-block.js:25
+msgid "Small picture on the left, title and first sentence on the right, events across the full width."
+msgstr "Kleines Bild links, rechts Titel und erster Satz, die Ereignisse über die volle Breite."
+
+#: assets/focus-block.js:40
+msgid "C – Picture on the right"
+msgstr "C – Bild rechts"
+
+#: assets/focus-block.js:41
+msgid "Small picture on the right, title and first sentence on the left, events across the full width."
+msgstr "Kleines Bild rechts, links Titel und erster Satz, die Ereignisse über die volle Breite."
+
+#: assets/focus-block.js:88
+msgid "Recommended"
+msgstr "Empfohlen"
+
+#: assets/focus-block.js:93
+msgid "Design"
+msgstr "Design"
+
+#: assets/focus-block.js:94
+msgid "Design of the focus block"
+msgstr "Design des Schwerpunkt-Blocks"
+
+#: assets/focus-block.js:100
 msgid "Header and timeline of the events of a focus topic."
 msgstr "Kopfbereich und Zeitleiste der Ereignisse eines Schwerpunktthemas."
 
-#: assets/focus-block.js:24
+#: assets/focus-block.js:119
 msgid "Slug of the focus topic"
 msgstr "Slug des Schwerpunktthemas"
 
-#: assets/focus-block.js:87
-#: assets/focus-block.js:118
+#: assets/focus-block.js:183
+#: assets/focus-block.js:214
 msgid "Focus topic list"
 msgstr "Schwerpunkte-Liste"
 
-#: assets/focus-block.js:88
+#: assets/focus-block.js:184
 msgid "Number of topics"
 msgstr "Anzahl der Schwerpunkte"
 
-#: assets/focus-block.js:89
+#: assets/focus-block.js:185
 msgid "Order"
 msgstr "Sortierung"
 
-#: assets/focus-block.js:90
+#: assets/focus-block.js:186
 msgid "Most reports"
 msgstr "Meiste Berichte"
 
-#: assets/focus-block.js:91
+#: assets/focus-block.js:187
 msgid "Most recent"
 msgstr "Neueste"
 
-#: assets/focus-block.js:94
+#: assets/focus-block.js:190
 msgid "Topics shown"
 msgstr "Angezeigte Schwerpunkte"
 
-#: assets/focus-block.js:95
+#: assets/focus-block.js:191
 msgid "All topics"
 msgstr "Alle Schwerpunkte"
 
-#: assets/focus-block.js:96
+#: assets/focus-block.js:192
 msgid "Running topics only"
 msgstr "Nur laufende Schwerpunkte"
 
-#: assets/focus-block.js:98
+#: assets/focus-block.js:194
 msgid "Layout"
 msgstr "Layout"
 
-#: assets/focus-block.js:99
+#: assets/focus-block.js:195
 msgid "Simple list"
 msgstr "Einfache Liste"
 
-#: assets/focus-block.js:100
+#: assets/focus-block.js:196
 msgid "Grid"
 msgstr "Raster"
 
-#: assets/focus-block.js:102
+#: assets/focus-block.js:198
 msgid "Cards"
 msgstr "Karten"
 
-#: assets/focus-block.js:104
+#: assets/focus-block.js:200
 msgid "Columns (grid)"
 msgstr "Spalten (Raster)"
 
-#: assets/focus-block.js:105
+#: assets/focus-block.js:201
 msgid "Show picture"
 msgstr "Bild anzeigen"
 
-#: assets/focus-block.js:106
+#: assets/focus-block.js:202
 msgid "Picture shape"
 msgstr "Bildform"
 
-#: assets/focus-block.js:107
+#: assets/focus-block.js:203
 msgid "Wide"
 msgstr "Breit"
 
-#: assets/focus-block.js:108
+#: assets/focus-block.js:204
 msgid "Square"
 msgstr "Quadrat"
 
-#: assets/focus-block.js:109
+#: assets/focus-block.js:205
 msgid "Round"
 msgstr "Rund"
 
-#: assets/focus-block.js:111
+#: assets/focus-block.js:207
 msgid "Show title"
 msgstr "Titel anzeigen"
 
-#: assets/focus-block.js:112
+#: assets/focus-block.js:208
 msgid "Show subtitle (description)"
 msgstr "Untertitel (Beschreibung) anzeigen"
 
-#: assets/focus-block.js:113
+#: assets/focus-block.js:209
 msgid "Show number of reports"
 msgstr "Anzahl der Berichte anzeigen"
 
-#: assets/focus-block.js:114
+#: assets/focus-block.js:210
 msgid "Show date of latest report"
 msgstr "Datum des neuesten Berichts anzeigen"
 
-#: assets/focus-block.js:119
+#: assets/focus-block.js:215
 msgid "Overview of the focus topics with pictures, titles and counters."
 msgstr "Übersicht der Schwerpunkte mit Bildern, Titeln und Zählern."
 

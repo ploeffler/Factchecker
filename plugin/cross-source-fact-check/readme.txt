@@ -20,10 +20,10 @@ Cross-Source Fact Check (short: Factchecker) reads any number of RSS feeds and w
 * **Ready-made source lists:** 660 researched feeds of authorities, civil protection, weather services, CERTs, news agencies and broadcasters come with the plugin; import them with one click, by list and country, without researching feeds yourself.
 * **Verifiable source details** instead of political labels: owner, funding, type, country, press council. Official primary sources (police, authorities) can be classified as "secured".
 * **Posts:** every event with enough outlets becomes a normal WordPress post laid out as a check report: result overview, evidence matrix (which source supports or contradicts which claim), verbatim quotes to expand, coverage bars by type and country and a table of the sources with owner, funding, type and country. In a section below a parent category, with tags, rating and country.
-* **Event list for visitors:** block "Checked events", widget and shortcode `[factchecker_events]` with rating, backed claims and outlets; visitors filter by section, rating and country. Theme-neutral styles with CSS custom properties and dark mode.
+* **Event list for visitors:** block "Checked events", widget and shortcode `[factchecker_events]` with rating, backed claims and outlets; visitors filter by section, rating and country. `image="1"` shows the featured image, `subtitle="1"` the excerpt as a subtitle and `link="0"` turns the link to the event page off; every event opens an accordion with its reports and claims. Theme-neutral styles with CSS custom properties and dark mode.
 * **Breaking news:** detected from markers, severity, top-office changes or urgent events in your region; published at once with a banner, block and shortcode.
 * **Ticker, top keywords, related reports:** breaking news as a running ticker above the header, a "Top keywords" block and shortcode `[factchecker_keywords]` with aliases, "Related reports" as block, widget and shortcode `[factchecker_related]`.
-* **Focus topics:** long-running topics with their own archive page, a "Focus" block, `[factchecker_focus]` and `[factchecker_focus_running]`; the AI can suggest a topic for a post, you confirm it.
+* **Focus topics:** long-running topics with their own archive page, a "Focus" block, `[factchecker_focus]` and `[factchecker_focus_running]`; the block offers three designs (A, B, C) with previews and the shortcode takes `design="a|b|c"` (B is the default: small picture on the left, title and first sentence next to it, events across the full width); the AI can suggest a topic for a post, you confirm it.
 * **Front page limits and source archive:** limit how many posts of one source or section show up in a row (also in blocks, widgets and shortcodes: `per_source`, `per_ressort`, `mix`) and a page with all posts of a source.
 * **Approval:** per section, posts can wait for approval by an editor; breaking news is never held back.
 * **Source statistics** (nightly), a "How it works" page, tool log and cost limits for tools (MCP).
@@ -48,7 +48,7 @@ Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted mod
 
 = Which languages are supported? =
 
-The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch, Portuguese, Romanian and Bulgarian translations. All translations except German are machine translations that have not been reviewed by native speakers; corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
+The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch, Portuguese, Romanian, Bulgarian, Danish and Swedish translations. All translations except German are machine translations that have not been reviewed by native speakers. The new texts of this release are AI translations in every language, German included, and can be reviewed by a native speaker. Corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
 
 = Does the plugin decide what is true? =
 
@@ -88,6 +88,13 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.17.1 =
+* New: the event list (block, widget, shortcode `[factchecker_events]`) takes `image`, `subtitle` and `link`, and every event opens an accordion with its reports and claims.
+* New: the focus block offers three designs (A, B, C) with previews; B is recommended and is the default: small picture on the left, title and first sentence on the right, events across the full width. The shortcode `[factchecker_focus]` takes `design="a|b|c"`.
+* New: focus list rows are taller, can show the first sentence of the description and get an accordion arrow.
+* New: statistics tab "Source reliability (test set)" with a hit rate per source against the confirmed labels of the test set, separated by covered, partly and not verifiable. `wp factchecker sources-quality tests/faktencheck/ergebnis.json` stores the result; a share appears from 20 confirmed claims per source.
+* Changed: reports about missing persons and identifiable minors or victims get a neutral picture of the town only, never the street, the building of the incident, a person or a police vehicle in focus.
 
 = 1.17.0 =
 * New: focus topic list with the shortcode [factchecker_focus] and a block, with options for how the running focus topics are shown.
@@ -271,6 +278,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.17.1 =
+New options for the event list (picture, subtitle, link, accordion per event) and the focus block (design A, B or C), a taller focus list with subtitle, a statistics tab for the source reliability on the test set, and neutral town pictures for missing persons and minors. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.
 
 = 1.17.0 =
 Focus topic list with a shortcode and block, a per-post image check with reasons, and a repair table with Commons images. The image filter no longer blocks police pictures. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.

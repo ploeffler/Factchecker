@@ -1,18 +1,5 @@
 msgid ""
-msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: ro_RO\n"
-"Language-Team: Romanian (machine translation)\n"
-"Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T21:47:53+00:00\n"
-"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
-"Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
-"X-Domain: cross-source-fact-check\n"
-"X-Generator: WP-CLI 3.0.1\n"
+msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage: ro_RO\nLanguage-Team: Romanian (machine translation)\nLast-Translator: Machine translation (Claude), not yet reviewed by a native speaker\nMIME-Version: 1.0\nPO-Revision-Date: 2026-12-23T02:47:40+00:00\nPOT-Creation-Date: 2026-12-21T15:10:24+00:00\nPlural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\nProject-Id-Version: Cross-Source Fact Check 1.11.1\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\nX-Domain: cross-source-fact-check\nX-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: cross-source-fact-check.php:3
@@ -37,15 +24,16 @@ msgstr "ploeffler"
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
 #: src/Admin/EventsPage.php:295
-#: src/Admin/StatsPage.php:277
-#: src/Admin/StatsPage.php:281
-#: src/Admin/StatsPage.php:303
-#: src/Admin/StatsPage.php:307
+#: src/Admin/StatsPage.php:329
+#: src/Admin/StatsPage.php:333
+#: src/Admin/StatsPage.php:355
+#: src/Admin/StatsPage.php:359
 msgid "Events"
 msgstr "Evenimente"
 
 #: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:137
+#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:291
 #: src/Display/Sidebar.php:68
 #: src/Display/SourceArchive.php:47
 #: src/Sources/SourcePostType.php:28
@@ -204,8 +192,8 @@ msgstr "Limită preluată de la actualizare, vă rugăm s-o verificați."
 #: src/Admin/SourcesAdmin.php:992
 #: src/Admin/SourcesAdmin.php:1045
 #: src/Admin/SourcesDrawer.php:114
-#: src/Admin/StatsPage.php:83
-#: src/Admin/StatsPage.php:100
+#: src/Admin/StatsPage.php:85
+#: src/Admin/StatsPage.php:102
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
@@ -428,7 +416,7 @@ msgid "No connection yet. Add one below."
 msgstr "Încă nu există nicio conexiune. Adăugați una mai jos."
 
 #: src/Admin/ConnectionsPage.php:894
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Connection"
 msgstr "Conexiune"
 
@@ -501,16 +489,16 @@ msgid "Token use per model"
 msgstr "Consum de tokeni pe model"
 
 #: src/Admin/ConnectionsPage.php:1028
-#: src/Admin/StatsPage.php:254
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 #: src/Publish/Image/Fal.php:70
 #: src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Model"
 
 #: src/Admin/ConnectionsPage.php:1029
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Calls"
 msgstr "Apeluri"
 
@@ -542,7 +530,7 @@ msgstr "Ultima eroare:"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
-#: assets/focus-block.js:92
+#: assets/focus-block.js:188
 msgid "Name"
 msgstr "Nume"
 
@@ -1043,12 +1031,14 @@ msgid "Privacy"
 msgstr "Confidențialitate"
 
 #: src/Admin/EventsPage.php:72
+#: src/Display/EventAccordion.php:153
 #: src/Publish/Renderer.php:707
 #: src/Publish/Renderer.php:780
 msgid "supports"
 msgstr "susține"
 
 #: src/Admin/EventsPage.php:73
+#: src/Display/EventAccordion.php:155
 #: src/Publish/Renderer.php:708
 #: src/Publish/Renderer.php:780
 msgid "contradicts"
@@ -1274,21 +1264,21 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Încă nu există evenimente. Adăugați surse sau importați o listă OPML."
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Event"
 msgstr "Eveniment"
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
-#: src/Display/EventList.php:369
+#: src/Display/EventList.php:361
+#: src/Display/EventList.php:503
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:198
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Evaluare"
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Outlets"
 msgstr "Publicații"
 
@@ -1297,7 +1287,7 @@ msgid "Reports"
 msgstr "Relatări"
 
 #: src/Admin/EventsPage.php:354
-#: src/Admin/StatsPage.php:185
+#: src/Admin/StatsPage.php:193
 msgid "First"
 msgstr "Prima"
 
@@ -1640,7 +1630,7 @@ msgid "Filters"
 msgstr "Filtre"
 
 #: src/Admin/SettingsPage.php:348
-#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:142
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
@@ -2127,8 +2117,8 @@ msgid "Per section you can limit which groups (user roles) see its events, check
 msgstr "Pentru fiecare secțiune puteți limita ce grupuri (roluri de utilizator) îi văd evenimentele, le verifică și îi publică articolele. O secțiune fără intrare urmează secțiunea-părinte; fără nicio intrare, oricine are acces la plugin vede evenimentele, doar administratorii verifică, iar publicarea urmează WordPress. Administratorii pot face oricând orice. Modificările listei de secțiuni din fila Secțiuni se aplică aici după salvare."
 
 #: src/Admin/SettingsPage.php:834
-#: src/Admin/StatsPage.php:303
-#: src/Display/EventList.php:366
+#: src/Admin/StatsPage.php:355
+#: src/Display/EventList.php:500
 #: src/Display/Sidebar.php:440
 msgid "Section"
 msgstr "Secțiune"
@@ -2183,8 +2173,8 @@ msgstr "Articol"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
-#: assets/focus-block.js:5
-#: assets/focus-block.js:22
+#: assets/focus-block.js:99
+#: assets/focus-block.js:117
 msgid "Focus topic"
 msgstr "Temă de interes"
 
@@ -2198,13 +2188,13 @@ msgstr "Încă nu există teme de interes."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:144
+#: src/Focus/Page.php:154
 msgid "closed"
 msgstr "închisă"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:144
+#: src/Focus/Page.php:154
 msgid "running"
 msgstr "în desfășurare"
 
@@ -2641,7 +2631,7 @@ msgstr "Sursele verificate sunt surse primare oficiale, precum poliția, autorit
 
 #: src/Admin/SourcesAdmin.php:628
 #: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:329
 msgid "Reason"
 msgstr "Motiv"
 
@@ -3026,210 +3016,284 @@ msgstr "Fluxul funcționează. Cel mai recent element: „%s”"
 msgid "The feed can be read but has no items."
 msgstr "Fluxul poate fi citit, dar nu are elemente."
 
-#: src/Admin/StatsPage.php:40
-#: src/Admin/StatsPage.php:128
+#: src/Admin/StatsPage.php:42
+#: src/Admin/StatsPage.php:130
 msgid "Source evaluation"
 msgstr "Evaluarea surselor"
 
-#: src/Admin/StatsPage.php:129
+#: src/Admin/StatsPage.php:131
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Cifre-cheie, nu o judecată asupra redacției. Ele numără cum au apărut sursele în verificările perioadei; o pondere se afișează doar de la cel puțin 20 de cazuri, sub aceasta apare „prea puține date”. Calculate noaptea, în fundal."
 
 #. translators: 1: last counted day, 2: date and time
-#: src/Admin/StatsPage.php:132
+#: src/Admin/StatsPage.php:134
 #, php-format
 msgid "Counted up to %1$s (updated %2$s)."
 msgstr "Numărat până la %1$s (actualizat %2$s)."
 
-#: src/Admin/StatsPage.php:138
+#: src/Admin/StatsPage.php:140
+msgid "Source reliability (test set)"
+msgstr "Fiabilitatea surselor (set de test)"
+
+#: src/Admin/StatsPage.php:141
 msgid "AI cost"
 msgstr "Cost AI"
 
-#: src/Admin/StatsPage.php:140
+#: src/Admin/StatsPage.php:143
 msgid "Weak confirmation"
 msgstr "Confirmare slabă"
 
-#: src/Admin/StatsPage.php:141
+#: src/Admin/StatsPage.php:144
 msgid "Run times and errors"
 msgstr "Timpi de rulare și erori"
 
-#: src/Admin/StatsPage.php:142
+#: src/Admin/StatsPage.php:145
 msgid "AI check quality"
 msgstr "Calitatea verificărilor AI"
 
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:202
+#: src/Admin/StatsPage.php:178
+#: src/Focus/Page.php:212
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Ultimele %d zile"
 
-#: src/Admin/StatsPage.php:172
+#: src/Admin/StatsPage.php:180
 msgid "All sections"
 msgstr "Toate secțiunile"
 
-#: src/Admin/StatsPage.php:176
+#: src/Admin/StatsPage.php:184
 msgid "Show"
 msgstr "Afișează"
 
-#: src/Admin/StatsPage.php:177
+#: src/Admin/StatsPage.php:185
 msgid "Export CSV"
 msgstr "Exportă CSV"
 
-#: src/Admin/StatsPage.php:180
+#: src/Admin/StatsPage.php:188
+#: src/Admin/StatsPage.php:285
 #: src/Display/SourceArchive.php:48
 #: src/Sources/SourcePostType.php:29
 msgid "Source"
 msgstr "Sursă"
 
-#: src/Admin/StatsPage.php:181
+#: src/Admin/StatsPage.php:189
 msgid "Articles"
 msgstr "Articole"
 
-#: src/Admin/StatsPage.php:182
+#: src/Admin/StatsPage.php:190
 msgid "Full text"
 msgstr "Text integral"
 
-#: src/Admin/StatsPage.php:183
+#: src/Admin/StatsPage.php:191
 msgid "Statements confirmed"
 msgstr "Afirmații confirmate"
 
-#: src/Admin/StatsPage.php:184
+#: src/Admin/StatsPage.php:192
 msgid "Same wording as another source"
 msgstr "Aceeași formulare ca la altă sursă"
 
-#: src/Admin/StatsPage.php:186
+#: src/Admin/StatsPage.php:194
 msgid "Share of first"
 msgstr "Ponderea celor dintâi"
 
-#: src/Admin/StatsPage.php:187
+#: src/Admin/StatsPage.php:195
 msgid "Median lag (minutes)"
 msgstr "Întârziere mediană (minute)"
 
-#: src/Admin/StatsPage.php:196
+#: src/Admin/StatsPage.php:204
 msgid "No data yet. The counters are calculated at night; the button below starts the calculation now."
 msgstr "Încă nu există date. Contoarele se calculează noaptea; butonul de mai jos pornește calculul acum."
 
-#: src/Admin/StatsPage.php:202
+#: src/Admin/StatsPage.php:210
 msgid "Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count."
 msgstr "Viteza folosește ora din flux când este plauzibilă, iar în caz contrar ora primei preluări; ambele depind de sursă și de cât de des este preluată. Contează doar evenimentele cu cel puțin două surse."
 
-#: src/Admin/StatsPage.php:205
+#: src/Admin/StatsPage.php:213
 msgid "Calculate now"
 msgstr "Calculează acum"
 
-#: src/Admin/StatsPage.php:235
+#: src/Admin/StatsPage.php:243
 msgid "Takes over most often from"
 msgstr "Preia cel mai des de la"
 
-#: src/Admin/StatsPage.php:236
+#: src/Admin/StatsPage.php:244
 msgid "Passes on most often to"
 msgstr "Transmite cel mai des către"
 
-#: src/Admin/StatsPage.php:253
+#: src/Admin/StatsPage.php:264
+msgid "Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims."
+msgstr "Măsurat pe setul de test confirmat manual: cât de des a purtat o sursă o afirmație și cum a fost confirmată acea afirmație. Rata de reușită este proporția afirmațiilor acoperite dintre toate afirmațiile confirmate care numesc sursa. O proporție apare doar de la numărul indicat de afirmații confirmate."
+
+#: src/Admin/StatsPage.php:266
+msgid "No measurement stored yet. Run the command with a confirmed test set, then reload this page."
+msgstr "Încă nu este salvată nicio măsurătoare. Rulați comanda cu un set de test confirmat, apoi reîncărcați această pagină."
+
+#. translators: %s: date and time
+#: src/Admin/StatsPage.php:274
+#, php-format
+msgid "Measured at %s."
+msgstr "Măsurat la %s."
+
+#. translators: 1: number of confirmed posts, 2: number of skipped posts
+#: src/Admin/StatsPage.php:277
+#, php-format
+msgid "Confirmed posts: %1$d, skipped: %2$d."
+msgstr "Articole confirmate: %1$d, omise: %2$d."
+
+#. translators: %d: minimum number of confirmed claims
+#: src/Admin/StatsPage.php:279
+#, php-format
+msgid "Minimum per source: %d confirmed claims."
+msgstr "Minim pe sursă: %d afirmații confirmate."
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Reliability (set by hand)"
+msgstr "Fiabilitate (setată manual)"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Confirmed claims"
+msgstr "Afirmații confirmate"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+#: src/Check/ClaimStatus.php:72
+#: src/Display/SidebarWidget.php:175
+msgid "Covered"
+msgstr "Acoperit"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Partly"
+msgstr "Parțial"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+#: src/Check/ClaimStatus.php:76
+#: src/Check/Rating.php:33
+#: src/Display/SidebarWidget.php:193
+msgid "Not verifiable"
+msgstr "Neverificabil"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Hit rate"
+msgstr "Rată de reușită"
+
+#: src/Admin/StatsPage.php:291
+msgid "By reliability"
+msgstr "După fiabilitate"
+
+#: src/Admin/StatsPage.php:297
+msgid "Claims confirmed as \"not verifiable\" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself."
+msgstr "Afirmațiile confirmate ca „neverificabile” nu numesc nicio sursă în setul de test, așa că acea coloană se completează doar când o corectură păstrează sursa. Fiabilitatea este setată manual și nu este verificată de măsurătoare în sine."
+
+#: src/Admin/StatsPage.php:305
 msgid "Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both."
 msgstr "Măsurat din apelurile reale de când a început numărarea tokenilor, evaluat cu lista de prețuri aproximativă. Pe verificare = cost împărțit la verificările încheiate cu acest model de atunci; o verificare cu reîncercare pe un model mai puternic se numără pentru ambele."
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Tokens"
 msgstr "Tokeni"
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Cost (USD)"
 msgstr "Cost (USD)"
 
-#: src/Admin/StatsPage.php:254
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 msgid "Checks"
 msgstr "Verificări"
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Per check (USD)"
 msgstr "Pe verificare (USD)"
 
-#: src/Admin/StatsPage.php:256
+#: src/Admin/StatsPage.php:308
 msgid "No token use measured yet."
 msgstr "Încă nu s-a măsurat niciun consum de tokeni."
 
-#: src/Admin/StatsPage.php:273
+#: src/Admin/StatsPage.php:325
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "Un eveniment de ultimă oră contează ca neconfirmat când verificarea lui s-a încheiat ca contradictorie, neverificabilă sau reținută. O pondere se afișează doar de la cel puțin 20 de evenimente verificate."
 
 #. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
-#: src/Admin/StatsPage.php:275
+#: src/Admin/StatsPage.php:327
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
 msgstr "Evenimente de ultimă oră: %1$d, verificate: %2$d, neconfirmate: %3$d (%4$s)."
 
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:329
 msgid "Not confirmed"
 msgstr "Neconfirmat"
 
-#: src/Admin/StatsPage.php:300
+#: src/Admin/StatsPage.php:352
 msgid "Checked events that ended as \"Single source\" or rest on teasers only. A list to follow up, not a judgement of the sources."
 msgstr "Evenimente verificate care s-au încheiat ca „Sursă unică” sau se bazează doar pe teasere. O listă de urmărit, nu o judecată asupra surselor."
 
 #. translators: %d: number of events
-#: src/Admin/StatsPage.php:302
+#: src/Admin/StatsPage.php:354
 #, php-format
 msgid "Events: %d"
 msgstr "Evenimente: %d"
 
-#: src/Admin/StatsPage.php:309
+#: src/Admin/StatsPage.php:361
 msgid "Teaser only"
 msgstr "Doar teaser"
 
-#: src/Admin/StatsPage.php:309
+#: src/Admin/StatsPage.php:361
 #: src/Check/Rating.php:31
 msgid "Single source"
 msgstr "Sursă unică"
 
-#: src/Admin/StatsPage.php:316
+#: src/Admin/StatsPage.php:368
 msgid "Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Durata și eșecurile verificărilor AI pe furnizor și model. Ponderile se afișează doar de la cel puțin 20 de verificări."
 
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 msgid "Provider"
 msgstr "Furnizor"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Median (s)"
 msgstr "Mediană (s)"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "90th percentile (s)"
 msgstr "Percentila 90 (s)"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Errors"
 msgstr "Erori"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Kinds of error"
 msgstr "Tipuri de erori"
 
-#: src/Admin/StatsPage.php:319
-#: src/Admin/StatsPage.php:334
+#: src/Admin/StatsPage.php:371
+#: src/Admin/StatsPage.php:386
 msgid "No checks in this period."
 msgstr "Nicio verificare în această perioadă."
 
-#: src/Admin/StatsPage.php:331
+#: src/Admin/StatsPage.php:383
 msgid "How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Cât de des o verificare a avut nevoie de o a doua rundă, a fost reținută pentru că nu s-au găsit citatele sau nu a returnat JSON valid, pe furnizor și model. Ponderile se afișează doar de la cel puțin 20 de verificări."
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "Second round"
 msgstr "A doua rundă"
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "Held (quotes not found)"
 msgstr "Reținute (citate negăsite)"
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "No valid JSON"
 msgstr "Fără JSON valid"
 
@@ -3289,12 +3353,13 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Pentru site-uri fără RSS: un sitemap, un sitemap de știri sau pagina principală. Vedeți ce articole ar fi preluate înainte ca sursa să fie salvată. Paginile construite cu JavaScript nu sunt acceptate."
 
 #: src/Admin/WebSourcesAdmin.php:167
+#: src/Display/EventAccordion.php:139
 #: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Articol"
 
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Time"
 msgstr "Ora"
 
@@ -3972,11 +4037,6 @@ msgstr "Cel mult atâtea verificări în 24 de ore"
 msgid "Event not found."
 msgstr "Evenimentul nu a fost găsit."
 
-#: src/Check/ClaimStatus.php:72
-#: src/Display/SidebarWidget.php:175
-msgid "Covered"
-msgstr "Acoperit"
-
 #: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:181
 msgid "Partially covered"
@@ -3990,12 +4050,6 @@ msgstr "Contrazis"
 #: src/Check/ClaimStatus.php:75
 msgid "Conflicting"
 msgstr "Contradictoriu"
-
-#: src/Check/ClaimStatus.php:76
-#: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
-msgid "Not verifiable"
-msgstr "Neverificabil"
 
 #: src/Check/ClaimStatus.php:77
 msgid "Pending"
@@ -4286,40 +4340,77 @@ msgstr "Preia „%s” ca conector (fără token)"
 msgid "Official confirmation by %s"
 msgstr "Confirmare oficială de la %s"
 
-#: src/Display/EventList.php:299
+#. translators: %d: number of reports of an event.
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Display/EventAccordion.php:65
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:161
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d relatare"
+msgstr[1] "%d relatări"
+msgstr[2] "%d de relatări"
+
+#. translators: %d: number of claims with evidence of an event.
+#: src/Display/EventAccordion.php:108
+#, php-format
+msgid "%d claim with evidence"
+msgid_plural "%d claims with evidence"
+msgstr[0] "%d afirmație cu dovadă"
+msgstr[1] "%d afirmații cu dovadă"
+msgstr[2] "%d de afirmații cu dovadă"
+
+#: src/Display/EventAccordion.php:154
+msgid "partly supports"
+msgstr "susține parțial"
+
+#: src/Display/EventList.php:324
 msgid "No checked events match."
 msgstr "Niciun eveniment verificat nu se potrivește."
 
-#: src/Display/EventList.php:307
-msgid "Claims backed"
-msgstr "Afirmații susținute"
+#. translators: %d: number of events in the accordion.
+#. translators: %d: number of events
+#: src/Display/EventList.php:340
+#: src/Focus/Page.php:159
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d eveniment"
+msgstr[1] "%d evenimente"
+msgstr[2] "%d de evenimente"
 
-#: src/Display/EventList.php:324
+#: src/Display/EventList.php:345
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Verificare automată a consecvenței și a dovezilor între sursele listate, nu o stabilire independentă a adevărului."
 
-#: src/Display/EventList.php:372
-#: src/Focus/Page.php:189
+#: src/Display/EventList.php:361
+msgid "Claims backed"
+msgstr "Afirmații susținute"
+
+#: src/Display/EventList.php:506
+#: src/Focus/Page.php:199
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Țara"
 
-#: src/Display/EventList.php:374
-#: src/Focus/Page.php:186
+#: src/Display/EventList.php:508
+#: src/Focus/Page.php:196
 msgid "Filter events"
 msgstr "Filtrează evenimentele"
 
-#: src/Display/EventList.php:377
-#: src/Focus/Page.php:191
-#: src/Focus/Page.php:199
+#: src/Display/EventList.php:511
+#: src/Focus/Page.php:201
+#: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Toate"
 
-#: src/Display/EventList.php:383
-#: src/Focus/Page.php:204
+#: src/Display/EventList.php:517
+#: src/Focus/Page.php:214
 msgid "Filter"
 msgstr "Filtrează"
 
@@ -4343,7 +4434,7 @@ msgstr "Titlu"
 
 #: src/Display/EventsWidget.php:76
 #: assets/events-block.js:34
-#: assets/focus-block.js:31
+#: assets/focus-block.js:126
 msgid "Number of events"
 msgstr "Numărul de evenimente"
 
@@ -4554,11 +4645,11 @@ msgstr "Zece persoane au fost rănite."
 msgid "The road was closed for three hours."
 msgstr "Drumul a fost închis trei ore."
 
-#: src/Display/Style.php:161
+#: src/Display/Style.php:275
 msgid "Light"
 msgstr "Deschisă"
 
-#: src/Display/Style.php:162
+#: src/Display/Style.php:276
 msgid "Dark"
 msgstr "Închisă"
 
@@ -4750,20 +4841,9 @@ msgstr "Atribuie articolele existente temelor de interes"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Aplică regulile de cuvinte-cheie ale tuturor temelor de interes articolelor existente. Nu se elimină nimic. Previzualizarea numără atribuirile care ar fi adăugate."
 
-#. translators: %d: number of reports of a focus topic.
-#. translators: %d: number of reports
-#: src/Focus/FocusList.php:277
-#: src/Focus/Page.php:151
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d relatare"
-msgstr[1] "%d relatări"
-msgstr[2] "%d de relatări"
-
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
-#: assets/focus-block.js:49
+#: assets/focus-block.js:145
 msgid "Running focus topics"
 msgstr "Teme de interes în desfășurare"
 
@@ -4775,27 +4855,18 @@ msgstr "Intrarea primește temele de interes în curs ca subintrări, prima fiin
 msgid "Add to menu"
 msgstr "Adaugă în meniu"
 
-#. translators: %d: number of events
-#: src/Focus/Page.php:149
-#, php-format
-msgid "%d event"
-msgid_plural "%d events"
-msgstr[0] "%d eveniment"
-msgstr[1] "%d evenimente"
-msgstr[2] "%d de evenimente"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:154
+#: src/Focus/Page.php:164
 #, php-format
 msgid "claims backed: %s"
 msgstr "afirmații susținute: %s"
 
-#: src/Focus/Page.php:199
+#: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Perioadă"
 
-#: src/Focus/Page.php:278
+#: src/Focus/Page.php:292
 msgid "Open the focus topic page"
 msgstr "Deschide pagina temei de interes"
 
@@ -5741,11 +5812,11 @@ msgstr "Wikimedia Commons"
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Imagine ilustrativă. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:878
+#: src/Publish/Images.php:906
 msgid "The AI mark could not be added to the image."
 msgstr "Marcajul AI nu a putut fi adăugat imaginii."
 
-#: src/Publish/Images.php:888
+#: src/Publish/Images.php:916
 msgid "The image service returned no usable image."
 msgstr "Serviciul de imagini nu a returnat nicio imagine utilizabilă."
 
@@ -6301,7 +6372,7 @@ msgid "Display"
 msgstr "Afișare"
 
 #: assets/banner-block.js:12
-#: assets/focus-block.js:101
+#: assets/focus-block.js:197
 msgid "List"
 msgstr "Listă"
 
@@ -6333,104 +6404,140 @@ msgstr "Temă de interes (slug)"
 msgid "Only the last days (0 = all)"
 msgstr "Doar ultimele zile (0 = toate)"
 
-#: assets/focus-block.js:6
+#: assets/focus-block.js:10
+msgid "A – Picture on top"
+msgstr "A – Imagine sus"
+
+#: assets/focus-block.js:11
+msgid "Large picture above, then title, status line and the events (the classic output)."
+msgstr "Imagine mare sus, apoi titlu, linia de stare și evenimentele (afișarea clasică)."
+
+#: assets/focus-block.js:24
+msgid "B – Picture on the left"
+msgstr "B – Imagine la stânga"
+
+#: assets/focus-block.js:25
+msgid "Small picture on the left, title and first sentence on the right, events across the full width."
+msgstr "Imagine mică la stânga, în dreapta titlul și prima propoziție, evenimentele pe toată lățimea."
+
+#: assets/focus-block.js:40
+msgid "C – Picture on the right"
+msgstr "C – Imagine la dreapta"
+
+#: assets/focus-block.js:41
+msgid "Small picture on the right, title and first sentence on the left, events across the full width."
+msgstr "Imagine mică la dreapta, în stânga titlul și prima propoziție, evenimentele pe toată lățimea."
+
+#: assets/focus-block.js:88
+msgid "Recommended"
+msgstr "Recomandat"
+
+#: assets/focus-block.js:93
+msgid "Design"
+msgstr "Design"
+
+#: assets/focus-block.js:94
+msgid "Design of the focus block"
+msgstr "Designul blocului de temă de interes"
+
+#: assets/focus-block.js:100
 msgid "Header and timeline of the events of a focus topic."
 msgstr "Antet și cronologie ale evenimentelor unei teme de interes."
 
-#: assets/focus-block.js:24
+#: assets/focus-block.js:119
 msgid "Slug of the focus topic"
 msgstr "Slug-ul temei de interes"
 
-#: assets/focus-block.js:87
-#: assets/focus-block.js:118
+#: assets/focus-block.js:183
+#: assets/focus-block.js:214
 msgid "Focus topic list"
 msgstr "Lista subiectelor de focus"
 
-#: assets/focus-block.js:88
+#: assets/focus-block.js:184
 msgid "Number of topics"
 msgstr "Numărul subiectelor"
 
-#: assets/focus-block.js:89
+#: assets/focus-block.js:185
 msgid "Order"
 msgstr "Ordine"
 
-#: assets/focus-block.js:90
+#: assets/focus-block.js:186
 msgid "Most reports"
 msgstr "Cele mai multe rapoarte"
 
-#: assets/focus-block.js:91
+#: assets/focus-block.js:187
 msgid "Most recent"
 msgstr "Cele mai recente"
 
-#: assets/focus-block.js:94
+#: assets/focus-block.js:190
 msgid "Topics shown"
 msgstr "Subiecte afișate"
 
-#: assets/focus-block.js:95
+#: assets/focus-block.js:191
 msgid "All topics"
 msgstr "Toate subiectele"
 
-#: assets/focus-block.js:96
+#: assets/focus-block.js:192
 msgid "Running topics only"
 msgstr "Doar subiectele în desfășurare"
 
-#: assets/focus-block.js:98
+#: assets/focus-block.js:194
 msgid "Layout"
 msgstr "Aspect"
 
-#: assets/focus-block.js:99
+#: assets/focus-block.js:195
 msgid "Simple list"
 msgstr "Listă simplă"
 
-#: assets/focus-block.js:100
+#: assets/focus-block.js:196
 msgid "Grid"
 msgstr "Grilă"
 
-#: assets/focus-block.js:102
+#: assets/focus-block.js:198
 msgid "Cards"
 msgstr "Carduri"
 
-#: assets/focus-block.js:104
+#: assets/focus-block.js:200
 msgid "Columns (grid)"
 msgstr "Coloane (grilă)"
 
-#: assets/focus-block.js:105
+#: assets/focus-block.js:201
 msgid "Show picture"
 msgstr "Afișează imaginea"
 
-#: assets/focus-block.js:106
+#: assets/focus-block.js:202
 msgid "Picture shape"
 msgstr "Forma imaginii"
 
-#: assets/focus-block.js:107
+#: assets/focus-block.js:203
 msgid "Wide"
 msgstr "Lată"
 
-#: assets/focus-block.js:108
+#: assets/focus-block.js:204
 msgid "Square"
 msgstr "Pătrat"
 
-#: assets/focus-block.js:109
+#: assets/focus-block.js:205
 msgid "Round"
 msgstr "Rotundă"
 
-#: assets/focus-block.js:111
+#: assets/focus-block.js:207
 msgid "Show title"
 msgstr "Afișează titlul"
 
-#: assets/focus-block.js:112
+#: assets/focus-block.js:208
 msgid "Show subtitle (description)"
 msgstr "Afișează subtitlul (descrierea)"
 
-#: assets/focus-block.js:113
+#: assets/focus-block.js:209
 msgid "Show number of reports"
 msgstr "Afișează numărul de rapoarte"
 
-#: assets/focus-block.js:114
+#: assets/focus-block.js:210
 msgid "Show date of latest report"
 msgstr "Afișează data celui mai recent raport"
 
-#: assets/focus-block.js:119
+#: assets/focus-block.js:215
 msgid "Overview of the focus topics with pictures, titles and counters."
 msgstr "Prezentare a subiectelor de focus cu imagini, titluri și contoare."
 

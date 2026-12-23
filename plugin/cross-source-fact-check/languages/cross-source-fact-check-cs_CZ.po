@@ -1,18 +1,5 @@
 msgid ""
-msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: cs_CZ\n"
-"Language-Team: Czech (machine translation)\n"
-"Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T21:47:53+00:00\n"
-"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
-"X-Domain: cross-source-fact-check\n"
-"X-Generator: WP-CLI 3.0.1\n"
+msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage: cs_CZ\nLanguage-Team: Czech (machine translation)\nLast-Translator: Machine translation (Claude), not yet reviewed by a native speaker\nMIME-Version: 1.0\nPO-Revision-Date: 2026-12-23T02:47:41+00:00\nPOT-Creation-Date: 2026-12-21T15:10:24+00:00\nPlural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\nProject-Id-Version: Cross-Source Fact Check 1.11.1\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\nX-Domain: cross-source-fact-check\nX-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: cross-source-fact-check.php:3
@@ -37,15 +24,16 @@ msgstr "ploeffler"
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:40
 #: src/Admin/EventsPage.php:295
-#: src/Admin/StatsPage.php:277
-#: src/Admin/StatsPage.php:281
-#: src/Admin/StatsPage.php:303
-#: src/Admin/StatsPage.php:307
+#: src/Admin/StatsPage.php:329
+#: src/Admin/StatsPage.php:333
+#: src/Admin/StatsPage.php:355
+#: src/Admin/StatsPage.php:359
 msgid "Events"
 msgstr "Události"
 
 #: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:137
+#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:291
 #: src/Display/Sidebar.php:68
 #: src/Display/SourceArchive.php:47
 #: src/Sources/SourcePostType.php:28
@@ -204,8 +192,8 @@ msgstr "Limit převzat z aktualizace, prosím zkontrolujte jej."
 #: src/Admin/SourcesAdmin.php:992
 #: src/Admin/SourcesAdmin.php:1045
 #: src/Admin/SourcesDrawer.php:114
-#: src/Admin/StatsPage.php:83
-#: src/Admin/StatsPage.php:100
+#: src/Admin/StatsPage.php:85
+#: src/Admin/StatsPage.php:102
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
@@ -428,7 +416,7 @@ msgid "No connection yet. Add one below."
 msgstr "Zatím žádné připojení. Přidejte ho níže."
 
 #: src/Admin/ConnectionsPage.php:894
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Connection"
 msgstr "Připojení"
 
@@ -501,16 +489,16 @@ msgid "Token use per model"
 msgstr "Spotřeba tokenů podle modelu"
 
 #: src/Admin/ConnectionsPage.php:1028
-#: src/Admin/StatsPage.php:254
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 #: src/Publish/Image/Fal.php:70
 #: src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Model"
 
 #: src/Admin/ConnectionsPage.php:1029
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Calls"
 msgstr "Volání"
 
@@ -542,7 +530,7 @@ msgstr "Poslední chyba:"
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
-#: assets/focus-block.js:92
+#: assets/focus-block.js:188
 msgid "Name"
 msgstr "Název"
 
@@ -1043,12 +1031,14 @@ msgid "Privacy"
 msgstr "Ochrana soukromí"
 
 #: src/Admin/EventsPage.php:72
+#: src/Display/EventAccordion.php:153
 #: src/Publish/Renderer.php:707
 #: src/Publish/Renderer.php:780
 msgid "supports"
 msgstr "potvrzuje"
 
 #: src/Admin/EventsPage.php:73
+#: src/Display/EventAccordion.php:155
 #: src/Publish/Renderer.php:708
 #: src/Publish/Renderer.php:780
 msgid "contradicts"
@@ -1274,21 +1264,21 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Zatím žádné události. Přidejte zdroje nebo importujte seznam OPML."
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Event"
 msgstr "Událost"
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
-#: src/Display/EventList.php:369
+#: src/Display/EventList.php:361
+#: src/Display/EventList.php:503
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:188
+#: src/Focus/Page.php:198
 #: src/Publish/Categories.php:188
 msgid "Rating"
 msgstr "Hodnocení"
 
 #: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Outlets"
 msgstr "Média"
 
@@ -1297,7 +1287,7 @@ msgid "Reports"
 msgstr "Zprávy"
 
 #: src/Admin/EventsPage.php:354
-#: src/Admin/StatsPage.php:185
+#: src/Admin/StatsPage.php:193
 msgid "First"
 msgstr "První"
 
@@ -1640,7 +1630,7 @@ msgid "Filters"
 msgstr "Filtry"
 
 #: src/Admin/SettingsPage.php:348
-#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:142
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
 #: src/Publish/Categories.php:404
@@ -2127,8 +2117,8 @@ msgid "Per section you can limit which groups (user roles) see its events, check
 msgstr "Pro každou rubriku můžete omezit, které skupiny (uživatelské role) vidí její události, kontrolují je a publikují její příspěvky. Rubrika bez záznamu se řídí nadřazenou rubrikou; bez jakéhokoli záznamu vidí události každý s přístupem k pluginu, kontrolovat mohou jen administrátoři a publikování se řídí WordPressem. Administrátoři smějí vždy vše. Změny seznamu rubrik na záložce Rubriky se zde projeví po uložení."
 
 #: src/Admin/SettingsPage.php:834
-#: src/Admin/StatsPage.php:303
-#: src/Display/EventList.php:366
+#: src/Admin/StatsPage.php:355
+#: src/Display/EventList.php:500
 #: src/Display/Sidebar.php:440
 msgid "Section"
 msgstr "Rubrika"
@@ -2183,8 +2173,8 @@ msgstr "Příspěvek"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
-#: assets/focus-block.js:5
-#: assets/focus-block.js:22
+#: assets/focus-block.js:99
+#: assets/focus-block.js:117
 msgid "Focus topic"
 msgstr "Sledované téma"
 
@@ -2198,13 +2188,13 @@ msgstr "Zatím žádná sledovaná témata."
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:144
+#: src/Focus/Page.php:154
 msgid "closed"
 msgstr "uzavřeno"
 
 #: src/Admin/SettingsPage.php:924
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:144
+#: src/Focus/Page.php:154
 msgid "running"
 msgstr "probíhá"
 
@@ -2641,7 +2631,7 @@ msgstr "Zajištěné zdroje jsou oficiální primární zdroje, například poli
 
 #: src/Admin/SourcesAdmin.php:628
 #: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:329
 msgid "Reason"
 msgstr "Důvod"
 
@@ -3026,210 +3016,284 @@ msgstr "Kanál funguje. Nejnovější položka: „%s“"
 msgid "The feed can be read but has no items."
 msgstr "Kanál lze přečíst, ale neobsahuje žádné položky."
 
-#: src/Admin/StatsPage.php:40
-#: src/Admin/StatsPage.php:128
+#: src/Admin/StatsPage.php:42
+#: src/Admin/StatsPage.php:130
 msgid "Source evaluation"
 msgstr "Hodnocení zdrojů"
 
-#: src/Admin/StatsPage.php:129
+#: src/Admin/StatsPage.php:131
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Klíčová čísla, nikoli posudek redakce. Počítají, jak se zdroje objevily v kontrolách daného období; podíl se zobrazí až od 20 případů, níže se uvádí „příliš málo dat“. Počítá se v noci na pozadí."
 
 #. translators: 1: last counted day, 2: date and time
-#: src/Admin/StatsPage.php:132
+#: src/Admin/StatsPage.php:134
 #, php-format
 msgid "Counted up to %1$s (updated %2$s)."
 msgstr "Započítáno do %1$s (aktualizováno %2$s)."
 
-#: src/Admin/StatsPage.php:138
+#: src/Admin/StatsPage.php:140
+msgid "Source reliability (test set)"
+msgstr "Spolehlivost zdrojů (testovací sada)"
+
+#: src/Admin/StatsPage.php:141
 msgid "AI cost"
 msgstr "Náklady na AI"
 
-#: src/Admin/StatsPage.php:140
+#: src/Admin/StatsPage.php:143
 msgid "Weak confirmation"
 msgstr "Slabé potvrzení"
 
-#: src/Admin/StatsPage.php:141
+#: src/Admin/StatsPage.php:144
 msgid "Run times and errors"
 msgstr "Doby běhu a chyby"
 
-#: src/Admin/StatsPage.php:142
+#: src/Admin/StatsPage.php:145
 msgid "AI check quality"
 msgstr "Kvalita kontroly pomocí AI"
 
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:170
-#: src/Focus/Page.php:202
+#: src/Admin/StatsPage.php:178
+#: src/Focus/Page.php:212
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Posledních %d dní"
 
-#: src/Admin/StatsPage.php:172
+#: src/Admin/StatsPage.php:180
 msgid "All sections"
 msgstr "Všechny rubriky"
 
-#: src/Admin/StatsPage.php:176
+#: src/Admin/StatsPage.php:184
 msgid "Show"
 msgstr "Zobrazit"
 
-#: src/Admin/StatsPage.php:177
+#: src/Admin/StatsPage.php:185
 msgid "Export CSV"
 msgstr "Exportovat CSV"
 
-#: src/Admin/StatsPage.php:180
+#: src/Admin/StatsPage.php:188
+#: src/Admin/StatsPage.php:285
 #: src/Display/SourceArchive.php:48
 #: src/Sources/SourcePostType.php:29
 msgid "Source"
 msgstr "Zdroj"
 
-#: src/Admin/StatsPage.php:181
+#: src/Admin/StatsPage.php:189
 msgid "Articles"
 msgstr "Články"
 
-#: src/Admin/StatsPage.php:182
+#: src/Admin/StatsPage.php:190
 msgid "Full text"
 msgstr "Celý text"
 
-#: src/Admin/StatsPage.php:183
+#: src/Admin/StatsPage.php:191
 msgid "Statements confirmed"
 msgstr "Potvrzená tvrzení"
 
-#: src/Admin/StatsPage.php:184
+#: src/Admin/StatsPage.php:192
 msgid "Same wording as another source"
 msgstr "Stejné znění jako jiný zdroj"
 
-#: src/Admin/StatsPage.php:186
+#: src/Admin/StatsPage.php:194
 msgid "Share of first"
 msgstr "Podíl prvních"
 
-#: src/Admin/StatsPage.php:187
+#: src/Admin/StatsPage.php:195
 msgid "Median lag (minutes)"
 msgstr "Medián zpoždění (minuty)"
 
-#: src/Admin/StatsPage.php:196
+#: src/Admin/StatsPage.php:204
 msgid "No data yet. The counters are calculated at night; the button below starts the calculation now."
 msgstr "Zatím žádná data. Počítadla se počítají v noci; tlačítko níže spustí výpočet hned."
 
-#: src/Admin/StatsPage.php:202
+#: src/Admin/StatsPage.php:210
 msgid "Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count."
 msgstr "Rychlost používá čas z kanálu, je-li věrohodný, jinak čas prvního stažení; obojí závisí na zdroji a na tom, jak často se stahuje. Počítají se jen události s alespoň dvěma zdroji."
 
-#: src/Admin/StatsPage.php:205
+#: src/Admin/StatsPage.php:213
 msgid "Calculate now"
 msgstr "Vypočítat nyní"
 
-#: src/Admin/StatsPage.php:235
+#: src/Admin/StatsPage.php:243
 msgid "Takes over most often from"
 msgstr "Nejčastěji přebírá od"
 
-#: src/Admin/StatsPage.php:236
+#: src/Admin/StatsPage.php:244
 msgid "Passes on most often to"
 msgstr "Nejčastěji předává dál"
 
-#: src/Admin/StatsPage.php:253
+#: src/Admin/StatsPage.php:264
+msgid "Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims."
+msgstr "Měřeno na ručně potvrzené testovací sadě: jak často zdroj nesl tvrzení a jak bylo toto tvrzení potvrzeno. Úspěšnost je podíl pokrytých tvrzení ze všech potvrzených tvrzení, která uvádějí zdroj. Podíl se zobrazí až od uvedeného počtu potvrzených tvrzení."
+
+#: src/Admin/StatsPage.php:266
+msgid "No measurement stored yet. Run the command with a confirmed test set, then reload this page."
+msgstr "Zatím není uloženo žádné měření. Spusťte příkaz s potvrzenou testovací sadou a poté tuto stránku znovu načtěte."
+
+#. translators: %s: date and time
+#: src/Admin/StatsPage.php:274
+#, php-format
+msgid "Measured at %s."
+msgstr "Měřeno: %s."
+
+#. translators: 1: number of confirmed posts, 2: number of skipped posts
+#: src/Admin/StatsPage.php:277
+#, php-format
+msgid "Confirmed posts: %1$d, skipped: %2$d."
+msgstr "Potvrzené příspevky: %1$d, přeskočeno: %2$d."
+
+#. translators: %d: minimum number of confirmed claims
+#: src/Admin/StatsPage.php:279
+#, php-format
+msgid "Minimum per source: %d confirmed claims."
+msgstr "Minimum na zdroj: %d potvrzených tvrzení."
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Reliability (set by hand)"
+msgstr "Spolehlivost (nastaveno ručně)"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Confirmed claims"
+msgstr "Potvrzená tvrzení"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+#: src/Check/ClaimStatus.php:72
+#: src/Display/SidebarWidget.php:175
+msgid "Covered"
+msgstr "Pokryto"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Partly"
+msgstr "Částečně"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+#: src/Check/ClaimStatus.php:76
+#: src/Check/Rating.php:33
+#: src/Display/SidebarWidget.php:193
+msgid "Not verifiable"
+msgstr "Neověřitelné"
+
+#: src/Admin/StatsPage.php:285
+#: src/Admin/StatsPage.php:291
+msgid "Hit rate"
+msgstr "Úspěšnost"
+
+#: src/Admin/StatsPage.php:291
+msgid "By reliability"
+msgstr "Podle spolehlivosti"
+
+#: src/Admin/StatsPage.php:297
+msgid "Claims confirmed as \"not verifiable\" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself."
+msgstr "Tvrzení potvrzená jako „neověřitelná“ v testovací sadě neuvádějí zdroj, takže se tento sloupec vyplní jen tehdy, když oprava zdroj zachová. Spolehlivost se nastavuje ručně a samotné měření ji nekontroluje."
+
+#: src/Admin/StatsPage.php:305
 msgid "Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both."
 msgstr "Naměřeno ze skutečných volání od začátku počítání tokenů, oceněno přibližným ceníkem. Na kontrolu = náklady vydělené dokončenými kontrolami s tímto modelem od té doby; kontrola s opakováním na silnějším modelu se počítá u obou."
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Tokens"
 msgstr "Tokeny"
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Cost (USD)"
 msgstr "Náklady (USD)"
 
-#: src/Admin/StatsPage.php:254
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 msgid "Checks"
 msgstr "Kontroly"
 
-#: src/Admin/StatsPage.php:254
+#: src/Admin/StatsPage.php:306
 msgid "Per check (USD)"
 msgstr "Na kontrolu (USD)"
 
-#: src/Admin/StatsPage.php:256
+#: src/Admin/StatsPage.php:308
 msgid "No token use measured yet."
 msgstr "Zatím nebyla naměřena žádná spotřeba tokenů."
 
-#: src/Admin/StatsPage.php:273
+#: src/Admin/StatsPage.php:325
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "Aktuální událost se počítá jako nepotvrzená, když její kontrola skončila jako rozporuplná, neověřitelná nebo zadržená. Podíl se zobrazí až od 20 zkontrolovaných událostí."
 
 #. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
-#: src/Admin/StatsPage.php:275
+#: src/Admin/StatsPage.php:327
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
 msgstr "Aktuální události: %1$d, zkontrolováno: %2$d, nepotvrzeno: %3$d (%4$s)."
 
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:329
 msgid "Not confirmed"
 msgstr "Nepotvrzeno"
 
-#: src/Admin/StatsPage.php:300
+#: src/Admin/StatsPage.php:352
 msgid "Checked events that ended as \"Single source\" or rest on teasers only. A list to follow up, not a judgement of the sources."
 msgstr "Zkontrolované události, které skončily jako „Jediný zdroj“ nebo se opírají jen o upoutávky. Seznam k dalšímu prověření, ne posouzení zdrojů."
 
 #. translators: %d: number of events
-#: src/Admin/StatsPage.php:302
+#: src/Admin/StatsPage.php:354
 #, php-format
 msgid "Events: %d"
 msgstr "Události: %d"
 
-#: src/Admin/StatsPage.php:309
+#: src/Admin/StatsPage.php:361
 msgid "Teaser only"
 msgstr "Jen upoutávka"
 
-#: src/Admin/StatsPage.php:309
+#: src/Admin/StatsPage.php:361
 #: src/Check/Rating.php:31
 msgid "Single source"
 msgstr "Jediný zdroj"
 
-#: src/Admin/StatsPage.php:316
+#: src/Admin/StatsPage.php:368
 msgid "Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Doba trvání a selhání kontrol pomocí AI podle poskytovatele a modelu. Podíly se zobrazují až od 20 kontrol."
 
-#: src/Admin/StatsPage.php:317
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:384
 msgid "Provider"
 msgstr "Poskytovatel"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Median (s)"
 msgstr "Medián (s)"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "90th percentile (s)"
 msgstr "90. percentil (s)"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Errors"
 msgstr "Chyby"
 
-#: src/Admin/StatsPage.php:317
+#: src/Admin/StatsPage.php:369
 msgid "Kinds of error"
 msgstr "Druhy chyb"
 
-#: src/Admin/StatsPage.php:319
-#: src/Admin/StatsPage.php:334
+#: src/Admin/StatsPage.php:371
+#: src/Admin/StatsPage.php:386
 msgid "No checks in this period."
 msgstr "V tomto období žádné kontroly."
 
-#: src/Admin/StatsPage.php:331
+#: src/Admin/StatsPage.php:383
 msgid "How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Jak často kontrola potřebovala druhé kolo, byla pozdržena, protože citace nebyly nalezeny, nebo nevrátila platný JSON, podle poskytovatele a modelu. Podíly se zobrazují až od 20 kontrol."
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "Second round"
 msgstr "Druhé kolo"
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "Held (quotes not found)"
 msgstr "Pozdrženo (citace nenalezeny)"
 
-#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:384
 msgid "No valid JSON"
 msgstr "Žádný platný JSON"
 
@@ -3289,12 +3353,13 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Pro weby bez RSS: mapa webu, zpravodajská mapa webu nebo úvodní stránka. Před uložením zdroje uvidíte, které články by se stáhly. Stránky vytvořené pomocí JavaScriptu nejsou podporovány."
 
 #: src/Admin/WebSourcesAdmin.php:167
+#: src/Display/EventAccordion.php:139
 #: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Článek"
 
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:307
+#: src/Display/EventList.php:361
 msgid "Time"
 msgstr "Čas"
 
@@ -3972,11 +4037,6 @@ msgstr "Nejvýše tolik kontrol za 24 hodin"
 msgid "Event not found."
 msgstr "Událost nenalezena."
 
-#: src/Check/ClaimStatus.php:72
-#: src/Display/SidebarWidget.php:175
-msgid "Covered"
-msgstr "Pokryto"
-
 #: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:181
 msgid "Partially covered"
@@ -3990,12 +4050,6 @@ msgstr "Vyvráceno"
 #: src/Check/ClaimStatus.php:75
 msgid "Conflicting"
 msgstr "Rozporné"
-
-#: src/Check/ClaimStatus.php:76
-#: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
-msgid "Not verifiable"
-msgstr "Neověřitelné"
 
 #: src/Check/ClaimStatus.php:77
 msgid "Pending"
@@ -4286,40 +4340,77 @@ msgstr "Převzít „%s“ jako konektor (bez tokenu)"
 msgid "Official confirmation by %s"
 msgstr "Oficiální potvrzení od %s"
 
-#: src/Display/EventList.php:299
+#. translators: %d: number of reports of an event.
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Display/EventAccordion.php:65
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:161
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d zpráva"
+msgstr[1] "%d zprávy"
+msgstr[2] "%d zpráv"
+
+#. translators: %d: number of claims with evidence of an event.
+#: src/Display/EventAccordion.php:108
+#, php-format
+msgid "%d claim with evidence"
+msgid_plural "%d claims with evidence"
+msgstr[0] "%d tvrzení s důkazem"
+msgstr[1] "%d tvrzení s důkazem"
+msgstr[2] "%d tvrzení s důkazem"
+
+#: src/Display/EventAccordion.php:154
+msgid "partly supports"
+msgstr "částečně potvrzuje"
+
+#: src/Display/EventList.php:324
 msgid "No checked events match."
 msgstr "Žádné zkontrolované události neodpovídají."
 
-#: src/Display/EventList.php:307
-msgid "Claims backed"
-msgstr "Podložená tvrzení"
+#. translators: %d: number of events in the accordion.
+#. translators: %d: number of events
+#: src/Display/EventList.php:340
+#: src/Focus/Page.php:159
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d událost"
+msgstr[1] "%d události"
+msgstr[2] "%d událostí"
 
-#: src/Display/EventList.php:324
+#: src/Display/EventList.php:345
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Automatická kontrola konzistence a důkazů napříč uvedenými zdroji, nikoli nezávislé určení pravdy."
 
-#: src/Display/EventList.php:372
-#: src/Focus/Page.php:189
+#: src/Display/EventList.php:361
+msgid "Claims backed"
+msgstr "Podložená tvrzení"
+
+#: src/Display/EventList.php:506
+#: src/Focus/Page.php:199
 #: src/Publish/Categories.php:203
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Země"
 
-#: src/Display/EventList.php:374
-#: src/Focus/Page.php:186
+#: src/Display/EventList.php:508
+#: src/Focus/Page.php:196
 msgid "Filter events"
 msgstr "Filtrovat události"
 
-#: src/Display/EventList.php:377
-#: src/Focus/Page.php:191
-#: src/Focus/Page.php:199
+#: src/Display/EventList.php:511
+#: src/Focus/Page.php:201
+#: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Vše"
 
-#: src/Display/EventList.php:383
-#: src/Focus/Page.php:204
+#: src/Display/EventList.php:517
+#: src/Focus/Page.php:214
 msgid "Filter"
 msgstr "Filtrovat"
 
@@ -4343,7 +4434,7 @@ msgstr "Název"
 
 #: src/Display/EventsWidget.php:76
 #: assets/events-block.js:34
-#: assets/focus-block.js:31
+#: assets/focus-block.js:126
 msgid "Number of events"
 msgstr "Počet událostí"
 
@@ -4554,11 +4645,11 @@ msgstr "Deset lidí se zranilo."
 msgid "The road was closed for three hours."
 msgstr "Silnice byla tři hodiny uzavřena."
 
-#: src/Display/Style.php:161
+#: src/Display/Style.php:275
 msgid "Light"
 msgstr "Světlý"
 
-#: src/Display/Style.php:162
+#: src/Display/Style.php:276
 msgid "Dark"
 msgstr "Tmavý"
 
@@ -4750,20 +4841,9 @@ msgstr "Přiřadit stávající příspěvky ke sledovaným tématům"
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Použije pravidla klíčových slov všech sledovaných témat na stávající příspěvky. Nic se neodebírá. Náhled spočítá přiřazení, která by byla přidána."
 
-#. translators: %d: number of reports of a focus topic.
-#. translators: %d: number of reports
-#: src/Focus/FocusList.php:277
-#: src/Focus/Page.php:151
-#, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d zpráva"
-msgstr[1] "%d zprávy"
-msgstr[2] "%d zpráv"
-
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
-#: assets/focus-block.js:49
+#: assets/focus-block.js:145
 msgid "Running focus topics"
 msgstr "Probíhající sledovaná témata"
 
@@ -4775,27 +4855,18 @@ msgstr "Položka dostane probíhající sledovaná témata jako podpoložky, nej
 msgid "Add to menu"
 msgstr "Přidat do nabídky"
 
-#. translators: %d: number of events
-#: src/Focus/Page.php:149
-#, php-format
-msgid "%d event"
-msgid_plural "%d events"
-msgstr[0] "%d událost"
-msgstr[1] "%d události"
-msgstr[2] "%d událostí"
-
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:154
+#: src/Focus/Page.php:164
 #, php-format
 msgid "claims backed: %s"
 msgstr "podložená tvrzení: %s"
 
-#: src/Focus/Page.php:199
+#: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Období"
 
-#: src/Focus/Page.php:278
+#: src/Focus/Page.php:292
 msgid "Open the focus topic page"
 msgstr "Otevřít stránku sledovaného tématu"
 
@@ -5741,11 +5812,11 @@ msgstr "Wikimedia Commons"
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Ilustrační obrázek. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:878
+#: src/Publish/Images.php:906
 msgid "The AI mark could not be added to the image."
 msgstr "Označení AI se nepodařilo přidat k obrázku."
 
-#: src/Publish/Images.php:888
+#: src/Publish/Images.php:916
 msgid "The image service returned no usable image."
 msgstr "Obrazová služba nevrátila použitelný obrázek."
 
@@ -6301,7 +6372,7 @@ msgid "Display"
 msgstr "Zobrazení"
 
 #: assets/banner-block.js:12
-#: assets/focus-block.js:101
+#: assets/focus-block.js:197
 msgid "List"
 msgstr "Seznam"
 
@@ -6333,104 +6404,140 @@ msgstr "Sledované téma (slug)"
 msgid "Only the last days (0 = all)"
 msgstr "Pouze poslední dny (0 = všechny)"
 
-#: assets/focus-block.js:6
+#: assets/focus-block.js:10
+msgid "A – Picture on top"
+msgstr "A – Obrázek nahoře"
+
+#: assets/focus-block.js:11
+msgid "Large picture above, then title, status line and the events (the classic output)."
+msgstr "Velký obrázek nahoře, pod ním název, stavový řádek a události (klasické zobrazení)."
+
+#: assets/focus-block.js:24
+msgid "B – Picture on the left"
+msgstr "B – Obrázek vlevo"
+
+#: assets/focus-block.js:25
+msgid "Small picture on the left, title and first sentence on the right, events across the full width."
+msgstr "Malý obrázek vlevo, vpravo název a první věta, události přes celou šířku."
+
+#: assets/focus-block.js:40
+msgid "C – Picture on the right"
+msgstr "C – Obrázek vpravo"
+
+#: assets/focus-block.js:41
+msgid "Small picture on the right, title and first sentence on the left, events across the full width."
+msgstr "Malý obrázek vpravo, vlevo název a první věta, události přes celou šířku."
+
+#: assets/focus-block.js:88
+msgid "Recommended"
+msgstr "Doporučeno"
+
+#: assets/focus-block.js:93
+msgid "Design"
+msgstr "Vzhled"
+
+#: assets/focus-block.js:94
+msgid "Design of the focus block"
+msgstr "Vzhled bloku sledovaného tématu"
+
+#: assets/focus-block.js:100
 msgid "Header and timeline of the events of a focus topic."
 msgstr "Záhlaví a časová osa událostí sledovaného tématu."
 
-#: assets/focus-block.js:24
+#: assets/focus-block.js:119
 msgid "Slug of the focus topic"
 msgstr "Slug sledovaného tématu"
 
-#: assets/focus-block.js:87
-#: assets/focus-block.js:118
+#: assets/focus-block.js:183
+#: assets/focus-block.js:214
 msgid "Focus topic list"
 msgstr "Seznam témat"
 
-#: assets/focus-block.js:88
+#: assets/focus-block.js:184
 msgid "Number of topics"
 msgstr "Počet témat"
 
-#: assets/focus-block.js:89
+#: assets/focus-block.js:185
 msgid "Order"
 msgstr "Řazení"
 
-#: assets/focus-block.js:90
+#: assets/focus-block.js:186
 msgid "Most reports"
 msgstr "Nejvíce zpráv"
 
-#: assets/focus-block.js:91
+#: assets/focus-block.js:187
 msgid "Most recent"
 msgstr "Nejnovější"
 
-#: assets/focus-block.js:94
+#: assets/focus-block.js:190
 msgid "Topics shown"
 msgstr "Zobrazená témata"
 
-#: assets/focus-block.js:95
+#: assets/focus-block.js:191
 msgid "All topics"
 msgstr "Všechna témata"
 
-#: assets/focus-block.js:96
+#: assets/focus-block.js:192
 msgid "Running topics only"
 msgstr "Pouze probíhající témata"
 
-#: assets/focus-block.js:98
+#: assets/focus-block.js:194
 msgid "Layout"
 msgstr "Rozložení"
 
-#: assets/focus-block.js:99
+#: assets/focus-block.js:195
 msgid "Simple list"
 msgstr "Jednoduchý seznam"
 
-#: assets/focus-block.js:100
+#: assets/focus-block.js:196
 msgid "Grid"
 msgstr "Mřížka"
 
-#: assets/focus-block.js:102
+#: assets/focus-block.js:198
 msgid "Cards"
 msgstr "Karty"
 
-#: assets/focus-block.js:104
+#: assets/focus-block.js:200
 msgid "Columns (grid)"
 msgstr "Sloupce (mřížka)"
 
-#: assets/focus-block.js:105
+#: assets/focus-block.js:201
 msgid "Show picture"
 msgstr "Zobrazit obrázek"
 
-#: assets/focus-block.js:106
+#: assets/focus-block.js:202
 msgid "Picture shape"
 msgstr "Tvar obrázku"
 
-#: assets/focus-block.js:107
+#: assets/focus-block.js:203
 msgid "Wide"
 msgstr "Široký"
 
-#: assets/focus-block.js:108
+#: assets/focus-block.js:204
 msgid "Square"
 msgstr "Čtverec"
 
-#: assets/focus-block.js:109
+#: assets/focus-block.js:205
 msgid "Round"
 msgstr "Kulatý"
 
-#: assets/focus-block.js:111
+#: assets/focus-block.js:207
 msgid "Show title"
 msgstr "Zobrazit nadpis"
 
-#: assets/focus-block.js:112
+#: assets/focus-block.js:208
 msgid "Show subtitle (description)"
 msgstr "Zobrazit podnadpis (popis)"
 
-#: assets/focus-block.js:113
+#: assets/focus-block.js:209
 msgid "Show number of reports"
 msgstr "Zobrazit počet zpráv"
 
-#: assets/focus-block.js:114
+#: assets/focus-block.js:210
 msgid "Show date of latest report"
 msgstr "Zobrazit datum nejnovější zprávy"
 
-#: assets/focus-block.js:119
+#: assets/focus-block.js:215
 msgid "Overview of the focus topics with pictures, titles and counters."
 msgstr "Přehled témat s obrázky, nadpisy a počítadly."
 
