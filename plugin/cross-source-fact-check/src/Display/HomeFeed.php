@@ -2,7 +2,7 @@
 /**
  * Main area of the front page: rows that alternate between cards and lists. Order,
  * kind, size, columns and visible parts of the rows come from shortcode attributes;
- * the block (package 4-C) shares them. Each article appears once.
+ * the block (see HomeFeedBlock) shares them. Each article appears once.
  *
  * @package Factchecker
  */
@@ -81,10 +81,11 @@ final class HomeFeed {
 	private static array $shown = array();
 
 	/**
-	 * Hooks the shortcode.
+	 * Hooks the shortcode and the block that shares its attributes.
 	 */
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'init' ) );
+		HomeFeedBlock::register();
 	}
 
 	/**
