@@ -141,6 +141,9 @@ final class Images {
 	 * as a whole; the model's own verdict still counts for that topic.
 	 * A briefing without a kind of picture ("none") no longer blocks the topic.
 	 *
+	 * The raw verdict: the neutral place picture of violence, minors and missing
+	 * persons lifts the block for the AI image (see place_only()).
+	 *
 	 * @param array<string,mixed> $details Stored check details.
 	 */
 	public static function restricted( array $details ): bool {
@@ -582,8 +585,9 @@ final class Images {
 	 * @param string $title       Headline.
 	 * @param string $scene       Scene the model described.
 	 * @param bool   $ok          The model\'s own verdict (image_ok).
-	 * @param string $sensitivity Briefing verdict (image_sensitivity); violence never gets an AI image.
+	 * @param string $sensitivity Briefing verdict (image_sensitivity); violence only gets the neutral place picture.
 	 * @param string $kind        Briefing kind (image_kind); "none" no longer rules the topic out.
+	 * @param bool   $place_scene neutral_scene() made a place picture.
 	 */
 	public static function topic_suitable( string $title, string $scene, bool $ok, string $sensitivity = 'none', string $kind = '', bool $place_scene = false ): bool {
 		if ( '' === trim( $scene ) ) {
@@ -631,6 +635,24 @@ final class Images {
 	 */
 	public static function person_topic( string $title ): bool {
 		return (bool) preg_match( self::PERSON_TOPIC, $title ) || (bool) preg_match( '/(*UCP)\b\d{1,2}[- ]?jährig\w*/iu', $title );
+	}
+
+	/**
+	 * Whether a sensitive topic may keep the neutral place picture although
+	 * restricted() blocks it as a whole: minors and missing persons (see
+	 * neutral_scene()), and violence with a known place whose headline names no
+	 * victims or dead (topic_suitable()). People topics never get one.
+	 *
+	 * @param array<string,mixed>            $details  Stored check details.
+	 * @param string                         $title    Headline.
+	 * @param array{scene:string,place:bool} $neutral  Result of neutral_scene().
+	 * @param bool                           $suitable Result of topic_suitable().
+	 */
+	public static function place_only( array $details, string $title, array $neutral, bool $suitable ): bool {
+		if ( empty( $neutral['place'] ) || ! $suitable ) {
+			return false;
+		}
+		return self::person_topic( $title ) || 'violence' === (string) ( $details['image_sensitivity'] ?? 'none' );
 	}
 
 	/**
@@ -772,8 +794,8 @@ final class Images {
 		if ( $override && ! $suitable ) {
 			$suitable = self::overridable( $title, $scene, (string) ( $details['image_sensitivity'] ?? 'none' ) );
 		}
-		// Minors and missing persons keep the neutral place picture in a sensitive topic: it shows no person.
-		$place_only = $neutral['place'] && self::person_topic( $title ) && $suitable;
+		// Minors, missing persons and violence keep the neutral place picture in a sensitive topic: it shows no person and no damage.
+		$place_only = self::place_only( $details, $title, $neutral, $suitable );
 		$restricted = self::restricted( $details ) && ! $place_only;
 
 		$ai_able = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
@@ -875,6 +897,24 @@ final class Images {
 	}
 
 	/**
+	 * Whether Commons has a usable hit for the search terms: the preview counts a
+	 * Commons image only then (see route()); otherwise the post falls to the AI
+	 * image, as the apply step does.
+	 *
+	 * @param string[]      $queries Up to three search terms.
+	 * @param callable|null $search  Search used; default Commons::search().
+	 */
+	public static function commons_hit( array $queries, ?callable $search = null ): bool {
+		$search = $search ?? static fn( string $query ): array => Commons::search( $query );
+		foreach ( array_slice( array_values( array_filter( array_map( 'strval', $queries ) ) ), 0, 3 ) as $query ) {
+			if ( '' !== trim( $query ) && $search( $query ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * The way an image would be found for a post, without changing anything (preview of the repair).
 	 *
 	 * @param int $event_id Event id.
@@ -895,13 +935,13 @@ final class Images {
 		$neutral  = self::neutral_scene( $details, $title );
 		$scene    = $neutral['scene'];
 		$suitable = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
-		// Minors and missing persons keep the neutral place picture in a sensitive topic: it shows no person.
-		$place_only = $neutral['place'] && self::person_topic( $title ) && $suitable;
+		// Minors, missing persons and violence keep the neutral place picture in a sensitive topic: it shows no person and no damage.
+		$place_only = self::place_only( $details, $title, $neutral, $suitable );
 		$restricted = self::restricted( $details ) && ! $place_only;
 		$ai_able    = ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$source     = ! self::person_topic( $title ) && null !== self::pick( $articles );
 		$queries    = self::commons_queries( $details, $title );
-		$commons    = (bool) $queries;
+		$commons    = self::commons_hit( $queries );
 		$plan       = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0, $commons, $restricted );
 		return array(
 			'plan'          => $plan,
