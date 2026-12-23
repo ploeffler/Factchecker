@@ -58,7 +58,6 @@ final class Badge {
 		imagesavealpha( $img, true );
 		self::draw( $img, $label );
 		$ok = imagepng( $img, $file, 6 );
-		imagedestroy( $img );
 		return $ok;
 	}
 

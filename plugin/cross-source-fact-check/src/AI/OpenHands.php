@@ -29,6 +29,7 @@ final class OpenHands extends Base {
 	public const OPT_ALLOWED      = 'factchecker_openhands_allowed';
 	public const OPT_STARTS       = 'factchecker_openhands_starts';
 	public const OPT_CREDITS      = 'factchecker_openhands_credits';
+	public const OPT_MODEL        = 'factchecker_openhands_model';
 
 	public const OPT_PENDING = 'factchecker_openhands_pending';
 
@@ -81,7 +82,7 @@ final class OpenHands extends Base {
 		return array(
 			'base_url'      => array( __( 'Server URL', 'cross-source-fact-check' ), 'url', 'https://app.all-hands.dev' ),
 			'api_key'       => array( __( 'API key', 'cross-source-fact-check' ), 'password', '' ),
-			'llm_model'     => array( __( 'Model as provider/model (empty = account default)', 'cross-source-fact-check' ), 'text', '' ),
+			'llm_model'     => array( __( 'Model as provider/model (empty = account default). A change applies at the next "Initialize"; a running base session keeps its model.', 'cross-source-fact-check' ), 'text', '' ),
 			'tools'         => array(
 				__( 'Tools: let the agent use the connectors set up in OpenHands (applies to the next "Initialize")', 'cross-source-fact-check' ),
 				'select',
@@ -260,6 +261,15 @@ final class OpenHands extends Base {
 	}
 
 	/**
+	 * Model that was handed over at the last start, or null when no start has recorded one yet.
+	 * An empty string means the start used the account default.
+	 */
+	public static function model_started(): ?string {
+		$model = get_option( self::OPT_MODEL, null );
+		return is_string( $model ) ? $model : null;
+	}
+
+	/**
 	 * Counts the sandbox that was just created, so the tab does not show the number from before the start.
 	 */
 	private static function count_start(): void {
@@ -432,7 +442,7 @@ final class OpenHands extends Base {
 				'run'     => true,
 			),
 		);
-		$model = $this->setting( 'llm_model' );
+		$model = trim( (string) $this->setting( 'llm_model' ) );
 		if ( '' !== $model ) {
 			$body['llm_model'] = $model;
 		}
@@ -442,6 +452,7 @@ final class OpenHands extends Base {
 		update_option( self::OPT_SANDBOX, $sandbox_id, false );
 		update_option( self::OPT_CONVERSATION, $conversation_id, false );
 		update_option( self::OPT_ALLOWED, self::signature( $this->allowed_connectors() ), false );
+		update_option( self::OPT_MODEL, $model, false );
 		self::save_pending( null );
 		$conversation = $this->conversation( $conversation_id );
 		update_option( self::OPT_UI_URL, (string) ( $conversation['conversation_ui_url'] ?? '' ), false );
@@ -491,7 +502,8 @@ final class OpenHands extends Base {
 	}
 
 	/**
-	 * Health of the connection: one of three states with a reason in one sentence.
+	 * Health of the connection: one of three states with a reason in one sentence,
+	 * plus notes on the session count and the model handover.
 	 *
 	 * Pure: reads no option and sends no request. The input is the stored result of
 	 * inspect() (null when nothing was checked yet) and whether a task still waits
@@ -500,9 +512,22 @@ final class OpenHands extends Base {
 	 *
 	 * @param array<string,mixed>|null $probe   Stored result of inspect().
 	 * @param bool                     $pending A task waits for its answer.
-	 * @return array{state:string,reason:string} State ready, limited or broken.
+	 * @return array{state:string,reason:string,notes:array<int,array{0:string,1:string}>} State ready, limited or broken.
 	 */
 	public static function health( ?array $probe, bool $pending = false ): array {
+		$health          = self::health_state( $probe, $pending );
+		$health['notes'] = self::health_notes( $probe );
+		return $health;
+	}
+
+	/**
+	 * State and reason of the health block, without the notes.
+	 *
+	 * @param array<string,mixed>|null $probe   Stored result of inspect().
+	 * @param bool                     $pending A task waits for its answer.
+	 * @return array{state:string,reason:string}
+	 */
+	private static function health_state( ?array $probe, bool $pending ): array {
 		if ( null === $probe ) {
 			return self::verdict( 'limited', __( 'Not checked yet: press "Check key and rights" to read the state.', 'cross-source-fact-check' ) );
 		}
@@ -540,6 +565,88 @@ final class OpenHands extends Base {
 		$state = '' !== $sandbox ? strtolower( $sandbox ) : __( 'unknown', 'cross-source-fact-check' );
 		/* translators: %s: sandbox state */
 		return self::verdict( 'limited', sprintf( __( 'The sandbox is in state %s: press "Check key and rights" to read it again.', 'cross-source-fact-check' ), $state ) );
+	}
+
+	/**
+	 * Notes for the health block: session count and model handover of a valid, present connection.
+	 *
+	 * @param array<string,mixed>|null $probe Stored result of inspect().
+	 * @return array<int,array{0:string,1:string}> Pairs of [kind ok|warn|info, text].
+	 */
+	private static function health_notes( ?array $probe ): array {
+		if ( null === $probe || '' !== (string) ( $probe['error'] ?? '' ) || 'empty' === (string) ( $probe['kind'] ?? '' ) || true !== ( $probe['valid'] ?? null ) || 'present' !== (string) ( $probe['anchor'] ?? '' ) ) {
+			return array();
+		}
+		$notes = array();
+		if ( array_key_exists( 'running', $probe ) ) {
+			$session = self::session_note( $probe['running'] );
+			if ( null !== $session ) {
+				$notes[] = $session;
+			}
+		}
+		$started = $probe['model_started'] ?? null;
+		if ( is_string( $started ) ) {
+			$model = self::model_note( $started, (string) ( $probe['model'] ?? '' ) );
+			if ( null !== $model ) {
+				$notes[] = $model;
+			}
+		}
+		return $notes;
+	}
+
+	/**
+	 * One line about the sessions of the account, counted against the limit of this plugin.
+	 *
+	 * @param mixed $running Running sessions, null when the session search did not answer.
+	 * @return array{0:string,1:string}|null Pair of [kind ok|warn|info, text], null when the value is unusable.
+	 */
+	public static function session_note( $running ): ?array {
+		if ( null === $running ) {
+			return array( 'info', __( 'Sessions: not readable right now (the session search did not answer).', 'cross-source-fact-check' ) );
+		}
+		if ( ! is_numeric( $running ) ) {
+			return null;
+		}
+		$count = (int) $running;
+		if ( $count >= self::MAX_RUNNING ) {
+			/* translators: 1: running sessions, 2: limit */
+			return array( 'warn', sprintf( __( 'Sessions: %1$d of %2$d running. No new start until one ends; running sessions stay usable.', 'cross-source-fact-check' ), $count, self::MAX_RUNNING ) );
+		}
+		/* translators: 1: running sessions, 2: limit */
+		return array( 'info', sprintf( __( 'Sessions: %1$d of %2$d running.', 'cross-source-fact-check' ), $count, self::MAX_RUNNING ) );
+	}
+
+	/**
+	 * One line about the model that was handed over at the last start.
+	 *
+	 * The base session keeps the model it was started with. A changed setting is therefore
+	 * not applied silently: the line names both models and asks for "Rebuild".
+	 *
+	 * @param string|null $started    Model of the last start ('' = account default), null when not recorded.
+	 * @param string      $configured Model named in the setting.
+	 * @return array{0:string,1:string}|null Pair of [kind ok|warn|info, text], null when nothing was recorded.
+	 */
+	public static function model_note( ?string $started, string $configured ): ?array {
+		if ( null === $started ) {
+			return null;
+		}
+		$started    = trim( $started );
+		$configured = trim( $configured );
+		if ( $started === $configured ) {
+			/* translators: %s: model */
+			return array( 'info', sprintf( __( 'Model: %s, handed over at the last start.', 'cross-source-fact-check' ), self::model_label( $started ) ) );
+		}
+		/* translators: 1: model at the last start, 2: model in the setting */
+		return array( 'warn', sprintf( __( 'Model handover: the base session was started with %1$s and keeps it. The setting now names %2$s: press "Rebuild" to start a new base session with %2$s.', 'cross-source-fact-check' ), self::model_label( $started ), self::model_label( $configured ) ) );
+	}
+
+	/**
+	 * Model name for a sentence; the empty model means the account default.
+	 *
+	 * @param string $model Model.
+	 */
+	private static function model_label( string $model ): string {
+		return '' !== $model ? $model : __( 'the account default', 'cross-source-fact-check' );
 	}
 
 	/**
@@ -1136,31 +1243,35 @@ final class OpenHands extends Base {
 
 	/**
 	 * Reads what the key and the connection can do. Only read calls: no task for the agent, no
-	 * sandbox is started or resumed, nothing is created. OpenHands names no key prefix that can be
-	 * evaluated, so the answer of the API decides; its app API offers no model list and sends no
-	 * rate-limit headers that are documented, so those show up as "not queryable" unless the server sends them.
+	 * sandbox is started or resumed, nothing is created. Besides the key it reads the running
+	 * sessions of the account (the same search that guards a start) and the model that was handed
+	 * over at the last start. OpenHands names no key prefix that can be evaluated, so the answer
+	 * of the API decides; its app API offers no model list and sends no rate-limit headers that are
+	 * documented, so those show up as "not queryable" unless the server sends them.
 	 *
 	 * @return array<string,mixed> Result, also stored by the caller (see ConnectionsPage::openhands_rights_lines()).
 	 */
 	public function inspect(): array {
 		$tools  = '1' === $this->setting( 'tools' );
 		$result = array(
-			'provider'    => self::id(),
-			'checked'     => time(),
-			'kind'        => '' === trim( $this->setting( 'api_key' ) ) ? 'empty' : 'key',
-			'cloud'       => str_contains( $this->base(), 'all-hands.dev' ),
-			'valid'       => null,
-			'http'        => null,
-			'account'     => '',
-			'anchor'      => 'unknown',
-			'sandbox'     => '',
-			'model'       => $this->model(),
-			'tools'       => $tools,
-			'rate'        => array(),
-			'calls_limit' => null,
-			'starts'      => null,
-			'credits'     => null,
-			'credits_at'  => 0,
+			'provider'      => self::id(),
+			'checked'       => time(),
+			'kind'          => '' === trim( $this->setting( 'api_key' ) ) ? 'empty' : 'key',
+			'cloud'         => str_contains( $this->base(), 'all-hands.dev' ),
+			'valid'         => null,
+			'http'          => null,
+			'account'       => '',
+			'anchor'        => 'unknown',
+			'sandbox'       => '',
+			'model'         => $this->model(),
+			'tools'         => $tools,
+			'rate'          => array(),
+			'calls_limit'   => null,
+			'starts'        => null,
+			'credits'       => null,
+			'credits_at'    => 0,
+			'running'       => null,
+			'model_started' => null,
 		);
 		if ( 'empty' === $result['kind'] ) {
 			return $result;
@@ -1183,6 +1294,7 @@ final class OpenHands extends Base {
 		}
 		$result['account']     = is_array( $me ) ? (string) ( $me['email'] ?? $me['login'] ?? $me['name'] ?? '' ) : '';
 		$result['calls_limit'] = $this->connection->limit_calls;
+		$result['running']     = $this->running_sessions();
 		if ( ! empty( $result['cloud'] ) ) {
 			$starts = $this->starts( 15 );
 			if ( null !== $starts ) {
@@ -1208,8 +1320,9 @@ final class OpenHands extends Base {
 			$result['anchor'] = 'gone';
 			return $result;
 		}
-		$result['anchor']  = 'present';
-		$result['sandbox'] = strtoupper( (string) ( $conversation['sandbox_status'] ?? '' ) );
+		$result['anchor']        = 'present';
+		$result['sandbox']       = strtoupper( (string) ( $conversation['sandbox_status'] ?? '' ) );
+		$result['model_started'] = self::model_started();
 		return $result;
 	}
 
