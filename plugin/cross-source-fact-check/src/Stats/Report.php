@@ -248,6 +248,167 @@ final class Report {
 	}
 
 	/**
+	 * Day-by-day counters of one source for the detail view. Counts are always shown; a day's median lag is null
+	 * while the day has no event with another source.
+	 *
+	 * @param array<int,array<string,mixed>> $rows   Daily counters (see Table::rows()).
+	 * @param int                            $source Source id.
+	 * @return array<int,array<string,mixed>> By day, oldest first: day, articles, full_text, supports, confirmed, checked, derived, events, firsts, median_lag.
+	 */
+	public static function history( array $rows, int $source ): array {
+		$days = array();
+		foreach ( $rows as $row ) {
+			if ( (int) ( $row['source_id'] ?? 0 ) !== $source ) {
+				continue;
+			}
+			$day = (string) ( $row['day'] ?? '' );
+			if ( '' === $day ) {
+				continue;
+			}
+			if ( ! isset( $days[ $day ] ) ) {
+				$days[ $day ] = array(
+					'day'  => $day,
+					'lags' => array(),
+				);
+				foreach ( array( 'articles', 'full_text', 'supports', 'confirmed', 'checked', 'derived', 'events', 'firsts' ) as $k ) {
+					$days[ $day ][ $k ] = 0;
+				}
+			}
+			foreach ( array( 'articles', 'full_text', 'supports', 'confirmed', 'checked', 'derived', 'events', 'firsts' ) as $k ) {
+				$days[ $day ][ $k ] += (int) ( $row[ $k ] ?? 0 );
+			}
+			$days[ $day ]['lags'] = array_merge( $days[ $day ]['lags'], (array) ( $row['lags'] ?? array() ) );
+		}
+		ksort( $days );
+		$out = array();
+		foreach ( $days as $day ) {
+			$out[] = array(
+				'day'        => $day['day'],
+				'articles'   => $day['articles'],
+				'full_text'  => $day['full_text'],
+				'supports'   => $day['supports'],
+				'confirmed'  => $day['confirmed'],
+				'checked'    => $day['checked'],
+				'derived'    => $day['derived'],
+				'events'     => $day['events'],
+				'firsts'     => $day['firsts'],
+				'median_lag' => self::median( $day['lags'] ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Word-equality pairs of one source, split by direction. The share of "takes over" rests on the source's derived
+	 * articles and is null below the minimum, like every other share on the page.
+	 *
+	 * @param array<int,array{source_id:int,from_id:int,n:int}> $pairs   Pairs of the period (Table::pairs()).
+	 * @param int                                              $source  Source id.
+	 * @param array<int,string>                                $names   Source id => name.
+	 * @param int                                              $derived Derived articles of the source in the period.
+	 * @return array{takes:array<int,array{source_id:int,name:string,n:int,share:float|null}>,gives:array<int,array{source_id:int,name:string,n:int}>} takes = from whom the source takes over, gives = to whom it passes on, both by count.
+	 */
+	public static function pair_rows( array $pairs, int $source, array $names, int $derived = 0 ): array {
+		$takes = array();
+		$gives = array();
+		foreach ( $pairs as $pair ) {
+			$from = (int) ( $pair['source_id'] ?? 0 );
+			$to   = (int) ( $pair['from_id'] ?? 0 );
+			$n    = (int) ( $pair['n'] ?? 0 );
+			if ( $from === $source ) {
+				$takes[] = array(
+					'source_id' => $to,
+					'name'      => (string) ( $names[ $to ] ?? '#' . $to ),
+					'n'         => $n,
+					'share'     => $derived >= self::min() ? $n / $derived : null,
+				);
+			}
+			if ( $to === $source ) {
+				$gives[] = array(
+					'source_id' => $from,
+					'name'      => (string) ( $names[ $from ] ?? '#' . $from ),
+					'n'         => $n,
+				);
+			}
+		}
+		$by_count = static fn( array $a, array $b ): int => ( $b['n'] <=> $a['n'] ) ?: strcasecmp( $a['name'], $b['name'] );
+		usort( $takes, $by_count );
+		usort( $gives, $by_count );
+		return array(
+			'takes' => $takes,
+			'gives' => $gives,
+		);
+	}
+
+	/**
+	 * Events in which one source reported first, from the stored cluster members. Only events with at least two
+	 * sources count; the lag is the median of the other sources behind the first one.
+	 *
+	 * @param array<int,array<string,mixed>> $rows   Cluster members: event_id, ressort, source_id, headline, post_id, published_at, first_seen_at.
+	 * @param int                            $source Source id.
+	 * @param int                            $limit  Most events, 0 = all.
+	 * @return array<int,array<string,mixed>> Newest first: event_id, ressort, at, headline, post_id, sources, lag (minutes, null = no other source).
+	 */
+	public static function first_events( array $rows, int $source, int $limit = 20 ): array {
+		$events = array();
+		foreach ( $rows as $row ) {
+			$event = (int) ( $row['event_id'] ?? 0 );
+			if ( $event <= 0 ) {
+				continue;
+			}
+			if ( ! isset( $events[ $event ] ) ) {
+				$events[ $event ] = array(
+					'event_id' => $event,
+					'ressort'  => (string) ( $row['ressort'] ?? '' ),
+					'headline' => (string) ( $row['headline'] ?? '' ),
+					'post_id'  => (int) ( $row['post_id'] ?? 0 ),
+					'first'    => array(),
+				);
+			}
+			$id = (int) ( $row['source_id'] ?? 0 );
+			$t  = Collector::article_time( (int) ( $row['published_at'] ?? 0 ), (int) ( $row['first_seen_at'] ?? 0 ) );
+			if ( $t > 0 && ( ! isset( $events[ $event ]['first'][ $id ] ) || $t < $events[ $event ]['first'][ $id ] ) ) {
+				$events[ $event ]['first'][ $id ] = $t;
+			}
+			if ( '' === $events[ $event ]['headline'] && '' !== (string) ( $row['headline'] ?? '' ) ) {
+				$events[ $event ]['headline'] = (string) $row['headline'];
+			}
+			if ( 0 === $events[ $event ]['post_id'] && (int) ( $row['post_id'] ?? 0 ) > 0 ) {
+				$events[ $event ]['post_id'] = (int) $row['post_id'];
+			}
+		}
+		$out = array();
+		foreach ( $events as $event ) {
+			if ( count( $event['first'] ) < 2 ) {
+				continue;
+			}
+			asort( $event['first'] );
+			$leader = (int) array_key_first( $event['first'] );
+			if ( $leader !== $source ) {
+				continue;
+			}
+			$start = (int) $event['first'][ $leader ];
+			$lags  = array();
+			foreach ( $event['first'] as $id => $t ) {
+				if ( (int) $id !== $source ) {
+					$lags[] = (int) round( ( (int) $t - $start ) / 60 );
+				}
+			}
+			$out[] = array(
+				'event_id' => $event['event_id'],
+				'ressort'  => $event['ressort'],
+				'at'       => $start,
+				'headline' => $event['headline'],
+				'post_id'  => $event['post_id'],
+				'sources'  => count( $event['first'] ),
+				'lag'      => self::median( $lags ),
+			);
+		}
+		usort( $out, static fn( array $a, array $b ): int => ( $b['at'] <=> $a['at'] ) ?: ( $a['event_id'] <=> $b['event_id'] ) );
+		return $limit > 0 ? array_slice( $out, 0, $limit ) : $out;
+	}
+
+	/**
 	 * CSV of rows. Shares in percent, empty cell for "too little data". Cells that could start a formula are defused.
 	 *
 	 * @param array<int,array<string,mixed>> $rows Rows.
