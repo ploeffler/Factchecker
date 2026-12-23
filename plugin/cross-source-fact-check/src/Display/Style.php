@@ -148,8 +148,10 @@ final class Style {
 	}
 
 	/**
-	 * CSS of the focus topic list: rows with a picture are about twice as high,
-	 * the subtitle sits small under the title, the accordion arrow stays on the right.
+	 * CSS of the focus topic list and its event accordions: rows with a picture
+	 * are about twice as high, the subtitle sits small under the title, the
+	 * accordion arrow stays on the right, reports and claims sit side by side in
+	 * a row of their own over the full width.
 	 */
 	public static function focus_list_css(): string {
 		return <<<'CSS'
@@ -200,6 +202,22 @@ final class Style {
 .fc-accordion[open] > summary::after {
 	transform: rotate(-135deg);
 }
+/* Reports and claims of an event side by side, over the full width of the row. */
+.fc-accordions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 1.5em;
+	margin: .1em 0 .3em;
+}
+.fc-accordions > .fc-accordion {
+	margin-top: 0;
+}
+.fc-events tr.fc-events-has-details > td {
+	border-bottom: 0;
+}
+.fc-events-details-row > td.fc-events-details {
+	padding-top: .1em;
+}
 .fc-accordion > ul {
 	margin: .2em 0 .6em;
 	padding-inline-start: 1.1em;
@@ -239,6 +257,26 @@ final class Style {
 	}
 	.fc-accordion > ul {
 		padding-inline-start: .9em;
+	}
+}
+/* Narrow places (sidebars, phones): one accordion per line and a block of its own. */
+@container (max-width: 34rem) {
+	.fc-accordions {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fc-events tr.fc-events-has-details {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+	.fc-events tr.fc-events-details-row {
+		padding-top: 0;
+		border-bottom: 1px solid var(--fc-line);
+	}
+	.fc-events td.fc-events-details {
+		display: block;
+		margin-bottom: .3em;
+		font-size: inherit;
+		color: inherit;
 	}
 }
 CSS;

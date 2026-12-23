@@ -30,19 +30,20 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Images {
 
-	public const MODE_OPTION    = 'factchecker_image_mode';
-	public const AI_DAY_OPTION  = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
-	public const DEFAULT_OPTION = 'factchecker_image_default';
-	public const ERROR_OPTION   = 'factchecker_image_last_error';
-	public const BUILTIN_OPTION = 'factchecker_image_builtin';
-	public const STAGES_OPTION  = 'factchecker_image_stages';
-	public const RIGHTS_META    = 'fc_image_rights';
-	public const BUILTIN_META   = '_fc_builtin_image';
-	public const META           = '_fc_image';
-	public const MIN_WIDTH      = 1000;
-	private const MAX_BYTES     = 5000000;
-	private const RETRY_AFTER   = 12 * HOUR_IN_SECONDS;
-	private const LOCK_FOR      = 10 * MINUTE_IN_SECONDS;
+	public const MODE_OPTION        = 'factchecker_image_mode';
+	public const AI_DAY_OPTION      = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
+	public const DEFAULT_OPTION     = 'factchecker_image_default';
+	public const ERROR_OPTION       = 'factchecker_image_last_error';
+	public const BUILTIN_OPTION     = 'factchecker_image_builtin';
+	public const STAGES_OPTION      = 'factchecker_image_stages';
+	public const PERSON_RULE_OPTION = 'factchecker_image_public_person_rule'; // Off until the legal review is documented (#372, Peter 23.12.2026).
+	public const RIGHTS_META        = 'fc_image_rights';
+	public const BUILTIN_META       = '_fc_builtin_image';
+	public const META               = '_fc_image';
+	public const MIN_WIDTH          = 1000;
+	private const MAX_BYTES         = 5000000;
+	private const RETRY_AFTER       = 12 * HOUR_IN_SECONDS;
+	private const LOCK_FOR          = 10 * MINUTE_IN_SECONDS;
 
 	/**
 	 * Modes: the old names stay as presets for the stages of the order.
@@ -137,9 +138,13 @@ final class Images {
 	/**
 	 * Whether only an approved source image or the default image may be used:
 	 * sensitive topics (violence, people without a public role) and topics the
-	 * check ruled out. A public person (see public_person()) is no longer blocked
-	 * as a whole; the model's own verdict still counts for that topic.
+	 * check ruled out. While the public person rule is switched on, an approved
+	 * public person (see public_person()) is no longer blocked as a whole; the
+	 * model's own verdict still counts for that topic. Off is the default.
 	 * A briefing without a kind of picture ("none") no longer blocks the topic.
+	 *
+	 * The raw verdict: the neutral place picture of violence, minors and missing
+	 * persons lifts the block for the AI image (see place_only()).
 	 *
 	 * @param array<string,mixed> $details Stored check details.
 	 */
@@ -542,18 +547,39 @@ final class Images {
 	}
 
 	/**
+	 * Whether the public person rule runs at all. Off by default: the rule stays
+	 * switched off in 1.18 until the legal review (right to one's own image,
+	 * GDPR) is documented (#372, Peter 23.12.2026). While it is off, every
+	 * person topic behaves as before.
+	 */
+	public static function public_person_rule(): bool {
+		return (bool) apply_filters( 'factchecker_public_person_rule', (bool) get_option( self::PERSON_RULE_OPTION, false ) );
+	}
+
+	/**
 	 * Whether the check named a public person: a public role from the editorial
-	 * list with a reason and the approval of the management. Everything else,
-	 * including every unclear case, is not public.
+	 * list with a reason and the approval of the management, and only while the
+	 * rule is switched on. Everything else, including every unclear case, is not
+	 * public.
 	 *
 	 * @param string $sensitivity Briefing verdict (image_sensitivity).
 	 */
 	public static function public_person( string $sensitivity ): bool {
-		if ( ! Checker::public_role( $sensitivity ) ) {
+		if ( ! self::public_person_rule() || ! Checker::public_role( $sensitivity ) ) {
 			return false;
 		}
 		$entry = self::public_roles()[ $sensitivity ] ?? null;
 		return is_array( $entry ) && ! empty( $entry['approved'] ) && '' !== trim( (string) ( $entry['reason'] ?? '' ) );
+	}
+
+	/**
+	 * Whether a picture rule names a person, public or not. Such a topic keeps the
+	 * strict handling of 1.17.1 while the public person rule is off.
+	 *
+	 * @param string $sensitivity Briefing verdict (image_sensitivity).
+	 */
+	public static function person_sensitivity( string $sensitivity ): bool {
+		return 'people' === $sensitivity || Checker::public_role( $sensitivity );
 	}
 
 	/**
@@ -582,8 +608,9 @@ final class Images {
 	 * @param string $title       Headline.
 	 * @param string $scene       Scene the model described.
 	 * @param bool   $ok          The model\'s own verdict (image_ok).
-	 * @param string $sensitivity Briefing verdict (image_sensitivity); violence never gets an AI image.
+	 * @param string $sensitivity Briefing verdict (image_sensitivity); violence only gets the neutral place picture.
 	 * @param string $kind        Briefing kind (image_kind); "none" no longer rules the topic out.
+	 * @param bool   $place_scene neutral_scene() made a place picture.
 	 */
 	public static function topic_suitable( string $title, string $scene, bool $ok, string $sensitivity = 'none', string $kind = '', bool $place_scene = false ): bool {
 		if ( '' === trim( $scene ) ) {
@@ -621,7 +648,7 @@ final class Images {
 	 * @param string $sensitivity Briefing sensitivity.
 	 */
 	public static function overridable( string $title, string $scene, string $sensitivity ): bool {
-		return '' !== trim( $scene ) && 'people' !== $sensitivity && 'violence' !== $sensitivity && ! self::public_person( $sensitivity ) && ! self::person_topic( $title ) && ! preg_match( self::TOPIC_BLOCK, $title );
+		return '' !== trim( $scene ) && ! self::person_sensitivity( $sensitivity ) && 'violence' !== $sensitivity && ! self::person_topic( $title ) && ! preg_match( self::TOPIC_BLOCK, $title );
 	}
 
 	/**
@@ -631,6 +658,24 @@ final class Images {
 	 */
 	public static function person_topic( string $title ): bool {
 		return (bool) preg_match( self::PERSON_TOPIC, $title ) || (bool) preg_match( '/(*UCP)\b\d{1,2}[- ]?jährig\w*/iu', $title );
+	}
+
+	/**
+	 * Whether a sensitive topic may keep the neutral place picture although
+	 * restricted() blocks it as a whole: minors and missing persons (see
+	 * neutral_scene()), and violence with a known place whose headline names no
+	 * victims or dead (topic_suitable()). People topics never get one.
+	 *
+	 * @param array<string,mixed>            $details  Stored check details.
+	 * @param string                         $title    Headline.
+	 * @param array{scene:string,place:bool} $neutral  Result of neutral_scene().
+	 * @param bool                           $suitable Result of topic_suitable().
+	 */
+	public static function place_only( array $details, string $title, array $neutral, bool $suitable ): bool {
+		if ( empty( $neutral['place'] ) || ! $suitable ) {
+			return false;
+		}
+		return self::person_topic( $title ) || 'violence' === (string) ( $details['image_sensitivity'] ?? 'none' );
 	}
 
 	/**
@@ -647,7 +692,8 @@ final class Images {
 	 * @return array{scene:string,place:bool} Scene ('' when none is allowed) and whether it is a place picture.
 	 */
 	public static function neutral_scene( array $details, string $title = '' ): array {
-		$place = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
+		$place       = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
+		$sensitivity = (string) ( $details['image_sensitivity'] ?? 'none' );
 		if ( self::person_topic( $title ) ) {
 			return '' === $place
 				? array(
@@ -666,8 +712,8 @@ final class Images {
 				'place' => false,
 			);
 		}
-		if ( 'people' === (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
-			// Portraits and persons stay out.
+		if ( self::person_sensitivity( $sensitivity ) && ! self::public_person( $sensitivity ) ) {
+			// Portraits and persons stay out; a switched-off rule keeps the strict handling.
 			return array(
 				'scene' => '',
 				'place' => false,
@@ -772,8 +818,8 @@ final class Images {
 		if ( $override && ! $suitable ) {
 			$suitable = self::overridable( $title, $scene, (string) ( $details['image_sensitivity'] ?? 'none' ) );
 		}
-		// Minors and missing persons keep the neutral place picture in a sensitive topic: it shows no person.
-		$place_only = $neutral['place'] && self::person_topic( $title ) && $suitable;
+		// Minors, missing persons and violence keep the neutral place picture in a sensitive topic: it shows no person and no damage.
+		$place_only = self::place_only( $details, $title, $neutral, $suitable );
 		$restricted = self::restricted( $details ) && ! $place_only;
 
 		$ai_able = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
@@ -875,6 +921,24 @@ final class Images {
 	}
 
 	/**
+	 * Whether Commons has a usable hit for the search terms: the preview counts a
+	 * Commons image only then (see route()); otherwise the post falls to the AI
+	 * image, as the apply step does.
+	 *
+	 * @param string[]      $queries Up to three search terms.
+	 * @param callable|null $search  Search used; default Commons::search().
+	 */
+	public static function commons_hit( array $queries, ?callable $search = null ): bool {
+		$search = $search ?? static fn( string $query ): array => Commons::search( $query );
+		foreach ( array_slice( array_values( array_filter( array_map( 'strval', $queries ) ) ), 0, 3 ) as $query ) {
+			if ( '' !== trim( $query ) && $search( $query ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * The way an image would be found for a post, without changing anything (preview of the repair).
 	 *
 	 * @param int $event_id Event id.
@@ -895,13 +959,13 @@ final class Images {
 		$neutral  = self::neutral_scene( $details, $title );
 		$scene    = $neutral['scene'];
 		$suitable = self::topic_suitable( $title, $scene, ! empty( $details['image_ok'] ), (string) ( $details['image_sensitivity'] ?? 'none' ), (string) ( $details['image_kind'] ?? '' ), $neutral['place'] );
-		// Minors and missing persons keep the neutral place picture in a sensitive topic: it shows no person.
-		$place_only = $neutral['place'] && self::person_topic( $title ) && $suitable;
+		// Minors, missing persons and violence keep the neutral place picture in a sensitive topic: it shows no person and no damage.
+		$place_only = self::place_only( $details, $title, $neutral, $suitable );
 		$restricted = self::restricted( $details ) && ! $place_only;
 		$ai_able    = ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$source     = ! self::person_topic( $title ) && null !== self::pick( $articles );
 		$queries    = self::commons_queries( $details, $title );
-		$commons    = (bool) $queries;
+		$commons    = self::commons_hit( $queries );
 		$plan       = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0, $commons, $restricted );
 		return array(
 			'plan'          => $plan,
