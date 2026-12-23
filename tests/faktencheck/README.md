@@ -54,3 +54,17 @@ php tests/faktencheck/measure_stage5.php [--verbose]
 - Ergebnis und Begründung der Regeländerungen: `KALIBRIERUNG.md`.
 - Das Testset bleibt unverändert. Eine Erweiterung braucht die Freigabe von Peter.
 
+## KI-Vorschläge für Aussage-Labels (#244, 244-A)
+
+`propose_labels.php` lässt die KI je Aussage und je Beitrag einen Status vorschlagen. Die Vorschläge sind Entwürfe: Peter bestätigt sie, erst danach kommen sie ins Testset. Das Skript schreibt deshalb nicht in `ergebnis.json` oder `beitraege.json`, sondern in eine eigene Datei (Vorgabe `vorschlaege_244a.json`, nicht versioniert). Die Tabelle für die Bestätigung steht im Pull Request zu #244.
+
+```bash
+php tests/faktencheck/propose_labels.php [--live] [--limit=N] [--out=datei] [--verbose]
+```
+
+- Ohne `--live` rechnet der Lauf nur Aufrufe und Kostenschätzung: kein Netzwerk, 0 EUR. Mit `--live` ruft er die Anthropic-Messages-API auf; der Schlüssel kommt aus `FC_244A_KEY` oder `FACTCHECKER_KEY` und wird nie ausgegeben oder gespeichert.
+- Grundlage sind die gespeicherten Belege des Testsets (Quellen je Aussage und Vermerk zum bisherigen Abgleich), keine erneute Quellenlektüre. Der Gesamtstatus folgt der Regel aus `Rating::event()`: die schwächste prüfbare Aussage entscheidet.
+- Grenzen: 50 Beiträge, 3,00 EUR über alle Läufe zusammen (Freigabe von Peter, 2026-12-23), 0,20 EUR je Beitrag. Die Grenzen lassen sich per Umgebung (`FC_244A_MAX_TOTAL_EUR`, `FC_244A_MAX_COST_PER_POST_EUR`, `FC_244A_MAX_POSTS`) nur verschärfen; bei erreichter Gesamtgrenze bricht der Lauf mit Exit-Code 3 ab.
+- Der Verbrauch steht in `.kosten_244a.json` (nicht versioniert) und wird nach jedem Aufruf fortgeschrieben. Der Lauf nennt Kosten je Lauf und Gesamt.
+
+

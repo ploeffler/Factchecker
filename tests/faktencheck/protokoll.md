@@ -27,3 +27,14 @@
 - Stichprobe der Zweitprüfung: 25 % (26 von 114 gedeckten Aussagen), darunter 1 der 6 bekannten Fehler.
 - Kosten der Stufe 4 gelten weiter: 1,48 EUR je Lauf, 0,059 EUR je Beitrag im Schnitt, höchstens 0,199 EUR; Deckel 0,50 EUR je Beitrag.
 - Testset-Erweiterung: nicht in diesem Lauf, Freigabe von Peter steht aus.
+
+## KI-Vorschläge 244-A (1.18, #244)
+
+- Datum: 2026-12-23. Freigabe von Peter, 13:52: harte Grenze 3,00 EUR für KI-Läufe, bei Erreichen sofort stoppen.
+- Testset unverändert: `beitraege.json` SHA-256 `ce5b165a45bca442c9322149aa04884570230523b6ed55e4363b10bd74c724ae`, `ergebnis.json` SHA-256 `e56326f79b44b00c14057a8543992dd0ec3acf9cd2416ea4adac8e4308a547e1` (wie in `KALIBRIERUNG.md`). Es wurde nichts in das Testset geschrieben.
+- Lauf 1, Trockenlauf (`php tests/faktencheck/propose_labels.php`): 50 Beiträge, 276 Aussagen, 0 KI-Aufrufe, Kosten 0,00 EUR. Schätzung für einen Live-Lauf derselben 50 Beiträge: 0,034 EUR (Preistabelle des Plugins, `claude-haiku-5-5`, Kurs 0,92 EUR/USD, 1200 Ausgabe-Token je Aufruf).
+- Lauf 2, Live-Versuch (`--live --limit=1`): 0 Aufrufe, Kosten 0,00 EUR. Die API antwortete mit Fehler 400: Der Schlüssel der Sandbox ist an keinen Workspace gebunden (`anthropic-workspace-id` fehlt). Offener Punkt: workspace-gebundener Schlüssel für einen Live-Lauf.
+- Lauf 3, Sitzungsmodell (Claude, Sitzung `claude-haiku-5-5`), 50 Beiträge und 276 Aussagen: 0 API-Aufrufe, Kosten 0,00 EUR.
+- Gesamt: 0,00 EUR von 3,00 EUR. Die Grenze wurde nicht erreicht und nicht überschritten.
+- Ergebnis: 276 von 276 Aussage-Labels bestätigt (0 Abweichungen). Gesamtstatus 48 von 50 bestätigt; Vorschlag „gedeckt“ statt „teilweise“ für 926 und 735. 12 Hinweise auf Aussagen, die beim Bestätigen Aufmerksamkeit brauchen.
+- Bestätigung: offen. Die Tabelle steht im Pull Request zu #244, die Vorschläge in `vorschlaege_244a.json` (nicht versioniert).
