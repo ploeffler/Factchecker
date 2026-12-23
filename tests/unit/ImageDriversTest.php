@@ -100,6 +100,14 @@ final class ImageDriversTest extends TestCase {
 		$this->assertNull( Fal::estimate( $c ) );
 	}
 
+	public function test_fal_size_field_offers_every_preset(): void {
+		$fields = Fal::fields();
+		$this->assertSame( 'select', $fields['size'][1] );
+		$this->assertSame( 'landscape_16_9', $fields['size'][2], 'the default stays landscape_16_9' );
+		$this->assertSame( array( 'landscape_16_9', 'landscape_4_3', 'square_hd' ), array_keys( $fields['size'][3] ) );
+		$this->assertSame( Fal::sizes(), $fields['size'][3] );
+	}
+
 	public function test_fal_queue_flow_returns_the_image_address(): void {
 		$c = $this->add( 'fal', array( 'key' => 'fal-secret', 'size' => 'square_hd' ) );
 		$this->reply( 200, array( 'status' => 'COMPLETED', 'status_url' => 'https://queue.fal.run/fal-ai/flux/requests/1/status', 'response_url' => 'https://queue.fal.run/fal-ai/flux/requests/1' ) );
