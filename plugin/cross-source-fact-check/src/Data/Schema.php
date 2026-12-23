@@ -14,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '10';
+	public const VERSION = '11';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
 	 * Table name with prefix.
 	 *
-	 * @param string $name articles, events, pairs, checks, claims, evidence, claim_reviews, claim_log, stats, stat_pairs, stat_claims or stat_clusters.
+	 * @param string $name articles, events, pairs, checks, claims, evidence, claim_reviews, claim_log, stats, stat_pairs, stat_claims, stat_clusters or stat_report.
 	 */
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -55,6 +55,7 @@ final class Schema {
 		$pairs_st    = self::table( 'stat_pairs' );
 		$claims_st   = self::table( 'stat_claims' );
 		$clusters_st = self::table( 'stat_clusters' );
+		$report_st   = self::table( 'stat_report' );
 		dbDelta(
 			"CREATE TABLE {$articles} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -211,6 +212,7 @@ CREATE TABLE {$pairs_st} (
 CREATE TABLE {$claims_st} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   day date NOT NULL,
+  ressort varchar(60) NOT NULL DEFAULT '',
   event_id bigint(20) unsigned NOT NULL DEFAULT 0,
   check_id bigint(20) unsigned NOT NULL DEFAULT 0,
   claim_key char(64) NOT NULL DEFAULT '',
@@ -226,6 +228,7 @@ CREATE TABLE {$claims_st} (
 CREATE TABLE {$clusters_st} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   day date NOT NULL,
+  ressort varchar(60) NOT NULL DEFAULT '',
   event_id bigint(20) unsigned NOT NULL DEFAULT 0,
   check_id bigint(20) unsigned NOT NULL DEFAULT 0,
   article_id bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -238,6 +241,29 @@ CREATE TABLE {$clusters_st} (
   UNIQUE KEY event_article (event_id,article_id),
   KEY day_source (day,source_id),
   KEY event_cluster (event_id,cluster_no)
+) {$charset};
+CREATE TABLE {$report_st} (
+  period smallint(5) unsigned NOT NULL DEFAULT 0,
+  ressort varchar(60) NOT NULL DEFAULT '',
+  source_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  publisher varchar(190) NOT NULL DEFAULT '',
+  articles int(10) unsigned NOT NULL DEFAULT 0,
+  full_text int(10) unsigned NOT NULL DEFAULT 0,
+  teaser int(10) unsigned NOT NULL DEFAULT 0,
+  meta int(10) unsigned NOT NULL DEFAULT 0,
+  checked int(10) unsigned NOT NULL DEFAULT 0,
+  templates int(10) unsigned NOT NULL DEFAULT 0,
+  derived int(10) unsigned NOT NULL DEFAULT 0,
+  events int(10) unsigned NOT NULL DEFAULT 0,
+  firsts int(10) unsigned NOT NULL DEFAULT 0,
+  lags text NOT NULL,
+  supports int(10) unsigned NOT NULL DEFAULT 0,
+  confirmed int(10) unsigned NOT NULL DEFAULT 0,
+  contradicted int(10) unsigned NOT NULL DEFAULT 0,
+  disputes int(10) unsigned NOT NULL DEFAULT 0,
+  generated_at int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (period,ressort,source_id),
+  KEY source_id (source_id)
 ) {$charset};"
 		);
 		update_option( self::OPTION, self::VERSION );
@@ -248,7 +274,7 @@ CREATE TABLE {$clusters_st} (
 	 */
 	public static function drop(): void {
 		global $wpdb;
-		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'claim_reviews', 'claim_log', 'stats', 'stat_pairs', 'stat_claims', 'stat_clusters' ) as $name ) {
+		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'claim_reviews', 'claim_log', 'stats', 'stat_pairs', 'stat_claims', 'stat_clusters', 'stat_report' ) as $name ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table( $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 		}
 		delete_option( self::OPTION );

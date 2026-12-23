@@ -46,8 +46,8 @@ final class StatsSchemaTest extends TestCase {
 		unset( $GLOBALS['wpdb'], $GLOBALS['fc_dbdelta'] );
 	}
 
-	public function test_schema_ten_adds_the_durable_evaluation_tables(): void {
-		$this->assertSame( '10', Schema::VERSION );
+	public function test_schema_eleven_adds_the_durable_evaluation_tables_and_the_report(): void {
+		$this->assertSame( '11', Schema::VERSION );
 		Schema::install();
 		$sql = (string) ( $GLOBALS['fc_dbdelta'][0] ?? '' );
 		$this->assertStringContainsString( 'CREATE TABLE wp_fc_stat_claims', $sql );
@@ -55,7 +55,11 @@ final class StatsSchemaTest extends TestCase {
 		$this->assertStringContainsString( 'claim_key char(64)', $sql );
 		$this->assertStringContainsString( 'CREATE TABLE wp_fc_stat_clusters', $sql );
 		$this->assertStringContainsString( 'cluster_no int(10) unsigned', $sql );
-		$this->assertSame( '10', get_option( Schema::OPTION ) );
+		$this->assertSame( 4, substr_count( $sql, 'ressort varchar(60)' ), 'daily counters, both durable tables and the stored report carry the section' );
+		$this->assertStringContainsString( 'CREATE TABLE wp_fc_stat_report', $sql );
+		$this->assertStringContainsString( 'period smallint(5) unsigned', $sql );
+		$this->assertStringContainsString( 'generated_at int(10) unsigned', $sql );
+		$this->assertSame( '11', get_option( Schema::OPTION ) );
 	}
 
 	public function test_maybe_install_only_runs_for_an_old_version(): void {
@@ -71,6 +75,7 @@ final class StatsSchemaTest extends TestCase {
 		Schema::drop();
 		$this->assertContains( 'DROP TABLE IF EXISTS wp_fc_stat_claims', $this->db->queries );
 		$this->assertContains( 'DROP TABLE IF EXISTS wp_fc_stat_clusters', $this->db->queries );
+		$this->assertContains( 'DROP TABLE IF EXISTS wp_fc_stat_report', $this->db->queries );
 		$this->assertFalse( get_option( Schema::OPTION ) );
 	}
 }

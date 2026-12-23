@@ -9,6 +9,7 @@
 namespace Factchecker\Admin;
 
 use Factchecker\Check\Rating;
+use Factchecker\Stats\Evaluation;
 use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
 use Factchecker\Stats\Quality;
@@ -29,9 +30,9 @@ final class StatsPage {
 	/**
 	 * Default period of the evaluation and the longer period for a comparison (#116, Peter 23.12.2026).
 	 */
-	public const DAYS_DEFAULT = 30;
-	public const DAYS_COMPARE = 90;
-	public const PERIODS      = array( 7, self::DAYS_DEFAULT, self::DAYS_COMPARE );
+	public const DAYS_DEFAULT = Evaluation::DEFAULT_DAYS;
+	public const DAYS_COMPARE = Evaluation::COMPARE_DAYS;
+	public const PERIODS      = Evaluation::PERIODS;
 
 	/**
 	 * Registers the menu and the actions.
@@ -57,8 +58,7 @@ final class StatsPage {
 	 * @return array{0:string,1:string,2:int} From, to, days.
 	 */
 	public static function period( int $days, int $now ): array {
-		$days = in_array( $days, self::PERIODS, true ) ? $days : self::DAYS_DEFAULT;
-		return array( gmdate( 'Y-m-d', $now - $days * DAY_IN_SECONDS ), gmdate( 'Y-m-d', $now - DAY_IN_SECONDS ), $days );
+		return Evaluation::period( $days, $now );
 	}
 
 	/**
@@ -71,8 +71,7 @@ final class StatsPage {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public static function rows( int $days, string $ressort, string $sort, bool $desc ): array {
-		list( $from, $to ) = self::period( $days, time() );
-		return Report::sort( Report::by_source( Table::rows( $from, $to ), $ressort ), $sort, $desc );
+		return Report::sort( Report::by_source( Evaluation::stored( $days ), $ressort ), $sort, $desc );
 	}
 
 	/**
@@ -110,6 +109,7 @@ final class StatsPage {
 		}
 		check_admin_referer( 'factchecker_stats_run' );
 		Nightly::run();
+		Evaluation::refresh();
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG . '&done=1' ) );
 		exit;
 	}
@@ -129,16 +129,23 @@ final class StatsPage {
 		$source  = isset( $_GET['source'] ) ? (int) $_GET['source'] : 0;
 		// phpcs:enable
 		list( $from, $to, $days ) = self::period( $days, time() );
-		$all                      = Table::rows( $from, $to );
+		$all                      = Evaluation::stored( $days );
 		$rows                     = Report::sort( Report::by_source( $all, $ressort ), $sort, $desc );
 		$ressorts                 = array_values( array_unique( array_filter( array_map( static fn( array $r ): string => (string) $r['ressort'], $all ) ) ) );
 		sort( $ressorts );
-		$state = (array) get_option( Nightly::STATE, array() );
+		$state     = (array) get_option( Nightly::STATE, array() );
+		$generated = Evaluation::generated( $days );
 		echo '<div class="wrap"><h1>' . esc_html__( 'Source evaluation', 'cross-source-fact-check' ) . '</h1>';
 		echo '<p class="description">' . esc_html__( 'Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says "too little data". Calculated at night in the background.', 'cross-source-fact-check' ) . '</p>';
 		if ( ! empty( $state['at'] ) ) {
 			/* translators: 1: last counted day, 2: date and time */
 			echo '<p class="description">' . esc_html( sprintf( __( 'Counted up to %1$s (updated %2$s).', 'cross-source-fact-check' ), (string) ( $state['last'] ?? '' ), wp_date( 'Y-m-d H:i', (int) $state['at'] ) ) ) . '</p>';
+		}
+		if ( $generated > 0 ) {
+			/* translators: %s: date and time */
+			echo '<p class="description">' . esc_html( sprintf( __( 'Key figures calculated at %s.', 'cross-source-fact-check' ), wp_date( 'Y-m-d H:i', $generated ) ) ) . '</p>';
+		} else {
+			echo '<p class="description">' . esc_html__( 'The key figures are not calculated at night yet; until then they come straight from the daily counters.', 'cross-source-fact-check' ) . '</p>';
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab.
 		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'sources';

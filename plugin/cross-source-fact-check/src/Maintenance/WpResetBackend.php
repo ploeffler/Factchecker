@@ -15,6 +15,7 @@ use Factchecker\Focus\Focus;
 use Factchecker\Publish\Approvals;
 use Factchecker\Publish\Images;
 use Factchecker\Run\RunLog;
+use Factchecker\Stats\Evaluation;
 use Factchecker\Stats\Nightly;
 
 defined( 'ABSPATH' ) || exit;
@@ -37,7 +38,7 @@ final class WpResetBackend implements ResetBackend {
 	private const TABLES = array(
 		'events'   => array( 'events', 'checks', 'claims', 'evidence' ),
 		'articles' => array( 'articles', 'pairs' ),
-		'stats'    => array( 'stats', 'stat_pairs', 'stat_claims', 'stat_clusters' ),
+		'stats'    => array( 'stats', 'stat_pairs', 'stat_claims', 'stat_clusters', 'stat_report' ),
 	);
 
 	/**
@@ -58,6 +59,7 @@ final class WpResetBackend implements ResetBackend {
 		return array(
 			Approvals::QUEUE_OPTION,
 			Nightly::STATE,
+			Evaluation::STATE,
 			'factchecker_last_fetch_summary',
 			'factchecker_last_group_summary',
 			'factchecker_last_check_summary',
