@@ -53,6 +53,7 @@ final class Plugin {
 		Focus\Page::register();
 		Focus\FocusList::register();
 		Display\HomeFeed::register();
+		Frontend\BlocksyHome::register();
 		Focus\Menu::register();
 		Focus\Suggest::register();
 		Focus\Reassign::register();
