@@ -148,7 +148,7 @@ final class SourceQualityCommand {
 			\WP_CLI::error( 'No valid JSON in ' . $file . ': ' . $e->getMessage() );
 			return array();
 		}
-		return is_array( $data ) ? array_map( 'strval', $data ) : array();
+		return is_array( $data ) ? array_map( 'strval', array_filter( $data, 'is_scalar' ) ) : array();
 	}
 
 	/**

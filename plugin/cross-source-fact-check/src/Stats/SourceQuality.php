@@ -125,12 +125,15 @@ final class SourceQuality {
 		$confirmed = 0;
 		$skipped   = 0;
 		foreach ( $results as $result ) {
-			if ( true !== ( $result['bestaetigt'] ?? false ) ) {
+			if ( ! is_array( $result ) || true !== ( $result['bestaetigt'] ?? false ) ) {
 				++$skipped;
 				continue;
 			}
 			++$confirmed;
 			foreach ( (array) ( $result['aussagen'] ?? array() ) as $claim ) {
+				if ( ! is_array( $claim ) ) {
+					continue;
+				}
 				$claims[] = array(
 					'status'  => (string) ( $claim['status'] ?? '' ),
 					'quellen' => (array) ( $claim['quellen'] ?? array() ),

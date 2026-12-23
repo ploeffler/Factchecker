@@ -107,12 +107,13 @@ final class SourceQualityTest extends TestCase {
                                                 ),
                                         ),
                                 ),
+                                'kein Eintrag',
                         ),
                         array(),
                         1
                 );
                 $this->assertSame( 1, $out['confirmed'] );
-                $this->assertSame( 1, $out['skipped'] );
+                $this->assertSame( 2, $out['skipped'] );
                 $this->assertSame( 2, $out['claims'] );
                 $this->assertSame( array( 'orf.at' ), array_column( $out['rows'], 'source' ) );
         }
