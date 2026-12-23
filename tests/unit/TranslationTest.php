@@ -62,6 +62,8 @@ final class TranslationTest extends TestCase {
 			'it_IT' => array( 'it_IT', 2 ),
 			'da_DK' => array( 'da_DK', 2 ),
 			'sv_SE' => array( 'sv_SE', 2 ),
+			'ga_IE' => array( 'ga_IE', 5 ),
+			'mt_MT' => array( 'mt_MT', 4 ),
 		);
 	}
 
@@ -91,7 +93,7 @@ final class TranslationTest extends TestCase {
 	}
 
 	public function test_machine_translations_carry_a_notice(): void {
-		foreach ( array( 'fr_FR', 'hu_HU', 'pl_PL', 'sk_SK', 'cs_CZ', 'hr', 'es_ES', 'it_IT', 'nl_NL', 'pt_PT', 'ro_RO', 'bg_BG', 'da_DK', 'sv_SE' ) as $locale ) {
+		foreach ( array( 'fr_FR', 'hu_HU', 'pl_PL', 'sk_SK', 'cs_CZ', 'hr', 'es_ES', 'it_IT', 'nl_NL', 'pt_PT', 'ro_RO', 'bg_BG', 'da_DK', 'sv_SE', 'ga_IE', 'mt_MT' ) as $locale ) {
 			$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
 			$this->assertStringContainsString( 'Machine translation', $header );
 		}
@@ -121,5 +123,14 @@ final class TranslationTest extends TestCase {
 		$this->assertStringContainsString( 'plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2)', $ro );
 		$this->assertStringContainsString( 'Language: bg_BG', $bg );
 		$this->assertStringContainsString( 'Language-Team: Romanian (machine translation)', $ro );
+	}
+
+	public function test_irish_and_maltese_carry_their_locale_and_plural_rule(): void {
+		foreach ( array( 'ga_IE' => array( 'Irish', 5 ), 'mt_MT' => array( 'Maltese', 4 ) ) as $locale => $expected ) {
+			$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
+			$this->assertStringContainsString( "Language: $locale", $header );
+			$this->assertStringContainsString( sprintf( 'Language-Team: %s (machine translation)', $expected[0] ), $header );
+			$this->assertStringContainsString( 'nplurals=' . $expected[1], $header );
+		}
 	}
 }
