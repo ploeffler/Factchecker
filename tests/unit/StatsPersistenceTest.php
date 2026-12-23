@@ -95,6 +95,10 @@ final class StatsPersistenceTest extends TestCase {
 		);
 	}
 
+	protected function tearDown(): void {
+		unset( $GLOBALS['wpdb'] );
+	}
+
 	private function rows( string $table ): array {
 		return array_values( array_filter( $this->db->inserts, static fn( array $i ): bool => $i[0] === $table ) );
 	}

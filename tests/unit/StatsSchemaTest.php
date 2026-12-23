@@ -37,9 +37,13 @@ final class StatsSchemaTest extends TestCase {
 
 	protected function setUp(): void {
 		factchecker_test_reset();
-		$this->db                = new SchemaFakeWpdb();
-		$GLOBALS['wpdb']         = $this->db;
-		$GLOBALS['fc_dbdelta']   = array();
+		$this->db              = new SchemaFakeWpdb();
+		$GLOBALS['wpdb']       = $this->db;
+		$GLOBALS['fc_dbdelta'] = array();
+	}
+
+	protected function tearDown(): void {
+		unset( $GLOBALS['wpdb'], $GLOBALS['fc_dbdelta'] );
 	}
 
 	public function test_schema_ten_adds_the_durable_evaluation_tables(): void {
