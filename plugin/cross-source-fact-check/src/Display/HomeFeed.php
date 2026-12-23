@@ -411,6 +411,26 @@ final class HomeFeed {
 	 * @return array<int,array{kind:string,count:int}>
 	 */
 	private static function parse_cycle( string $cycle ): array {
+		$rows = self::cycle_rows( $cycle );
+		if ( array() === $rows ) {
+			$rows = self::cycle_rows( self::CYCLE );
+		}
+		if ( array() === $rows ) {
+			$rows[] = array(
+				'kind'  => 'cards',
+				'count' => 3,
+			);
+		}
+		return $rows;
+	}
+
+	/**
+	 * Known rows of a cycle in the order they are written.
+	 *
+	 * @param string $cycle Raw cycle.
+	 * @return array<int,array{kind:string,count:int}>
+	 */
+	private static function cycle_rows( string $cycle ): array {
 		$rows = array();
 		foreach ( (array) preg_split( '/[\s,;]+/', strtolower( trim( $cycle ) ) ) as $token ) {
 			if ( ! preg_match( '/^(cards?|karten|list|liste)[:x*-]?(\d{1,2})?$/', (string) $token, $match ) ) {
@@ -421,20 +441,6 @@ final class HomeFeed {
 			$rows[] = array(
 				'kind'  => $kind,
 				'count' => min( self::MAX_COUNT, max( 1, $count ) ),
-			);
-		}
-		if ( array() === $rows ) {
-			$rows[] = array(
-				'kind'  => 'cards',
-				'count' => 3,
-			);
-			$rows[] = array(
-				'kind'  => 'list',
-				'count' => 5,
-			);
-			$rows[] = array(
-				'kind'  => 'cards',
-				'count' => 4,
 			);
 		}
 		return $rows;
