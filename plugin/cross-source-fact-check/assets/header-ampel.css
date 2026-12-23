@@ -1,0 +1,50 @@
+/*
+ * Header element "Fact Check Traffic Light": horizontal traffic light for the
+ * Blocksy header. Colours and lines come from the shared frontend stylesheet
+ * through the "fc-side" class on the wrapper.
+ */
+.fc-header-ampel {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .35em .6em;
+        margin: 0;
+        font-size: .9em;
+        line-height: 1.3;
+}
+
+.fc-header-ampel-title {
+        font-weight: 600;
+        white-space: nowrap;
+}
+
+.fc-header-ampel .fc-header-ampel-list {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .25em .75em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+}
+
+.fc-header-ampel .fc-header-ampel-list li {
+        display: inline-flex;
+        align-items: center;
+        gap: .3em;
+        padding: 0;
+        border: 0;
+}
+
+.fc-header-ampel-count {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+}
+
+.fc-header-ampel-compact {
+        font-size: .8em;
+}
+
+.fc-header-ampel.fc-header-ampel-compact .fc-header-ampel-list {
+        gap: .15em .5em;
+}
