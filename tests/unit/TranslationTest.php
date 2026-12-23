@@ -41,6 +41,22 @@ final class TranslationTest extends TestCase {
 	}
 
 	/**
+	 * Position of the first difference between two lists, null when they match.
+	 *
+	 * @param string[] $expected Expected list.
+	 * @param string[] $actual   Actual list.
+	 */
+	private static function first_mismatch( array $expected, array $actual ): ?int {
+		$shared = min( count( $expected ), count( $actual ) );
+		for ( $i = 0; $i < $shared; $i++ ) {
+			if ( $expected[ $i ] !== $actual[ $i ] ) {
+				return $i;
+			}
+		}
+		return count( $expected ) === count( $actual ) ? null : $shared;
+	}
+
+	/**
 	 * Languages shipped with the plugin.
 	 *
 	 * @return array<string,array{0:string,1:int}> Locale => number of plural forms.
@@ -74,18 +90,32 @@ final class TranslationTest extends TestCase {
 		$pot = self::entries( self::DIR . 'cross-source-fact-check.pot' );
 		$po  = self::entries( self::DIR . "cross-source-fact-check-$locale.po" );
 		$this->assertNotEmpty( $pot );
-		foreach ( array_keys( $pot ) as $msgid ) {
-			$this->assertArrayHasKey( $msgid, $po, "$locale missing: $msgid" );
-			$this->assertCount( count( $pot[ $msgid ] ) > 1 ? $forms : 1, $po[ $msgid ], "$locale plural forms: $msgid" );
-			foreach ( $po[ $msgid ] as $translation ) {
+
+		// PHPUnit exports every value it is given, so the whole tables never go into an
+		// assertion: 1500 strings per call made the suite hit the execution time limit.
+		$this->assertSame( array(), array_slice( array_keys( array_diff_key( $pot, $po ) ), 0, 5 ), "$locale misses strings of the template" );
+		$this->assertSame( array(), array_slice( array_keys( array_diff_key( $po, $pot ) ), 0, 5 ), "$locale has strings the template does not" );
+		$this->assertSame( count( $pot ), count( $po ), "$locale has a different number of strings" );
+
+		$pot_keys = array_keys( $pot );
+		$po_keys  = array_keys( array_intersect_key( $po, $pot ) );
+		$first    = self::first_mismatch( $pot_keys, $po_keys );
+		$hint     = null === $first ? '' : ( $pot_keys[ $first ] ?? '' );
+		$this->assertNull( $first, "$locale does not keep the order of the template, first difference at: $hint" );
+
+		foreach ( $pot as $msgid => $template ) {
+			if ( ! isset( $po[ $msgid ] ) ) {
+				continue;
+			}
+			$translations = $po[ $msgid ];
+			$this->assertCount( count( $template ) > 1 ? $forms : 1, $translations, "$locale plural forms: $msgid" );
+			foreach ( $translations as $translation ) {
 				$this->assertNotSame( '', $translation, "$locale untranslated: $msgid" );
 				preg_match_all( '/%(\d\$)?[sd]/', $msgid, $a );
 				preg_match_all( '/%(\d\$)?[sd]/', $translation, $b );
 				$this->assertEqualsCanonicalizing( array_unique( $a[0] ), array_unique( $b[0] ), "$locale placeholders: $msgid" );
 			}
 		}
-		$this->assertSame( array_keys( $pot ), array_keys( array_intersect_key( $po, $pot ) ), "$locale has the same order and no extra strings" );
-		$this->assertCount( count( $pot ), $po, "$locale has strings the template does not" );
 		$this->assertFileExists( self::DIR . "cross-source-fact-check-$locale.mo" );
 		$this->assertCount( 7, glob( self::DIR . "cross-source-fact-check-$locale-*.json" ), "$locale needs a JSON file per block script" );
 		$header = (string) file_get_contents( self::DIR . "cross-source-fact-check-$locale.po" );
