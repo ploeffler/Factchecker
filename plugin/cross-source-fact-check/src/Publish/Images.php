@@ -30,19 +30,20 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Images {
 
-	public const MODE_OPTION    = 'factchecker_image_mode';
-	public const AI_DAY_OPTION  = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
-	public const DEFAULT_OPTION = 'factchecker_image_default';
-	public const ERROR_OPTION   = 'factchecker_image_last_error';
-	public const BUILTIN_OPTION = 'factchecker_image_builtin';
-	public const STAGES_OPTION  = 'factchecker_image_stages';
-	public const RIGHTS_META    = 'fc_image_rights';
-	public const BUILTIN_META   = '_fc_builtin_image';
-	public const META           = '_fc_image';
-	public const MIN_WIDTH      = 1000;
-	private const MAX_BYTES     = 5000000;
-	private const RETRY_AFTER   = 12 * HOUR_IN_SECONDS;
-	private const LOCK_FOR      = 10 * MINUTE_IN_SECONDS;
+	public const MODE_OPTION        = 'factchecker_image_mode';
+	public const AI_DAY_OPTION      = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
+	public const DEFAULT_OPTION     = 'factchecker_image_default';
+	public const ERROR_OPTION       = 'factchecker_image_last_error';
+	public const BUILTIN_OPTION     = 'factchecker_image_builtin';
+	public const STAGES_OPTION      = 'factchecker_image_stages';
+	public const PERSON_RULE_OPTION = 'factchecker_image_public_person_rule'; // Off until the legal review is documented (#372, Peter 23.12.2026).
+	public const RIGHTS_META        = 'fc_image_rights';
+	public const BUILTIN_META       = '_fc_builtin_image';
+	public const META               = '_fc_image';
+	public const MIN_WIDTH          = 1000;
+	private const MAX_BYTES         = 5000000;
+	private const RETRY_AFTER       = 12 * HOUR_IN_SECONDS;
+	private const LOCK_FOR          = 10 * MINUTE_IN_SECONDS;
 
 	/**
 	 * Modes: the old names stay as presets for the stages of the order.
@@ -137,8 +138,9 @@ final class Images {
 	/**
 	 * Whether only an approved source image or the default image may be used:
 	 * sensitive topics (violence, people without a public role) and topics the
-	 * check ruled out. A public person (see public_person()) is no longer blocked
-	 * as a whole; the model's own verdict still counts for that topic.
+	 * check ruled out. While the public person rule is switched on, an approved
+	 * public person (see public_person()) is no longer blocked as a whole; the
+	 * model's own verdict still counts for that topic. Off is the default.
 	 * A briefing without a kind of picture ("none") no longer blocks the topic.
 	 *
 	 * @param array<string,mixed> $details Stored check details.
@@ -542,18 +544,39 @@ final class Images {
 	}
 
 	/**
+	 * Whether the public person rule runs at all. Off by default: the rule stays
+	 * switched off in 1.18 until the legal review (right to one's own image,
+	 * GDPR) is documented (#372, Peter 23.12.2026). While it is off, every
+	 * person topic behaves as before.
+	 */
+	public static function public_person_rule(): bool {
+		return (bool) apply_filters( 'factchecker_public_person_rule', (bool) get_option( self::PERSON_RULE_OPTION, false ) );
+	}
+
+	/**
 	 * Whether the check named a public person: a public role from the editorial
-	 * list with a reason and the approval of the management. Everything else,
-	 * including every unclear case, is not public.
+	 * list with a reason and the approval of the management, and only while the
+	 * rule is switched on. Everything else, including every unclear case, is not
+	 * public.
 	 *
 	 * @param string $sensitivity Briefing verdict (image_sensitivity).
 	 */
 	public static function public_person( string $sensitivity ): bool {
-		if ( ! Checker::public_role( $sensitivity ) ) {
+		if ( ! self::public_person_rule() || ! Checker::public_role( $sensitivity ) ) {
 			return false;
 		}
 		$entry = self::public_roles()[ $sensitivity ] ?? null;
 		return is_array( $entry ) && ! empty( $entry['approved'] ) && '' !== trim( (string) ( $entry['reason'] ?? '' ) );
+	}
+
+	/**
+	 * Whether a picture rule names a person, public or not. Such a topic keeps the
+	 * strict handling of 1.17.1 while the public person rule is off.
+	 *
+	 * @param string $sensitivity Briefing verdict (image_sensitivity).
+	 */
+	public static function person_sensitivity( string $sensitivity ): bool {
+		return 'people' === $sensitivity || Checker::public_role( $sensitivity );
 	}
 
 	/**
@@ -621,7 +644,7 @@ final class Images {
 	 * @param string $sensitivity Briefing sensitivity.
 	 */
 	public static function overridable( string $title, string $scene, string $sensitivity ): bool {
-		return '' !== trim( $scene ) && 'people' !== $sensitivity && 'violence' !== $sensitivity && ! self::public_person( $sensitivity ) && ! self::person_topic( $title ) && ! preg_match( self::TOPIC_BLOCK, $title );
+		return '' !== trim( $scene ) && ! self::person_sensitivity( $sensitivity ) && 'violence' !== $sensitivity && ! self::person_topic( $title ) && ! preg_match( self::TOPIC_BLOCK, $title );
 	}
 
 	/**
@@ -647,7 +670,8 @@ final class Images {
 	 * @return array{scene:string,place:bool} Scene ('' when none is allowed) and whether it is a place picture.
 	 */
 	public static function neutral_scene( array $details, string $title = '' ): array {
-		$place = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
+		$place       = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $details['place'] ?? '' ) ) ) );
+		$sensitivity = (string) ( $details['image_sensitivity'] ?? 'none' );
 		if ( self::person_topic( $title ) ) {
 			return '' === $place
 				? array(
@@ -666,8 +690,8 @@ final class Images {
 				'place' => false,
 			);
 		}
-		if ( 'people' === (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
-			// Portraits and persons stay out.
+		if ( self::person_sensitivity( $sensitivity ) && ! self::public_person( $sensitivity ) ) {
+			// Portraits and persons stay out; a switched-off rule keeps the strict handling.
 			return array(
 				'scene' => '',
 				'place' => false,
