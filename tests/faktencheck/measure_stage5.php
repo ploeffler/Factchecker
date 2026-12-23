@@ -25,7 +25,6 @@ const FC_S5_MAX_AI_CALLS = 0;
 const FC_S5_RULES        = '1.18.0';
 const FC_S5_SAMPLE       = 25;
 const FC_S5_MAX_CLAIMS   = 6;
-const FC_S5_STATUSES     = array( 'gedeckt', 'teilweise', 'widersprochen', 'widersprüchlich', 'nicht belegbar' );
 
 /**
  * Bricht eine Messung ab, die eine Grenze verletzen würde (Exit-Code 3).
