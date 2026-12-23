@@ -212,6 +212,13 @@ final class HeaderAmpelTest extends TestCase {
 		$this->assertStringContainsString( 'Frontend\HeaderAmpel::register();', $plugin );
 	}
 
+	public function test_register_hooks_the_stylesheet_for_the_head(): void {
+		HeaderAmpel::register();
+
+		$this->assertContains( array( HeaderAmpel::class, 'style' ), $GLOBALS['factchecker_test_filters']['init'] );
+		$this->assertContains( array( HeaderAmpel::class, 'maybe_enqueue' ), $GLOBALS['factchecker_test_filters']['wp_enqueue_scripts'] );
+	}
+
 	public function test_stylesheet_sits_next_to_the_element(): void {
 		$this->assertSame( 'factchecker-header-ampel', HeaderAmpel::STYLE );
 		$file = self::plugin_dir() . '/assets/header-ampel.css';

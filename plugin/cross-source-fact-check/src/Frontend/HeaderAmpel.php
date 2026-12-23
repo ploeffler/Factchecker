@@ -35,6 +35,17 @@ final class HeaderAmpel {
 	 */
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'style' ), 5 );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'maybe_enqueue' ) );
+	}
+
+	/**
+	 * Loads the stylesheet in the head on pages where the element can show up,
+	 * so the header does not flash unstyled.
+	 */
+	public static function maybe_enqueue(): void {
+		if ( 0 !== self::current_post() ) {
+			self::enqueue();
+		}
 	}
 
 	/**
