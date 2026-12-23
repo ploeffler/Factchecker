@@ -77,9 +77,18 @@ final class Checker {
 	public const IMAGE_KINDS = array( 'institution', 'place', 'landscape', 'object', 'symbol', 'none' );
 
 	/**
-	 * How sensitive a topic is for a picture.
+	 * Picture rule of a topic that shows an identifiable person with a public
+	 * role: an office, a spokesperson role for an authority or company, or an
+	 * elected mandate. Only these three roles count as public; everything else,
+	 * including every unclear case, is not public.
 	 */
-	public const IMAGE_SENSITIVITIES = array( 'none', 'people', 'violence' );
+	public const IMAGE_PUBLIC_ROLES = array( 'public_office', 'public_spokesperson', 'public_mandate' );
+
+	/**
+	 * How sensitive a topic is for a picture, and whether an identifiable person
+	 * in it is public (see IMAGE_PUBLIC_ROLES).
+	 */
+	public const IMAGE_SENSITIVITIES = array( 'none', 'public_office', 'public_spokesperson', 'public_mandate', 'people', 'violence' );
 
 	/**
 	 * Fixed style block of the picture briefing: what the picture may and may not
@@ -114,11 +123,14 @@ final class Checker {
 		. 'Give "place" (where it happens, as the reports name it: city, region or country; empty if unknown), '
 		. '"image_kind" (institution, place, landscape, object, symbol or none), '
 		. '"image_query" (up to three search terms for a free photo archive, from concrete to general, in English and in the local spelling, '
-		. 'for example "United States Capitol", "Kapitol Washington", "Washington D.C. government buildings"; empty when the kind is none), '
+		. 'for example "United States Capitol", "Kapitol Washington", "Washington D.C. government buildings"; for a public person the terms may name that person, for anyone else never; empty when the kind is none), '
 		. '"image_scene" (a neutral description in English of a generic photographic scene for an illustration: place, building type, objects or landscape only, '
 		. 'no people, no names, no brands, no text, no flags, nothing that reproduces the event itself; empty for violence), '
-		. '"image_sensitivity" (none, people for a topic about persons, violence for war, attacks, victims, minors or disasters with deaths), '
-		. '"image_ok" (false for a topic about persons or violence when an illustration could be misleading or tasteless; true otherwise, because for all other topics the plugin decides on its own) and '
+		. '"image_sensitivity" (none; public_office, public_spokesperson or public_mandate for a topic about one identifiable person with a public role, '
+		. 'that is an office, a spokesperson role for an authority or company, or an elected mandate, because only such a person may be shown; '
+		. 'people for every other topic about persons and for every unclear case, because a person is public only with such a role, and for victims, suspects and minors, who are never public; '
+		. 'violence for war, attacks, victims, minors or disasters with deaths), '
+		. '"image_ok" (false for a topic about persons, public or not, or violence when an illustration could be misleading or tasteless; true otherwise, because for all other topics the plugin decides on its own) and '
 		. '"image_reason" (one short reason in the target language, at most 120 characters, why the picture is allowed or why not, for example "Institution ohne Personenbezug" or "Gewalt: nur der Ort, kein Bild vom Tatort"; no speculation).';
 
 	/**
@@ -281,14 +293,26 @@ final class Checker {
 	}
 
 	/**
+	 * Whether a picture rule names a public role (office, spokesperson or mandate).
+	 *
+	 * @param string $sensitivity Briefing verdict (image_sensitivity).
+	 */
+	public static function public_role( string $sensitivity ): bool {
+		return in_array( $sensitivity, self::IMAGE_PUBLIC_ROLES, true );
+	}
+
+	/**
 	 * Normalizes the picture briefing of an answer. Answers from before the briefing
 	 * keep their behaviour: no kind, no query, sensitivity none, no reason and
 	 * image_ok as given.
 	 *
 	 * Violence and "no picture" never leave a scene behind, so neither a photo archive
 	 * nor the image model can build a picture of the event itself. The model's image_ok
-	 * counts only for persons and violence; for every other topic the plugin decides,
-	 * so a cautious "no" of the model does not block the picture there.
+	 * counts for persons (public or not) and violence; for every other topic the plugin
+	 * decides, so a cautious "no" of the model does not block the picture there.
+	 *
+	 * A person rule the model names but that is not one of the known values counts as
+	 * non-public: an unclear case is never public.
 	 *
 	 * @param array<string,mixed> $answer Model answer.
 	 * @return array{image_kind:string,image_query:string[],image_sensitivity:string,image_scene:string,image_ok:bool,image_reason:string}
@@ -296,8 +320,9 @@ final class Checker {
 	private static function briefing( array $answer ): array {
 		$kind        = (string) ( $answer['image_kind'] ?? '' );
 		$kind        = in_array( $kind, self::IMAGE_KINDS, true ) ? $kind : '';
+		$judged      = array_key_exists( 'image_sensitivity', $answer );
 		$sensitivity = (string) ( $answer['image_sensitivity'] ?? '' );
-		$sensitivity = in_array( $sensitivity, self::IMAGE_SENSITIVITIES, true ) ? $sensitivity : 'none';
+		$sensitivity = in_array( $sensitivity, self::IMAGE_SENSITIVITIES, true ) ? $sensitivity : ( $judged ? 'people' : 'none' );
 		$queries     = array();
 		foreach ( (array) ( $answer['image_query'] ?? array() ) as $query ) {
 			$query = mb_substr( trim( Text::prose( Length::plain( (string) $query ) ) ), 0, 120 );
@@ -308,11 +333,10 @@ final class Checker {
 		$scene  = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_scene'] ?? '' ) ) ) ), 0, 300 );
 		$reason = mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['image_reason'] ?? '' ) ) ) ), 0, 120 );
 		$ok     = ! empty( $answer['image_ok'] );
-		$judged = array_key_exists( 'image_sensitivity', $answer );
 		if ( 'violence' === $sensitivity || 'none' === $kind ) {
 			$scene = '';
 			$ok    = false;
-		} elseif ( $judged && 'people' !== $sensitivity ) {
+		} elseif ( $judged && 'people' !== $sensitivity && ! self::public_role( $sensitivity ) ) {
 			$ok = true;
 		}
 		return array(

@@ -38,7 +38,7 @@ final class ImageBriefingTest extends TestCase {
 		$this->assertStringEndsWith( 'never a police vehicle in focus. ', Checker::IMAGE_STYLE );
 		$this->assertStringContainsString( Checker::IMAGE_STYLE, Checker::IMAGE_INSTRUCTION, 'the style block is part of the briefing' );
 		$this->assertStringContainsString( Checker::IMAGE_STYLE, Checker::system( 'German', 60 ), 'and reaches the model' );
-		$this->assertSame( '255c23e31b148a8fad04798bf250d4bd', md5( Checker::IMAGE_INSTRUCTION ), 'the prompt text of 1.17.1, only moved into IMAGE_STYLE' );
+		$this->assertSame( '4fb757b553b480c6974e5fb0416ffad4', md5( Checker::IMAGE_INSTRUCTION ), 'the prompt text of 1.18 with the public person rule' );
 	}
 
 	public function test_briefing_names_kind_search_terms_and_sensitivity(): void {
@@ -176,7 +176,7 @@ final class ImageBriefingTest extends TestCase {
 			$this->assertContains( $field, $schema['required'] );
 		}
 		$this->assertSame( array( 'institution', 'place', 'landscape', 'object', 'symbol', 'none' ), $schema['properties']['image_kind']['enum'] );
-		$this->assertSame( array( 'none', 'people', 'violence' ), $schema['properties']['image_sensitivity']['enum'] );
+		$this->assertSame( array( 'none', 'public_office', 'public_spokesperson', 'public_mandate', 'people', 'violence' ), $schema['properties']['image_sensitivity']['enum'] );
 
 		$system = Checker::system();
 		foreach ( array( 'image_kind', 'image_query', 'image_sensitivity', 'Violence covers every violent topic', 'knife attack', 'never the scene of the crime', 'only the city' ) as $needle ) {
