@@ -54,13 +54,17 @@ final class Page {
 				'style'           => Frontend::STYLE,
 				'render_callback' => array( self::class, 'render' ),
 				'attributes'      => array(
-					'slug'  => array(
+					'slug'   => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'count' => array(
+					'count'  => array(
 						'type'    => 'number',
 						'default' => 20,
+					),
+					'design' => array(
+						'type'    => 'string',
+						'default' => 'b',
 					),
 				),
 			)
@@ -253,15 +257,17 @@ final class Page {
 	}
 
 	/**
-	 * Block and shortcode: header and timeline of one focus topic in layout B.
+	 * Block and shortcode: header and timeline of one focus topic. Layout B is
+	 * rendered; the design choice is emitted as a class on the section.
 	 *
-	 * @param array|string $atts Attributes slug, count.
+	 * @param array|string $atts Attributes slug, count, design.
 	 */
 	public static function render( $atts = array() ): string {
 		$atts = array_merge(
 			array(
-				'slug'  => '',
-				'count' => 20,
+				'slug'   => '',
+				'count'  => 20,
+				'design' => 'b',
 			),
 			is_array( $atts ) ? $atts : array()
 		);
@@ -271,7 +277,7 @@ final class Page {
 		}
 		Frontend::enqueue();
 		list( $lead, $rest ) = self::summary_parts( (string) $term->description );
-		$html                = '<section class="fc-focus fc-focus--b">' . self::block_header( $term, $lead );
+		$html                = '<section class="fc-focus fc-focus--' . esc_attr( self::design( $atts ) ) . '">' . self::block_header( $term, $lead );
 		if ( '' !== $rest ) {
 			$html .= '<div class="fc-focus-description">' . wp_kses_post( wpautop( $rest ) ) . '</div>';
 		}
@@ -285,6 +291,19 @@ final class Page {
 		);
 		$html .= '<p><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html__( 'Open the focus topic page', 'cross-source-fact-check' ) . '</a></p>';
 		return $html . '</section>';
+	}
+
+	/**
+	 * Design of the focus block: layout A, B or C. B (picture on the left, events
+	 * across the full width) is the recommended one and the default; an unknown
+	 * value falls back to it.
+	 *
+	 * @param array<string,mixed> $atts Attributes.
+	 * @return string One of "a", "b", "c".
+	 */
+	public static function design( array $atts ): string {
+		$design = strtolower( trim( (string) ( $atts['design'] ?? '' ) ) );
+		return in_array( $design, array( 'a', 'b', 'c' ), true ) ? $design : 'b';
 	}
 
 	/**
