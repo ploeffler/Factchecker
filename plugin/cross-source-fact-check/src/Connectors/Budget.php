@@ -3,8 +3,8 @@
  * Daily counters and limits of the connectors: one set per connector and a total over all of them.
  *
  * Checks and fetching share it: reserve() before work, commit() after it. The external evidence
- * search has its own daily limit per article, an allowlist of domains and switches off for the day
- * after repeated failures.
+ * search has its own daily limit per article, a daily price cap over all articles, an allowlist of
+ * domains and switches off for the day after repeated failures.
  *
  * @package Factchecker
  */
@@ -34,6 +34,8 @@ final class Budget {
 
 	public const EVIDENCE_DOMAINS_OPTION = 'factchecker_evidence_domains';
 
+	public const EVIDENCE_DAILY_OPTION = 'factchecker_evidence_daily_limit';
+
 	/**
 	 * Failures of the evidence search in a row that switch it off for the rest of the day.
 	 */
@@ -41,6 +43,12 @@ final class Budget {
 
 	public const EVIDENCE_DEFAULT_SEARCHES = 4;
 	public const EVIDENCE_DEFAULT_COST     = '0.20';
+
+	/**
+	 * Daily price cap of the evidence search over all articles: 1 EUR, approved for real trial runs.
+	 * The amount is kept in the site currency like every other limit.
+	 */
+	public const EVIDENCE_DEFAULT_DAILY_COST = '1.00';
 
 	/**
 	 * Total limit over all connectors per day, for one ressort when a scope key is given.
@@ -307,6 +315,44 @@ final class Budget {
 	}
 
 	/**
+	 * Daily price cap of the evidence search over all articles, in the site currency.
+	 * Empty or 0 = no cap; the default is 1 EUR per day.
+	 *
+	 * @return array{cost:string}
+	 */
+	public static function evidence_daily_limit(): array {
+		$o = (array) get_option( self::EVIDENCE_DAILY_OPTION, array() );
+		return array(
+			'cost' => (string) ( $o['cost'] ?? self::EVIDENCE_DEFAULT_DAILY_COST ),
+		);
+	}
+
+	/**
+	 * Saves the daily price cap of the evidence search; empty or 0 = no cap.
+	 *
+	 * @param string $cost Cost per day in the site currency.
+	 */
+	public static function set_evidence_daily_limit( string $cost ): void {
+		update_option( self::EVIDENCE_DAILY_OPTION, array( 'cost' => trim( $cost ) ), false );
+	}
+
+	/**
+	 * Daily price cap of the evidence search over all articles in US dollars, 0 = no cap.
+	 */
+	public static function evidence_daily_cost_limit_usd(): float {
+		$amount = (float) str_replace( ',', '.', self::evidence_daily_limit()['cost'] );
+		return $amount > 0 ? Currency::to_usd( $amount, Currency::code(), Currency::rate() ) : 0.0;
+	}
+
+	/**
+	 * Cost of the evidence search over all articles today in US dollars.
+	 */
+	public static function evidence_cost_total_today(): float {
+		$data = self::today();
+		return (float) ( $data['evidence_total_usd'] ?? 0.0 );
+	}
+
+	/**
 	 * Searches of the evidence search for this article today.
 	 *
 	 * @param int $article_id Article (Beitrag) id.
@@ -335,8 +381,8 @@ final class Budget {
 
 	/**
 	 * Why the evidence search must not run for this article, as a short code: "" (may run), "article"
-	 * (no article given), "limit" (its daily limit is used up) or "errors" (off for today after
-	 * repeated failures).
+	 * (no article given), "limit" (its daily limit, its price cap or the daily cap over all articles
+	 * is used up) or "errors" (off for today after repeated failures).
 	 *
 	 * A limit that is used up is not a failure: the caller returns its fallback (no hits) without a
 	 * request and nothing is counted.
@@ -355,12 +401,17 @@ final class Budget {
 			return 'limit';
 		}
 		$usd = self::evidence_cost_limit_usd();
-		return $usd > 0 && self::evidence_cost_today( $article_id ) >= $usd ? 'limit' : '';
+		if ( $usd > 0 && self::evidence_cost_today( $article_id ) >= $usd ) {
+			return 'limit';
+		}
+		$daily = self::evidence_daily_cost_limit_usd();
+		return $daily > 0 && self::evidence_cost_total_today() >= $daily ? 'limit' : '';
 	}
 
 	/**
 	 * Takes one search of this article and an estimated cost before work starts. False (nothing
-	 * counted) when a limit is used up, the search is off, or the estimate would pass the cost limit.
+	 * counted) when a limit is used up, the search is off, or the estimate would pass the price cap
+	 * of the article or the daily cap over all articles.
 	 *
 	 * @param int   $article_id Article (Beitrag) id.
 	 * @param float $estimate   Estimated cost in US dollars.
@@ -374,12 +425,17 @@ final class Budget {
 		if ( $estimate > 0 && $usd > 0 && self::evidence_cost_today( $article_id ) + $estimate > $usd ) {
 			return false;
 		}
+		$daily = self::evidence_daily_cost_limit_usd();
+		if ( $estimate > 0 && $daily > 0 && self::evidence_cost_total_today() + $estimate > $daily ) {
+			return false;
+		}
 		$data                            = self::today();
 		$row                             = (array) ( $data['evidence'][ $article_id ] ?? array() );
 		$data['evidence'][ $article_id ] = array(
 			'searches' => (int) ( $row['searches'] ?? 0 ) + 1,
 			'usd'      => (float) ( $row['usd'] ?? 0 ) + $estimate,
 		);
+		$data['evidence_total_usd']      = (float) ( $data['evidence_total_usd'] ?? 0 ) + $estimate;
 		update_option( self::USAGE_OPTION, $data, false );
 		return true;
 	}
@@ -402,6 +458,7 @@ final class Budget {
 			'searches' => (int) ( $row['searches'] ?? 0 ),
 			'usd'      => max( 0.0, (float) ( $row['usd'] ?? 0 ) + $difference ),
 		);
+		$data['evidence_total_usd']      = max( 0.0, (float) ( $data['evidence_total_usd'] ?? 0 ) + $difference );
 		update_option( self::USAGE_OPTION, $data, false );
 	}
 

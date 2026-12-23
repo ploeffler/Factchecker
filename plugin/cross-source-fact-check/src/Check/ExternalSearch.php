@@ -8,9 +8,9 @@
  * of the hit is found verbatim in it. robots.txt, paywalls and consent pages are
  * never bypassed, and only sources on the allowlist (Budget::evidence_domains())
  * or the include_domains of the search are quoted. The daily limit per article,
- * the price cap and the off switch after repeated failures come from Budget: an
- * exhausted limit returns the clear fallback code without a request and without
- * counting anything.
+ * the price cap per article, the daily price cap over all articles and the off
+ * switch after repeated failures come from Budget: an exhausted limit returns the
+ * clear fallback code without a request and without counting anything.
  *
  * @package Factchecker
  */
