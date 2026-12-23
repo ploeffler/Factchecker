@@ -167,8 +167,9 @@ final class Store {
 	public static function alert_articles( int $since, int $limit = 200 ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		// Alerts are never grouped; they only confirm an event (confirm_event).
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id DESC LIMIT %d", $since, $limit ), ARRAY_A );
+		// Alerts are never grouped; they only confirm an event (confirm_event). An article
+		// already in an event stays there, even when its source was switched to the alert role.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND event_id = 0 AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id DESC LIMIT %d", $since, $limit ), ARRAY_A );
 		return self::with_language(
 			array_map(
 				static function ( array $row ): array {
@@ -198,17 +199,21 @@ final class Store {
 	/**
 	 * Links alert articles to the event they confirm.
 	 *
+	 * The alert stays out of the event itself (event_id 0) so that counts,
+	 * check and publication do not change.
+	 *
 	 * @param int[] $ids      Alert article ids.
 	 * @param int   $event_id Event id.
+	 * @return int Number of alerts linked by this call.
 	 */
-	public static function confirm( array $ids, int $event_id ): void {
+	public static function confirm( array $ids, int $event_id ): int {
 		global $wpdb;
 		if ( ! $ids || ! $event_id ) {
-			return;
+			return 0;
 		}
 		$table = Schema::table( 'articles' );
 		$list  = implode( ',', array_map( 'intval', $ids ) );
-		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET confirm_event = %d WHERE id IN ({$list}) AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' )", $event_id ) );
+		return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET confirm_event = %d, event_id = 0 WHERE id IN ({$list}) AND event_id = 0 AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' )", $event_id ) );
 	}
 
 	/**
