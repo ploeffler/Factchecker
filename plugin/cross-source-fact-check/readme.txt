@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.17.0
+Stable tag: 1.17.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -96,6 +96,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 * New: statistics tab "Source reliability (test set)" with a hit rate per source against the confirmed labels of the test set, separated by covered, partly and not verifiable. `wp factchecker sources-quality tests/faktencheck/ergebnis.json` stores the result; a share appears from 20 confirmed claims per source.
 * New: on request the AI proposes up to five new focus topics from the events of the last 14 days, each under one country ("Create proposal" in the settings tab Focus topics, off by default, one AI call per click, nothing is created before you confirm).
 * Changed: reports about missing persons and identifiable minors or victims get a neutral picture of the town only, never the street, the building of the incident, a person or a police vehicle in focus.
+* New: interface translations for Irish and Maltese.
 
 = 1.17.0 =
 * New: focus topic list with the shortcode [factchecker_focus] and a block, with options for how the running focus topics are shown.
