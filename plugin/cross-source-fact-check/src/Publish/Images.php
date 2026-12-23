@@ -17,6 +17,8 @@ use Factchecker\Connections\Gate;
 use Factchecker\Connections\Repository;
 use Factchecker\Data\Store;
 use Factchecker\Fetch\Url;
+use Factchecker\Focus\Focus;
+use Factchecker\Focus\Page as FocusPage;
 use Factchecker\Publish\Image\Badge;
 use Factchecker\Publish\Image\Commons;
 use Factchecker\Publish\Image\Fal;
@@ -60,8 +62,8 @@ final class Images {
 	}
 
 	/**
-	 * Stages each mode stands for. The order is source, Commons, AI, default last,
-	 * except "AI first", which puts the AI image before Commons.
+	 * Stages each mode stands for. The order is source, Commons, AI, focus, default
+	 * last, except "AI first", which puts the AI image before Commons.
 	 *
 	 * @return array<string,array<string,bool>>
 	 */
@@ -71,21 +73,25 @@ final class Images {
 				'source'  => true,
 				'commons' => true,
 				'ai'      => true,
+				'focus'   => true,
 			),
 			'source_ai' => array(
 				'source'  => true,
 				'commons' => true,
 				'ai'      => true,
+				'focus'   => true,
 			),
 			'source'    => array(
 				'source'  => true,
 				'commons' => false,
 				'ai'      => false,
+				'focus'   => false,
 			),
 			'off'       => array(
 				'source'  => false,
 				'commons' => false,
 				'ai'      => false,
+				'focus'   => false,
 			),
 		);
 	}
@@ -94,16 +100,19 @@ final class Images {
 	 * Enabled stages: the checkboxes of the settings, otherwise the preset of the mode.
 	 *
 	 * @param string|null $mode Mode (preset); null = the stored mode.
-	 * @return array<string,bool> source, commons and ai.
+	 * @return array<string,bool> source, commons, ai and focus.
 	 */
 	public static function stages( ?string $mode = null ): array {
 		$mode  = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
 		$saved = get_option( self::STAGES_OPTION, array() );
 		if ( is_array( $saved ) && array_intersect_key( $saved, self::presets()[ $mode ] ) ) {
+			$preset = self::presets()[ $mode ];
 			return array(
 				'source'  => ! empty( $saved['source'] ),
 				'commons' => ! empty( $saved['commons'] ),
 				'ai'      => ! empty( $saved['ai'] ),
+				// Settings saved before the focus stage existed keep the preset, so the stage starts on.
+				'focus'   => array_key_exists( 'focus', $saved ) ? ! empty( $saved['focus'] ) : $preset['focus'],
 			);
 		}
 		return self::presets()[ $mode ];
@@ -260,7 +269,8 @@ final class Images {
 
 	/**
 	 * Which image to use. The order is fixed: an approved source image, then
-	 * Commons, then an AI image; the default image is always the last resort.
+	 * Commons, then an AI image, then the image of the focus topic; the default
+	 * image is always the last resort.
 	 *
 	 * @param string $mode        Mode (preset of the stages).
 	 * @param bool   $has_source  An approved source image exists.
@@ -268,15 +278,17 @@ final class Images {
 	 * @param bool   $has_default A default image is configured.
 	 * @param bool   $has_commons There are search terms for Commons.
 	 * @param bool   $restricted  Sensitive topic: only source or default.
-	 * @return string source, commons, ai, default or none.
+	 * @param bool   $has_focus   The focus topic of the post has an image.
+	 * @return string source, commons, ai, focus, default or none.
 	 */
-	public static function plan( string $mode, bool $has_source, bool $ai_ready, bool $has_default, bool $has_commons = false, bool $restricted = false ): string {
+	public static function plan( string $mode, bool $has_source, bool $ai_ready, bool $has_default, bool $has_commons = false, bool $restricted = false, bool $has_focus = false ): string {
 		$order = self::order(
 			$mode,
 			array(
 				'source'  => $has_source,
 				'commons' => $has_commons,
 				'ai'      => $ai_ready,
+				'focus'   => $has_focus,
 			),
 			$restricted
 		);
@@ -292,7 +304,7 @@ final class Images {
 	 * @param string             $mode       Mode (preset of the stages).
 	 * @param array<string,bool> $available  Stages that can deliver now.
 	 * @param bool               $restricted Sensitive topic: only source or default.
-	 * @return string[] source, commons and ai.
+	 * @return string[] source, commons, ai and focus.
 	 */
 	public static function order( string $mode, array $available, bool $restricted = false ): array {
 		if ( 'off' === $mode ) {
@@ -304,13 +316,47 @@ final class Images {
 		}
 		$order = array();
 		// The order is fixed for the Commons-first modes; "AI first" puts the AI image before Commons.
-		$sequence = 'ai_first' === $mode ? array( 'source', 'ai', 'commons' ) : array( 'source', 'commons', 'ai' );
+		// The focus image comes last: it is the general picture of the topic, not of the event.
+		$sequence = 'ai_first' === $mode ? array( 'source', 'ai', 'commons', 'focus' ) : array( 'source', 'commons', 'ai', 'focus' );
 		foreach ( $sequence as $stage ) {
 			if ( $stages[ $stage ] && ! empty( $available[ $stage ] ) ) {
 				$order[] = $stage;
 			}
 		}
 		return $order;
+	}
+
+	/**
+	 * Image of the focus topic a post belongs to: the first topic with an image, in
+	 * the order the topics were assigned (term_order, as WordPress stores it).
+	 *
+	 * @param int $post_id Post id.
+	 * @return array{url:string,term:string,page:string}|null
+	 */
+	public static function focus_image( int $post_id ): ?array {
+		$terms = wp_get_object_terms(
+			$post_id,
+			Focus::TAXONOMY,
+			array(
+				'orderby' => 'term_order',
+				'order'   => 'ASC',
+			)
+		);
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			if ( ! $term instanceof \WP_Term ) {
+				continue;
+			}
+			$url = FocusPage::image_url( $term );
+			if ( '' !== $url ) {
+				$link = get_term_link( $term );
+				return array(
+					'url'  => $url,
+					'term' => (string) $term->name,
+					'page' => is_string( $link ) ? $link : '',
+				);
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -413,8 +459,8 @@ final class Images {
 	/**
 	 * Credit line.
 	 *
-	 * @param string $kind      source, ai or default.
-	 * @param string $publisher Publisher of a source image.
+	 * @param string $kind      source, ai, focus or default.
+	 * @param string $publisher Publisher of a source image, name of a focus topic.
 	 */
 	public static function caption( string $kind, string $publisher ): string {
 		if ( 'ai' === $kind ) {
@@ -424,14 +470,18 @@ final class Images {
 			/* translators: %s: outlet */
 			return sprintf( __( 'Image: %s (source image, copyright with the owner)', 'cross-source-fact-check' ), $publisher );
 		}
+		if ( 'focus' === $kind ) {
+			/* translators: %s: focus topic */
+			return sprintf( __( 'Image: %s (image of the focus topic)', 'cross-source-fact-check' ), $publisher );
+		}
 		return '';
 	}
 
 	/**
 	 * Short credit for cards and lists.
 	 *
-	 * @param string $kind      source, ai or default.
-	 * @param string $publisher Publisher of a source image.
+	 * @param string $kind      source, ai, focus or default.
+	 * @param string $publisher Publisher of a source image, name of a focus topic.
 	 */
 	public static function caption_short( string $kind, string $publisher ): string {
 		if ( 'ai' === $kind ) {
@@ -439,6 +489,10 @@ final class Images {
 		}
 		if ( 'source' === $kind ) {
 			/* translators: %s: outlet */
+			return sprintf( __( 'Image: %s', 'cross-source-fact-check' ), $publisher );
+		}
+		if ( 'focus' === $kind ) {
+			/* translators: %s: focus topic */
 			return sprintf( __( 'Image: %s', 'cross-source-fact-check' ), $publisher );
 		}
 		return '';
@@ -824,16 +878,19 @@ final class Images {
 
 		$ai_able = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$queries = self::commons_queries( $details, $title );
-		$order   = self::order(
+		// A sensitive topic keeps its approved source image or the default image: the topic image is not looked up at all.
+		$focus = $restricted ? null : self::focus_image( $post_id );
+		$order = self::order(
 			self::mode(),
 			array(
 				'source'  => null !== $source,
 				'commons' => (bool) $queries,
 				'ai'      => $ai_able,
+				'focus'   => null !== $focus,
 			),
 			$restricted
 		);
-		self::trace( $post_id, sprintf( 'order=%s mode=%s source=%s commons=%s ai_able=%s default=%d current=%d', implode( '>', $order ) ?: 'default', self::mode(), $source ? 'yes' : 'no', $queries ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $default, $current ) );
+		self::trace( $post_id, sprintf( 'order=%s mode=%s source=%s commons=%s ai_able=%s focus=%s default=%d current=%d', implode( '>', $order ) ?: 'default', self::mode(), $source ? 'yes' : 'no', $queries ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $focus ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
 		foreach ( $order as $stage ) {
 			if ( 'source' === $stage && $source ) {
@@ -878,6 +935,14 @@ final class Images {
 					break;
 				}
 				self::trace( $post_id, 'AI image failed, next stage' );
+			}
+			if ( 'focus' === $stage && $focus ) {
+				$id = self::sideload( self::download( $focus['url'] ), $post_id, $focus['url'], $title );
+				if ( $id ) {
+					self::mark( $id, 'focus', $title, (string) $event->rating, $focus['term'], $focus['page'], '', '', array( '_fc_image_source_url' => esc_url_raw( $focus['url'] ) ) );
+					break;
+				}
+				self::trace( $post_id, 'focus image failed, next stage' );
 			}
 		}
 		if ( $id ) {
@@ -1129,7 +1194,7 @@ final class Images {
 	 * Marks an attachment as made by the plugin and sets alt text and caption.
 	 *
 	 * @param int                  $id        Attachment id.
-	 * @param string               $kind      source or ai.
+	 * @param string               $kind      source, commons, ai or focus.
 	 * @param string               $title     Headline.
 	 * @param string               $rating    Rating key.
 	 * @param string               $publisher Publisher.
