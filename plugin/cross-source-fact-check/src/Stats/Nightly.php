@@ -7,10 +7,13 @@
 
 namespace Factchecker\Stats;
 
+use Factchecker\Data\Store;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Cron hook factchecker_stats_nightly; option factchecker_stats_state keeps the last counted day.
+ * The same nightly hook applies the deadlines for trash and check logs.
  */
 final class Nightly {
 
@@ -23,8 +26,18 @@ final class Nightly {
 	 * Hooks the job.
 	 */
 	public static function register(): void {
+		add_action( self::HOOK, array( self::class, 'cleanup' ), 5 );
 		add_action( self::HOOK, array( self::class, 'run' ) );
 		add_action( 'init', array( self::class, 'ensure_scheduled' ), 30 );
+	}
+
+	/**
+	 * Cron callback: deletes the posts and logs that are past their deadline. The button "Calculate now"
+	 * calls run() only, so a look at the statistics never deletes anything.
+	 */
+	public static function cleanup(): void {
+		Store::purge_trash();
+		Store::purge_logs();
 	}
 
 	/**

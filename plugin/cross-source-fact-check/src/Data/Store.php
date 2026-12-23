@@ -18,6 +18,22 @@ defined( 'ABSPATH' ) || exit;
 final class Store {
 
 	/**
+	 * Days a post of the plugin may stay in the trash before it is deleted for good (0 = keep it).
+	 */
+	public const TRASH_OPTION  = 'factchecker_trash_days';
+	public const TRASH_DEFAULT = 90;
+	public const TRASH_MIN     = 7;
+	public const TRASH_MAX     = 365;
+
+	/**
+	 * Days the check logs are kept (0 = keep them).
+	 */
+	public const LOG_OPTION  = 'factchecker_log_days';
+	public const LOG_DEFAULT = 90;
+	public const LOG_MIN     = 1;
+	public const LOG_MAX     = 3650;
+
+	/**
 	 * Existing articles by uid.
 	 *
 	 * @param string[] $uids Article uids.
@@ -370,6 +386,130 @@ final class Store {
 		self::delete_empty_events();
 		self::delete_orphans();
 		return $deleted;
+	}
+
+	/**
+	 * Trash deadline in days; 0 = nothing is deleted.
+	 */
+	public static function trash_days(): int {
+		return self::days( self::TRASH_OPTION, self::TRASH_DEFAULT, self::TRASH_MIN, self::TRASH_MAX );
+	}
+
+	/**
+	 * Log deadline in days; 0 = nothing is deleted.
+	 */
+	public static function log_days(): int {
+		return self::days( self::LOG_OPTION, self::LOG_DEFAULT, self::LOG_MIN, self::LOG_MAX );
+	}
+
+	/**
+	 * Deadline from an option. 0 stays 0 ("keep"); every other value is held within the range.
+	 *
+	 * @param string $option   Option name.
+	 * @param int    $fallback Days when the option is not set.
+	 * @param int    $min      Smallest deadline in days.
+	 * @param int    $max      Largest deadline in days.
+	 */
+	private static function days( string $option, int $fallback, int $min, int $max ): int {
+		$value = get_option( $option, $fallback );
+		$days  = is_numeric( $value ) ? (int) $value : $fallback;
+		return $days <= 0 ? 0 : max( $min, min( $max, $days ) );
+	}
+
+	/**
+	 * Deletes posts of the plugin that sit in the trash longer than the trash deadline, with their checks.
+	 *
+	 * Only posts the plugin made (they carry the event id) are touched, so the trash of other posts keeps
+	 * its own emptying. Images go with the post: Publish\Images cleans them up on before_delete_post.
+	 *
+	 * @param int $now Time, 0 = now.
+	 * @return int Posts deleted.
+	 */
+	public static function purge_trash( int $now = 0 ): int {
+		$days = self::trash_days();
+		if ( 0 === $days ) {
+			return 0;
+		}
+		global $wpdb;
+		$posts = $wpdb->posts;
+		$meta  = $wpdb->postmeta;
+		$due   = array_map(
+			'intval',
+			(array) $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT p.ID FROM {$posts} p INNER JOIN {$meta} m ON m.post_id = p.ID AND m.meta_key = '_fc_event_id' WHERE p.post_type = 'post' AND p.post_status = 'trash' AND p.post_modified_gmt < %s ORDER BY p.ID",
+					gmdate( 'Y-m-d H:i:s', ( $now > 0 ? $now : time() ) - $days * DAY_IN_SECONDS )
+				)
+			)
+		);
+
+		$deleted = 0;
+		foreach ( $due as $id ) {
+			self::forget_event_of_post( $id );
+			if ( wp_delete_post( $id, true ) ) {
+				++$deleted;
+			}
+		}
+		if ( $due ) {
+			self::delete_empty_events();
+			self::delete_orphans();
+		}
+		return $deleted;
+	}
+
+	/**
+	 * Deletes checks, claims and evidence of the event of a post and takes its post away, so nothing of the
+	 * post stays behind.
+	 *
+	 * @param int $post_id Post id.
+	 */
+	private static function forget_event_of_post( int $post_id ): void {
+		global $wpdb;
+		$events = Schema::table( 'events' );
+		$ids    = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$events} WHERE post_id = %d", $post_id ) ) );
+		foreach ( $ids as $event_id ) {
+			self::delete_event_data( $event_id );
+			$wpdb->update(
+				$events,
+				array(
+					'post_id'  => 0,
+					'check_id' => 0,
+				),
+				array( 'id' => $event_id )
+			);
+		}
+	}
+
+	/**
+	 * Deletes the checks, claims and evidence of an event.
+	 *
+	 * @param int $event_id Event id.
+	 */
+	private static function delete_event_data( int $event_id ): void {
+		global $wpdb;
+		$checks   = Schema::table( 'checks' );
+		$claims   = Schema::table( 'claims' );
+		$evidence = Schema::table( 'evidence' );
+		$wpdb->query( $wpdb->prepare( "DELETE v FROM {$evidence} v INNER JOIN {$claims} c ON c.id = v.claim_id WHERE c.event_id = %d", $event_id ) );
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$claims} WHERE event_id = %d", $event_id ) );
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$checks} WHERE event_id = %d", $event_id ) );
+	}
+
+	/**
+	 * Deletes the check logs that are older than the log deadline. The cost counters stay: Usage, TokenLog and
+	 * Budget hold today's figures or sums without a date per entry, so nothing in them can fall due.
+	 *
+	 * @param int $now Time, 0 = now.
+	 * @return int Rows deleted.
+	 */
+	public static function purge_logs( int $now = 0 ): int {
+		$days = self::log_days();
+		if ( 0 === $days ) {
+			return 0;
+		}
+		global $wpdb;
+		$checks = Schema::table( 'checks' );
+		return (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$checks} WHERE started_at > 0 AND started_at < %d", ( $now > 0 ? $now : time() ) - $days * DAY_IN_SECONDS ) );
 	}
 
 	/**
