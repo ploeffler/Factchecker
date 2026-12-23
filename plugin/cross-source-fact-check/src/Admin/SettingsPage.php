@@ -253,6 +253,15 @@ final class SettingsPage {
 		);
 		register_setting(
 			self::GROUP,
+			\Factchecker\Display\Dedupe::OPTION,
+			array(
+				'type'              => 'boolean',
+				'default'           => false,
+				'sanitize_callback' => array( \Factchecker\Display\Dedupe::class, 'sanitize' ),
+			)
+		);
+		register_setting(
+			self::GROUP,
 			\Factchecker\Related\Related::OPTION,
 			array(
 				'type'              => 'array',
@@ -638,6 +647,7 @@ final class SettingsPage {
 		self::number_row( Publisher::TITLE_MAX_OPTION, self::numbers()[ Publisher::TITLE_MAX_OPTION ], self::numbers()[ Publisher::TITLE_MAX_OPTION ][3] );
 		self::radio_row( __( 'Publish from', 'cross-source-fact-check' ), Publisher::BASIS_OPTION, Publisher::bases(), Publisher::basis_setting(), __( 'Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back.', 'cross-source-fact-check' ) );
 		self::limits_rows();
+		self::dedupe_row();
 		self::related_rows();
 		self::row_start( __( 'Keyword aliases', 'cross-source-fact-check' ), 'fc_keyword_aliases' );
 		echo '<textarea id="fc_keyword_aliases" name="' . esc_attr( \Factchecker\Keywords\Tags::ALIAS_OPTION ) . '" rows="5" cols="40" placeholder="GTA 6 = GTA VI">' . esc_textarea( (string) get_option( \Factchecker\Keywords\Tags::ALIAS_OPTION, '' ) ) . '</textarea>';
@@ -723,6 +733,16 @@ final class SettingsPage {
 		}
 		echo '<br><label><input type="checkbox" name="' . esc_attr( $name ) . '[mix]" value="1"' . checked( $s['mix'], true, false ) . '> ' . esc_html__( 'mix sources so that posts of one source do not follow each other', 'cross-source-fact-check' ) . '</label>';
 		self::row_end( __( 'Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values.', 'cross-source-fact-check' ) );
+	}
+
+	/**
+	 * Row for showing posts only once across the query blocks of the front page.
+	 */
+	private static function dedupe_row(): void {
+		$name = \Factchecker\Display\Dedupe::OPTION;
+		self::row_start( __( 'Each post only once on the front page', 'cross-source-fact-check' ) );
+		echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . checked( \Factchecker\Display\Dedupe::enabled(), true, false ) . '> ' . esc_html__( 'leave posts out that an earlier query block of the front page has already shown', 'cross-source-fact-check' ) . '</label>';
+		self::row_end( __( 'Works on the start page and only for query blocks that carry the additional CSS class "fc-dedupe". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched.', 'cross-source-fact-check' ) );
 	}
 
 	/**
