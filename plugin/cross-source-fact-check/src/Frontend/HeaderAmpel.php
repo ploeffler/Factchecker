@@ -43,6 +43,9 @@ final class HeaderAmpel {
 	 * so the header does not flash unstyled.
 	 */
 	public static function maybe_enqueue(): void {
+		if ( ! function_exists( 'blocksy_attr_to_html' ) ) {
+			return;
+		}
 		if ( 0 !== self::current_post() ) {
 			self::enqueue();
 		}
