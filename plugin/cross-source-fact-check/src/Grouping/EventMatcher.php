@@ -23,6 +23,25 @@ final class EventMatcher {
 	public const PAIR_MAX_HOURS_APART = 6;
 
 	/**
+	 * One place, its spellings across languages: canonical key => variants.
+	 * Variants are compared folded; the display keeps the source text.
+	 *
+	 * @var array<string,string[]>
+	 */
+	private const PLACE_ALIASES = array(
+		'kiew'   => array( 'Kiew', 'Kyjiw', 'Kyiv', 'Kiev', 'Kijów', 'Kijow', 'Kijowa', 'Kijowie', 'Київ', 'Киев' ),
+		'danzig' => array( 'Danzig', 'Gdańsk', 'Gdansk' ),
+		'prag'   => array( 'Prag', 'Praha' ),
+	);
+
+	/**
+	 * Folded spelling => canonical key, built once from PLACE_ALIASES.
+	 *
+	 * @var array<string,string>|null
+	 */
+	private static ?array $place_keys = null;
+
+	/**
 	 * Model decisions for borderline pairs, keyed by pair_key().
 	 *
 	 * @var array<string,bool>
@@ -88,7 +107,28 @@ final class EventMatcher {
 	}
 
 	/**
-	 * Place names after "in", "bei", "vor" … in a headline or text.
+	 * Canonical key of a place name: spellings listed in PLACE_ALIASES map to
+	 * one key, everything else stays its folded self.
+	 *
+	 * @param string $place Place name as captured from the text.
+	 */
+	public static function canonical_place( string $place ): string {
+		if ( null === self::$place_keys ) {
+			self::$place_keys = array();
+			foreach ( self::PLACE_ALIASES as $canonical => $variants ) {
+				self::$place_keys[ $canonical ] = $canonical;
+				foreach ( $variants as $variant ) {
+					self::$place_keys[ Text::fold( $variant ) ] = $canonical;
+				}
+			}
+		}
+		$folded = Text::fold( $place );
+		return self::$place_keys[ $folded ] ?? $folded;
+	}
+
+	/**
+	 * Place names after "in", "bei", "vor" … in a headline or text, as
+	 * canonical keys (see canonical_place()).
 	 *
 	 * @param string $text Text.
 	 * @param string $lang Language code of the text.
@@ -102,7 +142,7 @@ final class EventMatcher {
 		preg_match_all( '/(*UCP)\\b(?:' . $p['places'] . ')\\s+' . $article . $kind . '(' . $name . ')/u', $text, $matches );
 		$result = array();
 		foreach ( $matches[1] as $match ) {
-			$place = Text::fold( $match );
+			$place = self::canonical_place( $match );
 			if ( ! in_array( $place, $p['generic'], true ) && ! Stemmer::is_stop_word( $place, $lang ) ) {
 				$result[ $place ] = true;
 			}
