@@ -1,5 +1,6 @@
 <?php
 use Factchecker\Check\ExternalSearch;
+use Factchecker\Connections\Currency;
 use Factchecker\Connectors\Budget;
 use PHPUnit\Framework\TestCase;
 
@@ -155,6 +156,39 @@ final class ExternalSearchTest extends TestCase {
 		$this->assertSame( 0, Budget::evidence_searches_today( self::ARTICLE ) );
 	}
 
+	public function test_default_daily_cost_cap_is_one_euro(): void {
+		$this->assertSame( '1.00', Budget::evidence_daily_limit()['cost'] );
+		$this->assertEqualsWithDelta( Currency::to_usd( 1.0, 'EUR', Currency::rate( 'EUR' ) ), Budget::evidence_daily_cost_limit_usd(), 0.000001 );
+		$this->assertSame( 0.0, Budget::evidence_cost_total_today() );
+	}
+
+	public function test_exhausted_daily_cost_cap_falls_back_without_a_search(): void {
+		Budget::set_evidence_limit( 0, '' );
+		Budget::set_evidence_daily_limit( '0.001' );
+		$this->services( array( self::hit() ), self::article_text() );
+
+		$result = ExternalSearch::find( self::ARTICLE, 'Der Zug entgleiste am Bahnhof.' );
+
+		$this->assertSame( 'limit', $result['status'] );
+		$this->assertSame( 'limit', $result['block'] );
+		$this->assertFalse( $result['searched'] );
+		$this->assertSame( array(), $this->searches );
+		$this->assertSame( 0, Budget::evidence_searches_today( self::ARTICLE ) );
+		$this->assertSame( 0.0, Budget::evidence_cost_total_today() );
+	}
+
+	public function test_daily_cost_cap_accumulates_across_articles(): void {
+		Budget::set_evidence_limit( 0, '' );
+		Budget::set_evidence_daily_limit( '0.01' );
+		$cap = Budget::evidence_daily_cost_limit_usd();
+
+		$this->assertTrue( Budget::reserve_evidence( 1, $cap ) );
+		Budget::commit_evidence( 1, $cap, $cap );
+		$this->assertEqualsWithDelta( $cap, Budget::evidence_cost_total_today(), 0.000001 );
+		$this->assertSame( 'limit', Budget::evidence_block( 2 ) );
+		$this->assertFalse( Budget::reserve_evidence( 2, 0.001 ), 'the daily cap is used up for every article' );
+	}
+
 	public function test_repeated_failures_switch_the_search_off_for_the_day(): void {
 		Budget::record_evidence_error();
 		Budget::record_evidence_error();
@@ -214,6 +248,7 @@ final class ExternalSearchTest extends TestCase {
 
 		$this->assertSame( 1, Budget::evidence_searches_today( self::ARTICLE ) );
 		$this->assertGreaterThan( 0, Budget::evidence_cost_today( self::ARTICLE ) );
+		$this->assertGreaterThan( 0, Budget::evidence_cost_total_today() );
 	}
 
 	public function test_quote_not_in_the_stored_text_is_no_finding(): void {
