@@ -1,0 +1,41 @@
+/* Preview tiles of the FactChecker start page choice in the Customizer. */
+.fc-tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 8px;
+}
+
+.fc-tile {
+	position: relative;
+	display: block;
+	padding: 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.fc-tile:focus-within,
+.fc-tile:has(.fc-tile__input:checked) {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.fc-tile__input {
+	position: absolute;
+	opacity: 0;
+}
+
+.fc-tile__preview img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.fc-tile__title {
+	display: block;
+	margin-top: 6px;
+	font-weight: 600;
+	text-align: center;
+}
