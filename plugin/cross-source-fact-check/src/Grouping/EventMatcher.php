@@ -23,6 +23,118 @@ final class EventMatcher {
 	public const PAIR_MAX_HOURS_APART = 6;
 
 	/**
+	 * One place, its spellings across languages: canonical key => variants.
+	 *
+	 * A place has one spelling per language (exonym, endonym, transliteration).
+	 * Grouping compares the canonical key, so these spellings never split one
+	 * story into two events; the display keeps the text of the source.
+	 *
+	 * Maintained by hand, one place per line: add spellings to the list of an
+	 * existing key or add a new key. Keys are folded (lower case, ASCII where
+	 * possible) and must be unique, spellings must not appear under two keys.
+	 * Inflected forms (Polish "Kijowie", Russian "Москве") are listed as
+	 * spellings where they are common in the news.
+	 *
+	 * @var array<string,string[]>
+	 */
+	public const PLACE_SPELLINGS = array(
+		// Deutschland, Österreich, Schweiz.
+		'berlin'         => array( 'Berlin', 'Берлин', 'Берлін' ),
+		'wien'           => array( 'Wien', 'Vienna', 'Вена', 'Wiedeń' ),
+		'bern'           => array( 'Bern', 'Berne', 'Берн', 'Berno' ),
+		'muenchen'       => array( 'München', 'Munich', 'Мюнхен', 'Monachium' ),
+		'koeln'          => array( 'Köln', 'Cologne', 'Кёльн', 'Kolonia' ),
+		'frankfurt'      => array( 'Frankfurt', 'Francfort', 'Франкфурт' ),
+		'hamburg'        => array( 'Hamburg', 'Hambourg', 'Гамбург' ),
+		'stuttgart'      => array( 'Stuttgart', 'Штутгарт' ),
+		'nuernberg'      => array( 'Nürnberg', 'Nuremberg', 'Нюрнберг' ),
+		'dresden'        => array( 'Dresden', 'Dresde', 'Дрезден' ),
+		'leipzig'        => array( 'Leipzig', 'Лейпциг' ),
+		'hannover'       => array( 'Hannover', 'Hanover', 'Ганновер' ),
+		'bremen'         => array( 'Bremen', 'Brême', 'Бремен' ),
+		'duesseldorf'    => array( 'Düsseldorf', 'Dusseldorf', 'Дюссельдорф' ),
+		'graz'           => array( 'Graz', 'Грац' ),
+		'linz'           => array( 'Linz', 'Линц' ),
+		'salzburg'       => array( 'Salzburg', 'Salzbourg', 'Зальцбург' ),
+		'innsbruck'      => array( 'Innsbruck', 'Инсбрук' ),
+		'zuerich'        => array( 'Zürich', 'Zurich', 'Цюрих' ),
+		'genf'           => array( 'Genf', 'Geneva', 'Genève', 'Женева', 'Genewa' ),
+		'basel'          => array( 'Basel', 'Bâle', 'Базель' ),
+		// Nachbarländer und Hauptstädte Europas.
+		'prag'           => array( 'Prag', 'Prague', 'Praha', 'Praze', 'Прага' ),
+		'warschau'       => array( 'Warschau', 'Warsaw', 'Varsovie', 'Warszawa', 'Warszawie', 'Варшава' ),
+		'bratislava'     => array( 'Bratislava', 'Pressburg', 'Братислава' ),
+		'budapest'       => array( 'Budapest', 'Будапешт' ),
+		'ljubljana'      => array( 'Ljubljana', 'Laibach', 'Любляна' ),
+		'zagreb'         => array( 'Zagreb', 'Agram', 'Загреб' ),
+		'belgrad'        => array( 'Belgrad', 'Belgrade', 'Белград', 'Београд' ),
+		'sarajevo'       => array( 'Sarajevo', 'Сарајево', 'Сараево' ),
+		'skopje'         => array( 'Skopje', 'Скопје', 'Скопье' ),
+		'tirana'         => array( 'Tirana', 'Тирана' ),
+		'bukarest'       => array( 'Bukarest', 'Bucharest', 'București', 'Bucuresti', 'Бухарест' ),
+		'sofia'          => array( 'Sofia', 'София' ),
+		'athen'          => array( 'Athen', 'Athens', 'Athènes', 'Atene', 'Ateny', 'Афины', 'Αθήνα' ),
+		'rom'            => array( 'Rom', 'Rome', 'Roma', 'Рим' ),
+		'mailand'        => array( 'Mailand', 'Milan', 'Milano', 'Милан' ),
+		'venedig'        => array( 'Venedig', 'Venice', 'Venezia', 'Венеция' ),
+		'madrid'         => array( 'Madrid', 'Мадрид' ),
+		'lissabon'       => array( 'Lissabon', 'Lisbon', 'Lisboa', 'Лиссабон' ),
+		'paris'          => array( 'Paris', 'Париж' ),
+		'london'         => array( 'London', 'Londres', 'Londyn', 'Лондон' ),
+		'dublin'         => array( 'Dublin', 'Дублин' ),
+		'amsterdam'      => array( 'Amsterdam', 'Амстердам' ),
+		'bruessel'       => array( 'Brüssel', 'Brussels', 'Bruxelles', 'Brussel', 'Брюссель' ),
+		'kopenhagen'     => array( 'Kopenhagen', 'Copenhagen', 'Copenhague', 'København', 'Копенгаген' ),
+		'stockholm'      => array( 'Stockholm', 'Стокгольм' ),
+		'oslo'           => array( 'Oslo', 'Осло' ),
+		'helsinki'       => array( 'Helsinki', 'Helsingfors', 'Хельсинки' ),
+		// Östliches Europa.
+		'moskau'         => array( 'Moskau', 'Moscow', 'Moscou', 'Moskwa', 'Москва', 'Москве' ),
+		'kiew'           => array( 'Kiew', 'Kyjiw', 'Kyiv', 'Kiev', 'Kijów', 'Kijow', 'Kijowa', 'Kijowie', 'Київ', 'Києві', 'Киев', 'Киеве' ),
+		'minsk'          => array( 'Minsk', 'Mińsk', 'Мінск', 'Минск' ),
+		'chisinau'       => array( 'Chișinău', 'Chisinau', 'Kischinau', 'Кишинёв' ),
+		'vilnius'        => array( 'Vilnius', 'Wilna', 'Wilno', 'Вильнюс' ),
+		'danzig'         => array( 'Danzig', 'Gdańsk', 'Gdansk', 'Гданьск' ),
+		'krakau'         => array( 'Krakau', 'Kraków', 'Krakow', 'Cracow', 'Cracovie', 'Краков' ),
+		'breslau'        => array( 'Breslau', 'Wrocław', 'Wroclaw', 'Вроцлав' ),
+		// Schwerpunktorte in der Ukraine.
+		'charkiw'        => array( 'Charkiw', 'Kharkiv', 'Kharkov', 'Charków', 'Харьков', 'Харків' ),
+		'odessa'         => array( 'Odessa', 'Odesa', 'Одесса', 'Одеса' ),
+		'lwiw'           => array( 'Lwiw', 'Lviv', 'Lwów', 'Lemberg', 'Львов', 'Львів' ),
+		'donezk'         => array( 'Donezk', 'Donetsk', 'Donieck', 'Донецк', 'Донецьк' ),
+		'saporischschja' => array( 'Saporischschja', 'Zaporizhzhia', 'Запоріжжя', 'Запорожье' ),
+		'cherson'        => array( 'Cherson', 'Kherson', 'Херсон' ),
+		'mariupol'       => array( 'Mariupol', 'Маріуполь', 'Мариуполь' ),
+		'sewastopol'     => array( 'Sewastopol', 'Sevastopol', 'Севастополь' ),
+		'dnjipro'        => array( 'Dnipro', 'Dnjepr', 'Dnepr', 'Dniepr', 'Дніпро', 'Днепр' ),
+		'mykolajiw'      => array( 'Mykolajiw', 'Mykolaiv', 'Mikołajów', 'Миколаїв', 'Николаев' ),
+		// Naher Osten.
+		'jerusalem'      => array( 'Jerusalem', 'Jérusalem', 'Jerozolima', 'Иерусалим' ),
+		'tel_aviv'       => array( 'Tel Aviv', 'Тель-Авив' ),
+		'gaza'           => array( 'Gaza', 'Газа' ),
+		'kairo'          => array( 'Kairo', 'Cairo', 'Le Caire', 'Каир' ),
+		'damaskus'       => array( 'Damaskus', 'Damascus', 'Damas', 'Дамаск' ),
+		'beirut'         => array( 'Beirut', 'Beyrouth', 'Бейрут' ),
+		'teheran'        => array( 'Teheran', 'Tehran', 'Téhéran', 'Тегеран' ),
+		'bagdad'         => array( 'Bagdad', 'Baghdad', 'Багдад' ),
+		'riad'           => array( 'Riad', 'Riyadh', 'Эр-Рияд' ),
+		// Weitere häufige Orte.
+		'istanbul'       => array( 'Istanbul', 'Стамбул' ),
+		'ankara'         => array( 'Ankara', 'Анкара' ),
+		'washington'     => array( 'Washington', 'Вашингтон' ),
+		'new_york'       => array( 'New York', 'Нью-Йорк' ),
+		'peking'         => array( 'Peking', 'Beijing', 'Pékin', 'Pekin', 'Пекин' ),
+		'tokyo'          => array( 'Tokyo', 'Tokio', 'Токио' ),
+	);
+
+	/**
+	 * Folded spelling => canonical key, built once from PLACE_SPELLINGS.
+	 *
+	 * @var array<string,string>|null
+	 */
+	private static ?array $place_keys = null;
+
+	/**
 	 * Model decisions for borderline pairs, keyed by pair_key().
 	 *
 	 * @var array<string,bool>
@@ -88,7 +200,28 @@ final class EventMatcher {
 	}
 
 	/**
-	 * Place names after "in", "bei", "vor" … in a headline or text.
+	 * Canonical key of a place name: spellings listed in PLACE_SPELLINGS map to
+	 * one key, everything else stays its folded self.
+	 *
+	 * @param string $place Place name as captured from the text.
+	 */
+	public static function canonical_place( string $place ): string {
+		if ( null === self::$place_keys ) {
+			self::$place_keys = array();
+			foreach ( self::PLACE_SPELLINGS as $canonical => $spellings ) {
+				self::$place_keys[ $canonical ] = $canonical;
+				foreach ( $spellings as $spelling ) {
+					self::$place_keys[ Text::fold( $spelling ) ] = $canonical;
+				}
+			}
+		}
+		$folded = Text::fold( $place );
+		return self::$place_keys[ $folded ] ?? $folded;
+	}
+
+	/**
+	 * Place names after "in", "bei", "vor" … in a headline or text, as
+	 * canonical keys (see canonical_place()).
 	 *
 	 * @param string $text Text.
 	 * @param string $lang Language code of the text.
@@ -102,7 +235,7 @@ final class EventMatcher {
 		preg_match_all( '/(*UCP)\\b(?:' . $p['places'] . ')\\s+' . $article . $kind . '(' . $name . ')/u', $text, $matches );
 		$result = array();
 		foreach ( $matches[1] as $match ) {
-			$place = Text::fold( $match );
+			$place = self::canonical_place( $match );
 			if ( ! in_array( $place, $p['generic'], true ) && ! Stemmer::is_stop_word( $place, $lang ) ) {
 				$result[ $place ] = true;
 			}
