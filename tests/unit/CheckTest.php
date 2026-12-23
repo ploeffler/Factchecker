@@ -6,6 +6,7 @@ use Factchecker\AI\AiException;
 use Factchecker\Check\Checker;
 use Factchecker\Check\Conflicts;
 use Factchecker\Check\Rating;
+use Factchecker\Fetch\Tier;
 use PHPUnit\Framework\TestCase;
 
 final class CheckTest extends TestCase {
@@ -150,6 +151,183 @@ final class CheckTest extends TestCase {
 		$prompt = Checker::prompt( self::members() );
 		$this->assertStringContainsString( "Q1 (example.org)\nHeadline: Zugunglück in München", $prompt );
 		$this->assertStringContainsString( 'Q2 (second.org)', $prompt );
+	}
+
+	public function test_status_rules_reach_the_check_result(): void {
+		$result = Checker::check( new ArrayProvider( array( self::answer( 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ) ) ), self::members() );
+		$this->assertSame( 'checked', $result['status'] );
+		$this->assertSame( array( 'covered', 'partial' ), array_column( $result['claims'], 'status' ) );
+		$this->assertSame( array( 'independent', 'single' ), array_column( $result['claims'], 'rule' ) );
+		$this->assertSame( 0, $result['second_pass']['sampled'], 'this claim text is not in the sample' );
+	}
+
+	public function test_a_secured_source_covers_a_claim_alone(): void {
+		$sources = array( self::source( 'a', 'Zugunglück in München', 'Die Polizei ermittelt zur Ursache.', 'example.org', true ) );
+		$answer  = array(
+			'claims' => array(
+				array(
+					'claim'    => 'Die Polizei ermittelt zur Ursache.',
+					'kind'     => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => 'Die Polizei ermittelt zur Ursache.' ),
+					),
+				),
+			),
+		);
+		$result = Checker::check( new ArrayProvider( array( $answer ) ), $sources );
+
+		$this->assertSame( 'covered', $result['claims'][0]['status'] );
+		$this->assertSame( 'anchor', $result['claims'][0]['rule'] );
+		$this->assertSame( 'official', $result['claims'][0]['rating'] );
+	}
+
+	public function test_second_pass_samples_a_covered_claim_and_takes_a_contradiction(): void {
+		$sources = array(
+			self::source( 'a', 'Zugunglück in München', 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Feuerwehr war im Einsatz.' ),
+			self::source( 'b', 'Zugunglück in München', 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Polizei ermittelt zur Ursache.', 'second.org' ),
+		);
+		$first   = array(
+			'title'   => 'Zugunglück in München',
+			'summary' => 'Zehn Verletzte.',
+			'claims'  => array(
+				array(
+					'claim'    => 'Bei dem Zugunglück wurden zehn Menschen verletzt.',
+					'kind'     => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+						array( 'source' => 'Q2', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+					),
+				),
+			),
+		);
+		$second  = array(
+			'claims' => array(
+				array(
+					'claim'    => 'Bei dem Zugunglück wurden zehn Menschen verletzt.',
+					'kind'     => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q2', 'stance' => 'contradicts', 'quote' => 'Die Polizei ermittelt zur Ursache.' ),
+					),
+				),
+			),
+		);
+		$provider = new ArrayProvider( array( $first, $second ) );
+		$result   = Checker::check( $provider, $sources );
+
+		$this->assertSame( 1, $result['second_pass']['sampled'] );
+		$this->assertSame( 1, $result['second_pass']['calls'] );
+		$this->assertSame( 1, $result['second_pass']['findings'] );
+		$this->assertSame( 2, $result['rounds'] );
+		$this->assertCount( 2, $provider->prompts );
+		$this->assertStringContainsString( 'Find only contradictions', $provider->prompts[1] );
+		$this->assertSame( 'contradicted', $result['claims'][0]['status'] );
+		$this->assertSame( 'contradictory', $result['claims'][0]['rating'] );
+		$this->assertSame( 'contradictory', $result['rating'] );
+	}
+
+	public function test_second_pass_ignores_a_quote_that_is_not_verbatim(): void {
+		$sources = array(
+			self::source( 'a', 'Zugunglück in München', 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Feuerwehr war im Einsatz.' ),
+			self::source( 'b', 'Zugunglück in München', 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Polizei ermittelt zur Ursache.', 'second.org' ),
+		);
+		$first   = array(
+			'claims' => array(
+				array(
+					'claim'    => 'Bei dem Zugunglück wurden zehn Menschen verletzt.',
+					'kind'     => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+						array( 'source' => 'Q2', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+					),
+				),
+			),
+		);
+		$second  = array(
+			'findings' => array(
+				array( 'claim' => 1, 'source' => 'Q2', 'quote' => 'Elf Menschen kamen ums Leben.' ),
+			),
+		);
+		$result = Checker::check( new ArrayProvider( array( $first, $second ) ), $sources );
+
+		$this->assertSame( 1, $result['second_pass']['calls'] );
+		$this->assertSame( 0, $result['second_pass']['findings'] );
+		$this->assertSame( 'covered', $result['claims'][0]['status'] );
+	}
+
+	public function test_a_failing_second_pass_keeps_the_first_result(): void {
+		$sources = array(
+			self::source( 'a', 'Zugunglück in München', 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Feuerwehr war im Einsatz.' ),
+			self::source( 'b', 'Zugunglück in München', 'Bei dem Zugunglück wurden zehn Menschen verletzt. Die Polizei ermittelt zur Ursache.', 'second.org' ),
+		);
+		$first   = array(
+			'claims' => array(
+				array(
+					'claim'    => 'Bei dem Zugunglück wurden zehn Menschen verletzt.',
+					'kind'     => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+						array( 'source' => 'Q2', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+					),
+				),
+			),
+		);
+		$result  = Checker::check( new ArrayProvider( array( $first, new AiException( 'limit' ) ) ), $sources );
+
+		$this->assertSame( 'checked', $result['status'] );
+		$this->assertSame( 'covered', $result['claims'][0]['status'] );
+		$this->assertSame( 'limit', $result['second_pass']['error'] );
+	}
+
+	public function test_second_pass_skips_claims_that_are_not_covered(): void {
+		$answer = array(
+			'claims' => array(
+				array(
+					'claim'    => 'Bei dem Zugunglück wurden zehn Menschen verletzt.',
+					'kind'     => 'fact',
+					'evidence' => array(
+						array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => 'Bei dem Zugunglück wurden zehn Menschen verletzt.' ),
+					),
+				),
+			),
+		);
+		$result = Checker::check( new ArrayProvider( array( $answer ) ), array( self::members()[0] ) );
+		$this->assertSame( 'partial', $result['claims'][0]['status'] );
+		$this->assertSame( 0, $result['second_pass']['sampled'] );
+		$this->assertSame( 0, $result['second_pass']['calls'] );
+	}
+
+	public function test_limit_reached_returns_pending_without_a_call(): void {
+		$provider = new ArrayProvider( array( self::answer( 'x' ) ) );
+		$result   = Checker::check( $provider, self::members(), array(), 'short', '', array(), true, true );
+		$this->assertSame( 'pending', $result['status'] );
+		$this->assertTrue( $result['pending'] );
+		$this->assertSame( array(), $result['claims'] );
+		$this->assertSame( array(), $provider->prompts );
+	}
+
+	public function test_fingerprint_covers_text_sources_and_rule_version(): void {
+		$sources = self::members();
+		$key     = Checker::fingerprint( $sources );
+		$this->assertMatchesRegularExpression( '/^[0-9a-f]{32}$/', $key );
+		$this->assertSame( $key, Checker::fingerprint( array_reverse( $sources ) ), 'source order does not matter' );
+		$this->assertNotSame( $key, Checker::fingerprint( $sources, 'Ein Beitragstext.' ) );
+		$this->assertNotSame( $key, Checker::fingerprint( $sources, '', '1.19.0' ) );
+
+		$changed            = $sources;
+		$changed[1]['tier'] = Tier::TEASER;
+		$this->assertNotSame( $key, Checker::fingerprint( $changed ), 'the text tier changes the state' );
+
+		$changed               = $sources;
+		$changed[1]['secured'] = true;
+		$this->assertNotSame( $key, Checker::fingerprint( $changed ), 'an anchor changes the state' );
+
+		$changed          = $sources;
+		$changed[0]['text'] .= ' Neuer Satz.';
+		$this->assertNotSame( $key, Checker::fingerprint( $changed ), 'changed source text changes the state' );
+
+		$this->assertTrue( Checker::unchanged( $key, Checker::fingerprint( $sources ) ) );
+		$this->assertFalse( Checker::unchanged( '', $key ) );
+		$this->assertFalse( Checker::unchanged( $key, Checker::fingerprint( $sources, 'neu' ) ) );
 	}
 }
 

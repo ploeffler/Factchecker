@@ -30,6 +30,20 @@ final class Checker {
 	public const MAX_CHARS_SOURCE = 2500;
 
 	/**
+	 * Second review pass: at most this many covered claims per call.
+	 */
+	public const SECOND_CHUNK = 3;
+
+	/**
+	 * Instruction of the second review pass. It looks only for contradictions
+	 * that the first pass missed; evidence must still be a verbatim quote.
+	 */
+	public const SECOND_SYSTEM = 'You review claims that a first fact-check marked as covered. Your only task is to look for a contradiction: '
+		. 'does any of the given sources say something that contradicts the claim? Answer only with findings you can support by a verbatim, '
+		. 'contiguous quote from exactly that source. If no source contradicts a claim, return no finding for it. Invent nothing, add no outside knowledge '
+		. 'and do not repeat support that the first check already found.';
+
+	/**
 	 * Stances and kinds as the model names them. Stored values stay the
 	 * German ones used since 1.0 (see STANCE_STORED and KIND_STORED).
 	 */
@@ -492,17 +506,310 @@ final class Checker {
 	}
 
 	/**
-	 * Checks one event.
+	 * Cache key of a check: a hash over post text, source state and rule version.
+	 *
+	 * The same text with the same sources under the same rules gives the same key,
+	 * so an unchanged state never causes a new call. The order of the sources does
+	 * not matter; the text tier and the secured flag do, because they change what
+	 * counts as covered. A new rule version (Calibration::RULES) invalidates the key.
+	 *
+	 * @param array<int,array<string,mixed>> $sources   Sources.
+	 * @param string                         $post_text Text of the post, empty while none exists.
+	 * @param string                         $rules     Rule version.
+	 */
+	public static function fingerprint( array $sources, string $post_text = '', string $rules = Calibration::RULES ): string {
+		$rows = array();
+		foreach ( $sources as $source ) {
+			$rows[] = implode(
+				'|',
+				array(
+					(string) ( $source['id'] ?? '' ),
+					(string) ( $source['source_id'] ?? '' ),
+					(string) ( $source['publisher'] ?? '' ),
+					(string) ( $source['url'] ?? '' ),
+					(string) ( $source['title'] ?? '' ),
+					(string) ( $source['text'] ?? '' ),
+					(string) ( $source['tier'] ?? Tier::FULL ),
+					empty( $source['secured'] ) ? '0' : '1',
+				)
+			);
+		}
+		sort( $rows );
+		return md5( implode( "\0", array( $rules, trim( $post_text ), implode( "\n", $rows ) ) ) );
+	}
+
+	/**
+	 * Whether a stored key still matches the current state, so no new call is due.
+	 *
+	 * @param string $stored      Stored key.
+	 * @param string $fingerprint Current key.
+	 */
+	public static function unchanged( string $stored, string $fingerprint ): bool {
+		return '' !== $stored && '' !== $fingerprint && hash_equals( $stored, $fingerprint );
+	}
+
+	/**
+	 * Fixed status of every claim (ClaimStatus), with rule, flags and independence.
+	 *
+	 * @param array<int,array<string,mixed>> $claims        Claims with kind and evidence.
+	 * @param array<mixed,int>               $clusters      Independence cluster by source id.
+	 * @param array<mixed,bool>              $anchors       Whether a source is an anchor, by id.
+	 * @param array<mixed,bool>              $weak          Whether a source gave only a teaser or metadata, by id.
+	 * @param bool                           $limit_reached Whether the daily limit is reached, so no claim is decided.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function statuses( array $claims, array $clusters, array $anchors, array $weak = array(), bool $limit_reached = false ): array {
+		foreach ( $claims as $index => $claim ) {
+			$status                           = ClaimStatus::status( $claim, $clusters, $anchors, $weak, $limit_reached );
+			$claims[ $index ]['status']       = $status['status'];
+			$claims[ $index ]['rule']         = $status['rule'];
+			$claims[ $index ]['status_flags'] = $status['flags'];
+			$claims[ $index ]['independent']  = $status['independent'];
+		}
+		return $claims;
+	}
+
+	/**
+	 * Schema of the second review pass: findings only, each with a claim number.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function second_schema(): array {
+		return array(
+			'type'                 => 'object',
+			'additionalProperties' => false,
+			'required'             => array( 'findings' ),
+			'properties'           => array(
+				'findings' => array(
+					'type'  => 'array',
+					'items' => array(
+						'type'                 => 'object',
+						'additionalProperties' => false,
+						'required'             => array( 'claim', 'source', 'quote' ),
+						'properties'           => array(
+							'claim'  => array( 'type' => 'integer' ),
+							'source' => array( 'type' => 'string' ),
+							'quote'  => array( 'type' => 'string' ),
+						),
+					),
+				),
+			),
+		);
+	}
+
+	/**
+	 * Result of a check that waits for the daily limit: pending, no claim decided.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function pending(): array {
+		return array(
+			'status'        => ClaimStatus::PENDING,
+			'pending'       => true,
+			'claims'        => array(),
+			'rating'        => '',
+			'rounds'        => 0,
+			'rules'         => Calibration::RULES,
+			'second_pass'   => array(
+				'sampled'  => 0,
+				'calls'    => 0,
+				'findings' => 0,
+				'error'    => '',
+			),
+			'error'         => '',
+			'summary'       => '',
+			'title'         => '',
+			'headline_long' => '',
+			'body'          => '',
+			'conflicts'     => array(),
+			'clusters'      => array(),
+			'failed'        => array(),
+			'ressort'       => '',
+			'tags'          => array(),
+			'focus'         => array(),
+		);
+	}
+
+	/**
+	 * Second review pass for the sampled covered claims.
+	 *
+	 * Only covered claims go in, and only a fixed share of them (ClaimStatus::second_pass,
+	 * seeded with the rule version). A finding counts only when its quote appears verbatim
+	 * in the named source; the new contradiction is added to the claim and the full rule
+	 * table decides the status again. A failing second pass never fails the check.
 	 *
 	 * @param Provider                       $provider Language model.
-	 * @param array<int,array<string,mixed>> $sources  Sources (articles with publisher and secured).
-	 * @param string[]                       $ressorts Ressorts the model may choose from.
-	 * @param string                         $level    Length level (see Length).
-	 * @param string                         $language English name of the target language (empty: language of the reports).
-	 * @param array<string,mixed>            $hints    Optional: "tree" (sections with their sub-sections, text), "feed" and "url" (names from the sources).
-	 * @return array<string,mixed> status (checked, held, error), summary, claims with rating, conflicts, ressort, tags.
+	 * @param array<int,array<string,mixed>> $claims   Claims with status.
+	 * @param array<int,array<string,mixed>> $sources  Sources in prompt order.
+	 * @param array<mixed,int>               $clusters Independence cluster by source id.
+	 * @param array<mixed,bool>              $anchors  Whether a source is an anchor, by id.
+	 * @param array<mixed,bool>              $weak     Whether a source gave only a teaser or metadata, by id.
+	 * @return array{claims:array<int,array<string,mixed>>,report:array{sampled:int,calls:int,findings:int,error:string}}
 	 */
-	public static function check( Provider $provider, array $sources, array $ressorts = array(), string $level = 'short', string $language = '', array $hints = array() ): array {
+	public static function second_pass( Provider $provider, array $claims, array $sources, array $clusters = array(), array $anchors = array(), array $weak = array() ): array {
+		$sources = array_values( $sources );
+		$sampled = array();
+		foreach ( $claims as $index => $claim ) {
+			if ( ClaimStatus::second_pass( array( 'status' => (string) ( $claim['status'] ?? '' ) ), (string) ( $claim['text'] ?? '' ), ClaimStatus::SAMPLE, Calibration::RULES ) ) {
+				$sampled[] = $index;
+			}
+		}
+		$report = array(
+			'sampled'  => count( $sampled ),
+			'calls'    => 0,
+			'findings' => 0,
+			'error'    => '',
+		);
+		if ( ! $sampled ) {
+			return array(
+				'claims' => $claims,
+				'report' => $report,
+			);
+		}
+		$schema = self::second_schema();
+		foreach ( array_chunk( $sampled, self::SECOND_CHUNK ) as $chunk ) {
+			try {
+				$answer = (array) $provider->complete( self::SECOND_SYSTEM, self::second_prompt( $claims, $chunk, $sources ), $schema );
+				++$report['calls'];
+				self::merge_findings( $claims, $chunk, $sources, $answer, $report );
+			} catch ( \Throwable $e ) {
+				$report['error'] = $e->getMessage();
+				break;
+			}
+		}
+		return array(
+			'claims' => self::statuses( $claims, $clusters, $anchors, $weak ),
+			'report' => $report,
+		);
+	}
+
+	/**
+	 * Adds verified contradictions of one second-pass answer to the claims.
+	 *
+	 * Accepts the compact findings of second_schema() and the claim/evidence shape
+	 * of the first pass, so a provider that answers the main task again still counts.
+	 *
+	 * @param array<int,array<string,mixed>> $claims  Claims, by reference.
+	 * @param int[]                          $chunk   Positions of the sampled claims.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 * @param array<string,mixed>            $answer  Model answer.
+	 * @param array<string,mixed>            $report  Report, by reference.
+	 */
+	private static function merge_findings( array &$claims, array $chunk, array $sources, array $answer, array &$report ): void {
+		if ( isset( $answer['findings'] ) ) {
+			$by_text = array();
+			foreach ( $chunk as $index ) {
+				$by_text[ self::claim_key( (string) ( $claims[ $index ]['text'] ?? '' ) ) ] = $index;
+			}
+			foreach ( (array) $answer['findings'] as $finding ) {
+				$finding = (array) $finding;
+				$claim   = $finding['claim'] ?? '';
+				if ( is_numeric( $claim ) ) {
+					$index = $chunk[ (int) $claim - 1 ] ?? null;
+				} else {
+					$index = $by_text[ self::claim_key( (string) $claim ) ] ?? null;
+				}
+				if ( null !== $index ) {
+					self::add_contradiction( $claims, $index, (string) ( $finding['source'] ?? '' ), (string) ( $finding['quote'] ?? '' ), $sources, $report );
+				}
+			}
+			return;
+		}
+		if ( ! isset( $answer['claims'] ) ) {
+			return;
+		}
+		$by_text = array();
+		foreach ( $chunk as $index ) {
+			$by_text[ self::claim_key( (string) ( $claims[ $index ]['text'] ?? '' ) ) ] = $index;
+		}
+		foreach ( array_values( (array) $answer['claims'] ) as $position => $raw ) {
+			$raw   = (array) $raw;
+			$index = $by_text[ self::claim_key( (string) ( $raw['claim'] ?? '' ) ) ] ?? ( $chunk[ $position ] ?? null );
+			if ( null === $index ) {
+				continue;
+			}
+			foreach ( (array) ( $raw['evidence'] ?? array() ) as $item ) {
+				$item   = (array) $item;
+				$stance = (string) ( $item['stance'] ?? '' );
+				if ( ! in_array( $stance, array( 'contradicts', 'widerspricht' ), true ) ) {
+					continue;
+				}
+				self::add_contradiction( $claims, $index, (string) ( $item['source'] ?? '' ), (string) ( $item['quote'] ?? '' ), $sources, $report );
+			}
+		}
+	}
+
+	/**
+	 * Adds one contradiction if its quote appears verbatim in the named source.
+	 *
+	 * @param array<int,array<string,mixed>> $claims  Claims, by reference.
+	 * @param int                            $index   Claim position.
+	 * @param string                         $source  Source label (Q1, Q2, ...).
+	 * @param string                         $quote   Quote.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 * @param array<string,mixed>            $report  Report, by reference.
+	 */
+	private static function add_contradiction( array &$claims, int $index, string $source, string $quote, array $sources, array &$report ): void {
+		$source = (int) preg_replace( '/\D/', '', $source ) - 1;
+		$quote  = trim( $quote );
+		if ( ! isset( $sources[ $source ] ) || ! self::quote_found( $quote, $sources[ $source ] ) ) {
+			return;
+		}
+		$evidence = array(
+			'source_id' => $sources[ $source ]['id'] ?? $source + 1,
+			'stance'    => self::STANCE_STORED['contradicts'],
+			'quote'     => $quote,
+		);
+		if ( ! in_array( $evidence, (array) ( $claims[ $index ]['evidence'] ?? array() ), true ) ) {
+			$claims[ $index ]['evidence'][] = $evidence;
+			++$report['findings'];
+		}
+	}
+
+	/**
+	 * Normalized claim text for matching a second answer to the sampled claims.
+	 *
+	 * @param string $text Claim text.
+	 */
+	private static function claim_key( string $text ): string {
+		return (string) preg_replace( '/\s+/u', ' ', Text::fold( trim( $text ) ) );
+	}
+
+	/**
+	 * Prompt of one second-pass call: sources and the numbered covered claims.
+	 *
+	 * @param array<int,array<string,mixed>> $claims  Claims with status.
+	 * @param int[]                          $indices Positions of the sampled claims.
+	 * @param array<int,array<string,mixed>> $sources Sources.
+	 */
+	private static function second_prompt( array $claims, array $indices, array $sources ): string {
+		$lines  = array();
+		$number = 0;
+		foreach ( $indices as $index ) {
+			++$number;
+			$lines[] = $number . '. ' . trim( (string) ( $claims[ $index ]['text'] ?? '' ) );
+		}
+		return "Sources:\n" . self::prompt( $sources ) . "\n\nClaims marked as covered:\n" . implode( "\n", $lines )
+			. "\n\nFind only contradictions. Number the claims as listed here. If a source contradicts a claim, give the source (Q1, Q2, ...) and a verbatim quote.";
+	}
+
+	/**
+	 * Checks one event.
+	 *
+	 * @param Provider                       $provider      Language model.
+	 * @param array<int,array<string,mixed>> $sources       Sources (articles with publisher and secured).
+	 * @param string[]                       $ressorts      Ressorts the model may choose from.
+	 * @param string                         $level         Length level (see Length).
+	 * @param string                         $language      English name of the target language (empty: language of the reports).
+	 * @param array<string,mixed>            $hints         Optional: "tree" (sections with their sub-sections, text), "feed" and "url" (names from the sources).
+	 * @param bool                           $second_pass   Whether covered claims get the sampled second review pass.
+	 * @param bool                           $limit_reached Whether the daily limit blocks the check, so no call is made.
+	 * @return array<string,mixed> status (checked, held, error, pending), summary, claims with status and rating, conflicts, ressort, tags.
+	 */
+	public static function check( Provider $provider, array $sources, array $ressorts = array(), string $level = 'short', string $language = '', array $hints = array(), bool $second_pass = true, bool $limit_reached = false ): array {
+		if ( $limit_reached ) {
+			return self::pending();
+		}
 		$sources   = array_slice( array_values( $sources ), 0, self::MAX_SOURCES );
 		$conflicts = array_merge( Conflicts::numeric( $sources ), Conflicts::wording( $sources ) );
 		$clusters  = Conflicts::independence( $sources );
@@ -541,6 +848,27 @@ final class Checker {
 				'rounds' => $rounds,
 			);
 		}
+		$secured = array();
+		$anchors = array();
+		$weak    = array();
+		foreach ( $sources as $source ) {
+			$secured[ $source['id'] ] = ! empty( $source['secured'] );
+			$anchors[ $source['id'] ] = $secured[ $source['id'] ] || Anchor::is_anchor( $source );
+			$weak[ $source['id'] ]    = isset( $source['tier'] ) && Tier::FULL !== $source['tier'];
+		}
+		$claims = self::statuses( $result['claims'], $clusters, $anchors, $weak );
+		$second = array(
+			'sampled'  => 0,
+			'calls'    => 0,
+			'findings' => 0,
+			'error'    => '',
+		);
+		if ( $second_pass && ! $result['failed'] && $claims ) {
+			$pass    = self::second_pass( $provider, $claims, $sources, $clusters, $anchors, $weak );
+			$claims  = $pass['claims'];
+			$second  = $pass['report'];
+			$rounds += (int) $second['calls'];
+		}
 		$base = ( $tools ? array( 'tools' => self::tools_report( $tools, $sources ) ) : array() ) + array(
 			'title'             => $result['title'],
 			'headline_long'     => $result['headline_long'],
@@ -549,6 +877,8 @@ final class Checker {
 			'conflicts'         => $conflicts,
 			'clusters'          => $clusters,
 			'rounds'            => $rounds,
+			'second_pass'       => $second,
+			'rules'             => Calibration::RULES,
 			'failed'            => $result['failed'],
 			'ressort'           => $result['ressort'],
 			'place'             => $result['place'],
@@ -562,24 +892,25 @@ final class Checker {
 			'tags'              => $result['tags'],
 			'focus'             => $result['focus'] ?? array(),
 		);
-		if ( $result['failed'] || ! $result['claims'] ) {
+		if ( $result['failed'] || ! $claims ) {
 			return $base + array(
 				'status' => 'held',
-				'claims' => $result['claims'],
+				'claims' => $claims,
 				'rating' => 'held',
 			);
 		}
-		$secured = array();
-		$weak    = array();
-		foreach ( $sources as $source ) {
-			$secured[ $source['id'] ] = ! empty( $source['secured'] );
-			$weak[ $source['id'] ]    = isset( $source['tier'] ) && Tier::FULL !== $source['tier'];
+		$rated = array();
+		foreach ( $claims as $claim ) {
+			$rating               = Rating::claim( $claim, $clusters, $secured, $weak );
+			$claim['rating']      = $rating['rating'];
+			$claim['flags']       = array_values( array_unique( array_merge( $rating['flags'], (array) ( $claim['status_flags'] ?? array() ) ) ) );
+			$claim['independent'] = $rating['independent'];
+			$rated[]              = $claim;
 		}
-		$claims = array_map( static fn( array $c ): array => $c + Rating::claim( $c, $clusters, $secured, $weak ), $result['claims'] );
 		return $base + array(
 			'status' => 'checked',
-			'claims' => $claims,
-			'rating' => Rating::event( $claims, (bool) $conflicts ),
+			'claims' => $rated,
+			'rating' => Rating::event( $rated, (bool) $conflicts ),
 		);
 	}
 }
