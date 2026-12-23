@@ -12,6 +12,7 @@ namespace Factchecker\Focus;
 use Factchecker\Data\Store;
 use Factchecker\Display\EventList;
 use Factchecker\Display\Frontend;
+use Factchecker\Fetch\Url;
 use Factchecker\Grouping\Text;
 use Factchecker\Publish\Categories;
 
@@ -136,12 +137,24 @@ final class Page {
 	}
 
 	/**
+	 * Image address of a focus topic ("" when none is set or it is no public address).
+	 * The only place the term field is read: the header, the block and the
+	 * featured image of a post of this topic all take it from here.
+	 *
+	 * @param \WP_Term $term Focus topic.
+	 */
+	public static function image_url( \WP_Term $term ): string {
+		$url = (string) get_term_meta( $term->term_id, 'fc_image_url', true );
+		return '' !== $url && Url::allowed( $url ) ? $url : '';
+	}
+
+	/**
 	 * Header of a focus topic: image, period, status and numbers.
 	 *
 	 * @param \WP_Term $term Focus topic.
 	 */
 	public static function header( \WP_Term $term ): string {
-		$image  = (string) get_term_meta( $term->term_id, 'fc_image_url', true );
+		$image  = self::image_url( $term );
 		$from   = (string) get_term_meta( $term->term_id, 'fc_from', true );
 		$to     = (string) get_term_meta( $term->term_id, 'fc_to', true );
 		$status = (string) get_term_meta( $term->term_id, 'fc_status', true );
@@ -314,7 +327,7 @@ final class Page {
 	 * @param string   $lead First sentence of the summary, empty if there is none.
 	 */
 	private static function block_header( \WP_Term $term, string $lead ): string {
-		$image = (string) get_term_meta( $term->term_id, 'fc_image_url', true );
+		$image = self::image_url( $term );
 		$html  = '<header class="fc-focus-head">';
 		if ( '' !== $image ) {
 			$html .= '<img class="fc-focus-image" src="' . esc_url( $image ) . '" alt="" loading="lazy">';
