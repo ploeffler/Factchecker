@@ -99,14 +99,26 @@ final class Ticker {
 
 	/**
 	 * Ticker markup, empty without current breaking news.
+	 *
+	 * @param array{label?:string,speed?:int,show_meta?:bool} $args Display options.
 	 */
-	public static function render(): string {
+	public static function render( array $args = array() ): string {
+		$show_meta = ! array_key_exists( 'show_meta', $args ) || (bool) $args['show_meta'];
+		/**
+		 * Filters the posts that may run in the ticker.
+		 *
+		 * @param \WP_Post[] $posts Current breaking posts.
+		 */
+		$posts = (array) apply_filters( 'factchecker_ticker_posts', Banner::posts() );
 		$items = array();
-		foreach ( self::eligible( Banner::posts() ) as $post ) {
-			$event  = Store::event( (int) get_post_meta( $post->ID, '_fc_event_id', true ) );
-			$status = __( 'Preliminary headline, check in progress', 'cross-source-fact-check' );
-			if ( $event && 'checked' === $event->status && '' !== (string) $event->rating ) {
-				$status = Rating::label( (string) $event->rating );
+		foreach ( self::eligible( $posts ) as $post ) {
+			$status = '';
+			if ( $show_meta ) {
+				$event  = Store::event( (int) get_post_meta( $post->ID, '_fc_event_id', true ) );
+				$status = __( 'Preliminary headline, check in progress', 'cross-source-fact-check' );
+				if ( $event && 'checked' === $event->status && '' !== (string) $event->rating ) {
+					$status = Rating::label( (string) $event->rating );
+				}
 			}
 			/**
 			 * Filters the text of a ticker item (default: the longer headline, else the post title).
@@ -126,28 +138,35 @@ final class Ticker {
 		}
 		wp_enqueue_style( 'factchecker-ticker' );
 		wp_enqueue_script( 'factchecker-ticker' );
-		return self::markup( $items, (int) apply_filters( 'factchecker_ticker_speed', 50 ) );
+		$speed = (int) apply_filters( 'factchecker_ticker_speed', (int) ( $args['speed'] ?? 50 ) );
+
+		return self::markup( $items, $speed, $args );
 	}
 
 	/**
 	 * Markup of the ticker.
 	 *
-	 * @param array<int,array{url:string,text:string,meta:string}> $items Items.
-	 * @param int                                                  $speed Pixels per second (about).
+	 * @param array<int,array{url:string,text:string,meta:string}>     $items Items.
+	 * @param int                                                      $speed Pixels per second (about).
+	 * @param array{label?:string,show_meta?:bool,aria_label?:string} $args Display options.
 	 */
-	public static function markup( array $items, int $speed = 50 ): string {
+	public static function markup( array $items, int $speed = 50, array $args = array() ): string {
 		if ( ! $items ) {
 			return '';
 		}
-		$list = '';
+		$show_meta = ! array_key_exists( 'show_meta', $args ) || (bool) $args['show_meta'];
+		$label     = (string) ( $args['label'] ?? __( 'Breaking news', 'cross-source-fact-check' ) );
+		$aria      = (string) ( $args['aria_label'] ?? __( 'Breaking news alerts', 'cross-source-fact-check' ) );
+		$list      = '';
 		foreach ( $items as $item ) {
-			$list .= '<li><a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['text'] ) . '</a> <span class="fc-ticker-meta">' . esc_html( $item['meta'] ) . '</span></li>';
+			$meta  = $show_meta && '' !== (string) $item['meta'] ? ' <span class="fc-ticker-meta">' . esc_html( $item['meta'] ) . '</span>' : '';
+			$list .= '<li><a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['text'] ) . '</a>' . $meta . '</li>';
 		}
 		$moving = count( $items ) > 1;
 		// Seconds for one pass: assumes about 90 characters per item and 8 px per character.
 		$seconds = max( 15, (int) round( count( $items ) * 90 * 8 / max( 10, $speed ) ) );
-		$out     = '<div class="fc-ticker' . ( $moving ? ' fc-ticker-moving' : '' ) . '" role="region" aria-label="' . esc_attr__( 'Breaking news alerts', 'cross-source-fact-check' ) . '" style="--fc-ticker-seconds:' . $seconds . 's">';
-		$out    .= '<strong class="fc-ticker-label">' . esc_html__( 'Breaking news', 'cross-source-fact-check' ) . '</strong>';
+		$out     = '<div class="fc-ticker' . ( $moving ? ' fc-ticker-moving' : '' ) . '" role="region" aria-label="' . esc_attr( $aria ) . '" style="--fc-ticker-seconds:' . $seconds . 's">';
+		$out    .= '<strong class="fc-ticker-label">' . esc_html( $label ) . '</strong>';
 		$out    .= '<div class="fc-ticker-viewport"><div class="fc-ticker-track"><ul class="fc-ticker-list">' . $list . '</ul>';
 		if ( $moving ) {
 			$out .= '<ul class="fc-ticker-list fc-ticker-copy" aria-hidden="true" inert>' . str_replace( '<a ', '<a tabindex="-1" ', $list ) . '</ul>';
@@ -164,6 +183,7 @@ final class Ticker {
 	 */
 	private static function css(): string {
 		return '.fc-ticker{display:flex;align-items:center;gap:.75em;background:#b00020;color:#fff;padding:.5em 1em;font-size:1rem;line-height:1.4;overflow:hidden}'
+			. '.ct-header-fc-ticker{display:flex;min-width:0;max-width:100%}.ct-header-fc-ticker .fc-ticker{flex:1;min-width:0}'
 			. '.fc-ticker-label{text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}'
 			. '.fc-ticker-viewport{flex:1;min-width:0;overflow:hidden}'
 			. '.fc-ticker-track{display:flex;width:max-content}'
