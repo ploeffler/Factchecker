@@ -7,6 +7,8 @@
 
 namespace Factchecker\Data;
 
+use Factchecker\Check\Review;
+
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- own tables, no object cache layer.
@@ -640,10 +642,13 @@ final class Store {
 	/**
 	 * Claims with evidence of some events.
 	 *
-	 * @param int[] $event_ids Event ids.
+	 * Hidden claims are left out unless asked for (backend page).
+	 *
+	 * @param int[] $event_ids      Event ids.
+	 * @param bool  $include_hidden Whether hidden claims stay in the list.
 	 * @return array<int,object[]> Claims by event id; each claim has an evidence list.
 	 */
-	public static function claims_of( array $event_ids ): array {
+	public static function claims_of( array $event_ids, bool $include_hidden = false ): array {
 		global $wpdb;
 		if ( ! $event_ids ) {
 			return array();
@@ -654,6 +659,12 @@ final class Store {
 		$claims         = (array) $wpdb->get_results( "SELECT * FROM {$claims_table} WHERE event_id IN ({$list}) ORDER BY event_id, position" );
 		if ( ! $claims ) {
 			return array();
+		}
+		if ( ! $include_hidden ) {
+			$claims = Review::filter_hidden( $claims, Review::hidden_keys( $event_ids ) );
+			if ( ! $claims ) {
+				return array();
+			}
 		}
 		$ids      = implode( ',', array_map( static fn( $c ): int => (int) $c->id, $claims ) );
 		$evidence = array();

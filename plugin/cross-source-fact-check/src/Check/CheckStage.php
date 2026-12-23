@@ -111,7 +111,8 @@ final class CheckStage {
 				'meta_value'     => 'secured', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- few sources.
 			)
 		);
-		return Store::events_to_check( $now - 2 * DAY_IN_SECONDS, self::setting( 'factchecker_check_min_publishers' ), array_map( 'intval', $secured ) );
+		$events  = Store::events_to_check( $now - 2 * DAY_IN_SECONDS, self::setting( 'factchecker_check_min_publishers' ), array_map( 'intval', $secured ) );
+		return Review::order( $events, Review::scores( $events ) );
 	}
 
 	/**
@@ -298,7 +299,8 @@ final class CheckStage {
 		if ( '' !== trim( (string) ( $result['title'] ?? '' ) ) ) {
 			$columns['title'] = mb_substr( (string) $result['title'], 0, 500 );
 		}
-		Store::save_check( $event_id, $check, 'checked' === $result['status'] ? $result['claims'] : array(), $columns );
+		$claims = 'checked' === $result['status'] ? Calibration::trim_claims( (array) ( $result['claims'] ?? array() ) ) : array();
+		Store::save_check( $event_id, $check, $claims, $columns );
 		/**
 		 * Fires after an event was checked (also when it was held back or failed).
 		 *

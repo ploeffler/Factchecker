@@ -9,7 +9,7 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 global $wpdb;
-foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'stats', 'stat_pairs' ) as $factchecker_table ) {
+foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'claim_reviews', 'claim_log', 'stats', 'stat_pairs' ) as $factchecker_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'fc_' . $factchecker_table ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 }
 delete_option( 'factchecker_db_version' );

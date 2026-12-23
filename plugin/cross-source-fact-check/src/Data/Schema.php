@@ -14,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '8';
+	public const VERSION = '9';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
 	 * Table name with prefix.
 	 *
-	 * @param string $name articles, events, pairs, checks, claims or evidence.
+	 * @param string $name articles, events, pairs, checks, claims, evidence, claim_reviews or claim_log.
 	 */
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -48,6 +48,8 @@ final class Schema {
 		$pairs    = self::table( 'pairs' );
 		$claims   = self::table( 'claims' );
 		$evidence = self::table( 'evidence' );
+		$reviews  = self::table( 'claim_reviews' );
+		$log      = self::table( 'claim_log' );
 		$checks   = self::table( 'checks' );
 		$stats    = self::table( 'stats' );
 		$pairs_st = self::table( 'stat_pairs' );
@@ -147,6 +149,33 @@ CREATE TABLE {$evidence} (
   PRIMARY KEY  (id),
   KEY claim_id (claim_id)
 ) {$charset};
+CREATE TABLE {$reviews} (
+  claim_key char(64) NOT NULL,
+  event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  claim text NOT NULL,
+  verdict varchar(20) NOT NULL DEFAULT '',
+  note text NOT NULL,
+  hidden tinyint(1) NOT NULL DEFAULT 0,
+  hide_reason text NOT NULL,
+  user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  updated_at int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (claim_key),
+  KEY event_id (event_id)
+) {$charset};
+CREATE TABLE {$log} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  claim_key char(64) NOT NULL DEFAULT '',
+  claim text NOT NULL,
+  action varchar(20) NOT NULL DEFAULT '',
+  verdict varchar(20) NOT NULL DEFAULT '',
+  reason text NOT NULL,
+  user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  created_at int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id),
+  KEY event_id (event_id),
+  KEY created_at (created_at)
+) {$charset};
 CREATE TABLE {$stats} (
   day date NOT NULL,
   source_id bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -186,7 +215,7 @@ CREATE TABLE {$pairs_st} (
 	 */
 	public static function drop(): void {
 		global $wpdb;
-		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'stats', 'stat_pairs' ) as $name ) {
+		foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 'claim_reviews', 'claim_log', 'stats', 'stat_pairs' ) as $name ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table( $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 		}
 		delete_option( self::OPTION );

@@ -4,6 +4,8 @@ Release 1.16, Issue #332 (Welle B5). Stand: 2026-12-23. Regelversion der Läufe:
 
 Dieser Bericht fasst P16-1 (#330, Stufe 3) und P16-2 (#331, Stufe 4) zusammen: Zahlen, Fehlerfälle und Vorschläge zum Nachschärfen der Regeln für Stufe 5 (#253). Er ändert keine Regel und keinen Produktionscode. Es gibt keine neuen Messläufe; alle Zahlen stammen aus den im Issue protokollierten Läufen und lassen sich mit den dort genannten Skripten auf denselben Dateien nachrechnen.
 
+Die Umsetzung der Vorschläge für Stufe 5 steht in `KALIBRIERUNG.md`. Dieses Dokument bleibt der Stand der Stufen 3 und 4.
+
 ## Kurzfassung
 
 - **Stufe 3:** 50 Beiträge und 276 Aussagen. 218 von 276 Aussagen (79,0 %) haben eine belegte Quelle, 58 (21,0 %) sind nicht belegbar. Die Fehlerquote „gedeckt bei falschem Inhalt“ liegt bei 1 von 5 gedeckten Beiträgen (20,0 %) und 6 von 114 gedeckten Aussagen (5,3 %).
