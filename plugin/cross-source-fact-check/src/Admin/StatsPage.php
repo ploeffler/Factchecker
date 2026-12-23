@@ -9,10 +9,14 @@
 namespace Factchecker\Admin;
 
 use Factchecker\Check\Rating;
+use Factchecker\Stats\Coverage;
+use Factchecker\Stats\Distribution;
 use Factchecker\Stats\Evaluation;
 use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
+use Factchecker\Stats\Pictures;
 use Factchecker\Stats\Quality;
+use Factchecker\Stats\Ratings;
 use Factchecker\Stats\Report;
 use Factchecker\Stats\SourceQuality;
 use Factchecker\Stats\Table;
@@ -110,10 +114,10 @@ final class StatsPage {
 	}
 
 	/**
-	 * Folder, language and country of the sources, for the filters and the table.
+	 * Folder, language, country, owner, funding and type of the sources, for the filters and the tables.
 	 *
 	 * @param int[] $source_ids Source ids.
-	 * @return array<int,array{folders:string[],language:string,country:string}>
+	 * @return array<int,array{folders:string[],language:string,country:string,owner:string,financing:string,genre:string}>
 	 */
 	private static function source_attributes( array $source_ids ): array {
 		if ( ! $source_ids ) {
@@ -124,9 +128,12 @@ final class StatsPage {
 		foreach ( $source_ids as $id ) {
 			$terms            = wp_get_object_terms( (int) $id, Folders::TAXONOMY, array( 'fields' => 'slugs' ) );
 			$out[ (int) $id ] = array(
-				'folders'  => is_wp_error( $terms ) ? array() : array_map( 'strval', (array) $terms ),
-				'language' => (string) get_post_meta( (int) $id, 'fc_language', true ),
-				'country'  => (string) get_post_meta( (int) $id, 'fc_country', true ),
+				'folders'   => is_wp_error( $terms ) ? array() : array_map( 'strval', (array) $terms ),
+				'language'  => (string) get_post_meta( (int) $id, 'fc_language', true ),
+				'country'   => (string) get_post_meta( (int) $id, 'fc_country', true ),
+				'owner'     => (string) get_post_meta( (int) $id, 'fc_owner', true ),
+				'financing' => (string) get_post_meta( (int) $id, 'fc_financing', true ),
+				'genre'     => (string) get_post_meta( (int) $id, 'fc_genre', true ),
 			);
 		}
 		return $out;
@@ -263,6 +270,10 @@ final class StatsPage {
 			'weak'           => __( 'Weak confirmation', 'cross-source-fact-check' ),
 			'runs'           => __( 'Run times and errors', 'cross-source-fact-check' ),
 			'quality'        => __( 'AI check quality', 'cross-source-fact-check' ),
+			'coverage'       => __( 'Section coverage', 'cross-source-fact-check' ),
+			'distribution'   => __( 'Countries and owners', 'cross-source-fact-check' ),
+			'ratings'        => __( 'Ratings over time', 'cross-source-fact-check' ),
+			'pictures'       => __( 'Images', 'cross-source-fact-check' ),
 		);
 		echo '<h2 class="nav-tab-wrapper">';
 		foreach ( $tabs as $key => $label ) {
@@ -286,6 +297,26 @@ final class StatsPage {
 		}
 		if ( in_array( $tab, array( 'weak', 'runs', 'quality' ), true ) ) {
 			self::render_quality_tab( $tab, $days );
+			echo '</div>';
+			return;
+		}
+		if ( 'coverage' === $tab ) {
+			self::render_coverage( $days );
+			echo '</div>';
+			return;
+		}
+		if ( 'distribution' === $tab ) {
+			self::render_distribution( $days );
+			echo '</div>';
+			return;
+		}
+		if ( 'ratings' === $tab ) {
+			self::render_ratings( $days );
+			echo '</div>';
+			return;
+		}
+		if ( 'pictures' === $tab ) {
+			self::render_pictures( $days );
 			echo '</div>';
 			return;
 		}
@@ -697,5 +728,273 @@ final class StatsPage {
 			echo '<tr><td>' . esc_html( (string) $r['provider'] ) . '</td><td>' . esc_html( (string) $r['model'] ) . '</td><td>' . (int) $r['checks'] . '</td><td>' . (int) $r['corrected'] . ' (' . esc_html( self::pct( $r['share_corrected'] ) ) . ')</td><td>' . (int) $r['held'] . ' (' . esc_html( self::pct( $r['share_held'] ) ) . ')</td><td>' . (int) $r['no_json'] . ' (' . esc_html( self::pct( $r['share_no_json'] ) ) . ')</td></tr>';
 		}
 		echo '</tbody></table>';
+	}
+
+	/**
+	 * Period selector of one tab (30 days standard, 90 days comparison, 7 days).
+	 *
+	 * @param int $days Selected period.
+	 */
+	private static function period_select( int $days ): void {
+		echo '<select name="days">';
+		foreach ( self::PERIODS as $d ) {
+			/* translators: %d: days */
+			echo '<option value="' . (int) $d . '"' . selected( $days, $d, false ) . '>' . esc_html( sprintf( __( 'Last %d days', 'cross-source-fact-check' ), $d ) ) . '</option>';
+		}
+		echo '</select>';
+	}
+
+	/**
+	 * W5: articles per source and section, and the sections that rest on one source only.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_coverage( int $days ): void {
+		list( $from, $to, $days ) = self::period( $days, time() );
+		$table                    = Coverage::table( Evaluation::stored( $days ) );
+		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="coverage">';
+		self::period_select( $days );
+		echo ' <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button></form>';
+		/* translators: 1: from date, 2: to date */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Articles per source and section from %1$s to %2$s, counted from the daily counters. A section with only one source is a gap: it rests on one outlet alone.', 'cross-source-fact-check' ), $from, $to ) ) . '</p>';
+		if ( ! $table['sources'] ) {
+			echo '<p>' . esc_html__( 'No articles in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$sections = array_slice( $table['sections'], 0, 12 );
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Source', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Articles', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $sections as $section ) {
+			echo '<th scope="col">' . esc_html( '' === $section ? __( '(no section)', 'cross-source-fact-check' ) : $section ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $table['sources'] as $source ) {
+			echo '<tr><td>' . esc_html( (string) $source['name'] ) . '</td><td>' . (int) $source['total'] . '</td>';
+			foreach ( $sections as $section ) {
+				$n = (int) ( $source['counts'][ $section ] ?? 0 );
+				echo '<td>' . ( $n > 0 ? (int) $n : '–' ) . '</td>';
+			}
+			echo '</tr>';
+		}
+		echo '</tbody></table>';
+		if ( count( $table['sections'] ) > count( $sections ) ) {
+			/* translators: %d: number of sections not shown */
+			echo '<p class="description">' . esc_html( sprintf( __( '%d further sections are not shown in the table.', 'cross-source-fact-check' ), count( $table['sections'] ) - count( $sections ) ) ) . '</p>';
+		}
+		echo '<h3>' . esc_html__( 'Sections with one source', 'cross-source-fact-check' ) . '</h3>';
+		if ( ! $table['gaps'] ) {
+			echo '<p>' . esc_html__( 'Every section has at least two sources in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Only source', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $table['gaps'] as $section => $names ) {
+			echo '<tr><td>' . esc_html( '' === $section ? __( '(no section)', 'cross-source-fact-check' ) : $section ) . '</td><td>' . esc_html( implode( ', ', $names ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+	/**
+	 * W6: distribution of the articles by country, owner, funding and type, for the period, per section and per week.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_distribution( int $days ): void {
+		list( $from, $to, $days ) = self::period( $days, time() );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only selection.
+		$attr = isset( $_GET['attr'] ) ? sanitize_key( wp_unslash( $_GET['attr'] ) ) : 'country';
+		// phpcs:enable
+		if ( ! in_array( $attr, Distribution::KEYS, true ) ) {
+			$attr = 'country';
+		}
+		$labels     = array(
+			'country'   => __( 'Country', 'cross-source-fact-check' ),
+			'owner'     => __( 'Owner', 'cross-source-fact-check' ),
+			'financing' => __( 'Funding', 'cross-source-fact-check' ),
+			'genre'     => __( 'Type', 'cross-source-fact-check' ),
+		);
+		$rows       = Evaluation::stored( $days );
+		$daily      = Table::rows( $from, $to );
+		$attributes = self::source_attributes( array_values( array_unique( array_merge( self::source_ids( $rows ), self::source_ids( $daily ) ) ) ) );
+		$label      = static fn( string $value ): string => '' === $value ? __( '(not set)', 'cross-source-fact-check' ) : $value;
+
+		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="distribution">';
+		self::period_select( $days );
+		echo ' <select name="attr">';
+		foreach ( $labels as $key => $text ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $attr, $key, false ) . '>' . esc_html( $text ) . '</option>';
+		}
+		echo '</select> <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button></form>';
+		/* translators: 1: attribute, 2: from date, 3: to date */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Distribution of the articles by %1$s from %2$s to %3$s. Sources without the attribute count as "not set". A share is only shown from 20 articles; the weekly figures come from the daily counters.', 'cross-source-fact-check' ), strtolower( $labels[ $attr ] ), $from, $to ) ) . '</p>';
+		$values = Distribution::by_value( $rows, $attributes, $attr );
+		if ( ! $values ) {
+			echo '<p>' . esc_html__( 'No articles in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html( $labels[ $attr ] ) . '</th><th scope="col">' . esc_html__( 'Articles', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Sources', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Share', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $values as $value ) {
+			echo '<tr><td>' . esc_html( $label( (string) $value['value'] ) ) . '</td><td>' . (int) $value['articles'] . '</td><td>' . (int) $value['events'] . '</td><td>' . (int) $value['sources'] . '</td><td>' . esc_html( self::pct( $value['share'] ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+
+		echo '<h3>' . esc_html__( 'By section', 'cross-source-fact-check' ) . '</h3>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html( $labels[ $attr ] ) . '</th><th scope="col">' . esc_html__( 'Articles', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Events', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( Distribution::by_section( $rows, $attributes, $attr ) as $group ) {
+			$shown = array_slice( $group['values'], 0, 6 );
+			foreach ( $shown as $value ) {
+				echo '<tr><td>' . esc_html( '' === $group['ressort'] ? __( '(no section)', 'cross-source-fact-check' ) : $group['ressort'] ) . '</td><td>' . esc_html( $label( (string) $value['value'] ) ) . '</td><td>' . (int) $value['articles'] . '</td><td>' . (int) $value['events'] . '</td></tr>';
+			}
+			if ( count( $group['values'] ) > count( $shown ) ) {
+				/* translators: 1: number of values, 2: section */
+				echo '<tr><td>' . esc_html( '' === $group['ressort'] ? __( '(no section)', 'cross-source-fact-check' ) : $group['ressort'] ) . '</td><td colspan="3"><em>' . esc_html( sprintf( __( '%1$d further values in %2$s are not shown.', 'cross-source-fact-check' ), count( $group['values'] ) - count( $shown ), '' === $group['ressort'] ? __( '(no section)', 'cross-source-fact-check' ) : $group['ressort'] ) ) . '</em></td></tr>';
+			}
+		}
+		echo '</tbody></table>';
+
+		echo '<h3>' . esc_html__( 'By week', 'cross-source-fact-check' ) . '</h3>';
+		$weeks = Distribution::by_week( $daily, $attributes, $attr );
+		if ( ! $weeks ) {
+			echo '<p>' . esc_html__( 'No daily counters in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$columns = array();
+		foreach ( $weeks as $week ) {
+			foreach ( $week['values'] as $value => $n ) {
+				$columns[ $value ] = (int) ( $columns[ $value ] ?? 0 ) + (int) $n;
+			}
+		}
+		arsort( $columns );
+		$all_columns = count( $columns );
+		$columns     = array_slice( $columns, 0, 10, true );
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Week', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $columns as $value => $n ) {
+			echo '<th scope="col">' . esc_html( $label( (string) $value ) ) . '</th>';
+		}
+		echo '<th scope="col">' . esc_html__( 'Articles', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $weeks as $week ) {
+			echo '<tr><td>' . esc_html( (string) $week['week'] ) . '</td>';
+			foreach ( $columns as $value => $n ) {
+				$count = (int) ( $week['values'][ $value ] ?? 0 );
+				echo '<td>' . ( $count > 0 ? (int) $count : '–' ) . '</td>';
+			}
+			echo '<td>' . (int) $week['total'] . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		if ( $all_columns > count( $columns ) ) {
+			/* translators: %d: number of values not shown */
+			echo '<p class="description">' . esc_html( sprintf( __( '%d further values are not shown in the weekly table.', 'cross-source-fact-check' ), $all_columns - count( $columns ) ) ) . '</p>';
+		}
+	}
+	/**
+	 * One rating cell: count and share, "–" for none. Shares stay hidden below the minimum.
+	 *
+	 * @param int        $count Count.
+	 * @param float|null $share Share 0..1.
+	 */
+	private static function rating_cell( int $count, ?float $share ): string {
+		if ( $count <= 0 ) {
+			return '–';
+		}
+		return null === $share ? (string) $count : $count . ' (' . self::pct( $share ) . ')';
+	}
+
+	/**
+	 * W8: overall ratings of the checked events per week and section.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_ratings( int $days ): void {
+		list( $from, $to, $days ) = self::period( $days, time() );
+		$start                    = (int) strtotime( $from . ' 00:00:00 UTC' );
+		$end                      = (int) strtotime( $to . ' 00:00:00 UTC' ) + DAY_IN_SECONDS;
+		$events                   = Ratings::rows( $start, $end );
+		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="ratings">';
+		self::period_select( $days );
+		echo ' <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button></form>';
+		/* translators: 1: from date, 2: to date */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Overall rating of the checked events from %1$s to %2$s, per week and section. A share is only shown from 20 checked events; below that the table names the count only.', 'cross-source-fact-check' ), $from, $to ) ) . '</p>';
+		if ( ! $events ) {
+			echo '<p>' . esc_html__( 'No checked events in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$weeks    = Ratings::by_week( $events );
+		$sections = Ratings::by_section( $events );
+		$keys     = Ratings::keys( array_merge( $weeks, $sections ) );
+
+		echo '<h3>' . esc_html__( 'By week', 'cross-source-fact-check' ) . '</h3>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Week', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $keys as $key ) {
+			echo '<th scope="col">' . esc_html( Rating::label( $key ) ) . '</th>';
+		}
+		echo '<th scope="col">' . esc_html__( 'Checked events', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $weeks as $week ) {
+			echo '<tr><td>' . esc_html( (string) $week['week'] ) . '</td>';
+			foreach ( $keys as $key ) {
+				echo '<td>' . esc_html( self::rating_cell( (int) ( $week['counts'][ $key ] ?? 0 ), $week['shares'][ $key ] ?? null ) ) . '</td>';
+			}
+			echo '<td>' . (int) $week['total'] . '</td></tr>';
+		}
+		echo '</tbody></table>';
+
+		echo '<h3>' . esc_html__( 'By section', 'cross-source-fact-check' ) . '</h3>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $keys as $key ) {
+			echo '<th scope="col">' . esc_html( Rating::label( $key ) ) . '</th>';
+		}
+		echo '<th scope="col">' . esc_html__( 'Checked events', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $sections as $section ) {
+			echo '<tr><td>' . esc_html( '' === $section['ressort'] ? __( '(no section)', 'cross-source-fact-check' ) : $section['ressort'] ) . '</td>';
+			foreach ( $keys as $key ) {
+				echo '<td>' . esc_html( self::rating_cell( (int) ( $section['counts'][ $key ] ?? 0 ), $section['shares'][ $key ] ?? null ) ) . '</td>';
+			}
+			echo '<td>' . (int) $section['total'] . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+	/**
+	 * W9: where the featured images of the published posts come from, with the estimated cost per AI image.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_pictures( int $days ): void {
+		list( $from, $to, $days ) = self::period( $days, time() );
+		$start                    = (int) strtotime( $from . ' 00:00:00 UTC' );
+		$end                      = (int) strtotime( $to . ' 00:00:00 UTC' ) + DAY_IN_SECONDS;
+		$figures                  = Pictures::figures( Pictures::rows( $start, $end ), Pictures::prices() );
+		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="pictures">';
+		self::period_select( $days );
+		echo ' <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button></form>';
+		/* translators: 1: from date, 2: to date */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Featured images of the posts published from %1$s to %2$s. A share is only shown from 20 posts. The cost is an estimate from the remembered price list; no request is made for it.', 'cross-source-fact-check' ), $from, $to ) ) . '</p>';
+		if ( 0 === $figures['total'] ) {
+			echo '<p>' . esc_html__( 'No published posts in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$labels = array(
+			'source'  => __( 'Image of a source', 'cross-source-fact-check' ),
+			'commons' => __( 'Wikimedia Commons', 'cross-source-fact-check' ),
+			'ai'      => __( 'AI image', 'cross-source-fact-check' ),
+			'focus'   => __( 'Focus topic image', 'cross-source-fact-check' ),
+			'default' => __( 'Default image', 'cross-source-fact-check' ),
+			'other'   => __( 'Set by hand', 'cross-source-fact-check' ),
+			'none'    => __( 'No image', 'cross-source-fact-check' ),
+		);
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Kind', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Posts', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Share', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( Pictures::KINDS as $kind ) {
+			echo '<tr><td>' . esc_html( $labels[ $kind ] ) . '</td><td>' . (int) $figures['kinds'][ $kind ] . '</td><td>' . esc_html( self::pct( $figures['shares'][ $kind ] ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+
+		echo '<h3>' . esc_html__( 'AI images', 'cross-source-fact-check' ) . '</h3>';
+		/* translators: 1: number of AI images, 2: number with a known price, 3: number without a known price, 4: estimated cost, 5: cost per image */
+		echo '<p>' . esc_html( sprintf( __( 'AI images: %1$d, with a known price: %2$d, without a known price: %3$d, estimated cost: %4$s USD, per image: %5$s USD.', 'cross-source-fact-check' ), (int) $figures['ai']['images'], (int) $figures['ai']['known'], (int) $figures['ai']['unknown'], null === $figures['ai']['cost'] ? '–' : number_format_i18n( (float) $figures['ai']['cost'], 2 ), null === $figures['ai']['per_image'] ? '–' : number_format_i18n( (float) $figures['ai']['per_image'], 3 ) ) ) . '</p>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Provider', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Model', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Images', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'With a known price', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Cost (USD)', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Per image (USD)', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		if ( ! $figures['providers'] ) {
+			echo '<tr><td colspan="6">' . esc_html__( 'No AI images in this period.', 'cross-source-fact-check' ) . '</td></tr>';
+		}
+		foreach ( $figures['providers'] as $provider ) {
+			$known = (int) $provider['known'];
+			echo '<tr><td>' . esc_html( (string) $provider['provider'] ) . '</td><td>' . esc_html( (string) $provider['model'] ) . '</td><td>' . (int) $provider['images'] . '</td><td>' . (int) $known . '</td><td>' . ( $known > 0 ? esc_html( number_format_i18n( (float) $provider['cost'], 2 ) ) : '–' ) . '</td><td>' . ( $known > 0 ? esc_html( number_format_i18n( (float) $provider['cost'] / $known, 3 ) ) : '–' ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		echo '<p class="description">' . esc_html__( 'The default image and "no image" are the visible trace of excluded topics and failed steps; the reason is not stored per post. The figures are key figures, not a judgement of the sources.', 'cross-source-fact-check' ) . '</p>';
 	}
 }
