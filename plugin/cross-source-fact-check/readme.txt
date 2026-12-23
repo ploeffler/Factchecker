@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.18.0
+Stable tag: 1.19.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -25,8 +25,11 @@ Cross-Source Fact Check (short: Factchecker) reads any number of RSS feeds and w
 * **Ticker, top keywords, related reports:** breaking news as a running ticker above the header, a "Top keywords" block and shortcode `[factchecker_keywords]` with aliases, "Related reports" as block, widget and shortcode `[factchecker_related]`.
 * **Focus topics:** long-running topics with their own archive page, a "Focus" block, `[factchecker_focus]` and `[factchecker_focus_running]`; the block offers three designs (A, B, C) with previews and the shortcode takes `design="a|b|c"` (B is the default: small picture on the left, title and first sentence next to it, events across the full width); the AI can suggest a topic for a post, you confirm it.
 * **Front page limits and source archive:** limit how many posts of one source or section show up in a row (also in blocks, widgets and shortcodes: `per_source`, `per_ressort`, `mix`) and a page with all posts of a source.
+* **Featured images:** a sortable chain of stages picks the picture: image of the source (only with approved rights), free picture from Wikimedia Commons, AI image, image of the focus topic the post belongs to, default image. The default image is fixed at the end, sensitive topics only use the source image and the default image, and a picture you set yourself is never replaced.
 * **Approval:** per section, posts can wait for approval by an editor; breaking news is never held back.
-* **Source statistics** (nightly), a "How it works" page, tool log and cost limits for tools (MCP).
+* **Official confirmation:** reports of alert feeds (authorities, weather services) are assigned to an existing event and shown as an official confirmation in the event list and on the post.
+* **Source evaluation:** key figures per source — statements, articles, quality, same wording, speed, section coverage, countries and owners, ratings over time and images with the estimated AI costs — with filters by section, folder, language and country, sorting, CSV export, 30 against 90 days and a single-source view with the daily history, the same-wording pairs and the events the source reported first. A share appears from 20 cases only. Plus a "How it works" page, the tool log and cost limits for tools (MCP).
+* **Blocksy:** with the Blocksy theme the start page and single posts can be switched to the plugin layout in the Customizer, each with a preview tile next to the theme's own choice, and the header builder gets five elements of the plugin: breaking news ticker, fact-check traffic light, focus topic choice, language switch and search with a prefilter.
 * **Connections:** one page for every service the plugin talks to. AI providers (Ollama local, Anthropic, OpenAI, any OpenAI-compatible server, OpenHands), image services (fal.ai, OpenAI Images) and optional fetch and search services (Yep, Tavily, Apify), each with status, daily limit and last error. Services that cost money only run once you set a limit.
 
 The rating is an automatic consistency and evidence check across the sources collected. It is not an independent determination of truth.
@@ -88,6 +91,27 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.19.0 =
+* New: the page "Source evaluation" shows key figures per source: statements, articles, quality, same wording, speed, section coverage, countries and owners, ratings over time and images with the estimated AI costs.
+* New: the key figures are calculated at night (04:40 UTC) and stored in the table `stat_report`; a button recalculates them right away. The page reads the stored figures instead of the raw data.
+* New: the page filters by section, folder, language and country; sorting and the CSV export follow the filters. A note on the data volume names sources, articles and statements, and the 30-day period stands next to a comparison with 90 days.
+* New: one source opens with its own view: the daily history, the same-wording pairs in both directions and the events the source reported first, with the lead of the other sources in minutes.
+* New: further evaluations: section coverage per source with the sections that rest on one outlet, countries and owners, ratings over time per week and section, and images by origin with the estimated cost of the AI images.
+* New: the image chain is a sortable list of stages with checkbox and arrows; the default image is fixed at the end and a preset only fills the list in. A one-time migration takes the switches of 1.18 over and keeps the previous chain; below the list the chain is shown as a preview.
+* New: the image of the focus topic a post belongs to is a stage before the default image; it is stored in the media library with the topic as credit.
+* New: alert reports are assigned to an existing event and shown as an official confirmation in the event list as well; before, only the post and the backend event page showed it.
+* New: the OpenHands tab shows the credit balance and the sandbox starts of the day; the start counter is kept per day, so the starts of an earlier day do not block a start today.
+* New: the OpenHands tab shows the running sessions against the limit of 5 and the model handed over at the last start; a changed model setting asks for "Rebuild" instead of switching silently.
+* New: the run wakes the sandbox itself before the stages begin, so it starts next to the feed fetch.
+* New: with the Blocksy theme the Customizer offers "FactChecker Start Page" next to the theme's own choice, with a preview tile. The automatic output of the feed can be switched off when you place the shortcode or the block yourself.
+* New: the single post layout is a Customizer choice as well: "FactChecker Post" replaces the theme layout of a single blog post with the plugin layout (title, date and author, featured image, check report). Pages, archives and other post types keep their theme layout.
+* New: five elements for the Blocksy header builder: breaking news ticker, fact-check traffic light with the overall rating of the checked events, focus topic choice, language switch and search with a prefilter by section and focus topic. Each element brings its own options into the header builder.
+* New: interface translations for all shipped languages include the new texts.
+* Changed: the database schema is now 11 with the tables `stat_pairs`, `stat_claims`, `stat_clusters` and `stat_report`; the daily counters and the cluster assignment of a check are stored permanently.
+* Changed: the plugin registers its own element folder with the Blocksy header builder, so its elements sit next to the theme's own and keep their IDs when saving.
+* Fixed: the image size choice at fal.ai stayed empty; the three sizes are selectable again in the dropdown.
+* Internal: a test bench for MCP and the managed agent with a hard daily limit of 5 EUR and masked keys; decisions for 2.0 and CAP test fixtures.
 
 = 1.18.0 =
 * New: the start page grid `[factchecker_home_feed]` takes options for the number of rows, the cycle, the columns, image, title, subtitle and date as well as a filter by section and focus topic; the same grid is available as the block `factchecker/home-feed` with a sidebar.
@@ -295,6 +319,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.19.0 =
+The page "Source evaluation" with key figures per source (section coverage, countries and owners, ratings over time, images and AI image costs, single-source view with history), a sortable image chain with the focus topic image as a stage, the official confirmation of alert reports in the event list, credit balance and sessions in the OpenHands tab, the sandbox woken before the run, and the Blocksy start page, the single post layout and five header elements as Customizer and header builder choices. The database schema goes to 11 with four new tables; existing posts and checks stay readable. The new texts are AI translations in every language and can be reviewed by a native speaker.
 
 = 1.18.0 =
 New start page grid as block and shortcode with filters by section and focus topic, a "Runs" tab, stage 3 with claim type, second check, cache and pending state, stage 5 with editorial feedback and hiding claims, external evidence search with an allowlist and a 1 EUR daily cap, and one event for different spellings of a place. The database schema goes to 9 with two new tables; existing posts and checks stay readable. The person rule for images is off by default. The new texts are AI translations in every language and can be reviewed by a native speaker.

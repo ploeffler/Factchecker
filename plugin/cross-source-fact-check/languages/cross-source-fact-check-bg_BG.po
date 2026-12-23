@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Bulgarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T17:28:56+00:00\n"
+"PO-Revision-Date: 2026-12-23T23:20:36+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -37,16 +37,21 @@ msgstr "ploeffler"
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:42
 #: src/Admin/EventsPage.php:411
-#: src/Admin/StatsPage.php:329
-#: src/Admin/StatsPage.php:333
-#: src/Admin/StatsPage.php:355
-#: src/Admin/StatsPage.php:359
+#: src/Admin/StatsPage.php:496
+#: src/Admin/StatsPage.php:668
+#: src/Admin/StatsPage.php:672
+#: src/Admin/StatsPage.php:694
+#: src/Admin/StatsPage.php:698
+#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:839
 msgid "Events"
 msgstr "Събития"
 
 #: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:139
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:266
+#: src/Admin/StatsPage.php:574
+#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:832
 #: src/Display/Sidebar.php:68
 #: src/Display/SourceArchive.php:47
 #: src/Sources/SourcePostType.php:28
@@ -68,7 +73,7 @@ msgstr "Импорт / експорт"
 
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:108
-#: src/Admin/SettingsPage.php:1151
+#: src/Admin/SettingsPage.php:1176
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
@@ -76,8 +81,8 @@ msgstr "Настройки"
 
 #: src/Admin/Branding.php:51
 #: src/Admin/ConnectionsPage.php:68
-#: src/Admin/ConnectionsPage.php:819
-#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:859
+#: src/Admin/ConnectionsPage.php:909
 msgid "Connections"
 msgstr "Връзки"
 
@@ -128,7 +133,7 @@ msgstr "OK"
 
 #: src/Admin/ConnectionsPage.php:134
 #: src/Admin/EventsPage.php:257
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 msgid "Error"
 msgstr "Грешка"
 
@@ -188,17 +193,40 @@ msgstr "собствен брояч"
 msgid "Limit missing"
 msgstr "Липсва лимит"
 
+#: src/Admin/ConnectionsPage.php:264
+#, php-format
+msgid "credit %s"
+msgstr "Кредит %s"
+
+#: src/Admin/ConnectionsPage.php:269
+msgid "Sandbox starts and credit: not read yet. Press \"Check\"."
+msgstr "Стартирания на sandbox и кредит: още не са прочетени. Натиснете „Провери“."
+
+#. translators: 1: starts left, 2: daily limit
+#: src/Admin/ConnectionsPage.php:279
+#: src/Admin/ConnectionsPage.php:1418
+#, php-format
+msgid "%1$s of %2$s sandbox start left today"
+msgid_plural "%1$s of %2$s sandbox starts left today"
+msgstr[0] "%1$s от %2$s стартиране на sandbox остава днес"
+msgstr[1] "%1$s от %2$s стартирания на sandbox остават днес"
+
 #. translators: %d: milliseconds
-#: src/Admin/ConnectionsPage.php:270
+#: src/Admin/ConnectionsPage.php:305
 #, php-format
 msgid "%d ms"
 msgstr "%d ms"
 
-#: src/Admin/ConnectionsPage.php:295
+#: src/Admin/ConnectionsPage.php:317
+#: src/Admin/ConnectionsPage.php:1425
+msgid "No sandbox start left today. Running sessions stay usable."
+msgstr "Днес не остава стартиране на sandbox. Активните сесии остават използваеми."
+
+#: src/Admin/ConnectionsPage.php:335
 msgid "Limit taken over from the update, please review."
 msgstr "Лимитът е взет от актуализацията, моля, прегледайте го."
 
-#: src/Admin/ConnectionsPage.php:398
+#: src/Admin/ConnectionsPage.php:438
 #: src/Admin/EventsPage.php:321
 #: src/Admin/EventsPage.php:342
 #: src/Admin/HelpPage.php:44
@@ -207,8 +235,8 @@ msgstr "Лимитът е взет от актуализацията, моля, 
 #: src/Admin/SourcesAdmin.php:992
 #: src/Admin/SourcesAdmin.php:1045
 #: src/Admin/SourcesDrawer.php:114
-#: src/Admin/StatsPage.php:85
-#: src/Admin/StatsPage.php:102
+#: src/Admin/StatsPage.php:192
+#: src/Admin/StatsPage.php:208
 #: src/Admin/WebSourcesAdmin.php:130
 #: src/Admin/WebSourcesAdmin.php:192
 #: src/Connectors/Admin.php:197
@@ -222,328 +250,329 @@ msgstr "Лимитът е взет от актуализацията, моля, 
 msgid "You are not allowed to do this."
 msgstr "Нямате право да правите това."
 
-#: src/Admin/ConnectionsPage.php:438
-#: src/Admin/ConnectionsPage.php:481
-#: src/Admin/ConnectionsPage.php:511
-#: src/Admin/ConnectionsPage.php:525
-#: src/Admin/ConnectionsPage.php:540
-#: src/Admin/ConnectionsPage.php:569
-#: src/Admin/ConnectionsPage.php:748
+#: src/Admin/ConnectionsPage.php:478
+#: src/Admin/ConnectionsPage.php:521
+#: src/Admin/ConnectionsPage.php:551
+#: src/Admin/ConnectionsPage.php:565
+#: src/Admin/ConnectionsPage.php:580
+#: src/Admin/ConnectionsPage.php:609
+#: src/Admin/ConnectionsPage.php:788
 msgid "Connection not found."
 msgstr "Връзката не е намерена."
 
-#: src/Admin/ConnectionsPage.php:443
+#: src/Admin/ConnectionsPage.php:483
 #: src/Admin/HelpPage.php:93
 #: src/Admin/SourcesDrawer.php:68
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Запазено."
 
-#: src/Admin/ConnectionsPage.php:457
+#: src/Admin/ConnectionsPage.php:497
 msgid "Unknown kind of connection."
 msgstr "Непознат вид връзка."
 
-#: src/Admin/ConnectionsPage.php:460
+#: src/Admin/ConnectionsPage.php:500
 msgid "Connection added. Enter the key and set a limit."
 msgstr "Връзката е добавена. Въведете ключа и задайте лимит."
 
-#: src/Admin/ConnectionsPage.php:470
+#: src/Admin/ConnectionsPage.php:510
 msgid "Connection removed."
 msgstr "Връзката е премахната."
 
-#: src/Admin/ConnectionsPage.php:484
+#: src/Admin/ConnectionsPage.php:524
 msgid "This connection is now in use."
 msgstr "Тази връзка вече се използва."
 
-#: src/Admin/ConnectionsPage.php:497
+#: src/Admin/ConnectionsPage.php:537
 msgid "Unknown currency."
 msgstr "Непозната валута."
 
-#: src/Admin/ConnectionsPage.php:501
+#: src/Admin/ConnectionsPage.php:541
 msgid "Currency saved."
 msgstr "Валутата е запазена."
 
-#: src/Admin/ConnectionsPage.php:515
+#: src/Admin/ConnectionsPage.php:555
 msgid "Key and rights checked."
 msgstr "Ключът и правата са проверени."
 
-#: src/Admin/ConnectionsPage.php:530
+#: src/Admin/ConnectionsPage.php:570
 msgid "Connector tested with OpenAI."
 msgstr "Конекторът е тестван с OpenAI."
 
-#: src/Admin/ConnectionsPage.php:559
+#: src/Admin/ConnectionsPage.php:599
 msgid "Connectors checked."
 msgstr "Конекторите са проверени."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:577
+#: src/Admin/ConnectionsPage.php:617
 #, php-format
 msgid "Fetched: %d posts."
 msgstr "Изтеглени: %d публикации."
 
-#: src/Admin/ConnectionsPage.php:584
+#: src/Admin/ConnectionsPage.php:624
 msgid "A new pickup key was created. It is shown once below; the old key no longer works."
 msgstr "Създаден е нов ключ за изтегляне. Показва се само веднъж по-долу; старият ключ вече не работи."
 
 #. translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:590
+#: src/Admin/ConnectionsPage.php:630
 #, php-format
 msgid "Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued."
 msgstr "Сравнено. Липсват там: %1$d, различни: %2$d, за кошчето: %3$d, почистени: %4$d. Поправките са поставени в опашката."
 
 #. translators: %d: number of entries
-#: src/Admin/ConnectionsPage.php:597
+#: src/Admin/ConnectionsPage.php:637
 #, php-format
 msgid "%d entries are tried again."
 msgstr "%d записа се опитват отново."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:601
+#: src/Admin/ConnectionsPage.php:641
 #, php-format
 msgid "%d posts are queued for transfer."
 msgstr "%d публикации са поставени в опашката за прехвърляне."
 
 #. translators: 1: sent, 2: failed
-#: src/Admin/ConnectionsPage.php:605
+#: src/Admin/ConnectionsPage.php:645
 #, php-format
 msgid "Sent: %1$d, failed: %2$d."
 msgstr "Изпратени: %1$d, неуспешни: %2$d."
 
 #. translators: %d: failures in a row
-#: src/Admin/ConnectionsPage.php:618
+#: src/Admin/ConnectionsPage.php:658
 #, php-format
 msgid "Error: the last %d transfers in a row failed."
 msgstr "Грешка: последните %d прехвърляния поред са неуспешни."
 
-#: src/Admin/ConnectionsPage.php:620
+#: src/Admin/ConnectionsPage.php:660
 msgid "Warning: a transfer failed; it is tried again automatically."
 msgstr "Предупреждение: прехвърляне е неуспешно; ще бъде опитано отново автоматично."
 
 #. translators: 1: queued, 2: waiting for retry
-#: src/Admin/ConnectionsPage.php:626
+#: src/Admin/ConnectionsPage.php:666
 #, php-format
 msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
 msgstr "В опашката: %1$d. Спрени след твърде много опити: %2$d."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:629
+#: src/Admin/ConnectionsPage.php:669
 #, php-format
 msgid "Last successful transfer: %s."
 msgstr "Последно успешно прехвърляне: %s."
 
-#: src/Admin/ConnectionsPage.php:651
-#: src/Admin/ConnectionsPage.php:698
+#: src/Admin/ConnectionsPage.php:691
+#: src/Admin/ConnectionsPage.php:738
 #: src/Mirror/Display.php:73
 msgid "Transfer"
 msgstr "Прехвърляне"
 
-#: src/Admin/ConnectionsPage.php:662
+#: src/Admin/ConnectionsPage.php:702
 msgid "Create pickup key"
 msgstr "Създаване на ключ за изтегляне"
 
-#: src/Admin/ConnectionsPage.php:662
+#: src/Admin/ConnectionsPage.php:702
 msgid "Create a new pickup key"
 msgstr "Създаване на нов ключ за изтегляне"
 
-#: src/Admin/ConnectionsPage.php:664
+#: src/Admin/ConnectionsPage.php:704
 msgid "Send now"
 msgstr "Изпращане сега"
 
-#: src/Admin/ConnectionsPage.php:665
+#: src/Admin/ConnectionsPage.php:705
 msgid "Retry"
 msgstr "Опитай отново"
 
-#: src/Admin/ConnectionsPage.php:666
+#: src/Admin/ConnectionsPage.php:706
 msgid "Queue all posts"
 msgstr "Постави всички публикации в опашката"
 
-#: src/Admin/ConnectionsPage.php:667
+#: src/Admin/ConnectionsPage.php:707
 msgid "Compare now"
 msgstr "Сравни сега"
 
-#: src/Admin/ConnectionsPage.php:671
+#: src/Admin/ConnectionsPage.php:711
 msgid "Pickup key (shown once, enter it on the display instance):"
 msgstr "Ключ за изтегляне (показва се само веднъж, въведете го в екземпляра за показване):"
 
 #. translators: 1: date and time, 2: missing, 3: different, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:678
+#: src/Admin/ConnectionsPage.php:718
 #, php-format
 msgid "Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d."
 msgstr "Последно сравнение: %1$s. Липсват там: %2$d, различни: %3$d, почистени: %4$d."
 
-#: src/Admin/ConnectionsPage.php:685
+#: src/Admin/ConnectionsPage.php:725
 msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
 msgstr "Промените се изпращат около минута след като са направени. Изтриването на публикация тук я премества в кошчето на екземпляра за показване. Промените в екземпляра за показване се презаписват."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:742
 #, php-format
 msgid "Last successful pull: %s."
 msgstr "Последно успешно изтегляне: %s."
 
-#: src/Admin/ConnectionsPage.php:707
+#: src/Admin/ConnectionsPage.php:747
 msgid "Posts are fetched every 15 minutes. What is changed here is overwritten by the executor."
 msgstr "Публикациите се изтеглят на всеки 15 минути. Промените, направени тук, се презаписват от изпълнителя."
 
-#: src/Admin/ConnectionsPage.php:713
+#: src/Admin/ConnectionsPage.php:753
 #: src/Admin/SourcesDrawer.php:168
 msgid "Fetch now"
 msgstr "Изтегли сега"
 
-#: src/Admin/ConnectionsPage.php:728
+#: src/Admin/ConnectionsPage.php:768
 msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
 msgstr "Нищо не е изградено наново: първо потвърдете новия sandbox и новата основна сесия."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:734
+#: src/Admin/ConnectionsPage.php:774
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Създадени са пясъчникът %1$s и опорният разговор %2$s."
 
 #. translators: %s: sandbox id
-#: src/Admin/ConnectionsPage.php:753
+#: src/Admin/ConnectionsPage.php:793
 #, php-format
 msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
 msgstr "Sandbox %s се събужда. „Провери ключа и правата“ показва новото състояние."
 
-#: src/Admin/ConnectionsPage.php:807
-#: src/Admin/ConnectionsPage.php:830
+#: src/Admin/ConnectionsPage.php:847
+#: src/Admin/ConnectionsPage.php:870
 msgid "Overview"
 msgstr "Общ преглед"
 
-#: src/Admin/ConnectionsPage.php:808
+#: src/Admin/ConnectionsPage.php:848
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Конектори"
 
-#: src/Admin/ConnectionsPage.php:809
-#: src/Admin/ConnectionsPage.php:1136
-#: src/Admin/ConnectionsPage.php:1702
+#: src/Admin/ConnectionsPage.php:849
+#: src/Admin/ConnectionsPage.php:1176
+#: src/Admin/ConnectionsPage.php:1819
 msgid "Currency"
 msgstr "Валута"
 
-#: src/Admin/ConnectionsPage.php:825
+#: src/Admin/ConnectionsPage.php:865
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "Платените услуги работят само след като е зададен лимит. Проверките тук са безплатни. Ключовете никога не се показват отново след запазване."
 
-#: src/Admin/ConnectionsPage.php:887
+#: src/Admin/ConnectionsPage.php:927
 msgid "No connection yet. Add one below."
 msgstr "Все още няма връзка. Добавете такава по-долу."
 
-#: src/Admin/ConnectionsPage.php:894
-#: src/Admin/StatsPage.php:306
+#: src/Admin/ConnectionsPage.php:934
+#: src/Admin/StatsPage.php:645
 msgid "Connection"
 msgstr "Връзка"
 
-#: src/Admin/ConnectionsPage.php:895
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/ConnectionsPage.php:935
+#: src/Admin/SettingsPage.php:989
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Състояние"
 
-#: src/Admin/ConnectionsPage.php:896
+#: src/Admin/ConnectionsPage.php:936
 msgid "Account, model, response time"
 msgstr "Акаунт, модел, време за отговор"
 
-#: src/Admin/ConnectionsPage.php:897
+#: src/Admin/ConnectionsPage.php:937
 msgid "Balance or limit"
 msgstr "Баланс или лимит"
 
-#: src/Admin/ConnectionsPage.php:898
+#: src/Admin/ConnectionsPage.php:938
 msgid "Last error"
 msgstr "Последна грешка"
 
-#: src/Admin/ConnectionsPage.php:899
+#: src/Admin/ConnectionsPage.php:939
 msgid "Actions"
 msgstr "Действия"
 
-#: src/Admin/ConnectionsPage.php:910
-#: src/Admin/ConnectionsPage.php:983
+#: src/Admin/ConnectionsPage.php:950
+#: src/Admin/ConnectionsPage.php:1023
 msgid "in use"
 msgstr "в употреба"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:913
+#: src/Admin/ConnectionsPage.php:953
 #, php-format
 msgid "Linked: %s"
 msgstr "Свързано: %s"
 
-#: src/Admin/ConnectionsPage.php:920
-#: src/Admin/ConnectionsPage.php:1169
+#: src/Admin/ConnectionsPage.php:960
+#: src/Admin/ConnectionsPage.php:1209
 #: src/Run/RunLog.php:33
 msgid "Check"
 msgstr "Проверка"
 
-#: src/Admin/ConnectionsPage.php:925
+#: src/Admin/ConnectionsPage.php:965
 msgid "Check all"
 msgstr "Провери всички"
 
-#: src/Admin/ConnectionsPage.php:971
+#: src/Admin/ConnectionsPage.php:1011
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Тези директни връзки са заместителят. Приставката първо опитва конекторите (вижте Конектори) и използва тях само когато никой конектор не може да отговори. Директните връзки ще бъдат премахнати в по-късна версия."
 
-#: src/Admin/ConnectionsPage.php:995
+#: src/Admin/ConnectionsPage.php:1035
 msgid "No connection of this kind yet."
 msgstr "Все още няма връзка от този вид."
 
-#: src/Admin/ConnectionsPage.php:1001
+#: src/Admin/ConnectionsPage.php:1041
 msgid "Add a connection"
 msgstr "Добавяне на връзка"
 
-#: src/Admin/ConnectionsPage.php:1007
+#: src/Admin/ConnectionsPage.php:1047
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Име (по избор)"
 
-#: src/Admin/ConnectionsPage.php:1008
+#: src/Admin/ConnectionsPage.php:1048
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Добави"
 
-#: src/Admin/ConnectionsPage.php:1026
+#: src/Admin/ConnectionsPage.php:1066
 msgid "Token use per model"
 msgstr "Използване на токени по модел"
 
-#: src/Admin/ConnectionsPage.php:1028
-#: src/Admin/StatsPage.php:306
-#: src/Admin/StatsPage.php:369
-#: src/Admin/StatsPage.php:384
+#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:989
 #: src/Publish/Image/Fal.php:70
 #: src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Модел"
 
-#: src/Admin/ConnectionsPage.php:1029
-#: src/Admin/StatsPage.php:306
+#: src/Admin/ConnectionsPage.php:1069
+#: src/Admin/StatsPage.php:645
 msgid "Calls"
 msgstr "Заявки"
 
-#: src/Admin/ConnectionsPage.php:1030
+#: src/Admin/ConnectionsPage.php:1070
 msgid "Input tokens"
 msgstr "Входящи токени"
 
-#: src/Admin/ConnectionsPage.php:1031
+#: src/Admin/ConnectionsPage.php:1071
 msgid "Output tokens"
 msgstr "Изходящи токени"
 
-#: src/Admin/ConnectionsPage.php:1032
+#: src/Admin/ConnectionsPage.php:1072
 msgid "of which thinking"
 msgstr "от които разсъждение"
 
-#: src/Admin/ConnectionsPage.php:1033
+#: src/Admin/ConnectionsPage.php:1073
 msgid "Average cost per call"
 msgstr "Средна цена на заявка"
 
-#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1108
 msgid "Saving this form confirms it."
 msgstr "Запазването на този формуляр го потвърждава."
 
-#: src/Admin/ConnectionsPage.php:1076
+#: src/Admin/ConnectionsPage.php:1116
 msgid "Last error:"
 msgstr "Последна грешка:"
 
-#: src/Admin/ConnectionsPage.php:1093
+#: src/Admin/ConnectionsPage.php:1133
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
@@ -551,63 +580,63 @@ msgstr "Последна грешка:"
 msgid "Name"
 msgstr "Име"
 
-#: src/Admin/ConnectionsPage.php:1097
+#: src/Admin/ConnectionsPage.php:1137
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Включено"
 
-#: src/Admin/ConnectionsPage.php:1098
+#: src/Admin/ConnectionsPage.php:1138
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Използвай тази връзка (изключването запазва ключа)"
 
-#: src/Admin/ConnectionsPage.php:1107
+#: src/Admin/ConnectionsPage.php:1147
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "запазен – оставете празно, за да го запазите"
 
-#: src/Admin/ConnectionsPage.php:1109
+#: src/Admin/ConnectionsPage.php:1149
 msgid "Delete the saved key"
 msgstr "Изтрий запазения ключ"
 
-#: src/Admin/ConnectionsPage.php:1124
+#: src/Admin/ConnectionsPage.php:1164
 msgid "Limit: calls per day"
 msgstr "Лимит: заявки на ден"
 
-#: src/Admin/ConnectionsPage.php:1128
+#: src/Admin/ConnectionsPage.php:1168
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Тази услуга е платена и работи само след като е зададен лимит (заявки или сума)."
 
-#: src/Admin/ConnectionsPage.php:1128
+#: src/Admin/ConnectionsPage.php:1168
 msgid "Optional. This service runs without a limit."
 msgstr "По избор. Тази услуга работи без лимит."
 
-#: src/Admin/ConnectionsPage.php:1133
+#: src/Admin/ConnectionsPage.php:1173
 msgid "Limit: amount per day"
 msgstr "Лимит: сума на ден"
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1146
+#: src/Admin/ConnectionsPage.php:1186
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Приблизително: 1 USD = %1$s %2$s към %3$s (курсът при запазване)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1149
+#: src/Admin/ConnectionsPage.php:1189
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Доставчиците таксуват в щатски долари. Приблизително: 1 USD = %1$s %2$s към %3$s (вижте Валута по-долу)."
 
-#: src/Admin/ConnectionsPage.php:1162
+#: src/Admin/ConnectionsPage.php:1202
 #: src/Admin/HelpPage.php:113
 msgid "Position"
 msgstr "Позиция"
 
-#: src/Admin/ConnectionsPage.php:1164
+#: src/Admin/ConnectionsPage.php:1204
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Най-малкото число се опитва първо, останалите служат като резерва."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1168
+#: src/Admin/ConnectionsPage.php:1208
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
@@ -615,170 +644,175 @@ msgstr "Най-малкото число се опитва първо, оста�
 msgid "Save"
 msgstr "Запази"
 
-#: src/Admin/ConnectionsPage.php:1178
+#: src/Admin/ConnectionsPage.php:1218
 msgid "This connection is in use."
 msgstr "Тази връзка се използва."
 
-#: src/Admin/ConnectionsPage.php:1180
+#: src/Admin/ConnectionsPage.php:1220
 msgid "Use as the connection in use"
 msgstr "Използвай като текуща връзка"
 
-#: src/Admin/ConnectionsPage.php:1205
+#: src/Admin/ConnectionsPage.php:1245
 msgid "Remove this connection"
 msgstr "Премахни тази връзка"
 
-#: src/Admin/ConnectionsPage.php:1222
+#: src/Admin/ConnectionsPage.php:1262
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: пясъчник и опорен разговор"
 
-#: src/Admin/ConnectionsPage.php:1225
+#: src/Admin/ConnectionsPage.php:1265
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Още не е инициализирано. Инициализирането създава пясъчник и стартира върху него опорен разговор, който получава всички заявки за проверка."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1229
+#: src/Admin/ConnectionsPage.php:1269
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Пясъчник %1$s, опорен разговор %2$s."
 
-#: src/Admin/ConnectionsPage.php:1232
+#: src/Admin/ConnectionsPage.php:1272
 msgid "Open in OpenHands"
 msgstr "Отвори в OpenHands"
 
-#: src/Admin/ConnectionsPage.php:1244
+#: src/Admin/ConnectionsPage.php:1286
 msgid "Warm-up at run start:"
 msgstr "Загряване в началото на изпълнението:"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1248
+#: src/Admin/ConnectionsPage.php:1290
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Последен опит в %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1257
+#: src/Admin/ConnectionsPage.php:1299
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Отговорът се очаква от %s UTC. Докато чака, не се изпраща втора задача; закъснял отговор се взема при следващото изпълнение."
 
-#: src/Admin/ConnectionsPage.php:1266
+#: src/Admin/ConnectionsPage.php:1308
 msgid "Initialize"
 msgstr "Инициализирай"
 
-#: src/Admin/ConnectionsPage.php:1270
+#: src/Admin/ConnectionsPage.php:1312
 msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
 msgstr "Да, създай нов sandbox и нова основна сесия. Старият sandbox остава в OpenHands."
 
-#: src/Admin/ConnectionsPage.php:1272
+#: src/Admin/ConnectionsPage.php:1314
 msgid "Rebuild"
 msgstr "Изгради наново"
 
-#: src/Admin/ConnectionsPage.php:1292
+#: src/Admin/ConnectionsPage.php:1339
 msgid "Health"
 msgstr "Състояние"
 
-#: src/Admin/ConnectionsPage.php:1303
+#: src/Admin/ConnectionsPage.php:1350
 #: src/Focus/Reassign.php:577
 msgid "Resume"
 msgstr "Продължаване"
 
-#: src/Admin/ConnectionsPage.php:1306
-msgid "Read from the last \"Check key and rights\". Nothing is repaired or deleted automatically: every action runs only on click."
-msgstr "Прочетено от последното „Провери ключа и правата“. Нищо не се поправя или изтрива автоматично: всяко действие се изпълнява само при щракване."
+#: src/Admin/ConnectionsPage.php:1353
+msgid "Read from the last \"Check key and rights\", including the running sessions. The model line follows the current setting. Nothing is repaired or deleted automatically: every action runs only on click."
+msgstr "Прочетено при последното „Провери ключ и права“, включително текущите сесии. Редът на модела следва текущата настройка. Нищо не се поправя или изтрива автоматично: всяко действие работи само при натискане."
 
-#: src/Admin/ConnectionsPage.php:1319
+#: src/Admin/ConnectionsPage.php:1366
 msgid "Ready"
 msgstr "Готово"
 
-#: src/Admin/ConnectionsPage.php:1320
+#: src/Admin/ConnectionsPage.php:1367
 msgid "Limited"
 msgstr "Ограничено"
 
-#: src/Admin/ConnectionsPage.php:1321
+#: src/Admin/ConnectionsPage.php:1368
 msgid "Out of order"
 msgstr "Повреда"
 
-#: src/Admin/ConnectionsPage.php:1356
+#: src/Admin/ConnectionsPage.php:1409
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Стартирания на sandbox днес: още не са прочетени. Натиснете „Проверка“, за да прочетете дневния лимит."
 
-#. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:1365
-#, php-format
-msgid "%1$s of %2$s sandbox start left today"
-msgid_plural "%1$s of %2$s sandbox starts left today"
-msgstr[0] "%1$s от %2$s стартиране на sandbox остава днес"
-msgstr[1] "%1$s от %2$s стартирания на sandbox остават днес"
-
-#: src/Admin/ConnectionsPage.php:1372
-msgid "No sandbox start left today. Running sessions stay usable."
-msgstr "Днес не остава стартиране на sandbox. Активните сесии остават използваеми."
-
 #. translators: %s: date and time of the reset
-#: src/Admin/ConnectionsPage.php:1376
+#: src/Admin/ConnectionsPage.php:1429
 #, php-format
 msgid "A new start is possible after the reset at %s."
 msgstr "Ново стартиране ще е възможно след нулирането в %s."
 
 #. translators: %d: daily limit
-#: src/Admin/ConnectionsPage.php:1381
+#: src/Admin/ConnectionsPage.php:1434
 #, php-format
 msgid "A new sandbox start counts as 1 of %d starts today."
 msgstr "Ново стартиране на sandbox се брои като 1 от %d стартирания днес."
 
-#: src/Admin/ConnectionsPage.php:1406
-#: src/Admin/ConnectionsPage.php:1467
-#: src/Admin/ConnectionsPage.php:1547
+#: src/Admin/ConnectionsPage.php:1448
+msgid "Credit balance: not read yet. Press \"Check\" to read it."
+msgstr "Кредит: още не е прочетен. Натиснете „Провери“, за да го прочетете."
+
+#. translators: %s: credit balance in the site currency
+#: src/Admin/ConnectionsPage.php:1452
+#: src/Admin/ConnectionsPage.php:1579
+#, php-format
+msgid "Credit balance: %s."
+msgstr "Кредит: %s."
+
+#. translators: %s: date and time of the last read
+#: src/Admin/ConnectionsPage.php:1457
+#, php-format
+msgid "Read at %s."
+msgstr "Прочетено на %s."
+
+#: src/Admin/ConnectionsPage.php:1482
+#: src/Admin/ConnectionsPage.php:1543
+#: src/Admin/ConnectionsPage.php:1664
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
-#: src/AI/OpenHands.php:456
+#: src/AI/OpenHands.php:538
 msgid "No key entered."
 msgstr "Не е въведен ключ."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1413
-#: src/Admin/ConnectionsPage.php:1476
-#: src/Admin/ConnectionsPage.php:1560
-#: src/AI/OpenHands.php:460
+#: src/Admin/ConnectionsPage.php:1489
+#: src/Admin/ConnectionsPage.php:1552
+#: src/Admin/ConnectionsPage.php:1677
+#: src/AI/OpenHands.php:542
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Ключът е отхвърлен (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1415
+#: src/Admin/ConnectionsPage.php:1491
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "Ключът изглежда като административен ключ. Административните ключове са предназначени за управление на организацията; ако OpenAI го отхвърли тук, създайте обикновен ключ за проект."
 
-#: src/Admin/ConnectionsPage.php:1419
+#: src/Admin/ConnectionsPage.php:1495
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Сървърът е достъпен, ключът (ако е необходим) е приет."
 
-#: src/Admin/ConnectionsPage.php:1419
+#: src/Admin/ConnectionsPage.php:1495
 msgid "API key accepted: it can list models."
 msgstr "API ключът е приет: може да изброява моделите."
 
-#: src/Admin/ConnectionsPage.php:1421
+#: src/Admin/ConnectionsPage.php:1497
 msgid "Key type: project key."
 msgstr "Тип ключ: ключ за проект."
 
-#: src/Admin/ConnectionsPage.php:1422
+#: src/Admin/ConnectionsPage.php:1498
 msgid "Key type: service account key."
 msgstr "Тип ключ: ключ на служебен акаунт."
 
-#: src/Admin/ConnectionsPage.php:1423
+#: src/Admin/ConnectionsPage.php:1499
 msgid "Key type: older key (usable)."
 msgstr "Тип ключ: по-стар ключ (използваем)."
 
-#: src/Admin/ConnectionsPage.php:1428
+#: src/Admin/ConnectionsPage.php:1504
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "Ключът изглежда като административен ключ. OpenAI го прие за списъка с модели, но той е предназначен за управление на организацията; използвайте обикновен ключ за проект за проверките."
 
-#: src/Admin/ConnectionsPage.php:1432
+#: src/Admin/ConnectionsPage.php:1508
 msgid "The model list is empty."
 msgstr "Списъкът с модели е празен."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1435
-#: src/Admin/ConnectionsPage.php:1564
+#: src/Admin/ConnectionsPage.php:1511
+#: src/Admin/ConnectionsPage.php:1681
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -786,92 +820,106 @@ msgstr[0] "%d наличен модел."
 msgstr[1] "%d налични модела."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1439
-#: src/Admin/ConnectionsPage.php:1567
+#: src/Admin/ConnectionsPage.php:1515
+#: src/Admin/ConnectionsPage.php:1684
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Зададеният модел %s не е в списъка на този ключ."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1442
+#: src/Admin/ConnectionsPage.php:1518
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Зададеният модел %s е в списъка."
 
-#: src/Admin/ConnectionsPage.php:1444
+#: src/Admin/ConnectionsPage.php:1520
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Възможности и размер на контекста: не могат да бъдат запитани (списъкът с модели на този API не ги предоставя)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1447
+#: src/Admin/ConnectionsPage.php:1523
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Зададеният модел се изключва на %s. Преминете навреме към по-нов."
 
-#: src/Admin/ConnectionsPage.php:1451
+#: src/Admin/ConnectionsPage.php:1527
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Ограничения на честотата: не могат да бъдат запитани (идват с отговорите на модела, не със списъка с модели)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1479
+#: src/Admin/ConnectionsPage.php:1555
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "Сървърът отговори с HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1482
+#: src/Admin/ConnectionsPage.php:1558
 msgid "Key accepted by OpenHands Cloud."
 msgstr "Ключът е приет от OpenHands Cloud."
 
-#: src/Admin/ConnectionsPage.php:1482
+#: src/Admin/ConnectionsPage.php:1558
 msgid "Key accepted by your own OpenHands server."
 msgstr "Ключът е приет от вашия собствен сървър OpenHands."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1485
+#: src/Admin/ConnectionsPage.php:1561
 #, php-format
 msgid "Account: %s"
 msgstr "Акаунт: %s"
 
-#: src/Admin/ConnectionsPage.php:1487
+#. translators: 1: starts left, 2: daily limit
+#: src/Admin/ConnectionsPage.php:1570
+#, php-format
+msgid "%1$s of %2$s sandbox start left today."
+msgid_plural "%1$s of %2$s sandbox starts left today."
+msgstr[0] "Остава %1$s от %2$s стартиране на sandbox днес."
+msgstr[1] "Остават %1$s от %2$s стартирания на sandbox днес."
+
+#. translators: %s: date and time of the last read
+#: src/Admin/ConnectionsPage.php:1584
+#, php-format
+msgid "Last read at %s."
+msgstr "Последно прочетено на %s."
+
+#: src/Admin/ConnectionsPage.php:1594
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Тип ключ: не може да бъде запитан (ключовете на OpenHands нямат четим префикс; решава отговорът на сървъра)."
 
-#: src/Admin/ConnectionsPage.php:1490
-#: src/AI/OpenHands.php:464
-#: src/AI/Warmup.php:119
+#: src/Admin/ConnectionsPage.php:1597
+#: src/AI/OpenHands.php:546
+#: src/AI/Warmup.php:105
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Пясъчникът и опорният разговор липсват: щракнете върху „Инициализирай“."
 
-#: src/Admin/ConnectionsPage.php:1492
-#: src/AI/Warmup.php:113
+#: src/Admin/ConnectionsPage.php:1599
+#: src/AI/Warmup.php:99
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "Опорният разговор вече не съществува: щракнете върху „Инициализирай отново“."
 
-#: src/Admin/ConnectionsPage.php:1496
+#: src/Admin/ConnectionsPage.php:1603
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "Опорният разговор съществува, пясъчникът работи."
 
-#: src/Admin/ConnectionsPage.php:1498
+#: src/Admin/ConnectionsPage.php:1605
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "Опорният разговор съществува, пясъчникът е на пауза. Събужда се при следващата проверка; тази проверка не го събужда."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1501
+#: src/Admin/ConnectionsPage.php:1608
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "Опорният разговор съществува, но пясъчникът е в състояние %s: щракнете върху „Инициализирай отново“."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1504
+#: src/Admin/ConnectionsPage.php:1611
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Опорният разговор съществува, състояние на пясъчника: %s."
 
-#: src/Admin/ConnectionsPage.php:1504
+#: src/Admin/ConnectionsPage.php:1611
 #: src/Admin/SourcesAdmin.php:489
 #: src/Admin/SourcesAdmin.php:839
 #: src/AI/Connectors.php:434
-#: src/AI/OpenHands.php:483
+#: src/AI/OpenHands.php:565
 #: src/Publish/Renderer.php:871
 #: src/Publish/Renderer.php:874
 #: src/Sources/SourcePostType.php:152
@@ -880,168 +928,172 @@ msgstr "Опорният разговор съществува, състояни
 msgid "unknown"
 msgstr "неизвестно"
 
-#: src/Admin/ConnectionsPage.php:1507
+#: src/Admin/ConnectionsPage.php:1614
 msgid "Anchor conversation: could not be determined."
 msgstr "Опорен разговор: не можа да бъде определен."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1511
+#: src/Admin/ConnectionsPage.php:1625
 #: src/Publish/Renderer.php:300
 #, php-format
 msgid "Model: %s"
 msgstr "Модел: %s"
 
-#: src/Admin/ConnectionsPage.php:1511
+#: src/Admin/ConnectionsPage.php:1625
 msgid "Model: account default (set in OpenHands)."
 msgstr "Модел: по подразбиране за акаунта (задава се в OpenHands)."
 
-#: src/Admin/ConnectionsPage.php:1512
+#: src/Admin/ConnectionsPage.php:1627
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Списък с модели и възможности: не могат да бъдат запитани (API на приложението OpenHands не ги предоставя)."
 
-#: src/Admin/ConnectionsPage.php:1513
+#: src/Admin/ConnectionsPage.php:1628
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Инструментите (конекторите) са включени в настройките на тази връзка."
 
-#: src/Admin/ConnectionsPage.php:1513
+#: src/Admin/ConnectionsPage.php:1628
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Инструментите (конекторите) са изключени в настройките на тази връзка."
 
-#: src/Admin/ConnectionsPage.php:1516
+#: src/Admin/ConnectionsPage.php:1632
+msgid "Rate limits: not queryable (the server sends none)."
+msgstr "Ограничения на заявките: не могат да се проверят (сървърът не изпраща такива)."
+
+#: src/Admin/ConnectionsPage.php:1633
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Ограничения на честотата и баланс на акаунта: не могат да бъдат запитани (сървърът не изпраща такива)."
 
-#: src/Admin/ConnectionsPage.php:1522
+#: src/Admin/ConnectionsPage.php:1639
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Собствен сървър: работи без лимит на тази приставка."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1525
+#: src/Admin/ConnectionsPage.php:1642
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Лимит на тази приставка: %d заявки на ден."
 
-#: src/Admin/ConnectionsPage.php:1550
+#: src/Admin/ConnectionsPage.php:1667
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Административен ключ: управлява организацията, но не може да извиква Claude. Въведете обикновен API ключ от Console."
 
-#: src/Admin/ConnectionsPage.php:1553
+#: src/Admin/ConnectionsPage.php:1670
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Това прилича на токен за вход с абонамент, а не на API ключ. Въведете API ключ от Console."
 
-#: src/Admin/ConnectionsPage.php:1562
+#: src/Admin/ConnectionsPage.php:1679
 msgid "API key accepted: it can call Claude."
 msgstr "API ключът е приет: може да извиква Claude."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1570
+#: src/Admin/ConnectionsPage.php:1687
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s може: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1574
+#: src/Admin/ConnectionsPage.php:1691
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Зададеният модел се оттегля на %s. Преминете навреме към по-нов."
 
-#: src/Admin/ConnectionsPage.php:1579
+#: src/Admin/ConnectionsPage.php:1696
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (бета): има достъп (проверено е само четене; нищо не се създава)."
 
-#: src/Admin/ConnectionsPage.php:1581
+#: src/Admin/ConnectionsPage.php:1698
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (бета): не е включено за този ключ."
 
-#: src/Admin/ConnectionsPage.php:1583
+#: src/Admin/ConnectionsPage.php:1700
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (бета): не можа да бъде определено."
 
-#: src/Admin/ConnectionsPage.php:1599
+#: src/Admin/ConnectionsPage.php:1716
 msgid "Key and rights"
 msgstr "Ключ и права"
 
-#: src/Admin/ConnectionsPage.php:1601
+#: src/Admin/ConnectionsPage.php:1718
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Още не е проверено. Проверката само чете (ключ, модели, състояние на връзката) и не струва нищо."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1611
-#: src/Admin/ConnectionsPage.php:1644
+#: src/Admin/ConnectionsPage.php:1728
+#: src/Admin/ConnectionsPage.php:1761
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Проверено %s."
 
-#: src/Admin/ConnectionsPage.php:1619
+#: src/Admin/ConnectionsPage.php:1736
 msgid "Check key and rights"
 msgstr "Провери ключа и правата"
 
-#: src/Admin/ConnectionsPage.php:1632
+#: src/Admin/ConnectionsPage.php:1749
 msgid "Linked connectors (MCP)"
 msgstr "Свързани конектори (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1634
+#: src/Admin/ConnectionsPage.php:1751
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Още не е проверено. Проверката само изброява инструментите; не извиква модел и не струва нищо."
 
-#: src/Admin/ConnectionsPage.php:1652
+#: src/Admin/ConnectionsPage.php:1769
 msgid "Check connectors"
 msgstr "Провери конекторите"
 
-#: src/Admin/ConnectionsPage.php:1671
+#: src/Admin/ConnectionsPage.php:1788
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Конектор чрез OpenAI (струва няколко токена)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1681
+#: src/Admin/ConnectionsPage.php:1798
 #, php-format
 msgid "Tested %s."
 msgstr "Тествано %s."
 
-#: src/Admin/ConnectionsPage.php:1685
+#: src/Admin/ConnectionsPage.php:1802
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Още не е тествано. Този тест прави една малка заявка към OpenAI, която внася разрешените инструменти; използва токени, брои се като една проверка с инструменти днес и спазва лимитите на тази връзка. Изпълнява се само когато натиснете бутона."
 
-#: src/Admin/ConnectionsPage.php:1691
+#: src/Admin/ConnectionsPage.php:1808
 msgid "Test with OpenAI"
 msgstr "Тествай с OpenAI"
 
-#: src/Admin/ConnectionsPage.php:1708
+#: src/Admin/ConnectionsPage.php:1825
 msgid "Currency of limits"
 msgstr "Валута на лимитите"
 
-#: src/Admin/ConnectionsPage.php:1715
+#: src/Admin/ConnectionsPage.php:1832
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Предварително зададена според езика на сайта. Доставчиците таксуват в щатски долари."
 
-#: src/Admin/ConnectionsPage.php:1719
+#: src/Admin/ConnectionsPage.php:1836
 msgid "Rate (units per 1 USD)"
 msgstr "Курс (единици за 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1725
+#: src/Admin/ConnectionsPage.php:1842
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Сега: 1 USD = %2$s %1$s, към %3$s. Вградените приблизителни стойности не се обновяват автоматично; няма справка на живо. Въведете актуалния курс сами. Сумите в прегледа са приблизителни (≈)."
 
-#: src/Admin/ConnectionsPage.php:1731
+#: src/Admin/ConnectionsPage.php:1848
 msgid "Save currency"
 msgstr "Запази валутата"
 
-#: src/Admin/ConnectionsPage.php:1741
+#: src/Admin/ConnectionsPage.php:1858
 msgid "External services"
 msgstr "Външни услуги"
 
-#: src/Admin/ConnectionsPage.php:1742
+#: src/Admin/ConnectionsPage.php:1859
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Нищо не се изпраща, преди да въведете ключ и да включите връзка."
 
-#: src/Admin/ConnectionsPage.php:1749
+#: src/Admin/ConnectionsPage.php:1866
 msgid "Terms"
 msgstr "Условия"
 
-#: src/Admin/ConnectionsPage.php:1752
+#: src/Admin/ConnectionsPage.php:1869
 msgid "Privacy"
 msgstr "Поверителност"
 
@@ -1075,13 +1127,11 @@ msgstr "сигурен източник противоречи"
 msgid "Editorial: %s"
 msgstr "Редакционно: %s"
 
-
 #. translators: %s: reason for hiding
 #: src/Admin/EventsPage.php:98
 #, php-format
 msgid "Hidden: %s"
 msgstr "Скрито: %s"
-
 
 #. translators: %s: quoted text
 #: src/Admin/EventsPage.php:104
@@ -1093,52 +1143,44 @@ msgstr "„%s“"
 msgid "Note"
 msgstr "Бележка"
 
-
 #: src/Admin/EventsPage.php:131
 msgid "Show again"
 msgstr "Покажи отново"
 
-
 #: src/Admin/EventsPage.php:133
 msgid "Reason for hiding (required)"
 msgstr "Причина за скриване (задължителна)"
-
 
 #: src/Admin/EventsPage.php:134
 #: assets/home-feed-block.js:86
 msgid "Hide"
 msgstr "Скрий"
 
-
 #: src/Admin/EventsPage.php:149
 msgid "Feedback"
 msgstr "Обратна връзка"
-
 
 #: src/Admin/EventsPage.php:150
 msgid "Hidden"
 msgstr "Скрито"
 
-
 #: src/Admin/EventsPage.php:151
 msgid "Shown again"
 msgstr "Показано отново"
-
 
 #: src/Admin/EventsPage.php:153
 msgid "Changelog"
 msgstr "Дневник на промените"
 
-
 #: src/Admin/EventsPage.php:154
 #: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Time"
 msgstr "Време"
 
 #: src/Admin/EventsPage.php:154
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Event"
 msgstr "Събитие"
 
@@ -1151,18 +1193,16 @@ msgstr "Твърдение"
 msgid "Action"
 msgstr "Действие"
 
-
 #: src/Admin/EventsPage.php:154
 #: src/Admin/SourcesAdmin.php:628
 #: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:329
+#: src/Admin/StatsPage.php:668
 msgid "Reason"
 msgstr "Причина"
 
 #: src/Admin/EventsPage.php:154
 msgid "User"
 msgstr "Потребител"
-
 
 #. translators: %d: number of media
 #. translators: %d: number of outlets
@@ -1258,7 +1298,7 @@ msgstr "Заявка"
 
 #: src/Admin/EventsPage.php:253
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 msgid "Result"
 msgstr "Резултат"
 
@@ -1322,21 +1362,17 @@ msgstr "Проверката е неуспешна:"
 msgid "The editorial feedback was saved."
 msgstr "Редакционната обратна връзка е запазена."
 
-
 #: src/Admin/EventsPage.php:361
 msgid "The claim is hidden and the reason is in the changelog."
 msgstr "Твърдението е скрито, а причината е в дневника на промените."
-
 
 #: src/Admin/EventsPage.php:363
 msgid "The claim is visible again."
 msgstr "Твърдението отново е видимо."
 
-
 #: src/Admin/EventsPage.php:366
 msgid "Nothing was saved. Hiding a claim needs a reason; showing it needs an existing feedback entry."
 msgstr "Нищо не е запазено. Скриването на твърдение изисква причина, показването — съществуваща обратна връзка."
-
 
 #: src/Admin/EventsPage.php:384
 msgid "Stopped by the limit of checks per run."
@@ -1387,16 +1423,16 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Все още няма събития. Добавете източници или импортирайте OPML списък."
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:378
-#: src/Display/EventList.php:515
+#: src/Display/EventList.php:381
+#: src/Display/EventList.php:520
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:198
+#: src/Focus/Page.php:211
 #: src/Publish/Categories.php:230
 msgid "Rating"
 msgstr "Оценка"
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Outlets"
 msgstr "Медии"
 
@@ -1405,7 +1441,9 @@ msgid "Reports"
 msgstr "Съобщения"
 
 #: src/Admin/EventsPage.php:475
-#: src/Admin/StatsPage.php:193
+#: src/Admin/StatsPage.php:360
+#: src/Admin/StatsPage.php:463
+#: src/Admin/StatsPage.php:495
 msgid "First"
 msgstr "Първо"
 
@@ -1577,7 +1615,7 @@ msgstr "Изтриване завинаги (не може да се отмен�
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:973
 msgid "Confirm"
 msgstr "Потвърди"
 
@@ -1595,7 +1633,7 @@ msgid "Log"
 msgstr "Дневник"
 
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 msgid "When"
 msgstr "Кога"
 
@@ -1622,7 +1660,6 @@ msgstr "Изпълнение на всеки толкова минути (зад
 #: src/Admin/SettingsPage.php:65
 msgid "Keep this many runs in the history"
 msgstr "Запази толкова изпълнения в историята"
-
 
 #: src/Admin/SettingsPage.php:66
 msgid "At most this many feeds per run"
@@ -1721,7 +1758,7 @@ msgid "Test mode: show the page \"Reset\" that sets the test system back to zero
 msgstr "Тестов режим: показване на страницата „Нулиране“, която връща тестовата система до нула"
 
 #: src/Admin/SettingsPage.php:100
-#: src/Admin/SettingsPage.php:952
+#: src/Admin/SettingsPage.php:964
 msgid "AI proposes new focus topics on click"
 msgstr "ИИ предлага нови теми на фокус при клик"
 
@@ -1733,13 +1770,13 @@ msgstr "Изпълнение"
 msgid "Runs"
 msgstr "Изпълнения"
 
-
 #: src/Admin/SettingsPage.php:355
 msgid "Grouping & check"
 msgstr "Групиране и проверка"
 
 #: src/Admin/SettingsPage.php:356
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/SettingsPage.php:989
+#: src/Admin/StatsPage.php:980
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Публикации"
@@ -1749,6 +1786,8 @@ msgid "Rights & pages"
 msgstr "Права и страници"
 
 #: src/Admin/SettingsPage.php:359
+#: src/Admin/StatsPage.php:276
+#: src/Admin/StatsPage.php:989
 msgid "Images"
 msgstr "Изображения"
 
@@ -1756,6 +1795,9 @@ msgstr "Изображения"
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
+#: src/Frontend/HeaderItems/focus-select/config.php:9
+#: src/Frontend/HeaderItems/focus-select/options.php:16
+#: src/Frontend/HeaderItems/FocusSelect.php:33
 msgid "Focus topics"
 msgstr "Теми на фокус"
 
@@ -1765,9 +1807,11 @@ msgid "Filters"
 msgstr "Филтри"
 
 #: src/Admin/SettingsPage.php:362
-#: src/Admin/StatsPage.php:142
+#: src/Admin/StatsPage.php:269
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:150
+#: src/Breaking/Ticker.php:158
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:19
+#: src/Frontend/HeaderTicker.php:59
 #: src/Publish/Categories.php:446
 #: src/Run/RunLog.php:32
 #: assets/banner-block.js:22
@@ -1783,7 +1827,7 @@ msgid "How often a run starts: fetching feeds, grouping, checking and publishing
 msgstr "Колко често стартира изпълнение: изтегляне на емисии, групиране, проверка и публикуване. Препоръчително: 15."
 
 #: src/Admin/SettingsPage.php:382
-#: src/Admin/SettingsPage.php:1135
+#: src/Admin/SettingsPage.php:1160
 msgid "minutes"
 msgstr "минути"
 
@@ -1791,11 +1835,9 @@ msgstr "минути"
 msgid "Every run of fetching, grouping, breaking news, checking and publishing adds one row to the Runs tab. Older rows are dropped."
 msgstr "Всяко изпълнение на извличане, групиране, спешни новини, проверка и публикуване добавя ред в раздела „Изпълнения“. По-старите редове се премахват."
 
-
 #: src/Admin/SettingsPage.php:383
 msgid "runs"
 msgstr "изпълнения"
-
 
 #: src/Admin/SettingsPage.php:384
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
@@ -1826,7 +1868,7 @@ msgid "Reports further apart than this are not put into one event."
 msgstr "Съобщения, по-отдалечени във времето от това, не се поставят в едно събитие."
 
 #: src/Admin/SettingsPage.php:387
-#: src/Admin/SettingsPage.php:1135
+#: src/Admin/SettingsPage.php:1160
 msgid "hours"
 msgstr "часа"
 
@@ -1865,8 +1907,8 @@ msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Използва се, когато нито източниците, нито ИИ предоставят изображение."
 
 #: src/Admin/SettingsPage.php:393
-msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The default image is always the last resort. For sensitive topics (image_sensitivity \"violence\" or \"people\") only stage 1 with an approved source image and stage 4 run; for violence the AI stage always stays off."
-msgstr "Стъпките се изпълняват отгоре надолу; ако една стъпка не може да достави нищо, поема следващата. Стандартното изображение е винаги последната възможност. При чувствителни теми (image_sensitivity „violence“ или „people“) се изпълняват само стъпка 1 с одобрено изходно изображение и стъпка 4; при violence стъпката с ИИ остава винаги изключена."
+msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity \"violence\" or \"people\") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there."
+msgstr "Стъпките вървят отгоре надолу; стъпка, която не може да даде нищо, предава на следващата. Списъкът е цялата последователност: преместете стъпка със стрелките и я изключете с полето. Изображението по подразбиране е винаги последната стъпка и не може да се мести или изключва. При чувствителни теми (image_sensitivity \"violence\" или \"people\") работят само изображението на източника с одобрени права и изображението по подразбиране; стъпката на темата на фокус и AI стъпката никога не работят там."
 
 #: src/Admin/SettingsPage.php:394
 msgid "Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site."
@@ -1945,7 +1987,7 @@ msgid "No setting matches your search."
 msgstr "Никоя настройка не съвпада с търсенето ви."
 
 #: src/Admin/SettingsPage.php:468
-#: src/Admin/SettingsPage.php:1170
+#: src/Admin/SettingsPage.php:1195
 msgid "You have unsaved changes."
 msgstr "Имате незапазени промени."
 
@@ -1962,15 +2004,17 @@ msgid "Use this image"
 msgstr "Използвай това изображение"
 
 #: src/Admin/SettingsPage.php:472
-#: src/Admin/SettingsPage.php:1032
+#: src/Admin/SettingsPage.php:1052
 msgid "Remove"
 msgstr "Премахни"
 
 #: src/Admin/SettingsPage.php:473
+#: src/Admin/SettingsPage.php:1016
 msgid "Move up"
 msgstr "Премести нагоре"
 
 #: src/Admin/SettingsPage.php:474
+#: src/Admin/SettingsPage.php:1016
 msgid "Move down"
 msgstr "Премести надолу"
 
@@ -1994,559 +2038,570 @@ msgstr "Име на рубриката"
 msgid "Drag to reorder"
 msgstr "Плъзнете, за да пренаредите"
 
+#: src/Admin/SettingsPage.php:488
+#: src/Publish/Images.php:201
+msgid "No featured images."
+msgstr "Няма избрани изображения."
+
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:543
+#: src/Admin/SettingsPage.php:555
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "По подразбиране: %1$d (позволено: от %2$d до %3$d)."
 
-#: src/Admin/SettingsPage.php:555
-#: src/Admin/SettingsPage.php:1122
+#: src/Admin/SettingsPage.php:567
+#: src/Admin/SettingsPage.php:1147
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "включено"
 
-#: src/Admin/SettingsPage.php:566
+#: src/Admin/SettingsPage.php:578
 msgid "Advanced settings"
 msgstr "Разширени настройки"
 
-#: src/Admin/SettingsPage.php:566
+#: src/Admin/SettingsPage.php:578
 msgid "Reset these fields to their defaults"
 msgstr "Върни тези полета към стойностите по подразбиране"
 
-#: src/Admin/SettingsPage.php:616
+#: src/Admin/SettingsPage.php:628
 msgid "External cron"
 msgstr "Външен cron"
 
-#: src/Admin/SettingsPage.php:616
+#: src/Admin/SettingsPage.php:628
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Този адрес стартира изпълнение, например от системен cron или услуга за наблюдение на достъпността. Съдържа таен ключ."
 
-#: src/Admin/SettingsPage.php:617
+#: src/Admin/SettingsPage.php:629
 msgid "Copy"
 msgstr "Копирай"
 
-#: src/Admin/SettingsPage.php:618
+#: src/Admin/SettingsPage.php:630
 msgid "Or on the server:"
 msgstr "Или на сървъра:"
 
-#: src/Admin/SettingsPage.php:626
+#: src/Admin/SettingsPage.php:638
 msgid "Last runs"
 msgstr "Последни изпълнения"
 
-
-#: src/Admin/SettingsPage.php:627
+#: src/Admin/SettingsPage.php:639
 msgid "One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column."
 msgstr "Един ред на изпълнение на етап, най-новите първи. Колоната Резултат показва какво е направило изпълнението; грешките се показват в последната колона."
 
-
-#: src/Admin/SettingsPage.php:630
+#: src/Admin/SettingsPage.php:642
 msgid "No runs recorded yet."
 msgstr "Все още няма записани изпълнения."
 
-
-#: src/Admin/SettingsPage.php:633
+#: src/Admin/SettingsPage.php:645
 #: src/Admin/SourcesAdmin.php:532
+#: src/Admin/StatsPage.php:811
 #: src/Publish/Renderer.php:807
 #: src/Publish/Renderer.php:816
 msgid "Type"
 msgstr "Тип"
 
-#: src/Admin/SettingsPage.php:675
-#: src/Admin/SettingsPage.php:892
-#: src/Admin/SettingsPage.php:906
+#: src/Admin/SettingsPage.php:687
+#: src/Admin/SettingsPage.php:904
+#: src/Admin/SettingsPage.php:918
 #: src/Run/RunLog.php:34
 msgid "Publishing"
 msgstr "Публикуване"
 
-#: src/Admin/SettingsPage.php:678
+#: src/Admin/SettingsPage.php:690
 msgid "Publish from"
 msgstr "Публикувай от"
 
-#: src/Admin/SettingsPage.php:678
+#: src/Admin/SettingsPage.php:690
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Публикации, написани само по тийзъри или метаданни, винаги се маркират. Официално потвърдените събития и извънредните новини не се задържат."
 
-#: src/Admin/SettingsPage.php:682
+#: src/Admin/SettingsPage.php:694
 msgid "Keyword aliases"
 msgstr "Псевдоними на ключови думи"
 
-#: src/Admin/SettingsPage.php:684
+#: src/Admin/SettingsPage.php:696
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Един ред на ключова дума: изписването, което остава първо, след това вариантите, разделени с „=“ (например „САЩ = Съединени щати = Vereinigte Staaten“). Новите публикации използват първото изписване; инструментът за поправка в раздела Рубрики обединява съществуващите дубликати."
 
-#: src/Admin/SettingsPage.php:685
+#: src/Admin/SettingsPage.php:697
 msgid "Language of posts"
 msgstr "Език на публикациите"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:689
+#: src/Admin/SettingsPage.php:701
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Език на този сайт (%s)"
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:706
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Резюмето, твърденията, имената на рубриките и етикетите на публикациите се пишат на този език, независимо от езика на източниците. Цитатите остават на оригиналния си език. Етикети като оценките се превеждат само за езици с превод на тази приставка (английски, немски, френски, испански, италиански, унгарски, полски, словашки, хърватски, чешки, нидерландски, португалски, румънски и български); текстът от ИИ следва всеки език."
 
-#: src/Admin/SettingsPage.php:695
+#: src/Admin/SettingsPage.php:707
 msgid "Length of posts"
 msgstr "Дължина на публикациите"
 
-#: src/Admin/SettingsPage.php:695
+#: src/Admin/SettingsPage.php:707
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Броят думи е ориентир за ИИ, а не твърд лимит. По-дългите текстове използват само твърдения от източниците и ги маркират с [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:708
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Стил на показване"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:708
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Променя външния вид на отчетите от проверката в публикациите и в списъка със събития, включително за съществуващите публикации. Блоковете, джаджите и атрибутът на краткия код style=\"a\" могат да използват собствен стил."
 
-#: src/Admin/SettingsPage.php:697
+#: src/Admin/SettingsPage.php:709
 msgid "Preview of the display styles"
 msgstr "Преглед на стиловете на показване"
 
-#: src/Admin/SettingsPage.php:702
+#: src/Admin/SettingsPage.php:714
 msgid "Author of posts"
 msgstr "Автор на публикациите"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:720
 msgid "first administrator"
 msgstr "първият администратор"
 
-#: src/Admin/SettingsPage.php:715
+#: src/Admin/SettingsPage.php:727
 msgid "Different length per language"
 msgstr "Различна дължина за всеки език"
 
-#: src/Admin/SettingsPage.php:717
+#: src/Admin/SettingsPage.php:729
 msgid "Overrides the length above for posts in that language."
 msgstr "Заменя дължината по-горе за публикации на този език."
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:746
+#: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Език"
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:746
 msgid "– language –"
 msgstr "– език –"
 
-#: src/Admin/SettingsPage.php:738
+#: src/Admin/SettingsPage.php:750
 msgid "Length"
 msgstr "Дължина"
 
-#: src/Admin/SettingsPage.php:744
+#: src/Admin/SettingsPage.php:756
 msgid "Add language"
 msgstr "Добави език"
 
-#: src/Admin/SettingsPage.php:753
+#: src/Admin/SettingsPage.php:765
 msgid "Front page limits"
 msgstr "Лимити за началната страница"
 
-#: src/Admin/SettingsPage.php:754
+#: src/Admin/SettingsPage.php:766
 msgid "limit posts per source and section on the posts page"
 msgstr "ограничи публикациите по източник и рубрика на страницата с публикации"
 
-#: src/Admin/SettingsPage.php:756
+#: src/Admin/SettingsPage.php:768
 msgid "Per source"
 msgstr "По източник"
 
-#: src/Admin/SettingsPage.php:757
+#: src/Admin/SettingsPage.php:769
 msgid "Per authority or police source"
 msgstr "По институция или полицейски източник"
 
-#: src/Admin/SettingsPage.php:758
+#: src/Admin/SettingsPage.php:770
 msgid "Per section"
 msgstr "По рубрика"
 
-#: src/Admin/SettingsPage.php:759
+#: src/Admin/SettingsPage.php:771
 msgid "Within the last days"
 msgstr "През последните дни"
 
-#: src/Admin/SettingsPage.php:764
+#: src/Admin/SettingsPage.php:776
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "размествай източниците, така че публикации от един източник да не следват една след друга"
 
-#: src/Admin/SettingsPage.php:765
+#: src/Admin/SettingsPage.php:777
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Засяга се само страницата с публикации. Публикациите над лимита остават публикувани и се появяват в страниците на категориите, в търсенето и в архивите. Извънредните новини и публикациите с няколко медии никога не се броят. 0 означава без лимит; източникът може да има собствен лимит. При кеш на страниците го изчистете след промяна на тези стойности."
 
-#: src/Admin/SettingsPage.php:773
+#: src/Admin/SettingsPage.php:785
 msgid "Each post only once on the front page"
 msgstr "Всеки пост само веднъж на началната страница"
 
-
-#: src/Admin/SettingsPage.php:774
+#: src/Admin/SettingsPage.php:786
 msgid "leave posts out that an earlier query block of the front page has already shown"
 msgstr "пропусни постове, които по-ранен блок за заявка на началната страница вече е показал"
 
-
-#: src/Admin/SettingsPage.php:775
+#: src/Admin/SettingsPage.php:787
 msgid "Works on the start page and only for query blocks that carry the additional CSS class \"fc-dedupe\". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched."
 msgstr "Работи на началната страница и само за блокове за заявка с допълнителния CSS клас „fc-dedupe“. Тези блокове вече не се нуждаят от фиксирани отмествания; всеки блок запазва собствените си филтри и запълва свободните места със следващите подходящи постове. Немаркираните блокове за заявка, архивите и търсенето остават непроменени."
 
-
-#: src/Admin/SettingsPage.php:784
+#: src/Admin/SettingsPage.php:796
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Свързани съобщения"
 
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:797
 msgid "show related reports at the end of each report"
 msgstr "показвай свързани съобщения в края на всяко съобщение"
 
-#: src/Admin/SettingsPage.php:786
+#: src/Admin/SettingsPage.php:798
 msgid "Number"
 msgstr "Брой"
 
-#: src/Admin/SettingsPage.php:787
+#: src/Admin/SettingsPage.php:799
 msgid "Look back (days, 0 = all)"
 msgstr "Поглед назад (дни, 0 = всички)"
 
-#: src/Admin/SettingsPage.php:788
+#: src/Admin/SettingsPage.php:800
 msgid "Minimum points"
 msgstr "Минимум точки"
 
-#: src/Admin/SettingsPage.php:789
+#: src/Admin/SettingsPage.php:801
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Изчислява се от ключови думи, рубрика, държава, тема на фокус и възраст на публикациите, без заявки към ИИ. Под минимума не се показва нищо. Налично и като блок, кратък код [factchecker_related] и джаджа „Свързани съобщения“."
 
-#: src/Admin/SettingsPage.php:796
+#: src/Admin/SettingsPage.php:808
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "ИИ присвоява всяко събитие на една от тези рубрики и, където някоя пасва, на подрубрика. „Други“ винаги е включено. Плъзнете редовете, за да ги пренаредите, използвайте стрелките, за да направите ред подрубрика."
 
-#: src/Admin/SettingsPage.php:798
+#: src/Admin/SettingsPage.php:810
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Без скрипта: една рубрика на ред, подрубрика като „Политика > Вътрешна“."
 
-#: src/Admin/SettingsPage.php:800
+#: src/Admin/SettingsPage.php:812
 msgid "Parent category"
 msgstr "Родителска категория"
 
-#: src/Admin/SettingsPage.php:808
-#: src/Admin/SettingsPage.php:920
+#: src/Admin/SettingsPage.php:820
+#: src/Admin/SettingsPage.php:932
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– няма –"
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:824
 msgid "All sections are children of this category."
 msgstr "Всички рубрики са деца на тази категория."
 
-#: src/Admin/SettingsPage.php:813
+#: src/Admin/SettingsPage.php:825
 msgid "Breaking news category"
 msgstr "Категория за извънредни новини"
 
-#: src/Admin/SettingsPage.php:821
+#: src/Admin/SettingsPage.php:833
 msgid "– created automatically –"
 msgstr "– създава се автоматично –"
 
-#: src/Admin/SettingsPage.php:825
+#: src/Admin/SettingsPage.php:837
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Публикациите за извънредни новини отиват в тази категория. Времето за показване и останалите настройки за извънредни новини са в раздела Извънредни новини."
 
-#: src/Admin/SettingsPage.php:828
+#: src/Admin/SettingsPage.php:840
 msgid "Category levels"
 msgstr "Нива на категориите"
 
-#: src/Admin/SettingsPage.php:830
+#: src/Admin/SettingsPage.php:842
 msgid "Never use as section"
 msgstr "Никога не използвай като рубрика"
 
-#: src/Admin/SettingsPage.php:832
+#: src/Admin/SettingsPage.php:844
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Едно име на ред, „*“ съвпада с всякакво окончание. Категории от емисии, имена от адреси и предложения на ИИ с тези имена никога не стават подрубрика."
 
-#: src/Admin/SettingsPage.php:835
+#: src/Admin/SettingsPage.php:847
 msgid "Progress"
 msgstr "Напредък"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:835
+#: src/Admin/SettingsPage.php:847
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d от %2$d публикации са присвоени."
 
-#: src/Admin/SettingsPage.php:861
+#: src/Admin/SettingsPage.php:873
 msgid "Standard section names"
 msgstr "Стандартни имена на рубрики"
 
-#: src/Admin/SettingsPage.php:862
+#: src/Admin/SettingsPage.php:874
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Тези имена означават една и съща рубрика на всеки език, така че „Sports“ и „Sport“ никога не стават две категории. Втората колона показва вашата категория за нея. За да обедините категории, които вече съществуват два пъти, използвайте „Обедини дублиращите се рубрики“ по-долу."
 
-#: src/Admin/SettingsPage.php:863
+#: src/Admin/SettingsPage.php:875
 msgid "Recognised names"
 msgstr "Разпознати имена"
 
-#: src/Admin/SettingsPage.php:863
+#: src/Admin/SettingsPage.php:875
 msgid "Your category"
 msgstr "Вашата категория"
 
-#: src/Admin/SettingsPage.php:866
+#: src/Admin/SettingsPage.php:878
 msgid "none yet"
 msgstr "още няма"
 
-#: src/Admin/SettingsPage.php:885
+#: src/Admin/SettingsPage.php:897
 msgid "Groups, rights and default pages"
 msgstr "Групи, права и страници по подразбиране"
 
-#: src/Admin/SettingsPage.php:886
+#: src/Admin/SettingsPage.php:898
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Публикуване: при „ръчно одобрение“ новите публикации на рубриката чакат като „Чакащи“; който публикува някоя, става неин автор, а групите с право на публикуване се уведомяват по имейл. Извънредните новини никога не се задържат. Подрубриката следва родителската рубрика."
 
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:899
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "За всяка рубрика можете да ограничите кои групи (потребителски роли) виждат събитията ѝ, проверяват ги и публикуват нейните публикации. Рубрика без запис следва родителската рубрика; без нито един запис всеки с достъп до приставката вижда събитията, само администраторите проверяват, а публикуването следва WordPress. Администраторите винаги могат всичко. Промените в списъка с рубрики в раздела Рубрики се прилагат тук след запазване."
 
-#: src/Admin/SettingsPage.php:888
-#: src/Admin/StatsPage.php:355
-#: src/Display/EventList.php:512
+#: src/Admin/SettingsPage.php:900
+#: src/Admin/StatsPage.php:573
+#: src/Admin/StatsPage.php:694
+#: src/Admin/StatsPage.php:788
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:938
+#: src/Display/EventList.php:517
 #: src/Display/Sidebar.php:440
+#: src/Frontend/HeaderItems/HeaderSearch.php:85
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Рубрика"
 
-#: src/Admin/SettingsPage.php:892
+#: src/Admin/SettingsPage.php:904
 msgid "Default page"
 msgstr "Страница по подразбиране"
 
-#: src/Admin/SettingsPage.php:908
+#: src/Admin/SettingsPage.php:920
 msgid "– as parent section –"
 msgstr "– като родителската рубрика –"
 
-#: src/Admin/SettingsPage.php:909
+#: src/Admin/SettingsPage.php:921
 msgid "automatic"
 msgstr "автоматично"
 
-#: src/Admin/SettingsPage.php:910
+#: src/Admin/SettingsPage.php:922
 msgid "manual approval"
 msgstr "ръчно одобрение"
 
-#: src/Admin/SettingsPage.php:937
+#: src/Admin/SettingsPage.php:949
 msgid "Create page with the events of this section"
 msgstr "Създай страница със събитията на тази рубрика"
 
-#: src/Admin/SettingsPage.php:941
+#: src/Admin/SettingsPage.php:953
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Страницата по подразбиране замества архива на категорията на рубриката там, където приставката препраща към нея."
 
-#: src/Admin/SettingsPage.php:948
+#: src/Admin/SettingsPage.php:960
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Темата на фокус събира събитията на голям предмет (конфликт, избори) на своя страница. Правилата за ключови думи присвояват автоматично новите публикации; една публикация може да принадлежи към няколко теми на фокус. Покажете една с блока или краткия код [factchecker_focus slug=\"…\"], текущите с [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:949
+#: src/Admin/SettingsPage.php:961
 msgid "Manage focus topics"
 msgstr "Управление на темите на фокус"
 
-#: src/Admin/SettingsPage.php:949
+#: src/Admin/SettingsPage.php:961
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Присвои съществуващите публикации по правилата (първо преглед)"
 
-#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:969
 msgid "Suggestions of the AI"
 msgstr "Предложения на ИИ"
 
-#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:969
 msgid "Post"
 msgstr "Публикация"
 
-#: src/Admin/SettingsPage.php:957
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/SettingsPage.php:969
+#: src/Admin/SettingsPage.php:989
 #: src/Display/Sidebar.php:443
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: src/Frontend/HeaderItems/HeaderSearch.php:95
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
 #: assets/home-feed-block.js:105
 msgid "Focus topic"
 msgstr "Тема на фокус"
 
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:973
 #: src/Focus/Proposals.php:706
 msgid "Reject"
 msgstr "Отхвърли"
 
-#: src/Admin/SettingsPage.php:974
+#: src/Admin/SettingsPage.php:986
 msgid "No focus topics yet."
 msgstr "Все още няма теми на фокус."
 
-#: src/Admin/SettingsPage.php:980
+#: src/Admin/SettingsPage.php:992
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:154
+#: src/Focus/Page.php:167
 msgid "closed"
 msgstr "приключена"
 
-#: src/Admin/SettingsPage.php:980
+#: src/Admin/SettingsPage.php:992
 #: src/Focus/Focus.php:126
-#: src/Focus/Page.php:154
+#: src/Focus/Page.php:167
 msgid "running"
 msgstr "текуща"
 
-#: src/Admin/SettingsPage.php:991
-msgid "1. Image of a source (only with approved image rights)"
-msgstr "1. Изображение от източник (само с одобрени права върху изображението)"
+#: src/Admin/SettingsPage.php:1005
+msgid "only with approved image rights"
+msgstr "само с одобрени права за изображения"
 
-#: src/Admin/SettingsPage.php:992
-msgid "2. Free image from Wikimedia Commons"
-msgstr "2. Свободно изображение от Wikimedia Commons"
+#: src/Admin/SettingsPage.php:1006
+msgid "free image, with author and licence"
+msgstr "свободно изображение, с автор и лиценз"
 
-#: src/Admin/SettingsPage.php:993
-msgid "3. AI scene"
-msgstr "3. ИИ сцена"
+#: src/Admin/SettingsPage.php:1007
+msgid "marked as AI-generated"
+msgstr "отбелязано като генерирано от AI"
 
-#: src/Admin/SettingsPage.php:996
+#: src/Admin/SettingsPage.php:1008
+msgid "image of a focus topic the post belongs to"
+msgstr "изображение на тема на фокус, към която принадлежи публикацията"
+
+#: src/Admin/SettingsPage.php:1010
 msgid "Order of the image sources"
 msgstr "Ред на източниците на изображения"
 
-#: src/Admin/SettingsPage.php:1001
-msgid "4. Default image (always at the end)"
-msgstr "4. Стандартно изображение (винаги в края)"
+#: src/Admin/SettingsPage.php:1019
+msgid "always at the end"
+msgstr "винаги накрая"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1012
+#: src/Admin/SettingsPage.php:1032
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Изображения от ИИ: готови, основен доставчик %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1013
+#: src/Admin/SettingsPage.php:1033
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Изображения от ИИ: невъзможно. Настройте връзка за изображения (fal.ai или OpenAI Images) с ключ и лимит в Връзки."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:1016
+#: src/Admin/SettingsPage.php:1036
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Последна грешка (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:1018
+#: src/Admin/SettingsPage.php:1038
 msgid "Featured image"
 msgstr "Основно изображение"
 
-#: src/Admin/SettingsPage.php:1018
-msgid "A preset fills in the stages below; the stages are what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
-msgstr "Предварителна настройка попълва стъпките по-долу; важни са стъпките. Изходните изображения се показват с посочен автор; авторските права остават у притежателя, при нужда ги изключете по източник. ИИ изображенията изискват връзка за изображения с ключ и лимит, в алтернативния текст и надписа са маркирани като генерирани от ИИ и никога не показват истински хора или събития. Избраното от вас представително изображение никога не се заменя."
+#: src/Admin/SettingsPage.php:1038
+msgid "A preset fills in the list below; the list is what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
+msgstr "Предварителна настройка попълва списъка по-долу; списъкът е това, което важи. Изображенията на източниците се показват с посочване на източника; авторското право остава у собственика, изключете го за даден източник при нужда. AI изображенията изискват връзка за изображения с ключ и лимит, отбелязват се като генерирани от AI в алтернативния текст и надписа и никога не показват реални хора или събития. Изображение, което сами зададете, никога не се заменя."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1022
+#: src/Admin/SettingsPage.php:1042
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons: готово (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1023
+#: src/Admin/SettingsPage.php:1043
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons: не е настроено. Добавете връзка „Търсене на изображения“ в Връзки."
 
-#: src/Admin/SettingsPage.php:1024
+#: src/Admin/SettingsPage.php:1044
 msgid "Free images from Wikimedia Commons"
 msgstr "Свободни изображения от Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:1025
+#: src/Admin/SettingsPage.php:1045
 msgid "Contact address"
 msgstr "Адрес за контакт"
 
-#: src/Admin/SettingsPage.php:1031
+#: src/Admin/SettingsPage.php:1051
 msgid "Default featured image"
 msgstr "Основно изображение по подразбиране"
 
-#: src/Admin/SettingsPage.php:1032
+#: src/Admin/SettingsPage.php:1052
 msgid "Choose image"
 msgstr "Избор на изображение"
 
-#: src/Admin/SettingsPage.php:1034
+#: src/Admin/SettingsPage.php:1054
 msgid "Built-in default image"
 msgstr "Вградено изображение по подразбиране"
 
-#: src/Admin/SettingsPage.php:1040
+#: src/Admin/SettingsPage.php:1060
 msgid "None"
 msgstr "Няма"
 
-#: src/Admin/SettingsPage.php:1041
+#: src/Admin/SettingsPage.php:1061
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Неутрални изображения, които идват с приставката: без снимки, без текст, без хора. Използват се, когато по-горе не е избрано изображение по подразбиране."
 
-#: src/Admin/SettingsPage.php:1050
+#: src/Admin/SettingsPage.php:1070
 msgid "Rules for all sources"
 msgstr "Правила за всички източници"
 
-#: src/Admin/SettingsPage.php:1056
+#: src/Admin/SettingsPage.php:1076
 msgid "External services (optional)"
 msgstr "Външни услуги (по избор)"
 
-#: src/Admin/SettingsPage.php:1058
+#: src/Admin/SettingsPage.php:1078
 msgid "Enter - to remove a saved key."
 msgstr "Въведете - , за да премахнете запазен ключ."
 
-#: src/Admin/SettingsPage.php:1069
+#: src/Admin/SettingsPage.php:1089
 msgid "Newest report at most this many minutes old"
 msgstr "Най-новото съобщение е най-много толкова минути старо"
 
-#: src/Admin/SettingsPage.php:1070
+#: src/Admin/SettingsPage.php:1090
 msgid "Second source within this many minutes"
 msgstr "Втори източник в рамките на толкова минути"
 
-#: src/Admin/SettingsPage.php:1071
+#: src/Admin/SettingsPage.php:1091
 msgid "Event began at most this many hours ago"
 msgstr "Събитието е започнало преди най-много толкова часа"
 
-#: src/Admin/SettingsPage.php:1072
+#: src/Admin/SettingsPage.php:1092
 msgid "Show as breaking news for this many hours"
 msgstr "Показвай като извънредна новина толкова часа"
 
-#: src/Admin/SettingsPage.php:1073
+#: src/Admin/SettingsPage.php:1093
 msgid "At least this many outlets (except when marked)"
 msgstr "Най-малко толкова медии (освен когато е маркирано)"
 
-#: src/Admin/SettingsPage.php:1074
+#: src/Admin/SettingsPage.php:1094
 msgid "At most this many breaking news per day"
 msgstr "Най-много толкова извънредни новини на ден"
 
-#: src/Admin/SettingsPage.php:1075
+#: src/Admin/SettingsPage.php:1095
 msgid "At least this many minutes apart"
 msgstr "Най-малко толкова минути разстояние"
 
-#: src/Admin/SettingsPage.php:1119
+#: src/Admin/SettingsPage.php:1144
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Извънредната новина се публикува веднага като публикация с бележка „Проверката е в ход“, в категорията „Извънредни новини“ и в банера. Проверката ѝ от ИИ е първа. Маркировката изтича след зададения брой часове, публикацията остава. Броят се само събития, започнали скоро. Маркирайте емисиите за извънредни новини в източника."
 
-#: src/Admin/SettingsPage.php:1121
+#: src/Admin/SettingsPage.php:1146
 msgid "Detection"
 msgstr "Разпознаване"
 
-#: src/Admin/SettingsPage.php:1124
+#: src/Admin/SettingsPage.php:1149
 msgid "Region"
 msgstr "Регион"
 
-#: src/Admin/SettingsPage.php:1126
+#: src/Admin/SettingsPage.php:1151
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Места, държави и институции във вашия регион, по една на ред; * накрая съвпада с всякакво окончание. Спешни събития там (бури, спирания на тока, големи извънредни ситуации …) стават извънредни новини от минималния брой медии. Празно изключва правилото."
 
-#: src/Admin/SettingsPage.php:1127
+#: src/Admin/SettingsPage.php:1152
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Лента с новини"
 
-#: src/Admin/SettingsPage.php:1128
+#: src/Admin/SettingsPage.php:1153
 msgid "show as a scrolling line below the header of every page"
 msgstr "показвай като бягащ ред под заглавната част на всяка страница"
 
-#: src/Admin/SettingsPage.php:1129
+#: src/Admin/SettingsPage.php:1154
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Иначе навсякъде с блока „Извънредни новини“ или с краткия код [factchecker_breaking]; добавете style=\"ticker\", за да се показва там бягащият ред."
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1179
 msgid "Search settings"
 msgstr "Търсене в настройките"
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1179
 msgid "Search settings …"
 msgstr "Търсене в настройките …"
 
@@ -2556,6 +2611,7 @@ msgstr "Едно правило на ред: „ключова дума: тек�
 
 #: src/Admin/SourcesAdmin.php:93
 #: src/Admin/SourcesAdmin.php:964
+#: src/Admin/StatsPage.php:338
 #: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Всички папки"
@@ -2579,10 +2635,12 @@ msgid "Not fetched for a day"
 msgstr "Неизтеглени от един ден"
 
 #: src/Admin/SourcesAdmin.php:244
+#: src/Admin/StatsPage.php:342
 msgid "All languages"
 msgstr "Всички езици"
 
 #: src/Admin/SourcesAdmin.php:245
+#: src/Admin/StatsPage.php:346
 msgid "All countries"
 msgstr "Всички държави"
 
@@ -2698,6 +2756,7 @@ msgid "Language (e.g. de)"
 msgstr "Език (напр. de)"
 
 #: src/Admin/SourcesAdmin.php:530
+#: src/Admin/StatsPage.php:810
 #: src/Publish/Renderer.php:816
 msgid "Funding"
 msgstr "Финансиране"
@@ -3190,288 +3249,629 @@ msgstr "Емисията работи. Най-новият запис: „%s“"
 msgid "The feed can be read but has no items."
 msgstr "Емисията може да бъде прочетена, но няма записи."
 
-#: src/Admin/StatsPage.php:42
-#: src/Admin/StatsPage.php:130
+#: src/Admin/StatsPage.php:55
+#: src/Admin/StatsPage.php:251
 msgid "Source evaluation"
 msgstr "Оценка на източниците"
 
-#: src/Admin/StatsPage.php:131
+#: src/Admin/StatsPage.php:252
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Ключови показатели, не преценка на редакцията. Те отчитат как източниците са се появили в проверките за периода; дял се показва само от поне 20 случая, под това пише „твърде малко данни“. Изчислява се нощем на заден план."
 
 #. translators: 1: last counted day, 2: date and time
-#: src/Admin/StatsPage.php:134
+#: src/Admin/StatsPage.php:255
 #, php-format
 msgid "Counted up to %1$s (updated %2$s)."
 msgstr "Отчетено до %1$s (обновено %2$s)."
 
-#: src/Admin/StatsPage.php:140
+#. translators: %s: date and time
+#: src/Admin/StatsPage.php:259
+#, php-format
+msgid "Key figures calculated at %s."
+msgstr "Ключови числа, изчислени на %s."
+
+#: src/Admin/StatsPage.php:261
+msgid "The key figures are not calculated at night yet; until then they come straight from the daily counters."
+msgstr "Ключовите числа още не се изчисляват през нощта; дотогава идват директно от дневните броячи."
+
+#: src/Admin/StatsPage.php:267
 msgid "Source reliability (test set)"
 msgstr "Надеждност на източниците (тестов набор)"
 
-#: src/Admin/StatsPage.php:141
+#: src/Admin/StatsPage.php:268
 msgid "AI cost"
 msgstr "Разходи за ИИ"
 
-#: src/Admin/StatsPage.php:143
+#: src/Admin/StatsPage.php:270
 msgid "Weak confirmation"
 msgstr "Слабо потвърждение"
 
-#: src/Admin/StatsPage.php:144
+#: src/Admin/StatsPage.php:271
 msgid "Run times and errors"
 msgstr "Времена на изпълнение и грешки"
 
-#: src/Admin/StatsPage.php:145
+#: src/Admin/StatsPage.php:272
 msgid "AI check quality"
 msgstr "Качество на проверките от ИИ"
 
+#: src/Admin/StatsPage.php:273
+msgid "Section coverage"
+msgstr "Покритие по рубрики"
+
+#: src/Admin/StatsPage.php:274
+msgid "Countries and owners"
+msgstr "Държави и собственици"
+
+#: src/Admin/StatsPage.php:275
+msgid "Ratings over time"
+msgstr "Оценки във времето"
+
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:178
-#: src/Focus/Page.php:212
+#: src/Admin/StatsPage.php:332
+#: src/Admin/StatsPage.php:742
+#: src/Focus/Page.php:225
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Последните %d дни"
 
-#: src/Admin/StatsPage.php:180
+#: src/Admin/StatsPage.php:334
+#: src/Frontend/HeaderItems/HeaderSearch.php:86
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Всички рубрики"
 
-#: src/Admin/StatsPage.php:184
+#: src/Admin/StatsPage.php:350
+#: src/Admin/StatsPage.php:757
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:911
+#: src/Admin/StatsPage.php:964
 #: assets/home-feed-block.js:85
 msgid "Show"
 msgstr "Покажи"
 
-#: src/Admin/StatsPage.php:185
+#: src/Admin/StatsPage.php:351
 msgid "Export CSV"
 msgstr "Експорт в CSV"
 
-#: src/Admin/StatsPage.php:188
-#: src/Admin/StatsPage.php:285
+#. translators: 1: number of sources, 2: number of articles, 3: number of statements, 4: from date, 5: to date, 6: days
+#: src/Admin/StatsPage.php:353
+#, php-format
+msgid "Data volume: %1$d sources, %2$d articles, %3$d statements from %4$s to %5$s (%6$d days). A share is only shown from 20 statements per source; below that it says \"too little data\"."
+msgstr "Обем данни: %1$d източника, %2$d статии, %3$d твърдения от %4$s до %5$s (%6$d дни). Дял се показва едва от 20 твърдения на източник; под това пише \"малко данни\"."
+
+#: src/Admin/StatsPage.php:355
+#: src/Admin/StatsPage.php:404
+#: src/Admin/StatsPage.php:540
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:765
 #: src/Display/SourceArchive.php:48
 #: src/Sources/SourcePostType.php:29
 msgid "Source"
 msgstr "Източник"
 
-#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:356
+#: src/Admin/StatsPage.php:398
+#: src/Admin/StatsPage.php:459
+#: src/Admin/StatsPage.php:492
+#: src/Admin/StatsPage.php:540
+#: src/Admin/StatsPage.php:765
+#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:871
 msgid "Articles"
 msgstr "Статии"
 
-#: src/Admin/StatsPage.php:190
+#: src/Admin/StatsPage.php:357
+#: src/Admin/StatsPage.php:399
+#: src/Admin/StatsPage.php:460
+#: src/Admin/StatsPage.php:493
 msgid "Full text"
 msgstr "Пълен текст"
 
-#: src/Admin/StatsPage.php:191
+#: src/Admin/StatsPage.php:358
+#: src/Admin/StatsPage.php:400
+#: src/Admin/StatsPage.php:461
 msgid "Statements confirmed"
 msgstr "Потвърдени твърдения"
 
-#: src/Admin/StatsPage.php:192
+#: src/Admin/StatsPage.php:359
+#: src/Admin/StatsPage.php:462
 msgid "Same wording as another source"
 msgstr "Същата формулировка като при друг източник"
 
-#: src/Admin/StatsPage.php:194
+#: src/Admin/StatsPage.php:361
+#: src/Admin/StatsPage.php:402
 msgid "Share of first"
 msgstr "Дял на първите"
 
-#: src/Admin/StatsPage.php:195
+#: src/Admin/StatsPage.php:362
+#: src/Admin/StatsPage.php:464
+#: src/Admin/StatsPage.php:497
 msgid "Median lag (minutes)"
 msgstr "Медианно закъснение (минути)"
 
-#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:371
 msgid "No data yet. The counters are calculated at night; the button below starts the calculation now."
 msgstr "Още няма данни. Броячите се изчисляват нощем; бутонът по-долу стартира изчислението сега."
 
-#: src/Admin/StatsPage.php:210
+#: src/Admin/StatsPage.php:377
 msgid "Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count."
 msgstr "Скоростта използва времето от емисията, когато е правдоподобно, а иначе времето на първото изтегляне; и двете зависят от източника и от това колко често се изтегля. Броят се само събития с поне два източника."
 
-#: src/Admin/StatsPage.php:213
+#: src/Admin/StatsPage.php:381
 msgid "Calculate now"
 msgstr "Изчисли сега"
 
-#: src/Admin/StatsPage.php:243
+#. translators: 1: standard period in days, 2: comparison period in days
+#: src/Admin/StatsPage.php:394
+#, php-format
+msgid "Comparison: last %1$d days against %2$d days"
+msgstr "Сравнение: последните %1$d дни спрямо %2$d дни"
+
+#: src/Admin/StatsPage.php:396
+msgid "The standard period next to the longer period. Figures follow the same minimum of 20 statements per source, so a cell can say \"too little data\"."
+msgstr "Стандартният период до по-дългия период. Числата следват същия минимум от 20 твърдения на източник, затова клетка може да каже \"малко данни\"."
+
+#: src/Admin/StatsPage.php:401
+msgid "Same wording"
+msgstr "Същата формулировка"
+
+#. translators: 1: metric, 2: standard period in days
+#. translators: 1: metric, 2: comparison period in days
+#: src/Admin/StatsPage.php:407
+#: src/Admin/StatsPage.php:409
+#, php-format
+msgid "%1$s (%2$d d)"
+msgstr "%1$s (%2$d д)"
+
+#: src/Admin/StatsPage.php:451
+msgid "Back to all sources"
+msgstr "Обратно към всички източници"
+
+#: src/Admin/StatsPage.php:452
+msgid "Key figures, not a judgement of the newsroom. A share is only shown from at least 20 cases; below that it says \"too little data\". Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval."
+msgstr "Ключови числа, не присъда за редакцията. Дял се показва едва от 20 случая; под това пише \"малко данни\". Бързината използва времето във фийда, когато е правдоподобно, иначе времето на първото изтегляне."
+
+#: src/Admin/StatsPage.php:454
+msgid "This source has no counted articles in the chosen period and filters."
+msgstr "Този източник няма преброени статии в избрания период и филтри."
+
+#: src/Admin/StatsPage.php:484
+msgid "History"
+msgstr "История"
+
+#: src/Admin/StatsPage.php:485
+msgid "Counters per day. The median lag stays empty on days without an event that has a second source."
+msgstr "Броячи по дни. Медианното закъснение остава празно в дни без събитие с втори източник."
+
+#: src/Admin/StatsPage.php:487
+msgid "No day counted in this period."
+msgstr "В този период не е преброен нито един ден."
+
+#: src/Admin/StatsPage.php:491
+msgid "Day"
+msgstr "Ден"
+
+#: src/Admin/StatsPage.php:494
+msgid "Statements"
+msgstr "Твърдения"
+
+#: src/Admin/StatsPage.php:521
+msgid "Same wording: pairs"
+msgstr "Същата формулировка: двойки"
+
+#: src/Admin/StatsPage.php:522
+msgid "Articles in the same cluster: the oldest is the template, the others are derived. Pairs count which source took over from which; the share rests on the derived articles of this source and is only shown from 20 statements and 20 checked cases. A high share is a measurement, not a downgrade of the source."
+msgstr "Статии в същия клъстер: най-старата е шаблонът, останалите са производни. Двойките броят кой източник от кого е преписал; делът се опира на производните статии на този източник и се показва едва от 20 твърдения и 20 проверени случая. Висок дял е измерване, не понижаване на източника."
+
+#: src/Admin/StatsPage.php:523
 msgid "Takes over most often from"
 msgstr "Най-често поема от"
 
-#: src/Admin/StatsPage.php:244
+#: src/Admin/StatsPage.php:525
 msgid "Passes on most often to"
 msgstr "Най-често предава на"
 
-#: src/Admin/StatsPage.php:264
+#: src/Admin/StatsPage.php:537
+msgid "No pairs in this period."
+msgstr "Няма двойки в този период."
+
+#: src/Admin/StatsPage.php:542
+msgid "Share of derived"
+msgstr "Дял производни"
+
+#: src/Admin/StatsPage.php:564
+msgid "Events this source reported first"
+msgstr "Събития, които този източник съобщи пръв"
+
+#: src/Admin/StatsPage.php:565
+msgid "Only events with at least two sources count. \"Behind\" is the median of the other sources after the first one, in minutes. The time comes from the feed when it is plausible and otherwise from the first retrieval."
+msgstr "Броят се само събития с поне два източника. \"Назад\" е медианата на другите източници след първия, в минути. Времето идва от фийда, когато е правдоподобно, иначе от първото изтегляне."
+
+#: src/Admin/StatsPage.php:567
+msgid "No such event in this period."
+msgstr "Няма такова събитие в този период."
+
+#: src/Admin/StatsPage.php:571
+msgid "Date"
+msgstr "Дата"
+
+#: src/Admin/StatsPage.php:572
+msgid "Headline"
+msgstr "Заглавие"
+
+#: src/Admin/StatsPage.php:575
+msgid "Behind (minutes)"
+msgstr "Назад (минути)"
+
+#: src/Admin/StatsPage.php:603
 msgid "Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims."
 msgstr "Измерено върху ръчно потвърдения тестов набор: колко често даден източник е носил твърдение и как е било потвърдено това твърдение. Делът на попаденията е делът на покритите твърдения сред всички потвърдени твърдения, които посочват източника. Дел се показва едва от указания брой потвърдени твърдения."
 
-#: src/Admin/StatsPage.php:266
+#: src/Admin/StatsPage.php:605
 msgid "No measurement stored yet. Run the command with a confirmed test set, then reload this page."
 msgstr "Все още няма запазено измерване. Изпълнете командата с потвърден тестов набор и презаредете тази страница."
 
 #. translators: %s: date and time
-#: src/Admin/StatsPage.php:274
+#: src/Admin/StatsPage.php:613
 #, php-format
 msgid "Measured at %s."
 msgstr "Измерено на %s."
 
 #. translators: 1: number of confirmed posts, 2: number of skipped posts
-#: src/Admin/StatsPage.php:277
+#: src/Admin/StatsPage.php:616
 #, php-format
 msgid "Confirmed posts: %1$d, skipped: %2$d."
 msgstr "Потвърдени публикации: %1$d, пропуснати: %2$d."
 
 #. translators: %d: minimum number of confirmed claims
-#: src/Admin/StatsPage.php:279
+#: src/Admin/StatsPage.php:618
 #, php-format
 msgid "Minimum per source: %d confirmed claims."
 msgstr "Минимум на източник: %d потвърдени твърдения."
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Reliability (set by hand)"
 msgstr "Надеждност (зададена ръчно)"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Confirmed claims"
 msgstr "Потвърдени твърдения"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:73
-#: src/Display/SidebarWidget.php:175
+#: src/Display/SidebarWidget.php:186
 msgid "Covered"
 msgstr "Покрито"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Partly"
 msgstr "Частично"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
+#: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Непроверимо"
 
-#: src/Admin/StatsPage.php:285
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:624
+#: src/Admin/StatsPage.php:630
 msgid "Hit rate"
 msgstr "Дял на попаденията"
 
-#: src/Admin/StatsPage.php:291
+#: src/Admin/StatsPage.php:630
 msgid "By reliability"
 msgstr "По надеждност"
 
-#: src/Admin/StatsPage.php:297
+#: src/Admin/StatsPage.php:636
 msgid "Claims confirmed as \"not verifiable\" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself."
 msgstr "Твърденията, потвърдени като „непроверими“, не посочват източник в тестовия набор, затова тази колона се попълва само когато корекция запази източника. Надеждността се задава ръчно и не се проверява от самото измерване."
 
-#: src/Admin/StatsPage.php:305
+#: src/Admin/StatsPage.php:644
 msgid "Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both."
 msgstr "Измерено от реалните заявки, откакто започна отчитането на токените, оценено с приблизителната ценова листа. На проверка = разходи, разделени на завършените проверки с този модел оттогава; проверка с повторен опит на по-силен модел се брои и за двата."
 
-#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:645
 msgid "Tokens"
 msgstr "Токени"
 
-#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:989
 msgid "Cost (USD)"
 msgstr "Разходи (USD)"
 
-#: src/Admin/StatsPage.php:306
-#: src/Admin/StatsPage.php:369
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:723
 msgid "Checks"
 msgstr "Проверки"
 
-#: src/Admin/StatsPage.php:306
+#: src/Admin/StatsPage.php:645
 msgid "Per check (USD)"
 msgstr "На проверка (USD)"
 
-#: src/Admin/StatsPage.php:308
+#: src/Admin/StatsPage.php:647
 msgid "No token use measured yet."
 msgstr "Още не е измерено използване на токени."
 
-#: src/Admin/StatsPage.php:325
+#: src/Admin/StatsPage.php:664
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "Извънредно събитие се счита за непотвърдено, когато проверката му е приключила като противоречиво, непроверимо или задържано. Дял се показва само от поне 20 проверени събития."
 
 #. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
-#: src/Admin/StatsPage.php:327
+#: src/Admin/StatsPage.php:666
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
 msgstr "Извънредни събития: %1$d, проверени: %2$d, непотвърдени: %3$d (%4$s)."
 
-#: src/Admin/StatsPage.php:329
+#: src/Admin/StatsPage.php:668
 msgid "Not confirmed"
 msgstr "Непотвърдено"
 
-#: src/Admin/StatsPage.php:352
+#: src/Admin/StatsPage.php:691
 msgid "Checked events that ended as \"Single source\" or rest on teasers only. A list to follow up, not a judgement of the sources."
 msgstr "Проверени събития, приключили като „Единствен източник“ или основани само на тийзъри. Списък за последващо проследяване, не преценка на източниците."
 
 #. translators: %d: number of events
-#: src/Admin/StatsPage.php:354
+#: src/Admin/StatsPage.php:693
 #, php-format
 msgid "Events: %d"
 msgstr "Събития: %d"
 
-#: src/Admin/StatsPage.php:361
+#: src/Admin/StatsPage.php:700
 msgid "Teaser only"
 msgstr "Само тийзър"
 
-#: src/Admin/StatsPage.php:361
+#: src/Admin/StatsPage.php:700
 #: src/Check/Rating.php:31
 msgid "Single source"
 msgstr "Единствен източник"
 
-#: src/Admin/StatsPage.php:368
+#: src/Admin/StatsPage.php:707
 msgid "Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Продължителност и неуспехи на проверките от ИИ по доставчик и модел. Дяловете се показват само от поне 20 проверки."
 
-#: src/Admin/StatsPage.php:369
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:989
 msgid "Provider"
 msgstr "Доставчик"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "Median (s)"
 msgstr "Медиана (s)"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "90th percentile (s)"
 msgstr "90-и персентил (s)"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "Errors"
 msgstr "Грешки"
 
-#: src/Admin/StatsPage.php:369
+#: src/Admin/StatsPage.php:708
 msgid "Kinds of error"
 msgstr "Видове грешки"
 
-#: src/Admin/StatsPage.php:371
-#: src/Admin/StatsPage.php:386
+#: src/Admin/StatsPage.php:710
+#: src/Admin/StatsPage.php:725
 msgid "No checks in this period."
 msgstr "Няма проверки в този период."
 
-#: src/Admin/StatsPage.php:383
+#: src/Admin/StatsPage.php:722
 msgid "How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Колко често проверката е изисквала втори кръг, е била задържана, защото цитатите не са намерени, или не е върнала валиден JSON, по доставчик и модел. Дяловете се показват само от поне 20 проверки."
 
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:723
 msgid "Second round"
 msgstr "Втори кръг"
 
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:723
 msgid "Held (quotes not found)"
 msgstr "Задържани (цитатите не са намерени)"
 
-#: src/Admin/StatsPage.php:384
+#: src/Admin/StatsPage.php:723
 msgid "No valid JSON"
 msgstr "Няма валиден JSON"
+
+#. translators: 1: from date, 2: to date
+#: src/Admin/StatsPage.php:759
+#, php-format
+msgid "Articles per source and section from %1$s to %2$s, counted from the daily counters. A section with only one source is a gap: it rests on one outlet alone."
+msgstr "Статии по източник и рубрика от %1$s до %2$s, преброени от дневните броячи. Рубрика с един източник е празнина: тя се крепи на една медия."
+
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:829
+msgid "No articles in this period."
+msgstr "Няма статии в този период."
+
+#. translators: 1: number of values, 2: section
+#: src/Admin/StatsPage.php:767
+#: src/Admin/StatsPage.php:790
+#: src/Admin/StatsPage.php:843
+#: src/Admin/StatsPage.php:847
+#: src/Admin/StatsPage.php:944
+msgid "(no section)"
+msgstr "(няма рубрика)"
+
+#. translators: %d: number of sections not shown
+#: src/Admin/StatsPage.php:781
+#, php-format
+msgid "%d further sections are not shown in the table."
+msgstr "Още %d рубрики не се показват в таблицата."
+
+#: src/Admin/StatsPage.php:783
+msgid "Sections with one source"
+msgstr "Рубрики с един източник"
+
+#: src/Admin/StatsPage.php:785
+msgid "Every section has at least two sources in this period."
+msgstr "Всяка рубрика има поне два източника в този период."
+
+#: src/Admin/StatsPage.php:788
+msgid "Only source"
+msgstr "Единствен източник"
+
+#: src/Admin/StatsPage.php:808
+#: src/Display/EventList.php:523
+#: src/Focus/Page.php:212
+#: src/Focus/Proposals.php:695
+#: src/Publish/Categories.php:245
+#: src/Publish/Renderer.php:808
+#: src/Publish/Renderer.php:816
+msgid "Country"
+msgstr "Държава"
+
+#: src/Admin/StatsPage.php:809
+#: src/Publish/Renderer.php:816
+msgid "Owner"
+msgstr "Собственик"
+
+#: src/Admin/StatsPage.php:816
+msgid "(not set)"
+msgstr "(не е зададено)"
+
+#. translators: 1: attribute, 2: from date, 3: to date
+#: src/Admin/StatsPage.php:826
+#, php-format
+msgid "Distribution of the articles by %1$s from %2$s to %3$s. Sources without the attribute count as \"not set\". A share is only shown from 20 articles; the weekly figures come from the daily counters."
+msgstr "Разпределение на статиите по %1$s от %2$s до %3$s. Източниците без признака се броят като \"не е зададено\". Дял се показва едва от 20 статии; седмичните стойности идват от дневните броячи."
+
+#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:980
+msgid "Share"
+msgstr "Дял"
+
+#: src/Admin/StatsPage.php:838
+#: src/Admin/StatsPage.php:937
+msgid "By section"
+msgstr "По рубрика"
+
+#: src/Admin/StatsPage.php:847
+#, php-format
+msgid "%1$d further values in %2$s are not shown."
+msgstr "Още %1$d стойности в %2$s не се показват."
+
+#: src/Admin/StatsPage.php:852
+#: src/Admin/StatsPage.php:922
+msgid "By week"
+msgstr "По седмица"
+
+#: src/Admin/StatsPage.php:855
+msgid "No daily counters in this period."
+msgstr "Няма дневни броячи в този период."
+
+#: src/Admin/StatsPage.php:867
+#: src/Admin/StatsPage.php:923
+msgid "Week"
+msgstr "Седмица"
+
+#. translators: %d: number of values not shown
+#: src/Admin/StatsPage.php:883
+#, php-format
+msgid "%d further values are not shown in the weekly table."
+msgstr "Още %d стойности не се показват в седмичната таблица."
+
+#. translators: 1: from date, 2: to date
+#: src/Admin/StatsPage.php:913
+#, php-format
+msgid "Overall rating of the checked events from %1$s to %2$s, per week and section. A share is only shown from 20 checked events; below that the table names the count only."
+msgstr "Обща оценка на проверените събития от %1$s до %2$s, по седмица и рубрика. Дял се показва едва от 20 проверени събития; под това таблицата посочва само броя."
+
+#: src/Admin/StatsPage.php:915
+msgid "No checked events in this period."
+msgstr "Няма проверени събития в този период."
+
+#: src/Admin/StatsPage.php:927
+#: src/Admin/StatsPage.php:942
+#: src/Display/EventsWidget.php:23
+#: src/Display/EventsWidget.php:38
+#: src/Display/EventsWidget.php:63
+#: assets/events-block.js:5
+msgid "Checked events"
+msgstr "Проверени събития"
+
+#. translators: 1: from date, 2: to date
+#: src/Admin/StatsPage.php:966
+#, php-format
+msgid "Featured images of the posts published from %1$s to %2$s. A share is only shown from 20 posts. The cost is an estimate from the remembered price list; no request is made for it."
+msgstr "Избрани изображения на публикуваните публикации от %1$s до %2$s. Дял се показва едва от 20 публикации. Разходът е оценка от запомнения ценоразпис; за него не се изпраща заявка."
+
+#: src/Admin/StatsPage.php:968
+msgid "No published posts in this period."
+msgstr "Няма публикувани публикации в този период."
+
+#: src/Admin/StatsPage.php:972
+msgid "Image of a source"
+msgstr "Изображение на източник"
+
+#: src/Admin/StatsPage.php:973
+#: src/Publish/Images.php:119
+#: src/Publish/Images.php:648
+msgid "Wikimedia Commons"
+msgstr "Wikimedia Commons"
+
+#: src/Admin/StatsPage.php:974
+#: src/Publish/ImageRepair.php:226
+#: src/Publish/Images.php:120
+#: src/Publish/Images.php:603
+msgid "AI image"
+msgstr "Изображение от ИИ"
+
+#: src/Admin/StatsPage.php:975
+msgid "Focus topic image"
+msgstr "Изображение на темата на фокус"
+
+#: src/Admin/StatsPage.php:976
+#: src/Publish/Images.php:122
+msgid "Default image"
+msgstr "Изображение по подразбиране"
+
+#: src/Admin/StatsPage.php:977
+msgid "Set by hand"
+msgstr "Зададено ръчно"
+
+#: src/Admin/StatsPage.php:978
+msgid "No image"
+msgstr "Без изображение"
+
+#: src/Admin/StatsPage.php:980
+msgid "Kind"
+msgstr "Вид"
+
+#: src/Admin/StatsPage.php:986
+msgid "AI images"
+msgstr "AI изображения"
+
+#. translators: 1: number of AI images, 2: number with a known price, 3: number without a known price, 4: estimated cost, 5: cost per image
+#: src/Admin/StatsPage.php:988
+#, php-format
+msgid "AI images: %1$d, with a known price: %2$d, without a known price: %3$d, estimated cost: %4$s USD, per image: %5$s USD."
+msgstr "AI изображения: %1$d, с известна цена: %2$d, без известна цена: %3$d, приблизителен разход: %4$s USD, на изображение: %5$s USD."
+
+#: src/Admin/StatsPage.php:989
+msgid "With a known price"
+msgstr "С известна цена"
+
+#: src/Admin/StatsPage.php:989
+msgid "Per image (USD)"
+msgstr "На изображение (USD)"
+
+#: src/Admin/StatsPage.php:991
+msgid "No AI images in this period."
+msgstr "Няма AI изображения в този период."
+
+#: src/Admin/StatsPage.php:998
+msgid "The default image and \"no image\" are the visible trace of excluded topics and failed steps; the reason is not stored per post. The figures are key figures, not a judgement of the sources."
+msgstr "Изображението по подразбиране и \"без изображение\" са видимата следа от изключени теми и неуспешни стъпки; причината не се пази за всяка публикация. Числата са ключови числа, не присъда за източниците."
 
 #: src/Admin/WebSourcesAdmin.php:43
 msgid "Feed (RSS or Atom)"
@@ -3560,7 +3960,7 @@ msgstr "Отвори Връзки"
 
 #: src/AI/Anthropic.php:42
 #: src/AI/OpenAI.php:34
-#: src/AI/OpenHands.php:80
+#: src/AI/OpenHands.php:84
 #: src/Fetch/Drivers/Tavily.php:58
 #: src/Fetch/Drivers/Yep.php:56
 #: src/Publish/Image/Fal.php:69
@@ -3760,7 +4160,7 @@ msgid "Allowed but not offered by the server: %s"
 msgstr "Разрешени, но не предлагани от сървъра: %s"
 
 #: src/AI/Http.php:98
-#: src/AI/OpenHands.php:818
+#: src/AI/OpenHands.php:983
 msgid "The answer contains no valid JSON."
 msgstr "Отговорът не съдържа валиден JSON."
 
@@ -3769,7 +4169,7 @@ msgid "Ollama (local)"
 msgstr "Ollama (локален)"
 
 #: src/AI/Ollama.php:36
-#: src/AI/OpenHands.php:79
+#: src/AI/OpenHands.php:83
 msgid "Server URL"
 msgstr "URL на сървъра"
 
@@ -3903,203 +4303,235 @@ msgstr "Сървърът е достъпен, но моделът %s не се �
 msgid "Connected, %d models available."
 msgstr "Свързано, налични са %d модела."
 
-#: src/AI/OpenHands.php:81
-msgid "Model as provider/model (empty = account default)"
-msgstr "Модел във вида доставчик/модел (празно = по подразбиране за акаунта)"
+#: src/AI/OpenHands.php:85
+msgid "Model as provider/model (empty = account default). A change applies at the next \"Initialize\"; a running base session keeps its model."
+msgstr "Модел като доставчик/модел (празно = по подразбиране за акаунта). Промяна важи при следващото „Инициализирай“; текуща базова сесия запазва своя модел."
 
-#: src/AI/OpenHands.php:83
+#: src/AI/OpenHands.php:87
 msgid "Tools: let the agent use the connectors set up in OpenHands (applies to the next \"Initialize\")"
 msgstr "Инструменти: позволи на агента да използва конекторите, настроени в OpenHands (прилага се при следващото „Инициализирай“)"
 
-#: src/AI/OpenHands.php:87
+#: src/AI/OpenHands.php:91
 msgid "Off (no tools)"
 msgstr "Изключено (без инструменти)"
 
-#: src/AI/OpenHands.php:88
+#: src/AI/OpenHands.php:92
 msgid "On"
 msgstr "Включено"
 
-#: src/AI/OpenHands.php:92
+#: src/AI/OpenHands.php:96
 msgid "Waiting time for the start of sandbox and anchor conversation"
 msgstr "Време за изчакване на стартирането на пясъчника и опорния разговор"
 
-#: src/AI/OpenHands.php:96
+#: src/AI/OpenHands.php:100
 msgid "2 minutes"
 msgstr "2 минути"
 
-#: src/AI/OpenHands.php:97
+#: src/AI/OpenHands.php:101
 msgid "3 minutes (default)"
 msgstr "3 минути (по подразбиране)"
 
-#: src/AI/OpenHands.php:98
-#: src/AI/OpenHands.php:107
+#: src/AI/OpenHands.php:102
+#: src/AI/OpenHands.php:111
 msgid "5 minutes"
 msgstr "5 минути"
 
-#: src/AI/OpenHands.php:99
+#: src/AI/OpenHands.php:103
 msgid "10 minutes"
 msgstr "10 минути"
 
-#: src/AI/OpenHands.php:103
+#: src/AI/OpenHands.php:107
 msgid "Waiting time for an answer without any sign of life in the event log (it restarts with every new event)"
 msgstr "Време за изчакване на отговор без никакъв признак на живот в дневника на събитията (рестартира се при всяко ново събитие)"
 
-#: src/AI/OpenHands.php:108
+#: src/AI/OpenHands.php:112
 msgid "10 minutes (default)"
 msgstr "10 минути (по подразбиране)"
 
-#: src/AI/OpenHands.php:109
+#: src/AI/OpenHands.php:113
 msgid "15 minutes"
 msgstr "15 минути"
 
-#: src/AI/OpenHands.php:110
+#: src/AI/OpenHands.php:114
 msgid "30 minutes"
 msgstr "30 минути"
 
-#: src/AI/OpenHands.php:124
+#: src/AI/OpenHands.php:128
 msgid "or your own server"
 msgstr "или вашият собствен сървър"
 
-#: src/AI/OpenHands.php:125
+#: src/AI/OpenHands.php:129
 msgid "Checks and grouping decisions by an agent in a sandbox conversation."
 msgstr "Проверки и решения за групиране от агент в разговор в пясъчник."
 
-#: src/AI/OpenHands.php:126
+#: src/AI/OpenHands.php:130
 msgid "Titles and texts of the reports of an event, sent to a sandbox conversation in your account."
 msgstr "Заглавия и текстове на съобщенията на едно събитие, изпратени към разговор в пясъчник във вашия акаунт."
 
-#: src/AI/OpenHands.php:145
+#: src/AI/OpenHands.php:149
 msgid "Key valid. Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Ключът е валиден. Пясъчникът и опорният разговор липсват: щракнете върху „Инициализирай“."
 
-#: src/AI/OpenHands.php:149
+#: src/AI/OpenHands.php:153
 msgid "The anchor conversation no longer exists. Please initialize again."
 msgstr "Опорният разговор вече не съществува. Моля, инициализирайте отново."
 
 #. translators: 1: number of running sessions, 2: limit
-#: src/AI/OpenHands.php:353
+#: src/AI/OpenHands.php:420
 #, php-format
 msgid "OpenHands: %1$d sessions are already running (limit %2$d). No new start; finish or delete a session first."
 msgstr "OpenHands: вече работят %1$d сесии (лимит %2$d). Няма нов старт; първо приключете или изтрийте една сесия."
 
-#: src/AI/OpenHands.php:357
+#: src/AI/OpenHands.php:424
 msgid "OpenHands: no sandbox start left today. Running sessions stay usable; a new start is possible again after the reset."
 msgstr "OpenHands: днес не остава стартиране на sandbox. Активните сесии остават използваеми; ново стартиране ще е отново възможно след нулирането."
 
-#: src/AI/OpenHands.php:362
+#: src/AI/OpenHands.php:429
 msgid "OpenHands: the sandbox was created without an ID."
 msgstr "OpenHands: пясъчникът е създаден без ID."
 
 #. translators: %s: error detail
-#: src/AI/OpenHands.php:416
+#: src/AI/OpenHands.php:484
 #, php-format
 msgid "OpenHands: start failed. %s"
 msgstr "OpenHands: стартирането е неуспешно. %s"
 
-#: src/AI/OpenHands.php:419
+#: src/AI/OpenHands.php:487
 msgid "OpenHands: the anchor conversation does not start."
 msgstr "OpenHands: опорният разговор не стартира."
 
-#: src/AI/OpenHands.php:450
+#: src/AI/OpenHands.php:532
 msgid "Not checked yet: press \"Check key and rights\" to read the state."
 msgstr "Още не е проверено: щракнете върху „Провери ключа и правата“, за да прочетете състоянието."
 
-#: src/AI/OpenHands.php:467
+#: src/AI/OpenHands.php:549
 msgid "The base session no longer exists: press \"Rebuild\"."
 msgstr "Основната сесия вече не съществува: щракнете върху „Изгради наново“."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:472
+#: src/AI/OpenHands.php:554
 #, php-format
 msgid "The sandbox is in state %s: press \"Rebuild\"."
 msgstr "Sandbox е в състояние %s: щракнете върху „Изгради наново“."
 
-#: src/AI/OpenHands.php:475
+#: src/AI/OpenHands.php:557
 msgid "The base session has not answered the last task yet: a late answer is picked up by the next run."
 msgstr "Основната сесия още не е отговорила на последната задача: късен отговор ще бъде поет при следващото изпълнение."
 
-#: src/AI/OpenHands.php:478
+#: src/AI/OpenHands.php:560
 msgid "The sandbox is paused: \"Resume\" wakes it, the next check does too."
 msgstr "Sandbox е на пауза: „Продължи“ го събужда, както и следващата проверка."
 
-#: src/AI/OpenHands.php:481
+#: src/AI/OpenHands.php:563
 msgid "The sandbox is running and the base session answers."
 msgstr "Sandbox работи и основната сесия отговаря."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:485
+#: src/AI/OpenHands.php:567
 #, php-format
 msgid "The sandbox is in state %s: press \"Check key and rights\" to read it again."
 msgstr "Sandbox е в състояние %s: щракнете върху „Провери ключа и правата“, за да го прочетете отново."
 
-#: src/AI/OpenHands.php:526
+#: src/AI/OpenHands.php:605
+msgid "Sessions: not readable right now (the session search did not answer)."
+msgstr "Сесии: в момента не се четат (търсенето на сесии не отговори)."
+
+#. translators: 1: running sessions, 2: limit
+#: src/AI/OpenHands.php:613
+#, php-format
+msgid "Sessions: %1$d of %2$d running. No new start until one ends; running sessions stay usable."
+msgstr "Сесии: %1$d от %2$d работят. Няма ново стартиране, докато една не приключи; текущите сесии остават използваеми."
+
+#. translators: 1: running sessions, 2: limit
+#: src/AI/OpenHands.php:616
+#, php-format
+msgid "Sessions: %1$d of %2$d running."
+msgstr "Сесии: %1$d от %2$d работят."
+
+#. translators: %s: model
+#: src/AI/OpenHands.php:637
+#, php-format
+msgid "Model: %s, handed over at the last start."
+msgstr "Модел: %s, предаден при последното стартиране."
+
+#. translators: 1: model at the last start, 2: model in the setting
+#: src/AI/OpenHands.php:640
+#, php-format
+msgid "Model handover: the base session was started with %1$s and keeps it. The setting now names %2$s: press \"Rebuild\" to start a new base session with %2$s."
+msgstr "Предаване на модела: базовата сесия е стартирана с %1$s и го запазва. Настройката сега посочва %2$s: натиснете „Преизгради“, за да стартирате нова базова сесия с %2$s."
+
+#: src/AI/OpenHands.php:649
+msgid "the account default"
+msgstr "по подразбиране за акаунта"
+
+#: src/AI/OpenHands.php:691
 msgid "OpenHands is not initialized yet (sandbox and anchor conversation are missing)."
 msgstr "OpenHands още не е инициализиран (пясъчникът и опорният разговор липсват)."
 
-#: src/AI/OpenHands.php:533
+#: src/AI/OpenHands.php:698
 msgid "OpenHands: the anchor conversation no longer exists. Please initialize again."
 msgstr "OpenHands: опорният разговор вече не съществува. Моля, инициализирайте отново."
 
 #. translators: %s: sandbox state
-#: src/AI/OpenHands.php:541
+#: src/AI/OpenHands.php:706
 #, php-format
 msgid "OpenHands: sandbox is in state %s. Please initialize again."
 msgstr "OpenHands: пясъчникът е в състояние %s. Моля, инициализирайте отново."
 
-#: src/AI/OpenHands.php:549
+#: src/AI/OpenHands.php:714
 msgid "OpenHands: the sandbox does not become ready."
 msgstr "OpenHands: пясъчникът не става готов."
 
-#: src/AI/OpenHands.php:567
+#: src/AI/OpenHands.php:732
 msgid "OpenHands: there is no sandbox yet. Press \"Rebuild\" to create one."
 msgstr "OpenHands: още няма sandbox. Щракнете върху „Изгради наново“, за да създадете такъв."
 
-#: src/AI/OpenHands.php:571
+#: src/AI/OpenHands.php:736
 msgid "OpenHands: the sandbox no longer exists. Press \"Rebuild\"."
 msgstr "OpenHands: sandbox вече не съществува. Щракнете върху „Изгради наново“."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:575
+#: src/AI/OpenHands.php:740
 #, php-format
 msgid "OpenHands: waking the sandbox failed (HTTP %d)."
 msgstr "OpenHands: събуждането на sandbox не успя (HTTP %d)."
 
-#: src/AI/OpenHands.php:744
+#: src/AI/OpenHands.php:909
 msgid "OpenHands: the anchor conversation is gone. Please initialize again."
 msgstr "OpenHands: опорният разговор е изчезнал. Моля, инициализирайте отново."
 
 #. translators: %d: HTTP status
-#: src/AI/OpenHands.php:748
+#: src/AI/OpenHands.php:913
 #, php-format
 msgid "OpenHands: sending failed (HTTP %d)."
 msgstr "OpenHands: изпращането е неуспешно (HTTP %d)."
 
 #. translators: %s: time of day
-#: src/AI/OpenHands.php:776
+#: src/AI/OpenHands.php:941
 #, php-format
 msgid "OpenHands: the answer to an earlier task is still pending (since %s). No second task is sent meanwhile."
 msgstr "OpenHands: отговорът на по-ранна задача все още се очаква (от %s). Междувременно не се изпраща втора задача."
 
-#: src/AI/OpenHands.php:879
+#: src/AI/OpenHands.php:1044
 msgid "OpenHands: the run ended with an error (ConversationErrorEvent)."
 msgstr "OpenHands: изпълнението приключи с грешка (ConversationErrorEvent)."
 
 #. translators: %d: minutes
-#: src/AI/OpenHands.php:893
+#: src/AI/OpenHands.php:1058
 #, php-format
 msgid "OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer."
 msgstr "OpenHands: няма отговор и признак на живот в продължение на %d минути. Задачата остава в очакване; по-късно изпълнение взема закъснял отговор."
 
-#: src/AI/OpenHands.php:1149
+#: src/AI/OpenHands.php:1334
 msgid "Key valid. Sandbox and anchor conversation are still missing: click \"Initialize\"."
 msgstr "Ключът е валиден. Пясъчникът и опорният разговор все още липсват: щракнете върху „Инициализирай“."
 
-#: src/AI/OpenHands.php:1153
+#: src/AI/OpenHands.php:1338
 msgid "Key valid, but the anchor conversation no longer exists. Please initialize again."
 msgstr "Ключът е валиден, но опорният разговор вече не съществува. Моля, инициализирайте отново."
 
 #. translators: 1: sandbox state, 2: seconds until the answer
-#: src/AI/OpenHands.php:1167
+#: src/AI/OpenHands.php:1352
 #, php-format
 msgid "Key valid, anchor conversation exists, sandbox %1$s, test task answered after %2$d s."
 msgstr "Ключът е валиден, опорният разговор съществува, пясъчник %1$s, тестовата задача е отговорена след %2$d s."
@@ -4114,41 +4546,41 @@ msgstr "Инструментите са изключени или непълни
 msgid "Today: %1$d of %2$d checks with tools, %3$s of %4$s (approximate, converted from US dollars)."
 msgstr "Днес: %1$d от %2$d проверки с инструменти, %3$s от %4$s (приблизително, преобразувано от щатски долари)."
 
-#: src/AI/Warmup.php:102
+#: src/AI/Warmup.php:88
 msgid "Sandbox and anchor conversation are running."
 msgstr "Пясъчникът и опорният разговор работят."
 
-#: src/AI/Warmup.php:104
+#: src/AI/Warmup.php:90
 msgid "Sandbox and anchor conversation were sleeping and are being woken in the background."
 msgstr "Пясъчникът и опорният разговор спяха и се събуждат във фонов режим."
 
 #. translators: %s: sandbox state
-#: src/AI/Warmup.php:107
+#: src/AI/Warmup.php:93
 #, php-format
 msgid "Sandbox is starting (state %s)."
 msgstr "Пясъчникът се стартира (състояние %s)."
 
-#: src/AI/Warmup.php:107
+#: src/AI/Warmup.php:93
 msgid "Sandbox is starting."
 msgstr "Пясъчникът се стартира."
 
-#: src/AI/Warmup.php:110
+#: src/AI/Warmup.php:96
 msgid "No API key entered for OpenHands."
 msgstr "Не е въведен API ключ за OpenHands."
 
 #. translators: %s: sandbox state
-#: src/AI/Warmup.php:117
+#: src/AI/Warmup.php:103
 #, php-format
 msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Пясъчникът е в състояние %s: щракнете върху „Инициализирай отново“."
 
 #: src/Breaking/Banner.php:112
-#: src/Breaking/Ticker.php:107
+#: src/Breaking/Ticker.php:118
 msgid "Preliminary headline, check in progress"
 msgstr "Предварително заглавие, проверката е в ход"
 
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:149
+#: src/Breaking/Ticker.php:159
 #: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Известия за извънредни новини"
@@ -4169,11 +4601,11 @@ msgstr "Най-висок пост"
 msgid "Regional relevance"
 msgstr "Регионална значимост"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Play"
 msgstr "Пусни"
 
@@ -4209,12 +4641,12 @@ msgid "Event not found."
 msgstr "Събитието не е намерено."
 
 #: src/Check/ClaimStatus.php:74
-#: src/Display/SidebarWidget.php:181
+#: src/Display/SidebarWidget.php:192
 msgid "Partially covered"
 msgstr "Частично покрито"
 
 #: src/Check/ClaimStatus.php:75
-#: src/Display/SidebarWidget.php:187
+#: src/Display/SidebarWidget.php:198
 msgid "Contradicted"
 msgstr "Опровергано"
 
@@ -4262,16 +4694,13 @@ msgstr "Задържано"
 msgid "Correct"
 msgstr "Правилно"
 
-
 #: src/Check/Review.php:52
 msgid "Wrong"
 msgstr "Грешно"
 
-
 #: src/Check/Review.php:53
 msgid "Not checkable"
 msgstr "Не може да се провери"
-
 
 #: src/Connections/Gate.php:64
 msgid "Connection is switched off."
@@ -4531,7 +4960,8 @@ msgstr "Официално потвърждение от %s"
 #. translators: %d: number of reports
 #: src/Display/EventAccordion.php:65
 #: src/Focus/FocusList.php:277
-#: src/Focus/Page.php:161
+#: src/Focus/Page.php:174
+#: src/Frontend/HeaderItems/FocusSelect.php:86
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
@@ -4554,54 +4984,38 @@ msgstr "частично подкрепя"
 msgid "No checked events match."
 msgstr "Няма съвпадащи проверени събития."
 
-#: src/Display/EventList.php:336
+#: src/Display/EventList.php:337
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Автоматична проверка за последователност и доказателства между изброените източници, а не независимо установяване на истината."
 
 #. translators: %d: number of further events in the accordion.
-#: src/Display/EventList.php:358
+#: src/Display/EventList.php:360
 #, php-format
 msgid "%d more"
 msgid_plural "%d more"
 msgstr[0] "%d още"
 msgstr[1] "%d още"
 
-#: src/Display/EventList.php:378
+#: src/Display/EventList.php:381
 msgid "Claims backed"
 msgstr "Подкрепени твърдения"
 
-#: src/Display/EventList.php:518
-#: src/Focus/Page.php:199
-#: src/Focus/Proposals.php:695
-#: src/Publish/Categories.php:245
-#: src/Publish/Renderer.php:808
-#: src/Publish/Renderer.php:816
-msgid "Country"
-msgstr "Държава"
-
-#: src/Display/EventList.php:520
-#: src/Focus/Page.php:196
+#: src/Display/EventList.php:525
+#: src/Focus/Page.php:209
 msgid "Filter events"
 msgstr "Филтриране на събития"
 
-#: src/Display/EventList.php:523
-#: src/Focus/Page.php:201
-#: src/Focus/Page.php:209
+#: src/Display/EventList.php:528
+#: src/Focus/Page.php:214
+#: src/Focus/Page.php:222
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Всички"
 
-#: src/Display/EventList.php:529
-#: src/Focus/Page.php:214
+#: src/Display/EventList.php:534
+#: src/Focus/Page.php:227
 msgid "Filter"
 msgstr "Филтрирай"
-
-#: src/Display/EventsWidget.php:23
-#: src/Display/EventsWidget.php:38
-#: src/Display/EventsWidget.php:63
-#: assets/events-block.js:5
-msgid "Checked events"
-msgstr "Проверени събития"
 
 #: src/Display/EventsWidget.php:25
 #: assets/events-block.js:6
@@ -4654,12 +5068,12 @@ msgid "Older posts need it for the limits on the front page. Up to 300 posts per
 msgstr "По-старите публикации се нуждаят от това за лимитите на началната страница. До 300 публикации на щракване; повтаряйте, докато не остане нищо."
 
 #: src/Display/Sidebar.php:54
-#: src/Display/SidebarWidget.php:278
+#: src/Display/SidebarWidget.php:289
 msgid "Summary"
 msgstr "Резюме"
 
 #: src/Display/Sidebar.php:55
-#: src/Display/SidebarWidget.php:279
+#: src/Display/SidebarWidget.php:290
 msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims."
 msgstr "Светофар на проверката с броя на потвърдените, частично потвърдените, опровергани и непроверими твърдения."
 
@@ -4769,7 +5183,7 @@ msgid "Compact (for narrow columns)"
 msgstr "Компактно (за тесни колони)"
 
 #. translators: %d: number of claims
-#: src/Display/SidebarWidget.php:238
+#: src/Display/SidebarWidget.php:249
 #: src/Publish/Renderer.php:427
 #, php-format
 msgid "%d claim"
@@ -4974,6 +5388,7 @@ msgid "Edit focus topic"
 msgstr "Редактирай темата на фокус"
 
 #: src/Focus/Focus.php:59
+#: src/Frontend/HeaderItems/HeaderSearch.php:96
 #: assets/home-feed-block.js:108
 msgid "All focus topics"
 msgstr "Всички теми на фокус"
@@ -5038,7 +5453,7 @@ msgid "Add to menu"
 msgstr "Добавяне към менюто"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:159
+#: src/Focus/Page.php:172
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -5046,17 +5461,17 @@ msgstr[0] "%d събитие"
 msgstr[1] "%d събития"
 
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:164
+#: src/Focus/Page.php:177
 #, php-format
 msgid "claims backed: %s"
 msgstr "подкрепени твърдения: %s"
 
-#: src/Focus/Page.php:209
+#: src/Focus/Page.php:222
 #: src/Publish/ImageRepair.php:870
 msgid "Period"
 msgstr "Период"
 
-#: src/Focus/Page.php:292
+#: src/Focus/Page.php:305
 msgid "Open the focus topic page"
 msgstr "Отвори страницата на темата на фокус"
 
@@ -5177,6 +5592,245 @@ msgstr "Преглед за %1$s: биха се проверили %2$d от %3$
 #: src/Focus/Reassign.php:606
 msgid "Start the check"
 msgstr "Стартиране на проверката"
+
+#: src/Frontend/BlocksyHome.php:53
+#: src/Frontend/BlocksyHome.php:133
+msgid "FactChecker Start Page"
+msgstr "Начална страница FactChecker"
+
+#: src/Frontend/BlocksyHome.php:54
+msgid "Takes effect with the Blocksy theme when the start page shows the latest posts. A static start page uses the page layout instead."
+msgstr "Действа с темата Blocksy, когато началната страница показва последните публикации. Статична начална страница използва вместо това оформлението на страницата."
+
+#: src/Frontend/BlocksyHome.php:62
+msgid "Start Page Layout"
+msgstr "Оформление на началната страница"
+
+#: src/Frontend/BlocksyHome.php:64
+msgid "Choose what the Blocksy start page shows. \"Blog Posts\" keeps the theme listing; \"FactChecker Start Page\" replaces it with the feed [factchecker_home_feed]."
+msgstr "Изберете какво показва началната страница на Blocksy. „Публикации в блога“ запазва списъка на темата; „Начална страница FactChecker“ го заменя с фийда [factchecker_home_feed]."
+
+#: src/Frontend/BlocksyHome.php:82
+msgid "Start Page"
+msgstr "Начална страница"
+
+#: src/Frontend/BlocksyHome.php:103
+msgid "Show the feed automatically"
+msgstr "Показвай фийда автоматично"
+
+#: src/Frontend/BlocksyHome.php:104
+msgid "Turn this off when you place the shortcode [factchecker_home_feed] or the block yourself."
+msgstr "Изключете това, ако сами поставяте shortcode [factchecker_home_feed] или блока."
+
+#: src/Frontend/BlocksyHome.php:129
+msgid "Blog Posts"
+msgstr "Публикации в блога"
+
+#: src/Frontend/BlocksyPost.php:56
+msgid "FactChecker Single Post"
+msgstr "Отделна публикация FactChecker"
+
+#: src/Frontend/BlocksyPost.php:57
+msgid "Takes effect with the Blocksy theme on single blog posts. Pages, archives and other post types keep their theme layout."
+msgstr "Действа с темата Blocksy при отделни публикации в блога. Страниците, архивите и другите типове съдържание запазват оформлението на темата."
+
+#: src/Frontend/BlocksyPost.php:65
+msgid "Single Post Layout"
+msgstr "Оформление на отделната публикация"
+
+#: src/Frontend/BlocksyPost.php:67
+msgid "Choose what a single blog post shows. \"Blocksy Post\" keeps the theme layout; \"FactChecker Post\" replaces it with the plugin layout."
+msgstr "Изберете какво показва отделната публикация в блога. „Публикация Blocksy“ запазва оформлението на темата; „Публикация FactChecker“ го заменя с оформлението на приставката."
+
+#: src/Frontend/BlocksyPost.php:85
+msgid "Single Post"
+msgstr "Отделна публикация"
+
+#: src/Frontend/BlocksyPost.php:113
+msgid "Blocksy Post"
+msgstr "Публикация Blocksy"
+
+#: src/Frontend/BlocksyPost.php:117
+msgid "FactChecker Post"
+msgstr "Публикация FactChecker"
+
+#: src/Frontend/HeaderAmpel.php:142
+msgid "Fact check status"
+msgstr "Състояние на проверката"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:11
+msgid "Breaking News Ticker"
+msgstr "Лента с последни новини"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:12
+msgid "Shows current breaking news as a moving line. The element stays hidden while there is no current alert."
+msgstr "Показва актуалните последни новини като движещ се ред. Елементът остава скрит, докато няма актуално съобщение."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:12
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:14
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:21
+#: src/Frontend/HeaderItems/factchecker-search/options.php:12
+#: src/Frontend/HeaderItems/focus-select/options.php:10
+msgid "General"
+msgstr "Общи"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:16
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:18
+#: src/Frontend/HeaderItems/focus-select/options.php:14
+msgid "Label"
+msgstr "Етикет"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:20
+msgid "Shown in front of the running headlines."
+msgstr "Показва се пред движещите се заглавия."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:24
+msgid "Speed"
+msgstr "Скорост"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:30
+msgid "Pixels per second. Visitors who prefer reduced motion see a static list."
+msgstr "Пиксела в секунда. Посетителите, които предпочитат ограничено движение, виждат статичен списък."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:34
+msgid "Show check status"
+msgstr "Показвай състоянието на проверката"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:37
+msgid "Adds the rating or \"Preliminary\" after each headline."
+msgstr "Добавя оценката или \"Предварително\" след всяко заглавие."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:13
+msgid "Fact Check Traffic Light"
+msgstr "Светофар за проверка"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:14
+msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims. Shows in the single view of a checked event; empty elsewhere."
+msgstr "Светофар на проверката с броя на покритите, частично покритите, опроверганите и непроверимите твърдения. Показва се в единичния изглед на проверено събитие, другаде остава празен."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:21
+msgid "Optional text in front of the traffic light, for example \"Fact check\"."
+msgstr "Незадължителен текст пред светофара, например \"Проверка\"."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:25
+msgid "Show written labels"
+msgstr "Показвай текстови етикети"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:28
+msgid "Turn off for a narrow header. The status stays available to screen readers and never relies on the colour alone."
+msgstr "Изключете при тясна шапка. Състоянието остава достъпно за екранни четци и никога не разчита само на цвета."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:31
+msgid "Show number of claims"
+msgstr "Показвай броя на твърденията"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:36
+msgid "Compact"
+msgstr "Компактно"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/config.php:11
+msgid "Language switch"
+msgstr "Избор на език"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:11
+msgid "Language name"
+msgstr "Име на езика"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:12
+msgid "Language code"
+msgstr "Код на езика"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:25
+msgid "Entry"
+msgstr "Запис"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:31
+msgid "The languages come from Polylang or WPML. Without a multilingual plugin the element stays empty."
+msgstr "Езиците идват от Polylang или WPML. Без многоезичен плъгин елементът остава празен."
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:11
+msgid "Search with prefilter"
+msgstr "Търсене с предварителен филтър"
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:12
+msgid "Search field with filters for section and focus topic. The filters only narrow the search result; the form submits to the normal WordPress search."
+msgstr "Поле за търсене с филтри по рубрика и тема на фокус. Филтрите само стесняват резултата; формулярът изпраща към обичайното търсене на WordPress."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:16
+msgid "Placeholder"
+msgstr "Текст-заместител"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:19
+#: src/Frontend/HeaderItems/factchecker-search/options.php:27
+#: src/Frontend/HeaderItems/HeaderSearch.php:43
+#: src/Frontend/HeaderItems/HeaderSearch.php:44
+msgid "Search"
+msgstr "Търси"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:20
+msgid "Text in the empty search field."
+msgstr "Текст в празното поле за търсене."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:24
+msgid "Button"
+msgstr "Бутон"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:28
+msgid "Label of the submit button."
+msgstr "Етикет на бутона за изпращане."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:32
+msgid "Section filter"
+msgstr "Филтър по рубрика"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:35
+msgid "Lets visitors narrow the search to one section."
+msgstr "Позволява на посетителите да стеснят търсенето до една рубрика."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:39
+msgid "Focus topic filter"
+msgstr "Филтър по тема на фокус"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:42
+msgid "Lets visitors narrow the search to one focus topic."
+msgstr "Позволява на посетителите да стеснят търсенето до една тема на фокус."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:59
+#: src/Frontend/HeaderItems/focus-select/options.php:49
+msgid "Element Visibility"
+msgstr "Видимост на елемента"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:72
+#: src/Frontend/HeaderItems/focus-select/options.php:62
+msgid "Tablet"
+msgstr "Таблет"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:73
+#: src/Frontend/HeaderItems/focus-select/options.php:63
+msgid "Mobile"
+msgstr "Мобилен"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:17
+msgid "Heading of the focus topic choice in the header."
+msgstr "Заглавие на избора на тема на фокус в шапката."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:20
+#: assets/focus-block.js:184
+msgid "Number of topics"
+msgstr "Брой теми"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:25
+msgid "0 shows all running focus topics."
+msgstr "0 показва всички текущи теми на фокус."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:29
+#: assets/focus-block.js:209
+msgid "Show number of reports"
+msgstr "Показване на броя репортажи"
+
+#: src/Frontend/HeaderItems/HeaderSearch.php:78
+msgid "Search for:"
+msgstr "Търси:"
 
 #: src/Help/Content.php:47
 msgid "At the moment a model on our own server does this work, so the texts do not leave our infrastructure."
@@ -5375,7 +6029,6 @@ msgstr "Списъци на изчакване и отчети от послед
 #: src/Maintenance/Reset.php:44
 msgid "Approval queue, the summaries of the last runs and the run history."
 msgstr "Опашка за одобрение, обобщенията на последните изпълнения и историята на изпълненията."
-
 
 #: src/Maintenance/Reset.php:45
 msgid "Cost and usage counters"
@@ -5869,11 +6522,6 @@ msgstr "изображение на източника"
 msgid "Commons image"
 msgstr "Изображение от Commons"
 
-#: src/Publish/ImageRepair.php:226
-#: src/Publish/Images.php:438
-msgid "AI image"
-msgstr "Изображение от ИИ"
-
 #: src/Publish/ImageRepair.php:227
 msgid "default image"
 msgstr "изображение по подразбиране"
@@ -5968,89 +6616,101 @@ msgstr "няма причина в проверката"
 msgid "The first %d posts are listed."
 msgstr "Показани са първите %d публикации."
 
-#: src/Publish/Images.php:55
+#: src/Publish/Images.php:58
 msgid "image of a source, otherwise an AI image, otherwise a Commons image"
 msgstr "изображение от източник, иначе AI изображение, иначе изображение от Commons"
 
-#: src/Publish/Images.php:56
+#: src/Publish/Images.php:59
 msgid "image of a source, otherwise a Commons image, otherwise an AI image"
 msgstr "изображение от източник, иначе изображение от Commons, иначе AI изображение"
 
-#: src/Publish/Images.php:57
+#: src/Publish/Images.php:60
 msgid "image of a source only"
 msgstr "само изображение на източник"
 
-#: src/Publish/Images.php:58
+#: src/Publish/Images.php:61
 msgid "no featured images"
 msgstr "без основни изображения"
 
-#: src/Publish/Images.php:169
+#: src/Publish/Images.php:118
+msgid "Source image"
+msgstr "Изображение на източника"
+
+#: src/Publish/Images.php:121
+msgid "Focus image"
+msgstr "Изображение на темата на фокус"
+
+#: src/Publish/Images.php:295
 msgid "Light mosaic"
 msgstr "Светла мозайка"
 
-#: src/Publish/Images.php:170
+#: src/Publish/Images.php:296
 msgid "Network (dark)"
 msgstr "Мрежа (тъмно)"
 
-#: src/Publish/Images.php:171
+#: src/Publish/Images.php:297
 msgid "Convergence (dark)"
 msgstr "Сходимост (тъмно)"
 
-#: src/Publish/Images.php:224
+#: src/Publish/Images.php:350
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: изображение по подразбиране"
 
-#: src/Publish/Images.php:227
+#: src/Publish/Images.php:353
 msgid "Neutral decorative image"
 msgstr "Неутрално декоративно изображение"
 
-#: src/Publish/Images.php:410
+#: src/Publish/Images.php:571
 msgid "AI-generated image:"
 msgstr "Изображение, генерирано от ИИ:"
 
-#: src/Publish/Images.php:421
+#: src/Publish/Images.php:582
 msgid "AI-generated image, not a real photo."
 msgstr "Изображение, генерирано от ИИ, не е истинска снимка."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:425
+#: src/Publish/Images.php:586
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Изображение: %s (изображение на източник, авторските права са на собственика)"
 
+#. translators: %s: focus topic
+#: src/Publish/Images.php:590
+#, php-format
+msgid "Image: %s (image of the focus topic)"
+msgstr "Изображение: %s (изображение на темата на фокус)"
+
 #. translators: %s: outlet
-#: src/Publish/Images.php:442
+#. translators: %s: focus topic
+#: src/Publish/Images.php:607
+#: src/Publish/Images.php:611
 #, php-format
 msgid "Image: %s"
 msgstr "Изображение: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:455
+#: src/Publish/Images.php:624
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Илюстративно изображение. Снимка: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:465
+#: src/Publish/Images.php:634
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Илюстративно изображение: %s"
 
-#: src/Publish/Images.php:479
-msgid "Wikimedia Commons"
-msgstr "Wikimedia Commons"
-
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:481
+#: src/Publish/Images.php:650
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Илюстративно изображение. Снимка: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:1055
+#: src/Publish/Images.php:1235
 msgid "The AI mark could not be added to the image."
 msgstr "Маркировката за ИИ не можа да бъде добавена към изображението."
 
-#: src/Publish/Images.php:1065
+#: src/Publish/Images.php:1245
 msgid "The image service returned no usable image."
 msgstr "Услугата за изображения не върна използваемо изображение."
 
@@ -6278,10 +6938,6 @@ msgid "Outlet"
 msgstr "Медия"
 
 #: src/Publish/Renderer.php:816
-msgid "Owner"
-msgstr "Собственик"
-
-#: src/Publish/Renderer.php:816
 msgid "First report"
 msgstr "Първо съобщение"
 
@@ -6399,96 +7055,77 @@ msgstr "Изчислява свързаните съобщения на публ
 msgid "Fetch"
 msgstr "Извличане"
 
-
 #: src/Run/RunLog.php:31
 msgid "Grouping"
 msgstr "Групиране"
-
 
 #: src/Run/RunLog.php:46
 msgid "sources"
 msgstr "източници"
 
-
 #: src/Run/RunLog.php:47
 msgid "new reports"
 msgstr "нови новини"
-
 
 #: src/Run/RunLog.php:48
 msgid "updated reports"
 msgstr "обновени новини"
 
-
 #: src/Run/RunLog.php:49
 msgid "article texts"
 msgstr "текстове на статии"
-
 
 #: src/Run/RunLog.php:50
 msgid "removed reports"
 msgstr "премахнати новини"
 
-
 #: src/Run/RunLog.php:53
 msgid "reports"
 msgstr "новини"
-
 
 #: src/Run/RunLog.php:54
 msgid "events"
 msgstr "събития"
 
-
 #: src/Run/RunLog.php:55
 msgid "borderline cases decided by the AI"
 msgstr "гранични случаи, решени от AI"
-
 
 #: src/Run/RunLog.php:56
 msgid "alerts assigned"
 msgstr "назначени предупреждения"
 
-
 #: src/Run/RunLog.php:59
 msgid "marks ended"
 msgstr "приключени маркировки"
-
 
 #: src/Run/RunLog.php:60
 msgid "provisional posts retried"
 msgstr "повторени временни постове"
 
-
 #: src/Run/RunLog.php:63
 msgid "checked"
 msgstr "проверени"
-
 
 #: src/Run/RunLog.php:64
 msgid "held"
 msgstr "задържани"
 
-
 #: src/Run/RunLog.php:65
 msgid "errors"
 msgstr "грешки"
-
 
 #: src/Run/RunLog.php:68
 msgid "created"
 msgstr "създадени"
 
-
 #: src/Run/RunLog.php:69
 msgid "updated"
 msgstr "обновени"
 
-
 #: src/Run/RunLog.php:70
 msgid "follow-ups"
 msgstr "допълнения"
-
 
 #: src/Run/Triggers.php:126
 msgid "Run finished."
@@ -6772,10 +7409,6 @@ msgstr "Slug на темата на фокус"
 msgid "Focus topic list"
 msgstr "Списък с теми на фокус"
 
-#: assets/focus-block.js:184
-msgid "Number of topics"
-msgstr "Брой теми"
-
 #: assets/focus-block.js:185
 msgid "Order"
 msgstr "Подредба"
@@ -6851,10 +7484,6 @@ msgstr "Показване на заглавие"
 msgid "Show subtitle (description)"
 msgstr "Показване на подзаглавие (описание)"
 
-#: assets/focus-block.js:209
-msgid "Show number of reports"
-msgstr "Показване на броя репортажи"
-
 #: assets/focus-block.js:210
 msgid "Show date of latest report"
 msgstr "Показване на датата на последния репортаж"
@@ -6867,56 +7496,45 @@ msgstr "Преглед на темите на фокус със снимки, з
 msgid "Front page feed"
 msgstr "Поток на началната страница"
 
-
 #: assets/home-feed-block.js:19
 msgid "Rows of cards and lists with the latest reports."
 msgstr "Редове от карти и списъци с най-новите новини."
-
 
 #: assets/home-feed-block.js:43
 msgid "Rows"
 msgstr "Редове"
 
-
 #: assets/home-feed-block.js:45
 msgid "Number of rows"
 msgstr "Брой редове"
-
 
 #: assets/home-feed-block.js:52
 msgid "Cycle of rows"
 msgstr "Цикъл на редовете"
 
-
 #: assets/home-feed-block.js:55
 msgid "One row per entry: cards3 for three cards, list5 for five list lines. The cycle repeats until the number of rows is reached."
 msgstr "Един запис на ред: cards3 за три карти, list5 за пет реда от списък. Цикълът се повтаря, докато се достигне броят на редовете."
-
 
 #: assets/home-feed-block.js:62
 msgid "Columns"
 msgstr "Колони"
 
-
 #: assets/home-feed-block.js:67
 msgid "0 keeps the default look: three columns, four cards side by side."
 msgstr "0 запазва изгледа по подразбиране: три колони, четири карти една до друга."
-
 
 #: assets/home-feed-block.js:80
 msgid "Subtitle"
 msgstr "Подзаглавие"
 
-
 #: assets/home-feed-block.js:84
 msgid "Automatic: lists only"
 msgstr "Автоматично: само списъци"
 
-
 #: assets/home-feed-block.js:90
 msgid "Show date"
 msgstr "Покажи датата"
-
 
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
