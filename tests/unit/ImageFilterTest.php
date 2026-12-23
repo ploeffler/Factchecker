@@ -525,17 +525,63 @@ final class ImageFilterTest extends TestCase {
                 $this->assertSame( 'default', Images::plan( 'source_ai', false, false, true, true, true ), 'before P15-1 the same details were restricted' );
         }
 
-        public function test_violence_keeps_only_the_place_for_commons(): void {
+        public function test_violence_with_a_known_place_gets_the_neutral_place_picture(): void {
                 $details = array(
                         'image_kind'        => 'place',
-                        'image_query'       => array( 'Wien' ),
+                        'image_query'       => array( 'Kyiv' ),
                         'image_sensitivity' => 'violence',
                         'image_scene'       => '',
                         'image_ok'          => false,
+                        'place'             => 'Kyiv',
                 );
-                $this->assertSame( array(), Images::commons_queries( $details ) );
-                $this->assertTrue( Images::restricted( $details ) );
-                $this->assertSame( 'default', Images::plan( 'source_ai', false, false, true, false, true ) );
+                $decision = self::decide_neutral( 'Raketen auf Kiew', $details );
+
+                $this->assertSame( array(), Images::commons_queries( $details ), 'violence gets no Commons search terms' );
+                $this->assertTrue( Images::restricted( $details ), 'violence stays restricted as such' );
+                $this->assertTrue( $decision['place'], 'only a neutral place picture is allowed' );
+                $this->assertStringContainsString( 'Kyiv', $decision['scene'] );
+                $this->assertTrue( $decision['suitable'] );
+                $this->assertTrue( $decision['place_only'] );
+                $this->assertFalse( $decision['restricted'], 'the place picture lifts the block for the AI image' );
+                $this->assertSame( 'ai', $decision['plan'] );
+        }
+
+        public function test_violence_without_a_known_place_stays_the_default_image(): void {
+                $details = array(
+                        'image_kind'        => 'place',
+                        'image_query'       => array( 'Kyiv' ),
+                        'image_sensitivity' => 'violence',
+                        'image_scene'       => '',
+                        'image_ok'          => false,
+                        'place'             => '',
+                );
+                $decision = self::decide_neutral( 'Raketen auf Kiew', $details );
+
+                $this->assertSame( '', $decision['scene'], 'without a place there is no picture' );
+                $this->assertFalse( $decision['place'] );
+                $this->assertFalse( $decision['place_only'] );
+                $this->assertTrue( $decision['restricted'] );
+                $this->assertSame( 'default', $decision['plan'] );
+        }
+
+        public function test_the_preview_counts_commons_only_with_a_hit(): void {
+                $search = static fn( string $query ): array => 'Bahnhof Potsdam' === $query ? array( array( 'title' => 'File:Bahnhof Potsdam.jpg' ) ) : array();
+
+                $this->assertTrue( Images::commons_hit( array( 'Bahnhof Potsdam' ), $search ) );
+                $this->assertFalse( Images::commons_hit( array( 'Bahnhof Potsdam' ), static fn( string $query ): array => array() ), 'no hit, no Commons image' );
+                $this->assertFalse( Images::commons_hit( array(), $search ), 'no search terms, no Commons image' );
+                $this->assertFalse( Images::commons_hit( array( '  ' ), $search ), 'blank terms are no hit' );
+        }
+
+        public function test_commons_hit_stops_at_the_first_hit_and_three_terms(): void {
+                $seen   = array();
+                $search = static function ( string $query ) use ( &$seen ): array {
+                        $seen[] = $query;
+                        return 'Hauptbahnhof' === $query ? array( array( 'title' => 'File:Hauptbahnhof.jpg' ) ) : array();
+                };
+
+                $this->assertTrue( Images::commons_hit( array( 'Rathaus', 'Hauptbahnhof', 'Wien', 'Graz' ), $search ) );
+                $this->assertSame( array( 'Rathaus', 'Hauptbahnhof' ), $seen, 'stop at the first hit, never more than three terms' );
         }
 
         public function test_the_check_stores_the_reason(): void {
@@ -635,7 +681,7 @@ final class ImageFilterTest extends TestCase {
                         (string) ( $details['image_kind'] ?? '' ),
                         (bool) $neutral['place']
                 );
-                $place_only = $neutral['place'] && Images::person_topic( $title ) && $suitable;
+                $place_only = Images::place_only( $details, $title, $neutral, $suitable );
                 $restricted = Images::restricted( $details ) && ! $place_only;
                 $queries    = Images::commons_queries( $details );
                 $plan       = Images::plan( 'source_ai', false, ! $restricted && $suitable, true, (bool) $queries, $restricted );
