@@ -296,7 +296,7 @@ final class EventList {
 	/**
 	 * The list.
 	 *
-	 * @param array<string,mixed> $args count, filters, ressort, rating, country, style, tag, days, focus, per_source, per_ressort, mix, image, subtitle, link.
+	 * @param array<string,mixed> $args count, filters, ressort, rating, country, style, tag, days, focus, per_source, per_ressort, mix, image, subtitle, link; visible is the number of rows before the accordion, 0 for all.
 	 */
 	public static function render( array $args ): string {
 		Frontend::enqueue();
@@ -305,6 +305,7 @@ final class EventList {
 		$image    = self::flag( $args['image'] ?? false, false );
 		$subtitle = self::flag( $args['subtitle'] ?? false, false );
 		$link     = self::flag( $args['link'] ?? true, true );
+		$visible  = max( 0, (int) ( $args['visible'] ?? 0 ) );
 		$limited  = (int) ( $args['per_source'] ?? 0 ) > 0 || (int) ( $args['per_ressort'] ?? 0 ) > 0 || ! empty( $args['mix'] );
 		$posts    = get_posts( self::query_args( $limited ? min( 50, $count * 3 ) : $count, $filters ) );
 		if ( $limited && $posts ) {
@@ -330,7 +331,34 @@ final class EventList {
 		$event_ids = array_values( array_filter( $events ) );
 		$claims    = Store::claims_of( $event_ids );
 		$articles  = Store::articles_of( $event_ids );
-		$html     .= '<table><thead><tr><th scope="col">' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Rating', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Claims backed', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Outlets', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Time', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		$html     .= self::table( $visible > 0 ? array_slice( $posts, 0, $visible ) : $posts, $events, $claims, $articles, $image, $subtitle, $link );
+		$more      = $visible > 0 ? array_slice( $posts, $visible ) : array();
+		if ( $more ) {
+			$html .= '<details class="fc-accordion fc-events-more"><summary>' . esc_html(
+				sprintf(
+					/* translators: %d: number of events in the accordion. */
+					_n( '%d event', '%d events', count( $more ), 'cross-source-fact-check' ),
+					count( $more )
+				)
+			) . '</summary>' . self::table( $more, $events, $claims, $articles, $image, $subtitle, $link ) . '</details>';
+		}
+		$html .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
+		return $html . '</div>';
+	}
+
+	/**
+	 * One table of events, used for the visible rows and for the ones in the accordion.
+	 *
+	 * @param \WP_Post[]                   $posts    Posts of the rows.
+	 * @param array<int,int>               $events   Event id per post id.
+	 * @param array<int,array<int,object>> $claims   Claims per event id.
+	 * @param array<int,array<int,object>> $articles Articles per event id.
+	 * @param bool                         $image    Show the featured image.
+	 * @param bool                         $subtitle Show the excerpt as subtitle.
+	 * @param bool                         $link     Link the title to the post.
+	 */
+	private static function table( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link ): string {
+		$html = '<table><thead><tr><th scope="col">' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Rating', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Claims backed', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Outlets', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Time', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
 		foreach ( $posts as $post ) {
 			$event     = $events[ $post->ID ] ? Store::event( $events[ $post->ID ] ) : null;
 			$checked   = $event && 'checked' === $event->status && '' !== (string) $event->rating;
@@ -346,9 +374,7 @@ final class EventList {
 			$html .= '<td class="fc-nowrap">' . esc_html( $outlets ) . '</td>';
 			$html .= '<td class="fc-nowrap"><time datetime="' . esc_attr( get_the_time( 'c', $post ) ) . '">' . esc_html( self::when( $post ) ) . '</time></td></tr>';
 		}
-		$html .= '</tbody></table>';
-		$html .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
-		return $html . '</div>';
+		return $html . '</tbody></table>';
 	}
 
 	/**

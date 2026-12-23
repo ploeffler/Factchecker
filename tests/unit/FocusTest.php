@@ -2,6 +2,7 @@
 namespace Factchecker\Tests;
 
 use Factchecker\Display\EventList;
+use Factchecker\Focus\Page;
 use Factchecker\Focus\Rules;
 use Factchecker\Keywords\Tags;
 use PHPUnit\Framework\TestCase;
@@ -31,6 +32,38 @@ final class FocusTest extends TestCase {
 		$this->assertTrue( Rules::running( '', 200, 100 ) );
 		$this->assertFalse( Rules::running( 'closed', 0, 100 ) );
 		$this->assertFalse( Rules::running( 'running', 50, 100 ), 'the end date has passed' );
+	}
+
+	public function test_summary_parts_split_after_the_first_sentence(): void {
+		$this->assertSame(
+			array(
+				'Der Schwerpunkt läuft seit 2022.',
+				'Seitdem sind 124 Ereignisse zusammengefasst. Der Rest folgt.',
+			),
+			Page::summary_parts( ' Der Schwerpunkt läuft seit 2022. Seitdem sind 124 Ereignisse zusammengefasst. Der Rest folgt. ' )
+		);
+	}
+
+	public function test_summary_parts_keep_dates_and_abbreviations(): void {
+		$this->assertSame(
+			array( 'Am 24. Februar 2022 begann der Krieg.', 'Viele Menschen flohen.' ),
+			Page::summary_parts( 'Am 24. Februar 2022 begann der Krieg. Viele Menschen flohen.' )
+		);
+		$this->assertSame(
+			array( 'Viele Staaten, z. B. Österreich, halfen.', 'Danach folgte mehr.' ),
+			Page::summary_parts( 'Viele Staaten, z. B. Österreich, halfen. Danach folgte mehr.' )
+		);
+		$this->assertSame(
+			array( 'Die Lage bleibt ernst!', 'Weitere Angaben folgen.' ),
+			Page::summary_parts( 'Die Lage bleibt ernst! Weitere Angaben folgen.' )
+		);
+	}
+
+	public function test_summary_parts_keep_html_and_single_sentences_whole(): void {
+		$html = '<p>Ein Satz mit <a href="https://example.org">Link</a>. Noch einer.</p>';
+		$this->assertSame( array( '', $html ), Page::summary_parts( $html ) );
+		$this->assertSame( array( 'Nur ein Satz.', '' ), Page::summary_parts( 'Nur ein Satz.' ) );
+		$this->assertSame( array( '', '' ), Page::summary_parts( "  \n " ) );
 	}
 
 	public function test_event_list_query_takes_tag_days_and_focus(): void {
