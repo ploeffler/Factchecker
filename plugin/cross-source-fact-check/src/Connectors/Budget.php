@@ -3,7 +3,8 @@
  * Daily counters and limits of the connectors: one set per connector and a total over all of them.
  *
  * Checks and fetching share it: reserve() before work, commit() after it. The external evidence
- * search has its own daily limit per article and switches off for the day after repeated failures.
+ * search has its own daily limit per article, an allowlist of domains and switches off for the day
+ * after repeated failures.
  *
  * @package Factchecker
  */
@@ -30,6 +31,8 @@ final class Budget {
 	public const SCOPES_KEY = 'scopes';
 
 	public const EVIDENCE_OPTION = 'factchecker_evidence_limit';
+
+	public const EVIDENCE_DOMAINS_OPTION = 'factchecker_evidence_domains';
 
 	/**
 	 * Failures of the evidence search in a row that switch it off for the rest of the day.
@@ -244,10 +247,55 @@ final class Budget {
 			self::EVIDENCE_OPTION,
 			array(
 				'searches' => max( 0, $searches ),
-				'cost'     => $cost,
+				'cost'     => trim( $cost ),
 			),
 			false
 		);
+	}
+
+	/**
+	 * Domains the evidence search may quote from ("Erlaubnisliste"), lower case and without
+	 * scheme, path, port or "www."; empty means every public site.
+	 *
+	 * @return string[]
+	 */
+	public static function evidence_domains(): array {
+		$stored = get_option( self::EVIDENCE_DOMAINS_OPTION, array() );
+		$list   = is_array( $stored ) ? $stored : (array) preg_split( '/[\s,;]+/', (string) $stored );
+		return self::normalize_domains( $list );
+	}
+
+	/**
+	 * Saves the allowlist of the evidence search; an empty list allows every public site.
+	 *
+	 * @param string[]|string $domains Hosts, one per entry or separated by spaces, commas or semicolons.
+	 */
+	public static function set_evidence_domains( $domains ): void {
+		$list = is_array( $domains ) ? $domains : (array) preg_split( '/[\s,;]+/', (string) $domains );
+		update_option( self::EVIDENCE_DOMAINS_OPTION, self::normalize_domains( $list ), false );
+	}
+
+	/**
+	 * Normalizes hosts of the allowlist. Entries that are not a host name are dropped, so a
+	 * typo cannot silently open the list. A leading "*." is kept and matches subdomains.
+	 *
+	 * @param array<int,mixed> $domains Hosts or addresses.
+	 * @return string[]
+	 */
+	public static function normalize_domains( array $domains ): array {
+		$out = array();
+		foreach ( $domains as $domain ) {
+			$value = strtolower( trim( (string) $domain ) );
+			$value = (string) preg_replace( '#^[a-z][a-z0-9+.-]*://#', '', $value );
+			$value = (string) preg_replace( '~[/?#].*$~', '', $value );
+			$value = (string) preg_replace( '#:\d+$#', '', $value );
+			$value = trim( $value, '.' );
+			$value = str_starts_with( $value, 'www.' ) ? substr( $value, 4 ) : $value;
+			if ( '' !== $value && preg_match( '/^\*?\.?[a-z0-9]([a-z0-9.*-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9.*-]*[a-z0-9])?)+$/', $value ) ) {
+				$out[ $value ] = $value;
+			}
+		}
+		return array_values( $out );
 	}
 
 	/**
@@ -399,7 +447,8 @@ final class Budget {
 	 * @return array{searches:int,usd:float}
 	 */
 	private static function evidence_usage( int $article_id ): array {
-		$row = (array) ( self::today()['evidence'][ $article_id ] ?? array() );
+		$data = self::today();
+		$row  = (array) ( $data['evidence'][ $article_id ] ?? array() );
 		return array(
 			'searches' => (int) ( $row['searches'] ?? 0 ),
 			'usd'      => (float) ( $row['usd'] ?? 0 ),
