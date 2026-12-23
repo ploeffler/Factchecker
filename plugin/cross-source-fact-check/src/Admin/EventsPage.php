@@ -10,6 +10,7 @@ namespace Factchecker\Admin;
 
 use Factchecker\Check\CheckStage;
 use Factchecker\Check\Rating;
+use Factchecker\Check\Review;
 use Factchecker\Connections\Repository;
 use Factchecker\Connections\Secrets;
 use Factchecker\Data\Store;
@@ -30,6 +31,7 @@ final class EventsPage {
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 9 );
 		add_action( 'admin_post_factchecker_check_event', array( self::class, 'action_check' ) );
+		add_action( 'admin_post_factchecker_claim_review', array( self::class, 'action_claim_review' ) );
 	}
 
 	/**
@@ -59,12 +61,15 @@ final class EventsPage {
 	}
 
 	/**
-	 * Claims with their rating and verbatim evidence.
+	 * Claims with their rating, verbatim evidence, the editorial feedback
+	 * and the hiding form.
 	 *
-	 * @param object[]          $claims   Claims with evidence.
-	 * @param array<int,object> $articles Articles by id.
+	 * @param object[]             $claims   Claims with evidence (hidden claims included).
+	 * @param array<int,object>    $articles Articles by id.
+	 * @param int                  $event_id Event id.
+	 * @param array<string,object> $reviews  Feedback by claim key.
 	 */
-	private static function render_claims( array $claims, array $articles ): void {
+	private static function render_claims( array $claims, array $articles, int $event_id, array $reviews = array() ): void {
 		if ( ! $claims ) {
 			return;
 		}
@@ -78,10 +83,21 @@ final class EventsPage {
 		);
 		echo '<ol>';
 		foreach ( $claims as $claim ) {
+			$review  = $reviews[ Review::key( $event_id, (string) $claim->claim ) ] ?? null;
+			$verdict = $review ? (string) $review->verdict : '';
+			$note    = $review ? (string) $review->note : '';
+			$hidden  = $review ? ! empty( $review->hidden ) : false;
 			echo '<li><strong>' . esc_html( self::rating_label( (string) $claim->rating ) ) . ':</strong> ' . esc_html( $claim->claim );
 			foreach ( array_filter( explode( ',', (string) $claim->flags ) ) as $flag ) {
 				echo ' <span style="color:#b32d2e">(' . esc_html( $flags[ $flag ] ?? $flag ) . ')</span>';
 			}
+			if ( '' !== $verdict ) {
+				echo ' <span class="description">' . esc_html( sprintf( /* translators: %s: editorial verdict */ __( 'Editorial: %s', 'cross-source-fact-check' ), Review::label( $verdict ) ) ) . ( '' !== $note ? ' – ' . esc_html( $note ) : '' ) . '</span>';
+			}
+			if ( $hidden ) {
+				echo ' <strong style="color:#b32d2e">' . esc_html( sprintf( /* translators: %s: reason for hiding */ __( 'Hidden: %s', 'cross-source-fact-check' ), (string) $review->hide_reason ) ) . '</strong>';
+			}
+			self::render_review_form( $event_id, (string) $claim->claim, $verdict, $note, $hidden );
 			echo '<ul>';
 			foreach ( $claim->evidence as $item ) {
 				$article = $articles[ (int) $item->article_id ] ?? null;
@@ -90,6 +106,67 @@ final class EventsPage {
 			echo '</ul></li>';
 		}
 		echo '</ol>';
+	}
+
+	/**
+	 * Buttons for the verdict and for hiding one claim.
+	 *
+	 * @param int    $event_id Event id.
+	 * @param string $claim    Claim text.
+	 * @param string $verdict  Current verdict.
+	 * @param string $note     Current note.
+	 * @param bool   $hidden   Whether the claim is hidden.
+	 */
+	private static function render_review_form( int $event_id, string $claim, string $verdict, string $note, bool $hidden ): void {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:.4em 0;display:flex;flex-wrap:wrap;gap:.3em;align-items:center">';
+		wp_nonce_field( 'factchecker_claim_review_' . $event_id );
+		echo '<input type="hidden" name="action" value="factchecker_claim_review">';
+		echo '<input type="hidden" name="event" value="' . (int) $event_id . '">';
+		echo '<input type="hidden" name="claim" value="' . esc_attr( $claim ) . '">';
+		foreach ( Review::labels() as $key => $label ) {
+			echo '<button type="submit" name="do" value="' . esc_attr( $key ) . '" class="button button-small' . ( $verdict === $key ? ' button-primary' : '' ) . '">' . esc_html( $label ) . '</button>';
+		}
+		echo '<input type="text" name="note" value="' . esc_attr( $note ) . '" placeholder="' . esc_attr__( 'Note', 'cross-source-fact-check' ) . '" style="width:10em">';
+		if ( $hidden ) {
+			echo '<button type="submit" name="do" value="show" class="button button-small">' . esc_html__( 'Show again', 'cross-source-fact-check' ) . '</button>';
+		} else {
+			echo '<input type="text" name="reason" placeholder="' . esc_attr__( 'Reason for hiding (required)', 'cross-source-fact-check' ) . '" style="width:14em">';
+			echo '<button type="submit" name="do" value="hide" class="button button-small">' . esc_html__( 'Hide', 'cross-source-fact-check' ) . '</button>';
+		}
+		echo '</form>';
+	}
+
+	/**
+	 * Changelog of the editorial feedback and the hidden claims.
+	 *
+	 * @param object[] $rows Log rows, newest first.
+	 */
+	private static function render_log( array $rows ): void {
+		if ( ! $rows ) {
+			return;
+		}
+		$actions = array(
+			'verdict' => __( 'Feedback', 'cross-source-fact-check' ),
+			'hide'    => __( 'Hidden', 'cross-source-fact-check' ),
+			'show'    => __( 'Shown again', 'cross-source-fact-check' ),
+		);
+		echo '<h2>' . esc_html__( 'Changelog', 'cross-source-fact-check' ) . '</h2>';
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Time', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Claim', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Action', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Reason', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'User', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			$action = (string) $row->action;
+			$label  = $actions[ $action ] ?? $action;
+			if ( 'verdict' === $action && '' !== (string) $row->verdict ) {
+				$label .= ': ' . Review::label( (string) $row->verdict );
+			}
+			$user = (int) $row->user_id;
+			$name = '–';
+			if ( $user > 0 ) {
+				$data = function_exists( 'get_userdata' ) ? get_userdata( $user ) : false;
+				$name = $data ? (string) $data->display_name : '#' . $user;
+			}
+			echo '<tr><td>' . esc_html( self::when( (int) $row->created_at ) ) . '</td><td>' . (int) $row->event_id . '</td><td>' . esc_html( (string) $row->claim ) . '</td><td>' . esc_html( $label ) . '</td><td>' . esc_html( (string) $row->reason ) . '</td><td>' . esc_html( $name ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
 	}
 
 	/**
@@ -256,6 +333,44 @@ final class EventsPage {
 	}
 
 	/**
+	 * Saves the editorial verdict, hides a claim with a reason, or shows a
+	 * hidden claim again. Every change goes into the changelog.
+	 */
+	public static function action_claim_review(): void {
+		$event_id = isset( $_POST['event'] ) ? absint( $_POST['event'] ) : 0;
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
+		}
+		check_admin_referer( 'factchecker_claim_review_' . $event_id );
+		$claim   = isset( $_POST['claim'] ) ? sanitize_text_field( wp_unslash( $_POST['claim'] ) ) : '';
+		$do      = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		$note    = isset( $_POST['note'] ) ? sanitize_text_field( wp_unslash( $_POST['note'] ) ) : '';
+		$reason  = isset( $_POST['reason'] ) ? sanitize_text_field( wp_unslash( $_POST['reason'] ) ) : '';
+		$user_id = (int) get_current_user_id();
+		$done    = false;
+		if ( in_array( $do, Review::KEYS, true ) ) {
+			$done = Review::save( $event_id, $claim, $do, $note, $user_id );
+		} elseif ( 'hide' === $do ) {
+			$done = Review::hide( $event_id, $claim, $reason, $user_id );
+		} elseif ( 'show' === $do ) {
+			$done = Review::show( $event_id, $claim, $reason, $user_id );
+		}
+		if ( $done ) {
+			$message = __( 'The editorial feedback was saved.', 'cross-source-fact-check' );
+			if ( 'hide' === $do ) {
+				$message = __( 'The claim is hidden and the reason is in the changelog.', 'cross-source-fact-check' );
+			} elseif ( 'show' === $do ) {
+				$message = __( 'The claim is visible again.', 'cross-source-fact-check' );
+			}
+		} else {
+			$message = __( 'Nothing was saved. Hiding a claim needs a reason; showing it needs an existing feedback entry.', 'cross-source-fact-check' );
+		}
+		set_transient( 'factchecker_review_notice_' . $user_id, $message, MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+		exit;
+	}
+
+	/**
 	 * Names the limit that stopped the check run and links to its setting.
 	 *
 	 * @param array<string,mixed> $check Summary of the last check run.
@@ -287,7 +402,8 @@ final class EventsPage {
 		$events   = array_values( array_filter( $events, static fn( $e ): bool => Rights::can( 'view', Rights::event_path( $details[ (int) $e->check_id ] ?? array() ) ) ) );
 		$ids      = array_map( static fn( $e ): int => (int) $e->id, $events );
 		$articles = Store::articles_of( $ids );
-		$claims   = Store::claims_of( $ids );
+		$claims   = Store::claims_of( $ids, true );
+		$reviews  = Review::of_events( $ids );
 		$confirm  = Store::confirmations_of( $ids );
 		$fetch    = (array) get_option( 'factchecker_last_fetch_summary', array() );
 		$group    = (array) get_option( 'factchecker_last_group_summary', array() );
@@ -340,6 +456,11 @@ final class EventsPage {
 			delete_transient( 'factchecker_check_notice_' . get_current_user_id() );
 			echo '<div class="notice notice-info"><p>' . esc_html( $notice ) . '</p></div>';
 		}
+		$review_notice = get_transient( 'factchecker_review_notice_' . get_current_user_id() );
+		if ( $review_notice ) {
+			delete_transient( 'factchecker_review_notice_' . get_current_user_id() );
+			echo '<div class="notice notice-info"><p>' . esc_html( $review_notice ) . '</p></div>';
+		}
 		if ( current_user_can( 'manage_options' ) ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			wp_nonce_field( 'factchecker_run' );
@@ -364,7 +485,7 @@ final class EventsPage {
 			}
 			self::render_details( $details[ (int) $event->check_id ] ?? array(), $by_art );
 			self::render_similarity( $id );
-			self::render_claims( $claims[ $id ] ?? array(), $by_art );
+			self::render_claims( $claims[ $id ] ?? array(), $by_art, $id, $reviews[ $id ] ?? array() );
 			echo '<ul>';
 			foreach ( $articles[ $id ] ?? array() as $article ) {
 				echo '<li><a href="' . esc_url( $article->url ) . '" target="_blank" rel="noopener">' . esc_html( $article->title ) . '</a> <span class="description">' . esc_html( $article->publisher . ' · ' . self::when( (int) ( $article->published_at ?: $article->first_seen_at ) ) ) . '</span></li>';
@@ -380,6 +501,8 @@ final class EventsPage {
 			}
 			echo '</details></td><td>' . esc_html( self::rating_label( (string) $event->rating ) ) . '</td><td>' . (int) $event->publisher_count . '</td><td>' . (int) $event->article_count . '</td><td>' . esc_html( self::when( (int) $event->first_at ) ) . '</td><td>' . esc_html( self::when( (int) $event->last_at ) ) . '</td></tr>';
 		}
-		echo '</tbody></table></div>';
+		echo '</tbody></table>';
+		self::render_log( Review::recent_log( $ids, 30 ) );
+		echo '</div>';
 	}
 }

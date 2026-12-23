@@ -52,7 +52,7 @@ final class Checker {
 	 * language of the sources; the target language is added by system().
 	 */
 	public const SYSTEM = 'You fact-check news across sources. You receive several reports from different sources about one event, '
-		. 'each labelled like Q1. Name 3 to 8 checkable core claims of the event (who, what, when, where, numbers) in your own neutral words, the most serious first (deaths, then injuries, then damage, then consequences). '
+		. 'each labelled like Q1. Name 3 to ' . Calibration::MAX_CLAIMS . ' checkable core claims of the event (who, what, when, where, numbers) in your own neutral words, the most serious first (deaths, then injuries, then damage, then consequences). '
 		. 'Give the kind of each claim: fact, opinion, forecast or quote (a statement by a person without factual content of its own). '
 		. 'For every claim and every source say whether the source supports it, contradicts it or does not mention it '
 		. '(supports, contradicts, not_mentioned). For supports and contradicts, "quote" must be a verbatim, contiguous passage from exactly '
@@ -383,7 +383,7 @@ final class Checker {
 			'headline_long'     => mb_substr( trim( Text::prose( Length::plain( (string) ( $answer['headline_long'] ?? '' ) ) ) ), 0, 400 ),
 			'summary'           => Length::plain( (string) ( $answer['summary'] ?? '' ) ),
 			'body'              => Length::clean_body( (string) ( $answer['body'] ?? '' ), count( $sources ) ),
-			'claims'            => array_slice( $claims, 0, 8 ),
+			'claims'            => array_slice( $claims, 0, Calibration::MAX_CLAIMS ),
 			'failed'            => $failed,
 			'ressort'           => in_array( $ressort, $ressorts, true ) ? $ressort : '',
 			'tags'              => array_slice( array_values( $tags ), 0, 8 ),

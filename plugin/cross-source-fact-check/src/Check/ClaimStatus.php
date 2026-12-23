@@ -58,9 +58,10 @@ final class ClaimStatus {
 	public const KEYS = array( self::COVERED, self::PARTIAL, self::CONTRADICTED, self::CONFLICTING, self::UNVERIFIABLE, self::PENDING );
 
 	/**
-	 * Share of the covered claims that goes into the second review pass, in percent.
+	 * Share of the covered claims that goes into the second review pass, in
+	 * percent. Calibrated from the stage 3 measurement, see Calibration.
 	 */
-	public const SAMPLE = 10;
+	public const SAMPLE = Calibration::SECOND_PASS_SAMPLE;
 
 	/**
 	 * Visible labels of the statuses.
