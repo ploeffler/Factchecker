@@ -68,6 +68,22 @@ final class Store {
 	}
 
 	/**
+	 * One article by id, with the text the plugin stored.
+	 *
+	 * @param int $id Article id.
+	 * @return array<string,mixed>|null
+	 */
+	public static function article( int $id ): ?array {
+		global $wpdb;
+		if ( 0 >= $id ) {
+			return null;
+		}
+		$table = Schema::table( 'articles' );
+		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT id, source_id, url, title, text, text_origin, publisher, published_at FROM {$table} WHERE id = %d", $id ), ARRAY_A );
+		return is_array( $row ) ? $row : null;
+	}
+
+	/**
 	 * Updates an article.
 	 *
 	 * @param int                 $id  Article id.
