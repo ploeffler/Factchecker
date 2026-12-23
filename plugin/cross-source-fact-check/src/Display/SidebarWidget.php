@@ -136,6 +136,17 @@ final class SidebarWidget extends \WP_Widget {
 	}
 
 	/**
+	 * Claims per level of a post; empty while the post has no check. Shared
+	 * with the header element so both show the same traffic light.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array<string,int>
+	 */
+	public static function counts_for( int $post_id ): array {
+		return $post_id > 0 ? self::counts( ClaimReview::stored( $post_id ) ) : array();
+	}
+
+	/**
 	 * Counts line and traffic light of a post; empty while the post has no check.
 	 *
 	 * @param int $post_id Post id.
@@ -166,7 +177,7 @@ final class SidebarWidget extends \WP_Widget {
 	 *
 	 * @return array<string,array{statuses:string[],symbol:string,rating:string,label:string}>
 	 */
-	private static function levels(): array {
+	public static function levels(): array {
 		return array(
 			'covered'      => array(
 				'statuses' => array( ClaimStatus::COVERED ),
