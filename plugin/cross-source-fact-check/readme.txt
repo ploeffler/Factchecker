@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.17.1
+Stable tag: 1.18.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -88,6 +88,21 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 1.18.0 =
+* New: the start page grid `[factchecker_home_feed]` takes options for the number of rows, the cycle, the columns, image, title, subtitle and date as well as a filter by section and focus topic; the same grid is available as the block `factchecker/home-feed` with a sidebar.
+* New: query loops marked with the class `fc-dedupe` share their posts, so no post shows up twice on the start page (off by default).
+* New: the repair tab shows the result of the last preview next to the table, with the affected posts and the reason.
+* New: a "Runs" tab shows the last runs with time, kind, result and error.
+* New: stage 3 passes the claim type through to the status, so only facts count as verifiable. At most six claims per event, a second check on a 25 % sample, a check cache and a "pending" state when the daily limit is reached.
+* New: stage 5 adds editorial feedback per claim (correct, wrong, not verifiable) with a note, hiding a claim with a reason and a change log; the database schema is now 9 with the tables `claim_reviews` and `claim_log`.
+* New: the external evidence search only accepts hits from the allowlist, logs the query and the block reason and has a shared daily cap of 1 EUR. A hit counts only when the text is stored and the quote is found in the stored text; paywalls and consent pages are not bypassed.
+* Changed: place spellings such as Kiew, Kyjiw, Kyiv and Київ lead to one event instead of duplicates.
+* Changed: violence with a known place gets a neutral local scene; the preview counts Wikimedia Commons only when it finds a picture.
+* Changed: posts in the trash and check logs are deleted after a deadline of 90 days by default.
+* Changed: the person rule for images is in place but off by default until the legal review is documented.
+* Internal: preparations for a later Pro version without a change in behaviour.
+* New: interface translations for all shipped languages include the new texts.
 
 = 1.17.1 =
 * New: the event list (block, widget, shortcode `[factchecker_events]`) takes `image`, `subtitle` and `link`, and every event opens an accordion with its reports and claims.
@@ -280,6 +295,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 1.18.0 =
+New start page grid as block and shortcode with filters by section and focus topic, a "Runs" tab, stage 3 with claim type, second check, cache and pending state, stage 5 with editorial feedback and hiding claims, external evidence search with an allowlist and a 1 EUR daily cap, and one event for different spellings of a place. The database schema goes to 9 with two new tables; existing posts and checks stay readable. The person rule for images is off by default. The new texts are AI translations in every language and can be reviewed by a native speaker.
 
 = 1.17.1 =
 New options for the event list (picture, subtitle, link, accordion per event) and the focus block (design A, B or C), a taller focus list with subtitle, AI proposals for new focus topics on click, a statistics tab for the source reliability on the test set, and neutral town pictures for missing persons and minors. The new German and other translations of the new texts were made by AI and can be reviewed by a native speaker. No database changes.

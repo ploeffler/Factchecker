@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Romanian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T07:05:27+00:00\n"
+"PO-Revision-Date: 2026-12-23T17:28:56+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -35,8 +35,8 @@ msgid "ploeffler"
 msgstr "ploeffler"
 
 #: src/Admin/Branding.php:46
-#: src/Admin/EventsPage.php:40
-#: src/Admin/EventsPage.php:295
+#: src/Admin/EventsPage.php:42
+#: src/Admin/EventsPage.php:411
 #: src/Admin/StatsPage.php:329
 #: src/Admin/StatsPage.php:333
 #: src/Admin/StatsPage.php:355
@@ -67,8 +67,8 @@ msgid "Import / export"
 msgstr "Import / export"
 
 #: src/Admin/Branding.php:50
-#: src/Admin/SettingsPage.php:106
-#: src/Admin/SettingsPage.php:1101
+#: src/Admin/SettingsPage.php:108
+#: src/Admin/SettingsPage.php:1151
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
@@ -127,7 +127,8 @@ msgid "OK"
 msgstr "OK"
 
 #: src/Admin/ConnectionsPage.php:134
-#: src/Admin/EventsPage.php:180
+#: src/Admin/EventsPage.php:257
+#: src/Admin/SettingsPage.php:633
 msgid "Error"
 msgstr "Eroare"
 
@@ -198,7 +199,8 @@ msgid "Limit taken over from the update, please review."
 msgstr "Limită preluată de la actualizare, vă rugăm s-o verificați."
 
 #: src/Admin/ConnectionsPage.php:398
-#: src/Admin/EventsPage.php:244
+#: src/Admin/EventsPage.php:321
+#: src/Admin/EventsPage.php:342
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
 #: src/Admin/SourcesAdmin.php:920
@@ -435,7 +437,7 @@ msgid "Connection"
 msgstr "Conexiune"
 
 #: src/Admin/ConnectionsPage.php:895
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:977
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Stare"
@@ -469,6 +471,7 @@ msgstr "Asociat: %s"
 
 #: src/Admin/ConnectionsPage.php:920
 #: src/Admin/ConnectionsPage.php:1169
+#: src/Run/RunLog.php:33
 msgid "Check"
 msgstr "Verifică"
 
@@ -1044,39 +1047,128 @@ msgstr "Termeni"
 msgid "Privacy"
 msgstr "Confidențialitate"
 
-#: src/Admin/EventsPage.php:72
+#: src/Admin/EventsPage.php:77
 #: src/Display/EventAccordion.php:153
 #: src/Publish/Renderer.php:707
 #: src/Publish/Renderer.php:780
 msgid "supports"
 msgstr "susține"
 
-#: src/Admin/EventsPage.php:73
+#: src/Admin/EventsPage.php:78
 #: src/Display/EventAccordion.php:155
 #: src/Publish/Renderer.php:708
 #: src/Publish/Renderer.php:780
 msgid "contradicts"
 msgstr "contrazice"
 
-#: src/Admin/EventsPage.php:76
+#: src/Admin/EventsPage.php:81
 #: src/Publish/Renderer.php:334
 msgid "other media contradict the secured source"
 msgstr "alte publicații contrazic sursa verificată"
 
-#: src/Admin/EventsPage.php:77
+#: src/Admin/EventsPage.php:82
 #: src/Publish/Renderer.php:335
 msgid "a secured source contradicts"
 msgstr "o sursă verificată contrazice"
 
+#. translators: %s: editorial verdict
+#: src/Admin/EventsPage.php:95
+#, php-format
+msgid "Editorial: %s"
+msgstr "Editorial: %s"
+
+
+#. translators: %s: reason for hiding
+#: src/Admin/EventsPage.php:98
+#, php-format
+msgid "Hidden: %s"
+msgstr "Ascuns: %s"
+
+
 #. translators: %s: quoted text
-#: src/Admin/EventsPage.php:88
+#: src/Admin/EventsPage.php:104
 #, php-format
 msgid "\"%s\""
 msgstr "„%s”"
 
+#: src/Admin/EventsPage.php:129
+msgid "Note"
+msgstr "Notă"
+
+
+#: src/Admin/EventsPage.php:131
+msgid "Show again"
+msgstr "Arată din nou"
+
+
+#: src/Admin/EventsPage.php:133
+msgid "Reason for hiding (required)"
+msgstr "Motivul ascunderii (obligatoriu)"
+
+
+#: src/Admin/EventsPage.php:134
+#: assets/home-feed-block.js:86
+msgid "Hide"
+msgstr "Ascunde"
+
+
+#: src/Admin/EventsPage.php:149
+msgid "Feedback"
+msgstr "Feedback"
+
+
+#: src/Admin/EventsPage.php:150
+msgid "Hidden"
+msgstr "Ascuns"
+
+
+#: src/Admin/EventsPage.php:151
+msgid "Shown again"
+msgstr "Arătat din nou"
+
+
+#: src/Admin/EventsPage.php:153
+msgid "Changelog"
+msgstr "Jurnal de modificări"
+
+
+#: src/Admin/EventsPage.php:154
+#: src/Admin/WebSourcesAdmin.php:167
+#: src/Display/EventList.php:378
+msgid "Time"
+msgstr "Ora"
+
+#: src/Admin/EventsPage.php:154
+#: src/Admin/EventsPage.php:475
+#: src/Display/EventList.php:378
+msgid "Event"
+msgstr "Eveniment"
+
+#: src/Admin/EventsPage.php:154
+#: src/Publish/Renderer.php:718
+msgid "Claim"
+msgstr "Afirmație"
+
+#: src/Admin/EventsPage.php:154
+msgid "Action"
+msgstr "Acțiune"
+
+
+#: src/Admin/EventsPage.php:154
+#: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesDrawer.php:174
+#: src/Admin/StatsPage.php:329
+msgid "Reason"
+msgstr "Motiv"
+
+#: src/Admin/EventsPage.php:154
+msgid "User"
+msgstr "Utilizator"
+
+
 #. translators: %d: number of media
 #. translators: %d: number of outlets
-#: src/Admin/EventsPage.php:106
+#: src/Admin/EventsPage.php:183
 #: src/Display/Sidebar.php:421
 #: src/Publish/Renderer.php:202
 #, php-format
@@ -1087,7 +1179,7 @@ msgstr[1] "%d publicații"
 msgstr[2] "%d de publicații"
 
 #. translators: %d: number of secured sources
-#: src/Admin/EventsPage.php:110
+#: src/Admin/EventsPage.php:187
 #: src/Publish/Renderer.php:209
 #, php-format
 msgid "%d secured source"
@@ -1097,227 +1189,243 @@ msgstr[1] "%d surse verificate"
 msgstr[2] "%d de surse verificate"
 
 #. translators: %s: owners
-#: src/Admin/EventsPage.php:114
+#: src/Admin/EventsPage.php:191
 #: src/Publish/Renderer.php:230
 #, php-format
 msgid "Owners: %s"
 msgstr "Proprietari: %s"
 
 #. translators: %s: countries
-#: src/Admin/EventsPage.php:118
+#: src/Admin/EventsPage.php:195
 #: src/Publish/Renderer.php:234
 #, php-format
 msgid "Countries: %s"
 msgstr "Țări: %s"
 
 #. translators: %d: independent texts
-#: src/Admin/EventsPage.php:123
+#: src/Admin/EventsPage.php:200
 #, php-format
 msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr "dintre care %d texte independente (o copie de agenție reutilizată se numără o dată)"
 
-#: src/Admin/EventsPage.php:136
-#: src/Publish/Publisher.php:333
+#: src/Admin/EventsPage.php:213
+#: src/Publish/Publisher.php:336
 msgid "injured"
 msgstr "răniți"
 
-#: src/Admin/EventsPage.php:136
-#: src/Publish/Publisher.php:333
+#: src/Admin/EventsPage.php:213
+#: src/Publish/Publisher.php:336
 msgid "dead"
 msgstr "morți"
 
 #. translators: 1: metric, 2: values
-#: src/Admin/EventsPage.php:137
+#: src/Admin/EventsPage.php:214
 #, php-format
 msgid "Different number of %1$s: %2$s"
 msgstr "Număr diferit de %1$s: %2$s"
 
-#: src/Admin/EventsPage.php:139
+#: src/Admin/EventsPage.php:216
 msgid "negation"
 msgstr "negație"
 
-#: src/Admin/EventsPage.php:139
+#: src/Admin/EventsPage.php:216
 msgid "uncertainty"
 msgstr "incertitudine"
 
 #. translators: 1: kind, 2: quote, 3: quote
-#: src/Admin/EventsPage.php:140
+#: src/Admin/EventsPage.php:217
 #, php-format
 msgid "Difference (%1$s): \"%2$s\" versus \"%3$s\""
 msgstr "Diferență (%1$s): „%2$s” față de „%3$s”"
 
-#: src/Admin/EventsPage.php:170
+#: src/Admin/EventsPage.php:247
 msgid "Tools in this check"
 msgstr "Instrumente în această verificare"
 
 #. translators: %s: error message
-#: src/Admin/EventsPage.php:173
+#: src/Admin/EventsPage.php:250
 #, php-format
 msgid "Tools were tried and failed, the check went on without them: %s"
 msgstr "Instrumentele au fost încercate și au eșuat, verificarea a continuat fără ele: %s"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 msgid "Tool"
 msgstr "Instrument"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 msgid "Server"
 msgstr "Server"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 msgid "Request"
 msgstr "Cerere"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 #: src/Admin/ResetPage.php:263
+#: src/Admin/SettingsPage.php:633
 msgid "Result"
 msgstr "Rezultat"
 
-#: src/Admin/EventsPage.php:186
+#: src/Admin/EventsPage.php:263
 msgid "Sources to check (found by tools, not evidence):"
 msgstr "Surse de verificat (găsite cu instrumente, nu dovezi):"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Similarity of the reports (percent)"
 msgstr "Similaritatea relatărilor (procent)"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Pair"
 msgstr "Pereche"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 #: src/Publish/Renderer.php:816
 msgid "Text"
 msgstr "Text"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Opening"
 msgstr "Început"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Facts"
 msgstr "Fapte"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Agency"
 msgstr "Agenție"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Same origin"
 msgstr "Aceeași origine"
 
-#: src/Admin/EventsPage.php:211
+#: src/Admin/EventsPage.php:288
 msgid "yes"
 msgstr "da"
 
-#: src/Admin/EventsPage.php:211
+#: src/Admin/EventsPage.php:288
 msgid "no"
 msgstr "nu"
 
 #. translators: %s: rating
-#: src/Admin/EventsPage.php:249
+#: src/Admin/EventsPage.php:326
 #, php-format
 msgid "Checked: %s."
 msgstr "Verificat: %s."
 
 #. translators: %s: rating
-#: src/Admin/EventsPage.php:250
+#: src/Admin/EventsPage.php:327
 msgid "Held: the AI cited evidence that does not appear verbatim in the sources."
 msgstr "Reținut: AI-ul a citat dovezi care nu apar cuvânt cu cuvânt în surse."
 
-#: src/Admin/EventsPage.php:251
+#: src/Admin/EventsPage.php:328
 msgid "Check failed:"
 msgstr "Verificare eșuată:"
 
-#: src/Admin/EventsPage.php:269
+#: src/Admin/EventsPage.php:359
+msgid "The editorial feedback was saved."
+msgstr "Feedbackul editorial a fost salvat."
+
+
+#: src/Admin/EventsPage.php:361
+msgid "The claim is hidden and the reason is in the changelog."
+msgstr "Afirmația este ascunsă, iar motivul se află în jurnalul de modificări."
+
+
+#: src/Admin/EventsPage.php:363
+msgid "The claim is visible again."
+msgstr "Afirmația este din nou vizibilă."
+
+
+#: src/Admin/EventsPage.php:366
+msgid "Nothing was saved. Hiding a claim needs a reason; showing it needs an existing feedback entry."
+msgstr "Nimic nu a fost salvat. Ascunderea unei afirmații necesită un motiv; afișarea necesită un feedback existent."
+
+
+#: src/Admin/EventsPage.php:384
 msgid "Stopped by the limit of checks per run."
 msgstr "Oprit de limita de verificări pe rulare."
 
 #. translators: 1: checks in the last 24 hours, 2: limit
-#: src/Admin/EventsPage.php:273
+#: src/Admin/EventsPage.php:388
 #, php-format
 msgid "Daily limit for checks reached: %1$d of %2$d in the last 24 hours."
 msgstr "Limita zilnică de verificări a fost atinsă: %1$d din %2$d în ultimele 24 de ore."
 
-#: src/Admin/EventsPage.php:278
+#: src/Admin/EventsPage.php:393
 msgid "Change in Settings, Grouping & check"
 msgstr "Modificare în Setări, Grupare și verificare"
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:301
+#: src/Admin/EventsPage.php:417
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr "Ultima preluare %1$s: %2$d surse, %3$d relatări noi, %4$d texte de articole încărcate."
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:312
+#: src/Admin/EventsPage.php:428
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr "Grupare: %1$d relatări în %2$d evenimente, %3$d cazuri-limită decise de AI."
 
-#: src/Admin/EventsPage.php:318
+#: src/Admin/EventsPage.php:434
 msgid "AI not reachable, only the rules applied:"
 msgstr "AI-ul nu poate fi contactat, s-au aplicat doar regulile:"
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:326
+#: src/Admin/EventsPage.php:442
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Verificare: %1$d evenimente verificate, %2$d reținute."
 
-#: src/Admin/EventsPage.php:334
+#: src/Admin/EventsPage.php:450
 msgid "AI error:"
 msgstr "Eroare AI:"
 
-#: src/Admin/EventsPage.php:347
+#: src/Admin/EventsPage.php:468
 msgid "Fetch now (runs in the background)"
 msgstr "Preia acum (rulează în fundal)"
 
-#: src/Admin/EventsPage.php:351
+#: src/Admin/EventsPage.php:472
 msgid "No events yet. Add sources or import an OPML list."
 msgstr "Încă nu există evenimente. Adăugați surse sau importați o listă OPML."
 
-#: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:361
-msgid "Event"
-msgstr "Eveniment"
-
-#: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:361
-#: src/Display/EventList.php:503
+#: src/Admin/EventsPage.php:475
+#: src/Display/EventList.php:378
+#: src/Display/EventList.php:515
 #: src/Display/Sidebar.php:62
 #: src/Focus/Page.php:198
-#: src/Publish/Categories.php:188
+#: src/Publish/Categories.php:230
 msgid "Rating"
 msgstr "Evaluare"
 
-#: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:361
+#: src/Admin/EventsPage.php:475
+#: src/Display/EventList.php:378
 msgid "Outlets"
 msgstr "Publicații"
 
-#: src/Admin/EventsPage.php:354
+#: src/Admin/EventsPage.php:475
 msgid "Reports"
 msgstr "Relatări"
 
-#: src/Admin/EventsPage.php:354
+#: src/Admin/EventsPage.php:475
 #: src/Admin/StatsPage.php:193
 msgid "First"
 msgstr "Prima"
 
-#: src/Admin/EventsPage.php:354
+#: src/Admin/EventsPage.php:475
 msgid "Last"
 msgstr "Ultima"
 
-#: src/Admin/EventsPage.php:361
+#: src/Admin/EventsPage.php:482
 msgid "(headline is being translated)"
 msgstr "(titlul se traduce)"
 
-#: src/Admin/EventsPage.php:378
+#: src/Admin/EventsPage.php:499
 msgid "Check again"
 msgstr "Verifică din nou"
 
-#: src/Admin/EventsPage.php:378
+#: src/Admin/EventsPage.php:499
 msgid "Check now"
 msgstr "Verifică acum"
 
@@ -1336,7 +1444,7 @@ msgid "Readers see this page without any technical detail. Add the shortcode [fa
 msgstr "Cititorii văd această pagină fără niciun detaliu tehnic. Adăugați codul scurt [factchecker_how] sau blocul „Cum funcționează FactChecker?” pe orice pagină sau creați pagina aici."
 
 #: src/Admin/HelpPage.php:98
-#: src/Admin/SettingsPage.php:345
+#: src/Admin/SettingsPage.php:357
 msgid "Sections"
 msgstr "Secțiuni"
 
@@ -1367,8 +1475,8 @@ msgstr "Creează pagina (ca ciornă)"
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:261
-#: src/Publish/Repair.php:272
+#: src/Publish/Repair.php:282
+#: src/Publish/Repair.php:287
 msgid "Preview"
 msgstr "Previzualizare"
 
@@ -1473,7 +1581,7 @@ msgstr "Șterge definitiv (nu poate fi anulat)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:911
+#: src/Admin/SettingsPage.php:961
 msgid "Confirm"
 msgstr "Confirmă"
 
@@ -1491,6 +1599,7 @@ msgid "Log"
 msgstr "Jurnal"
 
 #: src/Admin/ResetPage.php:263
+#: src/Admin/SettingsPage.php:633
 msgid "When"
 msgstr "Când"
 
@@ -1510,876 +1619,938 @@ msgstr "șters definitiv"
 msgid "trash"
 msgstr "coș"
 
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:64
 msgid "Run every this many minutes (page-view trigger and Docker cron)"
 msgstr "Rulează la fiecare atâtea minute (declanșare la vizualizare de pagină și cron Docker)"
 
-#: src/Admin/SettingsPage.php:64
+#: src/Admin/SettingsPage.php:65
+msgid "Keep this many runs in the history"
+msgstr "Păstrează atâtea rulări în istoric"
+
+
+#: src/Admin/SettingsPage.php:66
 msgid "At most this many feeds per run"
 msgstr "Cel mult atâtea fluxuri pe rulare"
 
-#: src/Admin/SettingsPage.php:65
+#: src/Admin/SettingsPage.php:67
 msgid "Load at most this many article pages per run"
 msgstr "Încarcă cel mult atâtea pagini de articole pe rulare"
 
-#: src/Admin/SettingsPage.php:66
+#: src/Admin/SettingsPage.php:68
 msgid "Grouping window in hours"
 msgstr "Fereastra de grupare în ore"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:69
 msgid "At most this many AI borderline cases per run"
 msgstr "Cel mult atâtea cazuri-limită AI pe rulare"
 
-#: src/Admin/SettingsPage.php:68
+#: src/Admin/SettingsPage.php:70
 msgid "Delete reports without a post after this many days"
 msgstr "Șterge relatările fără articol după atâtea zile"
 
-#: src/Admin/SettingsPage.php:69
+#: src/Admin/SettingsPage.php:71
 msgid "Default featured image (media ID, 0 = none)"
 msgstr "Imagine reprezentativă implicită (ID media, 0 = niciuna)"
 
-#: src/Admin/SettingsPage.php:70
+#: src/Admin/SettingsPage.php:72
 msgid "At most this many new sub-sections per day"
 msgstr "Cel mult atâtea subsecțiuni noi pe zi"
 
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:73
 msgid "Menu placeholder \"Running focus topics\": at most this many entries (0 = all)"
 msgstr "Substituent de meniu „Teme de interes în curs”: cel mult atâtea intrări (0 = toate)"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:74
 msgid "Title length (characters the AI aims for)"
 msgstr "Lungimea titlului (caractere vizate de AI)"
 
-#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:75
 msgid "Post from this many outlets (officially confirmed events always)"
 msgstr "Publică de la atâtea publicații (evenimentele confirmate oficial întotdeauna)"
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:76
 msgid "Load at most this many pages of events with several outlets first"
 msgstr "Încarcă mai întâi atâtea pagini ale evenimentelor cu mai multe publicații"
 
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:77
 msgid "Same origin: identical text at least (percent)"
 msgstr "Aceeași origine: text identic de cel puțin (procent)"
 
-#: src/Admin/SettingsPage.php:76
+#: src/Admin/SettingsPage.php:78
 msgid "Same origin: opening sentences at least (percent, together with the facts)"
 msgstr "Aceeași origine: propoziții de început de cel puțin (procent, împreună cu faptele)"
 
-#: src/Admin/SettingsPage.php:77
+#: src/Admin/SettingsPage.php:79
 msgid "Same origin: shared names and numbers at least (percent)"
 msgstr "Aceeași origine: nume și numere comune de cel puțin (procent)"
 
-#: src/Admin/SettingsPage.php:78
+#: src/Admin/SettingsPage.php:80
 msgid "Same origin with the same news agency: text at least (percent)"
 msgstr "Aceeași origine cu aceeași agenție de presă: text de cel puțin (procent)"
 
-#: src/Admin/SettingsPage.php:89
+#: src/Admin/SettingsPage.php:91
 msgid "Page views in frontend and admin start a due run"
 msgstr "Vizualizările de pagină din frontend și din administrare pornesc o rulare scadentă"
 
-#: src/Admin/SettingsPage.php:90
+#: src/Admin/SettingsPage.php:92
 msgid "Allow CC BY-SA images from Wikimedia Commons"
 msgstr "Permite imagini CC BY-SA de la Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:91
+#: src/Admin/SettingsPage.php:93
 msgid "Let the language model decide borderline grouping cases"
 msgstr "Lasă modelul de limbaj să decidă cazurile-limită de grupare"
 
-#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:94
 msgid "Merge reports in different languages about the same event"
 msgstr "Îmbină relatările în limbi diferite despre același eveniment"
 
-#: src/Admin/SettingsPage.php:93
+#: src/Admin/SettingsPage.php:95
 msgid "Assign sub-sections to existing posts in the background"
 msgstr "Atribuie subsecțiuni articolelor existente în fundal"
 
-#: src/Admin/SettingsPage.php:94
+#: src/Admin/SettingsPage.php:96
 msgid "Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)"
 msgstr "Ordonează cardurile de eveniment de pe prima pagină și din arhive (titluri pe cel mult patru rânduri, creditul pe un rând)"
 
-#: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:97
 msgid "Show the similarity values of the reports in the events list (diagnostic, administrators only)"
 msgstr "Afișează valorile de similaritate ale relatărilor în lista de evenimente (diagnostic, doar administratori)"
 
-#: src/Admin/SettingsPage.php:96
+#: src/Admin/SettingsPage.php:98
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Adaugă marcaj de verificare a faptelor (schema.org ClaimReview) articolelor de eveniment"
 
-#: src/Admin/SettingsPage.php:97
+#: src/Admin/SettingsPage.php:99
 msgid "Test mode: show the page \"Reset\" that sets the test system back to zero"
 msgstr "Mod de test: afișează pagina „Resetare” care readuce sistemul de test la zero"
 
-#: src/Admin/SettingsPage.php:98
-#: src/Admin/SettingsPage.php:902
+#: src/Admin/SettingsPage.php:100
+#: src/Admin/SettingsPage.php:952
 msgid "AI proposes new focus topics on click"
 msgstr "IA propune teme de interes noi la clic"
 
-#: src/Admin/SettingsPage.php:342
+#: src/Admin/SettingsPage.php:353
 msgid "Run"
 msgstr "Rulare"
 
-#: src/Admin/SettingsPage.php:343
+#: src/Admin/SettingsPage.php:354
+msgid "Runs"
+msgstr "Rulări"
+
+
+#: src/Admin/SettingsPage.php:355
 msgid "Grouping & check"
 msgstr "Grupare și verificare"
 
-#: src/Admin/SettingsPage.php:344
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:356
+#: src/Admin/SettingsPage.php:977
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Articole"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:358
 msgid "Rights & pages"
 msgstr "Drepturi și pagini"
 
-#: src/Admin/SettingsPage.php:347
+#: src/Admin/SettingsPage.php:359
 msgid "Images"
 msgstr "Imagini"
 
-#: src/Admin/SettingsPage.php:348
+#: src/Admin/SettingsPage.php:360
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
 msgid "Focus topics"
 msgstr "Teme de interes"
 
-#: src/Admin/SettingsPage.php:349
+#: src/Admin/SettingsPage.php:361
+#: assets/home-feed-block.js:97
 msgid "Filters"
 msgstr "Filtre"
 
-#: src/Admin/SettingsPage.php:350
+#: src/Admin/SettingsPage.php:362
 #: src/Admin/StatsPage.php:142
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
-#: src/Publish/Categories.php:404
+#: src/Publish/Categories.php:446
+#: src/Run/RunLog.php:32
 #: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Ultima oră"
 
-#: src/Admin/SettingsPage.php:351
+#: src/Admin/SettingsPage.php:363
 msgid "Repair"
 msgstr "Reparare"
 
-#: src/Admin/SettingsPage.php:370
+#: src/Admin/SettingsPage.php:382
 msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
 msgstr "Cât de des pornește o rulare: preluarea fluxurilor, gruparea, verificarea și publicarea. Recomandat: 15."
 
-#: src/Admin/SettingsPage.php:370
-#: src/Admin/SettingsPage.php:1085
+#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:1135
 msgid "minutes"
 msgstr "minute"
 
-#: src/Admin/SettingsPage.php:371
+#: src/Admin/SettingsPage.php:383
+msgid "Every run of fetching, grouping, breaking news, checking and publishing adds one row to the Runs tab. Older rows are dropped."
+msgstr "Fiecare rulare de preluare, grupare, știri de ultimă oră, verificare și publicare adaugă un rând în fila „Rulări”. Rândurile mai vechi sunt eliminate."
+
+
+#: src/Admin/SettingsPage.php:383
+msgid "runs"
+msgstr "rulări"
+
+
+#: src/Admin/SettingsPage.php:384
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
 msgstr "Limitează încărcarea unei rulări. Fluxurile neajunse sunt preluate la rularea următoare."
 
-#: src/Admin/SettingsPage.php:371
+#: src/Admin/SettingsPage.php:384
 msgid "feeds"
 msgstr "fluxuri"
 
-#: src/Admin/SettingsPage.php:372
+#: src/Admin/SettingsPage.php:385
 msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
 msgstr "Doar pentru sursele cu „încarcă textul articolului”. 0 dezactivează încărcarea paginilor de articole."
 
-#: src/Admin/SettingsPage.php:372
+#: src/Admin/SettingsPage.php:385
 msgid "pages"
 msgstr "pagini"
 
-#: src/Admin/SettingsPage.php:373
+#: src/Admin/SettingsPage.php:386
 msgid "Reports that did not become a post are removed after this time. Posts stay."
 msgstr "Relatările care nu au devenit articol sunt eliminate după acest interval. Articolele rămân."
 
-#: src/Admin/SettingsPage.php:373
+#: src/Admin/SettingsPage.php:386
 msgid "days"
 msgstr "zile"
 
-#: src/Admin/SettingsPage.php:374
+#: src/Admin/SettingsPage.php:387
 msgid "Reports further apart than this are not put into one event."
 msgstr "Relatările mai îndepărtate în timp decât atât nu sunt puse în același eveniment."
 
-#: src/Admin/SettingsPage.php:374
-#: src/Admin/SettingsPage.php:1085
+#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:1135
 msgid "hours"
 msgstr "ore"
 
-#: src/Admin/SettingsPage.php:375
+#: src/Admin/SettingsPage.php:388
 msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
 msgstr "Limitează apelurile AI pentru grupare într-o rulare. 0 nu interoghează niciodată AI-ul."
 
-#: src/Admin/SettingsPage.php:375
+#: src/Admin/SettingsPage.php:388
 msgid "cases"
 msgstr "cazuri"
 
-#: src/Admin/SettingsPage.php:376
+#: src/Admin/SettingsPage.php:389
 msgid "Events with fewer outlets wait for more reports before the AI checks them."
 msgstr "Evenimentele cu mai puține publicații așteaptă mai multe relatări înainte ca AI-ul să le verifice."
 
-#: src/Admin/SettingsPage.php:376
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:389
+#: src/Admin/SettingsPage.php:401
 msgid "outlets"
 msgstr "publicații"
 
-#: src/Admin/SettingsPage.php:377
+#: src/Admin/SettingsPage.php:390
 msgid "Protects your AI budget and keeps a run short."
 msgstr "Vă protejează bugetul AI și menține o rulare scurtă."
 
-#: src/Admin/SettingsPage.php:377
-#: src/Admin/SettingsPage.php:378
+#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:391
 msgid "checks"
 msgstr "verificări"
 
-#: src/Admin/SettingsPage.php:378
+#: src/Admin/SettingsPage.php:391
 msgid "Hard limit per 24 hours, whatever the other settings say."
 msgstr "Limită strictă pe 24 de ore, indiferent de celelalte setări."
 
-#: src/Admin/SettingsPage.php:379
+#: src/Admin/SettingsPage.php:392
 msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Folosită când nici sursele, nici AI-ul nu furnizează o imagine."
 
-#: src/Admin/SettingsPage.php:380
+#: src/Admin/SettingsPage.php:393
 msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The default image is always the last resort. For sensitive topics (image_sensitivity \"violence\" or \"people\") only stage 1 with an approved source image and stage 4 run; for violence the AI stage always stays off."
 msgstr "Etapele rulează de sus în jos; dacă o etapă nu poate livra nimic, trece la următoarea. Imaginea implicită este mereu ultima soluție. Pentru subiecte sensibile (image_sensitivity „violence” sau „people”) rulează doar etapa 1 cu imagine sursă aprobată și etapa 4; pentru violence etapa IA rămâne mereu oprită."
 
-#: src/Admin/SettingsPage.php:381
+#: src/Admin/SettingsPage.php:394
 msgid "Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site."
 msgstr "Apare doar în user agentul cererilor către Wikimedia Commons, nicăieri altundeva. Gol folosește adresa de e-mail a administratorului site-ului."
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:395
 msgid "CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files."
 msgstr "CC BY-SA necesită autorul, licența și un link. Dezactivați pentru a folosi doar fișiere CC0, domeniu public și CC BY."
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:396
 msgid "Including the parent category: 3 means parent category, section and sub-section."
 msgstr "Inclusiv categoria-părinte: 3 înseamnă categorie-părinte, secțiune și subsecțiune."
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:396
 msgid "levels"
 msgstr "niveluri"
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:397
 msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
 msgstr "Când limita este atinsă, articolele următoare merg doar în secțiune. 0 nu creează subsecțiuni noi."
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:397
 msgid "per day"
 msgstr "pe zi"
 
-#: src/Admin/SettingsPage.php:385
+#: src/Admin/SettingsPage.php:398
 msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
 msgstr "Câteva articole pe rulare, începând cu cele mai vechi. Articolele ale căror categorii le-ați modificat manual nu sunt atinse."
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:399
 msgid "The menu entry is added in Appearance → Menus, box \"Running focus topics\". The most active topics come first."
 msgstr "Intrarea de meniu se adaugă la Aspect → Meniuri, în caseta „Teme de interes în curs”. Cele mai active teme apar primele."
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:399
 msgid "entries"
 msgstr "intrări"
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:400
 msgid "Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post."
 msgstr "Lungimea vizată de AI pentru titlul scurt al unui articol. Titlurile nu sunt niciodată tăiate; cardurile afișează cel mult patru rânduri. Titlul mai lung deschide articolul."
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:400
 msgid "characters"
 msgstr "caractere"
 
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:401
 msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
 msgstr "Evenimentele cu mai puține publicații așteaptă până când raportează mai multe; evenimentele confirmate oficial sunt publicate întotdeauna."
 
-#: src/Admin/SettingsPage.php:389
+#: src/Admin/SettingsPage.php:402
 msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
 msgstr "Fără un cron de sistem, aceasta menține plugin-ul în funcțiune. Cu un cron extern îl puteți dezactiva."
 
-#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:403
 msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
 msgstr "Candidații sunt găsiți după nume și numere comune; AI-ul decide, deci funcționează doar cât timp AI-ul decide cazurile-limită. Fiecare pereche costă două apeluri AI."
 
-#: src/Admin/SettingsPage.php:391
+#: src/Admin/SettingsPage.php:404
 msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
 msgstr "Relatările care nu sunt nici clar la fel, nici clar diferite sunt decise de AI. Fără el rămân separate."
 
-#: src/Admin/SettingsPage.php:392
+#: src/Admin/SettingsPage.php:405
 msgid "Helps search engines show the rating. Does not change what visitors see."
 msgstr "Ajută motoarele de căutare să afișeze evaluarea. Nu schimbă ce văd vizitatorii."
 
-#: src/Admin/SettingsPage.php:393
+#: src/Admin/SettingsPage.php:406
 msgid "Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php."
 msgstr "Doar pentru site-uri de test și de dezvoltare. Nu-l activa niciodată pe un site live. Alternativ, setează FACTCHECKER_ALLOW_RESET la true în wp-config.php."
 
-#: src/Admin/SettingsPage.php:394
+#: src/Admin/SettingsPage.php:407
 msgid "Shows the button \"Create proposal\" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again."
 msgstr "Afișează butonul „Creează propunere” în fila Teme de interes. Un apel IA pe clic, cel mult cinci propuneri din evenimentele ultimelor 14 zile, fiecare sub o singură țară. Nimic nu este creat fără confirmarea dvs.; temele respinse și cele existente nu mai sunt propuse."
 
-#: src/Admin/SettingsPage.php:453
+#: src/Admin/SettingsPage.php:467
 msgid "No setting matches your search."
 msgstr "Nicio setare nu corespunde căutării dvs."
 
-#: src/Admin/SettingsPage.php:454
-#: src/Admin/SettingsPage.php:1120
+#: src/Admin/SettingsPage.php:468
+#: src/Admin/SettingsPage.php:1170
 msgid "You have unsaved changes."
 msgstr "Aveți modificări nesalvate."
 
-#: src/Admin/SettingsPage.php:455
+#: src/Admin/SettingsPage.php:469
 msgid "Copied"
 msgstr "Copiat"
 
-#: src/Admin/SettingsPage.php:456
+#: src/Admin/SettingsPage.php:470
 msgid "Choose default image"
 msgstr "Alegeți imaginea implicită"
 
-#: src/Admin/SettingsPage.php:457
+#: src/Admin/SettingsPage.php:471
 msgid "Use this image"
 msgstr "Folosește această imagine"
 
-#: src/Admin/SettingsPage.php:458
-#: src/Admin/SettingsPage.php:982
+#: src/Admin/SettingsPage.php:472
+#: src/Admin/SettingsPage.php:1032
 msgid "Remove"
 msgstr "Elimină"
 
-#: src/Admin/SettingsPage.php:459
+#: src/Admin/SettingsPage.php:473
 msgid "Move up"
 msgstr "Mută în sus"
 
-#: src/Admin/SettingsPage.php:460
+#: src/Admin/SettingsPage.php:474
 msgid "Move down"
 msgstr "Mută în jos"
 
-#: src/Admin/SettingsPage.php:461
+#: src/Admin/SettingsPage.php:475
 msgid "Make a sub-section"
 msgstr "Transformă în subsecțiune"
 
-#: src/Admin/SettingsPage.php:462
+#: src/Admin/SettingsPage.php:476
 msgid "Move out of the sub-section"
 msgstr "Scoate din subsecțiune"
 
-#: src/Admin/SettingsPage.php:463
+#: src/Admin/SettingsPage.php:477
 msgid "Add section"
 msgstr "Adaugă secțiune"
 
-#: src/Admin/SettingsPage.php:464
+#: src/Admin/SettingsPage.php:478
 msgid "Section name"
 msgstr "Numele secțiunii"
 
-#: src/Admin/SettingsPage.php:465
+#: src/Admin/SettingsPage.php:479
 msgid "Drag to reorder"
 msgstr "Trageți pentru a reordona"
 
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:529
+#: src/Admin/SettingsPage.php:543
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Implicit: %1$d (permis: de la %2$d la %3$d)."
 
-#: src/Admin/SettingsPage.php:541
-#: src/Admin/SettingsPage.php:1072
+#: src/Admin/SettingsPage.php:555
+#: src/Admin/SettingsPage.php:1122
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "activat"
 
-#: src/Admin/SettingsPage.php:552
+#: src/Admin/SettingsPage.php:566
 msgid "Advanced settings"
 msgstr "Setări avansate"
 
-#: src/Admin/SettingsPage.php:552
+#: src/Admin/SettingsPage.php:566
 msgid "Reset these fields to their defaults"
 msgstr "Readuce aceste câmpuri la valorile implicite"
 
-#: src/Admin/SettingsPage.php:602
+#: src/Admin/SettingsPage.php:616
 msgid "External cron"
 msgstr "Cron extern"
 
-#: src/Admin/SettingsPage.php:602
+#: src/Admin/SettingsPage.php:616
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Această adresă pornește o rulare, de exemplu dintr-un cron de sistem sau dintr-un serviciu de monitorizare a disponibilității. Conține o cheie secretă."
 
-#: src/Admin/SettingsPage.php:603
+#: src/Admin/SettingsPage.php:617
 msgid "Copy"
 msgstr "Copiază"
 
-#: src/Admin/SettingsPage.php:604
+#: src/Admin/SettingsPage.php:618
 msgid "Or on the server:"
 msgstr "Sau pe server:"
 
-#: src/Admin/SettingsPage.php:636
-#: src/Admin/SettingsPage.php:842
-#: src/Admin/SettingsPage.php:856
+#: src/Admin/SettingsPage.php:626
+msgid "Last runs"
+msgstr "Ultimele rulări"
+
+
+#: src/Admin/SettingsPage.php:627
+msgid "One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column."
+msgstr "Un rând pe rularea unei etape, cele mai noi primele. Coloana Rezultat arată ce a făcut rularea; erorile apar în ultima coloană."
+
+
+#: src/Admin/SettingsPage.php:630
+msgid "No runs recorded yet."
+msgstr "Nicio rulare înregistrată încă."
+
+
+#: src/Admin/SettingsPage.php:633
+#: src/Admin/SourcesAdmin.php:532
+#: src/Publish/Renderer.php:807
+#: src/Publish/Renderer.php:816
+msgid "Type"
+msgstr "Tip"
+
+#: src/Admin/SettingsPage.php:675
+#: src/Admin/SettingsPage.php:892
+#: src/Admin/SettingsPage.php:906
+#: src/Run/RunLog.php:34
 msgid "Publishing"
 msgstr "Publicare"
 
-#: src/Admin/SettingsPage.php:639
+#: src/Admin/SettingsPage.php:678
 msgid "Publish from"
 msgstr "Publică de la"
 
-#: src/Admin/SettingsPage.php:639
+#: src/Admin/SettingsPage.php:678
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Articolele scrise doar din teasere sau metadate sunt întotdeauna marcate. Evenimentele confirmate oficial și știrile de ultimă oră nu sunt reținute."
 
-#: src/Admin/SettingsPage.php:642
+#: src/Admin/SettingsPage.php:682
 msgid "Keyword aliases"
 msgstr "Alias-uri de cuvinte-cheie"
 
-#: src/Admin/SettingsPage.php:644
+#: src/Admin/SettingsPage.php:684
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "O linie pe cuvânt-cheie: ortografia care rămâne prima, apoi variantele, separate prin „=” (de exemplu „SUA = Statele Unite = Vereinigte Staaten”). Articolele noi folosesc prima ortografie; instrumentul de reparare din fila Secțiuni îmbină dublurile existente."
 
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:685
 msgid "Language of posts"
 msgstr "Limba articolelor"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:649
+#: src/Admin/SettingsPage.php:689
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Limba acestui site (%s)"
 
-#: src/Admin/SettingsPage.php:654
+#: src/Admin/SettingsPage.php:694
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Rezumatul, afirmațiile, numele secțiunilor și etichetele articolelor sunt scrise în această limbă, indiferent de limba surselor. Citatele rămân în limba lor originală. Etichetele, precum evaluările, sunt traduse doar pentru limbile care au o traducere a acestui plugin (engleză, germană, franceză, spaniolă, italiană, maghiară, poloneză, slovacă, croată, cehă, olandeză, portugheză, română și bulgară); textul AI urmează orice limbă."
 
-#: src/Admin/SettingsPage.php:655
+#: src/Admin/SettingsPage.php:695
 msgid "Length of posts"
 msgstr "Lungimea articolelor"
 
-#: src/Admin/SettingsPage.php:655
+#: src/Admin/SettingsPage.php:695
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Numărul de cuvinte este o recomandare pentru AI, nu o limită strictă. Textele mai lungi folosesc doar afirmații din surse și le marchează cu [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:656
+#: src/Admin/SettingsPage.php:696
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Stil de afișare"
 
-#: src/Admin/SettingsPage.php:656
+#: src/Admin/SettingsPage.php:696
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Schimbă aspectul rapoartelor de verificare din articole și din lista de evenimente, inclusiv pentru articolele existente. Blocurile, widgeturile și atributul de cod scurt style=\"a\" pot folosi propriul stil."
 
-#: src/Admin/SettingsPage.php:657
+#: src/Admin/SettingsPage.php:697
 msgid "Preview of the display styles"
 msgstr "Previzualizarea stilurilor de afișare"
 
-#: src/Admin/SettingsPage.php:662
+#: src/Admin/SettingsPage.php:702
 msgid "Author of posts"
 msgstr "Autorul articolelor"
 
-#: src/Admin/SettingsPage.php:668
+#: src/Admin/SettingsPage.php:708
 msgid "first administrator"
 msgstr "primul administrator"
 
-#: src/Admin/SettingsPage.php:675
+#: src/Admin/SettingsPage.php:715
 msgid "Different length per language"
 msgstr "Lungime diferită pe limbă"
 
-#: src/Admin/SettingsPage.php:677
+#: src/Admin/SettingsPage.php:717
 msgid "Overrides the length above for posts in that language."
 msgstr "Înlocuiește lungimea de mai sus pentru articolele în acea limbă."
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:734
 msgid "Language"
 msgstr "Limbă"
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:734
 msgid "– language –"
 msgstr "– limbă –"
 
-#: src/Admin/SettingsPage.php:698
+#: src/Admin/SettingsPage.php:738
 msgid "Length"
 msgstr "Lungime"
 
-#: src/Admin/SettingsPage.php:704
+#: src/Admin/SettingsPage.php:744
 msgid "Add language"
 msgstr "Adaugă limbă"
 
-#: src/Admin/SettingsPage.php:713
+#: src/Admin/SettingsPage.php:753
 msgid "Front page limits"
 msgstr "Limite pe prima pagină"
 
-#: src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:754
 msgid "limit posts per source and section on the posts page"
 msgstr "limitează articolele pe sursă și secțiune pe pagina de articole"
 
-#: src/Admin/SettingsPage.php:716
+#: src/Admin/SettingsPage.php:756
 msgid "Per source"
 msgstr "Pe sursă"
 
-#: src/Admin/SettingsPage.php:717
+#: src/Admin/SettingsPage.php:757
 msgid "Per authority or police source"
 msgstr "Pe autoritate sau sursă de poliție"
 
-#: src/Admin/SettingsPage.php:718
+#: src/Admin/SettingsPage.php:758
 msgid "Per section"
 msgstr "Pe secțiune"
 
-#: src/Admin/SettingsPage.php:719
+#: src/Admin/SettingsPage.php:759
 msgid "Within the last days"
 msgstr "În ultimele zile"
 
-#: src/Admin/SettingsPage.php:724
+#: src/Admin/SettingsPage.php:764
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "amestecă sursele astfel încât articolele aceleiași surse să nu se succeadă"
 
-#: src/Admin/SettingsPage.php:725
+#: src/Admin/SettingsPage.php:765
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Este afectată doar pagina de articole. Articolele peste o limită rămân publicate și apar în paginile de categorii, în căutare și în arhive. Știrile de ultimă oră și articolele cu mai multe publicații nu se numără niciodată. 0 înseamnă fără limită; o sursă poate avea propria limită. Cu un cache de pagină, goliți-l după modificarea acestor valori."
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:773
+msgid "Each post only once on the front page"
+msgstr "Fiecare articol o singură dată pe pagina principală"
+
+
+#: src/Admin/SettingsPage.php:774
+msgid "leave posts out that an earlier query block of the front page has already shown"
+msgstr "omite articolele pe care un bloc de interogare anterior de pe pagina principală le-a afișat deja"
+
+
+#: src/Admin/SettingsPage.php:775
+msgid "Works on the start page and only for query blocks that carry the additional CSS class \"fc-dedupe\". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched."
+msgstr "Funcționează pe pagina principală și numai pentru blocurile de interogare cu clasa CSS suplimentară „fc-dedupe”. Aceste blocuri nu mai au nevoie de decalaje fixe; fiecare bloc își păstrează filtrele proprii și umple locurile libere cu următoarele articole potrivite. Blocurile de interogare nemarcate, arhivele și căutarea rămân neatinse."
+
+
+#: src/Admin/SettingsPage.php:784
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Relatări conexe"
 
-#: src/Admin/SettingsPage.php:735
+#: src/Admin/SettingsPage.php:785
 msgid "show related reports at the end of each report"
 msgstr "afișează relatările conexe la sfârșitul fiecărei relatări"
 
-#: src/Admin/SettingsPage.php:736
+#: src/Admin/SettingsPage.php:786
 msgid "Number"
 msgstr "Număr"
 
-#: src/Admin/SettingsPage.php:737
+#: src/Admin/SettingsPage.php:787
 msgid "Look back (days, 0 = all)"
 msgstr "Privire înapoi (zile, 0 = toate)"
 
-#: src/Admin/SettingsPage.php:738
+#: src/Admin/SettingsPage.php:788
 msgid "Minimum points"
 msgstr "Punctaj minim"
 
-#: src/Admin/SettingsPage.php:739
+#: src/Admin/SettingsPage.php:789
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Calculat din cuvinte-cheie, secțiune, țară, temă de interes și vechimea articolelor, fără apeluri AI. Sub minim nu se afișează nimic. Disponibil și ca bloc, cod scurt [factchecker_related] și widget „Relatări conexe”."
 
-#: src/Admin/SettingsPage.php:746
+#: src/Admin/SettingsPage.php:796
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "AI-ul atribuie fiecare eveniment uneia dintre aceste secțiuni și, dacă se potrivește una, unei subsecțiuni. „Altele” este întotdeauna inclusă. Trageți rândurile pentru a le reordona, folosiți săgețile pentru a transforma un rând în subsecțiune."
 
-#: src/Admin/SettingsPage.php:748
+#: src/Admin/SettingsPage.php:798
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Fără script: o secțiune pe linie, o subsecțiune ca „Politică > Intern”."
 
-#: src/Admin/SettingsPage.php:750
+#: src/Admin/SettingsPage.php:800
 msgid "Parent category"
 msgstr "Categorie-părinte"
 
-#: src/Admin/SettingsPage.php:758
-#: src/Admin/SettingsPage.php:870
+#: src/Admin/SettingsPage.php:808
+#: src/Admin/SettingsPage.php:920
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– niciuna –"
 
-#: src/Admin/SettingsPage.php:762
+#: src/Admin/SettingsPage.php:812
 msgid "All sections are children of this category."
 msgstr "Toate secțiunile sunt copii ai acestei categorii."
 
-#: src/Admin/SettingsPage.php:763
+#: src/Admin/SettingsPage.php:813
 msgid "Breaking news category"
 msgstr "Categoria știrilor de ultimă oră"
 
-#: src/Admin/SettingsPage.php:771
+#: src/Admin/SettingsPage.php:821
 msgid "– created automatically –"
 msgstr "– creată automat –"
 
-#: src/Admin/SettingsPage.php:775
+#: src/Admin/SettingsPage.php:825
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Articolele despre știri de ultimă oră merg în această categorie. Durata afișării și celelalte setări pentru știrile de ultimă oră se găsesc în fila Ultima oră."
 
-#: src/Admin/SettingsPage.php:778
+#: src/Admin/SettingsPage.php:828
 msgid "Category levels"
 msgstr "Niveluri de categorii"
 
-#: src/Admin/SettingsPage.php:780
+#: src/Admin/SettingsPage.php:830
 msgid "Never use as section"
 msgstr "Nu folosi niciodată ca secțiune"
 
-#: src/Admin/SettingsPage.php:782
+#: src/Admin/SettingsPage.php:832
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Un nume pe linie, „*” se potrivește cu orice terminație. Categoriile din fluxuri, numele din adrese și sugestiile AI cu aceste nume nu devin niciodată subsecțiune."
 
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:835
 msgid "Progress"
 msgstr "Progres"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:835
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d din %2$d articole atribuite."
 
-#: src/Admin/SettingsPage.php:811
+#: src/Admin/SettingsPage.php:861
 msgid "Standard section names"
 msgstr "Nume standard de secțiuni"
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:862
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Aceste nume înseamnă aceeași secțiune în orice limbă, astfel încât „Sports” și „Sport” nu devin niciodată două categorii. A doua coloană arată categoria dvs. pentru ea. Pentru a îmbina categoriile care există deja de două ori, folosiți „Îmbină secțiunile duplicate” mai jos."
 
-#: src/Admin/SettingsPage.php:813
+#: src/Admin/SettingsPage.php:863
 msgid "Recognised names"
 msgstr "Nume recunoscute"
 
-#: src/Admin/SettingsPage.php:813
+#: src/Admin/SettingsPage.php:863
 msgid "Your category"
 msgstr "Categoria dvs."
 
-#: src/Admin/SettingsPage.php:816
+#: src/Admin/SettingsPage.php:866
 msgid "none yet"
 msgstr "încă niciuna"
 
-#: src/Admin/SettingsPage.php:835
+#: src/Admin/SettingsPage.php:885
 msgid "Groups, rights and default pages"
 msgstr "Grupuri, drepturi și pagini implicite"
 
-#: src/Admin/SettingsPage.php:836
+#: src/Admin/SettingsPage.php:886
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Publicare: cu „aprobare manuală”, articolele noi ale secțiunii așteaptă ca „În așteptare”; cine publică unul devine autorul lui, iar grupurile cu drept de publicare sunt anunțate prin e-mail. Știrile de ultimă oră nu sunt reținute niciodată. O subsecțiune urmează secțiunea-părinte."
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:887
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Pentru fiecare secțiune puteți limita ce grupuri (roluri de utilizator) îi văd evenimentele, le verifică și îi publică articolele. O secțiune fără intrare urmează secțiunea-părinte; fără nicio intrare, oricine are acces la plugin vede evenimentele, doar administratorii verifică, iar publicarea urmează WordPress. Administratorii pot face oricând orice. Modificările listei de secțiuni din fila Secțiuni se aplică aici după salvare."
 
-#: src/Admin/SettingsPage.php:838
+#: src/Admin/SettingsPage.php:888
 #: src/Admin/StatsPage.php:355
-#: src/Display/EventList.php:500
+#: src/Display/EventList.php:512
 #: src/Display/Sidebar.php:440
+#: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Secțiune"
 
-#: src/Admin/SettingsPage.php:842
+#: src/Admin/SettingsPage.php:892
 msgid "Default page"
 msgstr "Pagină implicită"
 
-#: src/Admin/SettingsPage.php:858
+#: src/Admin/SettingsPage.php:908
 msgid "– as parent section –"
 msgstr "– ca secțiunea-părinte –"
 
-#: src/Admin/SettingsPage.php:859
+#: src/Admin/SettingsPage.php:909
 msgid "automatic"
 msgstr "automat"
 
-#: src/Admin/SettingsPage.php:860
+#: src/Admin/SettingsPage.php:910
 msgid "manual approval"
 msgstr "aprobare manuală"
 
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:937
 msgid "Create page with the events of this section"
 msgstr "Creează pagina cu evenimentele acestei secțiuni"
 
-#: src/Admin/SettingsPage.php:891
+#: src/Admin/SettingsPage.php:941
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Pagina implicită înlocuiește arhiva de categorie a secțiunii acolo unde plugin-ul face trimitere la ea."
 
-#: src/Admin/SettingsPage.php:898
+#: src/Admin/SettingsPage.php:948
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "O temă de interes reunește evenimentele unui subiect amplu (un conflict, alegeri) pe propria pagină. Regulile de cuvinte-cheie atribuie automat articolele noi; un articol poate aparține mai multor teme de interes. Afișați una cu blocul sau codul scurt [factchecker_focus slug=\"…\"], pe cele în desfășurare cu [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:949
 msgid "Manage focus topics"
 msgstr "Gestionează temele de interes"
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:949
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Atribuie articolele existente după reguli (mai întâi previzualizare)"
 
-#: src/Admin/SettingsPage.php:907
+#: src/Admin/SettingsPage.php:957
 msgid "Suggestions of the AI"
 msgstr "Sugestiile AI-ului"
 
-#: src/Admin/SettingsPage.php:907
+#: src/Admin/SettingsPage.php:957
 msgid "Post"
 msgstr "Articol"
 
-#: src/Admin/SettingsPage.php:907
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:977
 #: src/Display/Sidebar.php:443
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
+#: assets/home-feed-block.js:105
 msgid "Focus topic"
 msgstr "Temă de interes"
 
-#: src/Admin/SettingsPage.php:911
+#: src/Admin/SettingsPage.php:961
 #: src/Focus/Proposals.php:706
 msgid "Reject"
 msgstr "Respinge"
 
-#: src/Admin/SettingsPage.php:924
+#: src/Admin/SettingsPage.php:974
 msgid "No focus topics yet."
 msgstr "Încă nu există teme de interes."
 
-#: src/Admin/SettingsPage.php:930
+#: src/Admin/SettingsPage.php:980
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:154
 msgid "closed"
 msgstr "închisă"
 
-#: src/Admin/SettingsPage.php:930
+#: src/Admin/SettingsPage.php:980
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:154
 msgid "running"
 msgstr "în desfășurare"
 
-#: src/Admin/SettingsPage.php:941
+#: src/Admin/SettingsPage.php:991
 msgid "1. Image of a source (only with approved image rights)"
 msgstr "1. Imagine de la o sursă (doar cu drepturi de imagine aprobate)"
 
-#: src/Admin/SettingsPage.php:942
+#: src/Admin/SettingsPage.php:992
 msgid "2. Free image from Wikimedia Commons"
 msgstr "2. Imagine liberă de pe Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:943
+#: src/Admin/SettingsPage.php:993
 msgid "3. AI scene"
 msgstr "3. Scenă IA"
 
-#: src/Admin/SettingsPage.php:946
+#: src/Admin/SettingsPage.php:996
 msgid "Order of the image sources"
 msgstr "Ordinea surselor de imagini"
 
-#: src/Admin/SettingsPage.php:951
+#: src/Admin/SettingsPage.php:1001
 msgid "4. Default image (always at the end)"
 msgstr "4. Imagine implicită (mereu la final)"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:962
+#: src/Admin/SettingsPage.php:1012
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Imagini AI: pregătite, furnizor principal %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:963
+#: src/Admin/SettingsPage.php:1013
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Imagini AI: imposibil. Configurați o conexiune de imagini (fal.ai sau OpenAI Images) cu o cheie și o limită la Conexiuni."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:966
+#: src/Admin/SettingsPage.php:1016
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Ultima eroare (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:968
+#: src/Admin/SettingsPage.php:1018
 msgid "Featured image"
 msgstr "Imagine reprezentativă"
 
-#: src/Admin/SettingsPage.php:968
+#: src/Admin/SettingsPage.php:1018
 msgid "A preset fills in the stages below; the stages are what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
 msgstr "O presetare completează etapele de mai jos; contează etapele. Imaginile sursă sunt afișate cu creditare; drepturile de autor rămân proprietarului, dezactivează-le pe sursă dacă e nevoie. Imaginile IA necesită o conexiune de imagini cu cheie și limită, sunt marcate ca generate de IA în textul alternativ și legendă și nu arată niciodată persoane sau evenimente reale. O imagine reprezentativă setată de tine nu este înlocuită niciodată."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:972
+#: src/Admin/SettingsPage.php:1022
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons: pregătit (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:973
+#: src/Admin/SettingsPage.php:1023
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons: neconfigurat. Adăugați o conexiune „Căutare de imagini” la Conexiuni."
 
-#: src/Admin/SettingsPage.php:974
+#: src/Admin/SettingsPage.php:1024
 msgid "Free images from Wikimedia Commons"
 msgstr "Imagini libere de la Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:975
+#: src/Admin/SettingsPage.php:1025
 msgid "Contact address"
 msgstr "Adresă de contact"
 
-#: src/Admin/SettingsPage.php:981
+#: src/Admin/SettingsPage.php:1031
 msgid "Default featured image"
 msgstr "Imagine reprezentativă implicită"
 
-#: src/Admin/SettingsPage.php:982
+#: src/Admin/SettingsPage.php:1032
 msgid "Choose image"
 msgstr "Alege imaginea"
 
-#: src/Admin/SettingsPage.php:984
+#: src/Admin/SettingsPage.php:1034
 msgid "Built-in default image"
 msgstr "Imagine implicită încorporată"
 
-#: src/Admin/SettingsPage.php:990
+#: src/Admin/SettingsPage.php:1040
 msgid "None"
 msgstr "Niciuna"
 
-#: src/Admin/SettingsPage.php:991
+#: src/Admin/SettingsPage.php:1041
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Imagini neutre incluse în plugin: fără fotografii, fără text, fără persoane. Folosite când nu este aleasă mai sus nicio imagine implicită."
 
-#: src/Admin/SettingsPage.php:1000
+#: src/Admin/SettingsPage.php:1050
 msgid "Rules for all sources"
 msgstr "Reguli pentru toate sursele"
 
-#: src/Admin/SettingsPage.php:1006
+#: src/Admin/SettingsPage.php:1056
 msgid "External services (optional)"
 msgstr "Servicii externe (opțional)"
 
-#: src/Admin/SettingsPage.php:1008
+#: src/Admin/SettingsPage.php:1058
 msgid "Enter - to remove a saved key."
 msgstr "Introduceți - pentru a elimina o cheie salvată."
 
-#: src/Admin/SettingsPage.php:1019
+#: src/Admin/SettingsPage.php:1069
 msgid "Newest report at most this many minutes old"
 msgstr "Cea mai recentă relatare are cel mult atâtea minute"
 
-#: src/Admin/SettingsPage.php:1020
+#: src/Admin/SettingsPage.php:1070
 msgid "Second source within this many minutes"
 msgstr "A doua sursă în cel mult atâtea minute"
 
-#: src/Admin/SettingsPage.php:1021
+#: src/Admin/SettingsPage.php:1071
 msgid "Event began at most this many hours ago"
 msgstr "Evenimentul a început cu cel mult atâtea ore în urmă"
 
-#: src/Admin/SettingsPage.php:1022
+#: src/Admin/SettingsPage.php:1072
 msgid "Show as breaking news for this many hours"
 msgstr "Afișează ca știre de ultimă oră timp de atâtea ore"
 
-#: src/Admin/SettingsPage.php:1023
+#: src/Admin/SettingsPage.php:1073
 msgid "At least this many outlets (except when marked)"
 msgstr "Cel puțin atâtea publicații (cu excepția celor marcate)"
 
-#: src/Admin/SettingsPage.php:1024
+#: src/Admin/SettingsPage.php:1074
 msgid "At most this many breaking news per day"
 msgstr "Cel mult atâtea știri de ultimă oră pe zi"
 
-#: src/Admin/SettingsPage.php:1025
+#: src/Admin/SettingsPage.php:1075
 msgid "At least this many minutes apart"
 msgstr "La cel puțin atâtea minute distanță"
 
-#: src/Admin/SettingsPage.php:1069
+#: src/Admin/SettingsPage.php:1119
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Știrea de ultimă oră este publicată imediat ca articol cu nota „Verificare în curs”, în categoria „Ultima oră” și în banner. Verificarea ei de către AI vine prima. Marcajul se încheie după numărul stabilit de ore, articolul rămâne. Contează doar evenimentele care au început recent. Marcați fluxurile de ultimă oră la sursă."
 
-#: src/Admin/SettingsPage.php:1071
+#: src/Admin/SettingsPage.php:1121
 msgid "Detection"
 msgstr "Detectare"
 
-#: src/Admin/SettingsPage.php:1074
+#: src/Admin/SettingsPage.php:1124
 msgid "Region"
 msgstr "Regiune"
 
-#: src/Admin/SettingsPage.php:1076
+#: src/Admin/SettingsPage.php:1126
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Localități, țări și instituții din regiunea dvs., câte una pe linie; un * la sfârșit se potrivește cu orice terminație. Evenimentele urgente de acolo (furtuni, pene de curent, urgențe majore …) devin știri de ultimă oră de la numărul minim de publicații. Gol dezactivează regula."
 
-#: src/Admin/SettingsPage.php:1077
+#: src/Admin/SettingsPage.php:1127
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
-#: src/Admin/SettingsPage.php:1078
+#: src/Admin/SettingsPage.php:1128
 msgid "show as a scrolling line below the header of every page"
 msgstr "afișează ca linie derulantă sub antetul fiecărei pagini"
 
-#: src/Admin/SettingsPage.php:1079
+#: src/Admin/SettingsPage.php:1129
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Altfel, oriunde cu blocul „Ultima oră” sau cu codul scurt [factchecker_breaking]; adăugați style=\"ticker\" pentru a afișa acolo linia derulantă."
 
-#: src/Admin/SettingsPage.php:1104
+#: src/Admin/SettingsPage.php:1154
 msgid "Search settings"
 msgstr "Caută în setări"
 
-#: src/Admin/SettingsPage.php:1104
+#: src/Admin/SettingsPage.php:1154
 msgid "Search settings …"
 msgstr "Caută în setări …"
 
@@ -2536,12 +2707,6 @@ msgstr "Limba (de ex. de)"
 msgid "Funding"
 msgstr "Finanțare"
 
-#: src/Admin/SourcesAdmin.php:532
-#: src/Publish/Renderer.php:807
-#: src/Publish/Renderer.php:816
-msgid "Type"
-msgstr "Tip"
-
 #: src/Admin/SourcesAdmin.php:534
 msgid "Role"
 msgstr "Rol"
@@ -2652,12 +2817,6 @@ msgstr "Clasificare"
 #: src/Admin/SourcesAdmin.php:627
 msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
 msgstr "Sursele verificate sunt surse primare oficiale, precum poliția, autoritățile, instanțele sau oficiile de statistică. Ce confirmă o sursă verificată contează ca dovedit în verificare; dacă alte publicații o contrazic, acest lucru este marcat."
-
-#: src/Admin/SourcesAdmin.php:628
-#: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:329
-msgid "Reason"
-msgstr "Motiv"
 
 #: src/Admin/SourcesAdmin.php:628
 msgid "e.g. state police, official press releases"
@@ -3085,10 +3244,12 @@ msgid "Last %d days"
 msgstr "Ultimele %d zile"
 
 #: src/Admin/StatsPage.php:180
+#: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Toate secțiunile"
 
 #: src/Admin/StatsPage.php:184
+#: assets/home-feed-block.js:85
 msgid "Show"
 msgstr "Afișează"
 
@@ -3185,7 +3346,7 @@ msgstr "Afirmații confirmate"
 
 #: src/Admin/StatsPage.php:285
 #: src/Admin/StatsPage.php:291
-#: src/Check/ClaimStatus.php:72
+#: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:175
 msgid "Covered"
 msgstr "Acoperit"
@@ -3197,7 +3358,7 @@ msgstr "Parțial"
 
 #: src/Admin/StatsPage.php:285
 #: src/Admin/StatsPage.php:291
-#: src/Check/ClaimStatus.php:76
+#: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
 #: src/Display/SidebarWidget.php:193
 msgid "Not verifiable"
@@ -3381,11 +3542,6 @@ msgstr "Pentru site-uri fără RSS: un sitemap, un sitemap de știri sau pagina 
 #: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Articol"
-
-#: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:361
-msgid "Time"
-msgstr "Ora"
 
 #: src/Admin/WebSourcesAdmin.php:169
 msgid "new"
@@ -4031,51 +4187,52 @@ msgstr "Pauză"
 msgid "Play"
 msgstr "Redare"
 
-#: src/Check/Anchor.php:64
+#: src/Check/Anchor.php:72
 msgid "Classified as secured by an administrator."
 msgstr "Clasificată ca verificată de un administrator."
 
 #. translators: %s: name of the authority or institution
-#: src/Check/Anchor.php:77
+#: src/Check/Anchor.php:85
 #, php-format
 msgid "Official source from the authority feeds: %s"
 msgstr "Sursă oficială din fluxurile autorităților: %s"
 
-#: src/Check/Anchor.php:178
+#: src/Check/Anchor.php:245
 msgid "authority"
 msgstr "autoritate"
 
-#: src/Check/CheckStage.php:42
+#: src/Check/CheckStage.php:43
 msgid "Check from this many outlets (secured sources are always checked)"
 msgstr "Verifică de la atâtea publicații (sursele verificate sunt întotdeauna verificate)"
 
-#: src/Check/CheckStage.php:43
+#: src/Check/CheckStage.php:44
 msgid "At most this many checks per run"
 msgstr "Cel mult atâtea verificări pe rulare"
 
-#: src/Check/CheckStage.php:44
+#: src/Check/CheckStage.php:45
 msgid "At most this many checks in 24 hours"
 msgstr "Cel mult atâtea verificări în 24 de ore"
 
-#: src/Check/CheckStage.php:237
+#: src/Check/CheckStage.php:316
+#: src/Check/CheckStage.php:403
 msgid "Event not found."
 msgstr "Evenimentul nu a fost găsit."
 
-#: src/Check/ClaimStatus.php:73
+#: src/Check/ClaimStatus.php:74
 #: src/Display/SidebarWidget.php:181
 msgid "Partially covered"
 msgstr "Parțial acoperit"
 
-#: src/Check/ClaimStatus.php:74
+#: src/Check/ClaimStatus.php:75
 #: src/Display/SidebarWidget.php:187
 msgid "Contradicted"
 msgstr "Contrazis"
 
-#: src/Check/ClaimStatus.php:75
+#: src/Check/ClaimStatus.php:76
 msgid "Conflicting"
 msgstr "Contradictoriu"
 
-#: src/Check/ClaimStatus.php:77
+#: src/Check/ClaimStatus.php:78
 msgid "Pending"
 msgstr "În așteptare"
 
@@ -4110,6 +4267,21 @@ msgstr "Contradictoriu"
 #: src/Check/Rating.php:34
 msgid "Held"
 msgstr "Reținut"
+
+#: src/Check/Review.php:51
+msgid "Correct"
+msgstr "Corect"
+
+
+#: src/Check/Review.php:52
+msgid "Wrong"
+msgstr "Greșit"
+
+
+#: src/Check/Review.php:53
+msgid "Not checkable"
+msgstr "Nu poate fi verificat"
+
 
 #: src/Connections/Gate.php:64
 msgid "Connection is switched off."
@@ -4394,16 +4566,9 @@ msgstr "susține parțial"
 msgid "No checked events match."
 msgstr "Niciun eveniment verificat nu se potrivește."
 
-#. translators: %d: number of events in the accordion.
-#. translators: %d: number of events
-#: src/Display/EventList.php:340
-#: src/Focus/Page.php:159
-#, php-format
-msgid "%d event"
-msgid_plural "%d events"
-msgstr[0] "%d eveniment"
-msgstr[1] "%d evenimente"
-msgstr[2] "%d de evenimente"
+#: src/Display/EventList.php:336
+msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Verificare automată a consecvenței și a dovezilor între sursele listate, nu o stabilire independentă a adevărului."
 
 #. translators: %d: number of further events in the accordion.
 #: src/Display/EventList.php:358
@@ -4414,36 +4579,32 @@ msgstr[0] "%d în plus"
 msgstr[1] "%d în plus"
 msgstr[2] "%d în plus"
 
-#: src/Display/EventList.php:345
-msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
-msgstr "Verificare automată a consecvenței și a dovezilor între sursele listate, nu o stabilire independentă a adevărului."
-
-#: src/Display/EventList.php:361
+#: src/Display/EventList.php:378
 msgid "Claims backed"
 msgstr "Afirmații susținute"
 
-#: src/Display/EventList.php:506
+#: src/Display/EventList.php:518
 #: src/Focus/Page.php:199
 #: src/Focus/Proposals.php:695
-#: src/Publish/Categories.php:203
+#: src/Publish/Categories.php:245
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Țara"
 
-#: src/Display/EventList.php:508
+#: src/Display/EventList.php:520
 #: src/Focus/Page.php:196
 msgid "Filter events"
 msgstr "Filtrează evenimentele"
 
-#: src/Display/EventList.php:511
+#: src/Display/EventList.php:523
 #: src/Focus/Page.php:201
 #: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Toate"
 
-#: src/Display/EventList.php:517
+#: src/Display/EventList.php:529
 #: src/Focus/Page.php:214
 msgid "Filter"
 msgstr "Filtrează"
@@ -4679,11 +4840,11 @@ msgstr "Zece persoane au fost rănite."
 msgid "The road was closed for three hours."
 msgstr "Drumul a fost închis trei ore."
 
-#: src/Display/Style.php:275
+#: src/Display/Style.php:313
 msgid "Light"
 msgstr "Deschisă"
 
-#: src/Display/Style.php:276
+#: src/Display/Style.php:314
 msgid "Dark"
 msgstr "Închisă"
 
@@ -4828,6 +4989,7 @@ msgid "Edit focus topic"
 msgstr "Editează tema de interes"
 
 #: src/Focus/Focus.php:59
+#: assets/home-feed-block.js:108
 msgid "All focus topics"
 msgstr "Toate temele de interes"
 
@@ -4889,6 +5051,15 @@ msgstr "Intrarea primește temele de interes în curs ca subintrări, prima fiin
 #: src/Focus/Menu.php:198
 msgid "Add to menu"
 msgstr "Adaugă în meniu"
+
+#. translators: %d: number of events
+#: src/Focus/Page.php:159
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d eveniment"
+msgstr[1] "%d evenimente"
+msgstr[2] "%d de evenimente"
 
 #. translators: %s: claims backed, e.g. 12/15
 #: src/Focus/Page.php:164
@@ -5218,8 +5389,9 @@ msgid "Waiting lists and last-run reports"
 msgstr "Liste de așteptare și rapoarte ale ultimelor rulări"
 
 #: src/Maintenance/Reset.php:44
-msgid "Approval queue and the summaries of the last runs."
-msgstr "Coada de aprobare și rezumatele ultimelor rulări."
+msgid "Approval queue, the summaries of the last runs and the run history."
+msgstr "Coada de aprobare, rezumatele ultimelor rulări și istoricul rulărilor."
+
 
 #: src/Maintenance/Reset.php:45
 msgid "Cost and usage counters"
@@ -5609,15 +5781,15 @@ msgstr "Sport"
 msgid "Regional"
 msgstr "Regional"
 
-#: src/Publish/Categories.php:187
+#: src/Publish/Categories.php:229
 msgid "Ratings"
 msgstr "Evaluări"
 
-#: src/Publish/Categories.php:202
+#: src/Publish/Categories.php:244
 msgid "Countries"
 msgstr "Țări"
 
-#: src/Publish/Categories.php:220
+#: src/Publish/Categories.php:262
 msgid "News"
 msgstr "Știri"
 
@@ -5715,7 +5887,7 @@ msgid "Commons image"
 msgstr "Imagine Commons"
 
 #: src/Publish/ImageRepair.php:226
-#: src/Publish/Images.php:429
+#: src/Publish/Images.php:438
 msgid "AI image"
 msgstr "Imagine AI"
 
@@ -5813,124 +5985,124 @@ msgstr "niciun motiv în verificare"
 msgid "The first %d posts are listed."
 msgstr "Sunt listate primele %d articole."
 
-#: src/Publish/Images.php:53
+#: src/Publish/Images.php:55
 msgid "image of a source, otherwise an AI image, otherwise a Commons image"
 msgstr "imagine dintr-o sursă, altfel imagine AI, altfel imagine Commons"
 
-#: src/Publish/Images.php:54
+#: src/Publish/Images.php:56
 msgid "image of a source, otherwise a Commons image, otherwise an AI image"
 msgstr "imagine dintr-o sursă, altfel imagine Commons, altfel imagine AI"
 
-#: src/Publish/Images.php:55
+#: src/Publish/Images.php:57
 msgid "image of a source only"
 msgstr "doar imaginea unei surse"
 
-#: src/Publish/Images.php:56
+#: src/Publish/Images.php:58
 msgid "no featured images"
 msgstr "fără imagini reprezentative"
 
-#: src/Publish/Images.php:160
+#: src/Publish/Images.php:169
 msgid "Light mosaic"
 msgstr "Mozaic deschis"
 
-#: src/Publish/Images.php:161
+#: src/Publish/Images.php:170
 msgid "Network (dark)"
 msgstr "Rețea (întunecat)"
 
-#: src/Publish/Images.php:162
+#: src/Publish/Images.php:171
 msgid "Convergence (dark)"
 msgstr "Convergență (întunecat)"
 
-#: src/Publish/Images.php:215
+#: src/Publish/Images.php:224
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: imagine implicită"
 
-#: src/Publish/Images.php:218
+#: src/Publish/Images.php:227
 msgid "Neutral decorative image"
 msgstr "Imagine decorativă neutră"
 
-#: src/Publish/Images.php:401
+#: src/Publish/Images.php:410
 msgid "AI-generated image:"
 msgstr "Imagine generată de AI:"
 
-#: src/Publish/Images.php:412
+#: src/Publish/Images.php:421
 msgid "AI-generated image, not a real photo."
 msgstr "Imagine generată de AI, nu o fotografie reală."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:416
+#: src/Publish/Images.php:425
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Imagine: %s (imagine a sursei, drepturile de autor aparțin proprietarului)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:433
+#: src/Publish/Images.php:442
 #, php-format
 msgid "Image: %s"
 msgstr "Imagine: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:446
+#: src/Publish/Images.php:455
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Imagine ilustrativă. Foto: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:456
+#: src/Publish/Images.php:465
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Imagine ilustrativă: %s"
 
-#: src/Publish/Images.php:470
+#: src/Publish/Images.php:479
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:472
+#: src/Publish/Images.php:481
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Imagine ilustrativă. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:906
+#: src/Publish/Images.php:1055
 msgid "The AI mark could not be added to the image."
 msgstr "Marcajul AI nu a putut fi adăugat imaginii."
 
-#: src/Publish/Images.php:916
+#: src/Publish/Images.php:1065
 msgid "The image service returned no usable image."
 msgstr "Serviciul de imagini nu a returnat nicio imagine utilizabilă."
 
-#: src/Publish/Publisher.php:40
+#: src/Publish/Publisher.php:41
 msgid "publish only after the AI check"
 msgstr "publică doar după verificarea AI"
 
-#: src/Publish/Publisher.php:41
+#: src/Publish/Publisher.php:42
 msgid "publish at once, the check is added later"
 msgstr "publică imediat, verificarea se adaugă mai târziu"
 
-#: src/Publish/Publisher.php:42
+#: src/Publish/Publisher.php:43
 msgid "create as draft, editors publish"
 msgstr "creează ca ciornă, redactorii publică"
 
-#: src/Publish/Publisher.php:64
+#: src/Publish/Publisher.php:65
 msgid "as before, with a notice when only teasers were available"
 msgstr "ca înainte, cu o notă când au fost disponibile doar teasere"
 
-#: src/Publish/Publisher.php:65
+#: src/Publish/Publisher.php:66
 msgid "only when at least one outlet gave its full text"
 msgstr "doar când cel puțin o publicație a oferit textul integral"
 
-#: src/Publish/Publisher.php:66
+#: src/Publish/Publisher.php:67
 msgid "only when at least two outlets report and one of them gave its full text"
 msgstr "doar când cel puțin două publicații raportează și una dintre ele a oferit textul integral"
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:333
+#: src/Publish/Publisher.php:336
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr "Publicațiile dau cifre diferite (%1$s): %2$s."
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:339
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Relatare diferită: „%1$s” față de „%2$s”"
@@ -6094,10 +6266,6 @@ msgstr "Matrice de dovezi"
 msgid "Which source supports or contradicts which claim."
 msgstr "Care sursă susține sau contrazice care afirmație."
 
-#: src/Publish/Renderer.php:718
-msgid "Claim"
-msgstr "Afirmație"
-
 #. translators: %d: number of further sources
 #: src/Publish/Renderer.php:724
 #, php-format
@@ -6180,21 +6348,21 @@ msgstr "Elimină articolele de eveniment duplicate"
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Dacă există mai multe articole pentru un eveniment, îl păstrează pe cel mai vechi și mută celelalte în coș (pot fi restaurate). Articolele de continuare și cele editate de dvs. sunt păstrate."
 
-#: src/Publish/Repair.php:254
+#: src/Publish/Repair.php:259
 msgid "Repair existing posts"
 msgstr "Repară articolele existente"
 
-#: src/Publish/Repair.php:255
+#: src/Publish/Repair.php:260
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Nimic de aici nu rulează de la sine. Mai întâi previzualizare, apoi aplicare. Articolele editate de dvs. sunt omise."
 
-#: src/Publish/Repair.php:273
-#: src/Publish/Repair.php:283
+#: src/Publish/Repair.php:284
+#: src/Publish/Repair.php:288
 msgid "Apply"
 msgstr "Aplică"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:278
+#: src/Publish/Repair.php:297
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -6203,7 +6371,7 @@ msgstr[1] "%d articole corectate."
 msgstr[2] "%d de articole corectate."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:281
+#: src/Publish/Repair.php:300
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -6249,6 +6417,101 @@ msgstr "Calculează relatările conexe"
 #: src/Related/Related.php:321
 msgid "Calculates the related reports of posts that have none stored yet, 40 posts per click; repeat until nothing is left."
 msgstr "Calculează relatările conexe ale articolelor care nu au încă niciuna stocată, 40 de articole pe clic; repetați până nu mai rămâne nimic."
+
+#: src/Run/RunLog.php:30
+msgid "Fetch"
+msgstr "Preluare"
+
+
+#: src/Run/RunLog.php:31
+msgid "Grouping"
+msgstr "Grupare"
+
+
+#: src/Run/RunLog.php:46
+msgid "sources"
+msgstr "surse"
+
+
+#: src/Run/RunLog.php:47
+msgid "new reports"
+msgstr "articole noi"
+
+
+#: src/Run/RunLog.php:48
+msgid "updated reports"
+msgstr "articole actualizate"
+
+
+#: src/Run/RunLog.php:49
+msgid "article texts"
+msgstr "texte de articole"
+
+
+#: src/Run/RunLog.php:50
+msgid "removed reports"
+msgstr "articole eliminate"
+
+
+#: src/Run/RunLog.php:53
+msgid "reports"
+msgstr "articole"
+
+
+#: src/Run/RunLog.php:54
+msgid "events"
+msgstr "evenimente"
+
+
+#: src/Run/RunLog.php:55
+msgid "borderline cases decided by the AI"
+msgstr "cazuri limită decise de AI"
+
+
+#: src/Run/RunLog.php:56
+msgid "alerts assigned"
+msgstr "alerte atribuite"
+
+
+#: src/Run/RunLog.php:59
+msgid "marks ended"
+msgstr "marcaje încheiate"
+
+
+#: src/Run/RunLog.php:60
+msgid "provisional posts retried"
+msgstr "articole provizorii reîncercate"
+
+
+#: src/Run/RunLog.php:63
+msgid "checked"
+msgstr "verificate"
+
+
+#: src/Run/RunLog.php:64
+msgid "held"
+msgstr "reținute"
+
+
+#: src/Run/RunLog.php:65
+msgid "errors"
+msgstr "erori"
+
+
+#: src/Run/RunLog.php:68
+msgid "created"
+msgstr "create"
+
+
+#: src/Run/RunLog.php:69
+msgid "updated"
+msgstr "actualizate"
+
+
+#: src/Run/RunLog.php:70
+msgid "follow-ups"
+msgstr "completări"
+
 
 #: src/Run/Triggers.php:126
 msgid "Run finished."
@@ -6573,6 +6836,7 @@ msgid "Grid"
 msgstr "Grilă"
 
 #: assets/focus-block.js:198
+#: assets/home-feed-block.js:60
 msgid "Cards"
 msgstr "Carduri"
 
@@ -6581,6 +6845,7 @@ msgid "Columns (grid)"
 msgstr "Coloane (grilă)"
 
 #: assets/focus-block.js:201
+#: assets/home-feed-block.js:70
 msgid "Show picture"
 msgstr "Afișează imaginea"
 
@@ -6601,6 +6866,7 @@ msgid "Round"
 msgstr "Rotundă"
 
 #: assets/focus-block.js:207
+#: assets/home-feed-block.js:75
 msgid "Show title"
 msgstr "Afișează titlul"
 
@@ -6619,6 +6885,61 @@ msgstr "Afișează data celui mai recent raport"
 #: assets/focus-block.js:215
 msgid "Overview of the focus topics with pictures, titles and counters."
 msgstr "Prezentare a subiectelor de focus cu imagini, titluri și contoare."
+
+#: assets/home-feed-block.js:18
+msgid "Front page feed"
+msgstr "Fluxul paginii principale"
+
+
+#: assets/home-feed-block.js:19
+msgid "Rows of cards and lists with the latest reports."
+msgstr "Rânduri de carduri și liste cu cele mai recente articole."
+
+
+#: assets/home-feed-block.js:43
+msgid "Rows"
+msgstr "Rânduri"
+
+
+#: assets/home-feed-block.js:45
+msgid "Number of rows"
+msgstr "Numărul de rânduri"
+
+
+#: assets/home-feed-block.js:52
+msgid "Cycle of rows"
+msgstr "Ciclul rândurilor"
+
+
+#: assets/home-feed-block.js:55
+msgid "One row per entry: cards3 for three cards, list5 for five list lines. The cycle repeats until the number of rows is reached."
+msgstr "O intrare pe rând: cards3 pentru trei carduri, list5 pentru cinci rânduri de listă. Ciclul se repetă până când se atinge numărul de rânduri."
+
+
+#: assets/home-feed-block.js:62
+msgid "Columns"
+msgstr "Coloane"
+
+
+#: assets/home-feed-block.js:67
+msgid "0 keeps the default look: three columns, four cards side by side."
+msgstr "0 păstrează aspectul implicit: trei coloane, patru carduri unul lângă altul."
+
+
+#: assets/home-feed-block.js:80
+msgid "Subtitle"
+msgstr "Subtitlu"
+
+
+#: assets/home-feed-block.js:84
+msgid "Automatic: lists only"
+msgstr "Automat: doar liste"
+
+
+#: assets/home-feed-block.js:90
+msgid "Show date"
+msgstr "Arată data"
+
 
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
