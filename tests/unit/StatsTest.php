@@ -252,11 +252,15 @@ final class StatsTest extends TestCase {
 		$r = Report::by_source( $this->counters( 25, 20 ) )[1];
 		$this->assertSame( 0.5, $r['full_share'] );
 		$this->assertSame( 0.8, $r['hit_rate'] );
+		$this->assertSame( 25, $r['statements'] );
+		$this->assertTrue( $r['enough_statements'] );
 		$this->assertSame( 0.2, $r['copy_share'] );
 		$this->assertSame( 0.5, $r['first_share'] );
 		$this->assertSame( 15.0, $r['median_lag'], 'median of 5,10,20,40' );
 		$few = Report::by_source( $this->counters( 19, 19 ) )[1];
 		$this->assertNull( $few['hit_rate'], 'under 20 statements: too little data' );
+		$this->assertNull( $few['full_share'], 'under 20 statements: no figures at all' );
+		$this->assertFalse( $few['enough_statements'] );
 		$only = Report::by_source( $this->counters( 25, 20 ), 'B' )[1];
 		$this->assertNull( $only['full_share'] );
 		$this->assertSame( array( 40.0 ), array( Report::median( array( 40 ) ) ) );
@@ -317,8 +321,25 @@ final class StatsTest extends TestCase {
 
 	public function test_period_is_seven_thirty_or_ninety_days_ending_yesterday(): void {
 		$now = (int) strtotime( '2026-12-20 12:00:00 UTC' );
-		$this->assertSame( array( '2026-11-20', '2026-12-19', 30 ), StatsPage::period( 5, $now ) );
+		$this->assertSame( 30, StatsPage::DAYS_DEFAULT );
+		$this->assertSame( 90, StatsPage::DAYS_COMPARE );
+		$this->assertSame( array( '2026-11-20', '2026-12-19', 30 ), StatsPage::period( 5, $now ), 'unknown periods use the default of 30 days' );
+		$this->assertSame( array( '2026-11-20', '2026-12-19', 30 ), StatsPage::period( StatsPage::DAYS_DEFAULT, $now ) );
+		$this->assertSame( array( '2026-09-21', '2026-12-19', 90 ), StatsPage::period( StatsPage::DAYS_COMPARE, $now ), '90 days for the comparison' );
 		$this->assertSame( array( '2026-12-13', '2026-12-19', 7 ), StatsPage::period( 7, $now ) );
 		$this->assertSame( '–', StatsPage::pct( null ) );
+	}
+
+	public function test_a_source_needs_twenty_statements_before_a_rate_is_shown(): void {
+		$this->assertSame( 20, Report::MIN_STATEMENTS );
+		add_filter( 'factchecker_stats_min', static fn( $min ): int => 5 );
+		$this->assertSame( 20, Report::min(), 'the filter cannot lower the agreed minimum' );
+		$this->assertTrue( Report::enough_statements( 20 ) );
+		$this->assertTrue( Report::enough_statements( 21 ) );
+		$this->assertFalse( Report::enough_statements( 19 ) );
+		$few = Report::by_source( $this->counters( 19, 19 ) )[1];
+		$this->assertNull( $few['hit_rate'], 'under 20 statements: no figure' );
+		$enough = Report::by_source( $this->counters( 20, 15 ) )[1];
+		$this->assertEqualsWithDelta( 0.75, $enough['hit_rate'], 0.0001 );
 	}
 }

@@ -15,13 +15,32 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Report {
 
-	public const MIN = 20;
+	/**
+	 * Minimum number of statements per source before a rate is shown (Peter, 23.12.2026).
+	 */
+	public const MIN_STATEMENTS = 20;
 
 	/**
 	 * Minimum number of statements (or articles, events) before a share is shown.
 	 */
+	public const MIN = self::MIN_STATEMENTS;
+
+	/**
+	 * Minimum number of statements (or articles, events) before a share is shown. The filter can raise it,
+	 * never lower it below the agreed 20 statements.
+	 */
 	public static function min(): int {
-		return max( 1, (int) apply_filters( 'factchecker_stats_min', self::MIN ) );
+		return max( self::MIN_STATEMENTS, (int) apply_filters( 'factchecker_stats_min', self::MIN ) );
+	}
+
+	/**
+	 * Whether a source has enough statements for a rate. Below the minimum no figure is shown.
+	 *
+	 * @param int      $statements Statements of the source.
+	 * @param int|null $min        Minimum, null for the setting.
+	 */
+	public static function enough_statements( int $statements, ?int $min = null ): bool {
+		return $statements >= ( null === $min ? self::min() : max( self::MIN_STATEMENTS, $min ) );
 	}
 
 	/**
@@ -29,7 +48,7 @@ final class Report {
 	 *
 	 * @param array<int,array<string,mixed>> $rows    Counters (see Table::rows()).
 	 * @param string                         $ressort  Only this section, empty = all.
-	 * @return array<int,array<string,mixed>> By source id: name, articles, full_share, hit_rate, supports, copy_share, derived, templates, firsts, events, first_share, median_lag. A figure is null when there is too little data.
+	 * @return array<int,array<string,mixed>> By source id: name, articles, full_share, supports, statements, enough_statements, hit_rate, copy_share, derived, templates, firsts, events, first_share, median_lag. A figure is null when there is too little data or the source has fewer than 20 statements.
 	 */
 	public static function by_source( array $rows, string $ressort = '' ): array {
 		$sum = array();
@@ -59,21 +78,24 @@ final class Report {
 		$min = self::min();
 		$out = array();
 		foreach ( $sum as $id => $s ) {
+			$enough     = self::enough_statements( $s['supports'], $min );
 			$out[ $id ] = array(
-				'source_id'   => $id,
-				'name'        => '' !== $s['name'] ? $s['name'] : '#' . $id,
-				'articles'    => $s['articles'],
-				'full_share'  => $s['articles'] >= $min ? $s['full_text'] / $s['articles'] : null,
-				'supports'    => $s['supports'],
-				'hit_rate'    => $s['supports'] >= $min ? $s['confirmed'] / $s['supports'] : null,
-				'checked'     => $s['checked'],
-				'copy_share'  => $s['checked'] >= $min ? $s['derived'] / $s['checked'] : null,
-				'derived'     => $s['derived'],
-				'templates'   => $s['templates'],
-				'events'      => $s['events'],
-				'firsts'      => $s['firsts'],
-				'first_share' => $s['events'] >= $min ? $s['firsts'] / $s['events'] : null,
-				'median_lag'  => $s['events'] >= $min ? self::median( $s['lags'] ) : null,
+				'source_id'         => $id,
+				'name'              => '' !== $s['name'] ? $s['name'] : '#' . $id,
+				'articles'          => $s['articles'],
+				'full_share'        => $enough && $s['articles'] >= $min ? $s['full_text'] / $s['articles'] : null,
+				'supports'          => $s['supports'],
+				'statements'        => $s['supports'],
+				'enough_statements' => $enough,
+				'hit_rate'          => $enough ? $s['confirmed'] / $s['supports'] : null,
+				'checked'           => $s['checked'],
+				'copy_share'        => $enough && $s['checked'] >= $min ? $s['derived'] / $s['checked'] : null,
+				'derived'           => $s['derived'],
+				'templates'         => $s['templates'],
+				'events'            => $s['events'],
+				'firsts'            => $s['firsts'],
+				'first_share'       => $enough && $s['events'] >= $min ? $s['firsts'] / $s['events'] : null,
+				'median_lag'        => $enough && $s['events'] >= $min ? self::median( $s['lags'] ) : null,
 			);
 		}
 		return $out;
