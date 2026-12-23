@@ -6,9 +6,11 @@
  *
  * A finding counts only when the plugin has stored the text itself and the quote
  * of the hit is found verbatim in it. robots.txt, paywalls and consent pages are
- * never bypassed. The daily limit per article, the price cap and the off switch
- * after repeated failures come from Budget: an exhausted limit returns the clear
- * fallback code without a request and without counting anything.
+ * never bypassed, and only sources on the allowlist (Budget::evidence_domains())
+ * or the include_domains of the search are quoted. The daily limit per article,
+ * the price cap and the off switch after repeated failures come from Budget: an
+ * exhausted limit returns the clear fallback code without a request and without
+ * counting anything.
  *
  * @package Factchecker
  */
@@ -121,9 +123,10 @@ final class ExternalSearch {
 	 * when the search must not run; "block" names that code ("" when the search may run).
 	 * Only "found" and "none" mean a request was made.
 	 *
-	 * A hit counts only when robots.txt allows the page, the fetched text is no paywall
-	 * or consent page, the quote of the hit is found verbatim in the text and the plugin
-	 * stored that text itself (the stored row carries exactly the checked text).
+	 * A hit counts only when its host is on the allowlist and in the include_domains of
+	 * the search, robots.txt allows the page, the fetched text is no paywall or consent
+	 * page, the quote of the hit is found verbatim in the text and the plugin stored that
+	 * text itself (the stored row carries exactly the checked text).
 	 *
 	 * @param int                 $article_id Article (Beitrag) id, the key of the daily limit.
 	 * @param string              $claim      Checkable claim.
@@ -149,8 +152,14 @@ final class ExternalSearch {
 		}
 		$services = self::services();
 		$query_op = $options;
+		$allow    = Budget::evidence_domains();
+		$asked    = Budget::normalize_domains( array_map( 'strval', (array) ( $options['include_domains'] ?? array() ) ) );
 		unset( $query_op['limit'] );
-		$hits = ( $services['search'] )( mb_substr( $claim, 0, 300 ), $query_op );
+		try {
+			$hits = ( $services['search'] )( mb_substr( $claim, 0, 300 ), $query_op );
+		} catch ( \Throwable $e ) {
+			$hits = null;
+		}
 		if ( ! is_array( $hits ) ) {
 			Budget::record_evidence_error();
 			Budget::commit_evidence( $article_id, $estimate, self::search_cost() );
@@ -168,12 +177,31 @@ final class ExternalSearch {
 				$result['protocol'][] = self::step( $url, $title, 'address' );
 				continue;
 			}
-			if ( ! ( $services['robots'] )( $url ) ) {
+			if ( $allow && ! self::host_allowed( $url, $allow ) ) {
+				$result['protocol'][] = self::step( $url, $title, 'domain' );
+				continue;
+			}
+			if ( $asked && ! self::host_allowed( $url, $asked ) ) {
+				$result['protocol'][] = self::step( $url, $title, 'domain' );
+				continue;
+			}
+			try {
+				$robots = (bool) ( $services['robots'] )( $url );
+			} catch ( \Throwable $e ) {
+				$robots = false;
+			}
+			if ( ! $robots ) {
 				$result['protocol'][] = self::step( $url, $title, 'robots' );
 				continue;
 			}
 			++$fetches;
-			$text = ( $services['fetch'] )( $url );
+			try {
+				$text = ( $services['fetch'] )( $url );
+			} catch ( \Throwable $e ) {
+				Budget::record_evidence_error();
+				$result['protocol'][] = self::step( $url, $title, 'fetch_error' );
+				continue;
+			}
 			$text = is_string( $text ) ? mb_substr( trim( $text ), 0, self::MAX_CHARS ) : '';
 			if ( '' === $text ) {
 				$result['protocol'][] = self::step( $url, $title, 'no_text' );
@@ -252,7 +280,9 @@ final class ExternalSearch {
 			$found     += count( $result['findings'] );
 			$protocol[] = array(
 				'claim'    => (string) ( $claim['text'] ?? '' ),
+				'query'    => $result['query'],
 				'status'   => $result['status'],
+				'block'    => $result['block'],
 				'searched' => $result['searched'],
 				'hits'     => $result['hits'],
 				'findings' => count( $result['findings'] ),
@@ -286,6 +316,35 @@ final class ExternalSearch {
 			return false;
 		}
 		return isset( $services['fetch'] ) || Providers::available( 'fetch' );
+	}
+
+	/**
+	 * Whether a host lies on an allowlist: exact host or a subdomain of an entry.
+	 * An entry with "*" matches like a wildcard ("*.example.org" matches
+	 * "news.example.org", not "example.org").
+	 *
+	 * @param string   $url     Address.
+	 * @param string[] $domains Normalized hosts (see Budget::normalize_domains()).
+	 */
+	private static function host_allowed( string $url, array $domains ): bool {
+		$host = Url::host( $url );
+		if ( '' === $host ) {
+			return false;
+		}
+		foreach ( $domains as $domain ) {
+			$domain = (string) $domain;
+			if ( str_contains( $domain, '*' ) ) {
+				$pattern = '#^' . str_replace( '\*', '.*', preg_quote( $domain, '#' ) ) . '$#';
+				if ( preg_match( $pattern, $host ) ) {
+					return true;
+				}
+				continue;
+			}
+			if ( $host === $domain || str_ends_with( $host, '.' . $domain ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -345,7 +404,7 @@ final class ExternalSearch {
 	 *
 	 * @param string $url    Address.
 	 * @param string $title  Headline.
-	 * @param string $result Outcome: found, address, robots, no_text, short, paywall, consent_or_login, no_quote, quote, not_stored.
+	 * @param string $result Outcome: found, address, domain, robots, fetch_error, no_text, short, paywall, consent_or_login, no_quote, quote, not_stored.
 	 * @return array{url:string,title:string,result:string}
 	 */
 	private static function step( string $url, string $title, string $result ): array {

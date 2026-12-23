@@ -390,10 +390,137 @@ final class ExternalSearchTest extends TestCase {
 		$this->assertSame( 1, $result['found'] );
 		$this->assertCount( 2, $result['protocol'] );
 		$this->assertSame( ExternalSearch::FOUND, $result['protocol'][0]['status'] );
+		$this->assertSame( 'Der Zug entgleiste am Bahnhof.', $result['protocol'][0]['query'] );
+		$this->assertSame( '', $result['protocol'][0]['block'] );
 		$this->assertSame( 'limit', $result['protocol'][1]['status'] );
+		$this->assertSame( 'Die Straße war zwei Stunden gesperrt.', $result['protocol'][1]['query'] );
+		$this->assertSame( 'limit', $result['protocol'][1]['block'] );
 		$this->assertFalse( $result['protocol'][1]['searched'] );
 		$this->assertCount( 1, $this->searches );
 		$this->assertSame( array(), $result['claims'][1]['evidence'] );
+	}
+
+	public function test_allowlist_skips_hits_from_other_domains(): void {
+		Budget::set_evidence_domains( array( 'news.example' ) );
+		$this->services(
+			array(
+				self::hit( 'https://news.example/artikel' ),
+				self::hit( 'https://other.example/artikel' ),
+			),
+			self::article_text()
+		);
+
+		$result = ExternalSearch::find( self::ARTICLE, 'Der Zug entgleiste am Bahnhof.' );
+
+		$this->assertSame( ExternalSearch::FOUND, $result['status'] );
+		$this->assertSame( array( 'https://news.example/artikel' ), $this->fetches );
+		$this->assertSame( 'domain', $result['protocol'][1]['result'] );
+		$this->assertSame( 'https://other.example/artikel', $result['protocol'][1]['url'] );
+	}
+
+	public function test_allowlist_accepts_subdomains_but_not_lookalikes(): void {
+		Budget::set_evidence_domains( array( 'example.com' ) );
+		$this->services(
+			array(
+				self::hit( 'https://news.example.com/artikel' ),
+				self::hit( 'https://example.com.evil/artikel' ),
+			),
+			self::article_text()
+		);
+
+		$result = ExternalSearch::find( self::ARTICLE, 'Der Zug entgleiste am Bahnhof.' );
+
+		$this->assertSame( array( 'https://news.example.com/artikel' ), $this->fetches );
+		$this->assertSame( 'found', $result['protocol'][0]['result'] );
+		$this->assertSame( 'domain', $result['protocol'][1]['result'] );
+	}
+
+	public function test_wildcard_allowlist_matches_subdomains_only(): void {
+		Budget::set_evidence_domains( array( '*.example.org' ) );
+		$this->services(
+			array(
+				self::hit( 'https://news.example.org/artikel' ),
+				self::hit( 'https://example.org/artikel' ),
+			),
+			self::article_text()
+		);
+
+		$result = ExternalSearch::find( self::ARTICLE, 'Der Zug entgleiste am Bahnhof.' );
+
+		$this->assertSame( array( 'https://news.example.org/artikel' ), $this->fetches );
+		$this->assertSame( 'domain', $result['protocol'][1]['result'] );
+	}
+
+	public function test_include_domains_of_the_search_limit_the_checked_hits(): void {
+		$this->services(
+			array(
+				self::hit( 'https://news.example/artikel' ),
+				self::hit( 'https://other.example/artikel' ),
+			),
+			self::article_text()
+		);
+
+		$result = ExternalSearch::find( self::ARTICLE, 'Der Zug entgleiste am Bahnhof.', array( 'include_domains' => array( 'news.example' ) ) );
+
+		$this->assertSame( array( 'https://news.example/artikel' ), $this->fetches );
+		$this->assertSame( 'domain', $result['protocol'][1]['result'] );
+		$this->assertSame( array( 'news.example' ), $this->searches[0][1]['include_domains'] );
+	}
+
+	public function test_allowlist_is_normalized_and_deduplicated(): void {
+		Budget::set_evidence_domains( array( ' HTTPS://WWW.News.Example/path?x=1 ', 'news.example', '*.example.org', 'not a host!' ) );
+
+		$this->assertSame( array( 'news.example', '*.example.org' ), Budget::evidence_domains() );
+
+		Budget::set_evidence_domains( 'orf.at, kurier.at; salzburg.com' );
+
+		$this->assertSame( array( 'orf.at', 'kurier.at', 'salzburg.com' ), Budget::evidence_domains() );
+
+		Budget::set_evidence_domains( array() );
+
+		$this->assertSame( array(), Budget::evidence_domains(), 'an empty allowlist allows every public site' );
+	}
+
+	public function test_daily_search_limit_is_per_article(): void {
+		Budget::set_evidence_limit( 1, '' );
+
+		$this->assertTrue( Budget::reserve_evidence( 1 ) );
+		$this->assertSame( 'limit', Budget::evidence_block( 1 ) );
+		$this->assertSame( '', Budget::evidence_block( 2 ), 'another article keeps its own limit' );
+		$this->assertTrue( Budget::reserve_evidence( 2 ) );
+	}
+
+	public function test_price_cap_accumulates_per_article(): void {
+		Budget::set_evidence_limit( 0, '0.01' );
+		$cap = Budget::evidence_cost_limit_usd();
+		$this->assertGreaterThan( 0, $cap );
+
+		$part = $cap * 0.6;
+		$this->assertTrue( Budget::reserve_evidence( 1, $part ) );
+		Budget::commit_evidence( 1, $part, $part );
+		$this->assertFalse( Budget::reserve_evidence( 1, $part ), 'the second search would pass the cap of this article' );
+		$this->assertTrue( Budget::reserve_evidence( 2, $part ), 'another article has its own cap' );
+	}
+
+	public function test_a_failing_fetch_counts_as_an_error(): void {
+		ExternalSearch::set_services(
+			array(
+				'search' => static fn( string $query, array $options ): array => array( self::hit() ),
+				'fetch'  => static function ( string $url ): string {
+					throw new \RuntimeException( 'service down' );
+				},
+				'robots' => static fn( string $url ): bool => true,
+				'store'  => static fn( array $row ): int => 42,
+			)
+		);
+
+		$result = ExternalSearch::find( self::ARTICLE, 'Der Zug entgleiste am Bahnhof.' );
+
+		$this->assertSame( ExternalSearch::NONE, $result['status'] );
+		$this->assertTrue( $result['searched'] );
+		$this->assertSame( 'fetch_error', $result['protocol'][0]['result'] );
+		$this->assertSame( 1, Budget::evidence_errors() );
+		$this->assertSame( array(), $this->stored );
 	}
 
 	public function test_augment_stops_when_no_connection_is_available(): void {
