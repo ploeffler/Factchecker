@@ -14,6 +14,7 @@ use Factchecker\Data\Schema;
 use Factchecker\Focus\Focus;
 use Factchecker\Publish\Approvals;
 use Factchecker\Publish\Images;
+use Factchecker\Run\RunLog;
 use Factchecker\Stats\Nightly;
 
 defined( 'ABSPATH' ) || exit;
@@ -62,6 +63,7 @@ final class WpResetBackend implements ResetBackend {
 			'factchecker_last_check_summary',
 			'factchecker_last_publish_summary',
 			'factchecker_last_breaking_summary',
+			RunLog::OPTION,
 		);
 	}
 

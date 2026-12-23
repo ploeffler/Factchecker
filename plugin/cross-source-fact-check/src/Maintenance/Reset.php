@@ -41,7 +41,7 @@ final class Reset {
 			'posts'    => array( __( 'Posts', 'cross-source-fact-check' ), true, __( 'Posts of the plugin. Their assignment to focus topics is released; categories, tags and focus topics themselves stay.', 'cross-source-fact-check' ) ),
 			'events'   => array( __( 'Events, checks, claims and evidence', 'cross-source-fact-check' ), true, __( 'The plugin tables of the events and their checks.', 'cross-source-fact-check' ) ),
 			'articles' => array( __( 'Collected articles', 'cross-source-fact-check' ), true, __( 'Reports from the feeds and the stored grouping decisions. Without them nothing is posted again from the old reports.', 'cross-source-fact-check' ) ),
-			'queues'   => array( __( 'Waiting lists and last-run reports', 'cross-source-fact-check' ), true, __( 'Approval queue and the summaries of the last runs.', 'cross-source-fact-check' ) ),
+			'queues'   => array( __( 'Waiting lists and last-run reports', 'cross-source-fact-check' ), true, __( 'Approval queue, the summaries of the last runs and the run history.', 'cross-source-fact-check' ) ),
 			'counters' => array( __( 'Cost and usage counters', 'cross-source-fact-check' ), true, __( 'Calls, tokens and daily counters of the AI connections and connectors.', 'cross-source-fact-check' ) ),
 			'stats'    => array( __( 'Source evaluation statistics', 'cross-source-fact-check' ), false, __( 'Daily figures per source. Off by default.', 'cross-source-fact-check' ) ),
 		);

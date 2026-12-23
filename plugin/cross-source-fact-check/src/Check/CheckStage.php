@@ -15,6 +15,7 @@ use Factchecker\Publish\Sections;
 use Factchecker\Fetch\Tier;
 use Factchecker\Grouping\Text;
 use Factchecker\Sources\SourcePostType;
+use Factchecker\Run\RunLog;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -90,6 +91,7 @@ final class CheckStage {
 			++$summary[ 'held' === $result['status'] ? 'held' : 'checked' ];
 		}
 		update_option( 'factchecker_last_check_summary', $summary, false );
+		RunLog::record( 'check', $summary );
 		return $summary;
 	}
 

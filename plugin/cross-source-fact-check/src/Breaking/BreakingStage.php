@@ -12,6 +12,7 @@ namespace Factchecker\Breaking;
 use Factchecker\Data\Store;
 use Factchecker\Publish\Publisher;
 use Factchecker\Sources\SourcePostType;
+use Factchecker\Run\RunLog;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -106,6 +107,7 @@ final class BreakingStage {
 			}
 		}
 		update_option( 'factchecker_last_breaking_summary', $summary, false );
+		RunLog::record( 'breaking', $summary );
 		return $summary;
 	}
 

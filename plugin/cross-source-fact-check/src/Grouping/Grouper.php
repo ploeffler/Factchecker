@@ -11,6 +11,7 @@ namespace Factchecker\Grouping;
 use Factchecker\AI\AiException;
 use Factchecker\AI\Registry;
 use Factchecker\Data\Store;
+use Factchecker\Run\RunLog;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -86,6 +87,7 @@ final class Grouper {
 			'error'    => $judged['error'],
 		);
 		update_option( 'factchecker_last_group_summary', $summary, false );
+		RunLog::record( 'group', $summary );
 		return $summary;
 	}
 

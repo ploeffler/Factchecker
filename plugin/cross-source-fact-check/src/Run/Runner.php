@@ -49,7 +49,13 @@ final class Runner {
 				 *
 				 * @param string $trigger What started the run.
 				 */
-				do_action( 'factchecker_stage_' . $stage, $trigger );
+				try {
+					do_action( 'factchecker_stage_' . $stage, $trigger );
+				} catch ( \Throwable $error ) {
+					// A stage that dies before writing its summary still leaves a row in the run history.
+					RunLog::record( $stage, array( 'error' => $error->getMessage() ) );
+					throw $error;
+				}
 			}
 			update_option( self::LAST_RUN, time(), false );
 		} finally {

@@ -14,6 +14,7 @@ use Factchecker\Sources\Filter;
 use Factchecker\Sources\FailCount;
 use Factchecker\Sources\Folders;
 use Factchecker\Sources\SourcePostType;
+use Factchecker\Run\RunLog;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -67,6 +68,7 @@ final class Fetcher {
 		$days               = max( 1, (int) get_option( 'factchecker_retention_days', 14 ) );
 		$summary['removed'] = Store::cleanup( $now - $days * DAY_IN_SECONDS );
 		update_option( 'factchecker_last_fetch_summary', $summary + array( 'at' => $now ), false );
+		RunLog::record( 'fetch', $summary, $now );
 		return $summary;
 	}
 
