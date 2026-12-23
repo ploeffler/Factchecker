@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Maltese (machine translation)\n"
 "Last-Translator: Machine translation (AI), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T07:05:27+00:00\n"
+"PO-Revision-Date: 2026-12-23T17:28:56+00:00\n"
 "POT-Creation-Date: 2026-12-23T03:29:54+00:00\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==0 || (n%100>1 && n%100<11) ? 1 : (n%100>10 && n%100<20) ? 2 : 3);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.17.0\n"
@@ -35,8 +35,8 @@ msgid "ploeffler"
 msgstr "ploeffler"
 
 #: src/Admin/Branding.php:46
-#: src/Admin/EventsPage.php:40
-#: src/Admin/EventsPage.php:295
+#: src/Admin/EventsPage.php:42
+#: src/Admin/EventsPage.php:411
 #: src/Admin/StatsPage.php:329
 #: src/Admin/StatsPage.php:333
 #: src/Admin/StatsPage.php:355
@@ -67,8 +67,8 @@ msgid "Import / export"
 msgstr "Importazzjoni / esportazzjoni"
 
 #: src/Admin/Branding.php:50
-#: src/Admin/SettingsPage.php:106
-#: src/Admin/SettingsPage.php:1101
+#: src/Admin/SettingsPage.php:108
+#: src/Admin/SettingsPage.php:1151
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
@@ -127,7 +127,8 @@ msgid "OK"
 msgstr "OK"
 
 #: src/Admin/ConnectionsPage.php:134
-#: src/Admin/EventsPage.php:180
+#: src/Admin/EventsPage.php:257
+#: src/Admin/SettingsPage.php:633
 msgid "Error"
 msgstr "Żball"
 
@@ -198,7 +199,8 @@ msgid "Limit taken over from the update, please review."
 msgstr "Limitu meħud mill-aġġornament, jekk jogħġbok irrevedi."
 
 #: src/Admin/ConnectionsPage.php:398
-#: src/Admin/EventsPage.php:244
+#: src/Admin/EventsPage.php:321
+#: src/Admin/EventsPage.php:342
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
 #: src/Admin/SourcesAdmin.php:920
@@ -435,7 +437,7 @@ msgid "Connection"
 msgstr "Konnessjoni"
 
 #: src/Admin/ConnectionsPage.php:895
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:977
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Status"
@@ -469,6 +471,7 @@ msgstr "Konnessi: %s"
 
 #: src/Admin/ConnectionsPage.php:920
 #: src/Admin/ConnectionsPage.php:1169
+#: src/Run/RunLog.php:33
 msgid "Check"
 msgstr "Iċċekkja"
 
@@ -1046,39 +1049,128 @@ msgstr "Termini"
 msgid "Privacy"
 msgstr "Privatezza"
 
-#: src/Admin/EventsPage.php:72
+#: src/Admin/EventsPage.php:77
 #: src/Display/EventAccordion.php:153
 #: src/Publish/Renderer.php:707
 #: src/Publish/Renderer.php:780
 msgid "supports"
 msgstr "jappoġġja"
 
-#: src/Admin/EventsPage.php:73
+#: src/Admin/EventsPage.php:78
 #: src/Display/EventAccordion.php:155
 #: src/Publish/Renderer.php:708
 #: src/Publish/Renderer.php:780
 msgid "contradicts"
 msgstr "jikkontradixxi"
 
-#: src/Admin/EventsPage.php:76
+#: src/Admin/EventsPage.php:81
 #: src/Publish/Renderer.php:334
 msgid "other media contradict the secured source"
 msgstr "midja oħra tikkontradixxi s-sors assigurat"
 
-#: src/Admin/EventsPage.php:77
+#: src/Admin/EventsPage.php:82
 #: src/Publish/Renderer.php:335
 msgid "a secured source contradicts"
 msgstr "sors assigurat jikkontradixxi"
 
+#. translators: %s: editorial verdict
+#: src/Admin/EventsPage.php:95
+#, php-format
+msgid "Editorial: %s"
+msgstr "Editorjali: %s"
+
+
+#. translators: %s: reason for hiding
+#: src/Admin/EventsPage.php:98
+#, php-format
+msgid "Hidden: %s"
+msgstr "Moħbi: %s"
+
+
 #. translators: %s: quoted text
-#: src/Admin/EventsPage.php:88
+#: src/Admin/EventsPage.php:104
 #, php-format
 msgid "\"%s\""
 msgstr "\"%s\""
 
+#: src/Admin/EventsPage.php:129
+msgid "Note"
+msgstr "Nota"
+
+
+#: src/Admin/EventsPage.php:131
+msgid "Show again"
+msgstr "Uri mill-ġdid"
+
+
+#: src/Admin/EventsPage.php:133
+msgid "Reason for hiding (required)"
+msgstr "Raġuni għall-aħbi (meħtieġa)"
+
+
+#: src/Admin/EventsPage.php:134
+#: assets/home-feed-block.js:86
+msgid "Hide"
+msgstr "Aħbi"
+
+
+#: src/Admin/EventsPage.php:149
+msgid "Feedback"
+msgstr "Feedback"
+
+
+#: src/Admin/EventsPage.php:150
+msgid "Hidden"
+msgstr "Moħbi"
+
+
+#: src/Admin/EventsPage.php:151
+msgid "Shown again"
+msgstr "Muri mill-ġdid"
+
+
+#: src/Admin/EventsPage.php:153
+msgid "Changelog"
+msgstr "Reġistru tal-bidliet"
+
+
+#: src/Admin/EventsPage.php:154
+#: src/Admin/WebSourcesAdmin.php:167
+#: src/Display/EventList.php:378
+msgid "Time"
+msgstr "Ħin"
+
+#: src/Admin/EventsPage.php:154
+#: src/Admin/EventsPage.php:475
+#: src/Display/EventList.php:378
+msgid "Event"
+msgstr "Avveniment"
+
+#: src/Admin/EventsPage.php:154
+#: src/Publish/Renderer.php:718
+msgid "Claim"
+msgstr "Talba"
+
+#: src/Admin/EventsPage.php:154
+msgid "Action"
+msgstr "Azzjoni"
+
+
+#: src/Admin/EventsPage.php:154
+#: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesDrawer.php:174
+#: src/Admin/StatsPage.php:329
+msgid "Reason"
+msgstr "Raġuni"
+
+#: src/Admin/EventsPage.php:154
+msgid "User"
+msgstr "Utent"
+
+
 #. translators: %d: number of media
 #. translators: %d: number of outlets
-#: src/Admin/EventsPage.php:106
+#: src/Admin/EventsPage.php:183
 #: src/Display/Sidebar.php:421
 #: src/Publish/Renderer.php:202
 #, php-format
@@ -1090,7 +1182,7 @@ msgstr[2] "%d ħwienet"
 msgstr[3] "%d ħwienet"
 
 #. translators: %d: number of secured sources
-#: src/Admin/EventsPage.php:110
+#: src/Admin/EventsPage.php:187
 #: src/Publish/Renderer.php:209
 #, php-format
 msgid "%d secured source"
@@ -1101,227 +1193,243 @@ msgstr[2] "%d sorsi assigurati"
 msgstr[3] "%d sorsi assigurati"
 
 #. translators: %s: owners
-#: src/Admin/EventsPage.php:114
+#: src/Admin/EventsPage.php:191
 #: src/Publish/Renderer.php:230
 #, php-format
 msgid "Owners: %s"
 msgstr "Sidien: %s"
 
 #. translators: %s: countries
-#: src/Admin/EventsPage.php:118
+#: src/Admin/EventsPage.php:195
 #: src/Publish/Renderer.php:234
 #, php-format
 msgid "Countries: %s"
 msgstr "Pajjiżi: %s"
 
 #. translators: %d: independent texts
-#: src/Admin/EventsPage.php:123
+#: src/Admin/EventsPage.php:200
 #, php-format
 msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr "li minnhom %d testi indipendenti (kopja tal-aġenzija użata mill-ġdid tgħodd darba)"
 
-#: src/Admin/EventsPage.php:136
-#: src/Publish/Publisher.php:333
+#: src/Admin/EventsPage.php:213
+#: src/Publish/Publisher.php:336
 msgid "injured"
 msgstr "midruba"
 
-#: src/Admin/EventsPage.php:136
-#: src/Publish/Publisher.php:333
+#: src/Admin/EventsPage.php:213
+#: src/Publish/Publisher.php:336
 msgid "dead"
 msgstr "mejta"
 
 #. translators: 1: metric, 2: values
-#: src/Admin/EventsPage.php:137
+#: src/Admin/EventsPage.php:214
 #, php-format
 msgid "Different number of %1$s: %2$s"
 msgstr "Numru differenti ta' %1$s: %2$s"
 
-#: src/Admin/EventsPage.php:139
+#: src/Admin/EventsPage.php:216
 msgid "negation"
 msgstr "ċaħda"
 
-#: src/Admin/EventsPage.php:139
+#: src/Admin/EventsPage.php:216
 msgid "uncertainty"
 msgstr "inċertezza"
 
 #. translators: 1: kind, 2: quote, 3: quote
-#: src/Admin/EventsPage.php:140
+#: src/Admin/EventsPage.php:217
 #, php-format
 msgid "Difference (%1$s): \"%2$s\" versus \"%3$s\""
 msgstr "Differenza (%1$s): \"%2$s\" kontra \"%3$s\""
 
-#: src/Admin/EventsPage.php:170
+#: src/Admin/EventsPage.php:247
 msgid "Tools in this check"
 msgstr "Għodda f'dan il-kontroll"
 
 #. translators: %s: error message
-#: src/Admin/EventsPage.php:173
+#: src/Admin/EventsPage.php:250
 #, php-format
 msgid "Tools were tried and failed, the check went on without them: %s"
 msgstr "L-għodda ġew ippruvati u fallew, il-kontroll kompla mingħajrhom: %s"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 msgid "Tool"
 msgstr "Għodda"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 msgid "Server"
 msgstr "Server"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 msgid "Request"
 msgstr "Talba"
 
-#: src/Admin/EventsPage.php:176
+#: src/Admin/EventsPage.php:253
 #: src/Admin/ResetPage.php:263
+#: src/Admin/SettingsPage.php:633
 msgid "Result"
 msgstr "Riżultat"
 
-#: src/Admin/EventsPage.php:186
+#: src/Admin/EventsPage.php:263
 msgid "Sources to check (found by tools, not evidence):"
 msgstr "Sorsi li għandhom jiġu ċċekkjati (misjuba bl-għodda, mhux evidenza):"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Similarity of the reports (percent)"
 msgstr "Xebh tar-rapporti (perċentwali)"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Pair"
 msgstr "Par"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 #: src/Publish/Renderer.php:816
 msgid "Text"
 msgstr "Test"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Opening"
 msgstr "Ftuħ"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Facts"
 msgstr "Fatti"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Agency"
 msgstr "Aġenzija"
 
-#: src/Admin/EventsPage.php:209
+#: src/Admin/EventsPage.php:286
 msgid "Same origin"
 msgstr "L-istess oriġini"
 
-#: src/Admin/EventsPage.php:211
+#: src/Admin/EventsPage.php:288
 msgid "yes"
 msgstr "iva"
 
-#: src/Admin/EventsPage.php:211
+#: src/Admin/EventsPage.php:288
 msgid "no"
 msgstr "le"
 
 #. translators: %s: rating
-#: src/Admin/EventsPage.php:249
+#: src/Admin/EventsPage.php:326
 #, php-format
 msgid "Checked: %s."
 msgstr "Iċċekkjat: %s."
 
 #. translators: %s: rating
-#: src/Admin/EventsPage.php:250
+#: src/Admin/EventsPage.php:327
 msgid "Held: the AI cited evidence that does not appear verbatim in the sources."
 msgstr "Miżmuma: l-AI ċċitata evidenza li ma tidhirx verbatim fis-sorsi."
 
-#: src/Admin/EventsPage.php:251
+#: src/Admin/EventsPage.php:328
 msgid "Check failed:"
 msgstr "Iċċekkja falliet:"
 
-#: src/Admin/EventsPage.php:269
+#: src/Admin/EventsPage.php:359
+msgid "The editorial feedback was saved."
+msgstr "Il-feedback editorjali ġie salvat."
+
+
+#: src/Admin/EventsPage.php:361
+msgid "The claim is hidden and the reason is in the changelog."
+msgstr "L-allegazzjoni hija moħbija u r-raġuni tinsab fir-reġistru tal-bidliet."
+
+
+#: src/Admin/EventsPage.php:363
+msgid "The claim is visible again."
+msgstr "L-allegazzjoni hija viżibbli mill-ġdid."
+
+
+#: src/Admin/EventsPage.php:366
+msgid "Nothing was saved. Hiding a claim needs a reason; showing it needs an existing feedback entry."
+msgstr "Ma ġie salvat xejn. L-aħbi ta' allegazzjoni jeħtieġ raġuni; l-uri jeħtieġ feedback eżistenti."
+
+
+#: src/Admin/EventsPage.php:384
 msgid "Stopped by the limit of checks per run."
 msgstr "Imwaqqaf mil-limitu ta' kontrolli għal kull ġirja."
 
 #. translators: 1: checks in the last 24 hours, 2: limit
-#: src/Admin/EventsPage.php:273
+#: src/Admin/EventsPage.php:388
 #, php-format
 msgid "Daily limit for checks reached: %1$d of %2$d in the last 24 hours."
 msgstr "Limitu ta' kuljum għall-kontrolli milħuq: %1$d minn %2$d fl-aħħar 24 siegħa."
 
-#: src/Admin/EventsPage.php:278
+#: src/Admin/EventsPage.php:393
 msgid "Change in Settings, Grouping & check"
 msgstr "Bidla fis-Settings, Raggruppament u kontroll"
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:301
+#: src/Admin/EventsPage.php:417
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr "L-aħħar ġib %1$s: %2$d sorsi, %3$d rapporti ġodda, %4$d testi tal-artikoli mgħobbija."
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:312
+#: src/Admin/EventsPage.php:428
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr "Raggruppament: %1$d rapporti f'%2$d avvenimenti, %3$d każijiet borderline deċiżi mill-AI."
 
-#: src/Admin/EventsPage.php:318
+#: src/Admin/EventsPage.php:434
 msgid "AI not reachable, only the rules applied:"
 msgstr "AI mhux milħuqa, ir-regoli applikati biss:"
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:326
+#: src/Admin/EventsPage.php:442
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Iċċekkja: %1$d avvenimenti ċċekkjati, %2$d miżmuma."
 
-#: src/Admin/EventsPage.php:334
+#: src/Admin/EventsPage.php:450
 msgid "AI error:"
 msgstr "Żball AI:"
 
-#: src/Admin/EventsPage.php:347
+#: src/Admin/EventsPage.php:468
 msgid "Fetch now (runs in the background)"
 msgstr "Iġbor issa (jiġi fl-isfond)"
 
-#: src/Admin/EventsPage.php:351
+#: src/Admin/EventsPage.php:472
 msgid "No events yet. Add sources or import an OPML list."
 msgstr "S'issa l-ebda avveniment. Żid sorsi jew importa lista OPML."
 
-#: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:361
-msgid "Event"
-msgstr "Avveniment"
-
-#: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:361
-#: src/Display/EventList.php:503
+#: src/Admin/EventsPage.php:475
+#: src/Display/EventList.php:378
+#: src/Display/EventList.php:515
 #: src/Display/Sidebar.php:62
 #: src/Focus/Page.php:198
-#: src/Publish/Categories.php:188
+#: src/Publish/Categories.php:230
 msgid "Rating"
 msgstr "Klassifikazzjoni"
 
-#: src/Admin/EventsPage.php:354
-#: src/Display/EventList.php:361
+#: src/Admin/EventsPage.php:475
+#: src/Display/EventList.php:378
 msgid "Outlets"
 msgstr "Ħwienet"
 
-#: src/Admin/EventsPage.php:354
+#: src/Admin/EventsPage.php:475
 msgid "Reports"
 msgstr "Rapporti"
 
-#: src/Admin/EventsPage.php:354
+#: src/Admin/EventsPage.php:475
 #: src/Admin/StatsPage.php:193
 msgid "First"
 msgstr "L-ewwel"
 
-#: src/Admin/EventsPage.php:354
+#: src/Admin/EventsPage.php:475
 msgid "Last"
 msgstr "L-aħħar"
 
-#: src/Admin/EventsPage.php:361
+#: src/Admin/EventsPage.php:482
 msgid "(headline is being translated)"
 msgstr "(it-titlu qed jiġi tradott)"
 
-#: src/Admin/EventsPage.php:378
+#: src/Admin/EventsPage.php:499
 msgid "Check again"
 msgstr "Iċċekkja mill-ġdid"
 
-#: src/Admin/EventsPage.php:378
+#: src/Admin/EventsPage.php:499
 msgid "Check now"
 msgstr "Iċċekkja issa"
 
@@ -1340,7 +1448,7 @@ msgid "Readers see this page without any technical detail. Add the shortcode [fa
 msgstr "Il-qarrejja jaraw din il-paġna mingħajr ebda dettall tekniku. Żid is-shortcode [factchecker_how] jew il-blokk \"Kif jaħdem FactChecker?\" għal kwalunkwe paġna, jew oħloq il-paġna hawn."
 
 #: src/Admin/HelpPage.php:98
-#: src/Admin/SettingsPage.php:345
+#: src/Admin/SettingsPage.php:357
 msgid "Sections"
 msgstr "Taqsimiet"
 
@@ -1371,8 +1479,8 @@ msgstr "Oħloq paġna (bħala abbozz)"
 #: src/Admin/HelpPage.php:124
 #: src/Admin/WebSourcesAdmin.php:121
 #: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:261
-#: src/Publish/Repair.php:272
+#: src/Publish/Repair.php:282
+#: src/Publish/Repair.php:287
 msgid "Preview"
 msgstr "Preview"
 
@@ -1477,7 +1585,7 @@ msgstr "Ħassar għal dejjem (ma tistax titneħħa)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:911
+#: src/Admin/SettingsPage.php:961
 msgid "Confirm"
 msgstr "Ikkonferma"
 
@@ -1495,6 +1603,7 @@ msgid "Log"
 msgstr "Log"
 
 #: src/Admin/ResetPage.php:263
+#: src/Admin/SettingsPage.php:633
 msgid "When"
 msgstr "Meta"
 
@@ -1514,876 +1623,938 @@ msgstr "imħassra għal kollox"
 msgid "trash"
 msgstr "żibel"
 
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:64
 msgid "Run every this many minutes (page-view trigger and Docker cron)"
 msgstr "Mexxi kull ftit minuti (grillu tal-vista tal-paġna u Docker cron)"
 
-#: src/Admin/SettingsPage.php:64
+#: src/Admin/SettingsPage.php:65
+msgid "Keep this many runs in the history"
+msgstr "Żomm dan in-numru ta' eżekuzzjonijiet fl-istorja"
+
+
+#: src/Admin/SettingsPage.php:66
 msgid "At most this many feeds per run"
 msgstr "L-aktar dan ħafna għalf għal kull ġirja"
 
-#: src/Admin/SettingsPage.php:65
+#: src/Admin/SettingsPage.php:67
 msgid "Load at most this many article pages per run"
 msgstr "Tagħbija l-aktar dawn il-ħafna paġni ta 'artikoli għal kull run"
 
-#: src/Admin/SettingsPage.php:66
+#: src/Admin/SettingsPage.php:68
 msgid "Grouping window in hours"
 msgstr "Tieqa ta' raggruppament f'sigħat"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:69
 msgid "At most this many AI borderline cases per run"
 msgstr "L-iktar dawn il-ħafna każijiet borderline AI għal kull run"
 
-#: src/Admin/SettingsPage.php:68
+#: src/Admin/SettingsPage.php:70
 msgid "Delete reports without a post after this many days"
 msgstr "Ħassar rapporti mingħajr post wara ħafna jiem"
 
-#: src/Admin/SettingsPage.php:69
+#: src/Admin/SettingsPage.php:71
 msgid "Default featured image (media ID, 0 = none)"
 msgstr "Immaġini dehru default (ID tal-midja, 0 = xejn)"
 
-#: src/Admin/SettingsPage.php:70
+#: src/Admin/SettingsPage.php:72
 msgid "At most this many new sub-sections per day"
 msgstr "L-iktar dawn il-ħafna sub-taqsimiet ġodda kuljum"
 
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:73
 msgid "Menu placeholder \"Running focus topics\": at most this many entries (0 = all)"
 msgstr "Placeholder tal-menu \"Running focus topics\": l-iktar dawn il-bosta daħliet (0 = kollha)"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:74
 msgid "Title length (characters the AI aims for)"
 msgstr "Tul tat-titlu (karattri li l-AI timmira għalihom)"
 
-#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:75
 msgid "Post from this many outlets (officially confirmed events always)"
 msgstr "Post minn dawn il-ħafna ħwienet (avvenimenti kkonfermati uffiċjalment dejjem)"
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:76
 msgid "Load at most this many pages of events with several outlets first"
 msgstr "Tagħbija l-aktar dawn il-ħafna paġni ta 'avvenimenti b'diversi ħwienet l-ewwel"
 
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:77
 msgid "Same origin: identical text at least (percent)"
 msgstr "L-istess oriġini: test identiku mill-inqas (perċentwali)"
 
-#: src/Admin/SettingsPage.php:76
+#: src/Admin/SettingsPage.php:78
 msgid "Same origin: opening sentences at least (percent, together with the facts)"
 msgstr "L-istess oriġini: mill-inqas sentenzi tal-ftuħ (perċentwali, flimkien mal-fatti)"
 
-#: src/Admin/SettingsPage.php:77
+#: src/Admin/SettingsPage.php:79
 msgid "Same origin: shared names and numbers at least (percent)"
 msgstr "L-istess oriġini: ismijiet u numri kondiviżi mill-inqas (perċentwali)"
 
-#: src/Admin/SettingsPage.php:78
+#: src/Admin/SettingsPage.php:80
 msgid "Same origin with the same news agency: text at least (percent)"
 msgstr "L-istess oriġini mal-istess aġenzija tal-aħbarijiet: sms tal-anqas (perċentwali)"
 
-#: src/Admin/SettingsPage.php:89
+#: src/Admin/SettingsPage.php:91
 msgid "Page views in frontend and admin start a due run"
 msgstr "L-opinjonijiet tal-paġna fil-frontend u l-admin jibdew ġirja dovuta"
 
-#: src/Admin/SettingsPage.php:90
+#: src/Admin/SettingsPage.php:92
 msgid "Allow CC BY-SA images from Wikimedia Commons"
 msgstr "Ħalli immaġini CC BY-SA minn Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:91
+#: src/Admin/SettingsPage.php:93
 msgid "Let the language model decide borderline grouping cases"
 msgstr "Ħalli l-mudell tal-lingwa jiddeċiedi każijiet ta' raggruppament tal-fruntiera"
 
-#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:94
 msgid "Merge reports in different languages about the same event"
 msgstr "Għaqqad rapporti f'lingwi differenti dwar l-istess avveniment"
 
-#: src/Admin/SettingsPage.php:93
+#: src/Admin/SettingsPage.php:95
 msgid "Assign sub-sections to existing posts in the background"
 msgstr "Assenja sotto-taqsimiet għal postijiet eżistenti fl-isfond"
 
-#: src/Admin/SettingsPage.php:94
+#: src/Admin/SettingsPage.php:96
 msgid "Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)"
 msgstr "Kards tal-avvenimenti imbarazzati fuq il-paġna ewlenija u fl-arkivji (titli fuq sa erba' linji, kreditu fuq linja waħda)"
 
-#: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:97
 msgid "Show the similarity values of the reports in the events list (diagnostic, administrators only)"
 msgstr "Uri l-valuri ta’ xebh tar-rapporti fil-lista tal-avvenimenti (dijanjostika, amministraturi biss)"
 
-#: src/Admin/SettingsPage.php:96
+#: src/Admin/SettingsPage.php:98
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Żid il-markup tal-verifika tal-fatti (schema.org ClaimReview) mal-postijiet tal-avveniment"
 
-#: src/Admin/SettingsPage.php:97
+#: src/Admin/SettingsPage.php:99
 msgid "Test mode: show the page \"Reset\" that sets the test system back to zero"
 msgstr "Modalità tat-test: uri l-paġna \"Reset\" li tistabbilixxi s-sistema tat-test lura għal żero"
 
-#: src/Admin/SettingsPage.php:98
-#: src/Admin/SettingsPage.php:902
+#: src/Admin/SettingsPage.php:100
+#: src/Admin/SettingsPage.php:952
 msgid "AI proposes new focus topics on click"
 msgstr "L-AI tipproponi suġġetti ta' fokus ġodda fuq il-klikk"
 
-#: src/Admin/SettingsPage.php:342
+#: src/Admin/SettingsPage.php:353
 msgid "Run"
 msgstr "Mexxi"
 
-#: src/Admin/SettingsPage.php:343
+#: src/Admin/SettingsPage.php:354
+msgid "Runs"
+msgstr "Eżekuzzjonijiet"
+
+
+#: src/Admin/SettingsPage.php:355
 msgid "Grouping & check"
 msgstr "Raggruppament u kontroll"
 
-#: src/Admin/SettingsPage.php:344
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:356
+#: src/Admin/SettingsPage.php:977
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Postijiet"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:358
 msgid "Rights & pages"
 msgstr "Drittijiet u paġni"
 
-#: src/Admin/SettingsPage.php:347
+#: src/Admin/SettingsPage.php:359
 msgid "Images"
 msgstr "Stampi"
 
-#: src/Admin/SettingsPage.php:348
+#: src/Admin/SettingsPage.php:360
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
 msgid "Focus topics"
 msgstr "Focus suġġetti"
 
-#: src/Admin/SettingsPage.php:349
+#: src/Admin/SettingsPage.php:361
+#: assets/home-feed-block.js:97
 msgid "Filters"
 msgstr "Filtri"
 
-#: src/Admin/SettingsPage.php:350
+#: src/Admin/SettingsPage.php:362
 #: src/Admin/StatsPage.php:142
 #: src/Breaking/Banner.php:124
 #: src/Breaking/Ticker.php:150
-#: src/Publish/Categories.php:404
+#: src/Publish/Categories.php:446
+#: src/Run/RunLog.php:32
 #: assets/banner-block.js:22
 msgid "Breaking news"
 msgstr "Breaking news"
 
-#: src/Admin/SettingsPage.php:351
+#: src/Admin/SettingsPage.php:363
 msgid "Repair"
 msgstr "Tiswija"
 
-#: src/Admin/SettingsPage.php:370
+#: src/Admin/SettingsPage.php:382
 msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
 msgstr "Kemm-il darba tibda ġirja: iġibu l-għalf, il-grupp, il-kontroll u l-pubblikazzjoni. Rakkomandat: 15."
 
-#: src/Admin/SettingsPage.php:370
-#: src/Admin/SettingsPage.php:1085
+#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:1135
 msgid "minutes"
 msgstr "minuti"
 
-#: src/Admin/SettingsPage.php:371
+#: src/Admin/SettingsPage.php:383
+msgid "Every run of fetching, grouping, breaking news, checking and publishing adds one row to the Runs tab. Older rows are dropped."
+msgstr "Kull eżekuzzjoni ta' ġbir, ipprogrammar, aħbarijiet urġenti, verifika u pubblikazzjoni żżid ringiela mat-tab „Eżekuzzjonijiet”. Ir-ringieli anzjani jitneħħew."
+
+
+#: src/Admin/SettingsPage.php:383
+msgid "runs"
+msgstr "eżekuzzjonijiet"
+
+
+#: src/Admin/SettingsPage.php:384
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
 msgstr "Illimita t-tagħbija ta 'ġirja waħda. Feeds mhux milħuqa jinġabru fil-ġirja li jmiss."
 
-#: src/Admin/SettingsPage.php:371
+#: src/Admin/SettingsPage.php:384
 msgid "feeds"
 msgstr "għalf"
 
-#: src/Admin/SettingsPage.php:372
+#: src/Admin/SettingsPage.php:385
 msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
 msgstr "Biss għal sorsi b'\"load article text\". 0 dawriet it-tagħbija tal-paġni tal-artikoli."
 
-#: src/Admin/SettingsPage.php:372
+#: src/Admin/SettingsPage.php:385
 msgid "pages"
 msgstr "paġni"
 
-#: src/Admin/SettingsPage.php:373
+#: src/Admin/SettingsPage.php:386
 msgid "Reports that did not become a post are removed after this time. Posts stay."
 msgstr "Rapporti li ma sarux post jitneħħew wara dan iż-żmien. Postijiet jibqgħu."
 
-#: src/Admin/SettingsPage.php:373
+#: src/Admin/SettingsPage.php:386
 msgid "days"
 msgstr "jiem"
 
-#: src/Admin/SettingsPage.php:374
+#: src/Admin/SettingsPage.php:387
 msgid "Reports further apart than this are not put into one event."
 msgstr "Rapporti ’l bogħod minn dan ma jitqiegħdux f’avveniment wieħed."
 
-#: src/Admin/SettingsPage.php:374
-#: src/Admin/SettingsPage.php:1085
+#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:1135
 msgid "hours"
 msgstr "sigħat"
 
-#: src/Admin/SettingsPage.php:375
+#: src/Admin/SettingsPage.php:388
 msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
 msgstr "Illimita s-sejħiet tal-AI għal raggruppament f'ġirja waħda. 0 qatt ma jistaqsi lill-AI."
 
-#: src/Admin/SettingsPage.php:375
+#: src/Admin/SettingsPage.php:388
 msgid "cases"
 msgstr "każijiet"
 
-#: src/Admin/SettingsPage.php:376
+#: src/Admin/SettingsPage.php:389
 msgid "Events with fewer outlets wait for more reports before the AI checks them."
 msgstr "Avvenimenti b'inqas ħwienet jistennew għal aktar rapporti qabel ma l-AI tiċċekkjahom."
 
-#: src/Admin/SettingsPage.php:376
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:389
+#: src/Admin/SettingsPage.php:401
 msgid "outlets"
 msgstr "ħwienet"
 
-#: src/Admin/SettingsPage.php:377
+#: src/Admin/SettingsPage.php:390
 msgid "Protects your AI budget and keeps a run short."
 msgstr "Tipproteġi l-baġit tal-AI tiegħek u żżomm ġirja qasira."
 
-#: src/Admin/SettingsPage.php:377
-#: src/Admin/SettingsPage.php:378
+#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:391
 msgid "checks"
 msgstr "kontrolli"
 
-#: src/Admin/SettingsPage.php:378
+#: src/Admin/SettingsPage.php:391
 msgid "Hard limit per 24 hours, whatever the other settings say."
 msgstr "Limitu iebes għal kull 24 siegħa, tkun xi tkun is-settings l-oħra jgħidu."
 
-#: src/Admin/SettingsPage.php:379
+#: src/Admin/SettingsPage.php:392
 msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Użat meta la s-sorsi u lanqas l-AI ma jipprovdu immaġni."
 
-#: src/Admin/SettingsPage.php:380
+#: src/Admin/SettingsPage.php:393
 msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The default image is always the last resort. For sensitive topics (image_sensitivity \"violence\" or \"people\") only stage 1 with an approved source image and stage 4 run; for violence the AI stage always stays off."
 msgstr "L-istadji jimxu minn fuq għal isfel; stadju li ma jistax iwassal l-idejn għal dak li jmiss. L-immaġni default hija dejjem l-aħħar għażla. Għal suġġetti sensittivi (image_sensitivity \"vjolenza\" jew \"nies\") biss l-istadju 1 b'immaġni tas-sors approvata u l-istadju 4 run; għall-vjolenza l-istadju AI dejjem jibqa' barra."
 
-#: src/Admin/SettingsPage.php:381
+#: src/Admin/SettingsPage.php:394
 msgid "Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site."
 msgstr "Jmur biss fl-utent aġent tat-talbiet lil Wikimedia Commons, imkien ieħor. Vojt juża l-email tal-amministratur tas-sit."
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:395
 msgid "CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files."
 msgstr "CC BY-SA teħtieġ l-awtur, il-liċenzja u link. Itfih biex tuża biss fajls CC0, tad-dominju pubbliku u CC BY."
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:396
 msgid "Including the parent category: 3 means parent category, section and sub-section."
 msgstr "Inkluża l-kategorija ġenitur: 3 tfisser kategorija ġenitur, taqsima u sub-taqsima."
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:396
 msgid "levels"
 msgstr "livelli"
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:397
 msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
 msgstr "Meta jintlaħaq il-limitu, aktar postijiet jidħlu fis-sezzjoni biss. 0 ma joħloq l-ebda sub-taqsimiet ġodda."
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:397
 msgid "per day"
 msgstr "kuljum"
 
-#: src/Admin/SettingsPage.php:385
+#: src/Admin/SettingsPage.php:398
 msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
 msgstr "Ftit postijiet għal kull ġirja, li tibda bl-eqdem. Postijiet li l-kategoriji tagħhom bdilt bl-idejn ma jintmissux."
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:399
 msgid "The menu entry is added in Appearance → Menus, box \"Running focus topics\". The most active topics come first."
 msgstr "L-entrata tal-menu hija miżjuda f'Dehra → Menus, kaxxa \"Suġġetti ta 'fokus ta' tmexxija\". L-aktar suġġetti attivi jiġu l-ewwel."
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:399
 msgid "entries"
 msgstr "entrati"
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:400
 msgid "Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post."
 msgstr "It-tul li l-AI timmira fit-titlu qasir ta' kariga. It-titli qatt ma jinqatgħu; il-karti juru mhux aktar minn erba' linji. It-titlu itwal jiftaħ il-post."
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:400
 msgid "characters"
 msgstr "karattri"
 
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:401
 msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
 msgstr "Avvenimenti b'inqas ħwienet jistennew sa aktar rapport; avvenimenti uffiċjalment ikkonfermati huma dejjem stazzjonati."
 
-#: src/Admin/SettingsPage.php:389
+#: src/Admin/SettingsPage.php:402
 msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
 msgstr "Mingħajr sistema cron dan iżomm il-plugin jaħdem. B'cron estern tista' titfiha."
 
-#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:403
 msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
 msgstr "Il-kandidati jinstabu b'ismijiet u numri kondiviżi; l-AI tiddeċiedi, għalhekk dan jaħdem biss filwaqt li l-AI tiddeċiedi każijiet borderline. Kull par jiswa żewġ sejħiet AI."
 
-#: src/Admin/SettingsPage.php:391
+#: src/Admin/SettingsPage.php:404
 msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
 msgstr "Rapporti li la huma b'mod ċar l-istess u lanqas b'mod ċar differenti huma deċiżi mill-AI. Mingħajr dawn jibqgħu separati."
 
-#: src/Admin/SettingsPage.php:392
+#: src/Admin/SettingsPage.php:405
 msgid "Helps search engines show the rating. Does not change what visitors see."
 msgstr "Jgħin lill-magni tat-tiftix juru l-klassifikazzjoni. Ma jbiddilx dak li jaraw il-viżitaturi."
 
-#: src/Admin/SettingsPage.php:393
+#: src/Admin/SettingsPage.php:406
 msgid "Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php."
 msgstr "Biss għal siti ta 'test u żvilupp. Qatt tixgħelha għal sit ħaj. Alternattivament issettja FACTCHECKER_ALLOW_RESET għal vera f'wp-config.php."
 
-#: src/Admin/SettingsPage.php:394
+#: src/Admin/SettingsPage.php:407
 msgid "Shows the button \"Create proposal\" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again."
 msgstr "Juri l-buttuna \"Oħloq proposta\" fit-tab Suġġetti Iffoka. Sejħa AI waħda għal kull klikk, l-iktar ħames proposti mill-avvenimenti tal-aħħar 14-il jum, kull waħda taħt pajjiż wieħed. Xejn ma jinħoloq mingħajr il-konferma tiegħek; miċħuda u suġġetti ta' fokus eżistenti ma jerġgħux jiġu offruti."
 
-#: src/Admin/SettingsPage.php:453
+#: src/Admin/SettingsPage.php:467
 msgid "No setting matches your search."
 msgstr "L-ebda setting ma jaqbel mat-tfittxija tiegħek."
 
-#: src/Admin/SettingsPage.php:454
-#: src/Admin/SettingsPage.php:1120
+#: src/Admin/SettingsPage.php:468
+#: src/Admin/SettingsPage.php:1170
 msgid "You have unsaved changes."
 msgstr "Għandek bidliet mhux salvati."
 
-#: src/Admin/SettingsPage.php:455
+#: src/Admin/SettingsPage.php:469
 msgid "Copied"
 msgstr "Ikkopjati"
 
-#: src/Admin/SettingsPage.php:456
+#: src/Admin/SettingsPage.php:470
 msgid "Choose default image"
 msgstr "Agħżel immaġni default"
 
-#: src/Admin/SettingsPage.php:457
+#: src/Admin/SettingsPage.php:471
 msgid "Use this image"
 msgstr "Uża din l-immaġni"
 
-#: src/Admin/SettingsPage.php:458
-#: src/Admin/SettingsPage.php:982
+#: src/Admin/SettingsPage.php:472
+#: src/Admin/SettingsPage.php:1032
 msgid "Remove"
 msgstr "Neħħi"
 
-#: src/Admin/SettingsPage.php:459
+#: src/Admin/SettingsPage.php:473
 msgid "Move up"
 msgstr "Nimxu 'l fuq"
 
-#: src/Admin/SettingsPage.php:460
+#: src/Admin/SettingsPage.php:474
 msgid "Move down"
 msgstr "Nimxu 'l isfel"
 
-#: src/Admin/SettingsPage.php:461
+#: src/Admin/SettingsPage.php:475
 msgid "Make a sub-section"
 msgstr "Agħmel sub-taqsima"
 
-#: src/Admin/SettingsPage.php:462
+#: src/Admin/SettingsPage.php:476
 msgid "Move out of the sub-section"
 msgstr "Oħroġ mis-sub-taqsima"
 
-#: src/Admin/SettingsPage.php:463
+#: src/Admin/SettingsPage.php:477
 msgid "Add section"
 msgstr "Żid it-taqsima"
 
-#: src/Admin/SettingsPage.php:464
+#: src/Admin/SettingsPage.php:478
 msgid "Section name"
 msgstr "Isem it-taqsima"
 
-#: src/Admin/SettingsPage.php:465
+#: src/Admin/SettingsPage.php:479
 msgid "Drag to reorder"
 msgstr "Iddreggja biex tirranġa"
 
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:529
+#: src/Admin/SettingsPage.php:543
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Default: %1$d (permess: %2$d sa %3$d)."
 
-#: src/Admin/SettingsPage.php:541
-#: src/Admin/SettingsPage.php:1072
+#: src/Admin/SettingsPage.php:555
+#: src/Admin/SettingsPage.php:1122
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "fuq"
 
-#: src/Admin/SettingsPage.php:552
+#: src/Admin/SettingsPage.php:566
 msgid "Advanced settings"
 msgstr "Settings avvanzati"
 
-#: src/Admin/SettingsPage.php:552
+#: src/Admin/SettingsPage.php:566
 msgid "Reset these fields to their defaults"
 msgstr "Irrisettja dawn l-oqsma għall-inadempjenzi tagħhom"
 
-#: src/Admin/SettingsPage.php:602
+#: src/Admin/SettingsPage.php:616
 msgid "External cron"
 msgstr "Cron estern"
 
-#: src/Admin/SettingsPage.php:602
+#: src/Admin/SettingsPage.php:616
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Dan l-indirizz jibda ġirja, pereżempju minn sistema cron jew servizz uptime. Fiha ċavetta sigrieta."
 
-#: src/Admin/SettingsPage.php:603
+#: src/Admin/SettingsPage.php:617
 msgid "Copy"
 msgstr "Kopja"
 
-#: src/Admin/SettingsPage.php:604
+#: src/Admin/SettingsPage.php:618
 msgid "Or on the server:"
 msgstr "Jew fuq is-server:"
 
-#: src/Admin/SettingsPage.php:636
-#: src/Admin/SettingsPage.php:842
-#: src/Admin/SettingsPage.php:856
+#: src/Admin/SettingsPage.php:626
+msgid "Last runs"
+msgstr "L-aħħar eżekuzzjonijiet"
+
+
+#: src/Admin/SettingsPage.php:627
+msgid "One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column."
+msgstr "Ringiela waħda għal kull eżekuzzjoni ta' stadju, l-aktar reċenti l-ewwel. Il-kolonna Riżultat turi x'għamlet l-eżekuzzjoni; l-iżbalji jidhru fl-aħħar kolonna."
+
+
+#: src/Admin/SettingsPage.php:630
+msgid "No runs recorded yet."
+msgstr "Għadha ma ġiet irreġistrata l-ebda eżekuzzjoni."
+
+
+#: src/Admin/SettingsPage.php:633
+#: src/Admin/SourcesAdmin.php:532
+#: src/Publish/Renderer.php:807
+#: src/Publish/Renderer.php:816
+msgid "Type"
+msgstr "Tip"
+
+#: src/Admin/SettingsPage.php:675
+#: src/Admin/SettingsPage.php:892
+#: src/Admin/SettingsPage.php:906
+#: src/Run/RunLog.php:34
 msgid "Publishing"
 msgstr "Pubblikazzjoni"
 
-#: src/Admin/SettingsPage.php:639
+#: src/Admin/SettingsPage.php:678
 msgid "Publish from"
 msgstr "Ippubblika minn"
 
-#: src/Admin/SettingsPage.php:639
+#: src/Admin/SettingsPage.php:678
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Postijiet miktuba minn teasers jew metadejta biss huma dejjem immarkati. L-avvenimenti kkonfermati uffiċjalment u l-aħħar aħbarijiet ma jinżammux lura."
 
-#: src/Admin/SettingsPage.php:642
+#: src/Admin/SettingsPage.php:682
 msgid "Keyword aliases"
 msgstr "Psewdonimi tal-kliem kjavi"
 
-#: src/Admin/SettingsPage.php:644
+#: src/Admin/SettingsPage.php:684
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Linja waħda għal kull keyword: l-ortografija li tibqa' l-ewwel, imbagħad il-varjanti, separati minn \"=\" (per eżempju \"USA = United States = Vereinigte Staaten\"). Postijiet ġodda jużaw l-ewwel ortografija; l-għodda tat-tiswija fuq it-tab Sezzjonijiet tgħaqqad duplikati eżistenti."
 
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:685
 msgid "Language of posts"
 msgstr "Lingwa tal-karigi"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:649
+#: src/Admin/SettingsPage.php:689
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Lingwa ta' dan is-sit (%s)"
 
-#: src/Admin/SettingsPage.php:654
+#: src/Admin/SettingsPage.php:694
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Sommarju, talbiet, ismijiet ta’ sezzjonijiet u tikketti tal-postijiet huma miktuba f’din il-lingwa, tkun xi tkun il-lingwa li jużaw is-sorsi. Il-kwotazzjonijiet jibqgħu fil-lingwa oriġinali tagħhom. Tikketti bħal klassifikazzjonijiet huma tradotti biss għal lingwi bi traduzzjoni ta 'dan il-plugin (Ingliż, Ġermaniż, Franċiż, Spanjol, Taljan, Ungeriż, Pollakk, Slovakk, Kroat, Ċek, Olandiż, Portugiż, Rumen u Bulgaru); it-test AI jsegwi kwalunkwe lingwa."
 
-#: src/Admin/SettingsPage.php:655
+#: src/Admin/SettingsPage.php:695
 msgid "Length of posts"
 msgstr "Tul tal-postijiet"
 
-#: src/Admin/SettingsPage.php:655
+#: src/Admin/SettingsPage.php:695
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "L-għadd tal-kliem huwa linja gwida għall-AI, mhux limitu iebes. Testi itwal jużaw biss dikjarazzjonijiet mis-sorsi u jimmarkawhom bi [Q1], [Q2]..."
 
-#: src/Admin/SettingsPage.php:656
+#: src/Admin/SettingsPage.php:696
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Stil tal-wiri"
 
-#: src/Admin/SettingsPage.php:656
+#: src/Admin/SettingsPage.php:696
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Tibdel kif jidhru r-rapporti tal-iċċekkjar fil-postijiet u l-lista tal-avvenimenti, ukoll għall-karigi eżistenti. Blokki, widgets u l-attribut shortcode style=\"a\" jistgħu jużaw l-istil tagħhom stess."
 
-#: src/Admin/SettingsPage.php:657
+#: src/Admin/SettingsPage.php:697
 msgid "Preview of the display styles"
 msgstr "Preview tal-istili tal-wiri"
 
-#: src/Admin/SettingsPage.php:662
+#: src/Admin/SettingsPage.php:702
 msgid "Author of posts"
 msgstr "Awtur tal-postijiet"
 
-#: src/Admin/SettingsPage.php:668
+#: src/Admin/SettingsPage.php:708
 msgid "first administrator"
 msgstr "l-ewwel amministratur"
 
-#: src/Admin/SettingsPage.php:675
+#: src/Admin/SettingsPage.php:715
 msgid "Different length per language"
 msgstr "Tul differenti għal kull lingwa"
 
-#: src/Admin/SettingsPage.php:677
+#: src/Admin/SettingsPage.php:717
 msgid "Overrides the length above for posts in that language."
 msgstr "Jegħleb it-tul ta' hawn fuq għal postijiet f'dik il-lingwa."
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:734
 msgid "Language"
 msgstr "Lingwa"
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:734
 msgid "– language –"
 msgstr "– lingwa –"
 
-#: src/Admin/SettingsPage.php:698
+#: src/Admin/SettingsPage.php:738
 msgid "Length"
 msgstr "Tul"
 
-#: src/Admin/SettingsPage.php:704
+#: src/Admin/SettingsPage.php:744
 msgid "Add language"
 msgstr "Żid il-lingwa"
 
-#: src/Admin/SettingsPage.php:713
+#: src/Admin/SettingsPage.php:753
 msgid "Front page limits"
 msgstr "Limiti tal-paġna ta' quddiem"
 
-#: src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:754
 msgid "limit posts per source and section on the posts page"
 msgstr "tillimita l-postijiet għal kull sors u taqsima fuq il-paġna tal-postijiet"
 
-#: src/Admin/SettingsPage.php:716
+#: src/Admin/SettingsPage.php:756
 msgid "Per source"
 msgstr "Għal kull sors"
 
-#: src/Admin/SettingsPage.php:717
+#: src/Admin/SettingsPage.php:757
 msgid "Per authority or police source"
 msgstr "Għal kull awtorità jew sors tal-pulizija"
 
-#: src/Admin/SettingsPage.php:718
+#: src/Admin/SettingsPage.php:758
 msgid "Per section"
 msgstr "Għal kull taqsima"
 
-#: src/Admin/SettingsPage.php:719
+#: src/Admin/SettingsPage.php:759
 msgid "Within the last days"
 msgstr "Fl-aħħar jiem"
 
-#: src/Admin/SettingsPage.php:724
+#: src/Admin/SettingsPage.php:764
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "ħallat is-sorsi sabiex il-postijiet ta' sors wieħed ma jsegwux lil xulxin"
 
-#: src/Admin/SettingsPage.php:725
+#: src/Admin/SettingsPage.php:765
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Il-paġna tal-postijiet biss hija affettwata. Postijiet fuq limitu jibqgħu ppubblikati u jidhru fil-paġni tal-kategorija, it-tfittxija u l-arkivji. Breaking news u postijiet b'diversi ħwienet qatt ma jgħoddu. 0 tfisser l-ebda limitu; sors jista' jkollu l-limitu tiegħu stess. B'cache tal-paġna, neħħiha wara li tbiddel dawn il-valuri."
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:773
+msgid "Each post only once on the front page"
+msgstr "Kull post darba biss fuq il-paġna ewlenija"
+
+
+#: src/Admin/SettingsPage.php:774
+msgid "leave posts out that an earlier query block of the front page has already shown"
+msgstr "ħalli barra l-postijiet li blokka ta' mistoqsija preċedenti fuq il-paġna ewlenija diġà wera"
+
+
+#: src/Admin/SettingsPage.php:775
+msgid "Works on the start page and only for query blocks that carry the additional CSS class \"fc-dedupe\". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched."
+msgstr "Jaħdem fuq il-paġna ewlenija u biss għall-blokki ta' mistoqsija li għandhom il-klassi CSS addizzjonali „fc-dedupe”. Dawn il-blokki m'għandhomx bżonn aktar offsets fissi; kull blokka żżomm il-filtri tagħha stess u timla l-postijiet ħielsa bil-postijiet li jmiss li jaqblu. Il-blokki ta' mistoqsija mhux immarkati, l-arkivji u t-tfittxija jibqgħu mingħajr bidla."
+
+
+#: src/Admin/SettingsPage.php:784
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Rapporti relatati"
 
-#: src/Admin/SettingsPage.php:735
+#: src/Admin/SettingsPage.php:785
 msgid "show related reports at the end of each report"
 msgstr "uri rapporti relatati fl-aħħar ta’ kull rapport"
 
-#: src/Admin/SettingsPage.php:736
+#: src/Admin/SettingsPage.php:786
 msgid "Number"
 msgstr "Numru"
 
-#: src/Admin/SettingsPage.php:737
+#: src/Admin/SettingsPage.php:787
 msgid "Look back (days, 0 = all)"
 msgstr "Ħares lura (jiem, 0 = kollha)"
 
-#: src/Admin/SettingsPage.php:738
+#: src/Admin/SettingsPage.php:788
 msgid "Minimum points"
 msgstr "Punti minimi"
 
-#: src/Admin/SettingsPage.php:739
+#: src/Admin/SettingsPage.php:789
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Ikkalkulat minn kliem ewlieni, sezzjoni, pajjiż, suġġett ta 'fokus u età tal-postijiet, mingħajr sejħiet AI. Taħt il-minimu ma jidher xejn. Disponibbli wkoll bħala l-blokk, shortcode [factchecker_related] u widget \"Rapporti relatati\"."
 
-#: src/Admin/SettingsPage.php:746
+#: src/Admin/SettingsPage.php:796
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "L-AI tassenja kull avveniment għal waħda minn dawn it-taqsimiet u, fejn wieħed joqgħod, għal sotto-taqsima. \"Oħrajn\" hija dejjem inkluża. Iddreggja r-ringieli biex tirranġahom, uża l-vleġeġ biex tagħmel ringiela sub-taqsima."
 
-#: src/Admin/SettingsPage.php:748
+#: src/Admin/SettingsPage.php:798
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Mingħajr l-iskript: taqsima waħda għal kull linja, sub-taqsima bħala \"Politika > Domestika\"."
 
-#: src/Admin/SettingsPage.php:750
+#: src/Admin/SettingsPage.php:800
 msgid "Parent category"
 msgstr "Kategorija ġenitur"
 
-#: src/Admin/SettingsPage.php:758
-#: src/Admin/SettingsPage.php:870
+#: src/Admin/SettingsPage.php:808
+#: src/Admin/SettingsPage.php:920
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– xejn –"
 
-#: src/Admin/SettingsPage.php:762
+#: src/Admin/SettingsPage.php:812
 msgid "All sections are children of this category."
 msgstr "Is-sezzjonijiet kollha huma tfal ta’ din il-kategorija."
 
-#: src/Admin/SettingsPage.php:763
+#: src/Admin/SettingsPage.php:813
 msgid "Breaking news category"
 msgstr "Kategorija tal-aħħar aħbarijiet"
 
-#: src/Admin/SettingsPage.php:771
+#: src/Admin/SettingsPage.php:821
 msgid "– created automatically –"
 msgstr "– maħluqa awtomatikament –"
 
-#: src/Admin/SettingsPage.php:775
+#: src/Admin/SettingsPage.php:825
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Postijiet dwar l-aħħar aħbarijiet jidħlu f'din il-kategorija. Il-ħin tal-wiri u s-settings l-oħra tal-breaking news jinsabu fuq it-tab tal-breaking news."
 
-#: src/Admin/SettingsPage.php:778
+#: src/Admin/SettingsPage.php:828
 msgid "Category levels"
 msgstr "Livelli tal-kategorija"
 
-#: src/Admin/SettingsPage.php:780
+#: src/Admin/SettingsPage.php:830
 msgid "Never use as section"
 msgstr "Qatt tuża bħala sezzjoni"
 
-#: src/Admin/SettingsPage.php:782
+#: src/Admin/SettingsPage.php:832
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Isem wieħed għal kull linja, \"*\" jaqbel ma' kwalunkwe tmiem. Il-kategoriji tal-għalf, l-ismijiet tal-indirizzi u s-suġġerimenti tal-AI b’dawn l-ismijiet qatt ma jsiru sub-taqsima."
 
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:835
 msgid "Progress"
 msgstr "Progress"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:835
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d minn %2$d postijiet assenjati."
 
-#: src/Admin/SettingsPage.php:811
+#: src/Admin/SettingsPage.php:861
 msgid "Standard section names"
 msgstr "Ismijiet ta' sezzjonijiet standard"
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:862
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Dawn l-ismijiet ifissru l-istess sezzjoni f'kull lingwa, għalhekk \"Sports\" u \"Sport\" qatt ma jsiru żewġ kategoriji. It-tieni kolonna turi l-kategorija tiegħek għaliha. Biex tgħaqqad kategoriji li diġà jeżistu darbtejn, uża \"Għaqqad is-sezzjonijiet duplikati\" hawn taħt."
 
-#: src/Admin/SettingsPage.php:813
+#: src/Admin/SettingsPage.php:863
 msgid "Recognised names"
 msgstr "Ismijiet rikonoxxuti"
 
-#: src/Admin/SettingsPage.php:813
+#: src/Admin/SettingsPage.php:863
 msgid "Your category"
 msgstr "Il-kategorija tiegħek"
 
-#: src/Admin/SettingsPage.php:816
+#: src/Admin/SettingsPage.php:866
 msgid "none yet"
 msgstr "s'issa xejn"
 
-#: src/Admin/SettingsPage.php:835
+#: src/Admin/SettingsPage.php:885
 msgid "Groups, rights and default pages"
 msgstr "Gruppi, drittijiet u paġni default"
 
-#: src/Admin/SettingsPage.php:836
+#: src/Admin/SettingsPage.php:886
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Pubblikazzjoni: b'\"approvazzjoni manwali\" postijiet ġodda tas-sezzjoni jistennew bħala \"Pendenti\"; min jippubblika wieħed isir l-awtur tiegħu, u l-gruppi li għandhom id-dritt li jippubblikaw jiġu mgħarrfa bil-posta. Breaking news qatt ma tinżamm lura. Sottotaqsima ssegwi t-taqsima prinċipali tagħha."
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:887
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Għal kull taqsima tista 'tillimita liema gruppi (rwoli tal-utent) tara l-avvenimenti tagħha, tiċċekkjahom u tippubblika l-postijiet tagħha. Sezzjoni mingħajr dħul issegwi t-taqsima prinċipali tagħha; mingħajr ebda dħul kulħadd b'aċċess għall-plugin jara l-avvenimenti, l-amministraturi biss jiċċekkjaw, u l-pubblikazzjoni ssegwi WordPress. L-amministraturi jistgħu dejjem jagħmlu kollox. Tibdil fil-lista tat-taqsimiet fit-tab Sezzjonijiet japplikaw hawn wara li jiġu salvati."
 
-#: src/Admin/SettingsPage.php:838
+#: src/Admin/SettingsPage.php:888
 #: src/Admin/StatsPage.php:355
-#: src/Display/EventList.php:500
+#: src/Display/EventList.php:512
 #: src/Display/Sidebar.php:440
+#: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Taqsima"
 
-#: src/Admin/SettingsPage.php:842
+#: src/Admin/SettingsPage.php:892
 msgid "Default page"
 msgstr "Paġna default"
 
-#: src/Admin/SettingsPage.php:858
+#: src/Admin/SettingsPage.php:908
 msgid "– as parent section –"
 msgstr "– bħala sezzjoni ġenitur –"
 
-#: src/Admin/SettingsPage.php:859
+#: src/Admin/SettingsPage.php:909
 msgid "automatic"
 msgstr "awtomatiku"
 
-#: src/Admin/SettingsPage.php:860
+#: src/Admin/SettingsPage.php:910
 msgid "manual approval"
 msgstr "approvazzjoni manwali"
 
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:937
 msgid "Create page with the events of this section"
 msgstr "Oħloq paġna bl-avvenimenti ta 'din it-taqsima"
 
-#: src/Admin/SettingsPage.php:891
+#: src/Admin/SettingsPage.php:941
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Il-paġna default tissostitwixxi l-arkivju tal-kategorija tat-taqsima fejn il-plugin jgħaqqad magħha."
 
-#: src/Admin/SettingsPage.php:898
+#: src/Admin/SettingsPage.php:948
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Suġġett fokus jiġbor l-avvenimenti ta 'suġġett kbir (kunflitt, elezzjoni) fuq il-paġna tiegħu stess. Ir-regoli tal-kliem kjavi jassenjaw karigi ġodda awtomatikament; post jista' jappartjeni għal diversi suġġetti ta' fokus. Uri waħda bil-blokk jew shortcode [factchecker_focus slug=\"…\"], dawk li jaħdmu bi [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:949
 msgid "Manage focus topics"
 msgstr "Immaniġġja suġġetti ta' fokus"
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:949
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Assenja karigi eżistenti skont ir-regoli (l-ewwel preview)"
 
-#: src/Admin/SettingsPage.php:907
+#: src/Admin/SettingsPage.php:957
 msgid "Suggestions of the AI"
 msgstr "Suġġerimenti tal-AI"
 
-#: src/Admin/SettingsPage.php:907
+#: src/Admin/SettingsPage.php:957
 msgid "Post"
 msgstr "Post"
 
-#: src/Admin/SettingsPage.php:907
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:977
 #: src/Display/Sidebar.php:443
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
+#: assets/home-feed-block.js:105
 msgid "Focus topic"
 msgstr "Suġġett ta 'fokus"
 
-#: src/Admin/SettingsPage.php:911
+#: src/Admin/SettingsPage.php:961
 #: src/Focus/Proposals.php:706
 msgid "Reject"
 msgstr "Tiċħad"
 
-#: src/Admin/SettingsPage.php:924
+#: src/Admin/SettingsPage.php:974
 msgid "No focus topics yet."
 msgstr "S'issa l-ebda suġġett ta' fokus."
 
-#: src/Admin/SettingsPage.php:930
+#: src/Admin/SettingsPage.php:980
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:154
 msgid "closed"
 msgstr "magħluqa"
 
-#: src/Admin/SettingsPage.php:930
+#: src/Admin/SettingsPage.php:980
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:154
 msgid "running"
 msgstr "ġiri"
 
-#: src/Admin/SettingsPage.php:941
+#: src/Admin/SettingsPage.php:991
 msgid "1. Image of a source (only with approved image rights)"
 msgstr "1. Immaġni ta' sors (biss bid-drittijiet tal-immaġni approvati)"
 
-#: src/Admin/SettingsPage.php:942
+#: src/Admin/SettingsPage.php:992
 msgid "2. Free image from Wikimedia Commons"
 msgstr "2. Immaġini ħielsa minn Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:943
+#: src/Admin/SettingsPage.php:993
 msgid "3. AI scene"
 msgstr "3. xena AI"
 
-#: src/Admin/SettingsPage.php:946
+#: src/Admin/SettingsPage.php:996
 msgid "Order of the image sources"
 msgstr "Ordni tas-sorsi tal-immaġini"
 
-#: src/Admin/SettingsPage.php:951
+#: src/Admin/SettingsPage.php:1001
 msgid "4. Default image (always at the end)"
 msgstr "4. Immaġini default (dejjem fl-aħħar)"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:962
+#: src/Admin/SettingsPage.php:1012
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Immaġini AI: lesti, fornitur prinċipali %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:963
+#: src/Admin/SettingsPage.php:1013
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Immaġini AI: mhux possibbli. Stabbilixxi konnessjoni tal-immaġni (fal.ai jew OpenAI Images) b'ċavetta u limitu taħt Konnessjonijiet."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:966
+#: src/Admin/SettingsPage.php:1016
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "L-aħħar żball (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:968
+#: src/Admin/SettingsPage.php:1018
 msgid "Featured image"
 msgstr "Dehru immaġni"
 
-#: src/Admin/SettingsPage.php:968
+#: src/Admin/SettingsPage.php:1018
 msgid "A preset fills in the stages below; the stages are what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
 msgstr "Issettjat minn qabel jimla l-istadji hawn taħt; l-istadji huma dak li jgħodd. L-immaġini tas-sors huma murija bil-kreditu; id-drittijiet tal-awtur jibqgħu tas-sid, itfih għal kull sors jekk meħtieġ. L-immaġini tal-AI jeħtieġu konnessjoni tal-immaġni b'ċavetta u limitu, huma mmarkati bħala ġenerati mill-AI f'test alternattiv u f'titoli u qatt ma juru nies jew avvenimenti reali. Immaġini dehru li ssettja lilek innifsek qatt ma tiġi sostitwita."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:972
+#: src/Admin/SettingsPage.php:1022
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons: lest (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:973
+#: src/Admin/SettingsPage.php:1023
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons: mhux stabbilit. Żid konnessjoni \"Tfittxija tal-Immaġini\" taħt Konnessjonijiet."
 
-#: src/Admin/SettingsPage.php:974
+#: src/Admin/SettingsPage.php:1024
 msgid "Free images from Wikimedia Commons"
 msgstr "Immaġini b'xejn minn Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:975
+#: src/Admin/SettingsPage.php:1025
 msgid "Contact address"
 msgstr "Indirizz ta' kuntatt"
 
-#: src/Admin/SettingsPage.php:981
+#: src/Admin/SettingsPage.php:1031
 msgid "Default featured image"
 msgstr "Immaġini dehru default"
 
-#: src/Admin/SettingsPage.php:982
+#: src/Admin/SettingsPage.php:1032
 msgid "Choose image"
 msgstr "Agħżel l-immaġni"
 
-#: src/Admin/SettingsPage.php:984
+#: src/Admin/SettingsPage.php:1034
 msgid "Built-in default image"
 msgstr "Immaġini default inkorporata"
 
-#: src/Admin/SettingsPage.php:990
+#: src/Admin/SettingsPage.php:1040
 msgid "None"
 msgstr "Xejn"
 
-#: src/Admin/SettingsPage.php:991
+#: src/Admin/SettingsPage.php:1041
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Immaġini newtrali li jiġu mal-plugin: l-ebda ritratt, l-ebda test, l-ebda nies. Użat meta l-ebda immaġni default ma tintgħażel hawn fuq."
 
-#: src/Admin/SettingsPage.php:1000
+#: src/Admin/SettingsPage.php:1050
 msgid "Rules for all sources"
 msgstr "Regoli għas-sorsi kollha"
 
-#: src/Admin/SettingsPage.php:1006
+#: src/Admin/SettingsPage.php:1056
 msgid "External services (optional)"
 msgstr "Servizzi esterni (mhux obbligatorju)"
 
-#: src/Admin/SettingsPage.php:1008
+#: src/Admin/SettingsPage.php:1058
 msgid "Enter - to remove a saved key."
 msgstr "Daħħal - biex tneħħi ċavetta ssejvjata."
 
-#: src/Admin/SettingsPage.php:1019
+#: src/Admin/SettingsPage.php:1069
 msgid "Newest report at most this many minutes old"
 msgstr "L-aktar rapport l-aktar ġdid li għandu ħafna minuti"
 
-#: src/Admin/SettingsPage.php:1020
+#: src/Admin/SettingsPage.php:1070
 msgid "Second source within this many minutes"
 msgstr "It-tieni sors f'dawn il-bosta minuti"
 
-#: src/Admin/SettingsPage.php:1021
+#: src/Admin/SettingsPage.php:1071
 msgid "Event began at most this many hours ago"
 msgstr "L-avveniment beda l-aktar dan ħafna sigħat ilu"
 
-#: src/Admin/SettingsPage.php:1022
+#: src/Admin/SettingsPage.php:1072
 msgid "Show as breaking news for this many hours"
 msgstr "Uri bħala l-aħħar aħbarijiet għal dawn il-ħafna sigħat"
 
-#: src/Admin/SettingsPage.php:1023
+#: src/Admin/SettingsPage.php:1073
 msgid "At least this many outlets (except when marked)"
 msgstr "Mill-inqas dawn il-ħafna ħwienet (ħlief meta mmarkati)"
 
-#: src/Admin/SettingsPage.php:1024
+#: src/Admin/SettingsPage.php:1074
 msgid "At most this many breaking news per day"
 msgstr "L-iktar dawn il-bosta aħbarijiet kuljum"
 
-#: src/Admin/SettingsPage.php:1025
+#: src/Admin/SettingsPage.php:1075
 msgid "At least this many minutes apart"
 msgstr "Mill-inqas dan ħafna minuti bogħod minn xulxin"
 
-#: src/Admin/SettingsPage.php:1069
+#: src/Admin/SettingsPage.php:1119
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Breaking news hija ppubblikata minnufih bħala post bin-nota \"Check in progress\", fil-kategorija \"Breaking news\" u fil-banner. Il-kontroll AI tiegħu jiġi l-ewwel. Il-marka tispiċċa wara n-numru stabbilit ta 'sigħat, il-post jibqa'. Jgħoddu biss l-avvenimenti li bdew reċentement. Mark breaking għalf fuq is-sors."
 
-#: src/Admin/SettingsPage.php:1071
+#: src/Admin/SettingsPage.php:1121
 msgid "Detection"
 msgstr "Sejbien"
 
-#: src/Admin/SettingsPage.php:1074
+#: src/Admin/SettingsPage.php:1124
 msgid "Region"
 msgstr "Reġjun"
 
-#: src/Admin/SettingsPage.php:1076
+#: src/Admin/SettingsPage.php:1126
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Postijiet, pajjiżi u istituzzjonijiet tar-reġjun tiegħek, wieħed għal kull linja; trailing * jaqbel ma' kwalunkwe tmiem. Avvenimenti urġenti hemmhekk (maltempati, qtugħ tad-dawl, emerġenzi kbar...) isiru aħbarijiet mill-inqas min-numru minimu ta' ħwienet. Vojt itfi r-regola."
 
-#: src/Admin/SettingsPage.php:1077
+#: src/Admin/SettingsPage.php:1127
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
-#: src/Admin/SettingsPage.php:1078
+#: src/Admin/SettingsPage.php:1128
 msgid "show as a scrolling line below the header of every page"
 msgstr "turi bħala linja li tiskrollja taħt l-intestatura ta' kull paġna"
 
-#: src/Admin/SettingsPage.php:1079
+#: src/Admin/SettingsPage.php:1129
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Inkella kullimkien bil-blokk \"Breaking news\" jew is-shortcode [factchecker_breaking]; żid style=\"ticker\" biex turi l-linja ta 'scrolling hemmhekk."
 
-#: src/Admin/SettingsPage.php:1104
+#: src/Admin/SettingsPage.php:1154
 msgid "Search settings"
 msgstr "Fittex settings"
 
-#: src/Admin/SettingsPage.php:1104
+#: src/Admin/SettingsPage.php:1154
 msgid "Search settings …"
 msgstr "Fittex settings..."
 
@@ -2541,12 +2712,6 @@ msgstr "Lingwa (eż. de)"
 msgid "Funding"
 msgstr "Finanzjament"
 
-#: src/Admin/SourcesAdmin.php:532
-#: src/Publish/Renderer.php:807
-#: src/Publish/Renderer.php:816
-msgid "Type"
-msgstr "Tip"
-
 #: src/Admin/SourcesAdmin.php:534
 msgid "Role"
 msgstr "Rwol"
@@ -2657,12 +2822,6 @@ msgstr "Klassifikazzjoni"
 #: src/Admin/SourcesAdmin.php:627
 msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
 msgstr "Sorsi siguri huma sorsi primarji uffiċjali bħal pulizija, awtoritajiet, qrati jew uffiċċji tal-istatistika. Dak li jikkonferma sors assigurat jgħodd bħala ppruvat fil-kontroll; jekk midja oħra tikkontradixxiha, dan ikun immarkat."
-
-#: src/Admin/SourcesAdmin.php:628
-#: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:329
-msgid "Reason"
-msgstr "Raġuni"
 
 #: src/Admin/SourcesAdmin.php:628
 msgid "e.g. state police, official press releases"
@@ -3094,10 +3253,12 @@ msgid "Last %d days"
 msgstr "L-aħħar %d ijiem"
 
 #: src/Admin/StatsPage.php:180
+#: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "It-taqsimiet kollha"
 
 #: src/Admin/StatsPage.php:184
+#: assets/home-feed-block.js:85
 msgid "Show"
 msgstr "Uri"
 
@@ -3194,7 +3355,7 @@ msgstr "Pretensjonijiet ikkonfermati"
 
 #: src/Admin/StatsPage.php:285
 #: src/Admin/StatsPage.php:291
-#: src/Check/ClaimStatus.php:72
+#: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:175
 msgid "Covered"
 msgstr "Mgħottija"
@@ -3206,7 +3367,7 @@ msgstr "Parzjalment"
 
 #: src/Admin/StatsPage.php:285
 #: src/Admin/StatsPage.php:291
-#: src/Check/ClaimStatus.php:76
+#: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
 #: src/Display/SidebarWidget.php:193
 msgid "Not verifiable"
@@ -3390,11 +3551,6 @@ msgstr "Għal siti mingħajr RSS: mappa tas-sit, mappa tas-sit tal-aħbarijiet j
 #: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Artikolu"
-
-#: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:361
-msgid "Time"
-msgstr "Ħin"
 
 #: src/Admin/WebSourcesAdmin.php:169
 msgid "new"
@@ -4041,51 +4197,52 @@ msgstr "Waqfa"
 msgid "Play"
 msgstr "Play"
 
-#: src/Check/Anchor.php:64
+#: src/Check/Anchor.php:72
 msgid "Classified as secured by an administrator."
 msgstr "Ikklassifikat bħala garantit minn amministratur."
 
 #. translators: %s: name of the authority or institution
-#: src/Check/Anchor.php:77
+#: src/Check/Anchor.php:85
 #, php-format
 msgid "Official source from the authority feeds: %s"
 msgstr "Sors uffiċjali mill-awtorità feeds: %s"
 
-#: src/Check/Anchor.php:178
+#: src/Check/Anchor.php:245
 msgid "authority"
 msgstr "awtorità"
 
-#: src/Check/CheckStage.php:42
+#: src/Check/CheckStage.php:43
 msgid "Check from this many outlets (secured sources are always checked)"
 msgstr "Iċċekkja minn dawn il-ħafna ħwienet (sorsi siguri huma dejjem iċċekkjati)"
 
-#: src/Check/CheckStage.php:43
+#: src/Check/CheckStage.php:44
 msgid "At most this many checks per run"
 msgstr "L-iktar dawn il-ħafna kontrolli għal kull ġirja"
 
-#: src/Check/CheckStage.php:44
+#: src/Check/CheckStage.php:45
 msgid "At most this many checks in 24 hours"
 msgstr "L-iktar dawn il-ħafna kontrolli f'24 siegħa"
 
-#: src/Check/CheckStage.php:237
+#: src/Check/CheckStage.php:316
+#: src/Check/CheckStage.php:403
 msgid "Event not found."
 msgstr "Avveniment ma nstabx."
 
-#: src/Check/ClaimStatus.php:73
+#: src/Check/ClaimStatus.php:74
 #: src/Display/SidebarWidget.php:181
 msgid "Partially covered"
 msgstr "Parzjalment kopert"
 
-#: src/Check/ClaimStatus.php:74
+#: src/Check/ClaimStatus.php:75
 #: src/Display/SidebarWidget.php:187
 msgid "Contradicted"
 msgstr "Kuntradit"
 
-#: src/Check/ClaimStatus.php:75
+#: src/Check/ClaimStatus.php:76
 msgid "Conflicting"
 msgstr "Konfliġġenti"
 
-#: src/Check/ClaimStatus.php:77
+#: src/Check/ClaimStatus.php:78
 msgid "Pending"
 msgstr "Pendenti"
 
@@ -4120,6 +4277,21 @@ msgstr "Kontradittorju"
 #: src/Check/Rating.php:34
 msgid "Held"
 msgstr "Miżmum"
+
+#: src/Check/Review.php:51
+msgid "Correct"
+msgstr "Korrett"
+
+
+#: src/Check/Review.php:52
+msgid "Wrong"
+msgstr "Ħażin"
+
+
+#: src/Check/Review.php:53
+msgid "Not checkable"
+msgstr "Ma jistax jiġi vverifikat"
+
 
 #: src/Connections/Gate.php:64
 msgid "Connection is switched off."
@@ -4406,17 +4578,9 @@ msgstr "parzjalment jappoġġja"
 msgid "No checked events match."
 msgstr "L-ebda avvenimenti ċċekkjati ma jaqblux."
 
-#. translators: %d: number of events in the accordion.
-#. translators: %d: number of events
-#: src/Display/EventList.php:340
-#: src/Focus/Page.php:159
-#, php-format
-msgid "%d event"
-msgid_plural "%d events"
-msgstr[0] "%d avveniment"
-msgstr[1] "%d avvenimenti"
-msgstr[2] "%d avvenimenti"
-msgstr[3] "%d avvenimenti"
+#: src/Display/EventList.php:336
+msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
+msgstr "Konsistenza awtomatika u kontroll tal-evidenza fis-sorsi elenkati, mhux determinazzjoni indipendenti tal-verità."
 
 #. translators: %d: number of further events in the accordion.
 #: src/Display/EventList.php:358
@@ -4428,36 +4592,32 @@ msgstr[1] "%d aktar"
 msgstr[2] "%d aktar"
 msgstr[3] "%d aktar"
 
-#: src/Display/EventList.php:345
-msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
-msgstr "Konsistenza awtomatika u kontroll tal-evidenza fis-sorsi elenkati, mhux determinazzjoni indipendenti tal-verità."
-
-#: src/Display/EventList.php:361
+#: src/Display/EventList.php:378
 msgid "Claims backed"
 msgstr "Talbiet appoġġjati"
 
-#: src/Display/EventList.php:506
+#: src/Display/EventList.php:518
 #: src/Focus/Page.php:199
 #: src/Focus/Proposals.php:695
-#: src/Publish/Categories.php:203
+#: src/Publish/Categories.php:245
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Pajjiż"
 
-#: src/Display/EventList.php:508
+#: src/Display/EventList.php:520
 #: src/Focus/Page.php:196
 msgid "Filter events"
 msgstr "Iffiltra l-avvenimenti"
 
-#: src/Display/EventList.php:511
+#: src/Display/EventList.php:523
 #: src/Focus/Page.php:201
 #: src/Focus/Page.php:209
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Kollha"
 
-#: src/Display/EventList.php:517
+#: src/Display/EventList.php:529
 #: src/Focus/Page.php:214
 msgid "Filter"
 msgstr "Iffiltra"
@@ -4695,11 +4855,11 @@ msgstr "Għaxar persuni weġġgħu."
 msgid "The road was closed for three hours."
 msgstr "It-triq kienet magħluqa għal tliet sigħat."
 
-#: src/Display/Style.php:275
+#: src/Display/Style.php:313
 msgid "Light"
 msgstr "Dawl"
 
-#: src/Display/Style.php:276
+#: src/Display/Style.php:314
 msgid "Dark"
 msgstr "Dlam"
 
@@ -4844,6 +5004,7 @@ msgid "Edit focus topic"
 msgstr "Editja s-suġġett tal-fokus"
 
 #: src/Focus/Focus.php:59
+#: assets/home-feed-block.js:108
 msgid "All focus topics"
 msgstr "Is-suġġetti kollha ta' fokus"
 
@@ -4905,6 +5066,16 @@ msgstr "Id-dħul iġib is-suġġetti ta' fokus kurrenti bħala sotto-entrati, l-
 #: src/Focus/Menu.php:198
 msgid "Add to menu"
 msgstr "Żid mal-menu"
+
+#. translators: %d: number of events
+#: src/Focus/Page.php:159
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d avveniment"
+msgstr[1] "%d avvenimenti"
+msgstr[2] "%d avvenimenti"
+msgstr[3] "%d avvenimenti"
 
 #. translators: %s: claims backed, e.g. 12/15
 #: src/Focus/Page.php:164
@@ -5234,8 +5405,9 @@ msgid "Waiting lists and last-run reports"
 msgstr "Listi ta’ stennija u rapporti ta’ l-aħħar"
 
 #: src/Maintenance/Reset.php:44
-msgid "Approval queue and the summaries of the last runs."
-msgstr "Kju ta' approvazzjoni u s-sommarji ta' l-aħħar ġirjiet."
+msgid "Approval queue, the summaries of the last runs and the run history."
+msgstr "Kju ta' approvazzjoni, is-sommarji tal-aħħar eżekuzzjonijiet u l-istorja tal-eżekuzzjonijiet."
+
 
 #: src/Maintenance/Reset.php:45
 msgid "Cost and usage counters"
@@ -5626,15 +5798,15 @@ msgstr "Sports"
 msgid "Regional"
 msgstr "Reġjonali"
 
-#: src/Publish/Categories.php:187
+#: src/Publish/Categories.php:229
 msgid "Ratings"
 msgstr "Klassifikazzjonijiet"
 
-#: src/Publish/Categories.php:202
+#: src/Publish/Categories.php:244
 msgid "Countries"
 msgstr "Pajjiżi"
 
-#: src/Publish/Categories.php:220
+#: src/Publish/Categories.php:262
 msgid "News"
 msgstr "Aħbarijiet"
 
@@ -5732,7 +5904,7 @@ msgid "Commons image"
 msgstr "Immaġni komuni"
 
 #: src/Publish/ImageRepair.php:226
-#: src/Publish/Images.php:429
+#: src/Publish/Images.php:438
 msgid "AI image"
 msgstr "Immaġini AI"
 
@@ -5830,124 +6002,124 @@ msgstr "ebda raġuni fil-kontroll"
 msgid "The first %d posts are listed."
 msgstr "L-ewwel %d postijiet huma elenkati."
 
-#: src/Publish/Images.php:53
+#: src/Publish/Images.php:55
 msgid "image of a source, otherwise an AI image, otherwise a Commons image"
 msgstr "immaġni ta' sors, inkella immaġni AI, inkella immaġni Commons"
 
-#: src/Publish/Images.php:54
+#: src/Publish/Images.php:56
 msgid "image of a source, otherwise a Commons image, otherwise an AI image"
 msgstr "immaġni ta' sors, inkella immaġni Commons, inkella immaġni AI"
 
-#: src/Publish/Images.php:55
+#: src/Publish/Images.php:57
 msgid "image of a source only"
 msgstr "immaġni ta’ sors biss"
 
-#: src/Publish/Images.php:56
+#: src/Publish/Images.php:58
 msgid "no featured images"
 msgstr "l-ebda immaġini dehru"
 
-#: src/Publish/Images.php:160
+#: src/Publish/Images.php:169
 msgid "Light mosaic"
 msgstr "Mużajk ħafif"
 
-#: src/Publish/Images.php:161
+#: src/Publish/Images.php:170
 msgid "Network (dark)"
 msgstr "Netwerk (skur)"
 
-#: src/Publish/Images.php:162
+#: src/Publish/Images.php:171
 msgid "Convergence (dark)"
 msgstr "Konverġenza (dlam)"
 
-#: src/Publish/Images.php:215
+#: src/Publish/Images.php:224
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: immaġni default"
 
-#: src/Publish/Images.php:218
+#: src/Publish/Images.php:227
 msgid "Neutral decorative image"
 msgstr "Immaġini dekorattivi newtrali"
 
-#: src/Publish/Images.php:401
+#: src/Publish/Images.php:410
 msgid "AI-generated image:"
 msgstr "Immaġini ġġenerata mill-AI:"
 
-#: src/Publish/Images.php:412
+#: src/Publish/Images.php:421
 msgid "AI-generated image, not a real photo."
 msgstr "Immaġini ġġenerata mill-AI, mhux ritratt reali."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:416
+#: src/Publish/Images.php:425
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Immaġni: %s (immaġni tas-sors, awtur tas-sid)"
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:433
+#: src/Publish/Images.php:442
 #, php-format
 msgid "Image: %s"
 msgstr "Immaġni: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:446
+#: src/Publish/Images.php:455
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Symbolbild. Ritratt: %1$s, %2$s, permezz ta' Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:456
+#: src/Publish/Images.php:465
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Symbolbild: %s"
 
-#: src/Publish/Images.php:470
+#: src/Publish/Images.php:479
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:472
+#: src/Publish/Images.php:481
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Symbolbild. Foto: %1$s, %2$s, permezz ta' %3$s"
 
-#: src/Publish/Images.php:906
+#: src/Publish/Images.php:1055
 msgid "The AI mark could not be added to the image."
 msgstr "Il-marka AI ma setgħetx tiżdied mal-immaġni."
 
-#: src/Publish/Images.php:916
+#: src/Publish/Images.php:1065
 msgid "The image service returned no usable image."
 msgstr "Is-servizz tal-immaġni ma rritorna l-ebda immaġni li tista' tintuża."
 
-#: src/Publish/Publisher.php:40
+#: src/Publish/Publisher.php:41
 msgid "publish only after the AI check"
 msgstr "tippubblika biss wara l-kontroll AI"
 
-#: src/Publish/Publisher.php:41
+#: src/Publish/Publisher.php:42
 msgid "publish at once, the check is added later"
 msgstr "tippubblika f'daqqa, il-kontroll huwa miżjud aktar tard"
 
-#: src/Publish/Publisher.php:42
+#: src/Publish/Publisher.php:43
 msgid "create as draft, editors publish"
 msgstr "toħloq bħala abbozz, l-edituri jippubblikaw"
 
-#: src/Publish/Publisher.php:64
+#: src/Publish/Publisher.php:65
 msgid "as before, with a notice when only teasers were available"
 msgstr "bħal qabel, b'avviż meta teasers biss kienu disponibbli"
 
-#: src/Publish/Publisher.php:65
+#: src/Publish/Publisher.php:66
 msgid "only when at least one outlet gave its full text"
 msgstr "biss meta mill-inqas ħanut wieħed ta t-test sħiħ tiegħu"
 
-#: src/Publish/Publisher.php:66
+#: src/Publish/Publisher.php:67
 msgid "only when at least two outlets report and one of them gave its full text"
 msgstr "biss meta mill-inqas żewġ ħwienet jirrappurtaw u wieħed minnhom ta t-test sħiħ tiegħu"
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:333
+#: src/Publish/Publisher.php:336
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr "Il-ħwienet jagħtu numri differenti (%1$s): %2$s."
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:339
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Kont differenti: \"%1$s\" kontra \"%2$s\""
@@ -6113,10 +6285,6 @@ msgstr "Matriċi ta' evidenza"
 msgid "Which source supports or contradicts which claim."
 msgstr "Liema sors jappoġġja jew jikkontradixxi liema talba."
 
-#: src/Publish/Renderer.php:718
-msgid "Claim"
-msgstr "Talba"
-
 #. translators: %d: number of further sources
 #: src/Publish/Renderer.php:724
 #, php-format
@@ -6201,21 +6369,21 @@ msgstr "Neħħi l-postijiet tal-avvenimenti duplikati"
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Jekk jeżistu diversi postijiet għal avveniment wieħed, iżomm l-eqdem u jċaqlaq l-oħrajn lejn it-Trash (jistgħu jiġu restawrati). Il-postijiet ta' segwitu u l-postijiet li editjt lilek innifsek jinżammu."
 
-#: src/Publish/Repair.php:254
+#: src/Publish/Repair.php:259
 msgid "Repair existing posts"
 msgstr "Tiswija postijiet eżistenti"
 
-#: src/Publish/Repair.php:255
+#: src/Publish/Repair.php:260
 msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
 msgstr "Xejn hawn ma jimxi waħdu. Preview l-ewwel, imbagħad applika. Il-postijiet li editjt lilek innifsek jinqabżu."
 
-#: src/Publish/Repair.php:273
-#: src/Publish/Repair.php:283
+#: src/Publish/Repair.php:284
+#: src/Publish/Repair.php:288
 msgid "Apply"
 msgstr "Applika"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:278
+#: src/Publish/Repair.php:297
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -6225,7 +6393,7 @@ msgstr[2] "%d post ikkoreġuti."
 msgstr[3] "%d post ikkoreġuti."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:281
+#: src/Publish/Repair.php:300
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -6272,6 +6440,101 @@ msgstr "Ikkalkula rapporti relatati"
 #: src/Related/Related.php:321
 msgid "Calculates the related reports of posts that have none stored yet, 40 posts per click; repeat until nothing is left."
 msgstr "Jikkalkula r-rapporti relatati ta 'postijiet li għadhom ma ġewx maħżuna, 40 post għal kull klikk; irrepeti sakemm ma jibqa xejn."
+
+#: src/Run/RunLog.php:30
+msgid "Fetch"
+msgstr "Ġbir"
+
+
+#: src/Run/RunLog.php:31
+msgid "Grouping"
+msgstr "Ipprogrammar"
+
+
+#: src/Run/RunLog.php:46
+msgid "sources"
+msgstr "sorsi"
+
+
+#: src/Run/RunLog.php:47
+msgid "new reports"
+msgstr "aħbarijiet ġodda"
+
+
+#: src/Run/RunLog.php:48
+msgid "updated reports"
+msgstr "aħbarijiet aġġornati"
+
+
+#: src/Run/RunLog.php:49
+msgid "article texts"
+msgstr "testi tal-artikli"
+
+
+#: src/Run/RunLog.php:50
+msgid "removed reports"
+msgstr "aħbarijiet imneħħija"
+
+
+#: src/Run/RunLog.php:53
+msgid "reports"
+msgstr "aħbarijiet"
+
+
+#: src/Run/RunLog.php:54
+msgid "events"
+msgstr "avvenimenti"
+
+
+#: src/Run/RunLog.php:55
+msgid "borderline cases decided by the AI"
+msgstr "każijiet ta' fruntiera deċiżi mill-AI"
+
+
+#: src/Run/RunLog.php:56
+msgid "alerts assigned"
+msgstr "twissijiet assenjati"
+
+
+#: src/Run/RunLog.php:59
+msgid "marks ended"
+msgstr "marki mitmuma"
+
+
+#: src/Run/RunLog.php:60
+msgid "provisional posts retried"
+msgstr "postijiet proviżorji mġarrba mill-ġdid"
+
+
+#: src/Run/RunLog.php:63
+msgid "checked"
+msgstr "ivverifikati"
+
+
+#: src/Run/RunLog.php:64
+msgid "held"
+msgstr "miżmuma lura"
+
+
+#: src/Run/RunLog.php:65
+msgid "errors"
+msgstr "żbalji"
+
+
+#: src/Run/RunLog.php:68
+msgid "created"
+msgstr "maħluqa"
+
+
+#: src/Run/RunLog.php:69
+msgid "updated"
+msgstr "aġġornati"
+
+
+#: src/Run/RunLog.php:70
+msgid "follow-ups"
+msgstr "segwiet"
+
 
 #: src/Run/Triggers.php:126
 msgid "Run finished."
@@ -6596,6 +6859,7 @@ msgid "Grid"
 msgstr "Grid"
 
 #: assets/focus-block.js:198
+#: assets/home-feed-block.js:60
 msgid "Cards"
 msgstr "Karti"
 
@@ -6604,6 +6868,7 @@ msgid "Columns (grid)"
 msgstr "Kolonni (grilja)"
 
 #: assets/focus-block.js:201
+#: assets/home-feed-block.js:70
 msgid "Show picture"
 msgstr "Uri stampa"
 
@@ -6624,6 +6889,7 @@ msgid "Round"
 msgstr "Round"
 
 #: assets/focus-block.js:207
+#: assets/home-feed-block.js:75
 msgid "Show title"
 msgstr "Uri t-titlu"
 
@@ -6642,6 +6908,61 @@ msgstr "Uri d-data tal-aħħar rapport"
 #: assets/focus-block.js:215
 msgid "Overview of the focus topics with pictures, titles and counters."
 msgstr "Ħarsa ġenerali lejn is-suġġetti fokus bi stampi, titoli u counters."
+
+#: assets/home-feed-block.js:18
+msgid "Front page feed"
+msgstr "Feed tal-paġna ewlenija"
+
+
+#: assets/home-feed-block.js:19
+msgid "Rows of cards and lists with the latest reports."
+msgstr "Ringieli ta' kards u listi bl-aħħar aħbarijiet."
+
+
+#: assets/home-feed-block.js:43
+msgid "Rows"
+msgstr "Ringieli"
+
+
+#: assets/home-feed-block.js:45
+msgid "Number of rows"
+msgstr "Numru ta' ringieli"
+
+
+#: assets/home-feed-block.js:52
+msgid "Cycle of rows"
+msgstr "Ċiklu tar-ringieli"
+
+
+#: assets/home-feed-block.js:55
+msgid "One row per entry: cards3 for three cards, list5 for five list lines. The cycle repeats until the number of rows is reached."
+msgstr "Entrata waħda għal kull ringiela: cards3 għal tliet kards, list5 għal ħames linji tal-lista. Iċ-ċiklu jirrepeti sakemm jintlaħaq in-numru ta' ringieli."
+
+
+#: assets/home-feed-block.js:62
+msgid "Columns"
+msgstr "Kolonni"
+
+
+#: assets/home-feed-block.js:67
+msgid "0 keeps the default look: three columns, four cards side by side."
+msgstr "0 iżomm id-dehra awtomatika: tliet kolonni, erba' kards ħdejn xulxin."
+
+
+#: assets/home-feed-block.js:80
+msgid "Subtitle"
+msgstr "Sottotitolu"
+
+
+#: assets/home-feed-block.js:84
+msgid "Automatic: lists only"
+msgstr "Awtomatiku: listi biss"
+
+
+#: assets/home-feed-block.js:90
+msgid "Show date"
+msgstr "Uri d-data"
+
 
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
