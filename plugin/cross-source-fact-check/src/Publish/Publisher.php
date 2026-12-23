@@ -313,6 +313,7 @@ final class Publisher {
 			}
 			$claims[] = array(
 				'text'     => $c->claim,
+				'kind'     => (string) ( $c->kind ?? '' ) ?: 'tatsache',
 				'rating'   => $c->rating,
 				'flags'    => array_filter( explode( ',', (string) $c->flags ) ),
 				'evidence' => $evidence,
