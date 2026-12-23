@@ -37,7 +37,7 @@ final class WpResetBackend implements ResetBackend {
 	private const TABLES = array(
 		'events'   => array( 'events', 'checks', 'claims', 'evidence' ),
 		'articles' => array( 'articles', 'pairs' ),
-		'stats'    => array( 'stats', 'stat_pairs' ),
+		'stats'    => array( 'stats', 'stat_pairs', 'stat_claims', 'stat_clusters' ),
 	);
 
 	/**

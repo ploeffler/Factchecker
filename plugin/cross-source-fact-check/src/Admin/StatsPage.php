@@ -27,6 +27,13 @@ final class StatsPage {
 	public const SLUG = 'factchecker-stats';
 
 	/**
+	 * Default period of the evaluation and the longer period for a comparison (#116, Peter 23.12.2026).
+	 */
+	public const DAYS_DEFAULT = 30;
+	public const DAYS_COMPARE = 90;
+	public const PERIODS      = array( 7, self::DAYS_DEFAULT, self::DAYS_COMPARE );
+
+	/**
 	 * Registers the menu and the actions.
 	 */
 	public static function register(): void {
@@ -43,14 +50,14 @@ final class StatsPage {
 	}
 
 	/**
-	 * Period from the request: 7, 30 or 90 days ending yesterday.
+	 * Period from the request: one of PERIODS, ending yesterday. Anything else uses the default of 30 days.
 	 *
 	 * @param int $days Days.
 	 * @param int $now  Time.
 	 * @return array{0:string,1:string,2:int} From, to, days.
 	 */
 	public static function period( int $days, int $now ): array {
-		$days = in_array( $days, array( 7, 30, 90 ), true ) ? $days : 30;
+		$days = in_array( $days, self::PERIODS, true ) ? $days : self::DAYS_DEFAULT;
 		return array( gmdate( 'Y-m-d', $now - $days * DAY_IN_SECONDS ), gmdate( 'Y-m-d', $now - DAY_IN_SECONDS ), $days );
 	}
 
@@ -85,7 +92,7 @@ final class StatsPage {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'cross-source-fact-check' ), 403 );
 		}
 		check_admin_referer( 'factchecker_stats_csv' );
-		$days    = isset( $_GET['days'] ) ? (int) $_GET['days'] : 30;
+		$days    = isset( $_GET['days'] ) ? (int) $_GET['days'] : self::DAYS_DEFAULT;
 		$ressort = isset( $_GET['ressort'] ) ? sanitize_text_field( wp_unslash( $_GET['ressort'] ) ) : '';
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
@@ -115,7 +122,7 @@ final class StatsPage {
 			return;
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only filters.
-		$days    = isset( $_GET['days'] ) ? (int) $_GET['days'] : 30;
+		$days    = isset( $_GET['days'] ) ? (int) $_GET['days'] : self::DAYS_DEFAULT;
 		$ressort = isset( $_GET['ressort'] ) ? sanitize_text_field( wp_unslash( $_GET['ressort'] ) ) : '';
 		$sort    = isset( $_GET['sort'] ) ? sanitize_key( wp_unslash( $_GET['sort'] ) ) : 'articles';
 		$desc    = ! isset( $_GET['dir'] ) || 'asc' !== $_GET['dir'];
@@ -173,7 +180,7 @@ final class StatsPage {
 			self::render_source( $source, $from, $to, $rows );
 		}
 		echo '<form method="get"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><select name="days">';
-		foreach ( array( 7, 30, 90 ) as $d ) {
+		foreach ( self::PERIODS as $d ) {
 			/* translators: %d: days */
 			echo '<option value="' . (int) $d . '"' . selected( $days, $d, false ) . '>' . esc_html( sprintf( __( 'Last %d days', 'cross-source-fact-check' ), $d ) ) . '</option>';
 		}

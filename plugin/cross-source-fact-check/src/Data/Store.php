@@ -656,8 +656,97 @@ final class Store {
 				);
 			}
 		}
+		$details  = isset( $check['details'] ) ? (array) json_decode( (string) $check['details'], true ) : array();
+		$day      = gmdate( 'Y-m-d', (int) ( $check['started_at'] ?? 0 ) ?: time() );
+		$articles = self::articles_of( array( $event_id ) )[ $event_id ] ?? array();
+		self::save_stat_claims( $event_id, $check_id, $day, $claims, $articles );
+		self::save_stat_clusters( $event_id, $check_id, $day, (array) ( $details['clusters'] ?? array() ), $articles );
 		$wpdb->update( Schema::table( 'events' ), $event + array( 'check_id' => $check_id ), array( 'id' => $event_id ) );
 		return $check_id;
+	}
+
+	/**
+	 * Stores the durable per-claim and per-source result of a check. Articles and check logs are deleted
+	 * after their retention, so the figures of #116 cannot be recomputed from them later.
+	 *
+	 * @param int                            $event_id Event id.
+	 * @param int                            $check_id Check id.
+	 * @param string                         $day      Date Y-m-d (UTC).
+	 * @param array<int,array<string,mixed>> $claims   Rated claims with evidence.
+	 * @param object[]                       $articles Articles of the event, to map article ids to source ids.
+	 */
+	private static function save_stat_claims( int $event_id, int $check_id, string $day, array $claims, array $articles ): void {
+		global $wpdb;
+		$table = Schema::table( 'stat_claims' );
+		$wpdb->delete( $table, array( 'event_id' => $event_id ) );
+		$sources = array();
+		foreach ( $articles as $article ) {
+			$sources[ (int) $article->id ] = (int) ( $article->source_id ?? 0 );
+		}
+		$ratings = array();
+		foreach ( $claims as $claim ) {
+			$key             = Review::key( $event_id, (string) ( $claim['text'] ?? '' ) );
+			$ratings[ $key ] = (string) ( $claim['rating'] ?? '' );
+			foreach ( (array) ( $claim['evidence'] ?? array() ) as $item ) {
+				$wpdb->insert(
+					$table,
+					array(
+						'day'         => $day,
+						'event_id'    => $event_id,
+						'check_id'    => $check_id,
+						'claim_key'   => $key,
+						'source_id'   => $sources[ (int) ( $item['source_id'] ?? 0 ) ] ?? (int) ( $item['source_id'] ?? 0 ),
+						'rating'      => $ratings[ $key ],
+						'stance'      => (string) ( $item['stance'] ?? '' ),
+						'quote_found' => 1,
+					)
+				);
+			}
+		}
+	}
+
+	/**
+	 * Stores which article of an event belonged to which similarity cluster, with the times needed to tell
+	 * the template (oldest) from the copies later, after the articles themselves are deleted.
+	 *
+	 * @param int              $event_id Event id.
+	 * @param int              $check_id Check id.
+	 * @param string           $day      Date Y-m-d (UTC).
+	 * @param array<mixed,int> $clusters Cluster number by article id.
+	 * @param object[]         $articles Articles of the event.
+	 */
+	private static function save_stat_clusters( int $event_id, int $check_id, string $day, array $clusters, array $articles ): void {
+		global $wpdb;
+		$table = Schema::table( 'stat_clusters' );
+		$wpdb->delete( $table, array( 'event_id' => $event_id ) );
+		if ( ! $clusters ) {
+			return;
+		}
+		$by_id = array();
+		foreach ( $articles as $article ) {
+			$by_id[ (int) $article->id ] = $article;
+		}
+		foreach ( $clusters as $article_id => $cluster ) {
+			$article_id = (int) $article_id;
+			if ( ! isset( $by_id[ $article_id ] ) ) {
+				continue;
+			}
+			$article = $by_id[ $article_id ];
+			$wpdb->insert(
+				$table,
+				array(
+					'day'           => $day,
+					'event_id'      => $event_id,
+					'check_id'      => $check_id,
+					'article_id'    => $article_id,
+					'source_id'     => (int) ( $article->source_id ?? 0 ),
+					'publisher'     => mb_substr( (string) ( $article->publisher ?? '' ), 0, 190 ),
+					'cluster_no'    => (int) $cluster,
+					'published_at'  => (int) ( $article->published_at ?? 0 ),
+					'first_seen_at' => (int) ( $article->first_seen_at ?? 0 ),
+				)
+			);
+		}
 	}
 
 	/**
