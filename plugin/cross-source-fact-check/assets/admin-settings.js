@@ -212,6 +212,40 @@
 		render();
 	}
 
+	/* Image stages: sortable list, the default image stays the last row */
+	var stageList = form.querySelector('#fc-image-stages');
+	if (stageList) {
+		stageList.classList.add('fc-sortable');
+		var stagePreview = form.querySelector('#fc-image-preview');
+		var stageRows = function () { return $$('li.fc-stage', stageList); };
+		var drawStages = function () {
+			var all = stageRows(), parts = [];
+			all.forEach(function (li, i) {
+				var no = li.querySelector('.fc-stage-no');
+				if (no) { no.textContent = (i + 1) + '.'; }
+				var up = li.querySelector('.fc-stage-up');
+				var down = li.querySelector('.fc-stage-down');
+				if (up) { up.disabled = i === 0; }
+				if (down) { down.disabled = i >= all.length - 2; }
+				var box = li.querySelector('input[type="checkbox"]');
+				if (box && box.checked) { parts.push((i + 1) + '. ' + li.getAttribute('data-name')); }
+			});
+			if (stagePreview) { stagePreview.textContent = parts.join(' \u2192 '); }
+		};
+		stageList.addEventListener('click', function (e) {
+			var b = e.target.closest('.fc-stage-up, .fc-stage-down');
+			if (!b) { return; }
+			var li = b.closest('li.fc-stage'), all = stageRows(), i = all.indexOf(li);
+			var to = i + (b.classList.contains('fc-stage-up') ? -1 : 1);
+			if (to < 0 || to > all.length - 2) { return; }
+			stageList.insertBefore(li, to > i ? all[to].nextSibling : all[to]);
+			drawStages();
+			setDirty();
+		});
+		stageList.addEventListener('change', drawStages);
+		drawStages();
+	}
+
 	/* Unsaved changes */
 	function setDirty() {
 		dirty = true;

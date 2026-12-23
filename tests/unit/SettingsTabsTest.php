@@ -4,6 +4,7 @@ namespace Factchecker\Tests;
 use Factchecker\Admin\SettingsPage;
 use Factchecker\Focus\Reassign;
 use Factchecker\Publish\ImageRepair;
+use Factchecker\Publish\Images;
 use Factchecker\Publish\Repair;
 use PHPUnit\Framework\TestCase;
 
@@ -48,6 +49,39 @@ final class SettingsTabsTest extends TestCase {
 		if ( ! function_exists( 'get_term_meta' ) ) {
 			eval( 'function get_term_meta( $id, $key = "", $single = false ) { return ""; }' );
 		}
+	}
+
+	/**
+	 * The sortable list of the image stages lives inside the settings form: it must print no form of its own,
+	 * and the default image must stay the last row.
+	 */
+	public function test_the_image_stage_list_prints_no_form_and_keeps_the_default_image_last(): void {
+		update_option( Images::STAGES_OPTION, array( 'focus' => true, 'ai' => true, 'source' => true, 'commons' => false ) );
+		$html = $this->stages_html();
+		$this->assertStringNotContainsString( '<form', $html, 'a form here would sit inside the settings form' );
+		$this->assertStringNotContainsString( '</form', $html );
+		$this->assertStringContainsString( 'id="fc-image-stages"', $html );
+		$this->assertStringContainsString( 'fc-stage-up', $html );
+		$this->assertStringContainsString( 'fc-stage-down', $html );
+		$this->assertLessThan( (int) strpos( $html, 'data-stage="ai"' ), (int) strpos( $html, 'data-stage="focus"' ), 'the stored order decides' );
+		$this->assertGreaterThan( (int) strrpos( $html, 'data-stage="' ), (int) strpos( $html, 'fc-stage-fixed' ), 'the default image is the last row' );
+		$this->assertStringContainsString( 'checked disabled', $html, 'the default image cannot be switched off' );
+		$this->assertStringContainsString( esc_html( Images::preview() ), $html );
+	}
+
+	public function test_the_stage_list_script_never_moves_the_fixed_last_row(): void {
+		$js = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/admin-settings.js' );
+		$this->assertStringContainsString( "form.querySelector('#fc-image-stages')", $js );
+		$this->assertStringContainsString( 'all.length - 2', $js, 'the last row is fixed and has no arrows' );
+		$this->assertStringContainsString( 'fc-image-preview', $js, 'the preview follows the list' );
+	}
+
+	private function stages_html(): string {
+		$method = new \ReflectionMethod( SettingsPage::class, 'stages_row' );
+		$method->setAccessible( true );
+		ob_start();
+		$method->invoke( null );
+		return (string) ob_get_clean();
 	}
 
 	/**

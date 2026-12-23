@@ -7,6 +7,9 @@ final class SettingsPageTest extends TestCase {
 
 	protected function setUp(): void {
 		factchecker_test_reset();
+		if ( ! function_exists( 'checked' ) ) {
+			eval( 'function checked( $a, $b = true, $echo = true ) { return (string) $a === (string) $b ? " checked=\"checked\"" : ""; }' );
+		}
 	}
 
 	public function test_the_four_presets_are_still_offered_and_saved(): void {
@@ -16,30 +19,30 @@ final class SettingsPageTest extends TestCase {
 		$this->assertStringContainsString( 'Images::modes()', $src );
 	}
 
-	public function test_stage_checkboxes_are_shown_in_the_fixed_order(): void {
-		$row = $this->stages_row_source();
-		$source  = strpos( $row, "'source'" );
-		$commons = strpos( $row, "'commons'" );
-		$ai      = strpos( $row, "'ai'" );
-		$this->assertNotFalse( $source );
-		$this->assertNotFalse( $commons );
-		$this->assertNotFalse( $ai );
-		$this->assertLessThan( $commons, $source, 'source image first' );
-		$this->assertLessThan( $ai, $commons, 'Commons before the AI scene' );
-		$this->assertStringContainsString( '1. Image of a source (only with approved image rights)', $row );
-		$this->assertStringContainsString( '2. Free image from Wikimedia Commons', $row );
-		$this->assertStringContainsString( '3. AI scene', $row );
-		$this->assertStringContainsString( '4. Default image (always at the end)', $row );
-		$this->assertStringContainsString( 'Images::STAGES_OPTION', $row );
-		$this->assertStringContainsString( 'checked disabled', $row, 'the default image is always the last stage' );
+	public function test_the_stage_list_follows_the_stored_order_and_the_default_image_stays_last(): void {
+		update_option( Images::STAGES_OPTION, array( 'ai' => true, 'source' => true, 'commons' => false, 'focus' => false ) );
+		$html = $this->stages_html();
+		$this->assertStringContainsString( 'id="fc-image-stages"', $html, 'the sortable list' );
+		$this->assertStringContainsString( 'fc-stage-up', $html );
+		$this->assertStringContainsString( 'fc-stage-down', $html );
+		$this->assertLessThan( (int) strpos( $html, 'data-stage="source"' ), (int) strpos( $html, 'data-stage="ai"' ), 'the stored order decides' );
+		$this->assertGreaterThan( (int) strrpos( $html, 'data-stage="' ), (int) strpos( $html, 'fc-stage-fixed' ), 'the default image is the last row' );
+		$this->assertStringContainsString( 'checked disabled', $html, 'the default image cannot be switched off' );
+		$this->assertStringContainsString( 'name="' . Images::STAGES_OPTION . '[ai]"', $html );
 	}
 
-	public function test_stage_checkboxes_are_registered_and_saved_as_booleans(): void {
+	public function test_the_stage_list_shows_the_chain_as_preview(): void {
+		$html = $this->stages_html();
+		$this->assertStringContainsString( 'fc-stage-preview', $html );
+		$this->assertStringContainsString( esc_html( Images::preview() ), $html );
+		$this->assertStringContainsString( 'Default image', $html );
+	}
+
+	public function test_the_stage_list_is_registered_and_saved_as_booleans(): void {
 		$this->assertSame(
 			array(
 				'source'  => true,
 				'commons' => false,
-				'ai'      => false,
 			),
 			SettingsPage::sanitize_stages(
 				array(
@@ -48,14 +51,7 @@ final class SettingsPageTest extends TestCase {
 				)
 			)
 		);
-		$this->assertSame(
-			array(
-				'source'  => false,
-				'commons' => false,
-				'ai'      => false,
-			),
-			SettingsPage::sanitize_stages( 'not an array' )
-		);
+		$this->assertSame( array(), SettingsPage::sanitize_stages( 'not an array' ) );
 		$saved = SettingsPage::sanitize_stages(
 			array(
 				'source'  => '1',
@@ -72,7 +68,36 @@ final class SettingsPageTest extends TestCase {
 				'focus'   => true,
 			),
 			Images::stages(),
-			'the focus stage has no checkbox yet and follows the preset'
+			'the focus stage has no checkbox in an old form and follows the preset'
+		);
+	}
+
+	public function test_the_submitted_order_counts_and_unknown_stages_are_dropped(): void {
+		$this->assertSame(
+			array(
+				'ai'      => true,
+				'source'  => true,
+				'commons' => false,
+			),
+			SettingsPage::sanitize_stages(
+				array(
+					'ai'      => '1',
+					'source'  => '1',
+					'commons' => '0',
+				)
+			),
+			'the order of the form is the order of the chain'
+		);
+		$this->assertSame(
+			array( 'source' => true ),
+			SettingsPage::sanitize_stages(
+				array(
+					'default' => '1',
+					'unknown' => '1',
+					'source'  => '1',
+				)
+			),
+			'only known stages; the default image is no stage of the list'
 		);
 	}
 
@@ -94,13 +119,18 @@ final class SettingsPageTest extends TestCase {
 		$this->assertArrayHasKey( Images::MODE_OPTION, $GLOBALS['fc_registered_settings'] );
 	}
 
-	private function stages_row_source(): string {
-		$src   = $this->settings_source();
-		$start = strpos( $src, 'private static function stages_row' );
-		$this->assertNotFalse( $start );
-		$end = strpos( $src, 'private static function tab_images', $start );
-		$this->assertNotFalse( $end );
-		return substr( $src, $start, $end - $start );
+	public function test_a_preset_fills_the_list_in_its_own_order(): void {
+		$src = $this->settings_source();
+		$this->assertStringContainsString( 'wp_json_encode( Images::presets() )', $src );
+		$this->assertStringContainsString( 'list.insertBefore( row, fixed )', $src, 'a preset reorders the rows, the default image stays last' );
+	}
+
+	private function stages_html(): string {
+		$method = new \ReflectionMethod( SettingsPage::class, 'stages_row' );
+		$method->setAccessible( true );
+		ob_start();
+		$method->invoke( null );
+		return (string) ob_get_clean();
 	}
 
 	private function settings_source(): string {
