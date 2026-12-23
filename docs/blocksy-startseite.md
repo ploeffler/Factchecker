@@ -24,9 +24,9 @@ folgenden Angaben beziehen sich auf diese Version.
 
 - **Statische Startseite:** Blocksy hat kein `front-page.php`. Eine statische
   Startseite läuft über `page.php` → `template-parts/single.php`. Dort gilt
-  `blocksy:single:canvas:custom-output` (Zeile 25, seit 2.1.47). Dieses Paket
-  deckt nur die Startseite mit den neuesten Beiträgen ab; die Einzelseite ist
-  P19-17.
+  `blocksy:single:canvas:custom-output` (Zeile 24 bis 27, seit 2.1.47). Dieses
+  Paket deckt nur die Startseite mit den neuesten Beiträgen ab; die Einzelseite
+  ist P19-17 und steht in `docs/blocksy-einzelseite.md`.
 - **Nur der Container:** `blocksy:posts-listing:container:custom-output`
   (`inc/components/archive/helpers.php`, seit 2.1.47) ersetzt nur die
   Beitragsliste innerhalb des Containers. Hero und Sidebar bleiben. Für eine
