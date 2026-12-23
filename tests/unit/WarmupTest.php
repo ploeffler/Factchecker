@@ -2,6 +2,7 @@
 
 namespace Factchecker\Tests;
 
+use Factchecker\AI\AiException;
 use Factchecker\AI\OpenHands;
 use Factchecker\AI\Registry;
 use Factchecker\AI\Warmup;
@@ -13,17 +14,16 @@ require_once __DIR__ . '/Support/AiWpStubs.php';
 require_once __DIR__ . '/Support/WarmupWpStubs.php';
 
 /**
- * Warm-up at run start: planning, the three sandbox states and the stored state line.
- * Every server answer is mocked; nothing is sent to a real service.
+ * Warm-up at run start: the wake-up runs before the stages, the three sandbox states
+ * and the stored state line. Every server answer is mocked; nothing is sent to a real
+ * service.
  */
 final class WarmupTest extends TestCase {
 
 	protected function setUp(): void {
 		factchecker_test_reset();
-		$GLOBALS['fc_ai_calls']  = array();
-		$GLOBALS['fc_scheduled'] = array();
-		$GLOBALS['fc_spawned']   = 0;
-		$GLOBALS['fc_ai_http']   = static function (): array {
+		$GLOBALS['fc_ai_calls'] = array();
+		$GLOBALS['fc_ai_http']  = static function (): array {
 			throw new \RuntimeException( 'No HTTP call expected in this test.' );
 		};
 		Registry::register();
@@ -103,9 +103,9 @@ final class WarmupTest extends TestCase {
 		}
 	}
 
-	public function test_sleeping_sandbox_is_woken_without_waiting(): void {
+	public function test_sleeping_sandbox_is_woken_before_the_stages(): void {
 		$this->server( 'PAUSED' );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 
 		$this->assertSame( OpenHands::WAKE_SLEEPING, $state['state'] );
@@ -121,7 +121,7 @@ final class WarmupTest extends TestCase {
 
 	public function test_running_sandbox_is_only_read(): void {
 		$this->server( 'RUNNING' );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 
 		$this->assertSame( OpenHands::WAKE_RUNNING, $state['state'] );
@@ -133,7 +133,7 @@ final class WarmupTest extends TestCase {
 
 	public function test_starting_sandbox_is_only_read(): void {
 		$this->server( 'STARTING' );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 
 		$this->assertSame( OpenHands::WAKE_STARTING, $state['state'] );
@@ -144,7 +144,7 @@ final class WarmupTest extends TestCase {
 
 	public function test_missing_sandbox_is_reported_and_nothing_is_created(): void {
 		delete_option( OpenHands::OPT_CONVERSATION );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 		$this->assertSame( array(), $this->calls() );
 		$this->assertSame( OpenHands::WAKE_MISSING, $state['state'] );
@@ -155,7 +155,7 @@ final class WarmupTest extends TestCase {
 		$GLOBALS['fc_ai_calls'] = array();
 		update_option( OpenHands::OPT_CONVERSATION, 'conv-1' );
 		$this->server( 'PAUSED', 404 );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 		$this->assertSame( array( 'GET' ), $this->methods() );
 		$this->assertSame( OpenHands::WAKE_MISSING, $state['state'] );
@@ -164,7 +164,7 @@ final class WarmupTest extends TestCase {
 
 		$GLOBALS['fc_ai_calls'] = array();
 		$this->server( 'MISSING' );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 		$this->assertSame( OpenHands::WAKE_MISSING, $state['state'] );
 		$this->assertStringContainsString( 'in state missing', Warmup::text( $state ) );
@@ -173,7 +173,7 @@ final class WarmupTest extends TestCase {
 
 	public function test_missing_key_sends_nothing(): void {
 		$this->connect( OpenHands::id(), '' );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 
 		$this->assertSame( array(), $this->calls() );
@@ -184,7 +184,7 @@ final class WarmupTest extends TestCase {
 
 	public function test_failed_resume_is_stored_without_the_key(): void {
 		$this->server( 'PAUSED', 200, 500, array( 'error' => array( 'message' => 'bad oh-key-0123456789' ) ) );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$state = Warmup::state();
 
 		$this->assertSame( Warmup::ERROR, $state['state'] );
@@ -194,53 +194,74 @@ final class WarmupTest extends TestCase {
 		$this->assertSame( 'bad', Warmup::kind( $state ) );
 	}
 
-	public function test_schedule_plans_one_background_step_without_calling_the_server(): void {
-		$before = time();
-		$this->assertTrue( Warmup::schedule( Runner::STAGES ) );
-		$this->assertArrayHasKey( Warmup::HOOK, $GLOBALS['fc_scheduled'] );
-		$this->assertGreaterThanOrEqual( $before, (int) $GLOBALS['fc_scheduled'][ Warmup::HOOK ] );
-		$this->assertSame( 1, $GLOBALS['fc_spawned'] );
+	public function test_the_wake_up_does_not_wait_long_for_the_server(): void {
+		$this->server( 'PAUSED' );
+		Warmup::before_stages( Runner::STAGES );
+
+		foreach ( $this->calls() as $call ) {
+			$this->assertSame( 10, (int) $call['args']['timeout'], 'the wake-up must not hold up the run' );
+		}
+	}
+
+	public function test_only_a_run_with_the_check_stage_wakes(): void {
+		$this->server( 'PAUSED' );
+
+		$this->assertFalse( Warmup::before_stages( array( 'fetch', 'publish' ) ) );
 		$this->assertSame( array(), $this->calls() );
 		$this->assertSame( array(), Warmup::state() );
 
-		$this->assertFalse( Warmup::schedule( Runner::STAGES ) );
-		$this->assertSame( 1, $GLOBALS['fc_spawned'] );
-		$this->assertSame( array(), $this->calls() );
+		$this->assertTrue( Warmup::before_stages( array( 'fetch', 'check' ) ) );
+		$this->assertSame( array( 'GET', 'POST' ), $this->methods() );
+		$this->assertSame( OpenHands::WAKE_SLEEPING, Warmup::state()['state'] );
 	}
 
-	public function test_schedule_needs_openhands_and_a_check_stage(): void {
+	public function test_a_run_without_openhands_does_not_wake(): void {
 		$this->connect( 'anthropic' );
-		$this->assertFalse( Warmup::schedule( Runner::STAGES ) );
-		$this->assertSame( array(), $GLOBALS['fc_scheduled'] );
-
-		$this->connect( OpenHands::id() );
-		$this->assertFalse( Warmup::schedule( array( 'fetch', 'publish' ) ) );
-		$this->assertSame( array(), $GLOBALS['fc_scheduled'] );
-		$this->assertTrue( Warmup::schedule( array( 'fetch', 'check' ) ) );
-		$this->assertArrayHasKey( Warmup::HOOK, $GLOBALS['fc_scheduled'] );
-		$this->assertSame( array(), $this->calls() );
-	}
-
-	public function test_run_does_nothing_when_openhands_is_not_active(): void {
-		$this->connect( 'anthropic' );
-		Warmup::run();
+		Warmup::before_stages( Runner::STAGES );
 		$this->assertSame( array(), $this->calls() );
 		$this->assertSame( array(), Warmup::state() );
 	}
 
-	public function test_runner_plans_the_wake_up_and_does_not_call_the_server(): void {
-		$this->assertTrue( Runner::run( 'test' ) );
-		$this->assertArrayHasKey( Warmup::HOOK, $GLOBALS['fc_scheduled'] );
-		$this->assertSame( 1, $GLOBALS['fc_spawned'] );
-		$this->assertSame( array(), $this->calls() );
-		$this->assertSame( array(), Warmup::state() );
+	public function test_runner_wakes_before_the_first_stage(): void {
+		$this->server( 'PAUSED' );
+		$during_fetch = array();
+		add_filter(
+			'factchecker_stage_fetch',
+			static function () use ( &$during_fetch ): void {
+				$during_fetch['calls'] = $GLOBALS['fc_ai_calls'];
+				$during_fetch['warm']  = Warmup::state();
+				$during_fetch['last']  = (int) get_option( Runner::LAST_RUN, 0 );
+			}
+		);
+
+		$this->assertTrue( Runner::run( 'test', array( 'fetch', 'check' ) ) );
+
+		$this->assertCount( 2, $during_fetch['calls'], 'the sandbox is woken before the feeds are fetched' );
+		$this->assertSame( OpenHands::WAKE_SLEEPING, $during_fetch['warm']['state'], 'the state is visible while the run is still going' );
+		$this->assertSame( 0, $during_fetch['last'], 'the wake-up runs before the stages and before the run is recorded' );
 		$this->assertGreaterThan( 0, (int) get_option( Runner::LAST_RUN, 0 ) );
 		$this->assertFalse( get_transient( 'factchecker_run_lock' ) );
 	}
 
-	public function test_register_hooks_the_cron_step(): void {
-		Warmup::register();
-		$this->assertNotEmpty( $GLOBALS['factchecker_test_filters'][ Warmup::HOOK ] ?? array() );
+	public function test_a_failed_wake_does_not_stop_the_run(): void {
+		$GLOBALS['fc_ai_http'] = static function (): array {
+			throw new AiException( 'network down for oh-key-0123456789' );
+		};
+		$ran = false;
+		add_filter(
+			'factchecker_stage_fetch',
+			static function () use ( &$ran ): void {
+				$ran = true;
+			}
+		);
+
+		$this->assertTrue( Runner::run( 'test', array( 'fetch', 'check' ) ) );
+
+		$state = Warmup::state();
+		$this->assertTrue( $ran, 'the stages still run' );
+		$this->assertSame( Warmup::ERROR, $state['state'] );
+		$this->assertStringContainsString( 'network down', (string) $state['error'] );
+		$this->assertStringNotContainsString( 'oh-key-0123456789', (string) $state['error'] );
 	}
 
 	public function test_state_line_is_empty_for_unknown_states(): void {

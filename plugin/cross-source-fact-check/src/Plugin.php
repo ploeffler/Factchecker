@@ -24,7 +24,6 @@ final class Plugin {
 		add_action( 'init', array( Sources\Folders::class, 'register' ) );
 		Data\Schema::maybe_install();
 		AI\Registry::register();
-		AI\Warmup::register();
 		Connections\Repository::register();
 		Connectors\Repository::register();
 		Fetch\Providers::register();

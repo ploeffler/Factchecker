@@ -50,6 +50,8 @@ final class OpenHands extends Base {
 	private const START_MIN = 60;
 	private const IDLE_MIN  = 60;
 	private const IDLE_MAX  = 1800;
+	/** Seconds one call of the wake-up at run start may take; it runs before the stages. */
+	private const WAKE_TIMEOUT = 10;
 
 	/**
 	 * Test hooks: replace sleeping and the clock.
@@ -557,12 +559,13 @@ final class OpenHands extends Base {
 	/**
 	 * Conversation record, or null when it no longer exists.
 	 *
-	 * @param string $id Conversation id.
+	 * @param string $id      Conversation id.
+	 * @param int    $timeout Seconds the record may take.
 	 * @return array<mixed>|null
 	 * @throws AiException On network errors.
 	 */
-	private function conversation( string $id ): ?array {
-		list( $status, $data ) = Http::request( 'GET', $this->base() . '/api/v1/app-conversations?ids=' . rawurlencode( $id ), $this->headers(), null, 30 );
+	private function conversation( string $id, int $timeout = 30 ): ?array {
+		list( $status, $data ) = Http::request( 'GET', $this->base() . '/api/v1/app-conversations?ids=' . rawurlencode( $id ), $this->headers(), null, $timeout );
 		if ( 404 === $status || 410 === $status ) {
 			return null;
 		}
@@ -661,7 +664,7 @@ final class OpenHands extends Base {
 				'error'  => '',
 			);
 		}
-		$conversation = $this->conversation( $id );
+		$conversation = $this->conversation( $id, self::WAKE_TIMEOUT );
 		if ( null === $conversation ) {
 			return array(
 				'state'  => self::WAKE_MISSING,
@@ -693,7 +696,7 @@ final class OpenHands extends Base {
 					'error'  => '',
 				);
 			}
-			Http::ok( 'POST', $this->base() . '/api/v1/sandboxes/' . rawurlencode( $sandbox ) . '/resume', $this->headers(), array(), 30 );
+			Http::ok( 'POST', $this->base() . '/api/v1/sandboxes/' . rawurlencode( $sandbox ) . '/resume', $this->headers(), array(), self::WAKE_TIMEOUT );
 			return array(
 				'state'  => self::WAKE_SLEEPING,
 				'status' => $status,

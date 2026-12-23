@@ -12,43 +12,31 @@ use Factchecker\Connections\Secrets;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Plans one background step at the start of a run that wakes the sandbox and
- * the anchor conversation. The run only plans the step; the wake-up call runs
- * in its own cron request, so the start of the sandbox runs beside fetching
- * the feeds instead of blocking the run.
+ * Wakes the sandbox and the anchor conversation at the start of a run, before
+ * the stages. Only the resume call is made; the start of the sandbox then runs
+ * in the background beside fetching the feeds instead of blocking the run.
+ *
+ * The wake-up runs inside the run and not on its own cron event: the documented
+ * stack turns WP-Cron off and runs due events only after the run, so a scheduled
+ * step would wake the sandbox too late to help.
  */
 final class Warmup {
 
-	public const HOOK   = 'factchecker_openhands_warmup';
 	public const OPTION = 'factchecker_openhands_warmup_state';
 
 	public const ERROR = 'error';
 
 	/**
-	 * Hooks the background step.
-	 */
-	public static function register(): void {
-		add_action( self::HOOK, array( self::class, 'run' ) );
-	}
-
-	/**
-	 * Plans the wake-up for the next cron request. Returns at once; no server is called here.
+	 * Wakes the sandbox right away when this run will check events.
 	 *
 	 * @param string[] $stages Stages the run will execute.
-	 * @return bool True when a step was planned.
+	 * @return bool True when the wake-up ran.
 	 */
-	public static function schedule( array $stages ): bool {
-		if ( ! in_array( 'check', $stages, true ) || ! self::wanted() || wp_next_scheduled( self::HOOK ) ) {
+	public static function before_stages( array $stages ): bool {
+		if ( ! in_array( 'check', $stages, true ) || ! self::wanted() ) {
 			return false;
 		}
-		if ( ! wp_schedule_single_event( time(), self::HOOK ) ) {
-			return false;
-		}
-		// A plain cron event waits for the next page view. Spawning the cron request now
-		// makes the sandbox wake while the run fetches the feeds.
-		if ( function_exists( 'spawn_cron' ) ) {
-			spawn_cron();
-		}
+		self::wake();
 		return true;
 	}
 
@@ -60,16 +48,14 @@ final class Warmup {
 	}
 
 	/**
-	 * Cron callback: wakes the sandbox once and stores the state for the backend.
+	 * Wakes the sandbox once and stores the state for the backend.
 	 */
-	public static function run(): void {
+	private static function wake(): void {
 		$connection = Registry::active_connection();
-		if ( OpenHands::id() !== $connection->driver ) {
-			return;
-		}
 		try {
 			$result = ( new OpenHands( $connection ) )->wake();
-		} catch ( AiException $e ) {
+		} catch ( \Throwable $e ) {
+			// Best effort: a failed wake-up must never stop the run.
 			$result = array(
 				'state'  => self::ERROR,
 				'status' => '',
