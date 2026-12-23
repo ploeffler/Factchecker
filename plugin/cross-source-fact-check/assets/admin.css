@@ -29,3 +29,22 @@
 .fc-style-frame { padding: 1em; border: 1px solid #c3c4c7; border-radius: 4px; background: #fff; color: #1d2327; max-height: 28em; overflow: auto; }
 .fc-style-frame-dark { background: #1d2327; color: #e6e6e6; }
 .fc-style-frame-label { margin: 0 0 .5em; font-size: 11px; text-transform: uppercase; opacity: .7; }
+
+/* Repair tools: tasks and buttons in the table, result of the last preview to its right. */
+.fc-repair-grid { display: grid; grid-template-columns: minmax(0, 50em) minmax(0, 1fr); gap: 24px; align-items: start; }
+.fc-repair-list .fc-repair-task { width: 100%; }
+.fc-repair-list .fc-repair-actions { width: 11em; vertical-align: top; }
+.fc-repair-actions .button { display: block; box-sizing: border-box; width: 100%; margin: 0 0 6px; text-align: center; }
+.fc-repair-fields { margin-top: 8px; }
+.fc-repair-fields label { display: inline-block; margin: 0 12px 4px 0; }
+.fc-repair-results { min-width: 0; }
+.fc-repair-results:empty { display: none; }
+.fc-repair-result-title { margin: 0 0 6px; }
+.fc-repair-results table { max-width: 100%; }
+@media (max-width: 1180px) {
+	.fc-repair-grid { grid-template-columns: minmax(0, 1fr); }
+	.fc-repair-list, .fc-repair-list tbody, .fc-repair-list tr, .fc-repair-list td { display: block; width: auto; }
+	.fc-repair-list .fc-repair-task, .fc-repair-list .fc-repair-actions { width: auto; }
+	.fc-repair-list tr + tr { border-top: 1px solid #c3c4c7; }
+	.fc-repair-list .fc-repair-actions { padding-top: 0; }
+}

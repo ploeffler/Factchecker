@@ -246,48 +246,66 @@ final class Repair {
 	}
 
 	/**
-	 * Markup of the section with the tasks, their previews and results.
+	 * Markup of the section with the tasks, their previews and results. The tasks
+	 * and their buttons form the left table; the result of the last preview sits
+	 * beside the table and fills the free width to its right.
 	 */
 	public static function render(): string {
 		self::forget_forms();
-		$last = get_transient( self::ACTION . '_' . get_current_user_id() );
-		$out  = '<div id="fc-repair" class="fc-repair"><h3>' . esc_html__( 'Repair existing posts', 'cross-source-fact-check' ) . '</h3>';
-		$out .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p><table class="widefat striped fc-repair-list" style="max-width:50em"><tbody>';
+		$last      = get_transient( self::ACTION . '_' . get_current_user_id() );
+		$last_task = is_array( $last ) ? (string) ( $last['task'] ?? '' ) : '';
+		$apply     = is_array( $last ) && ! empty( $last['apply'] );
+		$count     = is_array( $last ) ? (int) ( $last['count'] ?? 0 ) : 0;
+		$out       = '<div id="fc-repair" class="fc-repair"><h3>' . esc_html__( 'Repair existing posts', 'cross-source-fact-check' ) . '</h3>';
+		$out      .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p>';
+		$out      .= '<div class="fc-repair-grid"><table class="widefat striped fc-repair-list"><tbody>';
+		$result    = '';
 		foreach ( self::tasks() as $key => $task ) {
 			$form = (string) apply_filters( 'factchecker_repair_form_' . $key, '' );
-			$out .= '<tr><td><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] ) . ' ';
-			$has  = is_array( $last ) && $last['task'] === $key;
-			if ( '' === $form ) {
-				$out .= '<a class="button" href="' . esc_url( self::url( $key, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
-			} else {
+			$has  = $last_task === $key;
+			$out .= '<tr><td class="fc-repair-task"><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] );
+			if ( '' !== $form ) {
 				// Task with its own options: a small GET form, the buttons carry apply=0|1. It must NOT be nested in the settings
 				// form (the browser drops the start tag and the end tag closes the settings form early, so the tabs after it
 				// stay hidden). forms() prints the empty form after the settings form; the fields point to it by the form attribute.
 				$fid                 = 'fc-repair-form-' . sanitize_html_class( (string) $key );
 				$attr                = ' form="' . esc_attr( $fid ) . '"';
 				self::$forms[ $fid ] = admin_url( 'admin-post.php' );
-				$out                .= '<input type="hidden"' . $attr . ' name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::ACTION ) ) . '">'
+				$out                .= '<div class="fc-repair-fields">'
+					. '<input type="hidden"' . $attr . ' name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::ACTION ) ) . '">'
 					. '<input type="hidden"' . $attr . ' name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden"' . $attr . ' name="task" value="' . esc_attr( $key ) . '">'
 					. (string) preg_replace( '/<(input|select|textarea|button)\b/i', '<$1' . $attr, $form )
-					. ' <button type="submit"' . $attr . ' class="button" name="apply" value="0">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</button>'
-					. ( $has && (int) $last['count'] > 0 ? ' <button type="submit"' . $attr . ' class="button button-primary" name="apply" value="1">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</button>' : '' );
+					. '</div>';
 			}
-			if ( $has ) {
-				if ( $last['apply'] ) {
-					/* translators: %d: number of posts */
-					$out .= ' <span role="status">' . esc_html( sprintf( _n( '%d post corrected.', '%d posts corrected.', (int) $last['count'], 'cross-source-fact-check' ), (int) $last['count'] ) ) . '</span>';
-				} else {
-					/* translators: %d: number of posts */
-					$out .= ' <span role="status">' . esc_html( sprintf( _n( '%d post would change.', '%d posts would change.', (int) $last['count'], 'cross-source-fact-check' ), (int) $last['count'] ) ) . '</span>';
-					if ( (int) $last['count'] > 0 && '' === $form ) {
-						$out .= ' <a class="button button-primary" href="' . esc_url( self::url( $key, true ) ) . '">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</a>';
-					}
+			$out .= '</td><td class="fc-repair-actions">';
+			if ( '' === $form ) {
+				$out .= '<a class="button" href="' . esc_url( self::url( $key, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
+				if ( $has && ! $apply && $count > 0 ) {
+					$out .= '<a class="button button-primary" href="' . esc_url( self::url( $key, true ) ) . '">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</a>';
 				}
-				$out .= (string) apply_filters( 'factchecker_repair_after_' . $key, '' );
+			} else {
+				$out .= '<button type="submit"' . $attr . ' class="button" name="apply" value="0">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</button>'
+					. ( $has && $count > 0 ? '<button type="submit"' . $attr . ' class="button button-primary" name="apply" value="1">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</button>' : '' );
 			}
 			$out .= '</td></tr>';
+			if ( ! $has ) {
+				continue;
+			}
+			$status = '';
+			if ( $apply ) {
+				/* translators: %d: number of posts */
+				$status = '<p role="status">' . esc_html( sprintf( _n( '%d post corrected.', '%d posts corrected.', $count, 'cross-source-fact-check' ), $count ) ) . '</p>';
+			} elseif ( $count > 0 ) {
+				/* translators: %d: number of posts */
+				$status = '<p role="status">' . esc_html( sprintf( _n( '%d post would change.', '%d posts would change.', $count, 'cross-source-fact-check' ), $count ) ) . '</p>';
+			}
+			$detail = (string) apply_filters( 'factchecker_repair_after_' . $key, '' );
+			if ( '' !== $status || '' !== $detail ) {
+				$result = '<h4 class="fc-repair-result-title">' . esc_html( $task['label'] ) . '</h4>' . $status . $detail;
+			}
 		}
-		return $out . '</tbody></table></div>';
+		$out .= '</tbody></table><div class="fc-repair-results" aria-live="polite">' . $result . '</div></div>';
+		return $out . '</div>';
 	}
 
 	/**
