@@ -15,6 +15,7 @@ use Factchecker\Stats\Evaluation;
 use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
 use Factchecker\Stats\Quality;
+use Factchecker\Stats\Ratings;
 use Factchecker\Stats\Report;
 use Factchecker\Stats\SourceQuality;
 use Factchecker\Stats\Table;
@@ -270,6 +271,7 @@ final class StatsPage {
 			'quality'        => __( 'AI check quality', 'cross-source-fact-check' ),
 			'coverage'       => __( 'Section coverage', 'cross-source-fact-check' ),
 			'distribution'   => __( 'Countries and owners', 'cross-source-fact-check' ),
+			'ratings'        => __( 'Ratings over time', 'cross-source-fact-check' ),
 		);
 		echo '<h2 class="nav-tab-wrapper">';
 		foreach ( $tabs as $key => $label ) {
@@ -303,6 +305,11 @@ final class StatsPage {
 		}
 		if ( 'distribution' === $tab ) {
 			self::render_distribution( $days );
+			echo '</div>';
+			return;
+		}
+		if ( 'ratings' === $tab ) {
+			self::render_ratings( $days );
 			echo '</div>';
 			return;
 		}
@@ -737,5 +744,71 @@ final class StatsPage {
 			/* translators: %d: number of values not shown */
 			echo '<p class="description">' . esc_html( sprintf( __( '%d further values are not shown in the weekly table.', 'cross-source-fact-check' ), $all_columns - count( $columns ) ) ) . '</p>';
 		}
+	}
+	/**
+	 * One rating cell: count and share, "–" for none. Shares stay hidden below the minimum.
+	 *
+	 * @param int        $count Count.
+	 * @param float|null $share Share 0..1.
+	 */
+	private static function rating_cell( int $count, ?float $share ): string {
+		if ( $count <= 0 ) {
+			return '–';
+		}
+		return null === $share ? (string) $count : $count . ' (' . self::pct( $share ) . ')';
+	}
+
+	/**
+	 * W8: overall ratings of the checked events per week and section.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_ratings( int $days ): void {
+		list( $from, $to, $days ) = self::period( $days, time() );
+		$start                    = (int) strtotime( $from . ' 00:00:00 UTC' );
+		$end                      = (int) strtotime( $to . ' 00:00:00 UTC' ) + DAY_IN_SECONDS;
+		$events                   = Ratings::rows( $start, $end );
+		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="ratings">';
+		self::period_select( $days );
+		echo ' <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button></form>';
+		/* translators: 1: from date, 2: to date */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Overall rating of the checked events from %1$s to %2$s, per week and section. A share is only shown from 20 checked events; below that the table names the count only.', 'cross-source-fact-check' ), $from, $to ) ) . '</p>';
+		if ( ! $events ) {
+			echo '<p>' . esc_html__( 'No checked events in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$weeks    = Ratings::by_week( $events );
+		$sections = Ratings::by_section( $events );
+		$keys     = Ratings::keys( array_merge( $weeks, $sections ) );
+
+		echo '<h3>' . esc_html__( 'By week', 'cross-source-fact-check' ) . '</h3>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Week', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $keys as $key ) {
+			echo '<th scope="col">' . esc_html( Rating::label( $key ) ) . '</th>';
+		}
+		echo '<th scope="col">' . esc_html__( 'Checked events', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $weeks as $week ) {
+			echo '<tr><td>' . esc_html( (string) $week['week'] ) . '</td>';
+			foreach ( $keys as $key ) {
+				echo '<td>' . esc_html( self::rating_cell( (int) ( $week['counts'][ $key ] ?? 0 ), $week['shares'][ $key ] ?? null ) ) . '</td>';
+			}
+			echo '<td>' . (int) $week['total'] . '</td></tr>';
+		}
+		echo '</tbody></table>';
+
+		echo '<h3>' . esc_html__( 'By section', 'cross-source-fact-check' ) . '</h3>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Section', 'cross-source-fact-check' ) . '</th>';
+		foreach ( $keys as $key ) {
+			echo '<th scope="col">' . esc_html( Rating::label( $key ) ) . '</th>';
+		}
+		echo '<th scope="col">' . esc_html__( 'Checked events', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( $sections as $section ) {
+			echo '<tr><td>' . esc_html( '' === $section['ressort'] ? __( '(no section)', 'cross-source-fact-check' ) : $section['ressort'] ) . '</td>';
+			foreach ( $keys as $key ) {
+				echo '<td>' . esc_html( self::rating_cell( (int) ( $section['counts'][ $key ] ?? 0 ), $section['shares'][ $key ] ?? null ) ) . '</td>';
+			}
+			echo '<td>' . (int) $section['total'] . '</td></tr>';
+		}
+		echo '</tbody></table>';
 	}
 }
