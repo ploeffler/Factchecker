@@ -48,7 +48,17 @@ if ( ! function_exists( 'blocksy_default_akg' ) ) {
 }
 if ( ! function_exists( 'blocksy_visibility_classes' ) ) {
 	function blocksy_visibility_classes( $data, $args = array() ) {
-		return '';
+		$classes = array();
+		if ( isset( $data['mobile'] ) && ! $data['mobile'] ) {
+			$classes[] = 'ct-hidden-sm';
+		}
+		if ( isset( $data['tablet'] ) && ! $data['tablet'] ) {
+			$classes[] = 'ct-hidden-md';
+		}
+		if ( isset( $data['desktop'] ) && ! $data['desktop'] ) {
+			$classes[] = 'ct-hidden-lg';
+		}
+		return implode( ' ', $classes );
 	}
 }
 if ( ! function_exists( 'blocksy_attr_to_html' ) ) {
