@@ -842,6 +842,16 @@
 .fc-feed-row--four {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* Columns chosen by the author: 2, 3 or 4 per card row */
+.fc-feed-row--cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fc-feed-row--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fc-feed-row--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .fc-feed-card__media {
 	display: block;
 }
@@ -858,6 +868,12 @@
 	margin: .6em 0 .3em;
 	font-size: 1.1em;
 	line-height: 1.25;
+}
+.fc-feed-card__sub {
+	margin: 0 0 .3em;
+	font-size: .9em;
+	line-height: 1.4;
+	opacity: .8;
 }
 .fc-feed-card__date {
 	font-size: .85em;
@@ -880,7 +896,10 @@
 }
 @media (max-width: 781px) {
 	.fc-feed-row--three,
-	.fc-feed-row--four {
+	.fc-feed-row--four,
+	.fc-feed-row--cols-2,
+	.fc-feed-row--cols-3,
+	.fc-feed-row--cols-4 {
 		grid-template-columns: 1fr;
 	}
 }
@@ -901,9 +920,13 @@
 	grid-row: 1;
 	margin-top: 0;
 }
+.fc-feed-row--four .fc-feed-card__sub {
+	grid-column: 2;
+	grid-row: 2;
+}
 .fc-feed-row--four .fc-feed-card__date {
 	grid-column: 1 / -1;
-	grid-row: 2;
+	grid-row: 3;
 }
 
 /* List row: title in bold, subtitle (excerpt) underneath */
