@@ -12,6 +12,7 @@ namespace Factchecker\Focus;
 use Factchecker\Data\Store;
 use Factchecker\Display\EventList;
 use Factchecker\Display\Frontend;
+use Factchecker\Grouping\Text;
 use Factchecker\Publish\Categories;
 
 defined( 'ABSPATH' ) || exit;
@@ -22,6 +23,11 @@ defined( 'ABSPATH' ) || exit;
 final class Page {
 
 	private const MAX_POSTS = 300;
+
+	/**
+	 * Events shown above the accordion in the block (layout B).
+	 */
+	private const VISIBLE_EVENTS = 3;
 
 	/**
 	 * Hooks.
@@ -247,7 +253,7 @@ final class Page {
 	}
 
 	/**
-	 * Block and shortcode: header and timeline of one focus topic.
+	 * Block and shortcode: header and timeline of one focus topic in layout B.
 	 *
 	 * @param array|string $atts Attributes slug, count.
 	 */
@@ -264,19 +270,76 @@ final class Page {
 			return '';
 		}
 		Frontend::enqueue();
-		$html = '<section class="fc-focus"><h2 class="fc-focus-title">' . esc_html( $term->name ) . '</h2>' . self::header( $term );
-		if ( '' !== $term->description ) {
-			$html .= '<div class="fc-focus-description">' . wp_kses_post( wpautop( $term->description ) ) . '</div>';
+		list( $lead, $rest ) = self::summary_parts( (string) $term->description );
+		$html                = '<section class="fc-focus fc-focus--b">' . self::block_header( $term, $lead );
+		if ( '' !== $rest ) {
+			$html .= '<div class="fc-focus-description">' . wp_kses_post( wpautop( $rest ) ) . '</div>';
 		}
 		$html .= EventList::render(
 			array(
 				'count'   => (int) $atts['count'],
 				'filters' => true,
 				'focus'   => $term->slug,
+				'visible' => self::VISIBLE_EVENTS,
 			)
 		);
 		$html .= '<p><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html__( 'Open the focus topic page', 'cross-source-fact-check' ) . '</a></p>';
 		return $html . '</section>';
+	}
+
+	/**
+	 * Header of the block in layout B: small picture on the left, title and the
+	 * first sentence of the summary on the right. The status line is left out.
+	 *
+	 * @param \WP_Term $term Focus topic.
+	 * @param string   $lead First sentence of the summary, empty if there is none.
+	 */
+	private static function block_header( \WP_Term $term, string $lead ): string {
+		$image = (string) get_term_meta( $term->term_id, 'fc_image_url', true );
+		$html  = '<header class="fc-focus-head">';
+		if ( '' !== $image ) {
+			$html .= '<img class="fc-focus-image" src="' . esc_url( $image ) . '" alt="" loading="lazy">';
+		}
+		$html .= '<div class="fc-focus-head__text"><h2 class="fc-focus-title">' . esc_html( $term->name ) . '</h2>';
+		if ( '' !== $lead ) {
+			$html .= '<p class="fc-focus-lead">' . esc_html( $lead ) . '</p>';
+		}
+		return $html . '</div></header>';
+	}
+
+	/**
+	 * First sentence of a summary and the rest. A text with HTML stays whole, so a
+	 * lead never carries a broken tag; then no lead is shown and the whole summary
+	 * stays below unchanged.
+	 *
+	 * @param string $text Summary, usually the description of the focus topic.
+	 * @return array{0:string,1:string} First sentence and the rest.
+	 */
+	public static function summary_parts( string $text ): array {
+		$text = trim( $text );
+		if ( '' === $text ) {
+			return array( '', '' );
+		}
+		if ( wp_strip_all_tags( $text ) !== $text ) {
+			return array( '', $text );
+		}
+		$units = Text::sentence_units( $text );
+		if ( 2 > count( $units ) ) {
+			return array( $text, '' );
+		}
+		$first  = rtrim( (string) $units[0], '.!?' );
+		$offset = '' === $first ? false : mb_strpos( $text, $first );
+		if ( false === $offset ) {
+			return array( $text, '' );
+		}
+		$end   = $offset + mb_strlen( $first );
+		$total = mb_strlen( $text );
+		while ( $end < $total && in_array( mb_substr( $text, $end, 1 ), array( '.', '!', '?' ), true ) ) {
+			++$end;
+		}
+		$lead = trim( mb_substr( $text, 0, $end ) );
+		$rest = trim( mb_substr( $text, $end ) );
+		return '' === $lead || '' === $rest ? array( $text, '' ) : array( $lead, $rest );
 	}
 
 	/**
