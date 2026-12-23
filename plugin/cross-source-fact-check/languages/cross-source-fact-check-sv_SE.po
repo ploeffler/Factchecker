@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Swedish (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T22:49:53+00:00\n"
+"PO-Revision-Date: 2026-12-23T23:20:35+00:00\n"
 "POT-Creation-Date: 2026-12-22T09:24:52+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.12.0\n"
@@ -1795,6 +1795,9 @@ msgstr "Bilder"
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
+#: src/Frontend/HeaderItems/focus-select/config.php:9
+#: src/Frontend/HeaderItems/focus-select/options.php:16
+#: src/Frontend/HeaderItems/FocusSelect.php:33
 msgid "Focus topics"
 msgstr "Fokusämnen"
 
@@ -1806,7 +1809,9 @@ msgstr "Filter"
 #: src/Admin/SettingsPage.php:362
 #: src/Admin/StatsPage.php:269
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:150
+#: src/Breaking/Ticker.php:158
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:19
+#: src/Frontend/HeaderTicker.php:59
 #: src/Publish/Categories.php:446
 #: src/Run/RunLog.php:32
 #: assets/banner-block.js:22
@@ -2170,6 +2175,7 @@ msgid "Overrides the length above for posts in that language."
 msgstr "Åsidosätter längden ovan för inlägg på det språket."
 
 #: src/Admin/SettingsPage.php:746
+#: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Språk"
 
@@ -2351,6 +2357,7 @@ msgstr "Per avsnitt kan du begränsa vilka grupper (användarroller) som ser des
 #: src/Admin/StatsPage.php:938
 #: src/Display/EventList.php:517
 #: src/Display/Sidebar.php:440
+#: src/Frontend/HeaderItems/HeaderSearch.php:85
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Avsnitt"
@@ -2405,6 +2412,7 @@ msgstr "Inlägg"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: src/Frontend/HeaderItems/HeaderSearch.php:95
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
 #: assets/home-feed-block.js:105
@@ -3309,6 +3317,7 @@ msgid "Last %d days"
 msgstr "Senaste %d dagar"
 
 #: src/Admin/StatsPage.php:334
+#: src/Frontend/HeaderItems/HeaderSearch.php:86
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Alla avsnitt"
@@ -3536,7 +3545,7 @@ msgstr "Bekräftade påståenden"
 #: src/Admin/StatsPage.php:624
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:73
-#: src/Display/SidebarWidget.php:175
+#: src/Display/SidebarWidget.php:186
 msgid "Covered"
 msgstr "Täckt"
 
@@ -3549,7 +3558,7 @@ msgstr "Delvis"
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
+#: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Inte verifierbar"
 
@@ -4566,12 +4575,12 @@ msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Sandlådan är i tillståndet %s: klicka på \"Initiera igen\"."
 
 #: src/Breaking/Banner.php:112
-#: src/Breaking/Ticker.php:107
+#: src/Breaking/Ticker.php:118
 msgid "Preliminary headline, check in progress"
 msgstr "Preliminär rubrik, kontroll pågår"
 
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:149
+#: src/Breaking/Ticker.php:159
 #: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Breaking news-larm"
@@ -4592,11 +4601,11 @@ msgstr "Toppbefattning"
 msgid "Regional relevance"
 msgstr "Regional relevans"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Pause"
 msgstr "Paus"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Play"
 msgstr "Spela"
 
@@ -4632,12 +4641,12 @@ msgid "Event not found."
 msgstr "Händelsen hittades inte."
 
 #: src/Check/ClaimStatus.php:74
-#: src/Display/SidebarWidget.php:181
+#: src/Display/SidebarWidget.php:192
 msgid "Partially covered"
 msgstr "Delvis täckt"
 
 #: src/Check/ClaimStatus.php:75
-#: src/Display/SidebarWidget.php:187
+#: src/Display/SidebarWidget.php:198
 msgid "Contradicted"
 msgstr "Motbevisad"
 
@@ -4952,6 +4961,7 @@ msgstr "Officiell bekräftelse från %s"
 #: src/Display/EventAccordion.php:65
 #: src/Focus/FocusList.php:277
 #: src/Focus/Page.php:174
+#: src/Frontend/HeaderItems/FocusSelect.php:86
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
@@ -5058,12 +5068,12 @@ msgid "Older posts need it for the limits on the front page. Up to 300 posts per
 msgstr "Äldre inlägg behöver det för gränserna på startsidan. Upp till 300 inlägg per klick; upprepa tills inget återstår."
 
 #: src/Display/Sidebar.php:54
-#: src/Display/SidebarWidget.php:278
+#: src/Display/SidebarWidget.php:289
 msgid "Summary"
 msgstr "Sammanfattning"
 
 #: src/Display/Sidebar.php:55
-#: src/Display/SidebarWidget.php:279
+#: src/Display/SidebarWidget.php:290
 msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims."
 msgstr "Trafikljus för kontrollen med antalet täckta, delvis täckta, motsagda och ej verifierbara påståenden."
 
@@ -5173,7 +5183,7 @@ msgid "Compact (for narrow columns)"
 msgstr "Kompakt (för smala kolumner)"
 
 #. translators: %d: number of claims
-#: src/Display/SidebarWidget.php:238
+#: src/Display/SidebarWidget.php:249
 #: src/Publish/Renderer.php:427
 #, php-format
 msgid "%d claim"
@@ -5378,6 +5388,7 @@ msgid "Edit focus topic"
 msgstr "Redigera fokusämne"
 
 #: src/Focus/Focus.php:59
+#: src/Frontend/HeaderItems/HeaderSearch.php:96
 #: assets/home-feed-block.js:108
 msgid "All focus topics"
 msgstr "Alla fokusämnen"
@@ -5642,6 +5653,184 @@ msgstr "Blocksy-inlägg"
 #: src/Frontend/BlocksyPost.php:117
 msgid "FactChecker Post"
 msgstr "FactChecker-inlägg"
+
+#: src/Frontend/HeaderAmpel.php:142
+msgid "Fact check status"
+msgstr "Status för kontrollen"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:11
+msgid "Breaking News Ticker"
+msgstr "Ticker för senaste nytt"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:12
+msgid "Shows current breaking news as a moving line. The element stays hidden while there is no current alert."
+msgstr "Visar aktuellt senaste nytt som en rullande rad. Elementet är dolt så länge det inte finns någon aktuell varning."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:12
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:14
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:21
+#: src/Frontend/HeaderItems/factchecker-search/options.php:12
+#: src/Frontend/HeaderItems/focus-select/options.php:10
+msgid "General"
+msgstr "Allmänt"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:16
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:18
+#: src/Frontend/HeaderItems/focus-select/options.php:14
+msgid "Label"
+msgstr "Etikett"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:20
+msgid "Shown in front of the running headlines."
+msgstr "Står före de rullande rubrikerna."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:24
+msgid "Speed"
+msgstr "Hastighet"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:30
+msgid "Pixels per second. Visitors who prefer reduced motion see a static list."
+msgstr "Pixlar per sekund. Besökare som föredrar mindre rörelse ser en statisk lista."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:34
+msgid "Show check status"
+msgstr "Visa kontrollstatus"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:37
+msgid "Adds the rating or \"Preliminary\" after each headline."
+msgstr "Lägger till betyget eller \"Preliminär\" efter varje rubrik."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:13
+msgid "Fact Check Traffic Light"
+msgstr "Faktakoll-trafikljus"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:14
+msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims. Shows in the single view of a checked event; empty elsewhere."
+msgstr "Trafikljus för kontrollen med antalet täckta, delvis täckta, motbevisade och inte kontrollerbara påståenden. Visas i enkelvyn av en kontrollerad händelse, annars tomt."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:21
+msgid "Optional text in front of the traffic light, for example \"Fact check\"."
+msgstr "Valfri text före trafikljuset, till exempel \"Faktakoll\"."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:25
+msgid "Show written labels"
+msgstr "Visa skrivna etiketter"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:28
+msgid "Turn off for a narrow header. The status stays available to screen readers and never relies on the colour alone."
+msgstr "Stäng av för ett smalt sidhuvud. Statusen finns kvar för skärmläsare och hänger aldrig enbart på färgen."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:31
+msgid "Show number of claims"
+msgstr "Visa antal påståenden"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:36
+msgid "Compact"
+msgstr "Kompakt"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/config.php:11
+msgid "Language switch"
+msgstr "Språkval"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:11
+msgid "Language name"
+msgstr "Språknamn"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:12
+msgid "Language code"
+msgstr "Språkkod"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:25
+msgid "Entry"
+msgstr "Post"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:31
+msgid "The languages come from Polylang or WPML. Without a multilingual plugin the element stays empty."
+msgstr "Språken kommer från Polylang eller WPML. Utan ett flerspråksplugin är elementet tomt."
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:11
+msgid "Search with prefilter"
+msgstr "Sökning med förfilter"
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:12
+msgid "Search field with filters for section and focus topic. The filters only narrow the search result; the form submits to the normal WordPress search."
+msgstr "Sökfält med filter för avsnitt och fokusämne. Filtren begränsar bara sökresultatet; formuläret skickar till den vanliga WordPress-sökningen."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:16
+msgid "Placeholder"
+msgstr "Platshållare"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:19
+#: src/Frontend/HeaderItems/factchecker-search/options.php:27
+#: src/Frontend/HeaderItems/HeaderSearch.php:43
+#: src/Frontend/HeaderItems/HeaderSearch.php:44
+msgid "Search"
+msgstr "Sök"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:20
+msgid "Text in the empty search field."
+msgstr "Text i det tomma sökfältet."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:24
+msgid "Button"
+msgstr "Knapp"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:28
+msgid "Label of the submit button."
+msgstr "Etikett på skicka-knappen."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:32
+msgid "Section filter"
+msgstr "Avsnittsfilter"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:35
+msgid "Lets visitors narrow the search to one section."
+msgstr "Låter besökare begränsa sökningen till ett avsnitt."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:39
+msgid "Focus topic filter"
+msgstr "Filter för fokusämne"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:42
+msgid "Lets visitors narrow the search to one focus topic."
+msgstr "Låter besökare begränsa sökningen till ett fokusämne."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:59
+#: src/Frontend/HeaderItems/focus-select/options.php:49
+msgid "Element Visibility"
+msgstr "Elementets synlighet"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:72
+#: src/Frontend/HeaderItems/focus-select/options.php:62
+msgid "Tablet"
+msgstr "Surfplatta"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:73
+#: src/Frontend/HeaderItems/focus-select/options.php:63
+msgid "Mobile"
+msgstr "Mobil"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:17
+msgid "Heading of the focus topic choice in the header."
+msgstr "Rubrik för fokusämnesvalet i sidhuvudet."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:20
+#: assets/focus-block.js:184
+msgid "Number of topics"
+msgstr "Antal ämnen"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:25
+msgid "0 shows all running focus topics."
+msgstr "0 visar alla pågående fokusämnen."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:29
+#: assets/focus-block.js:209
+msgid "Show number of reports"
+msgstr "Visa antal artiklar"
+
+#: src/Frontend/HeaderItems/HeaderSearch.php:78
+msgid "Search for:"
+msgstr "Sök efter:"
 
 #: src/Help/Content.php:47
 msgid "At the moment a model on our own server does this work, so the texts do not leave our infrastructure."
@@ -7220,10 +7409,6 @@ msgstr "Slug för fokusämnet"
 msgid "Focus topic list"
 msgstr "Lista över fokusämnen"
 
-#: assets/focus-block.js:184
-msgid "Number of topics"
-msgstr "Antal ämnen"
-
 #: assets/focus-block.js:185
 msgid "Order"
 msgstr "Sortering"
@@ -7298,10 +7483,6 @@ msgstr "Visa titel"
 #: assets/focus-block.js:208
 msgid "Show subtitle (description)"
 msgstr "Visa underrubrik (beskrivning)"
-
-#: assets/focus-block.js:209
-msgid "Show number of reports"
-msgstr "Visa antal artiklar"
 
 #: assets/focus-block.js:210
 msgid "Show date of latest report"

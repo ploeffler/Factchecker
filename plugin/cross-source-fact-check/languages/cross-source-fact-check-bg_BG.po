@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Bulgarian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T22:49:53+00:00\n"
+"PO-Revision-Date: 2026-12-23T23:20:36+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -1795,6 +1795,9 @@ msgstr "Изображения"
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
+#: src/Frontend/HeaderItems/focus-select/config.php:9
+#: src/Frontend/HeaderItems/focus-select/options.php:16
+#: src/Frontend/HeaderItems/FocusSelect.php:33
 msgid "Focus topics"
 msgstr "Теми на фокус"
 
@@ -1806,7 +1809,9 @@ msgstr "Филтри"
 #: src/Admin/SettingsPage.php:362
 #: src/Admin/StatsPage.php:269
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:150
+#: src/Breaking/Ticker.php:158
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:19
+#: src/Frontend/HeaderTicker.php:59
 #: src/Publish/Categories.php:446
 #: src/Run/RunLog.php:32
 #: assets/banner-block.js:22
@@ -2170,6 +2175,7 @@ msgid "Overrides the length above for posts in that language."
 msgstr "Заменя дължината по-горе за публикации на този език."
 
 #: src/Admin/SettingsPage.php:746
+#: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Език"
 
@@ -2351,6 +2357,7 @@ msgstr "За всяка рубрика можете да ограничите к
 #: src/Admin/StatsPage.php:938
 #: src/Display/EventList.php:517
 #: src/Display/Sidebar.php:440
+#: src/Frontend/HeaderItems/HeaderSearch.php:85
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Рубрика"
@@ -2405,6 +2412,7 @@ msgstr "Публикация"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: src/Frontend/HeaderItems/HeaderSearch.php:95
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
 #: assets/home-feed-block.js:105
@@ -3309,6 +3317,7 @@ msgid "Last %d days"
 msgstr "Последните %d дни"
 
 #: src/Admin/StatsPage.php:334
+#: src/Frontend/HeaderItems/HeaderSearch.php:86
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Всички рубрики"
@@ -3536,7 +3545,7 @@ msgstr "Потвърдени твърдения"
 #: src/Admin/StatsPage.php:624
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:73
-#: src/Display/SidebarWidget.php:175
+#: src/Display/SidebarWidget.php:186
 msgid "Covered"
 msgstr "Покрито"
 
@@ -3549,7 +3558,7 @@ msgstr "Частично"
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
+#: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Непроверимо"
 
@@ -4566,12 +4575,12 @@ msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Пясъчникът е в състояние %s: щракнете върху „Инициализирай отново“."
 
 #: src/Breaking/Banner.php:112
-#: src/Breaking/Ticker.php:107
+#: src/Breaking/Ticker.php:118
 msgid "Preliminary headline, check in progress"
 msgstr "Предварително заглавие, проверката е в ход"
 
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:149
+#: src/Breaking/Ticker.php:159
 #: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Известия за извънредни новини"
@@ -4592,11 +4601,11 @@ msgstr "Най-висок пост"
 msgid "Regional relevance"
 msgstr "Регионална значимост"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Play"
 msgstr "Пусни"
 
@@ -4632,12 +4641,12 @@ msgid "Event not found."
 msgstr "Събитието не е намерено."
 
 #: src/Check/ClaimStatus.php:74
-#: src/Display/SidebarWidget.php:181
+#: src/Display/SidebarWidget.php:192
 msgid "Partially covered"
 msgstr "Частично покрито"
 
 #: src/Check/ClaimStatus.php:75
-#: src/Display/SidebarWidget.php:187
+#: src/Display/SidebarWidget.php:198
 msgid "Contradicted"
 msgstr "Опровергано"
 
@@ -4952,6 +4961,7 @@ msgstr "Официално потвърждение от %s"
 #: src/Display/EventAccordion.php:65
 #: src/Focus/FocusList.php:277
 #: src/Focus/Page.php:174
+#: src/Frontend/HeaderItems/FocusSelect.php:86
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
@@ -5058,12 +5068,12 @@ msgid "Older posts need it for the limits on the front page. Up to 300 posts per
 msgstr "По-старите публикации се нуждаят от това за лимитите на началната страница. До 300 публикации на щракване; повтаряйте, докато не остане нищо."
 
 #: src/Display/Sidebar.php:54
-#: src/Display/SidebarWidget.php:278
+#: src/Display/SidebarWidget.php:289
 msgid "Summary"
 msgstr "Резюме"
 
 #: src/Display/Sidebar.php:55
-#: src/Display/SidebarWidget.php:279
+#: src/Display/SidebarWidget.php:290
 msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims."
 msgstr "Светофар на проверката с броя на потвърдените, частично потвърдените, опровергани и непроверими твърдения."
 
@@ -5173,7 +5183,7 @@ msgid "Compact (for narrow columns)"
 msgstr "Компактно (за тесни колони)"
 
 #. translators: %d: number of claims
-#: src/Display/SidebarWidget.php:238
+#: src/Display/SidebarWidget.php:249
 #: src/Publish/Renderer.php:427
 #, php-format
 msgid "%d claim"
@@ -5378,6 +5388,7 @@ msgid "Edit focus topic"
 msgstr "Редактирай темата на фокус"
 
 #: src/Focus/Focus.php:59
+#: src/Frontend/HeaderItems/HeaderSearch.php:96
 #: assets/home-feed-block.js:108
 msgid "All focus topics"
 msgstr "Всички теми на фокус"
@@ -5642,6 +5653,184 @@ msgstr "Публикация Blocksy"
 #: src/Frontend/BlocksyPost.php:117
 msgid "FactChecker Post"
 msgstr "Публикация FactChecker"
+
+#: src/Frontend/HeaderAmpel.php:142
+msgid "Fact check status"
+msgstr "Състояние на проверката"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:11
+msgid "Breaking News Ticker"
+msgstr "Лента с последни новини"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:12
+msgid "Shows current breaking news as a moving line. The element stays hidden while there is no current alert."
+msgstr "Показва актуалните последни новини като движещ се ред. Елементът остава скрит, докато няма актуално съобщение."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:12
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:14
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:21
+#: src/Frontend/HeaderItems/factchecker-search/options.php:12
+#: src/Frontend/HeaderItems/focus-select/options.php:10
+msgid "General"
+msgstr "Общи"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:16
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:18
+#: src/Frontend/HeaderItems/focus-select/options.php:14
+msgid "Label"
+msgstr "Етикет"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:20
+msgid "Shown in front of the running headlines."
+msgstr "Показва се пред движещите се заглавия."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:24
+msgid "Speed"
+msgstr "Скорост"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:30
+msgid "Pixels per second. Visitors who prefer reduced motion see a static list."
+msgstr "Пиксела в секунда. Посетителите, които предпочитат ограничено движение, виждат статичен списък."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:34
+msgid "Show check status"
+msgstr "Показвай състоянието на проверката"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:37
+msgid "Adds the rating or \"Preliminary\" after each headline."
+msgstr "Добавя оценката или \"Предварително\" след всяко заглавие."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:13
+msgid "Fact Check Traffic Light"
+msgstr "Светофар за проверка"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:14
+msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims. Shows in the single view of a checked event; empty elsewhere."
+msgstr "Светофар на проверката с броя на покритите, частично покритите, опроверганите и непроверимите твърдения. Показва се в единичния изглед на проверено събитие, другаде остава празен."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:21
+msgid "Optional text in front of the traffic light, for example \"Fact check\"."
+msgstr "Незадължителен текст пред светофара, например \"Проверка\"."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:25
+msgid "Show written labels"
+msgstr "Показвай текстови етикети"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:28
+msgid "Turn off for a narrow header. The status stays available to screen readers and never relies on the colour alone."
+msgstr "Изключете при тясна шапка. Състоянието остава достъпно за екранни четци и никога не разчита само на цвета."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:31
+msgid "Show number of claims"
+msgstr "Показвай броя на твърденията"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:36
+msgid "Compact"
+msgstr "Компактно"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/config.php:11
+msgid "Language switch"
+msgstr "Избор на език"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:11
+msgid "Language name"
+msgstr "Име на езика"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:12
+msgid "Language code"
+msgstr "Код на езика"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:25
+msgid "Entry"
+msgstr "Запис"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:31
+msgid "The languages come from Polylang or WPML. Without a multilingual plugin the element stays empty."
+msgstr "Езиците идват от Polylang или WPML. Без многоезичен плъгин елементът остава празен."
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:11
+msgid "Search with prefilter"
+msgstr "Търсене с предварителен филтър"
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:12
+msgid "Search field with filters for section and focus topic. The filters only narrow the search result; the form submits to the normal WordPress search."
+msgstr "Поле за търсене с филтри по рубрика и тема на фокус. Филтрите само стесняват резултата; формулярът изпраща към обичайното търсене на WordPress."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:16
+msgid "Placeholder"
+msgstr "Текст-заместител"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:19
+#: src/Frontend/HeaderItems/factchecker-search/options.php:27
+#: src/Frontend/HeaderItems/HeaderSearch.php:43
+#: src/Frontend/HeaderItems/HeaderSearch.php:44
+msgid "Search"
+msgstr "Търси"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:20
+msgid "Text in the empty search field."
+msgstr "Текст в празното поле за търсене."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:24
+msgid "Button"
+msgstr "Бутон"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:28
+msgid "Label of the submit button."
+msgstr "Етикет на бутона за изпращане."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:32
+msgid "Section filter"
+msgstr "Филтър по рубрика"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:35
+msgid "Lets visitors narrow the search to one section."
+msgstr "Позволява на посетителите да стеснят търсенето до една рубрика."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:39
+msgid "Focus topic filter"
+msgstr "Филтър по тема на фокус"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:42
+msgid "Lets visitors narrow the search to one focus topic."
+msgstr "Позволява на посетителите да стеснят търсенето до една тема на фокус."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:59
+#: src/Frontend/HeaderItems/focus-select/options.php:49
+msgid "Element Visibility"
+msgstr "Видимост на елемента"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:72
+#: src/Frontend/HeaderItems/focus-select/options.php:62
+msgid "Tablet"
+msgstr "Таблет"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:73
+#: src/Frontend/HeaderItems/focus-select/options.php:63
+msgid "Mobile"
+msgstr "Мобилен"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:17
+msgid "Heading of the focus topic choice in the header."
+msgstr "Заглавие на избора на тема на фокус в шапката."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:20
+#: assets/focus-block.js:184
+msgid "Number of topics"
+msgstr "Брой теми"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:25
+msgid "0 shows all running focus topics."
+msgstr "0 показва всички текущи теми на фокус."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:29
+#: assets/focus-block.js:209
+msgid "Show number of reports"
+msgstr "Показване на броя репортажи"
+
+#: src/Frontend/HeaderItems/HeaderSearch.php:78
+msgid "Search for:"
+msgstr "Търси:"
 
 #: src/Help/Content.php:47
 msgid "At the moment a model on our own server does this work, so the texts do not leave our infrastructure."
@@ -7220,10 +7409,6 @@ msgstr "Slug на темата на фокус"
 msgid "Focus topic list"
 msgstr "Списък с теми на фокус"
 
-#: assets/focus-block.js:184
-msgid "Number of topics"
-msgstr "Брой теми"
-
 #: assets/focus-block.js:185
 msgid "Order"
 msgstr "Подредба"
@@ -7298,10 +7483,6 @@ msgstr "Показване на заглавие"
 #: assets/focus-block.js:208
 msgid "Show subtitle (description)"
 msgstr "Показване на подзаглавие (описание)"
-
-#: assets/focus-block.js:209
-msgid "Show number of reports"
-msgstr "Показване на броя репортажи"
 
 #: assets/focus-block.js:210
 msgid "Show date of latest report"

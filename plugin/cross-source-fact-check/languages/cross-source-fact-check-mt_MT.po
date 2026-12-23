@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Maltese (machine translation)\n"
 "Last-Translator: Machine translation (AI), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T22:49:53+00:00\n"
+"PO-Revision-Date: 2026-12-23T23:20:35+00:00\n"
 "POT-Creation-Date: 2026-12-23T03:29:54+00:00\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==0 || (n%100>1 && n%100<11) ? 1 : (n%100>10 && n%100<20) ? 2 : 3);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.17.0\n"
@@ -1805,6 +1805,9 @@ msgstr "Stampi"
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
+#: src/Frontend/HeaderItems/focus-select/config.php:9
+#: src/Frontend/HeaderItems/focus-select/options.php:16
+#: src/Frontend/HeaderItems/FocusSelect.php:33
 msgid "Focus topics"
 msgstr "Focus suġġetti"
 
@@ -1816,7 +1819,9 @@ msgstr "Filtri"
 #: src/Admin/SettingsPage.php:362
 #: src/Admin/StatsPage.php:269
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:150
+#: src/Breaking/Ticker.php:158
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:19
+#: src/Frontend/HeaderTicker.php:59
 #: src/Publish/Categories.php:446
 #: src/Run/RunLog.php:32
 #: assets/banner-block.js:22
@@ -2180,6 +2185,7 @@ msgid "Overrides the length above for posts in that language."
 msgstr "Jegħleb it-tul ta' hawn fuq għal postijiet f'dik il-lingwa."
 
 #: src/Admin/SettingsPage.php:746
+#: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Lingwa"
 
@@ -2361,6 +2367,7 @@ msgstr "Għal kull taqsima tista 'tillimita liema gruppi (rwoli tal-utent) tara 
 #: src/Admin/StatsPage.php:938
 #: src/Display/EventList.php:517
 #: src/Display/Sidebar.php:440
+#: src/Frontend/HeaderItems/HeaderSearch.php:85
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Taqsima"
@@ -2415,6 +2422,7 @@ msgstr "Post"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: src/Frontend/HeaderItems/HeaderSearch.php:95
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
 #: assets/home-feed-block.js:105
@@ -3329,6 +3337,7 @@ msgid "Last %d days"
 msgstr "L-aħħar %d ijiem"
 
 #: src/Admin/StatsPage.php:334
+#: src/Frontend/HeaderItems/HeaderSearch.php:86
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "It-taqsimiet kollha"
@@ -3556,7 +3565,7 @@ msgstr "Pretensjonijiet ikkonfermati"
 #: src/Admin/StatsPage.php:624
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:73
-#: src/Display/SidebarWidget.php:175
+#: src/Display/SidebarWidget.php:186
 msgid "Covered"
 msgstr "Mgħottija"
 
@@ -3569,7 +3578,7 @@ msgstr "Parzjalment"
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
+#: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Mhux verifikabbli"
 
@@ -4588,12 +4597,12 @@ msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Sandbox jinsab fl-istat %s: ikklikkja \"Inizjalizza mill-ġdid\"."
 
 #: src/Breaking/Banner.php:112
-#: src/Breaking/Ticker.php:107
+#: src/Breaking/Ticker.php:118
 msgid "Preliminary headline, check in progress"
 msgstr "Titlu preliminari, check in progress"
 
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:149
+#: src/Breaking/Ticker.php:159
 #: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Twissijiet tal-aħbarijiet"
@@ -4614,11 +4623,11 @@ msgstr "L-ogħla uffiċċju"
 msgid "Regional relevance"
 msgstr "Rilevanza reġjonali"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Pause"
 msgstr "Waqfa"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Play"
 msgstr "Play"
 
@@ -4654,12 +4663,12 @@ msgid "Event not found."
 msgstr "Avveniment ma nstabx."
 
 #: src/Check/ClaimStatus.php:74
-#: src/Display/SidebarWidget.php:181
+#: src/Display/SidebarWidget.php:192
 msgid "Partially covered"
 msgstr "Parzjalment kopert"
 
 #: src/Check/ClaimStatus.php:75
-#: src/Display/SidebarWidget.php:187
+#: src/Display/SidebarWidget.php:198
 msgid "Contradicted"
 msgstr "Kuntradit"
 
@@ -4974,6 +4983,7 @@ msgstr "Konferma uffiċjali minn %s"
 #: src/Display/EventAccordion.php:65
 #: src/Focus/FocusList.php:277
 #: src/Focus/Page.php:174
+#: src/Frontend/HeaderItems/FocusSelect.php:86
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
@@ -5086,12 +5096,12 @@ msgid "Older posts need it for the limits on the front page. Up to 300 posts per
 msgstr "Postijiet anzjani jeħtieġuha għal-limiti fuq il-paġna ta 'quddiem. Sa 300 post għal kull klikk; irrepeti sakemm ma jibqa xejn."
 
 #: src/Display/Sidebar.php:54
-#: src/Display/SidebarWidget.php:278
+#: src/Display/SidebarWidget.php:289
 msgid "Summary"
 msgstr "Sommarju"
 
 #: src/Display/Sidebar.php:55
-#: src/Display/SidebarWidget.php:279
+#: src/Display/SidebarWidget.php:290
 msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims."
 msgstr "Traffic light tal-kontroll bin-numru ta 'pretensjonijiet koperti, parzjalment koperti, kontradetti u mhux verifikabbli."
 
@@ -5203,7 +5213,7 @@ msgid "Compact (for narrow columns)"
 msgstr "Kompatt (għal kolonni dojoq)"
 
 #. translators: %d: number of claims
-#: src/Display/SidebarWidget.php:238
+#: src/Display/SidebarWidget.php:249
 #: src/Publish/Renderer.php:427
 #, php-format
 msgid "%d claim"
@@ -5410,6 +5420,7 @@ msgid "Edit focus topic"
 msgstr "Editja s-suġġett tal-fokus"
 
 #: src/Focus/Focus.php:59
+#: src/Frontend/HeaderItems/HeaderSearch.php:96
 #: assets/home-feed-block.js:108
 msgid "All focus topics"
 msgstr "Is-suġġetti kollha ta' fokus"
@@ -5676,6 +5687,184 @@ msgstr "Post Blocksy"
 #: src/Frontend/BlocksyPost.php:117
 msgid "FactChecker Post"
 msgstr "Post FactChecker"
+
+#: src/Frontend/HeaderAmpel.php:142
+msgid "Fact check status"
+msgstr "Status tal-verifika"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:11
+msgid "Breaking News Ticker"
+msgstr "Ticker tal-aħbarijiet tal-aħħar"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:12
+msgid "Shows current breaking news as a moving line. The element stays hidden while there is no current alert."
+msgstr "Juri l-aħbarijiet tal-aħħar li għaddejjin bħala linja miexja. L-element jibqa' moħbi sakemm ma jkunx hemm avviż attwali."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:12
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:14
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:21
+#: src/Frontend/HeaderItems/factchecker-search/options.php:12
+#: src/Frontend/HeaderItems/focus-select/options.php:10
+msgid "General"
+msgstr "Ġenerali"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:16
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:18
+#: src/Frontend/HeaderItems/focus-select/options.php:14
+msgid "Label"
+msgstr "Tikketta"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:20
+msgid "Shown in front of the running headlines."
+msgstr "Jintwera quddiem l-intestaturi li għaddejjin."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:24
+msgid "Speed"
+msgstr "Veloċità"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:30
+msgid "Pixels per second. Visitors who prefer reduced motion see a static list."
+msgstr "Pixels kull sekonda. Il-viżitaturi li jippreferu moviment imnaqqas jaraw lista statika."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:34
+msgid "Show check status"
+msgstr "Uri l-istat tal-verifika"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:37
+msgid "Adds the rating or \"Preliminary\" after each headline."
+msgstr "Iżid il-valutazzjoni jew \"Preliminari\" wara kull intestatura."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:13
+msgid "Fact Check Traffic Light"
+msgstr "Dawl tat-traffiku tal-verifika"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:14
+msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims. Shows in the single view of a checked event; empty elsewhere."
+msgstr "Dawl tat-traffiku tal-verifika bl-għadd ta' talbiet koperti, parzjalment koperti, miċħuda u li ma jistgħux jiġu vverifikati. Jidher fil-veduta ta' ġrajja vverifikata, band'oħra jibqa' vojt."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:21
+msgid "Optional text in front of the traffic light, for example \"Fact check\"."
+msgstr "Test fakultattiv quddiem id-dawl tat-traffiku, pereżempju \"Verifika\"."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:25
+msgid "Show written labels"
+msgstr "Uri tikketti miktuba"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:28
+msgid "Turn off for a narrow header. The status stays available to screen readers and never relies on the colour alone."
+msgstr "Itfi dan għal header dejjaq. L-istat jibqa' disponibbli għall-qarrejja tal-iskrin u qatt ma jiddependi fuq il-kulur biss."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:31
+msgid "Show number of claims"
+msgstr "Uri l-għadd ta' talbiet"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:36
+msgid "Compact"
+msgstr "Kompatt"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/config.php:11
+msgid "Language switch"
+msgstr "Għażla tal-lingwa"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:11
+msgid "Language name"
+msgstr "Isem il-lingwa"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:12
+msgid "Language code"
+msgstr "Kodiċi tal-lingwa"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:25
+msgid "Entry"
+msgstr "Entrata"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:31
+msgid "The languages come from Polylang or WPML. Without a multilingual plugin the element stays empty."
+msgstr "Il-lingwi jiġu minn Polylang jew WPML. Mingħajr plugin multilingwi l-element jibqa' vojt."
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:11
+msgid "Search with prefilter"
+msgstr "Tfittxija bi prefilter"
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:12
+msgid "Search field with filters for section and focus topic. The filters only narrow the search result; the form submits to the normal WordPress search."
+msgstr "Qasam tat-tfittxija b'filtri għas-sezzjoni u s-suġġett ta' fokus. Il-filtri jnaqqsu biss ir-riżultat; il-formola tibgħat għat-tfittxija normali ta' WordPress."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:16
+msgid "Placeholder"
+msgstr "Test temporanju"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:19
+#: src/Frontend/HeaderItems/factchecker-search/options.php:27
+#: src/Frontend/HeaderItems/HeaderSearch.php:43
+#: src/Frontend/HeaderItems/HeaderSearch.php:44
+msgid "Search"
+msgstr "Fittex"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:20
+msgid "Text in the empty search field."
+msgstr "Test fil-qasam tat-tfittxija vojt."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:24
+msgid "Button"
+msgstr "Buttuna"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:28
+msgid "Label of the submit button."
+msgstr "Tikketta tal-buttuna tal-bgħit."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:32
+msgid "Section filter"
+msgstr "Filtru tas-sezzjoni"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:35
+msgid "Lets visitors narrow the search to one section."
+msgstr "Iħalli lill-viżitaturi jnaqqsu t-tfittxija għal sezzjoni waħda."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:39
+msgid "Focus topic filter"
+msgstr "Filtru tas-suġġett ta' fokus"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:42
+msgid "Lets visitors narrow the search to one focus topic."
+msgstr "Iħalli lill-viżitaturi jnaqqsu t-tfittxija għal suġġett ta' fokus wieħed."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:59
+#: src/Frontend/HeaderItems/focus-select/options.php:49
+msgid "Element Visibility"
+msgstr "Viżibilità tal-element"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:72
+#: src/Frontend/HeaderItems/focus-select/options.php:62
+msgid "Tablet"
+msgstr "Tablet"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:73
+#: src/Frontend/HeaderItems/focus-select/options.php:63
+msgid "Mobile"
+msgstr "Mowbajl"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:17
+msgid "Heading of the focus topic choice in the header."
+msgstr "Titlu tal-għażla tas-suġġett ta' fokus fl-header."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:20
+#: assets/focus-block.js:184
+msgid "Number of topics"
+msgstr "Numru ta' suġġetti"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:25
+msgid "0 shows all running focus topics."
+msgstr "0 juri s-suġġetti ta' fokus kollha li għaddejjin."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:29
+#: assets/focus-block.js:209
+msgid "Show number of reports"
+msgstr "Uri n-numru ta' rapporti"
+
+#: src/Frontend/HeaderItems/HeaderSearch.php:78
+msgid "Search for:"
+msgstr "Fittex għal:"
 
 #: src/Help/Content.php:47
 msgid "At the moment a model on our own server does this work, so the texts do not leave our infrastructure."
@@ -7268,10 +7457,6 @@ msgstr "Slug tas-suġġett fokus"
 msgid "Focus topic list"
 msgstr "Lista ta 'suġġetti ta' fokus"
 
-#: assets/focus-block.js:184
-msgid "Number of topics"
-msgstr "Numru ta' suġġetti"
-
 #: assets/focus-block.js:185
 msgid "Order"
 msgstr "Ordni"
@@ -7346,10 +7531,6 @@ msgstr "Uri t-titlu"
 #: assets/focus-block.js:208
 msgid "Show subtitle (description)"
 msgstr "Uri sottotitolu (deskrizzjoni)"
-
-#: assets/focus-block.js:209
-msgid "Show number of reports"
-msgstr "Uri n-numru ta' rapporti"
 
 #: assets/focus-block.js:210
 msgid "Show date of latest report"

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Italian (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T22:49:53+00:00\n"
+"PO-Revision-Date: 2026-12-23T23:20:36+00:00\n"
 "POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
@@ -1795,6 +1795,9 @@ msgstr "Immagini"
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
+#: src/Frontend/HeaderItems/focus-select/config.php:9
+#: src/Frontend/HeaderItems/focus-select/options.php:16
+#: src/Frontend/HeaderItems/FocusSelect.php:33
 msgid "Focus topics"
 msgstr "Temi in primo piano"
 
@@ -1806,7 +1809,9 @@ msgstr "Filtri"
 #: src/Admin/SettingsPage.php:362
 #: src/Admin/StatsPage.php:269
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:150
+#: src/Breaking/Ticker.php:158
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:19
+#: src/Frontend/HeaderTicker.php:59
 #: src/Publish/Categories.php:446
 #: src/Run/RunLog.php:32
 #: assets/banner-block.js:22
@@ -2170,6 +2175,7 @@ msgid "Overrides the length above for posts in that language."
 msgstr "Sostituisce la lunghezza indicata sopra per gli articoli in quella lingua."
 
 #: src/Admin/SettingsPage.php:746
+#: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Lingua"
 
@@ -2351,6 +2357,7 @@ msgstr "Per ogni sezione è possibile limitare quali gruppi (ruoli utente) ne ve
 #: src/Admin/StatsPage.php:938
 #: src/Display/EventList.php:517
 #: src/Display/Sidebar.php:440
+#: src/Frontend/HeaderItems/HeaderSearch.php:85
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Sezione"
@@ -2405,6 +2412,7 @@ msgstr "Articolo"
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: src/Frontend/HeaderItems/HeaderSearch.php:95
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
 #: assets/home-feed-block.js:105
@@ -3309,6 +3317,7 @@ msgid "Last %d days"
 msgstr "Ultimi %d giorni"
 
 #: src/Admin/StatsPage.php:334
+#: src/Frontend/HeaderItems/HeaderSearch.php:86
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Tutte le sezioni"
@@ -3536,7 +3545,7 @@ msgstr "Affermazioni confermate"
 #: src/Admin/StatsPage.php:624
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:73
-#: src/Display/SidebarWidget.php:175
+#: src/Display/SidebarWidget.php:186
 msgid "Covered"
 msgstr "Coperto"
 
@@ -3549,7 +3558,7 @@ msgstr "Parzialmente"
 #: src/Admin/StatsPage.php:630
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
-#: src/Display/SidebarWidget.php:193
+#: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Non verificabile"
 
@@ -4566,12 +4575,12 @@ msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "La sandbox è nello stato %s: fare clic su \"Inizializza di nuovo\"."
 
 #: src/Breaking/Banner.php:112
-#: src/Breaking/Ticker.php:107
+#: src/Breaking/Ticker.php:118
 msgid "Preliminary headline, check in progress"
 msgstr "Titolo provvisorio, verifica in corso"
 
 #: src/Breaking/Banner.php:124
-#: src/Breaking/Ticker.php:149
+#: src/Breaking/Ticker.php:159
 #: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Avvisi di ultime notizie"
@@ -4592,11 +4601,11 @@ msgstr "Redazione principale"
 msgid "Regional relevance"
 msgstr "Rilevanza regionale"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Pause"
 msgstr "Pausa"
 
-#: src/Breaking/Ticker.php:157
+#: src/Breaking/Ticker.php:176
 msgid "Play"
 msgstr "Riproduci"
 
@@ -4632,12 +4641,12 @@ msgid "Event not found."
 msgstr "Evento non trovato."
 
 #: src/Check/ClaimStatus.php:74
-#: src/Display/SidebarWidget.php:181
+#: src/Display/SidebarWidget.php:192
 msgid "Partially covered"
 msgstr "Parzialmente coperto"
 
 #: src/Check/ClaimStatus.php:75
-#: src/Display/SidebarWidget.php:187
+#: src/Display/SidebarWidget.php:198
 msgid "Contradicted"
 msgstr "Contraddetto"
 
@@ -4952,6 +4961,7 @@ msgstr "Conferma ufficiale da %s"
 #: src/Display/EventAccordion.php:65
 #: src/Focus/FocusList.php:277
 #: src/Focus/Page.php:174
+#: src/Frontend/HeaderItems/FocusSelect.php:86
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
@@ -5058,12 +5068,12 @@ msgid "Older posts need it for the limits on the front page. Up to 300 posts per
 msgstr "Gli articoli meno recenti ne hanno bisogno per i limiti nella pagina iniziale. Fino a 300 articoli per clic; ripetere finché non ne restano."
 
 #: src/Display/Sidebar.php:54
-#: src/Display/SidebarWidget.php:278
+#: src/Display/SidebarWidget.php:289
 msgid "Summary"
 msgstr "Riepilogo"
 
 #: src/Display/Sidebar.php:55
-#: src/Display/SidebarWidget.php:279
+#: src/Display/SidebarWidget.php:290
 msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims."
 msgstr "Semaforo della verifica con il numero di affermazioni coperte, parzialmente coperte, smentite e non verificabili."
 
@@ -5173,7 +5183,7 @@ msgid "Compact (for narrow columns)"
 msgstr "Compatto (per colonne strette)"
 
 #. translators: %d: number of claims
-#: src/Display/SidebarWidget.php:238
+#: src/Display/SidebarWidget.php:249
 #: src/Publish/Renderer.php:427
 #, php-format
 msgid "%d claim"
@@ -5378,6 +5388,7 @@ msgid "Edit focus topic"
 msgstr "Modifica tema in evidenza"
 
 #: src/Focus/Focus.php:59
+#: src/Frontend/HeaderItems/HeaderSearch.php:96
 #: assets/home-feed-block.js:108
 msgid "All focus topics"
 msgstr "Tutti i temi in evidenza"
@@ -5642,6 +5653,184 @@ msgstr "Articolo Blocksy"
 #: src/Frontend/BlocksyPost.php:117
 msgid "FactChecker Post"
 msgstr "Articolo FactChecker"
+
+#: src/Frontend/HeaderAmpel.php:142
+msgid "Fact check status"
+msgstr "Stato della verifica"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:11
+msgid "Breaking News Ticker"
+msgstr "Ticker di ultim'ora"
+
+#: src/Frontend/HeaderItems/breaking-ticker/config.php:12
+msgid "Shows current breaking news as a moving line. The element stays hidden while there is no current alert."
+msgstr "Mostra le notizie dell'ultima ora in corso come riga scorrevole. L'elemento resta nascosto finché non c'è un avviso in corso."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:12
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:14
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:21
+#: src/Frontend/HeaderItems/factchecker-search/options.php:12
+#: src/Frontend/HeaderItems/focus-select/options.php:10
+msgid "General"
+msgstr "Generale"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:16
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:18
+#: src/Frontend/HeaderItems/focus-select/options.php:14
+msgid "Label"
+msgstr "Etichetta"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:20
+msgid "Shown in front of the running headlines."
+msgstr "Mostrato davanti ai titoli scorrevoli."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:24
+msgid "Speed"
+msgstr "Velocità"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:30
+msgid "Pixels per second. Visitors who prefer reduced motion see a static list."
+msgstr "Pixel al secondo. Chi preferisce movimento ridotto vede un elenco statico."
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:34
+msgid "Show check status"
+msgstr "Mostra lo stato della verifica"
+
+#: src/Frontend/HeaderItems/breaking-ticker/options.php:37
+msgid "Adds the rating or \"Preliminary\" after each headline."
+msgstr "Aggiunge la valutazione o \"Preliminare\" dopo ogni titolo."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:13
+msgid "Fact Check Traffic Light"
+msgstr "Semaforo di verifica"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/config.php:14
+msgid "Traffic light of the check with the number of covered, partially covered, contradicted and not verifiable claims. Shows in the single view of a checked event; empty elsewhere."
+msgstr "Semaforo della verifica con il numero di affermazioni coperte, parzialmente coperte, contraddette e non verificabili. Compare nella vista di un evento verificato; altrove resta vuoto."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:21
+msgid "Optional text in front of the traffic light, for example \"Fact check\"."
+msgstr "Testo facoltativo davanti al semaforo, per esempio \"Verifica\"."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:25
+msgid "Show written labels"
+msgstr "Mostra etichette scritte"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:28
+msgid "Turn off for a narrow header. The status stays available to screen readers and never relies on the colour alone."
+msgstr "Disattivalo per intestazioni strette. Lo stato resta disponibile per gli screen reader e non dipende mai solo dal colore."
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:31
+msgid "Show number of claims"
+msgstr "Mostra il numero di affermazioni"
+
+#: src/Frontend/HeaderItems/factchecker-ampel/options.php:36
+msgid "Compact"
+msgstr "Compatto"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/config.php:11
+msgid "Language switch"
+msgstr "Selettore della lingua"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:11
+msgid "Language name"
+msgstr "Nome della lingua"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:12
+msgid "Language code"
+msgstr "Codice della lingua"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:25
+msgid "Entry"
+msgstr "Voce"
+
+#: src/Frontend/HeaderItems/factchecker-language-switcher/options.php:31
+msgid "The languages come from Polylang or WPML. Without a multilingual plugin the element stays empty."
+msgstr "Le lingue arrivano da Polylang o WPML. Senza un plugin multilingue l'elemento resta vuoto."
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:11
+msgid "Search with prefilter"
+msgstr "Ricerca con prefiltro"
+
+#: src/Frontend/HeaderItems/factchecker-search/config.php:12
+msgid "Search field with filters for section and focus topic. The filters only narrow the search result; the form submits to the normal WordPress search."
+msgstr "Campo di ricerca con filtri per sezione e tema in primo piano. I filtri restringono solo il risultato; il modulo invia alla ricerca normale di WordPress."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:16
+msgid "Placeholder"
+msgstr "Testo segnaposto"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:19
+#: src/Frontend/HeaderItems/factchecker-search/options.php:27
+#: src/Frontend/HeaderItems/HeaderSearch.php:43
+#: src/Frontend/HeaderItems/HeaderSearch.php:44
+msgid "Search"
+msgstr "Cerca"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:20
+msgid "Text in the empty search field."
+msgstr "Testo nel campo di ricerca vuoto."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:24
+msgid "Button"
+msgstr "Pulsante"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:28
+msgid "Label of the submit button."
+msgstr "Etichetta del pulsante di invio."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:32
+msgid "Section filter"
+msgstr "Filtro per sezione"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:35
+msgid "Lets visitors narrow the search to one section."
+msgstr "Permette di restringere la ricerca a una sezione."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:39
+msgid "Focus topic filter"
+msgstr "Filtro per tema in primo piano"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:42
+msgid "Lets visitors narrow the search to one focus topic."
+msgstr "Permette di restringere la ricerca a un tema in primo piano."
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:59
+#: src/Frontend/HeaderItems/focus-select/options.php:49
+msgid "Element Visibility"
+msgstr "Visibilità dell'elemento"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:72
+#: src/Frontend/HeaderItems/focus-select/options.php:62
+msgid "Tablet"
+msgstr "Tablet"
+
+#: src/Frontend/HeaderItems/factchecker-search/options.php:73
+#: src/Frontend/HeaderItems/focus-select/options.php:63
+msgid "Mobile"
+msgstr "Cellulare"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:17
+msgid "Heading of the focus topic choice in the header."
+msgstr "Titolo della scelta del tema in primo piano nell'intestazione."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:20
+#: assets/focus-block.js:184
+msgid "Number of topics"
+msgstr "Numero di temi"
+
+#: src/Frontend/HeaderItems/focus-select/options.php:25
+msgid "0 shows all running focus topics."
+msgstr "0 mostra tutti i temi in primo piano in corso."
+
+#: src/Frontend/HeaderItems/focus-select/options.php:29
+#: assets/focus-block.js:209
+msgid "Show number of reports"
+msgstr "Mostra numero di report"
+
+#: src/Frontend/HeaderItems/HeaderSearch.php:78
+msgid "Search for:"
+msgstr "Cerca:"
 
 #: src/Help/Content.php:47
 msgid "At the moment a model on our own server does this work, so the texts do not leave our infrastructure."
@@ -7220,10 +7409,6 @@ msgstr "Slug del tema in primo piano"
 msgid "Focus topic list"
 msgstr "Elenco dei temi in evidenza"
 
-#: assets/focus-block.js:184
-msgid "Number of topics"
-msgstr "Numero di temi"
-
 #: assets/focus-block.js:185
 msgid "Order"
 msgstr "Ordine"
@@ -7298,10 +7483,6 @@ msgstr "Mostra titolo"
 #: assets/focus-block.js:208
 msgid "Show subtitle (description)"
 msgstr "Mostra sottotitolo (descrizione)"
-
-#: assets/focus-block.js:209
-msgid "Show number of reports"
-msgstr "Mostra numero di report"
 
 #: assets/focus-block.js:210
 msgid "Show date of latest report"
