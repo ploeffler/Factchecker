@@ -103,12 +103,20 @@ final class EvaluationFakeWpdb {
 	 */
 	public array $inserts = array();
 
+	/**
+	 * Queries in order.
+	 *
+	 * @var string[]
+	 */
+	public array $queries = array();
+
 	public function prepare( string $query, ...$args ): string {
 		return $query;
 	}
 
 	public function get_results( $query, $mode = null ) {
-		$query = (string) $query;
+		$query           = (string) $query;
+		$this->queries[] = $query;
 		if ( str_contains( $query, 'fc_stat_report' ) ) {
 			return $this->report;
 		}
@@ -140,6 +148,7 @@ final class EvaluationFakeWpdb {
 	}
 
 	public function get_var( $query ) {
+		$this->queries[] = (string) $query;
 		return $this->generated;
 	}
 
@@ -184,10 +193,10 @@ final class EvaluationTest extends TestCase {
 	 * @param int[]  $lags     Lags in minutes.
 	 * @return array<string,mixed>
 	 */
-	private function counter( string $day, string $ressort, int $articles, int $full, array $lags ): array {
+	private function counter( string $day, string $ressort, int $articles, int $full, array $lags, int $source = 1 ): array {
 		$row = array(
 			'day'       => $day,
-			'source_id' => 1,
+			'source_id' => $source,
 			'ressort'   => $ressort,
 			'publisher' => 'Quelle A',
 			'lags'      => $lags,
@@ -579,6 +588,28 @@ final class EvaluationTest extends TestCase {
 			),
 			$pairs
 		);
+	}
+
+	public function test_stored_reads_only_the_report_table_and_not_the_daily_counters(): void {
+		$this->db->generated = 1234;
+		$this->db->report    = array( $this->report_row( '2026-12-19', '', 7, 3, array( 9 ) ) );
+		Evaluation::stored( 30 );
+		$on_counters = array_filter( $this->db->queries, static fn( string $q ): bool => str_contains( $q, 'wp_fc_stats' ) );
+		$this->assertSame( array(), $on_counters, 'the page never sums the daily counters once the figures are stored' );
+	}
+
+	public function test_the_sum_holds_a_thousand_sources_over_a_month(): void {
+		$rows = array();
+		for ( $source = 1; $source <= 1000; $source++ ) {
+			for ( $day = 1; $day <= 30; $day++ ) {
+				$rows[] = $this->counter( sprintf( '2026-11-%02d', $day ), 'Politik', 2, 1, array( $day ), $source );
+			}
+		}
+		$sum = Evaluation::sum( $rows );
+		$this->assertCount( 1000, $sum );
+		$this->assertSame( 60, $sum['1000|Politik']['articles'] );
+		$this->assertSame( 30, $sum['1000|Politik']['full_text'] );
+		$this->assertCount( 30, $sum['1000|Politik']['lags'] );
 	}
 
 	public function test_the_nightly_hook_is_registered_and_scheduled(): void {
