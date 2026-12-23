@@ -44,15 +44,16 @@ final class AlertMatcher {
 	/**
 	 * Ids of the events an alert belongs to, in the given order.
 	 *
-	 * @param array<string,mixed>            $alert  Alert article (id, title, text, published_at, first_seen_at, language).
-	 * @param array<int,array<string,mixed>> $events Events with id, first_at, last_at and articles.
+	 * @param array<string,mixed>                   $alert  Alert article (id, title, text, published_at, first_seen_at, language).
+	 * @param array<int,array<string,mixed>|object> $events Events with id, first_at, last_at and articles, as rows or objects from the store.
 	 * @return int[]
 	 */
 	public function matches( array $alert, array $events ): array {
 		$ids = array();
 		foreach ( $events as $event ) {
-			if ( $this->same_event( $alert, (array) $event ) ) {
-				$ids[] = (int) $event['id'];
+			$event = (array) $event;
+			if ( $this->same_event( $alert, $event ) ) {
+				$ids[] = (int) ( $event['id'] ?? 0 );
 			}
 		}
 		return $ids;

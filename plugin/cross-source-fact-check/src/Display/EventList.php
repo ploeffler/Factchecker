@@ -331,8 +331,9 @@ final class EventList {
 		$event_ids = array_values( array_filter( $events ) );
 		$claims    = Store::claims_of( $event_ids );
 		$articles  = Store::articles_of( $event_ids );
-		$html     .= self::table( $visible > 0 ? array_slice( $posts, 0, $visible ) : $posts, $events, $claims, $articles, $image, $subtitle, $link );
-		$html     .= self::more_accordion( $visible > 0 ? array_slice( $posts, $visible ) : array(), $events, $claims, $articles, $image, $subtitle, $link );
+		$confirm   = Store::confirmations_of( $event_ids );
+		$html     .= self::table( $visible > 0 ? array_slice( $posts, 0, $visible ) : $posts, $events, $claims, $articles, $image, $subtitle, $link, $confirm );
+		$html     .= self::more_accordion( $visible > 0 ? array_slice( $posts, $visible ) : array(), $events, $claims, $articles, $image, $subtitle, $link, $confirm );
 		$html     .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
 		return $html . '</div>';
 	}
@@ -348,8 +349,9 @@ final class EventList {
 	 * @param bool                         $image    Show the featured image.
 	 * @param bool                         $subtitle Show the excerpt as subtitle.
 	 * @param bool                         $link     Link the title to the post.
+	 * @param array<int,array<int,object>> $confirm  Alert articles per event id (official confirmation).
 	 */
-	private static function more_accordion( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link ): string {
+	private static function more_accordion( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link, array $confirm = array() ): string {
 		if ( ! $posts ) {
 			return '';
 		}
@@ -358,7 +360,7 @@ final class EventList {
 			_n( '%d more', '%d more', count( $posts ), 'cross-source-fact-check' ),
 			count( $posts )
 		);
-		return '<details class="fc-accordion fc-events-more"><summary>' . esc_html( $summary ) . '</summary>' . self::table( $posts, $events, $claims, $articles, $image, $subtitle, $link ) . '</details>';
+		return '<details class="fc-accordion fc-events-more"><summary>' . esc_html( $summary ) . '</summary>' . self::table( $posts, $events, $claims, $articles, $image, $subtitle, $link, $confirm ) . '</details>';
 	}
 
 	/**
@@ -373,8 +375,9 @@ final class EventList {
 	 * @param bool                         $image    Show the featured image.
 	 * @param bool                         $subtitle Show the excerpt as subtitle.
 	 * @param bool                         $link     Link the title to the post.
+	 * @param array<int,array<int,object>> $confirm  Alert articles per event id (official confirmation).
 	 */
-	private static function table( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link ): string {
+	private static function table( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link, array $confirm = array() ): string {
 		$html = '<table><thead><tr><th scope="col">' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Rating', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Claims backed', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Outlets', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Time', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
 		foreach ( $posts as $post ) {
 			$event     = $events[ $post->ID ] ? Store::event( $events[ $post->ID ] ) : null;
@@ -385,16 +388,18 @@ final class EventList {
 			if ( is_array( $countries ) && $countries ) {
 				$outlets .= ( '' !== $outlets ? ' · ' : '' ) . implode( ' ', $countries );
 			}
-			$event_articles = $articles[ $events[ $post->ID ] ] ?? array();
-			$event_claims   = $claims[ $events[ $post->ID ] ] ?? array();
+			$event_id       = (int) ( $events[ $post->ID ] ?? 0 );
+			$event_articles = $articles[ $event_id ] ?? array();
+			$event_claims   = $claims[ $event_id ] ?? array();
 			$accordions     = self::accordions( $event_articles, $event_claims );
-			$html          .= '<tr' . ( '' !== $accordions ? ' class="fc-events-has-details"' : '' ) . '><td class="fc-events-title">' . self::title_cell( $post, $image, $subtitle, $link ) . '</td>';
+			$details        = Confirmations::html( $confirm[ $event_id ] ?? array() ) . $accordions;
+			$html          .= '<tr' . ( '' !== $details ? ' class="fc-events-has-details"' : '' ) . '><td class="fc-events-title">' . self::title_cell( $post, $image, $subtitle, $link ) . '</td>';
 			$html          .= '<td>' . $rating . '</td>';
 			$html          .= '<td class="fc-nowrap">' . esc_html( self::backed( $event_claims ) ) . '</td>';
 			$html          .= '<td class="fc-nowrap">' . esc_html( $outlets ) . '</td>';
 			$html          .= '<td class="fc-nowrap"><time datetime="' . esc_attr( get_the_time( 'c', $post ) ) . '">' . esc_html( self::when( $post ) ) . '</time></td></tr>';
-			if ( '' !== $accordions ) {
-				$html .= '<tr class="fc-events-details-row"><td class="fc-events-details" colspan="5">' . $accordions . '</td></tr>';
+			if ( '' !== $details ) {
+				$html .= '<tr class="fc-events-details-row"><td class="fc-events-details" colspan="5">' . $details . '</td></tr>';
 			}
 		}
 		return $html . '</tbody></table>';

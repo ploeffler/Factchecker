@@ -31,7 +31,7 @@ final class AlertAssign {
 	 *
 	 * @param int $now    Current time.
 	 * @param int $window Grouping window in hours.
-	 * @return array{alerts:int,assigned:int} Number of alerts looked at and assigned.
+	 * @return array{alerts:int,assigned:int} Number of alerts looked at and newly linked.
 	 */
 	public static function run( int $now, int $window ): array {
 		$since  = $now - max( 1, $window ) * HOUR_IN_SECONDS;
@@ -54,8 +54,7 @@ final class AlertAssign {
 			if ( ! $candidates ) {
 				continue;
 			}
-			Store::confirm( array( (int) $alert['id'] ), $candidates[0] );
-			++$assigned;
+			$assigned += Store::confirm( array( (int) $alert['id'] ), $candidates[0] );
 		}
 		return array(
 			'alerts'   => count( $alerts ),
