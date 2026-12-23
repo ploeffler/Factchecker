@@ -10,6 +10,7 @@
 
 namespace Factchecker\Publish;
 
+use Factchecker\Check\Checker;
 use Factchecker\Check\Rating;
 use Factchecker\Connections\Connection;
 use Factchecker\Connections\Gate;
@@ -135,13 +136,16 @@ final class Images {
 
 	/**
 	 * Whether only an approved source image or the default image may be used:
-	 * sensitive topics (violence, people) and topics the check ruled out.
+	 * sensitive topics (violence, people without a public role) and topics the
+	 * check ruled out. A public person (see public_person()) is no longer blocked
+	 * as a whole; the model's own verdict still counts for that topic.
 	 * A briefing without a kind of picture ("none") no longer blocks the topic.
 	 *
 	 * @param array<string,mixed> $details Stored check details.
 	 */
 	public static function restricted( array $details ): bool {
-		if ( 'none' !== (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
+		$sensitivity = (string) ( $details['image_sensitivity'] ?? 'none' );
+		if ( 'none' !== $sensitivity && ! self::public_person( $sensitivity ) ) {
 			return true;
 		}
 		if ( 'none' === (string) ( $details['image_kind'] ?? '' ) ) {
@@ -495,6 +499,79 @@ final class Images {
 	public const TOPIC_BLOCK = '/(*UCP)\b(missbrauch\w*|vergewaltig\w*|mord\w*|ermordet|tote[nr]?|todesopfer|opfer|getötet|erschossen|schüsse|anschlag|attentat|terror\w*|amok\w*|geisel\w*|folter\w*|selbstmord|suizid\w*|(?:straf|mord|gerichts|schau)prozess\w*|prozess\s+gegen|killed|dead(?!\s+(?:end|line|heat|sea))|victims?|abuse|murder\w*|shooting|(?:armed|knife|terror\w*|gun|bomb|rocket|missile|drone|mass)\s+attacks?|attacks?\s+on\s+(?:civilians|police|soldiers|school))\b/iu';
 
 	/**
+	 * Suspects: a neutral picture of the topic stays allowed, a picture of the
+	 * suspect never (see person_image_allowed()).
+	 */
+	public const SUSPECT_TOPIC = '/(*UCP)\b(tatverdächtig\w*|verdächtig\w*|suspect\w*)\b/iu';
+
+	/**
+	 * Editorial list of public roles: each entry is one role the check may name
+	 * (public_person() reads "image_sensitivity"). An entry counts only with a
+	 * reason and the approval of the management; the editorial team maintains the
+	 * list through the filter "factchecker_public_roles". There is no way to make
+	 * a private person public, and victims, suspects and minors never are.
+	 *
+	 * @var array<string,array{role:string,reason:string,approved:bool}>
+	 */
+	public const PUBLIC_ROLES = array(
+		'public_office'       => array(
+			'role'     => 'office',
+			'reason'   => 'Amt: öffentliches Amt mit Verantwortung gegenüber der Allgemeinheit.',
+			'approved' => true,
+		),
+		'public_spokesperson' => array(
+			'role'     => 'spokesperson',
+			'reason'   => 'Sprecher: benannte Sprecherin oder benannter Sprecher einer Behörde oder eines Unternehmens.',
+			'approved' => true,
+		),
+		'public_mandate'      => array(
+			'role'     => 'mandate',
+			'reason'   => 'Mandat: gewähltes politisches Mandat.',
+			'approved' => true,
+		),
+	);
+
+	/**
+	 * Public roles as the editorial team maintains them.
+	 *
+	 * @return array<string,array{role:string,reason:string,approved:bool}>
+	 */
+	public static function public_roles(): array {
+		$roles = apply_filters( 'factchecker_public_roles', self::PUBLIC_ROLES );
+		return is_array( $roles ) ? $roles : array();
+	}
+
+	/**
+	 * Whether the check named a public person: a public role from the editorial
+	 * list with a reason and the approval of the management. Everything else,
+	 * including every unclear case, is not public.
+	 *
+	 * @param string $sensitivity Briefing verdict (image_sensitivity).
+	 */
+	public static function public_person( string $sensitivity ): bool {
+		if ( ! Checker::public_role( $sensitivity ) ) {
+			return false;
+		}
+		$entry = self::public_roles()[ $sensitivity ] ?? null;
+		return is_array( $entry ) && ! empty( $entry['approved'] ) && '' !== trim( (string) ( $entry['reason'] ?? '' ) );
+	}
+
+	/**
+	 * Whether a topic may carry a picture of the person in it. Never for victims,
+	 * suspects, minors, missing persons or private persons; only for a public
+	 * person from the approved editorial list.
+	 *
+	 * @param array<string,mixed> $details Stored check details.
+	 * @param string              $title   Headline.
+	 */
+	public static function person_image_allowed( array $details, string $title = '' ): bool {
+		if ( '' !== $title && ( self::person_topic( $title ) || preg_match( self::TOPIC_BLOCK, $title ) || preg_match( self::SUSPECT_TOPIC, $title ) ) ) {
+			return false;
+		}
+		return self::public_person( (string) ( $details['image_sensitivity'] ?? 'none' ) );
+	}
+
+	/**
 	 * Minors and missing persons: no picture of the person, only a neutral place picture when the place is known.
 	 */
 	public const PERSON_TOPIC = '/(*UCP)\b(kinder|kind(?!\s+of\b)|minderjährig\w*|jugendliche[rn]?|schüler\w*|child\w*|minors?|vermisst\w*|vermissung\w*|\d{1,2}[- ]?jährig\w*)\b/iu';
@@ -536,14 +613,15 @@ final class Images {
 	/**
 	 * Whether a person clicked past the topic filter may get an AI image: only the
 	 * softer reasons (model's "no", people words in the scene) can be overruled.
-	 * Violence and victims, minors, missing persons and portraits never can.
+	 * Violence and victims, minors, missing persons, public persons and portraits
+	 * never can: the AI never shows a real person.
 	 *
 	 * @param string $title       Headline.
 	 * @param string $scene       Scene in use.
 	 * @param string $sensitivity Briefing sensitivity.
 	 */
 	public static function overridable( string $title, string $scene, string $sensitivity ): bool {
-		return '' !== trim( $scene ) && 'people' !== $sensitivity && 'violence' !== $sensitivity && ! self::person_topic( $title ) && ! preg_match( self::TOPIC_BLOCK, $title );
+		return '' !== trim( $scene ) && 'people' !== $sensitivity && 'violence' !== $sensitivity && ! self::public_person( $sensitivity ) && ! self::person_topic( $title ) && ! preg_match( self::TOPIC_BLOCK, $title );
 	}
 
 	/**
@@ -699,7 +777,7 @@ final class Images {
 		$restricted = self::restricted( $details ) && ! $place_only;
 
 		$ai_able = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
-		$queries = self::commons_queries( $details );
+		$queries = self::commons_queries( $details, $title );
 		$order   = self::order(
 			self::mode(),
 			array(
@@ -770,13 +848,20 @@ final class Images {
 	}
 
 	/**
-	 * Search terms for Commons, or none for people and violence topics.
+	 * Search terms for Commons, or none for people without a public role and for
+	 * violence topics. A public person may be searched by name; with a title the
+	 * protected groups (victims, suspects, minors, missing persons) stay excluded.
 	 *
 	 * @param array<string,mixed> $details Stored check details.
+	 * @param string              $title   Headline.
 	 * @return string[]
 	 */
-	public static function commons_queries( array $details ): array {
-		if ( 'none' !== (string) ( $details['image_sensitivity'] ?? 'none' ) ) {
+	public static function commons_queries( array $details, string $title = '' ): array {
+		$sensitivity = (string) ( $details['image_sensitivity'] ?? 'none' );
+		if ( 'none' !== $sensitivity && ! self::public_person( $sensitivity ) ) {
+			return array();
+		}
+		if ( self::public_person( $sensitivity ) && '' !== $title && ! self::person_image_allowed( $details, $title ) ) {
 			return array();
 		}
 		$queries = array();
@@ -815,7 +900,7 @@ final class Images {
 		$restricted = self::restricted( $details ) && ! $place_only;
 		$ai_able    = ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$source     = ! self::person_topic( $title ) && null !== self::pick( $articles );
-		$queries    = self::commons_queries( $details );
+		$queries    = self::commons_queries( $details, $title );
 		$commons    = (bool) $queries;
 		$plan       = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0, $commons, $restricted );
 		return array(
