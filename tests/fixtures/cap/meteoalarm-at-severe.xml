@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.0.40.0.AT.20261223050000.wind.1</identifier>
+  <sender>warnings@meteoalarm.example</sender>
+  <sent>2026-12-23T05:00:00+01:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>de-AT</language>
+    <category>Met</category>
+    <event>Wind</event>
+    <responseType>Prepare</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Severe</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-23T06:00:00+01:00</effective>
+    <onset>2026-12-23T08:00:00+01:00</onset>
+    <expires>2026-12-23T20:00:00+01:00</expires>
+    <senderName>Meteoalarm Österreich (Beispiel)</senderName>
+    <headline>Orangene Windwarnung für Wien</headline>
+    <description>Südwestwind mit Böen bis 90 km/h. In exponierten Lagen sind einzelne Böen bis 110 km/h möglich.</description>
+    <instruction>Lose Gegenstände sichern. Auf Bäumen und Dächern ist Vorsicht geboten.</instruction>
+    <web>https://meteoalarm.example/warnings/at/wind-1</web>
+    <contact>warnings@meteoalarm.example</contact>
+    <parameter>
+      <valueName>NUTS3</valueName>
+      <value>AT130</value>
+    </parameter>
+    <area>
+      <areaDesc>Wien</areaDesc>
+      <geocode>
+        <valueName>NUTS3</valueName>
+        <value>AT130</value>
+      </geocode>
+    </area>
+  </info>
+  <info>
+    <language>en-GB</language>
+    <category>Met</category>
+    <event>Wind</event>
+    <responseType>Prepare</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Severe</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-23T06:00:00+01:00</effective>
+    <onset>2026-12-23T08:00:00+01:00</onset>
+    <expires>2026-12-23T20:00:00+01:00</expires>
+    <senderName>Meteoalarm Austria (example)</senderName>
+    <headline>Orange wind warning for Vienna</headline>
+    <description>South-west wind with gusts up to 90 km/h. In exposed areas single gusts up to 110 km/h are possible.</description>
+    <instruction>Secure loose objects. Be careful near trees and roofs.</instruction>
+    <web>https://meteoalarm.example/warnings/at/wind-1</web>
+    <contact>warnings@meteoalarm.example</contact>
+    <parameter>
+      <valueName>NUTS3</valueName>
+      <value>AT130</value>
+    </parameter>
+    <area>
+      <areaDesc>Vienna</areaDesc>
+      <geocode>
+        <valueName>NUTS3</valueName>
+        <value>AT130</value>
+      </geocode>
+    </area>
+  </info>
+</alert>

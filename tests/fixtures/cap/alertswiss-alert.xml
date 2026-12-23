@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>alertswiss-2026-12-23-bern-wind-1</identifier>
+  <sender>alertswiss@example.org</sender>
+  <sent>2026-12-23T06:00:00+01:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>de-CH</language>
+    <category>Met</category>
+    <event>Sturm</event>
+    <responseType>Prepare</responseType>
+    <urgency>Expected</urgency>
+    <severity>Moderate</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-23T07:00:00+01:00</effective>
+    <onset>2026-12-23T10:00:00+01:00</onset>
+    <expires>2026-12-23T22:00:00+01:00</expires>
+    <senderName>Alertswiss (Beispiel)</senderName>
+    <headline>Mässiger Sturm im Kanton Bern</headline>
+    <description>Westwind mit Böen bis 75 km/h. Besonders betroffen sind höhere Lagen und offene Flächen.</description>
+    <instruction>Lose Gegenstände sichern und Wälder meiden.</instruction>
+    <web>https://alertswiss.example/warnungen/bern-wind-1</web>
+    <contact>alertswiss@example.org</contact>
+    <area>
+      <areaDesc>Kanton Bern</areaDesc>
+      <geocode>
+        <valueName>NUTS3</valueName>
+        <value>CH021</value>
+      </geocode>
+    </area>
+  </info>
+</alert>
