@@ -57,6 +57,7 @@ Für Portainer gibt es [`docker/portainer/docker-compose.yml`](docker/portainer/
 - **Kostenbremse:** geprüft wird ab 2 Medien (einstellbar), erneut nur bei neuen Meldungen, mit Grenzen je Lauf und je 24 Stunden.
 
 - **Strengere Bewertung (1.8):** „Bestätigt von mehreren Medien“ gilt erst bei mindestens zwei unabhängigen Medien mit Volltext. Teaser und reine Metadaten zählen nicht als Bestätigung und werden im Beitrag gekennzeichnet („Nur Teaser ausgewertet“). Berichte mit gemeinsamer Vorlage (ähnlicher Anfang, gleiche Zahlen und Namen, Agenturkennung) zählen als eine Quelle; ein Prüfmodus in den Einstellungen zeigt die Ähnlichkeitswerte je Medienpaar, die Schwellen sind einstellbar. Die Agenturliste und die Entsprechungstabelle der Ressorts sind Startwerte.
+- **Quellenbewertung messen (1.17.1):** `wp factchecker sources-quality tests/faktencheck/ergebnis.json` rechnet je Quelle eine Trefferquote gegen die bestätigten Hand-Labels des Testsets, getrennt nach gedeckt, teilweise und nicht belegbar, und speichert das Ergebnis für den Reiter „Source reliability (test set)“ auf der Statistik-Seite. Die Zuverlässigkeit (normal oder secured) kommt aus den Quellen der Seite; mit `--reliability=datei.json` lässt sie sich von außen vorgeben. Eine Trefferquote erscheint erst ab 20 bestätigten Aussagen je Quelle (`--min`). Der Lauf kostet 0 € und braucht keinen Anbieter-Schlüssel; die Obergrenze liegt bei 10 € je Lauf. Für einen Lauf per Cron: `php tests/faktencheck/measure.php` (50 Beiträge, 0 KI-Aufrufe).
 
 ## Verbindungen
 
