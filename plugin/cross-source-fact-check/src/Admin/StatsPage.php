@@ -14,6 +14,7 @@ use Factchecker\Stats\Distribution;
 use Factchecker\Stats\Evaluation;
 use Factchecker\Stats\Extra;
 use Factchecker\Stats\Nightly;
+use Factchecker\Stats\Pictures;
 use Factchecker\Stats\Quality;
 use Factchecker\Stats\Ratings;
 use Factchecker\Stats\Report;
@@ -272,6 +273,7 @@ final class StatsPage {
 			'coverage'       => __( 'Section coverage', 'cross-source-fact-check' ),
 			'distribution'   => __( 'Countries and owners', 'cross-source-fact-check' ),
 			'ratings'        => __( 'Ratings over time', 'cross-source-fact-check' ),
+			'pictures'       => __( 'Images', 'cross-source-fact-check' ),
 		);
 		echo '<h2 class="nav-tab-wrapper">';
 		foreach ( $tabs as $key => $label ) {
@@ -310,6 +312,11 @@ final class StatsPage {
 		}
 		if ( 'ratings' === $tab ) {
 			self::render_ratings( $days );
+			echo '</div>';
+			return;
+		}
+		if ( 'pictures' === $tab ) {
+			self::render_pictures( $days );
 			echo '</div>';
 			return;
 		}
@@ -810,5 +817,53 @@ final class StatsPage {
 			echo '<td>' . (int) $section['total'] . '</td></tr>';
 		}
 		echo '</tbody></table>';
+	}
+	/**
+	 * W9: where the featured images of the published posts come from, with the estimated cost per AI image.
+	 *
+	 * @param int $days Days.
+	 */
+	private static function render_pictures( int $days ): void {
+		list( $from, $to, $days ) = self::period( $days, time() );
+		$start                    = (int) strtotime( $from . ' 00:00:00 UTC' );
+		$end                      = (int) strtotime( $to . ' 00:00:00 UTC' ) + DAY_IN_SECONDS;
+		$figures                  = Pictures::figures( Pictures::rows( $start, $end ), Pictures::prices() );
+		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="pictures">';
+		self::period_select( $days );
+		echo ' <button class="button">' . esc_html__( 'Show', 'cross-source-fact-check' ) . '</button></form>';
+		/* translators: 1: from date, 2: to date */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Featured images of the posts published from %1$s to %2$s. A share is only shown from 20 posts. The cost is an estimate from the remembered price list; no request is made for it.', 'cross-source-fact-check' ), $from, $to ) ) . '</p>';
+		if ( 0 === $figures['total'] ) {
+			echo '<p>' . esc_html__( 'No published posts in this period.', 'cross-source-fact-check' ) . '</p>';
+			return;
+		}
+		$labels = array(
+			'source'  => __( 'Image of a source', 'cross-source-fact-check' ),
+			'commons' => __( 'Wikimedia Commons', 'cross-source-fact-check' ),
+			'ai'      => __( 'AI image', 'cross-source-fact-check' ),
+			'focus'   => __( 'Focus topic image', 'cross-source-fact-check' ),
+			'default' => __( 'Default image', 'cross-source-fact-check' ),
+			'other'   => __( 'Set by hand', 'cross-source-fact-check' ),
+			'none'    => __( 'No image', 'cross-source-fact-check' ),
+		);
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Kind', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Posts', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Share', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		foreach ( Pictures::KINDS as $kind ) {
+			echo '<tr><td>' . esc_html( $labels[ $kind ] ) . '</td><td>' . (int) $figures['kinds'][ $kind ] . '</td><td>' . esc_html( self::pct( $figures['shares'][ $kind ] ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+
+		echo '<h3>' . esc_html__( 'AI images', 'cross-source-fact-check' ) . '</h3>';
+		/* translators: 1: number of AI images, 2: number with a known price, 3: number without a known price, 4: estimated cost, 5: cost per image */
+		echo '<p>' . esc_html( sprintf( __( 'AI images: %1$d, with a known price: %2$d, without a known price: %3$d, estimated cost: %4$s USD, per image: %5$s USD.', 'cross-source-fact-check' ), (int) $figures['ai']['images'], (int) $figures['ai']['known'], (int) $figures['ai']['unknown'], null === $figures['ai']['cost'] ? '–' : number_format_i18n( (float) $figures['ai']['cost'], 2 ), null === $figures['ai']['per_image'] ? '–' : number_format_i18n( (float) $figures['ai']['per_image'], 3 ) ) ) . '</p>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Provider', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Model', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Images', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'With a known price', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Cost (USD)', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Per image (USD)', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+		if ( ! $figures['providers'] ) {
+			echo '<tr><td colspan="6">' . esc_html__( 'No AI images in this period.', 'cross-source-fact-check' ) . '</td></tr>';
+		}
+		foreach ( $figures['providers'] as $provider ) {
+			$known = (int) $provider['known'];
+			echo '<tr><td>' . esc_html( (string) $provider['provider'] ) . '</td><td>' . esc_html( (string) $provider['model'] ) . '</td><td>' . (int) $provider['images'] . '</td><td>' . (int) $known . '</td><td>' . ( $known > 0 ? esc_html( number_format_i18n( (float) $provider['cost'], 2 ) ) : '–' ) . '</td><td>' . ( $known > 0 ? esc_html( number_format_i18n( (float) $provider['cost'] / $known, 3 ) ) : '–' ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		echo '<p class="description">' . esc_html__( 'The default image and "no image" are the visible trace of excluded topics and failed steps; the reason is not stored per post. The figures are key figures, not a judgement of the sources.', 'cross-source-fact-check' ) . '</p>';
 	}
 }
