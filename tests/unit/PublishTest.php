@@ -136,6 +136,33 @@ final class PublishTest extends TestCase {
 		$this->assertStringStartsWith( 'Check held', Renderer::status_line( array( 'status' => 'held' ) ) );
 	}
 
+	public function test_inherited_setting_uses_the_nearest_level(): void {
+		$settings = array(
+			'Politics'            => 'top',
+			'Politics > Domestic' => 'parent',
+			'Culture'             => 'culture',
+		);
+		$this->assertSame( 'parent', Categories::inherited_setting( 'Politics > Domestic', $settings ), 'own value' );
+		$this->assertSame( 'parent', Categories::inherited_setting( 'Politics > Domestic > Courts', $settings ), 'nearest parent' );
+		$this->assertSame( 'top', Categories::inherited_setting( 'Politics > Foreign', $settings ), 'top level' );
+		$this->assertSame( 'culture', Categories::inherited_setting( 'Culture', $settings ) );
+		$this->assertSame( 'parent', Categories::inherited_setting( 'Politics>Domestic', $settings ), 'separator does not matter' );
+		$this->assertSame( 'fallback', Categories::inherited_setting( 'Science', $settings, 'fallback' ) );
+		$this->assertNull( Categories::inherited_setting( 'Science', $settings ) );
+		$this->assertSame( 3, Categories::inherited_setting( 'Politics > Domestic', array( 'Politics' => 3 ) ), 'values pass through unchanged' );
+	}
+
+	public function test_inherited_setting_changes_no_stored_values(): void {
+		$GLOBALS['factchecker_test_options'] = array(
+			Categories::RESSORTS_OPTION => "Politik\n  Lokales",
+			Categories::DEPTH_OPTION    => 4,
+		);
+		$before = $GLOBALS['factchecker_test_options'];
+		$this->assertSame( 'x', Categories::inherited_setting( 'Politik > Lokales > Graz', array( 'Politik' => 'x' ) ) );
+		$this->assertSame( $before, $GLOBALS['factchecker_test_options'], 'read only, nothing is written' );
+		$GLOBALS['factchecker_test_options'] = array();
+	}
+
 	public function test_ressort_list_parsing(): void {
 		$this->assertSame( array( 'Politik', 'Lokales Graz' ), Categories::parse( "Politik\n\nLokales   Graz \npolitik\n" ) );
 	}

@@ -82,14 +82,17 @@ final class Checker {
 	public const IMAGE_SENSITIVITIES = array( 'none', 'people', 'violence' );
 
 	/**
-	 * Added to the instructions: the picture briefing for the title image (rules 1 to 9
-	 * of the concept, #228 section 2). Violence covers every violent topic: only a
-	 * neutral picture of the place, never the event. Missing-person reports and
-	 * identifiable minors or victims get the same neutral place picture: never a
-	 * person, the street or the building of the incident, no police vehicle in focus.
+	 * Fixed style block of the picture briefing: what the picture may and may not
+	 * show (rules 1 to 9 of the concept, #228 section 2). Violence covers every
+	 * violent topic: only a neutral picture of the place, never the event.
+	 * Missing-person reports and identifiable minors or victims get the same neutral
+	 * place picture: never a person, the street or the building of the incident, no
+	 * police vehicle in focus.
+	 *
+	 * Used as it is today; a later style editor (#370) replaces this text only, never
+	 * the field instructions of IMAGE_INSTRUCTION.
 	 */
-	public const IMAGE_INSTRUCTION = ' Also give a picture briefing for the title image: '
-		. 'show the place, institution, symbolism or setting, never the event itself (a budget row in parliament becomes the parliament building from outside). '
+	public const IMAGE_STYLE = 'show the place, institution, symbolism or setting, never the event itself (a budget row in parliament becomes the parliament building from outside). '
 		. 'No people, faces, silhouettes, crowds, uniformed persons, demonstrators, the dead or the injured. '
 		. 'No names, flags, logos, brands, lettering, number plates, weapons or vehicles in action. '
 		. 'No destruction: no smoke, fire, debris, crater, flooding or blood, not even "afterwards". '
@@ -100,7 +103,14 @@ final class Checker {
 		. 'Violence covers every violent topic (war, attack, murder, knife attack): only a neutral picture of the place is allowed, for example "Gaza City" or "Vienna", '
 		. 'never the scene of the crime, victims, police, traces, craters or smoke; without a usable place there is no picture; '
 		. 'for missing-person reports and identifiable minors or victims only a neutral picture of the place is allowed: '
-		. 'name only the city, never persons, the street or the building of the incident and never a police vehicle in focus. '
+		. 'name only the city, never persons, the street or the building of the incident and never a police vehicle in focus. ';
+
+	/**
+	 * Added to the instructions: the picture briefing for the title image, the fixed
+	 * style block plus the fields of the answer.
+	 */
+	public const IMAGE_INSTRUCTION = ' Also give a picture briefing for the title image: '
+		. self::IMAGE_STYLE
 		. 'Give "place" (where it happens, as the reports name it: city, region or country; empty if unknown), '
 		. '"image_kind" (institution, place, landscape, object, symbol or none), '
 		. '"image_query" (up to three search terms for a free photo archive, from concrete to general, in English and in the local spelling, '
