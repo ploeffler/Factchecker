@@ -72,6 +72,11 @@ P19-17) nannte die Hook-Namen noch nicht. Diese Prüfung bestätigt sie.
 - Das Blocksy-Feature „Content Blocks“ ist im kostenlosen Theme enthalten
   (`readme.txt`, Abschnitt „Content Blocks System“) und registriert den
   Inhaltstyp `ct_content_block` in `inc/integrations/custom-post-types.php`.
+- Der kostenlose Blocksy Companion **2.1.66** wertet die Content-Blöcke aus
+  (`framework/features/conditions-manager.php`,
+  `blocksy_companion_get_content_blocks()`). Eine Pro-Bedingung für die
+  Canvas-Hooks steht dort nicht; die Hooks selbst werden vom Theme ohne
+  Pro-Prüfung angewendet.
 - Beide Hooks oben liegen im kostenlosen Theme-Quelltext und werden
   unbedingt angewendet. Für die Ausgabe des FactChecker-Layouts ist kein
   Pro-Baustein nötig.
