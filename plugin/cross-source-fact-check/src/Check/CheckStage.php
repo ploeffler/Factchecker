@@ -71,6 +71,8 @@ final class CheckStage {
 			'at'      => $now,
 			'checked' => 0,
 			'held'    => 0,
+			'pending' => 0,
+			'cached'  => 0,
 			'errors'  => 0,
 			'error'   => '',
 			'limited' => $left <= 0,
@@ -78,17 +80,35 @@ final class CheckStage {
 			'daily'   => $daily,
 		);
 		foreach ( self::due( $now ) as $event ) {
-			if ( $left <= 0 || microtime( true ) - $start > self::TIME_BUDGET_S ) {
+			if ( microtime( true ) - $start > self::TIME_BUDGET_S ) {
 				break;
 			}
+			$event_id    = (int) $event->id;
+			$sources     = self::sources( $event_id );
+			$fingerprint = self::fingerprint( $sources, self::post_text( (int) ( $event->post_id ?? 0 ) ) );
+			if ( self::cached( $event, $fingerprint ) ) {
+				++$summary['cached'];
+				continue;
+			}
+			if ( $left <= 0 ) {
+				$pending = self::pending_event( $event_id, $fingerprint );
+				if ( 'error' === (string) ( $pending['status'] ?? '' ) ) {
+					++$summary['errors'];
+					$summary['error'] = (string) ( $pending['error'] ?? '' );
+					continue;
+				}
+				++$summary['pending'];
+				continue;
+			}
 			--$left;
-			$result = self::check_event( (int) $event->id );
+			$result = self::run_check( $event_id, $sources, $fingerprint );
 			if ( 'error' === $result['status'] ) {
 				++$summary['errors'];
 				$summary['error'] = $result['error'];
 				break;
 			}
-			++$summary[ 'held' === $result['status'] ? 'held' : 'checked' ];
+			$status = (string) $result['status'];
+			++$summary[ in_array( $status, array( 'held', 'pending' ), true ) ? $status : 'checked' ];
 		}
 		update_option( 'factchecker_last_check_summary', $summary, false );
 		RunLog::record( 'check', $summary );
@@ -217,7 +237,136 @@ final class CheckStage {
 	}
 
 	/**
-	 * Checks one event now and stores the result.
+	 * Cache key of a check: post text, source state and rule version.
+	 *
+	 * @param array<int,array<string,mixed>> $sources   Sources.
+	 * @param string                         $post_text Text of the post, empty while none exists.
+	 * @param string                         $rules     Rule version.
+	 */
+	public static function fingerprint( array $sources, string $post_text = '', string $rules = Calibration::RULES ): string {
+		return Checker::fingerprint( $sources, $post_text, $rules );
+	}
+
+	/**
+	 * Whether a stored key still matches the current state.
+	 *
+	 * @param string $stored      Stored key.
+	 * @param string $fingerprint Current key.
+	 */
+	public static function unchanged( string $stored, string $fingerprint ): bool {
+		return Checker::unchanged( $stored, $fingerprint );
+	}
+
+	/**
+	 * Text of the post an event was published as, empty while none exists.
+	 *
+	 * @param int $post_id Post id.
+	 */
+	public static function post_text( int $post_id ): string {
+		if ( $post_id < 1 || ! function_exists( 'get_post_field' ) ) {
+			return '';
+		}
+		return (string) get_post_field( 'post_content', $post_id );
+	}
+
+	/**
+	 * Stored cache key of a check, empty when none was recorded.
+	 *
+	 * @param int $check_id Check id.
+	 */
+	public static function stored_fingerprint( int $check_id ): string {
+		if ( $check_id < 1 ) {
+			return '';
+		}
+		$details = Store::check_details( array( $check_id ) );
+		return (string) ( $details[ $check_id ]['fingerprint'] ?? '' );
+	}
+
+	/**
+	 * Whether the event was already checked with the same text, sources and rules,
+	 * so no new call is due. A pending check always runs again once the limit allows it.
+	 *
+	 * @param object $event       Event row.
+	 * @param string $fingerprint Current cache key.
+	 */
+	public static function cached( object $event, string $fingerprint ): bool {
+		if ( ! in_array( (string) ( $event->status ?? '' ), array( 'checked', 'held' ), true ) ) {
+			return false;
+		}
+		if ( function_exists( 'get_transient' ) && false !== get_transient( 'factchecker_check_error_' . (int) ( $event->id ?? 0 ) ) ) {
+			return false;
+		}
+		return Checker::unchanged( self::stored_fingerprint( (int) ( $event->check_id ?? 0 ) ), $fingerprint );
+	}
+
+	/**
+	 * Stores an event as pending (Ausstehend) while the daily limit blocks the check.
+	 * No model is called, no claim is decided, and the event stays due for the next run.
+	 *
+	 * @param int    $event_id    Event id.
+	 * @param string $fingerprint Current cache key.
+	 * @return array<string,mixed> Checker result (pending).
+	 */
+	public static function pending_event( int $event_id, string $fingerprint = '' ): array {
+		global $wpdb;
+		$event = Store::event( $event_id );
+		if ( ! $event ) {
+			return array(
+				'status' => 'error',
+				'error'  => __( 'Event not found.', 'cross-source-fact-check' ),
+			);
+		}
+		if ( '' === $fingerprint ) {
+			$fingerprint = self::fingerprint( self::sources( $event_id ), self::post_text( (int) ( $event->post_id ?? 0 ) ) );
+		}
+		if ( 'pending' === (string) ( $event->status ?? '' ) && Checker::unchanged( self::stored_fingerprint( (int) ( $event->check_id ?? 0 ) ), $fingerprint ) ) {
+			return Checker::pending();
+		}
+		$result   = Checker::pending();
+		$previous = (int) ( $event->check_id ?? 0 );
+		$details  = (array) ( Store::check_details( array( $previous ) )[ $previous ] ?? array() );
+		$details  = array_merge(
+			$details,
+			array(
+				'pending'     => true,
+				'fingerprint' => $fingerprint,
+				'rules'       => Calibration::RULES,
+			)
+		);
+		$inserted = $wpdb->insert(
+			\Factchecker\Data\Schema::table( 'checks' ),
+			array(
+				'event_id'      => $event_id,
+				'provider'      => '',
+				'model'         => '',
+				'started_at'    => 1, // No call: keeps the pending row out of checks_since() and the statistics.
+				'duration_ms'   => 0,
+				'rounds'        => 0,
+				'status'        => ClaimStatus::PENDING,
+				'rating'        => '',
+				'article_count' => (int) ( $event->article_count ?? 0 ),
+				'details'       => (string) wp_json_encode( $details ),
+				'error'         => '',
+			)
+		);
+		$wpdb->update(
+			\Factchecker\Data\Schema::table( 'events' ),
+			array(
+				'status'     => ClaimStatus::PENDING,
+				'check_id'   => $inserted ? (int) $wpdb->insert_id : 0,
+				'checked_at' => time(),
+			),
+			array( 'id' => $event_id )
+		);
+		if ( function_exists( 'delete_transient' ) ) {
+			delete_transient( 'factchecker_check_error_' . $event_id );
+		}
+		return $result;
+	}
+
+	/**
+	 * Checks one event now and stores the result. A manual check always runs,
+	 * even when the cache key is unchanged.
 	 *
 	 * @param int $event_id Event id.
 	 * @return array<string,mixed> Checker result.
@@ -227,12 +376,26 @@ final class CheckStage {
 	}
 
 	/**
-	 * Checks one event; runs in the target language, so ressort names and labels come out in it.
+	 * Runs one scheduled check in the target language with sources loaded once.
 	 *
-	 * @param int $event_id Event id.
+	 * @param int                            $event_id    Event id.
+	 * @param array<int,array<string,mixed>> $sources     Sources.
+	 * @param string                         $fingerprint Cache key.
 	 * @return array<string,mixed> Checker result.
 	 */
-	private static function check_event_in_language( int $event_id ): array {
+	private static function run_check( int $event_id, array $sources, string $fingerprint ): array {
+		return (array) \Factchecker\Lang\Target::run( static fn(): array => self::check_event_in_language( $event_id, $sources, $fingerprint ) );
+	}
+
+	/**
+	 * Checks one event; runs in the target language, so ressort names and labels come out in it.
+	 *
+	 * @param int                                $event_id    Event id.
+	 * @param array<int,array<string,mixed>>|null $sources    Sources, loaded when null.
+	 * @param string                             $fingerprint Cache key, computed when empty.
+	 * @return array<string,mixed> Checker result.
+	 */
+	private static function check_event_in_language( int $event_id, ?array $sources = null, string $fingerprint = '' ): array {
 		$event = Store::event( $event_id );
 		if ( ! $event ) {
 			return array(
@@ -240,7 +403,10 @@ final class CheckStage {
 				'error'  => __( 'Event not found.', 'cross-source-fact-check' ),
 			);
 		}
-		$sources  = self::sources( $event_id );
+		$sources = null === $sources ? self::sources( $event_id ) : $sources;
+		if ( '' === $fingerprint ) {
+			$fingerprint = self::fingerprint( $sources, self::post_text( (int) ( $event->post_id ?? 0 ) ) );
+		}
 		$provider = Registry::make();
 		$started  = microtime( true );
 		$tree     = Categories::tree_with_fallback();
@@ -287,22 +453,36 @@ final class CheckStage {
 					'image_sensitivity' => $result['image_sensitivity'] ?? 'none',
 					'image_scene'       => $result['image_scene'] ?? '',
 					'image_ok'          => ! empty( $result['image_ok'] ),
+					'fingerprint'       => $fingerprint,
+					'rules'             => Calibration::RULES,
+					'second_pass'       => $result['second_pass'] ?? array(),
 				) + ( isset( $result['tools'] ) ? array( 'tools' => $result['tools'] ) : array() )
 			),
 			'error'         => (string) ( $result['error'] ?? '' ),
 		);
+		$status   = (string) $result['status'];
 		$columns  = array(
-			'rating'        => $check['rating'],
-			'summary'       => mb_substr( (string) ( $result['summary'] ?? '' ), 0, 2000 ),
-			'checked_at'    => $check['started_at'],
-			'checked_count' => (int) $event->article_count,
-			'status'        => 'held' === $result['status'] ? 'held' : 'checked',
+			'rating'     => $check['rating'],
+			'summary'    => mb_substr( (string) ( $result['summary'] ?? '' ), 0, 2000 ),
+			'checked_at' => $check['started_at'],
+			'status'     => in_array( $status, array( 'held', 'pending' ), true ) ? $status : 'checked',
 		);
+		if ( 'pending' !== $status ) {
+			$columns['checked_count'] = (int) $event->article_count;
+		}
 		if ( '' !== trim( (string) ( $result['title'] ?? '' ) ) ) {
 			$columns['title'] = mb_substr( (string) $result['title'], 0, 500 );
 		}
-		$claims = 'checked' === $result['status'] ? Calibration::trim_claims( (array) ( $result['claims'] ?? array() ) ) : array();
+		$claims = 'checked' === $status ? Calibration::trim_claims( (array) ( $result['claims'] ?? array() ) ) : array();
 		Store::save_check( $event_id, $check, $claims, $columns );
+		if ( 'error' === $status ) {
+			if ( function_exists( 'set_transient' ) ) {
+				// No expiry: only a successful check may clear the guard, so a failed event always retries.
+				set_transient( 'factchecker_check_error_' . $event_id, time(), 0 );
+			}
+		} elseif ( function_exists( 'delete_transient' ) ) {
+			delete_transient( 'factchecker_check_error_' . $event_id );
+		}
 		/**
 		 * Fires after an event was checked (also when it was held back or failed).
 		 *
