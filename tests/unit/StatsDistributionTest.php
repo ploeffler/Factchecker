@@ -87,6 +87,17 @@ final class StatsDistributionTest extends TestCase {
 			$this->assertSame( 'Politik', $groups[1]['ressort'] );
 	}
 
+	public function test_rows_without_articles_are_ignored(): void {
+		$rows   = array( $this->row( 1, 'Politik', 0 ) );
+		$values = Distribution::by_value( $rows, $this->attributes(), 'country' );
+		$this->assertSame( array(), $values );
+		$this->assertSame( array(), Distribution::by_section( $rows, $this->attributes(), 'country' ) );
+
+		$day        = $this->row( 1, 'Politik', 0 );
+		$day['day'] = '2026-01-05';
+		$this->assertSame( array(), Distribution::by_week( array( $day ), $this->attributes(), 'country' ) );
+	}
+
 	public function test_by_week_buckets_days_into_iso_weeks(): void {
 			$first         = $this->row( 1, 'Politik', 3 );
 			$first['day']  = '2026-01-05';

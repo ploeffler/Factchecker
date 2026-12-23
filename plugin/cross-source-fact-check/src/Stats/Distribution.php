@@ -23,11 +23,11 @@ final class Distribution {
 		/**
 		 * Adds one row to a value bucket.
 		 *
-		 * @param array<string,array<string,mixed>> $buckets Buckets (changed).
-		 * @param string                            $value   Attribute value.
-		 * @param int                               $source  Source id.
+		 * @param array<string,array<string,mixed>> $buckets  Buckets (changed).
+		 * @param string                            $value    Attribute value.
+		 * @param int                               $source   Source id.
 		 * @param int                               $articles Articles.
-		 * @param int                               $events  Events.
+		 * @param int                               $events   Events.
 		 */
 	private static function add( array &$buckets, string $value, int $source, int $articles, int $events ): void {
 		if ( ! isset( $buckets[ $value ] ) ) {
@@ -82,7 +82,10 @@ final class Distribution {
 			$total   = 0;
 		foreach ( $rows as $row ) {
 				$articles = (int) ( $row['articles'] ?? 0 );
-				$total   += $articles;
+			if ( $articles <= 0 ) {
+				continue;
+			}
+				$total += $articles;
 				self::add(
 					$buckets,
 					(string) ( $attributes[ (int) ( $row['source_id'] ?? 0 ) ][ $key ] ?? '' ),
@@ -105,8 +108,11 @@ final class Distribution {
 	public static function by_section( array $rows, array $attributes, string $key ): array {
 			$groups = array();
 		foreach ( $rows as $row ) {
+				$articles = (int) ( $row['articles'] ?? 0 );
+			if ( $articles <= 0 ) {
+				continue;
+			}
 				$ressort                      = (string) ( $row['ressort'] ?? '' );
-				$articles                     = (int) ( $row['articles'] ?? 0 );
 				$groups[ $ressort ]         ??= array(
 					'buckets' => array(),
 					'total'   => 0,
@@ -147,7 +153,7 @@ final class Distribution {
 			$weeks = array();
 		foreach ( $rows as $row ) {
 				$day = (string) ( $row['day'] ?? '' );
-			if ( '' === $day ) {
+			if ( '' === $day || (int) ( $row['articles'] ?? 0 ) <= 0 ) {
 				continue;
 			}
 				$week                               = gmdate( 'o-\WW', (int) strtotime( $day . ' 00:00:00 UTC' ) );
