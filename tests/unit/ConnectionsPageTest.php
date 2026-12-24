@@ -48,6 +48,10 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertSame( 40.3, $credits['percent'] );
 		$this->assertStringContainsString( '1,210 of 3,000 credits used', $credits['text'] );
 
+		$tokens = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 120000.0, 200000.0, 'tokens', 'own' ) );
+		$this->assertStringContainsString( '120,000 of 200,000 tokens used', $tokens['text'] );
+		$this->assertStringContainsString( 'own counter', $tokens['text'] );
+
 		$c   = $this->claude( array( 'limit_calls' => null, 'limit_amount' => array( 'amount' => 5.0, 'currency' => 'EUR', 'rate' => 0.92, 'date' => '2026-12-20' ) ) );
 		$usd = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 3.0, $c->limit_usd(), 'usd', 'own' ), $c );
 		$this->assertStringContainsString( '55 %', $usd['text'] );
@@ -122,6 +126,19 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertNotSame( 0.5, $other->limit_amount['rate'] );
 		$none = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '' ) );
 		$this->assertNull( $none->limit_amount );
+
+		$tokens = ConnectionsPage::apply_post( $base, array( 'limit_amount' => '150000', 'limit_unit' => 'tokens' ) );
+		$this->assertSame( 'tokens', $tokens->limit_unit() );
+		$this->assertSame( 150000.0, $tokens->limit_value() );
+		$this->assertNull( $tokens->limit_usd() );
+
+		$credits = ConnectionsPage::apply_post( $base, array( 'limit_amount' => '2500', 'limit_unit' => 'credits' ) );
+		$this->assertSame( 'credits', $credits->limit_unit() );
+		$this->assertSame( 2500.0, $credits->limit_value() );
+
+		$back_to_usd = ConnectionsPage::apply_post( $credits, array( 'limit_amount' => '5,50', 'limit_currency' => 'EUR', 'limit_unit' => 'usd' ) );
+		$this->assertSame( 'usd', $back_to_usd->limit_unit() );
+		$this->assertGreaterThan( 0, $back_to_usd->limit_usd() );
 		$bad = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '3', 'limit_currency' => 'XXX' ) );
 		$this->assertContains( $bad->limit_amount['currency'], \Factchecker\Connections\Currency::supported() );
 	}
