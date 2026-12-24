@@ -240,6 +240,21 @@ final class Limits {
 	}
 
 	/**
+	 * Weight of a source (1 = normal). Weights only shape hints, order and mix, never the rating.
+	 *
+	 * @param int $source_id Source post id.
+	 */
+	public static function source_weight( int $source_id ): float {
+		/**
+		 * Filters the weight of a source.
+		 *
+		 * @param float $weight    Weight, default 1.
+		 * @param int   $source_id Source post id.
+		 */
+		return (float) apply_filters( 'factchecker_source_weight', 1.0, $source_id );
+	}
+
+	/**
 	 * Ids of the posts to hide on the front page (cached).
 	 *
 	 * @return int[]

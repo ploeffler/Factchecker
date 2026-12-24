@@ -238,7 +238,7 @@ final class SourcesDrawer {
 		if ( $secured && '' === $reason ) {
 			return false;
 		}
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! SourcesAdmin::can_manage_source( $source_id ) ) {
 			return SourcePostType::is_secured( $source_id ) === $secured;
 		}
 		return SourcesAdmin::set_reliability( $source_id, $secured ? 'secured' : 'normal', $reason );

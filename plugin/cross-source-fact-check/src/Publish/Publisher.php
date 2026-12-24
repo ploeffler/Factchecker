@@ -107,7 +107,15 @@ final class Publisher {
 	public static function decide( array $event, array $post, string $mode, int $min, string $hash, int $now ): string {
 		$official = 'official' === ( $event['rating'] ?? '' );
 		$breaking = ! empty( $event['breaking'] );
-		if ( (int) $event['publisher_count'] < $min && ! $official && ! $breaking ) {
+		/**
+		 * Filters the number of media that count for the minimum. The default is the count of the event;
+		 * a section-based count (Pro) will count only the sources of the section of the event.
+		 *
+		 * @param int   $count Number of media of the event.
+		 * @param array $event Event.
+		 */
+		$count = (int) apply_filters( 'factchecker_source_counts_in_section', (int) $event['publisher_count'], $event );
+		if ( $count < $min && ! $official && ! $breaking ) {
 			return 'skip';
 		}
 		if ( ! $official && ! $breaking && isset( $event['full_media'] ) && ! self::basis_enough( (string) ( $event['basis_setting'] ?? 'any' ), (int) $event['full_media'], (int) $event['publisher_count'] ) ) {
