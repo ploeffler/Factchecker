@@ -40,7 +40,8 @@ final class SourcePostType {
 				'show_in_rest' => true,
 				'menu_icon'    => 'dashicons-rss',
 				'show_in_menu' => 'factchecker',
-				'supports'     => array( 'title' ),
+				// The REST controller of WordPress exposes registered meta fields only when the post type supports custom fields.
+				'supports'     => array( 'title', 'custom-fields' ),
 			)
 		);
 
