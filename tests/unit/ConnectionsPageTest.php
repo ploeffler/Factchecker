@@ -44,6 +44,10 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertSame( 24.0, $calls['percent'] );
 		$this->assertStringContainsString( '12 of 50', $calls['text'] );
 
+		$credits = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 1210.0, 3000.0, 'credits', 'provider' ) );
+		$this->assertSame( 40.3, $credits['percent'] );
+		$this->assertStringContainsString( '1,210 of 3,000 credits used', $credits['text'] );
+
 		$c   = $this->claude( array( 'limit_calls' => null, 'limit_amount' => array( 'amount' => 5.0, 'currency' => 'EUR', 'rate' => 0.92, 'date' => '2026-12-20' ) ) );
 		$usd = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 3.0, $c->limit_usd(), 'usd', 'own' ), $c );
 		$this->assertStringContainsString( '55 %', $usd['text'] );

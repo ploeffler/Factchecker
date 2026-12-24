@@ -107,12 +107,34 @@ final class Tavily implements Driver {
 	 */
 	public static function status_from( array $data, int $ms ): Status {
 		$used  = $data['account']['plan_usage'] ?? $data['key']['usage'] ?? null;
-		$limit = $data['account']['plan_limit'] ?? $data['key']['limit'] ?? null;
-		$quota = is_numeric( $used ) && is_numeric( $limit ) && (float) $limit > 0
-			? new Quota( Quota::PERCENT, (float) $used, (float) $limit, 'credits' )
+		$limit = self::credit_limit( $data );
+		$quota = is_numeric( $used ) && null !== $limit
+			? new Quota( Quota::PERCENT, (float) $used, $limit, 'credits' )
 			: new Quota( Quota::UNKNOWN, null, null, 'credits', 'own' );
 		$plan  = $data['account']['current_plan'] ?? null;
 		return new Status( Status::OK, true, true, is_string( $plan ) ? $plan : null, null, $quota, null, null, $ms, time() );
+	}
+
+	/**
+	 * Credit budget of the account. Tavily's dashboard shows the plan limit plus the
+	 * pay-as-you-go budget; the key limit alone (often 1.000) is only a part of it.
+	 *
+	 * @param array<string,mixed> $data Decoded answer of /usage.
+	 */
+	public static function credit_limit( array $data ): ?float {
+		$limit = 0.0;
+		$found = false;
+		foreach ( array( $data['account']['plan_limit'] ?? null, $data['account']['paygo_limit'] ?? null ) as $part ) {
+			if ( is_numeric( $part ) && (float) $part > 0 ) {
+				$limit += (float) $part;
+				$found  = true;
+			}
+		}
+		if ( $found ) {
+			return $limit;
+		}
+		$key = $data['key']['limit'] ?? null;
+		return is_numeric( $key ) && (float) $key > 0 ? (float) $key : null;
 	}
 
 	/**
