@@ -125,6 +125,35 @@ final class SettingsPageTest extends TestCase {
 		$this->assertStringContainsString( 'list.insertBefore( row, fixed )', $src, 'a preset reorders the rows, the default image stays last' );
 	}
 
+	public function test_the_list_says_whether_it_is_the_preset_or_an_own_list(): void {
+		$html = $this->stages_html();
+		$this->assertStringContainsString( 'id="fc-image-state"', $html );
+		$this->assertStringContainsString( 'The list matches the preset above.', $html, 'nothing stored, the preset applies' );
+		update_option( Images::MODE_OPTION, 'source_ai' );
+		update_option( Images::STAGES_OPTION, array( 'commons' => true, 'source' => true, 'ai' => true, 'focus' => true ) );
+		$html = $this->stages_html();
+		$this->assertStringContainsString( 'Own list: order or switches differ from the preset above. The list counts.', $html );
+		update_option( Images::STAGES_OPTION, Images::presets()['source_ai'] );
+		$this->assertStringContainsString( 'The list matches the preset above.', $this->stages_html(), 'the stored list is the preset again' );
+	}
+
+	public function test_the_presets_name_the_focus_image(): void {
+		$modes = Images::modes();
+		$this->assertStringContainsString( 'focus image', $modes['ai_first'] );
+		$this->assertStringContainsString( 'focus image', $modes['source_ai'] );
+		$this->assertStringNotContainsString( 'focus image', $modes['source'], 'the source-only preset leaves the focus stage out' );
+	}
+
+	public function test_the_note_follows_the_list_and_the_preset_in_the_browser(): void {
+		$js = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/admin-settings.js' );
+		$this->assertStringContainsString( 'fc-image-state', $js );
+		$this->assertStringContainsString( 'cfg.imagePresets', $js );
+		$src = $this->settings_source();
+		$this->assertStringContainsString( "'imagePresets' => Images::presets()", $src );
+		$this->assertStringContainsString( "'listOwn'", $src );
+		$this->assertStringContainsString( '$states[\'own\']', $src );
+	}
+
 	private function stages_html(): string {
 		$method = new \ReflectionMethod( SettingsPage::class, 'stages_row' );
 		$method->setAccessible( true );

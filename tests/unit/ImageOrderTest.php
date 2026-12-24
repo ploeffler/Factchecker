@@ -75,6 +75,18 @@ final class ImageOrderTest extends TestCase {
 		$this->assertSame( 'No featured images.', Images::preview( 'off' ) );
 	}
 
+	public function test_a_list_that_differs_from_the_preset_is_an_own_list(): void {
+		$this->assertFalse( Images::own_list(), 'nothing stored, the preset is the list' );
+		update_option( Images::MODE_OPTION, 'ai_first' );
+		update_option( Images::STAGES_OPTION, Images::presets()['ai_first'] );
+		$this->assertFalse( Images::own_list(), 'same order, same switches' );
+		$this->assertTrue( Images::own_list( 'source_ai' ), 'the same list is no preset of the other mode' );
+		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => false ) );
+		$this->assertTrue( Images::own_list( 'source_ai' ), 'same order, but the focus stage is off' );
+		update_option( Images::STAGES_OPTION, array( 'commons' => true, 'source' => true, 'ai' => true, 'focus' => true ) );
+		$this->assertTrue( Images::own_list( 'source_ai' ), 'same switches, but another order' );
+	}
+
 	public function test_the_preset_without_images_switches_the_list_off(): void {
 		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) );
 		$this->assertSame( array(), Images::sequence( 'off' ) );

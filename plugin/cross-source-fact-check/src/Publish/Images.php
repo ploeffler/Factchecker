@@ -55,8 +55,8 @@ final class Images {
 	 */
 	public static function modes(): array {
 		return array(
-			'ai_first'  => __( 'image of a source, otherwise an AI image, otherwise a Commons image', 'cross-source-fact-check' ),
-			'source_ai' => __( 'image of a source, otherwise a Commons image, otherwise an AI image', 'cross-source-fact-check' ),
+			'ai_first'  => __( 'image of a source, otherwise an AI image, otherwise a Commons image, otherwise a focus image', 'cross-source-fact-check' ),
+			'source_ai' => __( 'image of a source, otherwise a Commons image, otherwise an AI image, otherwise a focus image', 'cross-source-fact-check' ),
 			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
 			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
 		);
@@ -208,6 +208,21 @@ final class Images {
 			$parts[] = ( $i + 1 ) . '. ' . $names[ $stage ];
 		}
 		return implode( ' → ', $parts );
+	}
+
+	/**
+	 * Whether the stored list differs from the preset of the mode, in the order or in
+	 * a switch. The settings say so above the list; the list is still what counts.
+	 *
+	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 */
+	public static function own_list( ?string $mode = null ): bool {
+		$saved = get_option( self::STAGES_OPTION, array() );
+		if ( ! is_array( $saved ) || ! $saved ) {
+			return false;
+		}
+		$mode = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
+		return self::stage_map( $mode ) !== self::presets()[ $mode ];
 	}
 
 	/**
