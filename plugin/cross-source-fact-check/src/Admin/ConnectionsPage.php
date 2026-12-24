@@ -206,8 +206,8 @@ final class ConnectionsPage {
 			/* translators: 1: percent, 2: limit amount */
 			$text = sprintf( __( '%1$s %% of %2$s used', 'cross-source-fact-check' ), $shown, $amount );
 		} elseif ( 'credits' === $q->unit ) {
-			/* translators: 1: percent, 2: credits */
-			$text = sprintf( __( '%1$s %% of %2$s credits used', 'cross-source-fact-check' ), $shown, self::num( (float) $q->limit ) );
+			/* translators: 1: credits used, 2: credits allowed, 3: percent */
+			$text = sprintf( __( '%1$s of %2$s credits used (%3$s %%)', 'cross-source-fact-check' ), self::num( (float) $q->used ), self::num( (float) $q->limit ), $shown );
 		} else {
 			/* translators: 1: calls used, 2: calls allowed, 3: percent */
 			$text = sprintf( __( '%1$s of %2$s calls today (%3$s %%)', 'cross-source-fact-check' ), self::num( (float) $q->used ), self::num( (float) $q->limit ), $shown );

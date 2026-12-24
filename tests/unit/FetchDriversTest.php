@@ -154,6 +154,15 @@ final class FetchDriversTest extends TestCase {
 		$t = Tavily::status_from( array( 'key' => array( 'usage' => 150, 'limit' => 1000 ), 'account' => array( 'current_plan' => 'Researcher', 'plan_usage' => 150, 'plan_limit' => 1000 ) ), 120 );
 		$this->assertSame( 15.0, $t->quota->percent() );
 		$this->assertSame( 'Researcher', $t->account );
+
+		$account = Tavily::status_from( array( 'key' => array( 'usage' => 1190, 'limit' => 1000 ), 'account' => array( 'plan_usage' => 1210, 'plan_limit' => 1000, 'paygo_limit' => 2000 ) ), 60 );
+		$this->assertSame( 3000.0, $account->quota->limit, 'limit is the plan plus the pay-as-you-go budget (Tavily dashboard)' );
+		$this->assertSame( 1210.0, $account->quota->used );
+		$this->assertEqualsWithDelta( 40.3, $account->quota->percent(), 1e-9 );
+
+		$key_only = Tavily::status_from( array( 'key' => array( 'usage' => 500, 'limit' => 1000 ) ), 60 );
+		$this->assertSame( 1000.0, $key_only->quota->limit );
+		$this->assertSame( 50.0, $key_only->quota->percent() );
 		$a = Apify::status_from( array( 'data' => array( 'current' => array( 'monthlyUsageUsd' => 1.5 ), 'limits' => array( 'maxMonthlyUsageUsd' => 5 ) ) ), array( 'data' => array( 'username' => 'peter' ) ), 80 );
 		$this->assertSame( 30.0, $a->quota->percent() );
 		$this->assertSame( Quota::UNKNOWN, Apify::status_from( array(), array(), 1 )->quota->kind );
