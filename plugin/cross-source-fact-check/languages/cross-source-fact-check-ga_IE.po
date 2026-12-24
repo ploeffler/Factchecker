@@ -6,10 +6,10 @@ msgstr ""
 "Language-Team: Irish (machine translation)\n"
 "Last-Translator: Machine translation (AI), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T23:20:36+00:00\n"
-"POT-Creation-Date: 2026-12-23T03:29:54+00:00\n"
+"PO-Revision-Date: 2026-12-24T18:45:56+00:00\n"
+"POT-Creation-Date: 2026-12-24T18:45:54+00:00\n"
 "Plural-Forms: nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 : (n>6 && n<11) ? 3 : 4);\n"
-"Project-Id-Version: Cross-Source Fact Check 1.17.0\n"
+"Project-Id-Version: Cross-Source Fact Check 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "X-Domain: cross-source-fact-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -37,25 +37,26 @@ msgstr "pleaffler"
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:42
 #: src/Admin/EventsPage.php:411
-#: src/Admin/StatsPage.php:496
-#: src/Admin/StatsPage.php:668
-#: src/Admin/StatsPage.php:672
-#: src/Admin/StatsPage.php:694
-#: src/Admin/StatsPage.php:698
-#: src/Admin/StatsPage.php:832
-#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:612
+#: src/Admin/StatsPage.php:784
+#: src/Admin/StatsPage.php:788
+#: src/Admin/StatsPage.php:810
+#: src/Admin/StatsPage.php:814
+#: src/Admin/StatsPage.php:948
+#: src/Admin/StatsPage.php:955
 msgid "Events"
 msgstr "Imeachtaí"
 
 #: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:266
-#: src/Admin/StatsPage.php:574
-#: src/Admin/StatsPage.php:630
-#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:323
+#: src/Admin/StatsPage.php:465
+#: src/Admin/StatsPage.php:690
+#: src/Admin/StatsPage.php:746
+#: src/Admin/StatsPage.php:948
 #: src/Display/Sidebar.php:68
 #: src/Display/SourceArchive.php:47
-#: src/Sources/SourcePostType.php:28
-#: src/Sources/SourcePostType.php:32
+#: src/Sources/SourcePostType.php:30
+#: src/Sources/SourcePostType.php:34
 msgid "Sources"
 msgstr "Foinsí"
 
@@ -73,138 +74,163 @@ msgstr "Iompórtáil / easpórtáil"
 
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:108
-#: src/Admin/SettingsPage.php:1176
+#: src/Admin/SettingsPage.php:1258
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Socruithe"
 
 #: src/Admin/Branding.php:51
-#: src/Admin/ConnectionsPage.php:68
-#: src/Admin/ConnectionsPage.php:859
-#: src/Admin/ConnectionsPage.php:909
+#: src/Admin/ConnectionsPage.php:69
+#: src/Admin/ConnectionsPage.php:879
+#: src/Admin/ConnectionsPage.php:1100
 msgid "Connections"
 msgstr "Naisc"
 
-#: src/Admin/Branding.php:54
+#: src/Admin/Branding.php:52
+#: src/Admin/ConnectionsPage.php:70
+#: src/Admin/ConnectionsPage.php:926
+msgid "Costs"
+msgstr "Costais"
+
+#: src/Admin/Branding.php:55
 #: src/Admin/ResetPage.php:40
 msgid "Reset"
 msgstr "Athshocraigh"
 
-#: src/Admin/Branding.php:65
+#: src/Admin/Branding.php:66
 msgid "Factchecker"
 msgstr "Seiceálaí fíricí"
 
-#: src/Admin/ConnectionsPage.php:100
+#: src/Admin/ConnectionsPage.php:102
 msgid "Checking …"
 msgstr "Ag seiceáil…"
 
-#: src/Admin/ConnectionsPage.php:101
+#: src/Admin/ConnectionsPage.php:103
 msgid "The check did not answer."
 msgstr "Níor fhreagair an seic."
 
-#: src/Admin/ConnectionsPage.php:115
+#: src/Admin/ConnectionsPage.php:117
+#: src/Admin/ConnectionsPage.php:934
 msgid "AI providers"
 msgstr "Soláthraithe AI"
 
-#: src/Admin/ConnectionsPage.php:116
+#: src/Admin/ConnectionsPage.php:118
 msgid "Image services"
 msgstr "Seirbhísí íomhá"
 
-#: src/Admin/ConnectionsPage.php:117
+#: src/Admin/ConnectionsPage.php:119
 msgid "Image search"
 msgstr "Cuardach íomhá"
 
-#: src/Admin/ConnectionsPage.php:118
+#: src/Admin/ConnectionsPage.php:120
 msgid "News search"
 msgstr "Cuardach nuachta"
 
-#: src/Admin/ConnectionsPage.php:119
+#: src/Admin/ConnectionsPage.php:121
 msgid "Page text"
 msgstr "Téacs leathanach"
 
-#: src/Admin/ConnectionsPage.php:120
+#: src/Admin/ConnectionsPage.php:122
 msgid "Display instances"
 msgstr "Cásanna taispeána"
 
-#: src/Admin/ConnectionsPage.php:132
+#: src/Admin/ConnectionsPage.php:134
 msgid "OK"
 msgstr "ceart go leor"
 
-#: src/Admin/ConnectionsPage.php:134
+#: src/Admin/ConnectionsPage.php:136
 #: src/Admin/EventsPage.php:257
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 msgid "Error"
 msgstr "Earráid"
 
-#: src/Admin/ConnectionsPage.php:136
+#: src/Admin/ConnectionsPage.php:138
 msgid "Not set up"
 msgstr "Gan a chur ar bun"
 
-#: src/Admin/ConnectionsPage.php:138
+#: src/Admin/ConnectionsPage.php:140
 msgid "Off"
 msgstr "as"
 
-#: src/Admin/ConnectionsPage.php:140
+#: src/Admin/ConnectionsPage.php:142
 msgid "Not checked"
 msgstr "Gan seiceáil"
 
-#: src/Admin/ConnectionsPage.php:177
+#: src/Admin/ConnectionsPage.php:179
 msgid "unlimited"
 msgstr "gan teorainn"
 
-#: src/Admin/ConnectionsPage.php:184
+#: src/Admin/ConnectionsPage.php:186
 msgid "free"
 msgstr "saor"
 
-#: src/Admin/ConnectionsPage.php:190
+#: src/Admin/ConnectionsPage.php:192
 msgid "not queryable"
 msgstr "ní incheist"
 
+#. translators: %s: number of tokens
+#: src/Admin/ConnectionsPage.php:196
+#, php-format
+msgid "%s tokens today (own counter)"
+msgstr "%s comhartha inniu (cuntar féin)"
+
+#. translators: %s: number of credits
+#: src/Admin/ConnectionsPage.php:199
+#, php-format
+msgid "%s credits today (own counter)"
+msgstr "%s creidmheasanna inniu (cuntar féin)"
+
 #. translators: %s: number of calls
-#: src/Admin/ConnectionsPage.php:193
+#: src/Admin/ConnectionsPage.php:202
 #, php-format
 msgid "%s calls today (own counter)"
 msgstr "%s glaoch inniu (cuntar féin)"
 
 #. translators: 1: percent, 2: limit amount
-#: src/Admin/ConnectionsPage.php:207
+#: src/Admin/ConnectionsPage.php:217
 #, php-format
 msgid "%1$s %% of %2$s used"
 msgstr "Úsáideadh %1$s %% de %2$s"
 
 #. translators: 1: credits used, 2: credits allowed, 3: percent
-#: src/Admin/ConnectionsPage.php:210
+#: src/Admin/ConnectionsPage.php:220
 #, php-format
 msgid "%1$s of %2$s credits used (%3$s %%)"
 msgstr "%1$s de %2$s creidmheasanna in úsáid (%3$s %%)"
 
+#. translators: 1: tokens used, 2: tokens allowed, 3: percent
+#: src/Admin/ConnectionsPage.php:223
+#, php-format
+msgid "%1$s of %2$s tokens used (%3$s %%)"
+msgstr "%1$s as %2$s comhartha in úsáid (%3$s %%)"
+
 #. translators: 1: calls used, 2: calls allowed, 3: percent
-#: src/Admin/ConnectionsPage.php:213
+#: src/Admin/ConnectionsPage.php:226
 #, php-format
 msgid "%1$s of %2$s calls today (%3$s %%)"
 msgstr "%1$s de %2$s glaoch inniu (%3$s %%)"
 
-#: src/Admin/ConnectionsPage.php:216
+#: src/Admin/ConnectionsPage.php:229
 msgid "own counter"
 msgstr "cuntar féin"
 
-#: src/Admin/ConnectionsPage.php:247
+#: src/Admin/ConnectionsPage.php:260
 msgid "Limit missing"
 msgstr "Teorainn ar iarraidh"
 
-#: src/Admin/ConnectionsPage.php:264
+#: src/Admin/ConnectionsPage.php:277
 #, php-format
 msgid "credit %s"
 msgstr "Creidmheas %s"
 
-#: src/Admin/ConnectionsPage.php:269
+#: src/Admin/ConnectionsPage.php:282
 msgid "Sandbox starts and credit: not read yet. Press \"Check\"."
 msgstr "Tosaithe sandbox agus creidmheas: níl siad léite fós. Brúigh \"Seiceáil\"."
 
 #. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:279
-#: src/Admin/ConnectionsPage.php:1418
+#: src/Admin/ConnectionsPage.php:292
+#: src/Admin/ConnectionsPage.php:1619
 #, php-format
 msgid "%1$s of %2$s sandbox start left today"
 msgid_plural "%1$s of %2$s sandbox starts left today"
@@ -215,367 +241,435 @@ msgstr[3] "Tosaíonn bosca gainimh %1$s de %2$s fágtha inniu"
 msgstr[4] "Tosaíonn bosca gainimh %1$s de %2$s fágtha inniu"
 
 #. translators: %d: milliseconds
-#: src/Admin/ConnectionsPage.php:305
+#: src/Admin/ConnectionsPage.php:318
 #, php-format
 msgid "%d ms"
 msgstr "%d ms"
 
-#: src/Admin/ConnectionsPage.php:317
-#: src/Admin/ConnectionsPage.php:1425
+#: src/Admin/ConnectionsPage.php:330
+#: src/Admin/ConnectionsPage.php:1626
 msgid "No sandbox start left today. Running sessions stay usable."
 msgstr "Níl aon tosaithe bosca gainimh fágtha inniu. Fanann seisiúin reatha inúsáidte."
 
-#: src/Admin/ConnectionsPage.php:335
+#: src/Admin/ConnectionsPage.php:348
 msgid "Limit taken over from the update, please review."
 msgstr "Teorainn tógtha ar láimh ón nuashonrú, le do thoil athbhreithniú."
 
-#: src/Admin/ConnectionsPage.php:438
+#: src/Admin/ConnectionsPage.php:458
 #: src/Admin/EventsPage.php:321
 #: src/Admin/EventsPage.php:342
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
-#: src/Admin/SourcesAdmin.php:920
-#: src/Admin/SourcesAdmin.php:992
-#: src/Admin/SourcesAdmin.php:1045
+#: src/Admin/SourcesAdmin.php:953
+#: src/Admin/SourcesAdmin.php:1025
+#: src/Admin/SourcesAdmin.php:1078
 #: src/Admin/SourcesDrawer.php:114
-#: src/Admin/StatsPage.php:192
-#: src/Admin/StatsPage.php:208
-#: src/Admin/WebSourcesAdmin.php:130
-#: src/Admin/WebSourcesAdmin.php:192
+#: src/Admin/StatsPage.php:242
+#: src/Admin/StatsPage.php:258
+#: src/Admin/WebSourcesAdmin.php:131
+#: src/Admin/WebSourcesAdmin.php:193
 #: src/Connectors/Admin.php:197
-#: src/Focus/Proposals.php:550
+#: src/Focus/Proposals.php:577
 #: src/Focus/Reassign.php:441
-#: src/Focus/Suggest.php:153
+#: src/Focus/Suggest.php:154
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:208
+#: src/Publish/Repair.php:231
+#: src/Publish/Repair.php:354
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
 msgstr "Níl cead agat é seo a dhéanamh."
 
-#: src/Admin/ConnectionsPage.php:478
-#: src/Admin/ConnectionsPage.php:521
-#: src/Admin/ConnectionsPage.php:551
-#: src/Admin/ConnectionsPage.php:565
-#: src/Admin/ConnectionsPage.php:580
-#: src/Admin/ConnectionsPage.php:609
-#: src/Admin/ConnectionsPage.php:788
+#: src/Admin/ConnectionsPage.php:498
+#: src/Admin/ConnectionsPage.php:541
+#: src/Admin/ConnectionsPage.php:571
+#: src/Admin/ConnectionsPage.php:585
+#: src/Admin/ConnectionsPage.php:600
+#: src/Admin/ConnectionsPage.php:629
+#: src/Admin/ConnectionsPage.php:808
 msgid "Connection not found."
 msgstr "Ceangal gan aimsiú."
 
-#: src/Admin/ConnectionsPage.php:483
+#: src/Admin/ConnectionsPage.php:503
 #: src/Admin/HelpPage.php:93
 #: src/Admin/SourcesDrawer.php:68
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Shábháil."
 
-#: src/Admin/ConnectionsPage.php:497
+#: src/Admin/ConnectionsPage.php:517
 msgid "Unknown kind of connection."
 msgstr "Cineál anaithnid nasc."
 
-#: src/Admin/ConnectionsPage.php:500
+#: src/Admin/ConnectionsPage.php:520
 msgid "Connection added. Enter the key and set a limit."
 msgstr "Ceangal curtha leis. Cuir isteach an eochair agus socraigh teorainn."
 
-#: src/Admin/ConnectionsPage.php:510
+#: src/Admin/ConnectionsPage.php:530
 msgid "Connection removed."
 msgstr "Ceangal bainte."
 
-#: src/Admin/ConnectionsPage.php:524
+#: src/Admin/ConnectionsPage.php:544
 msgid "This connection is now in use."
 msgstr "Tá an nasc seo in úsáid anois."
 
-#: src/Admin/ConnectionsPage.php:537
+#: src/Admin/ConnectionsPage.php:557
 msgid "Unknown currency."
 msgstr "Airgeadra anaithnid."
 
-#: src/Admin/ConnectionsPage.php:541
+#: src/Admin/ConnectionsPage.php:561
 msgid "Currency saved."
 msgstr "Airgeadra sábháilte."
 
-#: src/Admin/ConnectionsPage.php:555
+#: src/Admin/ConnectionsPage.php:575
 msgid "Key and rights checked."
 msgstr "Seiceáladh eochair agus cearta."
 
-#: src/Admin/ConnectionsPage.php:570
+#: src/Admin/ConnectionsPage.php:590
 msgid "Connector tested with OpenAI."
 msgstr "Tástáladh an nascóir le OpenAI."
 
-#: src/Admin/ConnectionsPage.php:599
+#: src/Admin/ConnectionsPage.php:619
 msgid "Connectors checked."
 msgstr "Nascóirí seiceáilte."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:617
+#: src/Admin/ConnectionsPage.php:637
 #, php-format
 msgid "Fetched: %d posts."
 msgstr "Faighte: %d postáil."
 
-#: src/Admin/ConnectionsPage.php:624
+#: src/Admin/ConnectionsPage.php:644
 msgid "A new pickup key was created. It is shown once below; the old key no longer works."
 msgstr "Cruthaíodh eochair bailithe nua. Tá sé léirithe uair amháin thíos; ní oibríonn an seaneochair a thuilleadh."
 
 #. translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:630
+#: src/Admin/ConnectionsPage.php:650
 #, php-format
 msgid "Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued."
 msgstr "I gcomparáid. Ar iarraidh ann: %1$d, difriúil: %2$d, sa bhruscar: %3$d, glanta: %4$d. Tá deisiúcháin scuaine."
 
 #. translators: %d: number of entries
-#: src/Admin/ConnectionsPage.php:637
+#: src/Admin/ConnectionsPage.php:657
 #, php-format
 msgid "%d entries are tried again."
 msgstr "Baintear triail eile as %d iontráil."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:641
+#: src/Admin/ConnectionsPage.php:661
 #, php-format
 msgid "%d posts are queued for transfer."
 msgstr "Tá %d postáil ciúáilte le haghaidh aistrithe."
 
 #. translators: 1: sent, 2: failed
-#: src/Admin/ConnectionsPage.php:645
+#: src/Admin/ConnectionsPage.php:665
 #, php-format
 msgid "Sent: %1$d, failed: %2$d."
 msgstr "Seolta: %1$d, theip ar: %2$d."
 
 #. translators: %d: failures in a row
-#: src/Admin/ConnectionsPage.php:658
+#: src/Admin/ConnectionsPage.php:678
 #, php-format
 msgid "Error: the last %d transfers in a row failed."
 msgstr "Earráid: theip ar an %d aistrithe deiridh i ndiaidh a chéile."
 
-#: src/Admin/ConnectionsPage.php:660
+#: src/Admin/ConnectionsPage.php:680
 msgid "Warning: a transfer failed; it is tried again automatically."
 msgstr "Rabhadh: theip ar aistriú; déantar é a thriail arís go huathoibríoch."
 
 #. translators: 1: queued, 2: waiting for retry
-#: src/Admin/ConnectionsPage.php:666
+#: src/Admin/ConnectionsPage.php:686
 #, php-format
 msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
 msgstr "Sa scuaine: %1$d. Stoptha tar éis an iomarca iarracht: %2$d."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:669
+#: src/Admin/ConnectionsPage.php:689
 #, php-format
 msgid "Last successful transfer: %s."
 msgstr "An t-aistriú deireanach ar éirigh leis: %s."
 
-#: src/Admin/ConnectionsPage.php:691
-#: src/Admin/ConnectionsPage.php:738
+#: src/Admin/ConnectionsPage.php:711
+#: src/Admin/ConnectionsPage.php:758
 #: src/Mirror/Display.php:73
 msgid "Transfer"
 msgstr "Aistriú"
 
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:722
 msgid "Create pickup key"
 msgstr "Cruthaigh eochair bhailithe"
 
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:722
 msgid "Create a new pickup key"
 msgstr "Cruthaigh eochair nua bailithe"
 
-#: src/Admin/ConnectionsPage.php:704
+#: src/Admin/ConnectionsPage.php:724
 msgid "Send now"
 msgstr "Seol anois"
 
-#: src/Admin/ConnectionsPage.php:705
+#: src/Admin/ConnectionsPage.php:725
 msgid "Retry"
 msgstr "Bain triail eile as"
 
-#: src/Admin/ConnectionsPage.php:706
+#: src/Admin/ConnectionsPage.php:726
 msgid "Queue all posts"
 msgstr "Ciúnaigh gach postáil"
 
-#: src/Admin/ConnectionsPage.php:707
+#: src/Admin/ConnectionsPage.php:727
 msgid "Compare now"
 msgstr "Déan comparáid idir anois"
 
-#: src/Admin/ConnectionsPage.php:711
+#: src/Admin/ConnectionsPage.php:731
 msgid "Pickup key (shown once, enter it on the display instance):"
 msgstr "Eochair piocadh (léirithe uair amháin, cuir isteach ar an ásc taispeána):"
 
 #. translators: 1: date and time, 2: missing, 3: different, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:718
+#: src/Admin/ConnectionsPage.php:738
 #, php-format
 msgid "Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d."
 msgstr "Comparáid dheireanach: %1$s. Ar iarraidh ann: %2$d, difriúil: %3$d, glanta: %4$d."
 
-#: src/Admin/ConnectionsPage.php:725
+#: src/Admin/ConnectionsPage.php:745
 msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
 msgstr "Seoltar athruithe timpeall nóiméad tar éis iad a dhéanamh. Má scriostar postáil anseo, bogtar é chuig an mbruscar ar an ásc taispeána. Tá an méid a athraítear ar an ásc taispeána forscríofa."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:742
+#: src/Admin/ConnectionsPage.php:762
 #, php-format
 msgid "Last successful pull: %s."
 msgstr "An tarraingt dheireanach ar éirigh léi: %s."
 
-#: src/Admin/ConnectionsPage.php:747
+#: src/Admin/ConnectionsPage.php:767
 msgid "Posts are fetched every 15 minutes. What is changed here is overwritten by the executor."
 msgstr "Faightear poist gach 15 nóiméad. Déanann an seiceadóir an méid a athraítear anseo a fhorscríobh."
 
-#: src/Admin/ConnectionsPage.php:753
+#: src/Admin/ConnectionsPage.php:773
 #: src/Admin/SourcesDrawer.php:168
 msgid "Fetch now"
 msgstr "Faigh anois"
 
-#: src/Admin/ConnectionsPage.php:768
+#: src/Admin/ConnectionsPage.php:788
 msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
 msgstr "Ní dhéanfaidh aon ní atógáil: deimhnigh an bosca gainimh agus an bonnseisiún nua ar dtús."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:774
+#: src/Admin/ConnectionsPage.php:794
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Cruthaíodh bosca gainimh %1$s agus comhrá %2$s ancaire."
 
 #. translators: %s: sandbox id
-#: src/Admin/ConnectionsPage.php:793
+#: src/Admin/ConnectionsPage.php:813
 #, php-format
 msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
 msgstr "Tá bosca gainimh %s ag dúiseacht. Léiríonn \"Seiceáil eochair agus cearta\" an stát nua."
 
-#: src/Admin/ConnectionsPage.php:847
-#: src/Admin/ConnectionsPage.php:870
+#: src/Admin/ConnectionsPage.php:867
+#: src/Admin/ConnectionsPage.php:890
 msgid "Overview"
 msgstr "Forbhreathnú"
 
-#: src/Admin/ConnectionsPage.php:848
+#: src/Admin/ConnectionsPage.php:868
+#: src/Admin/ConnectionsPage.php:935
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Nascóirí"
 
-#: src/Admin/ConnectionsPage.php:849
-#: src/Admin/ConnectionsPage.php:1176
-#: src/Admin/ConnectionsPage.php:1819
+#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:1375
+#: src/Admin/ConnectionsPage.php:2020
 msgid "Currency"
 msgstr "Airgeadra"
 
-#: src/Admin/ConnectionsPage.php:865
+#: src/Admin/ConnectionsPage.php:885
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "Ní ritheann seirbhísí a chosnaíonn airgead ach nuair a shocraítear teorainn. Tá seiceálacha anseo saor in aisce. Ní thaispeántar eochracha arís tar éis iad a shábháil."
 
-#: src/Admin/ConnectionsPage.php:927
-msgid "No connection yet. Add one below."
-msgstr "Níl aon cheangal fós. Cuir ceann thíos leis."
+#: src/Admin/ConnectionsPage.php:929
+msgid "Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Costs in USD are approximate."
+msgstr "Cuntar féin an bhreiseáin in aghaidh an naisc, in aonad an tsoláthraí, leis an suim do na 1, 7 agus 30 lá deireanacha. Tá costais in USD measta."
 
-#: src/Admin/ConnectionsPage.php:934
-#: src/Admin/StatsPage.php:645
+#: src/Admin/ConnectionsPage.php:931
+msgid "No connections yet."
+msgstr "Níl aon naisc ann fós."
+
+#: src/Admin/ConnectionsPage.php:1019
+#: src/Admin/ConnectionsPage.php:1125
+#: src/Admin/StatsPage.php:761
 msgid "Connection"
 msgstr "Ceangal"
 
-#: src/Admin/ConnectionsPage.php:935
-#: src/Admin/SettingsPage.php:989
+#: src/Admin/ConnectionsPage.php:1020
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:1105
+msgid "Provider"
+msgstr "Soláthraí"
+
+#: src/Admin/ConnectionsPage.php:1021
+msgid "Unit"
+msgstr "Aonad"
+
+#: src/Admin/ConnectionsPage.php:1022
+msgid "Used today"
+msgstr "Úsáidte inniu"
+
+#: src/Admin/ConnectionsPage.php:1023
+msgid "Last 7 days"
+msgstr "Na 7 lá deireanacha"
+
+#: src/Admin/ConnectionsPage.php:1024
+msgid "Last 30 days"
+msgstr "Na 30 lá deireanacha"
+
+#: src/Admin/ConnectionsPage.php:1025
+msgid "Limit"
+msgstr "Teorainn"
+
+#: src/Admin/ConnectionsPage.php:1026
+msgid "Cost today (USD)"
+msgstr "Costas inniu (USD)"
+
+#: src/Admin/ConnectionsPage.php:1027
+msgid "Cost 7 days (USD)"
+msgstr "Costas 7 lá (USD)"
+
+#: src/Admin/ConnectionsPage.php:1028
+msgid "Cost 30 days (USD)"
+msgstr "Costas 30 lá (USD)"
+
+#: src/Admin/ConnectionsPage.php:1034
+#: src/Admin/SourcesAdmin.php:828
+#: src/Admin/SourcesAdmin.php:837
+msgid "inactive"
+msgstr "neamhghníomhach"
+
+#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1260
+#: src/Admin/StatsPage.php:761
+msgid "Calls"
+msgstr "Glaonna"
+
+#: src/Admin/ConnectionsPage.php:1069
+#: src/Admin/ConnectionsPage.php:1372
+msgid "Credits"
+msgstr "Creidmheasanna"
+
+#: src/Admin/ConnectionsPage.php:1070
+#: src/Admin/ConnectionsPage.php:1373
+#: src/Admin/StatsPage.php:761
+msgid "Tokens"
+msgstr "Comharthaí"
+
+#: src/Admin/ConnectionsPage.php:1118
+msgid "No connection yet. Add one below."
+msgstr "Níl aon cheangal fós. Cuir ceann thíos leis."
+
+#: src/Admin/ConnectionsPage.php:1126
+#: src/Admin/SettingsPage.php:997
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Stádas"
 
-#: src/Admin/ConnectionsPage.php:936
+#: src/Admin/ConnectionsPage.php:1127
 msgid "Account, model, response time"
 msgstr "Cuntas, samhail, am freagartha"
 
-#: src/Admin/ConnectionsPage.php:937
+#: src/Admin/ConnectionsPage.php:1128
 msgid "Balance or limit"
 msgstr "Iarmhéid nó teorainn"
 
-#: src/Admin/ConnectionsPage.php:938
+#: src/Admin/ConnectionsPage.php:1129
 msgid "Last error"
 msgstr "Earráid dheireanach"
 
-#: src/Admin/ConnectionsPage.php:939
+#: src/Admin/ConnectionsPage.php:1130
 msgid "Actions"
 msgstr "Gníomhartha"
 
-#: src/Admin/ConnectionsPage.php:950
-#: src/Admin/ConnectionsPage.php:1023
+#: src/Admin/ConnectionsPage.php:1141
+#: src/Admin/ConnectionsPage.php:1214
 msgid "in use"
 msgstr "in úsáid"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:953
+#: src/Admin/ConnectionsPage.php:1144
 #, php-format
 msgid "Linked: %s"
 msgstr "Nasctha: %s"
 
-#: src/Admin/ConnectionsPage.php:960
-#: src/Admin/ConnectionsPage.php:1209
+#: src/Admin/ConnectionsPage.php:1151
+#: src/Admin/ConnectionsPage.php:1410
 #: src/Run/RunLog.php:33
 msgid "Check"
 msgstr "Seiceáil"
 
-#: src/Admin/ConnectionsPage.php:965
+#: src/Admin/ConnectionsPage.php:1156
 msgid "Check all"
 msgstr "Seiceáil go léir"
 
-#: src/Admin/ConnectionsPage.php:1011
+#: src/Admin/ConnectionsPage.php:1202
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Is iad na naisc dhíreacha seo a athsholáthar. Déanann an breiseán iarracht na nascóirí ar dtús (féach Nascóirí) agus ní úsáideann sé iad seo ach amháin nuair nach féidir le haon chónascaire freagairt. Bainfear naisc dhíreacha i scaoileadh níos déanaí."
 
-#: src/Admin/ConnectionsPage.php:1035
+#: src/Admin/ConnectionsPage.php:1226
 msgid "No connection of this kind yet."
 msgstr "Níl aon cheangal den chineál seo fós."
 
-#: src/Admin/ConnectionsPage.php:1041
+#: src/Admin/ConnectionsPage.php:1232
 msgid "Add a connection"
 msgstr "Cuir nasc leis"
 
-#: src/Admin/ConnectionsPage.php:1047
+#: src/Admin/ConnectionsPage.php:1238
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Ainm (roghnach)"
 
-#: src/Admin/ConnectionsPage.php:1048
+#: src/Admin/ConnectionsPage.php:1239
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Cuir"
 
-#: src/Admin/ConnectionsPage.php:1066
+#: src/Admin/ConnectionsPage.php:1257
 msgid "Token use per model"
 msgstr "Úsáid comhartha in aghaidh an mhúnla"
 
-#: src/Admin/ConnectionsPage.php:1068
-#: src/Admin/StatsPage.php:645
-#: src/Admin/StatsPage.php:708
-#: src/Admin/StatsPage.php:723
-#: src/Admin/StatsPage.php:989
+#: src/Admin/ConnectionsPage.php:1259
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:1105
 #: src/Publish/Image/Fal.php:70
 #: src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Múnla"
 
-#: src/Admin/ConnectionsPage.php:1069
-#: src/Admin/StatsPage.php:645
-msgid "Calls"
-msgstr "Glaonna"
-
-#: src/Admin/ConnectionsPage.php:1070
+#: src/Admin/ConnectionsPage.php:1261
 msgid "Input tokens"
 msgstr "Comharthaí ionchuir"
 
-#: src/Admin/ConnectionsPage.php:1071
+#: src/Admin/ConnectionsPage.php:1262
 msgid "Output tokens"
 msgstr "Comharthaí aschuir"
 
-#: src/Admin/ConnectionsPage.php:1072
+#: src/Admin/ConnectionsPage.php:1263
 msgid "of which thinking"
 msgstr "a smaoineamh"
 
-#: src/Admin/ConnectionsPage.php:1073
+#: src/Admin/ConnectionsPage.php:1264
 msgid "Average cost per call"
 msgstr "Meánchostas in aghaidh an ghlao"
 
-#: src/Admin/ConnectionsPage.php:1108
+#: src/Admin/ConnectionsPage.php:1301
 msgid "Saving this form confirms it."
 msgstr "Deimhníonn sábháil na foirme seo é."
 
-#: src/Admin/ConnectionsPage.php:1116
+#: src/Admin/ConnectionsPage.php:1309
 msgid "Last error:"
 msgstr "Earráid dheireanach:"
 
-#: src/Admin/ConnectionsPage.php:1133
+#: src/Admin/ConnectionsPage.php:1326
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
@@ -583,63 +677,72 @@ msgstr "Earráid dheireanach:"
 msgid "Name"
 msgstr "Ainm"
 
-#: src/Admin/ConnectionsPage.php:1137
+#: src/Admin/ConnectionsPage.php:1330
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Ar siúl"
 
-#: src/Admin/ConnectionsPage.php:1138
+#: src/Admin/ConnectionsPage.php:1331
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Úsáid an nasc seo (coimeádann múchadh an eochair)"
 
-#: src/Admin/ConnectionsPage.php:1147
+#: src/Admin/ConnectionsPage.php:1340
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "shábháil – fág folamh chun é a choinneáil"
 
-#: src/Admin/ConnectionsPage.php:1149
+#: src/Admin/ConnectionsPage.php:1342
 msgid "Delete the saved key"
 msgstr "Scrios an eochair shábháil"
 
-#: src/Admin/ConnectionsPage.php:1164
+#: src/Admin/ConnectionsPage.php:1357
 msgid "Limit: calls per day"
 msgstr "Teorainn: glaonna in aghaidh an lae"
 
-#: src/Admin/ConnectionsPage.php:1168
+#: src/Admin/ConnectionsPage.php:1361
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Cosnaíonn an tseirbhís seo airgead agus ní ritheann sí ach a luaithe a shocraítear teorainn (glaonna nó méid)."
 
-#: src/Admin/ConnectionsPage.php:1168
+#: src/Admin/ConnectionsPage.php:1361
 msgid "Optional. This service runs without a limit."
 msgstr "Roghnach. Ritheann an tseirbhís seo gan teorainn."
 
-#: src/Admin/ConnectionsPage.php:1173
+#: src/Admin/ConnectionsPage.php:1366
 msgid "Limit: amount per day"
 msgstr "Teorainn: méid in aghaidh an lae"
 
+#: src/Admin/ConnectionsPage.php:1369
+msgid "Limit unit"
+msgstr "Aonad na teorann"
+
+#: src/Admin/ConnectionsPage.php:1384
+msgid "Credits and tokens are counted in the unit of the provider; the currency is only used for USD limits."
+msgstr "Comhairtear creidmheasanna agus comharthaí in aonad an tsoláthraí; ní úsáidtear an t-airgeadra ach le haghaidh teorainneacha USD."
+
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1186
+#: src/Admin/ConnectionsPage.php:1387
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Neasmhéid: 1 USD = %1$s %2$s mar %3$s (ráta nuair a shábhálfar)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1189
+#: src/Admin/ConnectionsPage.php:1390
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Bille soláthraithe i ndollair SAM. Comhfhogasú: 1 USD = %1$s %2$s mar %3$s (féach Airgeadra thíos)."
 
-#: src/Admin/ConnectionsPage.php:1202
+#: src/Admin/ConnectionsPage.php:1403
 #: src/Admin/HelpPage.php:113
+#: src/Display/EventList.php:433
 msgid "Position"
 msgstr "Seasamh"
 
-#: src/Admin/ConnectionsPage.php:1204
+#: src/Admin/ConnectionsPage.php:1405
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Baintear triail as an líon is ísle ar dtús, feidhmíonn na cinn eile mar chúltaca."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1208
+#: src/Admin/ConnectionsPage.php:1409
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
@@ -647,125 +750,125 @@ msgstr "Baintear triail as an líon is ísle ar dtús, feidhmíonn na cinn eile 
 msgid "Save"
 msgstr "Sábháil"
 
-#: src/Admin/ConnectionsPage.php:1218
+#: src/Admin/ConnectionsPage.php:1419
 msgid "This connection is in use."
 msgstr "Tá an nasc seo in úsáid."
 
-#: src/Admin/ConnectionsPage.php:1220
+#: src/Admin/ConnectionsPage.php:1421
 msgid "Use as the connection in use"
 msgstr "Bain úsáid as mar an nasc in úsáid"
 
-#: src/Admin/ConnectionsPage.php:1245
+#: src/Admin/ConnectionsPage.php:1446
 msgid "Remove this connection"
 msgstr "Bain an ceangal seo"
 
-#: src/Admin/ConnectionsPage.php:1262
+#: src/Admin/ConnectionsPage.php:1463
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: bosca gainimh agus comhrá ancaire"
 
-#: src/Admin/ConnectionsPage.php:1265
+#: src/Admin/ConnectionsPage.php:1466
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Níor cuireadh tús leis fós. Cruthaíonn tosaithe bosca gainimh agus cuireann sé tús le comhrá ancaire air a fhaigheann gach iarratas seiceála."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1269
+#: src/Admin/ConnectionsPage.php:1470
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Bosca gainimh %1$s, ancaire comhrá %2$s."
 
-#: src/Admin/ConnectionsPage.php:1272
+#: src/Admin/ConnectionsPage.php:1473
 msgid "Open in OpenHands"
 msgstr "Oscail in OpenHands"
 
-#: src/Admin/ConnectionsPage.php:1286
+#: src/Admin/ConnectionsPage.php:1487
 msgid "Warm-up at run start:"
 msgstr "Téamh ag tús an rith:"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1290
+#: src/Admin/ConnectionsPage.php:1491
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "An iarracht dheireanach ag %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1299
+#: src/Admin/ConnectionsPage.php:1500
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Freagra ar feitheamh ó %s UTC. Ní sheoltar an dara tasc agus é ag fanacht; faightear freagra déanach faoin gcéad rith eile."
 
-#: src/Admin/ConnectionsPage.php:1308
+#: src/Admin/ConnectionsPage.php:1509
 msgid "Initialize"
 msgstr "Tosaigh"
 
-#: src/Admin/ConnectionsPage.php:1312
+#: src/Admin/ConnectionsPage.php:1513
 msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
 msgstr "Sea, cruthaigh bosca gainimh nua agus bunseisiún nua. Fanann an seanbhosca gainimh in OpenHands."
 
-#: src/Admin/ConnectionsPage.php:1314
+#: src/Admin/ConnectionsPage.php:1515
 msgid "Rebuild"
 msgstr "atógáil"
 
-#: src/Admin/ConnectionsPage.php:1339
+#: src/Admin/ConnectionsPage.php:1540
 msgid "Health"
 msgstr "Sláinte"
 
-#: src/Admin/ConnectionsPage.php:1350
+#: src/Admin/ConnectionsPage.php:1551
 #: src/Focus/Reassign.php:577
 msgid "Resume"
 msgstr "Atosaigh"
 
-#: src/Admin/ConnectionsPage.php:1353
+#: src/Admin/ConnectionsPage.php:1554
 msgid "Read from the last \"Check key and rights\", including the running sessions. The model line follows the current setting. Nothing is repaired or deleted automatically: every action runs only on click."
 msgstr "Léite ag an \"Seiceáil eochair agus cearta\" deireanach, na seisiúin atá ag rith san áireamh. Leanann líne an mhínithe an socrú reatha. Ní dheisítear ná ní scriostar aon rud go huathoibríoch: ní ritheann gach gníomh ach ar chliceáil."
 
-#: src/Admin/ConnectionsPage.php:1366
+#: src/Admin/ConnectionsPage.php:1567
 msgid "Ready"
 msgstr "Réidh"
 
-#: src/Admin/ConnectionsPage.php:1367
+#: src/Admin/ConnectionsPage.php:1568
 msgid "Limited"
 msgstr "Teoranta"
 
-#: src/Admin/ConnectionsPage.php:1368
+#: src/Admin/ConnectionsPage.php:1569
 msgid "Out of order"
 msgstr "As ord"
 
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1610
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Bosca gainimh ag tosú inniu: gan léamh fós. Brúigh \"Seiceáil\" chun an cuóta laethúil a léamh."
 
 #. translators: %s: date and time of the reset
-#: src/Admin/ConnectionsPage.php:1429
+#: src/Admin/ConnectionsPage.php:1630
 #, php-format
 msgid "A new start is possible after the reset at %s."
 msgstr "Is féidir tosú nua tar éis an athshocrú ag %s."
 
 #. translators: %d: daily limit
-#: src/Admin/ConnectionsPage.php:1434
+#: src/Admin/ConnectionsPage.php:1635
 #, php-format
 msgid "A new sandbox start counts as 1 of %d starts today."
 msgstr "Is ionann bosca gainimh nua agus 1 as %d a thosaíonn inniu."
 
-#: src/Admin/ConnectionsPage.php:1448
+#: src/Admin/ConnectionsPage.php:1649
 msgid "Credit balance: not read yet. Press \"Check\" to read it."
 msgstr "Creidmheas: níl sé léite fós. Brúigh \"Seiceáil\" chun é a léamh."
 
 #. translators: %s: credit balance in the site currency
-#: src/Admin/ConnectionsPage.php:1452
-#: src/Admin/ConnectionsPage.php:1579
+#: src/Admin/ConnectionsPage.php:1653
+#: src/Admin/ConnectionsPage.php:1780
 #, php-format
 msgid "Credit balance: %s."
 msgstr "Creidmheas: %s."
 
 #. translators: %s: date and time of the last read
-#: src/Admin/ConnectionsPage.php:1457
+#: src/Admin/ConnectionsPage.php:1658
 #, php-format
 msgid "Read at %s."
 msgstr "Léite ar %s."
 
-#: src/Admin/ConnectionsPage.php:1482
-#: src/Admin/ConnectionsPage.php:1543
-#: src/Admin/ConnectionsPage.php:1664
+#: src/Admin/ConnectionsPage.php:1683
+#: src/Admin/ConnectionsPage.php:1744
+#: src/Admin/ConnectionsPage.php:1865
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
 #: src/AI/OpenHands.php:538
@@ -773,49 +876,49 @@ msgid "No key entered."
 msgstr "Níor cuireadh eochair isteach."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1489
-#: src/Admin/ConnectionsPage.php:1552
-#: src/Admin/ConnectionsPage.php:1677
+#: src/Admin/ConnectionsPage.php:1690
+#: src/Admin/ConnectionsPage.php:1753
+#: src/Admin/ConnectionsPage.php:1878
 #: src/AI/OpenHands.php:542
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Diúltaíodh don eochair (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1491
+#: src/Admin/ConnectionsPage.php:1692
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "Tá cuma eochair Riaracháin ar an eochair. Tá eochracha riaracháin i gceist chun an eagraíocht a bhainistiú; má dhiúltaíonn OpenAI anseo é, cruthaigh gnátheochair tionscadail."
 
-#: src/Admin/ConnectionsPage.php:1495
+#: src/Admin/ConnectionsPage.php:1696
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Freastalaí insroichte, glacadh leis an eochair (más gá)."
 
-#: src/Admin/ConnectionsPage.php:1495
+#: src/Admin/ConnectionsPage.php:1696
 msgid "API key accepted: it can list models."
 msgstr "Glactar le heochair API: is féidir leis samhlacha a liostú."
 
-#: src/Admin/ConnectionsPage.php:1497
+#: src/Admin/ConnectionsPage.php:1698
 msgid "Key type: project key."
 msgstr "Cineál eochair: eochair tionscadail."
 
-#: src/Admin/ConnectionsPage.php:1498
+#: src/Admin/ConnectionsPage.php:1699
 msgid "Key type: service account key."
 msgstr "Cineál eochair: eochair chuntais seirbhíse."
 
-#: src/Admin/ConnectionsPage.php:1499
+#: src/Admin/ConnectionsPage.php:1700
 msgid "Key type: older key (usable)."
 msgstr "Cineál eochair: eochair níos sine (inúsáidte)."
 
-#: src/Admin/ConnectionsPage.php:1504
+#: src/Admin/ConnectionsPage.php:1705
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "Tá cuma eochair Riaracháin ar an eochair. Ghlac OpenAI leis don liosta samhlacha, ach tá sé i gceist chun an eagraíocht a bhainistiú; bain úsáid as gnátheochair tionscadail le haghaidh seiceálacha."
 
-#: src/Admin/ConnectionsPage.php:1508
+#: src/Admin/ConnectionsPage.php:1709
 msgid "The model list is empty."
 msgstr "Tá liosta na múnlaí folamh."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1511
-#: src/Admin/ConnectionsPage.php:1681
+#: src/Admin/ConnectionsPage.php:1712
+#: src/Admin/ConnectionsPage.php:1882
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -826,54 +929,54 @@ msgstr[3] "%d samhlacha ar fáil."
 msgstr[4] "%d samhlacha ar fáil."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1515
-#: src/Admin/ConnectionsPage.php:1684
+#: src/Admin/ConnectionsPage.php:1716
+#: src/Admin/ConnectionsPage.php:1885
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Níl an múnla socraithe %s i liosta na heochrach seo."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1518
+#: src/Admin/ConnectionsPage.php:1719
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Tá an múnla socraithe %s sa liosta."
 
-#: src/Admin/ConnectionsPage.php:1520
+#: src/Admin/ConnectionsPage.php:1721
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Cumais agus méid an chomhthéacs: ní féidir iad a cheistiú (ní sholáthraíonn liosta samhail an API seo iad)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1523
+#: src/Admin/ConnectionsPage.php:1724
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Tá an tsamhail socraithe múchta ar %s. Athraigh go ceann níos nuaí in am."
 
-#: src/Admin/ConnectionsPage.php:1527
+#: src/Admin/ConnectionsPage.php:1728
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Teorainneacha rátaí: ní féidir a fhiosrú (sroicheann siad le freagraí eiseamláireacha, ní leis an liosta samhlacha)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1555
+#: src/Admin/ConnectionsPage.php:1756
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "D'fhreagair an freastalaí le HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1558
+#: src/Admin/ConnectionsPage.php:1759
 msgid "Key accepted by OpenHands Cloud."
 msgstr "Ghlac OpenHands Cloud leis an eochair."
 
-#: src/Admin/ConnectionsPage.php:1558
+#: src/Admin/ConnectionsPage.php:1759
 msgid "Key accepted by your own OpenHands server."
 msgstr "Glactar leis an eochair ag do fhreastalaí OpenHands féin."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1561
+#: src/Admin/ConnectionsPage.php:1762
 #, php-format
 msgid "Account: %s"
 msgstr "Cuntas: %s"
 
 #. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:1570
+#: src/Admin/ConnectionsPage.php:1771
 #, php-format
 msgid "%1$s of %2$s sandbox start left today."
 msgid_plural "%1$s of %2$s sandbox starts left today."
@@ -884,225 +987,225 @@ msgstr[3] "Tá %1$s as %2$s tosú sandbox fágtha inniu."
 msgstr[4] "Tá %1$s as %2$s tosú sandbox fágtha inniu."
 
 #. translators: %s: date and time of the last read
-#: src/Admin/ConnectionsPage.php:1584
+#: src/Admin/ConnectionsPage.php:1785
 #, php-format
 msgid "Last read at %s."
 msgstr "Léite go deireanach ar %s."
 
-#: src/Admin/ConnectionsPage.php:1594
+#: src/Admin/ConnectionsPage.php:1795
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Cineál eochrach: ní féidir a fhiosrú (níl aon réimír ag eochracha OpenHands is féidir a léamh; socraíonn freagra an fhreastalaí)."
 
-#: src/Admin/ConnectionsPage.php:1597
+#: src/Admin/ConnectionsPage.php:1798
 #: src/AI/OpenHands.php:546
 #: src/AI/Warmup.php:105
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Bosca gainimh agus comhrá ancaire ar iarraidh: cliceáil \"Tosaigh\"."
 
-#: src/Admin/ConnectionsPage.php:1599
+#: src/Admin/ConnectionsPage.php:1800
 #: src/AI/Warmup.php:99
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "Níl an comhrá ancaire ann a thuilleadh: cliceáil \"Tosaigh arís\"."
 
-#: src/Admin/ConnectionsPage.php:1603
+#: src/Admin/ConnectionsPage.php:1804
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "Tá comhrá ancaire ann, tá bosca gainimh ar siúl."
 
-#: src/Admin/ConnectionsPage.php:1605
+#: src/Admin/ConnectionsPage.php:1806
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "Tá comhrá ancaire ann, tá an bosca gainimh ar sos. Déantar é a dhúiseacht ag an gcéad seiceáil eile; ní dhúisíonn an seic seo é."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1608
+#: src/Admin/ConnectionsPage.php:1809
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "Tá comhrá ancaire ann, ach tá an bosca gainimh i riocht %s: cliceáil \"Tosaigh arís\"."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1812
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Tá comhrá ancaire ann, staid an bhosca gainimh: %s."
 
-#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1812
 #: src/Admin/SourcesAdmin.php:489
-#: src/Admin/SourcesAdmin.php:839
+#: src/Admin/SourcesAdmin.php:872
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:565
 #: src/Publish/Renderer.php:871
 #: src/Publish/Renderer.php:874
-#: src/Sources/SourcePostType.php:152
-#: src/Sources/SourcePostType.php:169
-#: src/Sources/SourcePostType.php:189
+#: src/Sources/SourcePostType.php:165
+#: src/Sources/SourcePostType.php:182
+#: src/Sources/SourcePostType.php:202
 msgid "unknown"
 msgstr "anaithnid"
 
-#: src/Admin/ConnectionsPage.php:1614
+#: src/Admin/ConnectionsPage.php:1815
 msgid "Anchor conversation: could not be determined."
 msgstr "Comhrá ancaire: níorbh fhéidir a chinneadh."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1625
+#: src/Admin/ConnectionsPage.php:1826
 #: src/Publish/Renderer.php:300
 #, php-format
 msgid "Model: %s"
 msgstr "Múnla: %s"
 
-#: src/Admin/ConnectionsPage.php:1625
+#: src/Admin/ConnectionsPage.php:1826
 msgid "Model: account default (set in OpenHands)."
 msgstr "Múnla: réamhshocrú cuntais (socraithe in OpenHands)."
 
-#: src/Admin/ConnectionsPage.php:1627
+#: src/Admin/ConnectionsPage.php:1828
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Liosta samhlacha agus cumais: ní féidir a fhiosrú (ní sholáthraíonn API an aip OpenHands iad)."
 
-#: src/Admin/ConnectionsPage.php:1628
+#: src/Admin/ConnectionsPage.php:1829
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Cuirtear uirlisí (nascairí) ar siúl i socruithe an naisc seo."
 
-#: src/Admin/ConnectionsPage.php:1628
+#: src/Admin/ConnectionsPage.php:1829
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Múchtar uirlisí (nascairí) i socruithe an naisc seo."
 
-#: src/Admin/ConnectionsPage.php:1632
+#: src/Admin/ConnectionsPage.php:1833
 msgid "Rate limits: not queryable (the server sends none)."
 msgstr "Teorainneacha rátaí: ní féidir iad a fhiosrú (ní sheolann an freastalaí aon cheann)."
 
-#: src/Admin/ConnectionsPage.php:1633
+#: src/Admin/ConnectionsPage.php:1834
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Teorainneacha rátaí agus iarmhéid cuntais: ní féidir a fhiosrú (ní sheolann an freastalaí aon cheann)."
 
-#: src/Admin/ConnectionsPage.php:1639
+#: src/Admin/ConnectionsPage.php:1840
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Freastalaí féin: ritheann sé gan teorainn leis an mbreiseán seo."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1642
+#: src/Admin/ConnectionsPage.php:1843
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Teorainn an bhreiseáin seo: %d glao in aghaidh an lae."
 
-#: src/Admin/ConnectionsPage.php:1667
+#: src/Admin/ConnectionsPage.php:1868
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Eochair riaracháin: bainistíonn sé an eagraíocht ach ní féidir glaoch ar Claude. Cuir isteach gnátheochair API ón Consól."
 
-#: src/Admin/ConnectionsPage.php:1670
+#: src/Admin/ConnectionsPage.php:1871
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Is cosúil gur comhartha sínithe isteach síntiúis é seo, ní eochair API. Cuir isteach eochair API ón Consól."
 
-#: src/Admin/ConnectionsPage.php:1679
+#: src/Admin/ConnectionsPage.php:1880
 msgid "API key accepted: it can call Claude."
 msgstr "Glactar le heochair API: is féidir leis Claude a ghlaoch."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1687
+#: src/Admin/ConnectionsPage.php:1888
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "Is féidir le %1$s: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1691
+#: src/Admin/ConnectionsPage.php:1892
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Tá an tsamhail socraithe scortha ar %s. Athraigh go ceann níos nuaí in am."
 
-#: src/Admin/ConnectionsPage.php:1696
+#: src/Admin/ConnectionsPage.php:1897
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Gníomhairí Bainistithe (béite): rochtain ar fáil (seiceáil inléite amháin; ní chruthaítear aon rud)."
 
-#: src/Admin/ConnectionsPage.php:1698
+#: src/Admin/ConnectionsPage.php:1899
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Gníomhairí Bainistithe (béite): níl sé cumasaithe don eochair seo."
 
-#: src/Admin/ConnectionsPage.php:1700
+#: src/Admin/ConnectionsPage.php:1901
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Gníomhairí Bainistithe (béite): níorbh fhéidir a chinneadh."
 
-#: src/Admin/ConnectionsPage.php:1716
+#: src/Admin/ConnectionsPage.php:1917
 msgid "Key and rights"
 msgstr "Eochair agus cearta"
 
-#: src/Admin/ConnectionsPage.php:1718
+#: src/Admin/ConnectionsPage.php:1919
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Gan seiceáil fós. Ní léann an seic ach (eochair, samhlacha, staid an naisc) agus ní chosnaíonn sé rud ar bith."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1728
-#: src/Admin/ConnectionsPage.php:1761
+#: src/Admin/ConnectionsPage.php:1929
+#: src/Admin/ConnectionsPage.php:1962
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Sheiceáil %s."
 
-#: src/Admin/ConnectionsPage.php:1736
+#: src/Admin/ConnectionsPage.php:1937
 msgid "Check key and rights"
 msgstr "Seiceáil eochair agus cearta"
 
-#: src/Admin/ConnectionsPage.php:1749
+#: src/Admin/ConnectionsPage.php:1950
 msgid "Linked connectors (MCP)"
 msgstr "Nascóirí nasctha (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1751
+#: src/Admin/ConnectionsPage.php:1952
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Gan seiceáil fós. Ní liostaítear sa seic ach uirlisí; ní dhéanann sé aon ghlao samhail agus ní chosnaíonn sé rud ar bith."
 
-#: src/Admin/ConnectionsPage.php:1769
+#: src/Admin/ConnectionsPage.php:1970
 msgid "Check connectors"
 msgstr "Seiceáil chónaisc"
 
-#: src/Admin/ConnectionsPage.php:1788
+#: src/Admin/ConnectionsPage.php:1989
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Nascóir trí OpenAI (cosnaíonn sé cúpla comhartha)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1798
+#: src/Admin/ConnectionsPage.php:1999
 #, php-format
 msgid "Tested %s."
 msgstr "Thástáil %s."
 
-#: src/Admin/ConnectionsPage.php:1802
+#: src/Admin/ConnectionsPage.php:2003
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Gan tástáil fós. Déanann an tástáil seo glao beag amháin chuig OpenAI a allmhairíonn na huirlisí ceadaithe; úsáideann sé comharthaí, áirítear mar sheic amháin le huirlisí inniu agus urramaíonn sé teorainneacha an naisc seo. Ní ritheann sé ach nuair a bhrúnn tú an cnaipe."
 
-#: src/Admin/ConnectionsPage.php:1808
+#: src/Admin/ConnectionsPage.php:2009
 msgid "Test with OpenAI"
 msgstr "Tástáil le OpenAI"
 
-#: src/Admin/ConnectionsPage.php:1825
+#: src/Admin/ConnectionsPage.php:2026
 msgid "Currency of limits"
 msgstr "Airgeadra teorainneacha"
 
-#: src/Admin/ConnectionsPage.php:1832
+#: src/Admin/ConnectionsPage.php:2033
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Réamhshocraithe ó theanga an tsuímh. Bille soláthraithe i ndollair SAM."
 
-#: src/Admin/ConnectionsPage.php:1836
+#: src/Admin/ConnectionsPage.php:2037
 msgid "Rate (units per 1 USD)"
 msgstr "Ráta (aonaid in aghaidh 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1842
+#: src/Admin/ConnectionsPage.php:2043
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Anois: 1 USD = %2$s %1$s, mar %3$s. Ní dhéantar neasluachanna ionsuite a nuashonrú go huathoibríoch; níl aon chuardach beo ann. Cuir isteach an ráta reatha tú féin. Is ionann na méideanna san fhorbhreathnú agus neastacháin (≈)."
 
-#: src/Admin/ConnectionsPage.php:1848
+#: src/Admin/ConnectionsPage.php:2049
 msgid "Save currency"
 msgstr "Sábháil airgeadra"
 
-#: src/Admin/ConnectionsPage.php:1858
+#: src/Admin/ConnectionsPage.php:2059
 msgid "External services"
 msgstr "Seirbhísí seachtracha"
 
-#: src/Admin/ConnectionsPage.php:1859
+#: src/Admin/ConnectionsPage.php:2060
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Ní sheoltar aon rud sula gcuireann tú eochair isteach agus nasc a chur ar siúl."
 
-#: src/Admin/ConnectionsPage.php:1866
+#: src/Admin/ConnectionsPage.php:2067
 msgid "Terms"
 msgstr "Téarmaí"
 
-#: src/Admin/ConnectionsPage.php:1869
+#: src/Admin/ConnectionsPage.php:2070
 msgid "Privacy"
 msgstr "Príobháideacht"
 
@@ -1182,14 +1285,14 @@ msgid "Changelog"
 msgstr "Log athruithe"
 
 #: src/Admin/EventsPage.php:154
-#: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:381
+#: src/Admin/WebSourcesAdmin.php:168
+#: src/Display/EventList.php:382
 msgid "Time"
 msgstr "Am"
 
 #: src/Admin/EventsPage.php:154
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:381
+#: src/Display/EventList.php:382
 msgid "Event"
 msgstr "Imeacht"
 
@@ -1203,9 +1306,9 @@ msgid "Action"
 msgstr "Gníomh"
 
 #: src/Admin/EventsPage.php:154
-#: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesAdmin.php:631
 #: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:668
+#: src/Admin/StatsPage.php:784
 msgid "Reason"
 msgstr "Cúis"
 
@@ -1216,7 +1319,7 @@ msgstr "Úsáideoir"
 #. translators: %d: number of media
 #. translators: %d: number of outlets
 #: src/Admin/EventsPage.php:183
-#: src/Display/Sidebar.php:421
+#: src/Display/Sidebar.php:424
 #: src/Publish/Renderer.php:202
 #, php-format
 msgid "%d outlet"
@@ -1260,12 +1363,12 @@ msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr "ina bhfuil %d téacsanna neamhspleácha (comhaireamh cóip gníomhaireachta athúsáidte uair amháin)"
 
 #: src/Admin/EventsPage.php:213
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:345
 msgid "injured"
 msgstr "gortaithe"
 
 #: src/Admin/EventsPage.php:213
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:345
 msgid "dead"
 msgstr "marbh"
 
@@ -1313,7 +1416,7 @@ msgstr "Iarratas"
 
 #: src/Admin/EventsPage.php:253
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 msgid "Result"
 msgstr "Toradh"
 
@@ -1438,8 +1541,8 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Níl aon imeachtaí fós. Cuir foinsí leis nó iompórtáil liosta OPML."
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:381
-#: src/Display/EventList.php:520
+#: src/Display/EventList.php:382
+#: src/Display/EventList.php:548
 #: src/Display/Sidebar.php:62
 #: src/Focus/Page.php:211
 #: src/Publish/Categories.php:230
@@ -1447,7 +1550,7 @@ msgid "Rating"
 msgstr "Rátáil"
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:381
+#: src/Display/EventList.php:382
 msgid "Outlets"
 msgstr "Asraonta"
 
@@ -1456,9 +1559,9 @@ msgid "Reports"
 msgstr "Tuarascálacha"
 
 #: src/Admin/EventsPage.php:475
-#: src/Admin/StatsPage.php:360
-#: src/Admin/StatsPage.php:463
-#: src/Admin/StatsPage.php:495
+#: src/Admin/StatsPage.php:417
+#: src/Admin/StatsPage.php:579
+#: src/Admin/StatsPage.php:611
 msgid "First"
 msgstr "Ar dtús"
 
@@ -1522,10 +1625,10 @@ msgid "Create page (as draft)"
 msgstr "Cruthaigh leathanach (mar dhréacht)"
 
 #: src/Admin/HelpPage.php:124
-#: src/Admin/WebSourcesAdmin.php:121
-#: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:282
-#: src/Publish/Repair.php:287
+#: src/Admin/WebSourcesAdmin.php:122
+#: src/Admin/WebSourcesAdmin.php:162
+#: src/Publish/Repair.php:303
+#: src/Publish/Repair.php:305
 msgid "Preview"
 msgstr "Réamhamharc"
 
@@ -1558,6 +1661,7 @@ msgid "The reset is only available in test mode and to administrators."
 msgstr "Níl an t-athshocrú ar fáil ach amháin i mód tástála agus do riarthóirí."
 
 #: src/Admin/ResetPage.php:87
+#: src/Publish/Repair.php:234
 msgid "The link has expired. Reload the page."
 msgstr "Tá an nasc imithe in éag. Athlódáil an leathanach."
 
@@ -1630,7 +1734,7 @@ msgstr "Scrios go buan (ní féidir é a chealú)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:973
+#: src/Focus/Suggest.php:214
 msgid "Confirm"
 msgstr "Deimhnigh"
 
@@ -1648,7 +1752,7 @@ msgid "Log"
 msgstr "Loga"
 
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 msgid "When"
 msgstr "Cathain"
 
@@ -1773,7 +1877,7 @@ msgid "Test mode: show the page \"Reset\" that sets the test system back to zero
 msgstr "Modh tástála: taispeáin an leathanach \"Athshocraigh\" a shocraíonn an córas tástála ar ais go nialas"
 
 #: src/Admin/SettingsPage.php:100
-#: src/Admin/SettingsPage.php:964
+#: src/Admin/SettingsPage.php:982
 msgid "AI proposes new focus topics on click"
 msgstr "Molann AI topaicí fócais nua ar cliceáil"
 
@@ -1790,8 +1894,8 @@ msgid "Grouping & check"
 msgstr "Grúpáil & seiceáil"
 
 #: src/Admin/SettingsPage.php:356
-#: src/Admin/SettingsPage.php:989
-#: src/Admin/StatsPage.php:980
+#: src/Admin/SettingsPage.php:997
+#: src/Admin/StatsPage.php:1096
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Poist"
@@ -1801,8 +1905,8 @@ msgid "Rights & pages"
 msgstr "Cearta & leathanaigh"
 
 #: src/Admin/SettingsPage.php:359
-#: src/Admin/StatsPage.php:276
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:333
+#: src/Admin/StatsPage.php:1105
 msgid "Images"
 msgstr "Íomhánna"
 
@@ -1822,8 +1926,8 @@ msgid "Filters"
 msgstr "Scagairí"
 
 #: src/Admin/SettingsPage.php:362
-#: src/Admin/StatsPage.php:269
-#: src/Breaking/Banner.php:124
+#: src/Admin/StatsPage.php:326
+#: src/Breaking/Banner.php:132
 #: src/Breaking/Ticker.php:158
 #: src/Frontend/HeaderItems/breaking-ticker/options.php:19
 #: src/Frontend/HeaderTicker.php:59
@@ -1842,7 +1946,7 @@ msgid "How often a run starts: fetching feeds, grouping, checking and publishing
 msgstr "Cé chomh minic a thosaíonn rith: fothaí a fháil, a ghrúpáil, a sheiceáil agus a fhoilsiú. Molta:15."
 
 #: src/Admin/SettingsPage.php:382
-#: src/Admin/SettingsPage.php:1160
+#: src/Admin/SettingsPage.php:1235
 msgid "minutes"
 msgstr "nóiméad"
 
@@ -1883,7 +1987,7 @@ msgid "Reports further apart than this are not put into one event."
 msgstr "Ní chuirtear tuairiscí níos faide óna chéile in aon imeacht amháin."
 
 #: src/Admin/SettingsPage.php:387
-#: src/Admin/SettingsPage.php:1160
+#: src/Admin/SettingsPage.php:1235
 msgid "hours"
 msgstr "uair an chloig"
 
@@ -1997,436 +2101,436 @@ msgstr "Do shuíomhanna tástála agus forbartha amháin. Ná cuir ar siúl riam
 msgid "Shows the button \"Create proposal\" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again."
 msgstr "Taispeánann sé an cnaipe \"Cruthaigh togra\" sa chluaisín Fócas topaicí. Glao AI amháin in aghaidh na cliceáil, cúig thogra ar a mhéad ó imeachtaí na 14 lá deiridh, gach ceann faoi aon tír amháin. Ní chruthaítear aon ní gan do dheimhniú; diúltaithe agus ní thairgtear topaicí fócais atá ann cheana féin arís."
 
-#: src/Admin/SettingsPage.php:467
+#: src/Admin/SettingsPage.php:470
+msgid "The preview failed. Reload the page and try again."
+msgstr "Theip ar an réamhamharc. Athlódáil an leathanach agus triail arís."
+
+#: src/Admin/SettingsPage.php:483
 msgid "No setting matches your search."
 msgstr "Ní thagann aon socrú le do chuardach."
 
-#: src/Admin/SettingsPage.php:468
-#: src/Admin/SettingsPage.php:1195
+#: src/Admin/SettingsPage.php:484
+#: src/Admin/SettingsPage.php:1277
 msgid "You have unsaved changes."
 msgstr "Tá athruithe gan sábháil agat."
 
-#: src/Admin/SettingsPage.php:469
+#: src/Admin/SettingsPage.php:485
 msgid "Copied"
 msgstr "Cóipeáladh"
 
-#: src/Admin/SettingsPage.php:470
+#: src/Admin/SettingsPage.php:486
 msgid "Choose default image"
 msgstr "Roghnaigh íomhá réamhshocraithe"
 
-#: src/Admin/SettingsPage.php:471
+#: src/Admin/SettingsPage.php:487
 msgid "Use this image"
 msgstr "Bain úsáid as an íomhá seo"
 
-#: src/Admin/SettingsPage.php:472
-#: src/Admin/SettingsPage.php:1052
+#: src/Admin/SettingsPage.php:488
+#: src/Admin/SettingsPage.php:1083
 msgid "Remove"
 msgstr "Bain"
 
-#: src/Admin/SettingsPage.php:473
-#: src/Admin/SettingsPage.php:1016
+#: src/Admin/SettingsPage.php:489
+#: src/Admin/SettingsPage.php:1047
 msgid "Move up"
 msgstr "Bog suas"
 
-#: src/Admin/SettingsPage.php:474
-#: src/Admin/SettingsPage.php:1016
+#: src/Admin/SettingsPage.php:490
+#: src/Admin/SettingsPage.php:1047
 msgid "Move down"
 msgstr "Bog síos"
 
-#: src/Admin/SettingsPage.php:475
+#: src/Admin/SettingsPage.php:491
 msgid "Make a sub-section"
 msgstr "Déan fo-alt"
 
-#: src/Admin/SettingsPage.php:476
+#: src/Admin/SettingsPage.php:492
 msgid "Move out of the sub-section"
 msgstr "Bog amach as an bhfo-alt"
 
-#: src/Admin/SettingsPage.php:477
+#: src/Admin/SettingsPage.php:493
 msgid "Add section"
 msgstr "Cuir alt leis"
 
-#: src/Admin/SettingsPage.php:478
+#: src/Admin/SettingsPage.php:494
 msgid "Section name"
 msgstr "Ainm alt"
 
-#: src/Admin/SettingsPage.php:479
+#: src/Admin/SettingsPage.php:495
 msgid "Drag to reorder"
 msgstr "Tarraing chun athordú"
 
-#: src/Admin/SettingsPage.php:488
+#: src/Admin/SettingsPage.php:506
 #: src/Publish/Images.php:201
 msgid "No featured images."
 msgstr "Níl aon íomhá roghnaithe."
 
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:555
+#: src/Admin/SettingsPage.php:573
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Réamhshocrú: %1$d (ceadaithe: %2$d go %3$d)."
 
-#: src/Admin/SettingsPage.php:567
-#: src/Admin/SettingsPage.php:1147
+#: src/Admin/SettingsPage.php:585
+#: src/Admin/SettingsPage.php:1222
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "ar"
 
-#: src/Admin/SettingsPage.php:578
+#: src/Admin/SettingsPage.php:596
 msgid "Advanced settings"
 msgstr "Ardsocruithe"
 
-#: src/Admin/SettingsPage.php:578
+#: src/Admin/SettingsPage.php:596
 msgid "Reset these fields to their defaults"
 msgstr "Athshocraigh na réimsí seo chuig a réamhshocruithe"
 
-#: src/Admin/SettingsPage.php:628
+#: src/Admin/SettingsPage.php:646
 msgid "External cron"
 msgstr "Croí seachtrach"
 
-#: src/Admin/SettingsPage.php:628
+#: src/Admin/SettingsPage.php:646
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Tosaíonn an seoladh seo rith, mar shampla ó chóras cron nó seirbhís Aga fónaimh. Tá eochair rúnda ann."
 
-#: src/Admin/SettingsPage.php:629
+#: src/Admin/SettingsPage.php:647
 msgid "Copy"
 msgstr "Cóip"
 
-#: src/Admin/SettingsPage.php:630
+#: src/Admin/SettingsPage.php:648
 msgid "Or on the server:"
 msgstr "Nó ar an bhfreastalaí:"
 
-#: src/Admin/SettingsPage.php:638
+#: src/Admin/SettingsPage.php:656
 msgid "Last runs"
 msgstr "Ritheanna deireanacha"
 
-#: src/Admin/SettingsPage.php:639
+#: src/Admin/SettingsPage.php:657
 msgid "One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column."
 msgstr "Ró amháin in aghaidh gach rithe de chéim, na cinn is nuaí ar dtús. Taispeánann an colún Toradh cad a rinne an rith; tagann earráidí sa cholún deireanach."
 
-#: src/Admin/SettingsPage.php:642
+#: src/Admin/SettingsPage.php:660
 msgid "No runs recorded yet."
 msgstr "Níl aon rítheanna taifeadta fós."
 
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 #: src/Admin/SourcesAdmin.php:532
-#: src/Admin/StatsPage.php:811
+#: src/Admin/StatsPage.php:927
 #: src/Publish/Renderer.php:807
 #: src/Publish/Renderer.php:816
 msgid "Type"
 msgstr "Cineál"
 
-#: src/Admin/SettingsPage.php:687
-#: src/Admin/SettingsPage.php:904
-#: src/Admin/SettingsPage.php:918
+#: src/Admin/SettingsPage.php:705
+#: src/Admin/SettingsPage.php:922
+#: src/Admin/SettingsPage.php:936
 #: src/Run/RunLog.php:34
 msgid "Publishing"
 msgstr "Foilsitheoireacht"
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:708
 msgid "Publish from"
 msgstr "Foilsigh ó"
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:708
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Déantar postálacha a scríobhtar ó theastóirí nó ó mheiteashonraí amháin a mharcáil i gcónaí. Ní choinnítear siar imeachtaí a dheimhnítear go hoifigiúil agus an nuacht is déanaí."
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:712
 msgid "Keyword aliases"
 msgstr "Ailiasanna eochairfhocail"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:714
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Líne amháin in aghaidh an eochairfhocail: an litriú a fhanann ar dtús, ansin na leaganacha, scartha le \"=\" (mar shampla \"SAM = Stáit Aontaithe Mheiriceá = Vereinigte Staaten\"). Úsáideann poist nua an chéad litriú; Cumascann an uirlis deisiúcháin ar an táb Sections dúblaigh atá ann cheana féin."
 
-#: src/Admin/SettingsPage.php:697
+#: src/Admin/SettingsPage.php:715
 msgid "Language of posts"
 msgstr "Teanga na bpost"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:701
+#: src/Admin/SettingsPage.php:719
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Teanga an tsuímh seo (%s)"
 
-#: src/Admin/SettingsPage.php:706
+#: src/Admin/SettingsPage.php:724
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Scríobhtar achoimre, éilimh, ainmneacha rannóg agus lipéid na bpost sa teanga seo, cibé teanga a úsáideann na foinsí. Fanann Sleachta ina dteanga bhunaidh. Ní aistrítear lipéid ar nós rátálacha ach do theangacha le haistriúchán ar an mbreiseán seo (Béarla, Gearmáinis, Fraincis, Spáinnis, Iodáilis, Ungáiris, Polainnis, Slóvaicis, Cróitis, Seicis, Ollainnis, Portaingéilis, Rómáinis agus Bulgáiris); leanann an téacs AI aon teanga."
 
-#: src/Admin/SettingsPage.php:707
+#: src/Admin/SettingsPage.php:725
 msgid "Length of posts"
 msgstr "Fad na bpost"
 
-#: src/Admin/SettingsPage.php:707
+#: src/Admin/SettingsPage.php:725
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Is treoirlíne é an líon focal don AI, ní teorainn chrua. Ní úsáideann téacsanna níos faide ach ráitis ó na foinsí agus marcáil iad le [C1], [C2] …"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:726
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Stíl taispeána"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:726
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Athraítear an cuma ar thuairiscí seiceála i bpoist agus ar an liosta imeachtaí, freisin do phoist atá ann cheana féin. Is féidir le bloic, giuirléidí agus an aitreabúid shortcode style=\"a\" a stíl féin a úsáid."
 
-#: src/Admin/SettingsPage.php:709
+#: src/Admin/SettingsPage.php:727
 msgid "Preview of the display styles"
 msgstr "Réamhamharc ar na stíleanna taispeána"
 
-#: src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:732
 msgid "Author of posts"
 msgstr "Údar na bpost"
 
-#: src/Admin/SettingsPage.php:720
+#: src/Admin/SettingsPage.php:738
 msgid "first administrator"
 msgstr "chéad riarthóir"
 
-#: src/Admin/SettingsPage.php:727
+#: src/Admin/SettingsPage.php:745
 msgid "Different length per language"
 msgstr "Fad difriúil in aghaidh na teanga"
 
-#: src/Admin/SettingsPage.php:729
+#: src/Admin/SettingsPage.php:747
 msgid "Overrides the length above for posts in that language."
 msgstr "Sáraíonn sé an fad thuas do phoist sa teanga sin."
 
-#: src/Admin/SettingsPage.php:746
+#: src/Admin/SettingsPage.php:764
 #: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Teanga"
 
-#: src/Admin/SettingsPage.php:746
+#: src/Admin/SettingsPage.php:764
 msgid "– language –"
 msgstr "– teanga -"
 
-#: src/Admin/SettingsPage.php:750
+#: src/Admin/SettingsPage.php:768
 msgid "Length"
 msgstr "Fad"
 
-#: src/Admin/SettingsPage.php:756
+#: src/Admin/SettingsPage.php:774
 msgid "Add language"
 msgstr "Cuir teanga leis"
 
-#: src/Admin/SettingsPage.php:765
+#: src/Admin/SettingsPage.php:783
 msgid "Front page limits"
 msgstr "Teorainneacha leathanaigh tosaigh"
 
-#: src/Admin/SettingsPage.php:766
+#: src/Admin/SettingsPage.php:784
 msgid "limit posts per source and section on the posts page"
 msgstr "teorainn a chur le postálacha in aghaidh na foinse agus na rannóige ar leathanach na bpostálacha"
 
-#: src/Admin/SettingsPage.php:768
+#: src/Admin/SettingsPage.php:786
 msgid "Per source"
 msgstr "De réir foinse"
 
-#: src/Admin/SettingsPage.php:769
+#: src/Admin/SettingsPage.php:787
 msgid "Per authority or police source"
 msgstr "De réir údaráis nó foinse póilíní"
 
-#: src/Admin/SettingsPage.php:770
+#: src/Admin/SettingsPage.php:788
 msgid "Per section"
 msgstr "In aghaidh an ailt"
 
-#: src/Admin/SettingsPage.php:771
+#: src/Admin/SettingsPage.php:789
 msgid "Within the last days"
 msgstr "Laistigh de na laethanta deiridh"
 
-#: src/Admin/SettingsPage.php:776
+#: src/Admin/SettingsPage.php:794
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "foinsí a mheascadh ionas nach leanann postálacha foinse amháin a chéile"
 
-#: src/Admin/SettingsPage.php:777
+#: src/Admin/SettingsPage.php:795
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Ní dhéantar difear ach don leathanach postálacha. Fanann postálacha thar theorainn foilsithe agus feictear iad ar leathanaigh na gcatagóirí, sa chuardach agus sna cartlanna. Ní áirítear nuacht bhriseadh agus postálacha le roinnt asraonta riamh. ciallaíonn 0 gan teorainn; is féidir a teorainn féin a bheith ag foinse. Le taisce leathanach, soiléir é tar éis na luachanna seo a athrú."
 
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:803
 msgid "Each post only once on the front page"
 msgstr "Gach post ach uair amháin ar an leathanach tosaigh"
 
-#: src/Admin/SettingsPage.php:786
+#: src/Admin/SettingsPage.php:804
 msgid "leave posts out that an earlier query block of the front page has already shown"
 msgstr "fág amach poist a thaispeáin bloc iarratais níos luaithe ar an leathanach tosaigh cheana"
 
-#: src/Admin/SettingsPage.php:787
+#: src/Admin/SettingsPage.php:805
 msgid "Works on the start page and only for query blocks that carry the additional CSS class \"fc-dedupe\". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched."
 msgstr "Oibríonn sé ar an leathanach tosaigh agus ní ach do bhlocanna iarratais a bhfuil an ranga CSS breise „fc-dedupe” orthu. Ní gá fritháirimh sheasta do na bloic sin a thuilleadh; coinníonn gach bloc a scagairí féin agus líonann sé áiteanna saora leis na chéad phoist mheaitseála eile. Fanann bloic iarratais neamh-mharcáilte, na cartlanna agus an chuardach gan athrú."
 
-#: src/Admin/SettingsPage.php:796
+#: src/Admin/SettingsPage.php:814
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Tuarascálacha gaolmhara"
 
-#: src/Admin/SettingsPage.php:797
+#: src/Admin/SettingsPage.php:815
 msgid "show related reports at the end of each report"
 msgstr "tuairiscí gaolmhara a thaispeáint ag deireadh gach tuairisce"
 
-#: src/Admin/SettingsPage.php:798
+#: src/Admin/SettingsPage.php:816
 msgid "Number"
 msgstr "Uimhir"
 
-#: src/Admin/SettingsPage.php:799
+#: src/Admin/SettingsPage.php:817
 msgid "Look back (days, 0 = all)"
 msgstr "Súil siar (laethanta, 0 = uile)"
 
-#: src/Admin/SettingsPage.php:800
+#: src/Admin/SettingsPage.php:818
 msgid "Minimum points"
 msgstr "Íosphointí"
 
-#: src/Admin/SettingsPage.php:801
+#: src/Admin/SettingsPage.php:819
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Arna ríomh ó eochairfhocail, rannóg, tír, topaic fócais agus aois na bpost, gan glaonna AI. Faoin íosmhéid ní thaispeántar aon rud. Ar fáil freisin mar bhloc, shortcode [factchecker_related] agus giuirléid \"Tuarascálacha gaolmhara\"."
 
-#: src/Admin/SettingsPage.php:808
+#: src/Admin/SettingsPage.php:826
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "Sannann an AI gach imeacht do cheann de na hailt seo agus, nuair a oireann, do fho-alt. Tá \"eile\" san áireamh i gcónaí. Tarraing sraitheanna chun iad a athordú, bain úsáid as na saigheada chun a chéile a dhéanamh mar fho-alt."
 
-#: src/Admin/SettingsPage.php:810
+#: src/Admin/SettingsPage.php:828
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Sin an script: roinn amháin in aghaidh an líne, fo-alt mar \"Polaitíocht > Baile\"."
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:830
 msgid "Parent category"
 msgstr "Catagóir tuismitheora"
 
-#: src/Admin/SettingsPage.php:820
-#: src/Admin/SettingsPage.php:932
+#: src/Admin/SettingsPage.php:838
+#: src/Admin/SettingsPage.php:950
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "- aon cheann -"
 
-#: src/Admin/SettingsPage.php:824
+#: src/Admin/SettingsPage.php:842
 msgid "All sections are children of this category."
 msgstr "Is leanaí den chatagóir seo gach rannóg."
 
-#: src/Admin/SettingsPage.php:825
+#: src/Admin/SettingsPage.php:843
 msgid "Breaking news category"
 msgstr "Catagóir nuacht saor in aisce,"
 
-#: src/Admin/SettingsPage.php:833
+#: src/Admin/SettingsPage.php:851
 msgid "– created automatically –"
 msgstr "– cruthaithe go huathoibríoch –"
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:855
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Téann postálacha faoi nuacht nua isteach sa chatagóir seo. Tá am taispeána agus na socruithe nuachta briste eile ar an gcluaisín Breaking News."
 
-#: src/Admin/SettingsPage.php:840
+#: src/Admin/SettingsPage.php:858
 msgid "Category levels"
 msgstr "Leibhéil chatagóir"
 
-#: src/Admin/SettingsPage.php:842
+#: src/Admin/SettingsPage.php:860
 msgid "Never use as section"
 msgstr "Ná húsáid mar alt riamh"
 
-#: src/Admin/SettingsPage.php:844
+#: src/Admin/SettingsPage.php:862
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Tagann ainm amháin in aghaidh na líne, \"*\" le haon chríoch. Ní bheidh catagóirí beathaithe, ainmneacha seoltaí agus moltaí AI leis na hainmneacha seo ina bhfo-rannóg riamh."
 
-#: src/Admin/SettingsPage.php:847
+#: src/Admin/SettingsPage.php:865
 msgid "Progress"
 msgstr "Dul chun cinn"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:847
+#: src/Admin/SettingsPage.php:865
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "Sannadh %1$d de %2$d postáil."
 
-#: src/Admin/SettingsPage.php:873
+#: src/Admin/SettingsPage.php:891
 msgid "Standard section names"
 msgstr "Ainmneacha caighdeánacha rannóg"
 
-#: src/Admin/SettingsPage.php:874
+#: src/Admin/SettingsPage.php:892
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Ciallaíonn na hainmneacha seo an t-alt céanna i ngach teanga, mar sin ní thagann \"Spóirt\" agus \"Spórt\" ina dhá chatagóir. Taispeánann an dara colún do chatagóir dó. Chun catagóirí atá ann faoi dhó cheana a chumasc, bain úsáid as \"Cumaisc rannóga dúblacha\" thíos."
 
-#: src/Admin/SettingsPage.php:875
+#: src/Admin/SettingsPage.php:893
 msgid "Recognised names"
 msgstr "Ainmneacha aitheanta"
 
-#: src/Admin/SettingsPage.php:875
+#: src/Admin/SettingsPage.php:893
 msgid "Your category"
 msgstr "Do chatagóir"
 
-#: src/Admin/SettingsPage.php:878
+#: src/Admin/SettingsPage.php:896
 msgid "none yet"
 msgstr "aon cheann fós"
 
-#: src/Admin/SettingsPage.php:897
+#: src/Admin/SettingsPage.php:915
 msgid "Groups, rights and default pages"
 msgstr "Grúpaí, cearta agus leathanaigh réamhshocraithe"
 
-#: src/Admin/SettingsPage.php:898
+#: src/Admin/SettingsPage.php:916
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Foilsitheoireacht: le \"faomhadh láimhe\" fanann poist nua na rannóige mar \"Ar feitheamh\"; beidh an té a fhoilsíonn ceann ina údar, agus insítear na grúpaí a bhfuil sé de cheart acu foilsiú tríd an bpost. Ní choinnítear siar an nuacht briste riamh. Leanann fo-alt a roinn tuismitheora."
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:917
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "De réir na rannóige is féidir leat teorainn a chur leis na grúpaí (róil úsáideora) a fheiceann a chuid imeachtaí, iad a sheiceáil agus a postálacha a fhoilsiú. Leanann alt gan iontráil a máthair-alt; gan aon iontráil feiceann gach duine a bhfuil rochtain acu ar an mbreiseán na himeachtaí, ní seiceálann ach riarthóirí, agus leanann foilsiú WordPress. Féadfaidh riarthóirí gach rud a dhéanamh i gcónaí. Beidh athruithe ar an liosta rannán ar an gcluaisín Ranna i bhfeidhm anseo tar éis coigilt."
 
-#: src/Admin/SettingsPage.php:900
-#: src/Admin/StatsPage.php:573
-#: src/Admin/StatsPage.php:694
-#: src/Admin/StatsPage.php:788
-#: src/Admin/StatsPage.php:839
-#: src/Admin/StatsPage.php:938
-#: src/Display/EventList.php:517
-#: src/Display/Sidebar.php:440
+#: src/Admin/SettingsPage.php:918
+#: src/Admin/StatsPage.php:689
+#: src/Admin/StatsPage.php:810
+#: src/Admin/StatsPage.php:904
+#: src/Admin/StatsPage.php:955
+#: src/Admin/StatsPage.php:1054
+#: src/Display/EventList.php:545
+#: src/Display/Sidebar.php:443
 #: src/Frontend/HeaderItems/HeaderSearch.php:85
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Alt"
 
-#: src/Admin/SettingsPage.php:904
+#: src/Admin/SettingsPage.php:922
 msgid "Default page"
 msgstr "Leathanach réamhshocraithe"
 
-#: src/Admin/SettingsPage.php:920
+#: src/Admin/SettingsPage.php:938
 msgid "– as parent section –"
 msgstr "– mar alt tuismitheoir –"
 
-#: src/Admin/SettingsPage.php:921
+#: src/Admin/SettingsPage.php:939
 msgid "automatic"
 msgstr "uathoibríoch"
 
-#: src/Admin/SettingsPage.php:922
+#: src/Admin/SettingsPage.php:940
 msgid "manual approval"
 msgstr "cheadú láimhe"
 
-#: src/Admin/SettingsPage.php:949
+#: src/Admin/SettingsPage.php:967
 msgid "Create page with the events of this section"
 msgstr "Cruthaigh leathanach le himeachtaí na rannóige seo"
 
-#: src/Admin/SettingsPage.php:953
+#: src/Admin/SettingsPage.php:971
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Tagann an leathanach réamhshocraithe in ionad chartlann chatagóir na rannóige ina nascann an breiseán leis."
 
-#: src/Admin/SettingsPage.php:960
+#: src/Admin/SettingsPage.php:978
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Bailíonn topaic fócais imeachtaí ábhar mór (coimhlint, toghchán) ar a leathanach féin. Sannann rialacha eochairfhocail poist nua go huathoibríoch; is féidir go mbaineann post le roinnt topaicí fócais. Taispeáin ceann leis an mbloc nó leis an ngearrchód [factchecker_focus slug=\"…\"], na cinn reatha le [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:979
 msgid "Manage focus topics"
 msgstr "Bainistigh topaicí fócais"
 
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:979
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Sann poist atá ann cheana de réir na rialacha (réamhamharc ar dtús)"
 
-#: src/Admin/SettingsPage.php:969
-msgid "Suggestions of the AI"
-msgstr "Moltaí an AI"
+#: src/Admin/SettingsPage.php:994
+msgid "No focus topics yet."
+msgstr "Níl aon topaicí fócais fós."
 
-#: src/Admin/SettingsPage.php:969
-msgid "Post"
-msgstr "Post"
-
-#: src/Admin/SettingsPage.php:969
-#: src/Admin/SettingsPage.php:989
-#: src/Display/Sidebar.php:443
+#: src/Admin/SettingsPage.php:997
+#: src/Display/Sidebar.php:446
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: src/Focus/Suggest.php:210
 #: src/Frontend/HeaderItems/HeaderSearch.php:95
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
@@ -2434,189 +2538,244 @@ msgstr "Post"
 msgid "Focus topic"
 msgstr "Ábhar fócasach"
 
-#: src/Admin/SettingsPage.php:973
-#: src/Focus/Proposals.php:706
-msgid "Reject"
-msgstr "Diúltaigh"
-
-#: src/Admin/SettingsPage.php:986
-msgid "No focus topics yet."
-msgstr "Níl aon topaicí fócais fós."
-
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1000
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:167
 msgid "closed"
 msgstr "dúnta"
 
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1000
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:167
 msgid "running"
 msgstr "ag rith"
 
-#: src/Admin/SettingsPage.php:1005
+#: src/Admin/SettingsPage.php:1013
+msgid "Own list: order or switches differ from the preset above. The list counts."
+msgstr "Liosta féin: tá an t-ord nó na lascanna difriúil ón réamhshocrú thuas. Is é an liosta a chomhairtear."
+
+#: src/Admin/SettingsPage.php:1014
+msgid "The list matches the preset above."
+msgstr "Tagann an liosta leis an réamhshocrú thuas."
+
+#: src/Admin/SettingsPage.php:1035
 msgid "only with approved image rights"
 msgstr "ach le cearta íomhá ceadaithe"
 
-#: src/Admin/SettingsPage.php:1006
+#: src/Admin/SettingsPage.php:1036
 msgid "free image, with author and licence"
 msgstr "íomhá shaor, le húdar agus ceadúnas"
 
-#: src/Admin/SettingsPage.php:1007
+#: src/Admin/SettingsPage.php:1037
 msgid "marked as AI-generated"
 msgstr "marcáilte mar rud a ghineann AI"
 
-#: src/Admin/SettingsPage.php:1008
+#: src/Admin/SettingsPage.php:1038
 msgid "image of a focus topic the post belongs to"
 msgstr "íomhá d'ábhar fócasach a mbaineann an post leis"
 
-#: src/Admin/SettingsPage.php:1010
+#: src/Admin/SettingsPage.php:1040
 msgid "Order of the image sources"
 msgstr "Ord na bhfoinsí íomhá"
 
-#: src/Admin/SettingsPage.php:1019
+#: src/Admin/SettingsPage.php:1050
 msgid "always at the end"
 msgstr "i gcónaí ag an deireadh"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1032
+#: src/Admin/SettingsPage.php:1063
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Íomhánna AI: réidh, príomhsholáthraí %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1033
+#: src/Admin/SettingsPage.php:1064
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Íomhánna AI: ní féidir. Socraigh nasc íomhá (fal.ai nó Íomhánna OpenAI) le heochair agus teorainn faoi Connections."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:1036
+#: src/Admin/SettingsPage.php:1067
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Earráid dheireanach (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:1038
+#: src/Admin/SettingsPage.php:1069
 msgid "Featured image"
 msgstr "Íomhá faoi thrácht"
 
-#: src/Admin/SettingsPage.php:1038
+#: src/Admin/SettingsPage.php:1069
 msgid "A preset fills in the list below; the list is what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
 msgstr "Líonann réamhshocrú an liosta thíos; is é an liosta a chomhairtear. Taispeántar íomhánna foinsí le creidiúint; fanann an cóipcheart ag an úinéir, múch é de réir foinse más gá. Teastaíonn nasc íomhá le heochair agus teorainn ó íomhánna AI, marcáiltear iad mar rud a ghineann AI sa téacs malartach agus sa phictiúr-thrácht agus ní thaispeánann siad daoine ná imeachtaí fíora riamh. Ní chuirtear íomhá roghnaithe a shocraíonn tú féin in áit riamh."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1042
+#: src/Admin/SettingsPage.php:1073
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons: réidh (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1043
+#: src/Admin/SettingsPage.php:1074
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons: gan a bheith socraithe. Cuir nasc \"Cuardach Íomhá\" leis faoi Connections."
 
-#: src/Admin/SettingsPage.php:1044
+#: src/Admin/SettingsPage.php:1075
 msgid "Free images from Wikimedia Commons"
 msgstr "Pictiúir saor in aisce ó Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:1045
+#: src/Admin/SettingsPage.php:1076
 msgid "Contact address"
 msgstr "Seoladh teagmhála"
 
-#: src/Admin/SettingsPage.php:1051
+#: src/Admin/SettingsPage.php:1082
 msgid "Default featured image"
 msgstr "Réamhshocrú íomhá le feiceáil"
 
-#: src/Admin/SettingsPage.php:1052
+#: src/Admin/SettingsPage.php:1083
 msgid "Choose image"
 msgstr "Roghnaigh íomhá"
 
-#: src/Admin/SettingsPage.php:1054
+#: src/Admin/SettingsPage.php:1085
 msgid "Built-in default image"
 msgstr "Íomhá réamhshocraithe ionsuite"
 
-#: src/Admin/SettingsPage.php:1060
+#: src/Admin/SettingsPage.php:1091
 msgid "None"
 msgstr "Dada"
 
-#: src/Admin/SettingsPage.php:1061
+#: src/Admin/SettingsPage.php:1092
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Íomhánna neodracha a thagann leis an mbreiseán: gan grianghraf, gan téacs, gan daoine. Úsáidtear é nuair nach roghnaítear aon íomhá réamhshocraithe thuas."
 
-#: src/Admin/SettingsPage.php:1070
+#: src/Admin/SettingsPage.php:1101
 msgid "Rules for all sources"
 msgstr "Rialacha do gach foinse"
 
-#: src/Admin/SettingsPage.php:1076
+#: src/Admin/SettingsPage.php:1107
 msgid "External services (optional)"
 msgstr "Seirbhísí seachtracha (roghnach)"
 
-#: src/Admin/SettingsPage.php:1078
+#: src/Admin/SettingsPage.php:1109
 msgid "Enter - to remove a saved key."
 msgstr "Cuir isteach - chun eochair shábháilte a bhaint."
 
-#: src/Admin/SettingsPage.php:1089
+#: src/Admin/SettingsPage.php:1120
 msgid "Newest report at most this many minutes old"
 msgstr "An tuairisc is déanaí ar a mhéad, an oiread sin nóiméad"
 
-#: src/Admin/SettingsPage.php:1090
+#: src/Admin/SettingsPage.php:1121
 msgid "Second source within this many minutes"
 msgstr "An dara foinse laistigh den iliomad nóiméad seo"
 
-#: src/Admin/SettingsPage.php:1091
+#: src/Admin/SettingsPage.php:1122
 msgid "Event began at most this many hours ago"
 msgstr "Thosaigh an t-imeacht seo go leor uaireanta ó shin ar a mhéad"
 
-#: src/Admin/SettingsPage.php:1092
+#: src/Admin/SettingsPage.php:1123
 msgid "Show as breaking news for this many hours"
 msgstr "Taispeáin mar nuacht úr don iliomad uaireanta seo"
 
-#: src/Admin/SettingsPage.php:1093
+#: src/Admin/SettingsPage.php:1124
 msgid "At least this many outlets (except when marked)"
 msgstr "Ar a laghad seo go leor asraonta (ach amháin nuair a mharcáil)"
 
-#: src/Admin/SettingsPage.php:1094
+#: src/Admin/SettingsPage.php:1125
 msgid "At most this many breaking news per day"
 msgstr "Ar a mhéad seo go leor nuacht bhriseadh in aghaidh an lae"
 
-#: src/Admin/SettingsPage.php:1095
+#: src/Admin/SettingsPage.php:1126
 msgid "At least this many minutes apart"
 msgstr "Ar a laghad seo go leor nóiméad óna chéile"
 
-#: src/Admin/SettingsPage.php:1144
+#: src/Admin/SettingsPage.php:1138
+msgid "Words that mark a report as breaking news"
+msgstr "Focail a mharcálann tuairisc mar bhriseadh nuachta"
+
+#: src/Admin/SettingsPage.php:1139
+msgid "One term per line; a trailing * matches any ending. One of these words makes a report breaking news even from a single source."
+msgstr "Téarma amháin in aghaidh an líne; meaitseálann * ag an deireadh aon fhoirceann. Déanann ceann de na focail seo briseadh nuachta de thuairisc fiú ó aon fhoinse amháin."
+
+#: src/Admin/SettingsPage.php:1142
+msgid "Deaths: words in a headline"
+msgstr "Básanna: focail i gceannlíne"
+
+#: src/Admin/SettingsPage.php:1143
+msgid "A report with one of these words counts as a death report. Add \"verstorben\" and \"gestorben\" here to let them count without an office."
+msgstr "Áirítear tuairisc a bhfuil ceann de na focail seo inti mar thuairisc bháis. Cuir \"verstorben\" agus \"gestorben\" anseo chun iad a áireamh gan oifig."
+
+#: src/Admin/SettingsPage.php:1146
+msgid "Severe events: words in a headline"
+msgstr "Imeachtaí tromchúiseacha: focail i gceannlíne"
+
+#: src/Admin/SettingsPage.php:1147
+msgid "Storms, attacks, accidents and similar events. One term per line; a trailing * matches any ending."
+msgstr "Stoirmeacha, ionsaithe, timpistí agus imeachtaí den chineál céanna. Téarma amháin in aghaidh an líne; meaitseálann * ag an deireadh aon fhoirceann."
+
+#: src/Admin/SettingsPage.php:1150
+msgid "Top office: offices and roles"
+msgstr "Oifig barr: oifigí agus róil"
+
+#: src/Admin/SettingsPage.php:1151
+msgid "Together with a change word below, these offices make a report breaking news. One term per line; a trailing * matches any ending."
+msgstr "In éineacht le focal athraithe thíos, déanann na hoifigí seo briseadh nuachta de thuairisc. Téarma amháin in aghaidh an líne; meaitseálann * ag an deireadh aon fhoirceann."
+
+#: src/Admin/SettingsPage.php:1154
+msgid "Prominent people: additional roles and categories"
+msgstr "Daoine iomráiteacha: róil agus catagóirí breise"
+
+#: src/Admin/SettingsPage.php:1155
+msgid "One term per line, for example \"Schauspieler\", \"Sänger\", \"Sportler\" or \"Promi\". Together with a change word such as \"gestorben\" a report about them becomes breaking news. Empty keeps the rule as before."
+msgstr "Téarma amháin in aghaidh an líne, mar shampla \"Schauspieler\", \"Sänger\", \"Sportler\" nó \"Promi\". In éineacht le focal athraithe ar nós \"gestorben\" déantar briseadh nuachta de thuairisc fúthu. Fágtar an riail mar a bhí nuair atá sé folamh."
+
+#: src/Admin/SettingsPage.php:1158
+msgid "Top office and prominent people: changes"
+msgstr "Oifig barr agus daoine iomráiteacha: athruithe"
+
+#: src/Admin/SettingsPage.php:1159
+msgid "Resignation, dismissal, death and similar changes. One term per line; a trailing * matches any ending."
+msgstr "Éirí as, dífhostú, bás agus athruithe den chineál céanna. Téarma amháin in aghaidh an líne; meaitseálann * ag an deireadh aon fhoirceann."
+
+#: src/Admin/SettingsPage.php:1162
+msgid "Urgent events in the region: words in a headline"
+msgstr "Imeachtaí práinneacha sa réigiún: focail i gceannlíne"
+
+#: src/Admin/SettingsPage.php:1163
+msgid "Needs a place from the region list and one of these words. One term per line; a trailing * matches any ending."
+msgstr "Teastaíonn áit ó liosta na réigiún agus ceann de na focail seo. Téarma amháin in aghaidh an líne; meaitseálann * ag an deireadh aon fhoirceann."
+
+#: src/Admin/SettingsPage.php:1219
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Foilsítear nuacht briste láithreach mar phost leis an nóta \"Seiceáil ar siúl\", sa chatagóir \"Nuacht Briseadh\" agus sa mheirge. Tagann a sheiceáil AI ar dtús. Críochnaíonn an marc tar éis an líon socraithe uaireanta, fanann an post. Ní áirítear ach imeachtaí a thosaigh le déanaí. Fothaí briseadh marc ar an bhfoinse."
 
-#: src/Admin/SettingsPage.php:1146
+#: src/Admin/SettingsPage.php:1221
 msgid "Detection"
 msgstr "Brath"
 
-#: src/Admin/SettingsPage.php:1149
+#: src/Admin/SettingsPage.php:1224
 msgid "Region"
 msgstr "Réigiún"
 
-#: src/Admin/SettingsPage.php:1151
+#: src/Admin/SettingsPage.php:1226
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Áiteanna, tíortha agus institiúidí i do réigiún, ceann in aghaidh an líne; meaitseálann rian * aon chríoch. Éiríonn le himeachtaí práinneacha ansin (stoirmeacha, laghduithe cumhachta, móréigeandálaí ...) nuacht úrnua ón íoslíon asraonta. Cuireann Folamh an riail as."
 
-#: src/Admin/SettingsPage.php:1152
+#: src/Admin/SettingsPage.php:1227
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Ticker"
 
-#: src/Admin/SettingsPage.php:1153
+#: src/Admin/SettingsPage.php:1228
 msgid "show as a scrolling line below the header of every page"
 msgstr "taispeáin mar líne scrollaithe faoi bhun ceanntásc gach leathanaigh"
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1229
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Seachas sin áit ar bith leis an mbloc \"Breaking News\" nó an shortcode [factchecker_breaking]; cuir style=\"ticker\" leis chun an líne scrollaithe a thaispeáint ann."
 
-#: src/Admin/SettingsPage.php:1179
+#: src/Admin/SettingsPage.php:1261
 msgid "Search settings"
 msgstr "Socruithe cuardaigh"
 
-#: src/Admin/SettingsPage.php:1179
+#: src/Admin/SettingsPage.php:1261
 msgid "Search settings …"
 msgstr "Socruithe cuardaigh…"
 
@@ -2625,8 +2784,8 @@ msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\"
 msgstr "Riail amháin in aghaidh na líne: \"eochairfhocal: téacs\", \"alt: ainm\", \"teanga: de\" nó \"aois: 7d\" (h, d, w). Ní áirítear le lúide tosaigh: \"-eochairfhocal: horoscope\". Tá roinnt rialacha den chineál céanna ina roghanna eile, caithfidh cineálacha éagsúla a bheith ag teacht le chéile; titeann aon riail eisiamh an mhír. Ní thiteann rialacha maidir le míreanna gan alt, teanga nó dáta. Is nótaí tráchta iad línte a thosaíonn le #. Bíonn rialacha i bhfeidhm nuair a gheofar fothaí."
 
 #: src/Admin/SourcesAdmin.php:93
-#: src/Admin/SourcesAdmin.php:964
-#: src/Admin/StatsPage.php:338
+#: src/Admin/SourcesAdmin.php:997
+#: src/Admin/StatsPage.php:395
 #: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Gach fillteáin"
@@ -2650,12 +2809,12 @@ msgid "Not fetched for a day"
 msgstr "Gan fáil ar feadh lae"
 
 #: src/Admin/SourcesAdmin.php:244
-#: src/Admin/StatsPage.php:342
+#: src/Admin/StatsPage.php:399
 msgid "All languages"
 msgstr "Gach teanga"
 
 #: src/Admin/SourcesAdmin.php:245
-#: src/Admin/StatsPage.php:346
+#: src/Admin/StatsPage.php:403
 msgid "All countries"
 msgstr "Gach tír"
 
@@ -2697,7 +2856,7 @@ msgstr "Athshocraigh earráidí faigh"
 
 #: src/Admin/SourcesAdmin.php:375
 #: src/Admin/SourcesAdmin.php:387
-#: src/Admin/SourcesAdmin.php:556
+#: src/Admin/SourcesAdmin.php:559
 msgid "Filter rules"
 msgstr "Rialacha scagaire"
 
@@ -2706,7 +2865,7 @@ msgid "– leave unchanged –"
 msgstr "- fág gan athrú -"
 
 #: src/Admin/SourcesAdmin.php:402
-#: src/Admin/SourcesAdmin.php:825
+#: src/Admin/SourcesAdmin.php:858
 #: src/Connectors/Admin.php:553
 msgid "off"
 msgstr "as"
@@ -2717,7 +2876,7 @@ msgid "Load article text"
 msgstr "Íosluchtaigh téacs alt"
 
 #: src/Admin/SourcesAdmin.php:416
-#: src/Admin/SourcesAdmin.php:543
+#: src/Admin/SourcesAdmin.php:546
 msgid "Fetch interval (minutes)"
 msgstr "Faigh eatraimh (nóiméid)"
 
@@ -2737,7 +2896,7 @@ msgstr[3] "Nuashonraíodh %d foinsí."
 msgstr[4] "Nuashonraíodh %d foinsí."
 
 #: src/Admin/SourcesAdmin.php:471
-#: src/Admin/SourcesAdmin.php:858
+#: src/Admin/SourcesAdmin.php:891
 msgid "Import and export sources"
 msgstr "Foinsí allmhairithe agus easpórtála"
 
@@ -2774,7 +2933,7 @@ msgid "Language (e.g. de)"
 msgstr "Teanga (m.sh. de)"
 
 #: src/Admin/SourcesAdmin.php:530
-#: src/Admin/StatsPage.php:810
+#: src/Admin/StatsPage.php:926
 #: src/Publish/Renderer.php:816
 msgid "Funding"
 msgstr "Maoiniú"
@@ -2788,143 +2947,151 @@ msgid "Alert feeds are collected but not grouped, not counted as breaking news a
 msgstr "Bailítear fothaí foláirimh ach ní dhéantar iad a ghrúpáil, ní áirítear iad mar nuacht bhriste agus ní dhéantar iad a sheiceáil."
 
 #: src/Admin/SourcesAdmin.php:537
-#: src/Admin/SourcesAdmin.php:888
+msgid "CAP alert level for breaking news"
+msgstr "Leibhéal foláirimh CAP le haghaidh briseadh nuachta"
+
+#: src/Admin/SourcesAdmin.php:539
+msgid "Applies to sources of type CAP. Alerts at this level count as breaking news; Moderate and Minor never do."
+msgstr "Baineann sé le foinsí de chineál CAP. Áirítear foláirimh ag an leibhéal seo mar bhriseadh nuachta; ní dhéantar riamh le Moderate agus Minor."
+
+#: src/Admin/SourcesAdmin.php:540
+#: src/Admin/SourcesAdmin.php:921
 msgid "Terms of use"
 msgstr "Téarmaí úsáide"
 
-#: src/Admin/SourcesAdmin.php:541
+#: src/Admin/SourcesAdmin.php:544
 msgid "Press council"
 msgstr "Comhairle preas"
 
-#: src/Admin/SourcesAdmin.php:544
+#: src/Admin/SourcesAdmin.php:547
 msgid "Front page limit"
 msgstr "Teorainn leathanach tosaigh"
 
-#: src/Admin/SourcesAdmin.php:544
+#: src/Admin/SourcesAdmin.php:547
 #: src/Display/EventsWidget.php:96
 msgid "default"
 msgstr "réamhshocraithe"
 
-#: src/Admin/SourcesAdmin.php:544
+#: src/Admin/SourcesAdmin.php:547
 msgid "At most this many recent posts of this source on the front page. Empty uses the setting of the Posts tab, 0 means no limit."
 msgstr "Ar a mhéad is iomaí post nua den fhoinse seo ar an leathanach tosaigh. Úsáideann Folamh socrú an chluaisín Poist, ciallaíonn 0 gan teorainn."
 
-#: src/Admin/SourcesAdmin.php:545
+#: src/Admin/SourcesAdmin.php:548
 msgid "– automatic –"
 msgstr "– uathoibríoch -"
 
-#: src/Admin/SourcesAdmin.php:549
+#: src/Admin/SourcesAdmin.php:552
 msgid "Fixed section"
 msgstr "Alt seasta"
 
-#: src/Admin/SourcesAdmin.php:551
+#: src/Admin/SourcesAdmin.php:554
 msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
 msgstr "Téann postálacha ó imeachtaí ina dtuairiscíonn an fhoinse seo chuig an gcuid seo. Ligeann \"uathoibríoch\" na catagóirí beathaithe, an seoladh agus an AI a chinneadh."
 
-#: src/Admin/SourcesAdmin.php:552
+#: src/Admin/SourcesAdmin.php:555
 #: src/Admin/SourcesDrawer.php:172
 msgid "Image rights"
 msgstr "Cearta íomhá"
 
-#: src/Admin/SourcesAdmin.php:554
+#: src/Admin/SourcesAdmin.php:557
 msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
 msgstr "Ní sholáthraíonn ach foinsí le cearta íomhá ceadaithe an íomhá faoi thrácht; Ní sholáthraíonn foinsí anaithnid agus bactha aon cheann. Tagann sé seo in ionad an tsean-lasc \"gan íomhánna\"."
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "Options"
 msgstr "Roghanna"
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "active"
 msgstr "gníomhach"
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "Load the article text from the linked page when the feed only has teasers"
 msgstr "Luchtaigh téacs an ailt ón leathanach nasctha nuair nach bhfuil ach teasers ag an bhfotha"
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Briseadh beatha: áirítear gach tuairisc nua uaidh mar nuacht bhriseadh"
 
-#: src/Admin/SourcesAdmin.php:560
+#: src/Admin/SourcesAdmin.php:563
 msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
 msgstr "Is fíricí infhíoraithe faoin bhfoinse iad úinéir, maoiniú, cineál, comhairle na tíre agus an phreasa. Úsáideann Seiceálaí Fíricí iad chun a thaispeáint cé chomh leathan is atá imeacht clúdaithe agus ní sannann sé foinsí do champa polaitiúil."
 
 #. translators: 1: articles with full text, 2: only teaser, 3: only metadata
-#: src/Admin/SourcesAdmin.php:580
+#: src/Admin/SourcesAdmin.php:583
 #, php-format
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr "Na hailt is déanaí: %1$d téacs iomlán, %2$d teaser amháin, %3$d meiteashonraí amháin."
 
 #. translators: 1: successful downloads, 2: all downloads
-#: src/Admin/SourcesAdmin.php:601
+#: src/Admin/SourcesAdmin.php:604
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr "Téacs ailt: oibríonn (%1$d as %2$d leathanach)."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:604
+#: src/Admin/SourcesAdmin.php:607
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr "Téacs an ailt: go páirteach amháin (%1$d as %2$d leathanach) %3$s."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:607
+#: src/Admin/SourcesAdmin.php:610
 #, php-format
 msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
 msgstr "Téacs an ailt: ní oibríonn sé (%1$d as %2$d leathanach) %3$s. Úsáidtear an téacs beatha ina ionad."
 
-#: src/Admin/SourcesAdmin.php:609
+#: src/Admin/SourcesAdmin.php:612
 msgid "Article text: not enough pages tried yet."
 msgstr "Téacs an ailt: ní leor leathanach a thriail fós."
 
-#: src/Admin/SourcesAdmin.php:623
+#: src/Admin/SourcesAdmin.php:626
 msgid "Reliability"
 msgstr "Iontaofacht"
 
-#: src/Admin/SourcesAdmin.php:623
+#: src/Admin/SourcesAdmin.php:626
 msgid "Classification"
 msgstr "Aicmiú"
 
-#: src/Admin/SourcesAdmin.php:627
+#: src/Admin/SourcesAdmin.php:630
 msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
 msgstr "Is príomhfhoinsí oifigiúla iad foinsí daingnithe amhail póilíní, údaráis, cúirteanna nó oifigí staidrimh. Áireamh an méid a dheimhníonn foinse dhaingnithe mar atá cruthaithe sa tseic; má bhréagnaíonn meáin eile é, tá sé seo marcáilte."
 
-#: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesAdmin.php:631
 msgid "e.g. state police, official press releases"
 msgstr "e.g. póilíní stáit, preaseisiúintí oifigiúla"
 
-#: src/Admin/SourcesAdmin.php:630
+#: src/Admin/SourcesAdmin.php:633
 #: src/Admin/SourcesDrawer.php:267
 msgid "Only administrators can change the classification."
 msgstr "Ní féidir ach le riarthóirí an t-aicmiú a athrú."
 
-#: src/Admin/SourcesAdmin.php:634
+#: src/Admin/SourcesAdmin.php:637
 msgid "Changes"
 msgstr "Athruithe"
 
-#: src/Admin/SourcesAdmin.php:687
+#: src/Admin/SourcesAdmin.php:705
 #: src/Admin/SourcesDrawer.php:192
 msgid "Not fetched yet."
 msgstr "Ní bhfuarthas fós."
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:694
+#: src/Admin/SourcesAdmin.php:712
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "An %1$s aníos: %2$d mír, %3$d nua acu."
 
-#: src/Admin/SourcesAdmin.php:699
+#: src/Admin/SourcesAdmin.php:717
 msgid "Error:"
 msgstr "Earráid:"
 
-#: src/Admin/SourcesAdmin.php:699
+#: src/Admin/SourcesAdmin.php:717
 msgid "Fetch failed:"
 msgstr "Theip ar ghabháil:"
 
 #. translators: %d: failed fetches in a row
-#: src/Admin/SourcesAdmin.php:699
-#: src/Admin/SourcesAdmin.php:816
+#: src/Admin/SourcesAdmin.php:717
+#: src/Admin/SourcesAdmin.php:849
 #, php-format
 msgid "%d failure in a row"
 msgid_plural "%d failures in a row"
@@ -2934,129 +3101,124 @@ msgstr[2] "%d teip i ndiaidh a chéile"
 msgstr[3] "%d teip i ndiaidh a chéile"
 msgstr[4] "%d teip i ndiaidh a chéile"
 
-#: src/Admin/SourcesAdmin.php:749
+#: src/Admin/SourcesAdmin.php:769
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr "Tá cúis ag teastáil ó \"Slánaithe\". Níor athraíodh an rangú."
 
-#: src/Admin/SourcesAdmin.php:771
+#: src/Admin/SourcesAdmin.php:804
 msgid "Feed"
 msgstr "Feed"
 
-#: src/Admin/SourcesAdmin.php:772
+#: src/Admin/SourcesAdmin.php:805
 msgid "Last fetch"
 msgstr "Beir go deireanach"
 
-#: src/Admin/SourcesAdmin.php:773
+#: src/Admin/SourcesAdmin.php:806
 msgid "Stored reports"
 msgstr "Tuarascálacha stóráilte"
 
-#: src/Admin/SourcesAdmin.php:774
+#: src/Admin/SourcesAdmin.php:807
 msgid "Article text"
 msgstr "Téacs alt"
 
-#: src/Admin/SourcesAdmin.php:775
+#: src/Admin/SourcesAdmin.php:808
 #: src/Admin/SourcesDrawer.php:86
 #: src/Help/View.php:89
 msgid "Details"
 msgstr "Sonraí"
 
-#: src/Admin/SourcesAdmin.php:795
-#: src/Admin/SourcesAdmin.php:804
-msgid "inactive"
-msgstr "neamhghníomhach"
-
-#: src/Admin/SourcesAdmin.php:805
+#: src/Admin/SourcesAdmin.php:838
 msgid "not fetched yet"
 msgstr "gan a bheith faighte fós"
 
-#: src/Admin/SourcesAdmin.php:806
+#: src/Admin/SourcesAdmin.php:839
 #: src/Admin/SourcesDrawer.php:197
 msgid "error"
 msgstr "earráid"
 
-#: src/Admin/SourcesAdmin.php:807
+#: src/Admin/SourcesAdmin.php:840
 msgid "last fetch failed"
 msgstr "theip ar an ngabháil dheireanach"
 
-#: src/Admin/SourcesAdmin.php:808
+#: src/Admin/SourcesAdmin.php:841
 msgid "not fetched for a long time"
 msgstr "ní fetched ar feadh i bhfad"
 
-#: src/Admin/SourcesAdmin.php:809
+#: src/Admin/SourcesAdmin.php:842
 msgid "ok"
 msgstr "ceart go leor"
 
-#: src/Admin/SourcesAdmin.php:818
+#: src/Admin/SourcesAdmin.php:851
 msgid "Fetch failed, trying again"
 msgstr "Theip ar ghabháil, ag iarraidh arís"
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:820
+#: src/Admin/SourcesAdmin.php:853
 #, php-format
 msgid "%d new"
 msgstr "%d nua"
 
-#: src/Admin/SourcesAdmin.php:842
+#: src/Admin/SourcesAdmin.php:875
 #: src/Publish/Renderer.php:720
 #: src/Publish/Renderer.php:826
 msgid "secured"
 msgstr "daingnithe"
 
-#: src/Admin/SourcesAdmin.php:864
-#: src/Admin/SourcesAdmin.php:874
+#: src/Admin/SourcesAdmin.php:897
+#: src/Admin/SourcesAdmin.php:907
 msgid "Import"
 msgstr "Iompórtáil"
 
-#: src/Admin/SourcesAdmin.php:865
+#: src/Admin/SourcesAdmin.php:898
 msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
 msgstr "Greamaigh seoltaí fothaí nó gnáthleathanaigh ghréasáin (ceann amháin in aghaidh an líne) nó uaslódáil comhad OPML ó léitheoir fothaí nó easpórtáil Seiceálaí Fíricí (OPML nó JSON, le gach socrú). Do leathanaigh ghréasáin aimsíonn Fíricí an fotha fógartha féin. Déantar fothaí atá ann cheana a scipeáil mura roghnaíonn tú iad a fhorscríobh. Níl aon teorainn ann."
 
-#: src/Admin/SourcesAdmin.php:869
-#: src/Admin/WebSourcesAdmin.php:113
+#: src/Admin/SourcesAdmin.php:902
+#: src/Admin/WebSourcesAdmin.php:114
 msgid "Addresses"
 msgstr "Seoltaí"
 
-#: src/Admin/SourcesAdmin.php:870
+#: src/Admin/SourcesAdmin.php:903
 msgid "OPML file"
 msgstr "Comhad OPML"
 
-#: src/Admin/SourcesAdmin.php:871
+#: src/Admin/SourcesAdmin.php:904
 msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
 msgstr "Forscríobh foinsí atá ann cheana féin leis na socruithe ón gcomhad (le haghaidh easpórtálacha seiceálaí fíricí amháin)"
 
-#: src/Admin/SourcesAdmin.php:872
-#: src/Admin/SourcesAdmin.php:958
+#: src/Admin/SourcesAdmin.php:905
+#: src/Admin/SourcesAdmin.php:991
 #: src/Admin/SourcesDrawer.php:162
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Fillteán"
 
-#: src/Admin/SourcesAdmin.php:872
+#: src/Admin/SourcesAdmin.php:905
 msgid "optional, e.g. Austria"
 msgstr "roghnach, e.g. Ostair"
 
-#: src/Admin/SourcesAdmin.php:872
+#: src/Admin/SourcesAdmin.php:905
 msgid "Folders from an OPML file are created automatically."
 msgstr "Cruthaítear fillteáin ó chomhad OPML go huathoibríoch."
 
-#: src/Admin/SourcesAdmin.php:873
+#: src/Admin/SourcesAdmin.php:906
 msgid "Load article text from linked pages"
 msgstr "Luchtaigh téacs alt ó leathanaigh nasctha"
 
-#: src/Admin/SourcesAdmin.php:885
+#: src/Admin/SourcesAdmin.php:918
 msgid "Ready-made source lists"
 msgstr "Liostaí foinse réamhdhéanta"
 
-#: src/Admin/SourcesAdmin.php:886
+#: src/Admin/SourcesAdmin.php:919
 msgid "Researched feeds of authorities and news agencies, with owner, funding, country and classification. Official sources are marked as secured. Sources you already have are not changed. You can delete or deactivate every source afterwards."
 msgstr "Rinneadh taighde ar fhothaí na n-údarás agus na ngníomhaireachtaí nuachta, le húinéir, maoiniú, tír agus rangú. Tá foinsí oifigiúla marcáilte mar atá daingnithe. Ní athraítear na foinsí atá agat cheana féin. Is féidir leat gach foinse a scriosadh nó a dhíghníomhachtú ina dhiaidh sin."
 
-#: src/Admin/SourcesAdmin.php:887
+#: src/Admin/SourcesAdmin.php:920
 msgid "Alert feeds (civil protection, weather, CERT, product warnings) are collected, but they are not grouped, not counted as breaking news and not checked like news. They only keep the warnings available; they do not turn into posts."
 msgstr "Bailítear fothaí foláirimh (cosaint shibhialta, aimsir, CERT, rabhaidh táirge), ach ní dhéantar iad a ghrúpáil, ní áirítear iad mar nuacht bhriseadh agus ní sheiceáiltear iad mar nuacht. Ní choinníonn siad ach na rabhaidh ar fáil; ní iompaíonn siad isteach i bpoist."
 
 #. translators: %d: number of feeds
-#: src/Admin/SourcesAdmin.php:897
+#: src/Admin/SourcesAdmin.php:930
 #, php-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -3067,7 +3229,7 @@ msgstr[3] "Fothaí %d"
 msgstr[4] "Fothaí %d"
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:902
+#: src/Admin/SourcesAdmin.php:935
 #, php-format
 msgid "%d alert feed"
 msgid_plural "%d alert feeds"
@@ -3077,100 +3239,100 @@ msgstr[2] "%d fothaí foláirimh"
 msgstr[3] "%d fothaí foláirimh"
 msgstr[4] "%d fothaí foláirimh"
 
-#: src/Admin/SourcesAdmin.php:906
+#: src/Admin/SourcesAdmin.php:939
 msgid "Countries and institutions"
 msgstr "Tíortha agus institiúidí"
 
-#: src/Admin/SourcesAdmin.php:910
+#: src/Admin/SourcesAdmin.php:943
 msgid "Nothing selected imports all. Hold Ctrl or Cmd to select several."
 msgstr "Ní allmhairíonn aon rud roghnaithe go léir. Coinnigh Ctrl nó Cmd chun roinnt a roghnú."
 
-#: src/Admin/SourcesAdmin.php:911
+#: src/Admin/SourcesAdmin.php:944
 msgid "Import selected lists"
 msgstr "Iompórtáil na liostaí roghnaithe"
 
-#: src/Admin/SourcesAdmin.php:926
+#: src/Admin/SourcesAdmin.php:959
 msgid "Select at least one list."
 msgstr "Roghnaigh liosta amháin ar a laghad."
 
 #. translators: 1: created, 2: skipped
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:931
-#: src/Admin/SourcesAdmin.php:1108
+#: src/Admin/SourcesAdmin.php:964
+#: src/Admin/SourcesAdmin.php:1141
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "%1$d foinse cruthaithe, bhí %2$d ann cheana."
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:937
+#: src/Admin/SourcesAdmin.php:970
 #, php-format
 msgid "%d of them are alert feeds (collected, not checked as news)."
 msgstr "Is fothaí foláirimh iad %d (bailithe, ní sheiceáil mar nuacht)."
 
 #. translators: %d: number of inactive sources
-#: src/Admin/SourcesAdmin.php:941
+#: src/Admin/SourcesAdmin.php:974
 #, php-format
 msgid "%d are inactive (outdated or unconfirmed feed)."
 msgstr "Tá %d neamhghníomhach (fotha as dáta nó neamhdheimhnithe)."
 
-#: src/Admin/SourcesAdmin.php:953
-#: src/Admin/SourcesAdmin.php:1032
+#: src/Admin/SourcesAdmin.php:986
+#: src/Admin/SourcesAdmin.php:1065
 msgid "Export"
 msgstr "Easpórtáil"
 
-#: src/Admin/SourcesAdmin.php:953
+#: src/Admin/SourcesAdmin.php:986
 msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
 msgstr "Íoslódálann sé gach foinse lena socruithe, a bhfillteáin agus a rangú, gan eochracha, roghanna breiseán ná an stát beir. Iompórtáil an comhad ar shuíomh eile chun iad a chur ar ais gan athrú."
 
-#: src/Admin/SourcesAdmin.php:957
+#: src/Admin/SourcesAdmin.php:990
 msgid "JSON (all settings)"
 msgstr "JSON (gach socrú)"
 
-#: src/Admin/SourcesAdmin.php:957
+#: src/Admin/SourcesAdmin.php:990
 msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
 msgstr "OPML le fillteáin (inúsáidte in aon léitheoir fothaí, socruithe in ainmspás breise)"
 
-#: src/Admin/SourcesAdmin.php:970
+#: src/Admin/SourcesAdmin.php:1003
 msgid "Download export"
 msgstr "Íosluchtaigh onnmhairiú"
 
-#: src/Admin/SourcesAdmin.php:982
+#: src/Admin/SourcesAdmin.php:1015
 msgid "Export sources"
 msgstr "Foinsí easpórtála"
 
-#: src/Admin/SourcesAdmin.php:982
+#: src/Admin/SourcesAdmin.php:1015
 msgid "Import sources"
 msgstr "Foinsí allmhairithe"
 
-#: src/Admin/SourcesAdmin.php:1027
+#: src/Admin/SourcesAdmin.php:1060
 msgid "Addresses with credentials"
 msgstr "Seoltaí le dintiúir"
 
-#: src/Admin/SourcesAdmin.php:1027
+#: src/Admin/SourcesAdmin.php:1060
 msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
 msgstr "Tá ainm úsáideora, pasfhocal nó comhartha rochtana i roinnt seoltaí fothaí. I gcomhad roinnte thabharfadh siad seo rochtain do dhaoine eile ar do chuntais. Ar cheart iad a onnmhairiú ar aon nós?"
 
-#: src/Admin/SourcesAdmin.php:1028
+#: src/Admin/SourcesAdmin.php:1061
 msgid "Export without credentials (recommended)"
 msgstr "Easpórtáil gan dintiúir (molta)"
 
-#: src/Admin/SourcesAdmin.php:1029
+#: src/Admin/SourcesAdmin.php:1062
 msgid "Include credentials"
 msgstr "Cuir dintiúir san áireamh"
 
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:1114
+#: src/Admin/SourcesAdmin.php:1147
 #, php-format
 msgid "%d existing sources updated."
 msgstr "Nuashonraíodh %d foinsí reatha."
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:1118
+#: src/Admin/SourcesAdmin.php:1151
 #, php-format
 msgid "No feed found at: %s."
 msgstr "Níor aimsíodh fotha ag: %s."
 
-#: src/Admin/SourcesAdmin.php:1118
+#: src/Admin/SourcesAdmin.php:1151
 msgid "For a page without a feed use \"Source without a feed\" below."
 msgstr "Le haghaidh leathanach gan fotha úsáid \"Foinse gan fotha\" thíos."
 
@@ -3280,548 +3442,543 @@ msgid "The feed can be read but has no items."
 msgstr "Is féidir an fotha a léamh ach níl aon mhíreanna ann."
 
 #: src/Admin/StatsPage.php:55
-#: src/Admin/StatsPage.php:251
+#: src/Admin/StatsPage.php:308
 msgid "Source evaluation"
 msgstr "Meastóireacht foinse"
 
-#: src/Admin/StatsPage.php:252
+#: src/Admin/StatsPage.php:309
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Príomhfhigiúirí, ní breithiúnas ar an seomra nuachta. Áireamh siad conas a tháinig foinsí chun solais i seiceálacha na tréimhse; ní léirítear sciar ach ó 20 cás ar a laghad, faoi bhun sin deir sé “róbheagán sonraí”. Ríomh san oíche sa chúlra."
 
 #. translators: 1: last counted day, 2: date and time
-#: src/Admin/StatsPage.php:255
+#: src/Admin/StatsPage.php:312
 #, php-format
 msgid "Counted up to %1$s (updated %2$s)."
 msgstr "Áireamh suas le %1$s (nuashonraithe %2$s)."
 
 #. translators: %s: date and time
-#: src/Admin/StatsPage.php:259
+#: src/Admin/StatsPage.php:316
 #, php-format
 msgid "Key figures calculated at %s."
 msgstr "Príomhfhigiúirí ríofa ar %s."
 
-#: src/Admin/StatsPage.php:261
+#: src/Admin/StatsPage.php:318
 msgid "The key figures are not calculated at night yet; until then they come straight from the daily counters."
 msgstr "Ní ríomhtar na príomhfhigiúirí san oíche fós; go dtí sin tagann siad go díreach ó na cuntair laethúla."
 
-#: src/Admin/StatsPage.php:267
+#: src/Admin/StatsPage.php:324
 msgid "Source reliability (test set)"
 msgstr "Iontaofacht foinse (tacar tástála)"
 
-#: src/Admin/StatsPage.php:268
+#: src/Admin/StatsPage.php:325
 msgid "AI cost"
 msgstr "Costas AI"
 
-#: src/Admin/StatsPage.php:270
+#: src/Admin/StatsPage.php:327
 msgid "Weak confirmation"
 msgstr "Deimhniú lag"
 
-#: src/Admin/StatsPage.php:271
+#: src/Admin/StatsPage.php:328
 msgid "Run times and errors"
 msgstr "Amanna rith agus earráidí"
 
-#: src/Admin/StatsPage.php:272
+#: src/Admin/StatsPage.php:329
 msgid "AI check quality"
 msgstr "AI seiceáil cáilíochta"
 
-#: src/Admin/StatsPage.php:273
+#: src/Admin/StatsPage.php:330
 msgid "Section coverage"
 msgstr "Clúdach na n-alt"
 
-#: src/Admin/StatsPage.php:274
+#: src/Admin/StatsPage.php:331
 msgid "Countries and owners"
 msgstr "Tíortha agus úinéirí"
 
-#: src/Admin/StatsPage.php:275
+#: src/Admin/StatsPage.php:332
 msgid "Ratings over time"
 msgstr "Rátálacha le himeacht ama"
 
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:332
-#: src/Admin/StatsPage.php:742
+#: src/Admin/StatsPage.php:389
+#: src/Admin/StatsPage.php:858
 #: src/Focus/Page.php:225
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "%d lá anuas"
 
-#: src/Admin/StatsPage.php:334
+#: src/Admin/StatsPage.php:391
 #: src/Frontend/HeaderItems/HeaderSearch.php:86
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Gach rannóg"
 
-#: src/Admin/StatsPage.php:350
-#: src/Admin/StatsPage.php:757
-#: src/Admin/StatsPage.php:824
-#: src/Admin/StatsPage.php:911
-#: src/Admin/StatsPage.php:964
+#: src/Admin/StatsPage.php:407
+#: src/Admin/StatsPage.php:873
+#: src/Admin/StatsPage.php:940
+#: src/Admin/StatsPage.php:1027
+#: src/Admin/StatsPage.php:1080
+#: src/Focus/Suggest.php:208
 #: assets/home-feed-block.js:85
 msgid "Show"
 msgstr "Taispeáin"
 
-#: src/Admin/StatsPage.php:351
+#: src/Admin/StatsPage.php:408
 msgid "Export CSV"
 msgstr "Easpórtáil CSV"
 
 #. translators: 1: number of sources, 2: number of articles, 3: number of statements, 4: from date, 5: to date, 6: days
-#: src/Admin/StatsPage.php:353
+#: src/Admin/StatsPage.php:410
 #, php-format
 msgid "Data volume: %1$d sources, %2$d articles, %3$d statements from %4$s to %5$s (%6$d days). A share is only shown from 20 statements per source; below that it says \"too little data\"."
 msgstr "Toirt sonraí: %1$d foinse, %2$d alt, %3$d éileamh ó %4$s go %5$s (%6$d lá). Ní thaispeántar sciar ach ó 20 éileamh in aghaidh na foinse; faoi bhun sin deir sé \"róbheagán sonraí\"."
 
-#: src/Admin/StatsPage.php:355
-#: src/Admin/StatsPage.php:404
-#: src/Admin/StatsPage.php:540
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:765
-#: src/Display/SourceArchive.php:48
-#: src/Sources/SourcePostType.php:29
-msgid "Source"
-msgstr "Foinse"
+#: src/Admin/StatsPage.php:412
+msgid "Domain"
+msgstr "Fearann"
 
-#: src/Admin/StatsPage.php:356
-#: src/Admin/StatsPage.php:398
-#: src/Admin/StatsPage.php:459
-#: src/Admin/StatsPage.php:492
-#: src/Admin/StatsPage.php:540
-#: src/Admin/StatsPage.php:765
-#: src/Admin/StatsPage.php:832
-#: src/Admin/StatsPage.php:839
-#: src/Admin/StatsPage.php:871
+#: src/Admin/StatsPage.php:413
+#: src/Admin/StatsPage.php:514
+#: src/Admin/StatsPage.php:575
+#: src/Admin/StatsPage.php:608
+#: src/Admin/StatsPage.php:656
+#: src/Admin/StatsPage.php:881
+#: src/Admin/StatsPage.php:948
+#: src/Admin/StatsPage.php:955
+#: src/Admin/StatsPage.php:987
 msgid "Articles"
 msgstr "Ailt"
 
-#: src/Admin/StatsPage.php:357
-#: src/Admin/StatsPage.php:399
-#: src/Admin/StatsPage.php:460
-#: src/Admin/StatsPage.php:493
+#: src/Admin/StatsPage.php:414
+#: src/Admin/StatsPage.php:515
+#: src/Admin/StatsPage.php:576
+#: src/Admin/StatsPage.php:609
 msgid "Full text"
 msgstr "Téacs iomlán"
 
-#: src/Admin/StatsPage.php:358
-#: src/Admin/StatsPage.php:400
-#: src/Admin/StatsPage.php:461
+#: src/Admin/StatsPage.php:415
+#: src/Admin/StatsPage.php:516
+#: src/Admin/StatsPage.php:577
 msgid "Statements confirmed"
 msgstr "Ráitis deimhnithe"
 
-#: src/Admin/StatsPage.php:359
-#: src/Admin/StatsPage.php:462
+#: src/Admin/StatsPage.php:416
+#: src/Admin/StatsPage.php:578
 msgid "Same wording as another source"
 msgstr "Foclaíocht chéanna le foinse eile"
 
-#: src/Admin/StatsPage.php:361
-#: src/Admin/StatsPage.php:402
+#: src/Admin/StatsPage.php:418
+#: src/Admin/StatsPage.php:518
 msgid "Share of first"
 msgstr "Sciar den chéad"
 
-#: src/Admin/StatsPage.php:362
-#: src/Admin/StatsPage.php:464
-#: src/Admin/StatsPage.php:497
+#: src/Admin/StatsPage.php:419
+#: src/Admin/StatsPage.php:580
+#: src/Admin/StatsPage.php:613
 msgid "Median lag (minutes)"
 msgstr "Moilliú airmheánach (nóiméid)"
 
-#: src/Admin/StatsPage.php:371
+#: src/Admin/StatsPage.php:428
 msgid "No data yet. The counters are calculated at night; the button below starts the calculation now."
 msgstr "Níl aon sonraí fós. Ríomhtar na cuntair san oíche; tosaíonn an cnaipe thíos an ríomh anois."
 
-#: src/Admin/StatsPage.php:377
+#: src/Admin/StatsPage.php:434
 msgid "Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count."
 msgstr "Úsáideann an luas an t-am sa bheatha nuair a bhíonn sé sochreidte agus ar shlí eile is é an t-am den chéad aisghabháil; braitheann an dá cheann ar an bhfoinse agus ar cé chomh minic a gheofar é. Ní áirítear ach imeachtaí le dhá fhoinse ar a laghad."
 
-#: src/Admin/StatsPage.php:381
+#: src/Admin/StatsPage.php:438
 msgid "Calculate now"
 msgstr "Ríomh anois"
 
+#: src/Admin/StatsPage.php:467
+#: src/Admin/StatsPage.php:520
+#: src/Admin/StatsPage.php:656
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:881
+#: src/Display/SourceArchive.php:48
+#: src/Sources/SourcePostType.php:31
+msgid "Source"
+msgstr "Foinse"
+
 #. translators: 1: standard period in days, 2: comparison period in days
-#: src/Admin/StatsPage.php:394
+#: src/Admin/StatsPage.php:510
 #, php-format
 msgid "Comparison: last %1$d days against %2$d days"
 msgstr "Comparáid: na %1$d lá deireanacha i gcoinne %2$d lá"
 
-#: src/Admin/StatsPage.php:396
+#: src/Admin/StatsPage.php:512
 msgid "The standard period next to the longer period. Figures follow the same minimum of 20 statements per source, so a cell can say \"too little data\"."
 msgstr "An tréimhse chaighdeánach in aice leis an tréimhse níos faide. Leanann na figiúirí an t-íosmhéid céanna de 20 éileamh in aghaidh na foinse, mar sin is féidir le cill \"róbheagán sonraí\" a rá."
 
-#: src/Admin/StatsPage.php:401
+#: src/Admin/StatsPage.php:517
 msgid "Same wording"
 msgstr "An fhoclaíocht chéanna"
 
 #. translators: 1: metric, 2: standard period in days
 #. translators: 1: metric, 2: comparison period in days
-#: src/Admin/StatsPage.php:407
-#: src/Admin/StatsPage.php:409
+#: src/Admin/StatsPage.php:523
+#: src/Admin/StatsPage.php:525
 #, php-format
 msgid "%1$s (%2$d d)"
 msgstr "%1$s (%2$d l)"
 
-#: src/Admin/StatsPage.php:451
+#: src/Admin/StatsPage.php:567
 msgid "Back to all sources"
 msgstr "Ar ais chuig gach foinse"
 
-#: src/Admin/StatsPage.php:452
+#: src/Admin/StatsPage.php:568
 msgid "Key figures, not a judgement of the newsroom. A share is only shown from at least 20 cases; below that it says \"too little data\". Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval."
 msgstr "Príomhfhigiúirí, ní breithiúnas ar an eagarthóireacht. Ní thaispeántar sciar ach ó 20 cás; faoi bhun sin deir sé \"róbheagán sonraí\". Úsáideann luas an t-am sa fheiste nuair atá sé inchreidte, agus mura bhfuil, am na chéad aisghabhála."
 
-#: src/Admin/StatsPage.php:454
+#: src/Admin/StatsPage.php:570
 msgid "This source has no counted articles in the chosen period and filters."
 msgstr "Níl aon alt comhairthe ag an bhfoinse seo sa tréimhse agus sna scagairí a roghnaíodh."
 
-#: src/Admin/StatsPage.php:484
+#: src/Admin/StatsPage.php:600
 msgid "History"
 msgstr "Stair"
 
-#: src/Admin/StatsPage.php:485
+#: src/Admin/StatsPage.php:601
 msgid "Counters per day. The median lag stays empty on days without an event that has a second source."
 msgstr "Cuntair in aghaidh an lae. Fanann an mhoill airmheánach folamh ar laethanta gan imeacht a bhfuil dara foinse aige."
 
-#: src/Admin/StatsPage.php:487
+#: src/Admin/StatsPage.php:603
 msgid "No day counted in this period."
 msgstr "Níor comhairthe aon lá sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:491
+#: src/Admin/StatsPage.php:607
 msgid "Day"
 msgstr "Lá"
 
-#: src/Admin/StatsPage.php:494
+#: src/Admin/StatsPage.php:610
 msgid "Statements"
 msgstr "Éilimh"
 
-#: src/Admin/StatsPage.php:521
+#: src/Admin/StatsPage.php:637
 msgid "Same wording: pairs"
 msgstr "An fhoclaíocht chéanna: péirí"
 
-#: src/Admin/StatsPage.php:522
+#: src/Admin/StatsPage.php:638
 msgid "Articles in the same cluster: the oldest is the template, the others are derived. Pairs count which source took over from which; the share rests on the derived articles of this source and is only shown from 20 statements and 20 checked cases. A high share is a measurement, not a downgrade of the source."
 msgstr "Ailt sa chlúdar céanna: is é an ceann is sine an teimpléad, is díorthaigh iad na cinn eile. Comhairtear na péirí cé acu foinse a ghlac ó cheann eile; seasann an sciar ar ailt díorthaithe na foinse seo agus ní thaispeántar é ach ó 20 éileamh agus 20 cás seiceáilte. Is tomhas é sciar ard, ní íslithe ar an bhfoinse."
 
-#: src/Admin/StatsPage.php:523
+#: src/Admin/StatsPage.php:639
 msgid "Takes over most often from"
 msgstr "Glacann sé ar láimh is minice ó"
 
-#: src/Admin/StatsPage.php:525
+#: src/Admin/StatsPage.php:641
 msgid "Passes on most often to"
 msgstr "Is minic a théann sé ar aghaidh chuig"
 
-#: src/Admin/StatsPage.php:537
+#: src/Admin/StatsPage.php:653
 msgid "No pairs in this period."
 msgstr "Níl aon phéire sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:542
+#: src/Admin/StatsPage.php:658
 msgid "Share of derived"
 msgstr "Sciar díorthaithe"
 
-#: src/Admin/StatsPage.php:564
+#: src/Admin/StatsPage.php:680
 msgid "Events this source reported first"
 msgstr "Imeachtaí a thuairiscigh an fhoinse seo ar dtús"
 
-#: src/Admin/StatsPage.php:565
+#: src/Admin/StatsPage.php:681
 msgid "Only events with at least two sources count. \"Behind\" is the median of the other sources after the first one, in minutes. The time comes from the feed when it is plausible and otherwise from the first retrieval."
 msgstr "Ní chomhairtear ach imeachtaí a bhfuil dhá fhoinse ar a laghad acu. Is é \"chun deiridh\" airmheán na bhfoinsí eile i ndiaidh an chéad cheann, i nóiméid. Tagann an t-am ón bhfeiste nuair atá sé inchreidte, agus mura bhfuil, ón gcéad aisghabháil."
 
-#: src/Admin/StatsPage.php:567
+#: src/Admin/StatsPage.php:683
 msgid "No such event in this period."
 msgstr "Níl aon imeacht den sórt sin sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:571
+#: src/Admin/StatsPage.php:687
 msgid "Date"
 msgstr "Dáta"
 
-#: src/Admin/StatsPage.php:572
+#: src/Admin/StatsPage.php:688
 msgid "Headline"
 msgstr "Ceannlíne"
 
-#: src/Admin/StatsPage.php:575
+#: src/Admin/StatsPage.php:691
 msgid "Behind (minutes)"
 msgstr "Chun deiridh (nóiméid)"
 
-#: src/Admin/StatsPage.php:603
+#: src/Admin/StatsPage.php:719
 msgid "Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims."
 msgstr "Arna thomhas ar an tacar tástála lámhdheimhnithe: cé chomh minic agus a d’iompair foinse éileamh agus conas a deimhníodh an t-éileamh sin. Is é an ráta buailte sciar na n-éileamh clúdaithe i measc na n-éileamh deimhnithe go léir a ainmníonn an fhoinse. Ní thaispeántar sciar ach ón líon sonraithe éileamh deimhnithe."
 
-#: src/Admin/StatsPage.php:605
+#: src/Admin/StatsPage.php:721
 msgid "No measurement stored yet. Run the command with a confirmed test set, then reload this page."
 msgstr "Níl aon tomhas stóráilte fós. Rith an t-ordú le sraith tástála deimhnithe, ansin athlódáil an leathanach seo."
 
 #. translators: %s: date and time
-#: src/Admin/StatsPage.php:613
+#: src/Admin/StatsPage.php:729
 #, php-format
 msgid "Measured at %s."
 msgstr "Tomhaiste ag %s."
 
 #. translators: 1: number of confirmed posts, 2: number of skipped posts
-#: src/Admin/StatsPage.php:616
+#: src/Admin/StatsPage.php:732
 #, php-format
 msgid "Confirmed posts: %1$d, skipped: %2$d."
 msgstr "Postálacha deimhnithe: %1$d, scipeáladh: %2$d."
 
 #. translators: %d: minimum number of confirmed claims
-#: src/Admin/StatsPage.php:618
+#: src/Admin/StatsPage.php:734
 #, php-format
 msgid "Minimum per source: %d confirmed claims."
 msgstr "Íosmhéid in aghaidh na foinse: %d éileamh deimhnithe."
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Reliability (set by hand)"
 msgstr "Iontaofacht (suite de láimh)"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Confirmed claims"
 msgstr "Éilimh dheimhnithe"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 #: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:186
 msgid "Covered"
 msgstr "Clúdaithe"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Partly"
 msgstr "Go páirteach"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
 #: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Ní infhíoraithe"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Hit rate"
 msgstr "Ráta buailte"
 
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:746
 msgid "By reliability"
 msgstr "De réir iontaofacht"
 
-#: src/Admin/StatsPage.php:636
+#: src/Admin/StatsPage.php:752
 msgid "Claims confirmed as \"not verifiable\" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself."
 msgstr "Éilimh arna ndeimhniú mar \"neamhfhíoraithe\" ainmnigh aon fhoinse sa tacar tástála, ionas nach líonann an colún sin ach amháin nuair a choinníonn ceartúchán an fhoinse. Socraítear an iontaofacht de láimh agus ní dhéantar é a sheiceáil leis an tomhas féin."
 
-#: src/Admin/StatsPage.php:644
+#: src/Admin/StatsPage.php:760
 msgid "Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both."
 msgstr "Tomhaistear é ó na fíorghlaonna ó thosaigh an comhaireamh chomharthaí, agus é bunaithe ar an neas-liosta praghsanna. Per seic = costas roinnte ar na seiceálacha críochnaithe leis an múnla seo ó shin i leith; is ionann seiceáil le hathiarracht ar mhúnla níos láidre don dá cheann."
 
-#: src/Admin/StatsPage.php:645
-msgid "Tokens"
-msgstr "Comharthaí"
-
-#: src/Admin/StatsPage.php:645
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:1105
 msgid "Cost (USD)"
 msgstr "Costas (USD)"
 
-#: src/Admin/StatsPage.php:645
-#: src/Admin/StatsPage.php:708
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:839
 msgid "Checks"
 msgstr "Seiceálacha"
 
-#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:761
 msgid "Per check (USD)"
 msgstr "In aghaidh an tseic (USD)"
 
-#: src/Admin/StatsPage.php:647
+#: src/Admin/StatsPage.php:763
 msgid "No token use measured yet."
 msgstr "Níl aon úsáid chomhartha tomhaiste fós."
 
-#: src/Admin/StatsPage.php:664
+#: src/Admin/StatsPage.php:780
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "Is ionann imeacht briste agus nár deimhníodh nuair a tháinig deireadh lena sheiceáil salach ar a chéile, nach raibh sé infhíoraithe nó nuair a bhí sé ar siúl. Ní thaispeántar sciar ach ó 20 imeacht seiceála ar a laghad."
 
 #. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
-#: src/Admin/StatsPage.php:666
+#: src/Admin/StatsPage.php:782
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
 msgstr "Imeachtaí briste: %1$d, seiceáilte: %2$d, níor deimhníodh: %3$d (%4$s)."
 
-#: src/Admin/StatsPage.php:668
+#: src/Admin/StatsPage.php:784
 msgid "Not confirmed"
 msgstr "Gan daingniú"
 
-#: src/Admin/StatsPage.php:691
+#: src/Admin/StatsPage.php:807
 msgid "Checked events that ended as \"Single source\" or rest on teasers only. A list to follow up, not a judgement of the sources."
 msgstr "Seiceáilte teagmhais a chríochnaigh mar \"Foinse singil\" nó a luíonn ar teasers amháin. Liosta le leanúint suas, ní breithiúnas ar na foinsí."
 
 #. translators: %d: number of events
-#: src/Admin/StatsPage.php:693
+#: src/Admin/StatsPage.php:809
 #, php-format
 msgid "Events: %d"
 msgstr "Imeachtaí: %d"
 
-#: src/Admin/StatsPage.php:700
+#: src/Admin/StatsPage.php:816
 msgid "Teaser only"
 msgstr "Teaser amháin"
 
-#: src/Admin/StatsPage.php:700
+#: src/Admin/StatsPage.php:816
 #: src/Check/Rating.php:31
 msgid "Single source"
 msgstr "Foinse aonair"
 
-#: src/Admin/StatsPage.php:707
+#: src/Admin/StatsPage.php:823
 msgid "Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Fad agus teipeanna na seiceálacha AI in aghaidh an tsoláthraí agus an tsamhail. Ní thaispeántar scaireanna ach ó 20 seiceáil ar a laghad."
 
-#: src/Admin/StatsPage.php:708
-#: src/Admin/StatsPage.php:723
-#: src/Admin/StatsPage.php:989
-msgid "Provider"
-msgstr "Soláthraí"
-
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "Median (s)"
 msgstr "airmheán(í)"
 
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "90th percentile (s)"
 msgstr "90ú peircintíl (í)"
 
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "Errors"
 msgstr "Earráidí"
 
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "Kinds of error"
 msgstr "Cineálacha earráide"
 
-#: src/Admin/StatsPage.php:710
-#: src/Admin/StatsPage.php:725
+#: src/Admin/StatsPage.php:826
+#: src/Admin/StatsPage.php:841
 msgid "No checks in this period."
 msgstr "Níl aon seiceálacha sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:722
+#: src/Admin/StatsPage.php:838
 msgid "How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Cé chomh minic is a bhí an dara babhta de dhíth, reáchtáladh é toisc nár aimsíodh comharthaí athfhriotail, nó níor tugadh aon JSON bailí ar ais, in aghaidh an tsoláthraí agus na samhla. Ní thaispeántar scaireanna ach ó 20 seiceáil ar a laghad."
 
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:839
 msgid "Second round"
 msgstr "An dara babhta"
 
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:839
 msgid "Held (quotes not found)"
 msgstr "Ar siúl (níor aimsíodh comharthaí athfhriotail)"
 
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:839
 msgid "No valid JSON"
 msgstr "Níl JSON bailí ann"
 
 #. translators: 1: from date, 2: to date
-#: src/Admin/StatsPage.php:759
+#: src/Admin/StatsPage.php:875
 #, php-format
 msgid "Articles per source and section from %1$s to %2$s, counted from the daily counters. A section with only one source is a gap: it rests on one outlet alone."
 msgstr "Ailt de réir foinse agus ailt ó %1$s go %2$s, comhairthe ó na cuntair laethúla. Is bearna é alt nach bhfuil ann ach aon fhoinse amháin: ní sheasann sé ach ar aon mheán amháin."
 
-#: src/Admin/StatsPage.php:761
-#: src/Admin/StatsPage.php:829
+#: src/Admin/StatsPage.php:877
+#: src/Admin/StatsPage.php:945
 msgid "No articles in this period."
 msgstr "Níl aon alt sa tréimhse seo."
 
 #. translators: 1: number of values, 2: section
-#: src/Admin/StatsPage.php:767
-#: src/Admin/StatsPage.php:790
-#: src/Admin/StatsPage.php:843
-#: src/Admin/StatsPage.php:847
-#: src/Admin/StatsPage.php:944
+#: src/Admin/StatsPage.php:883
+#: src/Admin/StatsPage.php:906
+#: src/Admin/StatsPage.php:959
+#: src/Admin/StatsPage.php:963
+#: src/Admin/StatsPage.php:1060
 msgid "(no section)"
 msgstr "(gan alt)"
 
 #. translators: %d: number of sections not shown
-#: src/Admin/StatsPage.php:781
+#: src/Admin/StatsPage.php:897
 #, php-format
 msgid "%d further sections are not shown in the table."
 msgstr "Ní thaispeántar %d alt breise sa tábla."
 
-#: src/Admin/StatsPage.php:783
+#: src/Admin/StatsPage.php:899
 msgid "Sections with one source"
 msgstr "Ailt le haon fhoinse amháin"
 
-#: src/Admin/StatsPage.php:785
+#: src/Admin/StatsPage.php:901
 msgid "Every section has at least two sources in this period."
 msgstr "Tá dhá fhoinse ar a laghad ag gach alt sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:788
+#: src/Admin/StatsPage.php:904
 msgid "Only source"
 msgstr "An t-aon fhoinse"
 
-#: src/Admin/StatsPage.php:808
-#: src/Display/EventList.php:523
+#: src/Admin/StatsPage.php:924
+#: src/Display/EventList.php:551
 #: src/Focus/Page.php:212
-#: src/Focus/Proposals.php:695
+#: src/Focus/Proposals.php:725
 #: src/Publish/Categories.php:245
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Tír"
 
-#: src/Admin/StatsPage.php:809
+#: src/Admin/StatsPage.php:925
 #: src/Publish/Renderer.php:816
 msgid "Owner"
 msgstr "Úinéir"
 
-#: src/Admin/StatsPage.php:816
+#: src/Admin/StatsPage.php:932
 msgid "(not set)"
 msgstr "(gan socrú)"
 
 #. translators: 1: attribute, 2: from date, 3: to date
-#: src/Admin/StatsPage.php:826
+#: src/Admin/StatsPage.php:942
 #, php-format
 msgid "Distribution of the articles by %1$s from %2$s to %3$s. Sources without the attribute count as \"not set\". A share is only shown from 20 articles; the weekly figures come from the daily counters."
 msgstr "Dáileadh na n-alt de réir %1$s ó %2$s go %3$s. Comhairtear foinsí gan an tréith mar \"gan socrú\". Ní thaispeántar sciar ach ó 20 alt; tagann na figiúirí seachtainiúla ó na cuntair laethúla."
 
-#: src/Admin/StatsPage.php:832
-#: src/Admin/StatsPage.php:980
+#: src/Admin/StatsPage.php:948
+#: src/Admin/StatsPage.php:1096
 msgid "Share"
 msgstr "Sciar"
 
-#: src/Admin/StatsPage.php:838
-#: src/Admin/StatsPage.php:937
+#: src/Admin/StatsPage.php:954
+#: src/Admin/StatsPage.php:1053
 msgid "By section"
 msgstr "De réir ailt"
 
-#: src/Admin/StatsPage.php:847
+#: src/Admin/StatsPage.php:963
 #, php-format
 msgid "%1$d further values in %2$s are not shown."
 msgstr "Ní thaispeántar %1$d luach breise i %2$s."
 
-#: src/Admin/StatsPage.php:852
-#: src/Admin/StatsPage.php:922
+#: src/Admin/StatsPage.php:968
+#: src/Admin/StatsPage.php:1038
 msgid "By week"
 msgstr "De réir seachtaine"
 
-#: src/Admin/StatsPage.php:855
+#: src/Admin/StatsPage.php:971
 msgid "No daily counters in this period."
 msgstr "Níl aon chuntar laethúil sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:867
-#: src/Admin/StatsPage.php:923
+#: src/Admin/StatsPage.php:983
+#: src/Admin/StatsPage.php:1039
 msgid "Week"
 msgstr "Seachtain"
 
 #. translators: %d: number of values not shown
-#: src/Admin/StatsPage.php:883
+#: src/Admin/StatsPage.php:999
 #, php-format
 msgid "%d further values are not shown in the weekly table."
 msgstr "Ní thaispeántar %d luach breise sa tábla seachtainiúil."
 
 #. translators: 1: from date, 2: to date
-#: src/Admin/StatsPage.php:913
+#: src/Admin/StatsPage.php:1029
 #, php-format
 msgid "Overall rating of the checked events from %1$s to %2$s, per week and section. A share is only shown from 20 checked events; below that the table names the count only."
 msgstr "Rátáil iomlán na n-imeachtaí seiceáilte ó %1$s go %2$s, de réir seachtaine agus ailt. Ní thaispeántar sciar ach ó 20 imeacht seiceáilte; faoi bhun sin ní luann an tábla ach an líon."
 
-#: src/Admin/StatsPage.php:915
+#: src/Admin/StatsPage.php:1031
 msgid "No checked events in this period."
 msgstr "Níl aon imeacht seiceáilte sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:927
-#: src/Admin/StatsPage.php:942
+#: src/Admin/StatsPage.php:1043
+#: src/Admin/StatsPage.php:1058
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
@@ -3830,76 +3987,76 @@ msgid "Checked events"
 msgstr "Imeachtaí seiceáilte"
 
 #. translators: 1: from date, 2: to date
-#: src/Admin/StatsPage.php:966
+#: src/Admin/StatsPage.php:1082
 #, php-format
 msgid "Featured images of the posts published from %1$s to %2$s. A share is only shown from 20 posts. The cost is an estimate from the remembered price list; no request is made for it."
 msgstr "Íomhánna roghnaithe na bpost a foilsíodh ó %1$s go %2$s. Ní thaispeántar sciar ach ó 20 post. Is meastachán é an costas ón bpraghasliosta cuimhnithe; ní dhéantar aon iarraidh air."
 
-#: src/Admin/StatsPage.php:968
+#: src/Admin/StatsPage.php:1084
 msgid "No published posts in this period."
 msgstr "Níl aon phost foilsithe sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:972
+#: src/Admin/StatsPage.php:1088
 msgid "Image of a source"
 msgstr "Íomhá foinse"
 
-#: src/Admin/StatsPage.php:973
+#: src/Admin/StatsPage.php:1089
 #: src/Publish/Images.php:119
-#: src/Publish/Images.php:648
+#: src/Publish/Images.php:663
 msgid "Wikimedia Commons"
 msgstr "Cómhaoin Wikimedia"
 
-#: src/Admin/StatsPage.php:974
+#: src/Admin/StatsPage.php:1090
 #: src/Publish/ImageRepair.php:226
 #: src/Publish/Images.php:120
-#: src/Publish/Images.php:603
+#: src/Publish/Images.php:618
 msgid "AI image"
 msgstr "Íomhá AI"
 
-#: src/Admin/StatsPage.php:975
+#: src/Admin/StatsPage.php:1091
 msgid "Focus topic image"
 msgstr "Íomhá an ábhair fhócasaigh"
 
-#: src/Admin/StatsPage.php:976
+#: src/Admin/StatsPage.php:1092
 #: src/Publish/Images.php:122
 msgid "Default image"
 msgstr "Íomhá réamhshocraithe"
 
-#: src/Admin/StatsPage.php:977
+#: src/Admin/StatsPage.php:1093
 msgid "Set by hand"
 msgstr "Socraithe de láimh"
 
-#: src/Admin/StatsPage.php:978
+#: src/Admin/StatsPage.php:1094
 msgid "No image"
 msgstr "Gan íomhá"
 
-#: src/Admin/StatsPage.php:980
+#: src/Admin/StatsPage.php:1096
 msgid "Kind"
 msgstr "Cineál"
 
-#: src/Admin/StatsPage.php:986
+#: src/Admin/StatsPage.php:1102
 msgid "AI images"
 msgstr "Íomhánna AI"
 
 #. translators: 1: number of AI images, 2: number with a known price, 3: number without a known price, 4: estimated cost, 5: cost per image
-#: src/Admin/StatsPage.php:988
+#: src/Admin/StatsPage.php:1104
 #, php-format
 msgid "AI images: %1$d, with a known price: %2$d, without a known price: %3$d, estimated cost: %4$s USD, per image: %5$s USD."
 msgstr "Íomhánna AI: %1$d, le praghas ar eolas: %2$d, gan praghas ar eolas: %3$d, costas measta: %4$s USD, in aghaidh na híomhá: %5$s USD."
 
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:1105
 msgid "With a known price"
 msgstr "Le praghas ar eolas"
 
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:1105
 msgid "Per image (USD)"
 msgstr "In aghaidh na híomhá (USD)"
 
-#: src/Admin/StatsPage.php:991
+#: src/Admin/StatsPage.php:1107
 msgid "No AI images in this period."
 msgstr "Níl aon íomhá AI sa tréimhse seo."
 
-#: src/Admin/StatsPage.php:998
+#: src/Admin/StatsPage.php:1114
 msgid "The default image and \"no image\" are the visible trace of excluded topics and failed steps; the reason is not stored per post. The figures are key figures, not a judgement of the sources."
 msgstr "Is é an íomhá réamhshocraithe agus \"gan íomhá\" an lorg infheicthe ar ábhair eisiata agus ar chéimeanna teipthe; ní stóráiltear an chúis in aghaidh an phoist. Is príomhfhigiúirí iad na figiúirí, ní breithiúnas ar na foinsí."
 
@@ -3919,72 +4076,76 @@ msgstr "Naisc ó leathanach gréasáin (gan fotha)"
 msgid "News search (connector, or Yep as replacement; needs a limit)"
 msgstr "Cuardach nuachta (cónascaire, nó Yep mar ionadach; tá teorainn ag teastáil)"
 
-#: src/Admin/WebSourcesAdmin.php:57
-#: src/Admin/WebSourcesAdmin.php:114
+#: src/Admin/WebSourcesAdmin.php:47
+msgid "Alert (CAP document or feed with CAP links)"
+msgstr "Foláireamh (doiciméad CAP nó fotha le naisc CAP)"
+
+#: src/Admin/WebSourcesAdmin.php:58
+#: src/Admin/WebSourcesAdmin.php:115
 msgid "Source type"
 msgstr "Cineál foinse"
 
-#: src/Admin/WebSourcesAdmin.php:61
+#: src/Admin/WebSourcesAdmin.php:62
 msgid "Without a feed the address is a sitemap or a front page. robots.txt is respected, the minimum interval is 60 minutes."
 msgstr "Gan fotha is mapa suímh nó leathanach tosaigh é an seoladh. Tá meas ar robots.txt, is é 60 nóiméad an t-eatramh íosta."
 
-#: src/Admin/WebSourcesAdmin.php:62
-#: src/Admin/WebSourcesAdmin.php:119
+#: src/Admin/WebSourcesAdmin.php:63
+#: src/Admin/WebSourcesAdmin.php:120
 msgid "Selection rules"
 msgstr "Rialacha roghnúcháin"
 
-#: src/Admin/WebSourcesAdmin.php:64
-#: src/Admin/WebSourcesAdmin.php:120
+#: src/Admin/WebSourcesAdmin.php:65
+#: src/Admin/WebSourcesAdmin.php:121
 msgid "Search terms"
 msgstr "Téarmaí cuardaigh"
 
-#: src/Admin/WebSourcesAdmin.php:64
+#: src/Admin/WebSourcesAdmin.php:65
 msgid "Only for the news search."
 msgstr "Don chuardach nuachta amháin."
 
-#: src/Admin/WebSourcesAdmin.php:67
+#: src/Admin/WebSourcesAdmin.php:68
 msgid "Preview: which articles would be fetched?"
 msgstr "Réamhamharc: cé na hailt a gheofaí?"
 
-#: src/Admin/WebSourcesAdmin.php:75
+#: src/Admin/WebSourcesAdmin.php:76
 msgid "One rule per line: \"pattern: /news/\" (the address must contain it, * matches anything; for the news search these are allowed domains), \"exclude: /tag/\", \"selector: main a\" (tag, .class, #id, descendants) and \"min_title: 30\" (shortest headline in characters)."
 msgstr "Riail amháin in aghaidh an líne: \"pattern: /news/\" (ní mór é a bheith sa seoladh, * meaitseálann sé rud ar bith; don chuardach nuachta tá na fearainn ceadaithe seo), \"cuir as an áireamh: /tag/\", \"roghnóir: príomh a\" (tag, .class, #id, sliocht) agus \"min_title: 30\" (an ceannlíne is giorra sna carachtair)."
 
-#: src/Admin/WebSourcesAdmin.php:108
+#: src/Admin/WebSourcesAdmin.php:109
 msgid "Source without a feed"
 msgstr "Foinse gan fotha"
 
-#: src/Admin/WebSourcesAdmin.php:109
+#: src/Admin/WebSourcesAdmin.php:110
 msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You see which articles would be fetched before the source is saved. Pages built with JavaScript are not supported."
 msgstr "Maidir le suíomhanna gan RSS: léarscáil suímh, léarscáil nuachta nó an leathanach tosaigh. Feiceann tú cé na hailt a gheofaí sula sábhálfar an fhoinse. Ní thacaítear le leathanaigh a tógadh le JavaScript."
 
-#: src/Admin/WebSourcesAdmin.php:167
+#: src/Admin/WebSourcesAdmin.php:168
 #: src/Display/EventAccordion.php:139
 #: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Airteagal"
 
-#: src/Admin/WebSourcesAdmin.php:169
+#: src/Admin/WebSourcesAdmin.php:170
 msgid "new"
 msgstr "nua"
 
-#: src/Admin/WebSourcesAdmin.php:172
+#: src/Admin/WebSourcesAdmin.php:173
 msgid "The list shows candidates. Article pages are checked when fetching: only pages that announce themselves as articles are kept, and paywalls are never bypassed."
 msgstr "Taispeánann an liosta iarrthóirí. Seiceáiltear leathanaigh ailt agus iad á nglacadh: ní choinnítear ach leathanaigh a fhógraíonn iad féin mar ailt, agus ní sheachnaítear ballaí pá riamh."
 
-#: src/Admin/WebSourcesAdmin.php:181
+#: src/Admin/WebSourcesAdmin.php:182
 msgid "Create source"
 msgstr "Cruthaigh foinse"
 
-#: src/Admin/WebSourcesAdmin.php:184
+#: src/Admin/WebSourcesAdmin.php:185
 msgid "Back"
 msgstr "Ar ais"
 
-#: src/Admin/WebSourcesAdmin.php:273
+#: src/Admin/WebSourcesAdmin.php:274
 msgid "Optional paid services next to the built-in fetching (Yep, Tavily, Apify) are set up under Connections. They are off without your own key, and without a limit nothing runs."
 msgstr "Tá seirbhísí roghnacha íoctha in aice leis an ngabháil ionsuite (Yep, Tavily, Apify) ar bun faoi Connections. Tá siad múchta gan d'eochair féin, agus gan teorainn ní ritheann aon rud."
 
-#: src/Admin/WebSourcesAdmin.php:273
+#: src/Admin/WebSourcesAdmin.php:274
 msgid "Open Connections"
 msgstr "Naisc Oscailte"
 
@@ -4072,36 +4233,36 @@ msgstr "Claude: níl aon bhloc téacs sa fhreagra."
 msgid "Key valid, model %s available."
 msgstr "Eochair bailí, múnla %s ar fáil."
 
-#: src/AI/Base.php:239
-#: src/Connections/Gate.php:66
+#: src/AI/Base.php:245
+#: src/Connections/Gate.php:73
 msgid "Key is missing."
 msgstr "Tá eochair ar iarraidh."
 
 #. translators: %d: HTTP status
-#: src/AI/Base.php:309
+#: src/AI/Base.php:315
 #, php-format
 msgid "Key rejected (%d)."
 msgstr "Diúltaíodh don eochair (%d)."
 
-#: src/AI/Base.php:312
+#: src/AI/Base.php:318
 msgid "Not found (404): address or model is wrong."
 msgstr "Gan aimsiú (404): tá seoladh nó múnla mícheart."
 
-#: src/AI/Base.php:315
+#: src/AI/Base.php:321
 msgid "Too many requests or limit reached at the provider (429)."
 msgstr "An iomarca iarratas nó teorainn bainte amach ag an soláthraí (429)."
 
 #. translators: %d: HTTP status
-#: src/AI/Base.php:319
+#: src/AI/Base.php:325
 #, php-format
 msgid "The server reports an error (%d)."
 msgstr "Tuairiscíonn an freastalaí earráid (%d)."
 
-#: src/AI/Base.php:324
+#: src/AI/Base.php:330
 msgid "No answer in time (timeout)."
 msgstr "Gan freagra in am (timeout)."
 
-#: src/AI/Base.php:327
+#: src/AI/Base.php:333
 msgid "Server not reachable."
 msgstr "Ní féidir teacht ar an bhfreastalaí."
 
@@ -4607,30 +4768,30 @@ msgstr "Níor cuireadh eochair API isteach le haghaidh OpenHands."
 msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Tá an bosca gainimh i riocht %s: cliceáil \"Tosaigh arís\"."
 
-#: src/Breaking/Banner.php:112
+#: src/Breaking/Banner.php:120
 #: src/Breaking/Ticker.php:118
 msgid "Preliminary headline, check in progress"
 msgstr "Réamh-cheannlíne, seiceáil ar siúl"
 
-#: src/Breaking/Banner.php:124
+#: src/Breaking/Banner.php:132
 #: src/Breaking/Ticker.php:159
 #: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Foláirimh nuachta bhriseadh"
 
-#: src/Breaking/Detector.php:47
+#: src/Breaking/Detector.php:60
 msgid "Marked"
 msgstr "Marcáilte"
 
-#: src/Breaking/Detector.php:48
+#: src/Breaking/Detector.php:61
 msgid "Severity"
 msgstr "Déine"
 
-#: src/Breaking/Detector.php:49
+#: src/Breaking/Detector.php:62
 msgid "Top office"
 msgstr "Oifig barr"
 
-#: src/Breaking/Detector.php:50
+#: src/Breaking/Detector.php:63
 msgid "Regional relevance"
 msgstr "Ábharthacht réigiúnach"
 
@@ -4735,23 +4896,31 @@ msgstr "Mícheart"
 msgid "Not checkable"
 msgstr "Nach féidir a sheiceáil"
 
-#: src/Connections/Gate.php:64
+#: src/Connections/Gate.php:71
 msgid "Connection is switched off."
 msgstr "Tá nasc múchta."
 
-#: src/Connections/Gate.php:68
+#: src/Connections/Gate.php:75
 msgid "Limit missing: this paid service only runs once a limit is set."
 msgstr "Teorainn in easnamh: ní ritheann an tseirbhís íoctha seo ach nuair a shocraítear teorainn."
 
-#: src/Connections/Gate.php:70
+#: src/Connections/Gate.php:77
 msgid "Limit reached, available again from 0:00 (UTC)."
 msgstr "Teorainn bainte amach, ar fáil arís ó 0:00 (UTC)."
 
-#: src/Connections/Gate.php:72
+#: src/Connections/Gate.php:79
 msgid "Amount limit reached, available again from 0:00 (UTC)."
 msgstr "Teorainn méid bainte amach, ar fáil arís ó 0:00 (UTC)."
 
-#: src/Connections/Gate.php:74
+#: src/Connections/Gate.php:81
+msgid "Credit limit reached, available again from 0:00 (UTC)."
+msgstr "Sroichte teorainn na gcreidmheasanna, ar fáil arís ó 0:00 (UTC)."
+
+#: src/Connections/Gate.php:83
+msgid "Token limit reached, available again from 0:00 (UTC)."
+msgstr "Sroichte teorainn na gcomharthaí, ar fáil arís ó 0:00 (UTC)."
+
+#: src/Connections/Gate.php:85
 msgid "Price unknown, please limit the number of calls instead."
 msgstr "Praghas anaithnid, cuir teorainn le líon na nglaonna ina ionad sin."
 
@@ -5019,16 +5188,16 @@ msgstr[4] "%d éileamh le fianaise"
 msgid "partly supports"
 msgstr "tacaíochtaí i bpáirt"
 
-#: src/Display/EventList.php:324
+#: src/Display/EventList.php:325
 msgid "No checked events match."
 msgstr "Ní mheaitseálann imeachtaí ar bith."
 
-#: src/Display/EventList.php:337
+#: src/Display/EventList.php:338
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Seiceáil uathoibríoch comhsheasmhachta agus fianaise trasna na bhfoinsí a liostaítear, ní cinneadh neamhspleách ar an bhfírinne."
 
 #. translators: %d: number of further events in the accordion.
-#: src/Display/EventList.php:360
+#: src/Display/EventList.php:361
 #, php-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -5038,23 +5207,23 @@ msgstr[2] "%d níos mó"
 msgstr[3] "%d níos mó"
 msgstr[4] "%d níos mó"
 
-#: src/Display/EventList.php:381
+#: src/Display/EventList.php:382
 msgid "Claims backed"
 msgstr "Éilimh tacaithe"
 
-#: src/Display/EventList.php:525
+#: src/Display/EventList.php:553
 #: src/Focus/Page.php:209
 msgid "Filter events"
 msgstr "Scag imeachtaí"
 
-#: src/Display/EventList.php:528
+#: src/Display/EventList.php:556
 #: src/Focus/Page.php:214
 #: src/Focus/Page.php:222
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Gach"
 
-#: src/Display/EventList.php:534
+#: src/Display/EventList.php:562
 #: src/Focus/Page.php:227
 msgid "Filter"
 msgstr "Scagaire"
@@ -5101,11 +5270,11 @@ msgstr "Ar a mhéad in aghaidh na rannóige (0 = gan teorainn)"
 msgid "Mix sources"
 msgstr "Measc foinsí"
 
-#: src/Display/Limits.php:348
+#: src/Display/Limits.php:375
 msgid "Record the lead source of posts"
 msgstr "Taifead príomhfhoinse na bpost"
 
-#: src/Display/Limits.php:349
+#: src/Display/Limits.php:376
 msgid "Older posts need it for the limits on the front page. Up to 300 posts per click; repeat until nothing is left."
 msgstr "Teastaíonn sé ó phoist níos sine do na teorainneacha ar an leathanach tosaigh. Suas le 300 post in aghaidh an cliceáil; athuair go dtí nach bhfuil aon rud fágtha."
 
@@ -5166,7 +5335,7 @@ msgid "Claims backed by sources: %s"
 msgstr "Éilimh le tacaíocht foinsí: %s"
 
 #. translators: %d: number of further sources
-#: src/Display/Sidebar.php:376
+#: src/Display/Sidebar.php:379
 #, php-format
 msgid "+ %d more source"
 msgid_plural "+ %d more sources"
@@ -5176,38 +5345,38 @@ msgstr[2] "+ %d foinsí breise"
 msgstr[3] "+ %d foinsí breise"
 msgstr[4] "+ %d foinsí breise"
 
-#: src/Display/Sidebar.php:393
+#: src/Display/Sidebar.php:396
 msgid "Full texts of the sources were evaluated."
 msgstr "Rinneadh meastóireacht ar théacsanna iomlána na bhfoinsí."
 
-#: src/Display/Sidebar.php:395
+#: src/Display/Sidebar.php:398
 #: src/Publish/Renderer.php:49
 msgid "The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation."
 msgstr "Ní raibh foinsí an imeachta seo ar fáil ach mar théitheoirí nó meiteashonraí, mar sin tá an tseiceáil teoranta agus ní áirítear na hasraonta seo mar dheimhniú neamhspleách."
 
-#: src/Display/Sidebar.php:406
+#: src/Display/Sidebar.php:409
 msgid "Check finished."
 msgstr "Seiceáil críochnaithe."
 
 #. translators: %s: date and time
-#: src/Display/Sidebar.php:417
+#: src/Display/Sidebar.php:420
 #, php-format
 msgid "Checked %s"
 msgstr "Sheiceáil %s"
 
 #. translators: %d: number of checks
-#: src/Display/Sidebar.php:425
+#: src/Display/Sidebar.php:428
 #, php-format
 msgid "%d checks so far"
 msgstr "Seiceálann %d go dtí seo"
 
 #. translators: %s: name of the focus topic
-#: src/Display/Sidebar.php:446
+#: src/Display/Sidebar.php:449
 #, php-format
 msgid "More on this focus topic: %s"
 msgstr "Tuilleadh ar an ábhar fócasach seo: %s"
 
-#: src/Display/Sidebar.php:451
+#: src/Display/Sidebar.php:454
 msgid "Keywords"
 msgstr "Eochairfhocail"
 
@@ -5294,6 +5463,34 @@ msgstr "Solas"
 #: src/Display/Style.php:314
 msgid "Dark"
 msgstr "Dorcha"
+
+#: src/Fetch/Cap.php:180
+msgid "Severe and Extreme"
+msgstr "Severe agus Extreme"
+
+#: src/Fetch/Cap.php:181
+msgid "Extreme only"
+msgstr "Extreme amháin"
+
+#: src/Fetch/Cap.php:182
+msgid "Never"
+msgstr "Riamh"
+
+#: src/Fetch/Cap.php:220
+msgid "Cancelled by the issuer."
+msgstr "Cealaithe ag an eisitheoir."
+
+#: src/Fetch/Cap.php:280
+msgid "No CAP alert found at the address."
+msgstr "Níor aimsíodh aon fholáireamh CAP ag an seoladh."
+
+#: src/Fetch/Cap.php:307
+msgid "Only https addresses are read."
+msgstr "Ní léitear ach seoltaí https."
+
+#: src/Fetch/Cap.php:321
+msgid "The address did not return the alert."
+msgstr "Níor thug an seoladh an foláireamh ar ais."
 
 #: src/Fetch/Drivers/Apify.php:58
 msgid "API token"
@@ -5458,7 +5655,7 @@ msgid "To"
 msgstr "Chuig"
 
 #: src/Focus/Focus.php:109
-#: src/Focus/Proposals.php:700
+#: src/Focus/Proposals.php:730
 msgid "Keyword rules"
 msgstr "Rialacha eochairfhocal"
 
@@ -5526,49 +5723,54 @@ msgstr "Tréimhse"
 msgid "Open the focus topic page"
 msgstr "Oscail an leathanach ábhar fócais"
 
-#: src/Focus/Proposals.php:580
+#: src/Focus/Proposals.php:607
 msgid "No events of the last 14 days with at least three reports and a country were found."
 msgstr "Níor aimsíodh aon imeachtaí le 14 lá anuas le trí thuarascáil ar a laghad agus tír."
 
-#: src/Focus/Proposals.php:584
+#: src/Focus/Proposals.php:611
 msgid "The AI proposed no new focus topic."
 msgstr "Níor mhol an AI aon ábhar fócais nua."
 
-#: src/Focus/Proposals.php:603
+#: src/Focus/Proposals.php:630
 msgid "The focus topic could not be created."
 msgstr "Níorbh fhéidir an topaic fócais a chruthú."
 
-#: src/Focus/Proposals.php:678
+#: src/Focus/Proposals.php:705
 msgid "Propose new focus topics"
 msgstr "Mol ábhair fócais nua"
 
-#: src/Focus/Proposals.php:680
+#: src/Focus/Proposals.php:707
 msgid "The AI proposal is switched off. Switch it on above to use it."
 msgstr "Tá an moladh AI múchta. Cuir ar siúl thuas é chun é a úsáid."
 
-#: src/Focus/Proposals.php:682
+#: src/Focus/Proposals.php:709
 msgid "One AI call per click. The AI proposes at most five new focus topics from the events of the last 14 days, each under one country, with a reason and keyword rules. Nothing is created, changed or assigned before you confirm it. The result is kept for 24 hours, so a second click does not cost again. Rejected and existing focus topics are not offered again."
 msgstr "Glao AI amháin in aghaidh na cliceáil. Molann an AI cúig thopaic fócais nua ar a mhéad ó imeachtaí na 14 lá deiridh, gach ceann díobh faoi aon tír amháin, le cúis agus rialacha eochairfhocail. Ní chruthaítear, ní athraítear ná ní sanntar aon rud sula ndeimhníonn tú é. Coinnítear an toradh ar feadh 24 uair an chloig, mar sin ní chosnaíonn an dara cliceáil arís. Ní thairgtear topaicí fócais diúltaithe agus reatha arís."
 
-#: src/Focus/Proposals.php:683
+#: src/Focus/Proposals.php:710
 msgid "Create proposal"
 msgstr "Cruthaigh togra"
 
-#: src/Focus/Proposals.php:691
+#: src/Focus/Proposals.php:721
 msgid "No new proposals."
 msgstr "Níl aon tograí nua ann."
 
-#: src/Focus/Proposals.php:695
+#: src/Focus/Proposals.php:725
 msgid "Name and reason"
 msgstr "Ainm agus cúis"
 
-#: src/Focus/Proposals.php:695
+#: src/Focus/Proposals.php:725
 msgid "Examples"
 msgstr "Samplaí"
 
-#: src/Focus/Proposals.php:706
+#: src/Focus/Proposals.php:736
 msgid "Create"
 msgstr "Cruthaigh"
+
+#: src/Focus/Proposals.php:736
+#: src/Focus/Suggest.php:214
+msgid "Reject"
+msgstr "Diúltaigh"
 
 #: src/Focus/Reassign.php:384
 msgid "The focus topic no longer exists."
@@ -5643,6 +5845,14 @@ msgstr "Réamhamharc le haghaidh %1$s: Sheiceáil %2$d de %3$d postálacha iarrt
 #: src/Focus/Reassign.php:606
 msgid "Start the check"
 msgstr "Tosaigh an seic"
+
+#: src/Focus/Suggest.php:206
+msgid "Suggestions of the AI"
+msgstr "Moltaí an AI"
+
+#: src/Focus/Suggest.php:210
+msgid "Post"
+msgstr "Post"
 
 #: src/Frontend/BlocksyHome.php:53
 #: src/Frontend/BlocksyHome.php:133
@@ -6671,12 +6881,12 @@ msgid "The first %d posts are listed."
 msgstr "Tá na chéad %d postáil liostaithe."
 
 #: src/Publish/Images.php:58
-msgid "image of a source, otherwise an AI image, otherwise a Commons image"
-msgstr "íomhá foinse, nó íomhá AI, nó íomhá Commons"
+msgid "image of a source, otherwise an AI image, otherwise a Commons image, otherwise a focus image"
+msgstr "íomhá foinse, nó íomhá AI, nó íomhá Commons, nó íomhá fhócasach"
 
 #: src/Publish/Images.php:59
-msgid "image of a source, otherwise a Commons image, otherwise an AI image"
-msgstr "íomhá de fhoinse, nó íomhá de chuid Commons, nó íomhá AI"
+msgid "image of a source, otherwise a Commons image, otherwise an AI image, otherwise a focus image"
+msgstr "íomhá foinse, nó íomhá Commons, nó íomhá AI, nó íomhá fhócasach"
 
 #: src/Publish/Images.php:60
 msgid "image of a source only"
@@ -6694,112 +6904,112 @@ msgstr "Íomhá foinse"
 msgid "Focus image"
 msgstr "Íomhá fhócasach"
 
-#: src/Publish/Images.php:295
+#: src/Publish/Images.php:310
 msgid "Light mosaic"
 msgstr "Mósáic éadrom"
 
-#: src/Publish/Images.php:296
+#: src/Publish/Images.php:311
 msgid "Network (dark)"
 msgstr "Líonra (dorcha)"
 
-#: src/Publish/Images.php:297
+#: src/Publish/Images.php:312
 msgid "Convergence (dark)"
 msgstr "Cóineasú (dorcha)"
 
-#: src/Publish/Images.php:350
+#: src/Publish/Images.php:365
 msgid "Cross-Source Fact Check: default image"
 msgstr "Seiceáil Fíricí Trasfhoinse: íomhá réamhshocraithe"
 
-#: src/Publish/Images.php:353
+#: src/Publish/Images.php:368
 msgid "Neutral decorative image"
 msgstr "Íomhá maisiúil neodrach"
 
-#: src/Publish/Images.php:571
+#: src/Publish/Images.php:586
 msgid "AI-generated image:"
 msgstr "Íomhá AI-ghinte:"
 
-#: src/Publish/Images.php:582
+#: src/Publish/Images.php:597
 msgid "AI-generated image, not a real photo."
 msgstr "Íomhá AI-ghinte, ní grianghraf fíor."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:586
+#: src/Publish/Images.php:601
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Íomhá: %s (íomhá foinseach, cóipcheart leis an úinéir)"
 
 #. translators: %s: focus topic
-#: src/Publish/Images.php:590
+#: src/Publish/Images.php:605
 #, php-format
 msgid "Image: %s (image of the focus topic)"
 msgstr "Íomhá: %s (íomhá an ábhair fhócasaigh)"
 
 #. translators: %s: outlet
 #. translators: %s: focus topic
-#: src/Publish/Images.php:607
-#: src/Publish/Images.php:611
+#: src/Publish/Images.php:622
+#: src/Publish/Images.php:626
 #, php-format
 msgid "Image: %s"
 msgstr "Íomhá: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:624
+#: src/Publish/Images.php:639
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Siombail. Grianghraf: %1$s, %2$s, trí Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:634
+#: src/Publish/Images.php:649
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Siombaild: %s"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:650
+#: src/Publish/Images.php:665
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Siombail. Grianghraf: %1$s, %2$s, trí %3$s"
 
-#: src/Publish/Images.php:1235
+#: src/Publish/Images.php:1250
 msgid "The AI mark could not be added to the image."
 msgstr "Níorbh fhéidir an marc AI a chur leis an íomhá."
 
-#: src/Publish/Images.php:1245
+#: src/Publish/Images.php:1260
 msgid "The image service returned no usable image."
 msgstr "Níor thug an tseirbhís íomhá íomhá inúsáidte ar ais."
 
-#: src/Publish/Publisher.php:41
+#: src/Publish/Publisher.php:42
 msgid "publish only after the AI check"
 msgstr "a fhoilsiú ach amháin tar éis an tseiceáil AI"
 
-#: src/Publish/Publisher.php:42
+#: src/Publish/Publisher.php:43
 msgid "publish at once, the check is added later"
 msgstr "foilsigh láithreach, cuirtear an seic leis níos déanaí"
 
-#: src/Publish/Publisher.php:43
+#: src/Publish/Publisher.php:44
 msgid "create as draft, editors publish"
 msgstr "cruthaigh mar dhréacht, foilsíonn eagarthóirí"
 
-#: src/Publish/Publisher.php:65
+#: src/Publish/Publisher.php:66
 msgid "as before, with a notice when only teasers were available"
 msgstr "mar a bhí cheana, le fógra nuair nach raibh ach teasairí ar fáil"
 
-#: src/Publish/Publisher.php:66
+#: src/Publish/Publisher.php:67
 msgid "only when at least one outlet gave its full text"
 msgstr "ach amháin nuair a thug asraon amháin ar a laghad a téacs iomlán"
 
-#: src/Publish/Publisher.php:67
+#: src/Publish/Publisher.php:68
 msgid "only when at least two outlets report and one of them gave its full text"
 msgstr "go dtí go dtugann ar a laghad dhá asraon tuairisc agus gur thug ceann amháin acu a théacs iomlán"
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:345
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr "Tugann na hasraonta uimhreacha éagsúla (%1$s): %2$s."
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:339
+#: src/Publish/Publisher.php:348
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Cuntas difriúil: \"%1$s\" in aghaidh \"%2$s\""
@@ -7025,45 +7235,41 @@ msgstr[4] "+%d alt"
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "Is leis an úinéir céanna %1$s (%2$s)."
 
-#: src/Publish/Repair.php:48
+#: src/Publish/Repair.php:54
 msgid "Fix headings in posts"
 msgstr "Deisigh na ceannteidil sna poist"
 
-#: src/Publish/Repair.php:49
+#: src/Publish/Repair.php:55
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr "Déanann sé fíor-cheannteidil línte \"## Heading\" a thaispeántar mar ghnáth-théacs."
 
-#: src/Publish/Repair.php:52
+#: src/Publish/Repair.php:58
 msgid "Merge duplicate sections"
 msgstr "Cumaisc ranna dúblacha"
 
-#: src/Publish/Repair.php:53
+#: src/Publish/Repair.php:59
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr "Cumaisc catagóirí a chiallaíonn mar an gcéanna (mar shampla Spóirt agus Spórt) agus bogann a gcuid post go dtí an ceann a fhanann."
 
-#: src/Publish/Repair.php:56
+#: src/Publish/Repair.php:62
 msgid "Remove duplicate event posts"
 msgstr "Bain postálacha imeachta dúblacha"
 
-#: src/Publish/Repair.php:57
+#: src/Publish/Repair.php:63
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Má tá roinnt postanna ann le haghaidh imeacht amháin, coinníonn sé an ceann is sine agus bogtar na cinn eile chuig an mbruscar (is féidir iad a athchóiriú). Coinnítear postálacha agus postálacha leantacha a chuir tú in eagar iad féin."
 
-#: src/Publish/Repair.php:259
-msgid "Repair existing posts"
-msgstr "Poist atá ann cheana a dheisiú"
+#: src/Publish/Repair.php:238
+msgid "Unknown task."
+msgstr "Tasc anaithnid."
 
-#: src/Publish/Repair.php:260
-msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
-msgstr "Ní ritheann aon rud anseo leis féin. Réamhamharc ar dtús, ansin cuir i bhfeidhm. Ní dhéantar postálacha a chuir tú in eagar duit féin."
-
-#: src/Publish/Repair.php:284
-#: src/Publish/Repair.php:288
+#: src/Publish/Repair.php:320
+#: src/Publish/Repair.php:322
 msgid "Apply"
 msgstr "Cuir iarratas isteach"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:297
+#: src/Publish/Repair.php:337
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -7074,7 +7280,7 @@ msgstr[3] "%d postáil ceartaithe."
 msgstr[4] "%d postáil ceartaithe."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:300
+#: src/Publish/Repair.php:340
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
@@ -7083,6 +7289,14 @@ msgstr[1] "Athródh %d postáil."
 msgstr[2] "Athródh %d postáil."
 msgstr[3] "Athródh %d postáil."
 msgstr[4] "Athródh %d postáil."
+
+#: src/Publish/Repair.php:405
+msgid "Repair existing posts"
+msgstr "Poist atá ann cheana a dheisiú"
+
+#: src/Publish/Repair.php:406
+msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
+msgstr "Ní ritheann aon rud anseo leis féin. Réamhamharc ar dtús, ansin cuir i bhfeidhm. Ní dhéantar postálacha a chuir tú in eagar duit féin."
 
 #: src/Publish/Rights.php:42
 msgid "See events"
@@ -7259,103 +7473,103 @@ msgstr "Cuardaigh fillteáin"
 msgid "No folders found."
 msgstr "Níor aimsíodh fillteáin."
 
-#: src/Sources/SourcePostType.php:30
+#: src/Sources/SourcePostType.php:32
 msgid "New source"
 msgstr "Foinse nua"
 
-#: src/Sources/SourcePostType.php:31
+#: src/Sources/SourcePostType.php:33
 msgid "Edit source"
 msgstr "Cuir foinse in eagar"
 
-#: src/Sources/SourcePostType.php:33
+#: src/Sources/SourcePostType.php:35
 msgid "Search sources"
 msgstr "Cuardaigh foinsí"
 
-#: src/Sources/SourcePostType.php:34
+#: src/Sources/SourcePostType.php:36
 msgid "No sources found."
 msgstr "Níor aimsíodh aon fhoinse."
 
-#: src/Sources/SourcePostType.php:128
+#: src/Sources/SourcePostType.php:132
 msgid "news source (grouped and checked)"
 msgstr "foinse nuachta (grúpáilte agus seiceáilte)"
 
-#: src/Sources/SourcePostType.php:129
+#: src/Sources/SourcePostType.php:133
 msgid "alert feed (warnings and alarms, collected but not checked as news)"
 msgstr "fotha foláirimh (rabhaidh agus aláraim, bailithe ach gan seiceáil mar nuacht)"
 
-#: src/Sources/SourcePostType.php:140
+#: src/Sources/SourcePostType.php:153
 msgid "normal"
 msgstr "gnáth"
 
-#: src/Sources/SourcePostType.php:141
+#: src/Sources/SourcePostType.php:154
 msgid "secured (official or primary source)"
 msgstr "daingnithe (foinse oifigiúil nó príomhúil)"
 
-#: src/Sources/SourcePostType.php:153
+#: src/Sources/SourcePostType.php:166
 msgid "commercial"
 msgstr "tráchtála"
 
-#: src/Sources/SourcePostType.php:154
+#: src/Sources/SourcePostType.php:167
 msgid "public service (licence fee)"
 msgstr "seirbhís phoiblí (táille ceadúnais)"
 
-#: src/Sources/SourcePostType.php:155
+#: src/Sources/SourcePostType.php:168
 msgid "state-run"
 msgstr "stát-rith"
 
-#: src/Sources/SourcePostType.php:156
+#: src/Sources/SourcePostType.php:169
 msgid "non-profit/foundation"
 msgstr "neamhbhrabúis/fondúireacht"
 
-#: src/Sources/SourcePostType.php:157
+#: src/Sources/SourcePostType.php:170
 msgid "members/subscriptions/donations"
 msgstr "baill/síntiúis/deonacháin"
 
-#: src/Sources/SourcePostType.php:158
+#: src/Sources/SourcePostType.php:171
 msgid "party or association"
 msgstr "páirtí nó comhlachas"
 
-#: src/Sources/SourcePostType.php:170
+#: src/Sources/SourcePostType.php:183
 msgid "news agency"
 msgstr "gníomhaireacht nuachta"
 
-#: src/Sources/SourcePostType.php:171
+#: src/Sources/SourcePostType.php:184
 msgid "broadcaster"
 msgstr "craoltóir"
 
-#: src/Sources/SourcePostType.php:172
+#: src/Sources/SourcePostType.php:185
 msgid "daily/weekly newspaper"
 msgstr "nuachtán laethúil/seachtainiúil"
 
-#: src/Sources/SourcePostType.php:173
+#: src/Sources/SourcePostType.php:186
 msgid "tabloid"
 msgstr "tablóideach"
 
-#: src/Sources/SourcePostType.php:174
+#: src/Sources/SourcePostType.php:187
 msgid "regional outlet"
 msgstr "asraon réigiúnach"
 
-#: src/Sources/SourcePostType.php:175
+#: src/Sources/SourcePostType.php:188
 msgid "online-only outlet"
 msgstr "asraon ar líne amháin"
 
-#: src/Sources/SourcePostType.php:176
+#: src/Sources/SourcePostType.php:189
 msgid "trade publication"
 msgstr "foilseachán trádála"
 
-#: src/Sources/SourcePostType.php:177
+#: src/Sources/SourcePostType.php:190
 msgid "authority/institution"
 msgstr "údarás/institiúid"
 
-#: src/Sources/SourcePostType.php:178
+#: src/Sources/SourcePostType.php:191
 msgid "blog/newsletter"
 msgstr "blag/nuachtlitir"
 
-#: src/Sources/SourcePostType.php:190
+#: src/Sources/SourcePostType.php:203
 msgid "member of a press council"
 msgstr "ball de chomhairle preasa"
 
-#: src/Sources/SourcePostType.php:191
+#: src/Sources/SourcePostType.php:204
 msgid "no press council"
 msgstr "aon chomhairle preas"
 
@@ -7628,86 +7842,3 @@ msgstr "Ar a laghad seo go leor post"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Taispeáin líon na bpostálacha"
-
-#. translators: 1: tokens used, 2: tokens allowed, 3: percent
-#: src/Admin/ConnectionsPage.php:219
-#, php-format
-msgid "%1$s of %2$s tokens used (%3$s %%)"
-msgstr "%1$s as %2$s comhartha in úsáid (%3$s %%)"
-
-#. translators: %s: number of tokens
-#: src/Admin/ConnectionsPage.php:194
-#, php-format
-msgid "%s tokens today (own counter)"
-msgstr "%s comhartha inniu (cuntar féin)"
-
-#. translators: %s: number of credits
-#: src/Admin/ConnectionsPage.php:197
-#, php-format
-msgid "%s credits today (own counter)"
-msgstr "%s creidmheasanna inniu (cuntar féin)"
-
-#: src/Admin/ConnectionsPage.php:1193
-msgid "Limit unit"
-msgstr "Aonad na teorann"
-
-#: src/Admin/ConnectionsPage.php:1196
-msgid "Credits"
-msgstr "Creidmheasanna"
-
-#: src/Admin/ConnectionsPage.php:1208
-msgid "Credits and tokens are counted in the unit of the provider; the currency is only used for USD limits."
-msgstr "Comhairtear creidmheasanna agus comharthaí in aonad an tsoláthraí; ní úsáidtear an t-airgeadra ach le haghaidh teorainneacha USD."
-
-#: src/Connections/Gate.php:80
-msgid "Credit limit reached, available again from 0:00 (UTC)."
-msgstr "Sroichte teorainn na gcreidmheasanna, ar fáil arís ó 0:00 (UTC)."
-
-#: src/Connections/Gate.php:82
-msgid "Token limit reached, available again from 0:00 (UTC)."
-msgstr "Sroichte teorainn na gcomharthaí, ar fáil arís ó 0:00 (UTC)."
-
-#: src/Admin/ConnectionsPage.php:926
-msgid "Costs"
-msgstr "Costais"
-
-#: src/Admin/ConnectionsPage.php:929
-msgid "Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Costs in USD are approximate."
-msgstr "Cuntar féin an bhreiseáin in aghaidh an naisc, in aonad an tsoláthraí, leis an suim do na 1, 7 agus 30 lá deireanacha. Tá costais in USD measta."
-
-#: src/Admin/ConnectionsPage.php:1021
-msgid "Unit"
-msgstr "Aonad"
-
-#: src/Admin/ConnectionsPage.php:1022
-msgid "Used today"
-msgstr "Úsáidte inniu"
-
-#: src/Admin/ConnectionsPage.php:1023
-msgid "Last 7 days"
-msgstr "Na 7 lá deireanacha"
-
-#: src/Admin/ConnectionsPage.php:1024
-msgid "Last 30 days"
-msgstr "Na 30 lá deireanacha"
-
-#: src/Admin/ConnectionsPage.php:1025
-msgid "Limit"
-msgstr "Teorainn"
-
-#: src/Admin/ConnectionsPage.php:1026
-msgid "Cost today (USD)"
-msgstr "Costas inniu (USD)"
-
-#: src/Admin/ConnectionsPage.php:1027
-msgid "Cost 7 days (USD)"
-msgstr "Costas 7 lá (USD)"
-
-#: src/Admin/ConnectionsPage.php:1028
-msgid "Cost 30 days (USD)"
-msgstr "Costas 30 lá (USD)"
-
-#: src/Admin/ConnectionsPage.php:931
-msgid "No connections yet."
-msgstr "Níl aon naisc ann fós."
-

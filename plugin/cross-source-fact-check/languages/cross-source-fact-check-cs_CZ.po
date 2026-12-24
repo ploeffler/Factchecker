@@ -6,10 +6,10 @@ msgstr ""
 "Language-Team: Czech (machine translation)\n"
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T23:20:36+00:00\n"
-"POT-Creation-Date: 2026-12-21T15:10:24+00:00\n"
+"PO-Revision-Date: 2026-12-24T18:45:56+00:00\n"
+"POT-Creation-Date: 2026-12-24T18:45:54+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"Project-Id-Version: Cross-Source Fact Check 1.11.1\n"
+"Project-Id-Version: Cross-Source Fact Check 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "X-Domain: cross-source-fact-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -37,25 +37,26 @@ msgstr "ploeffler"
 #: src/Admin/Branding.php:46
 #: src/Admin/EventsPage.php:42
 #: src/Admin/EventsPage.php:411
-#: src/Admin/StatsPage.php:496
-#: src/Admin/StatsPage.php:668
-#: src/Admin/StatsPage.php:672
-#: src/Admin/StatsPage.php:694
-#: src/Admin/StatsPage.php:698
-#: src/Admin/StatsPage.php:832
-#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:612
+#: src/Admin/StatsPage.php:784
+#: src/Admin/StatsPage.php:788
+#: src/Admin/StatsPage.php:810
+#: src/Admin/StatsPage.php:814
+#: src/Admin/StatsPage.php:948
+#: src/Admin/StatsPage.php:955
 msgid "Events"
 msgstr "Události"
 
 #: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:266
-#: src/Admin/StatsPage.php:574
-#: src/Admin/StatsPage.php:630
-#: src/Admin/StatsPage.php:832
+#: src/Admin/StatsPage.php:323
+#: src/Admin/StatsPage.php:465
+#: src/Admin/StatsPage.php:690
+#: src/Admin/StatsPage.php:746
+#: src/Admin/StatsPage.php:948
 #: src/Display/Sidebar.php:68
 #: src/Display/SourceArchive.php:47
-#: src/Sources/SourcePostType.php:28
-#: src/Sources/SourcePostType.php:32
+#: src/Sources/SourcePostType.php:30
+#: src/Sources/SourcePostType.php:34
 msgid "Sources"
 msgstr "Zdroje"
 
@@ -73,138 +74,163 @@ msgstr "Import / export"
 
 #: src/Admin/Branding.php:50
 #: src/Admin/SettingsPage.php:108
-#: src/Admin/SettingsPage.php:1176
+#: src/Admin/SettingsPage.php:1258
 #: assets/events-block.js:32
 #: assets/sidebar-blocks.js:55
 msgid "Settings"
 msgstr "Nastavení"
 
 #: src/Admin/Branding.php:51
-#: src/Admin/ConnectionsPage.php:68
-#: src/Admin/ConnectionsPage.php:859
-#: src/Admin/ConnectionsPage.php:909
+#: src/Admin/ConnectionsPage.php:69
+#: src/Admin/ConnectionsPage.php:879
+#: src/Admin/ConnectionsPage.php:1100
 msgid "Connections"
 msgstr "Připojení"
 
-#: src/Admin/Branding.php:54
+#: src/Admin/Branding.php:52
+#: src/Admin/ConnectionsPage.php:70
+#: src/Admin/ConnectionsPage.php:926
+msgid "Costs"
+msgstr "Náklady"
+
+#: src/Admin/Branding.php:55
 #: src/Admin/ResetPage.php:40
 msgid "Reset"
 msgstr "Reset"
 
-#: src/Admin/Branding.php:65
+#: src/Admin/Branding.php:66
 msgid "Factchecker"
 msgstr "Factchecker"
 
-#: src/Admin/ConnectionsPage.php:100
+#: src/Admin/ConnectionsPage.php:102
 msgid "Checking …"
 msgstr "Probíhá kontrola …"
 
-#: src/Admin/ConnectionsPage.php:101
+#: src/Admin/ConnectionsPage.php:103
 msgid "The check did not answer."
 msgstr "Kontrola neodpověděla."
 
-#: src/Admin/ConnectionsPage.php:115
+#: src/Admin/ConnectionsPage.php:117
+#: src/Admin/ConnectionsPage.php:934
 msgid "AI providers"
 msgstr "Poskytovatelé AI"
 
-#: src/Admin/ConnectionsPage.php:116
+#: src/Admin/ConnectionsPage.php:118
 msgid "Image services"
 msgstr "Obrazové služby"
 
-#: src/Admin/ConnectionsPage.php:117
+#: src/Admin/ConnectionsPage.php:119
 msgid "Image search"
 msgstr "Vyhledávání obrázků"
 
-#: src/Admin/ConnectionsPage.php:118
+#: src/Admin/ConnectionsPage.php:120
 msgid "News search"
 msgstr "Vyhledávání zpráv"
 
-#: src/Admin/ConnectionsPage.php:119
+#: src/Admin/ConnectionsPage.php:121
 msgid "Page text"
 msgstr "Text stránky"
 
-#: src/Admin/ConnectionsPage.php:120
+#: src/Admin/ConnectionsPage.php:122
 msgid "Display instances"
 msgstr "Zobrazovací instance"
 
-#: src/Admin/ConnectionsPage.php:132
+#: src/Admin/ConnectionsPage.php:134
 msgid "OK"
 msgstr "OK"
 
-#: src/Admin/ConnectionsPage.php:134
+#: src/Admin/ConnectionsPage.php:136
 #: src/Admin/EventsPage.php:257
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 msgid "Error"
 msgstr "Chyba"
 
-#: src/Admin/ConnectionsPage.php:136
+#: src/Admin/ConnectionsPage.php:138
 msgid "Not set up"
 msgstr "Nenastaveno"
 
-#: src/Admin/ConnectionsPage.php:138
+#: src/Admin/ConnectionsPage.php:140
 msgid "Off"
 msgstr "Vypnuto"
 
-#: src/Admin/ConnectionsPage.php:140
+#: src/Admin/ConnectionsPage.php:142
 msgid "Not checked"
 msgstr "Nezkontrolováno"
 
-#: src/Admin/ConnectionsPage.php:177
+#: src/Admin/ConnectionsPage.php:179
 msgid "unlimited"
 msgstr "neomezeno"
 
-#: src/Admin/ConnectionsPage.php:184
+#: src/Admin/ConnectionsPage.php:186
 msgid "free"
 msgstr "zdarma"
 
-#: src/Admin/ConnectionsPage.php:190
+#: src/Admin/ConnectionsPage.php:192
 msgid "not queryable"
 msgstr "nelze zjistit"
 
+#. translators: %s: number of tokens
+#: src/Admin/ConnectionsPage.php:196
+#, php-format
+msgid "%s tokens today (own counter)"
+msgstr "%s tokenů dnes (vlastní počítadlo)"
+
+#. translators: %s: number of credits
+#: src/Admin/ConnectionsPage.php:199
+#, php-format
+msgid "%s credits today (own counter)"
+msgstr "%s kreditů dnes (vlastní počítadlo)"
+
 #. translators: %s: number of calls
-#: src/Admin/ConnectionsPage.php:193
+#: src/Admin/ConnectionsPage.php:202
 #, php-format
 msgid "%s calls today (own counter)"
 msgstr "%s volání dnes (vlastní počítadlo)"
 
 #. translators: 1: percent, 2: limit amount
-#: src/Admin/ConnectionsPage.php:207
+#: src/Admin/ConnectionsPage.php:217
 #, php-format
 msgid "%1$s %% of %2$s used"
 msgstr "Využito %1$s %% z %2$s"
 
 #. translators: 1: credits used, 2: credits allowed, 3: percent
-#: src/Admin/ConnectionsPage.php:210
+#: src/Admin/ConnectionsPage.php:220
 #, php-format
 msgid "%1$s of %2$s credits used (%3$s %%)"
 msgstr "Využito %1$s z %2$s kreditů (%3$s %%)"
 
+#. translators: 1: tokens used, 2: tokens allowed, 3: percent
+#: src/Admin/ConnectionsPage.php:223
+#, php-format
+msgid "%1$s of %2$s tokens used (%3$s %%)"
+msgstr "Využito %1$s z %2$s tokenů (%3$s %%)"
+
 #. translators: 1: calls used, 2: calls allowed, 3: percent
-#: src/Admin/ConnectionsPage.php:213
+#: src/Admin/ConnectionsPage.php:226
 #, php-format
 msgid "%1$s of %2$s calls today (%3$s %%)"
 msgstr "%1$s z %2$s volání dnes (%3$s %%)"
 
-#: src/Admin/ConnectionsPage.php:216
+#: src/Admin/ConnectionsPage.php:229
 msgid "own counter"
 msgstr "vlastní počítadlo"
 
-#: src/Admin/ConnectionsPage.php:247
+#: src/Admin/ConnectionsPage.php:260
 msgid "Limit missing"
 msgstr "Chybí limit"
 
-#: src/Admin/ConnectionsPage.php:264
+#: src/Admin/ConnectionsPage.php:277
 #, php-format
 msgid "credit %s"
 msgstr "Kredit %s"
 
-#: src/Admin/ConnectionsPage.php:269
+#: src/Admin/ConnectionsPage.php:282
 msgid "Sandbox starts and credit: not read yet. Press \"Check\"."
 msgstr "Starty sandboxu a kredit: zatím nepřečteno. Stiskněte „Zkontrolovat“."
 
 #. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:279
-#: src/Admin/ConnectionsPage.php:1418
+#: src/Admin/ConnectionsPage.php:292
+#: src/Admin/ConnectionsPage.php:1619
 #, php-format
 msgid "%1$s of %2$s sandbox start left today"
 msgid_plural "%1$s of %2$s sandbox starts left today"
@@ -213,367 +239,435 @@ msgstr[1] "%1$s z %2$s spuštění sandboxu zbývá dnes"
 msgstr[2] "%1$s z %2$s spuštění sandboxu zbývá dnes"
 
 #. translators: %d: milliseconds
-#: src/Admin/ConnectionsPage.php:305
+#: src/Admin/ConnectionsPage.php:318
 #, php-format
 msgid "%d ms"
 msgstr "%d ms"
 
-#: src/Admin/ConnectionsPage.php:317
-#: src/Admin/ConnectionsPage.php:1425
+#: src/Admin/ConnectionsPage.php:330
+#: src/Admin/ConnectionsPage.php:1626
 msgid "No sandbox start left today. Running sessions stay usable."
 msgstr "Dnes už nezbývá žádné spuštění sandboxu. Běžící relace zůstávají použitelné."
 
-#: src/Admin/ConnectionsPage.php:335
+#: src/Admin/ConnectionsPage.php:348
 msgid "Limit taken over from the update, please review."
 msgstr "Limit převzat z aktualizace, prosím zkontrolujte jej."
 
-#: src/Admin/ConnectionsPage.php:438
+#: src/Admin/ConnectionsPage.php:458
 #: src/Admin/EventsPage.php:321
 #: src/Admin/EventsPage.php:342
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
-#: src/Admin/SourcesAdmin.php:920
-#: src/Admin/SourcesAdmin.php:992
-#: src/Admin/SourcesAdmin.php:1045
+#: src/Admin/SourcesAdmin.php:953
+#: src/Admin/SourcesAdmin.php:1025
+#: src/Admin/SourcesAdmin.php:1078
 #: src/Admin/SourcesDrawer.php:114
-#: src/Admin/StatsPage.php:192
-#: src/Admin/StatsPage.php:208
-#: src/Admin/WebSourcesAdmin.php:130
-#: src/Admin/WebSourcesAdmin.php:192
+#: src/Admin/StatsPage.php:242
+#: src/Admin/StatsPage.php:258
+#: src/Admin/WebSourcesAdmin.php:131
+#: src/Admin/WebSourcesAdmin.php:193
 #: src/Connectors/Admin.php:197
-#: src/Focus/Proposals.php:550
+#: src/Focus/Proposals.php:577
 #: src/Focus/Reassign.php:441
-#: src/Focus/Suggest.php:153
+#: src/Focus/Suggest.php:154
 #: src/OAuth/Admin.php:56
-#: src/Publish/Repair.php:208
+#: src/Publish/Repair.php:231
+#: src/Publish/Repair.php:354
 #: src/Publish/Rights.php:268
 #: src/Run/Triggers.php:104
 msgid "You are not allowed to do this."
 msgstr "K této akci nemáte oprávnění."
 
-#: src/Admin/ConnectionsPage.php:478
-#: src/Admin/ConnectionsPage.php:521
-#: src/Admin/ConnectionsPage.php:551
-#: src/Admin/ConnectionsPage.php:565
-#: src/Admin/ConnectionsPage.php:580
-#: src/Admin/ConnectionsPage.php:609
-#: src/Admin/ConnectionsPage.php:788
+#: src/Admin/ConnectionsPage.php:498
+#: src/Admin/ConnectionsPage.php:541
+#: src/Admin/ConnectionsPage.php:571
+#: src/Admin/ConnectionsPage.php:585
+#: src/Admin/ConnectionsPage.php:600
+#: src/Admin/ConnectionsPage.php:629
+#: src/Admin/ConnectionsPage.php:808
 msgid "Connection not found."
 msgstr "Připojení nenalezeno."
 
-#: src/Admin/ConnectionsPage.php:483
+#: src/Admin/ConnectionsPage.php:503
 #: src/Admin/HelpPage.php:93
 #: src/Admin/SourcesDrawer.php:68
 #: src/Connectors/Admin.php:259
 msgid "Saved."
 msgstr "Uloženo."
 
-#: src/Admin/ConnectionsPage.php:497
+#: src/Admin/ConnectionsPage.php:517
 msgid "Unknown kind of connection."
 msgstr "Neznámý druh připojení."
 
-#: src/Admin/ConnectionsPage.php:500
+#: src/Admin/ConnectionsPage.php:520
 msgid "Connection added. Enter the key and set a limit."
 msgstr "Připojení bylo přidáno. Zadejte klíč a nastavte limit."
 
-#: src/Admin/ConnectionsPage.php:510
+#: src/Admin/ConnectionsPage.php:530
 msgid "Connection removed."
 msgstr "Připojení bylo odebráno."
 
-#: src/Admin/ConnectionsPage.php:524
+#: src/Admin/ConnectionsPage.php:544
 msgid "This connection is now in use."
 msgstr "Toto připojení se nyní používá."
 
-#: src/Admin/ConnectionsPage.php:537
+#: src/Admin/ConnectionsPage.php:557
 msgid "Unknown currency."
 msgstr "Neznámá měna."
 
-#: src/Admin/ConnectionsPage.php:541
+#: src/Admin/ConnectionsPage.php:561
 msgid "Currency saved."
 msgstr "Měna uložena."
 
-#: src/Admin/ConnectionsPage.php:555
+#: src/Admin/ConnectionsPage.php:575
 msgid "Key and rights checked."
 msgstr "Klíč a oprávnění zkontrolovány."
 
-#: src/Admin/ConnectionsPage.php:570
+#: src/Admin/ConnectionsPage.php:590
 msgid "Connector tested with OpenAI."
 msgstr "Konektor otestován přes OpenAI."
 
-#: src/Admin/ConnectionsPage.php:599
+#: src/Admin/ConnectionsPage.php:619
 msgid "Connectors checked."
 msgstr "Konektory zkontrolovány."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:617
+#: src/Admin/ConnectionsPage.php:637
 #, php-format
 msgid "Fetched: %d posts."
 msgstr "Staženo příspěvků: %d."
 
-#: src/Admin/ConnectionsPage.php:624
+#: src/Admin/ConnectionsPage.php:644
 msgid "A new pickup key was created. It is shown once below; the old key no longer works."
 msgstr "Byl vytvořen nový vyzvedávací klíč. Níže se zobrazí jen jednou; starý klíč už nefunguje."
 
 #. translators: 1: missing, 2: changed, 3: to trash, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:630
+#: src/Admin/ConnectionsPage.php:650
 #, php-format
 msgid "Compared. Missing there: %1$d, different: %2$d, to trash: %3$d, cleaned up: %4$d. Repairs are queued."
 msgstr "Porovnáno. Chybí tam: %1$d, odlišné: %2$d, do koše: %3$d, vyčištěno: %4$d. Opravy jsou ve frontě."
 
 #. translators: %d: number of entries
-#: src/Admin/ConnectionsPage.php:637
+#: src/Admin/ConnectionsPage.php:657
 #, php-format
 msgid "%d entries are tried again."
 msgstr "Počet záznamů, které se zkusí znovu: %d."
 
 #. translators: %d: number of posts
-#: src/Admin/ConnectionsPage.php:641
+#: src/Admin/ConnectionsPage.php:661
 #, php-format
 msgid "%d posts are queued for transfer."
 msgstr "Počet příspěvků zařazených k přenosu: %d."
 
 #. translators: 1: sent, 2: failed
-#: src/Admin/ConnectionsPage.php:645
+#: src/Admin/ConnectionsPage.php:665
 #, php-format
 msgid "Sent: %1$d, failed: %2$d."
 msgstr "Odesláno: %1$d, selhalo: %2$d."
 
 #. translators: %d: failures in a row
-#: src/Admin/ConnectionsPage.php:658
+#: src/Admin/ConnectionsPage.php:678
 #, php-format
 msgid "Error: the last %d transfers in a row failed."
 msgstr "Chyba: posledních %d přenosů v řadě selhalo."
 
-#: src/Admin/ConnectionsPage.php:660
+#: src/Admin/ConnectionsPage.php:680
 msgid "Warning: a transfer failed; it is tried again automatically."
 msgstr "Upozornění: přenos selhal; automaticky se zkusí znovu."
 
 #. translators: 1: queued, 2: waiting for retry
-#: src/Admin/ConnectionsPage.php:666
+#: src/Admin/ConnectionsPage.php:686
 #, php-format
 msgid "In the queue: %1$d. Stopped after too many tries: %2$d."
 msgstr "Ve frontě: %1$d. Zastaveno po příliš mnoha pokusech: %2$d."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:669
+#: src/Admin/ConnectionsPage.php:689
 #, php-format
 msgid "Last successful transfer: %s."
 msgstr "Poslední úspěšný přenos: %s."
 
-#: src/Admin/ConnectionsPage.php:691
-#: src/Admin/ConnectionsPage.php:738
+#: src/Admin/ConnectionsPage.php:711
+#: src/Admin/ConnectionsPage.php:758
 #: src/Mirror/Display.php:73
 msgid "Transfer"
 msgstr "Přenos"
 
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:722
 msgid "Create pickup key"
 msgstr "Vytvořit vyzvedávací klíč"
 
-#: src/Admin/ConnectionsPage.php:702
+#: src/Admin/ConnectionsPage.php:722
 msgid "Create a new pickup key"
 msgstr "Vytvořit nový vyzvedávací klíč"
 
-#: src/Admin/ConnectionsPage.php:704
+#: src/Admin/ConnectionsPage.php:724
 msgid "Send now"
 msgstr "Odeslat nyní"
 
-#: src/Admin/ConnectionsPage.php:705
+#: src/Admin/ConnectionsPage.php:725
 msgid "Retry"
 msgstr "Zkusit znovu"
 
-#: src/Admin/ConnectionsPage.php:706
+#: src/Admin/ConnectionsPage.php:726
 msgid "Queue all posts"
 msgstr "Zařadit všechny příspěvky do fronty"
 
-#: src/Admin/ConnectionsPage.php:707
+#: src/Admin/ConnectionsPage.php:727
 msgid "Compare now"
 msgstr "Porovnat nyní"
 
-#: src/Admin/ConnectionsPage.php:711
+#: src/Admin/ConnectionsPage.php:731
 msgid "Pickup key (shown once, enter it on the display instance):"
 msgstr "Vyzvedávací klíč (zobrazí se jen jednou, zadejte ho na zobrazovací instanci):"
 
 #. translators: 1: date and time, 2: missing, 3: different, 4: cleaned up
-#: src/Admin/ConnectionsPage.php:718
+#: src/Admin/ConnectionsPage.php:738
 #, php-format
 msgid "Last comparison: %1$s. Missing there: %2$d, different: %3$d, cleaned up: %4$d."
 msgstr "Poslední porovnání: %1$s. Chybí tam: %2$d, odlišné: %3$d, vyčištěno: %4$d."
 
-#: src/Admin/ConnectionsPage.php:725
+#: src/Admin/ConnectionsPage.php:745
 msgid "Changes are sent about a minute after they are made. Deleting a post here moves it to the trash on the display instance. What is changed on the display instance is overwritten."
 msgstr "Změny se odesílají zhruba minutu po jejich provedení. Smazání příspěvku zde ho přesune do koše na zobrazovací instanci. Co se změní na zobrazovací instanci, bude přepsáno."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:742
+#: src/Admin/ConnectionsPage.php:762
 #, php-format
 msgid "Last successful pull: %s."
 msgstr "Poslední úspěšné vyzvednutí: %s."
 
-#: src/Admin/ConnectionsPage.php:747
+#: src/Admin/ConnectionsPage.php:767
 msgid "Posts are fetched every 15 minutes. What is changed here is overwritten by the executor."
 msgstr "Příspěvky se stahují každých 15 minut. Co se zde změní, bude exekutorem přepsáno."
 
-#: src/Admin/ConnectionsPage.php:753
+#: src/Admin/ConnectionsPage.php:773
 #: src/Admin/SourcesDrawer.php:168
 msgid "Fetch now"
 msgstr "Stáhnout nyní"
 
-#: src/Admin/ConnectionsPage.php:768
+#: src/Admin/ConnectionsPage.php:788
 msgid "Nothing rebuilt: please confirm the new sandbox and base session first."
 msgstr "Nic nebylo obnoveno: nejprve potvrďte nový sandbox a novou základní relaci."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:774
+#: src/Admin/ConnectionsPage.php:794
 #, php-format
 msgid "Created sandbox %1$s and anchor conversation %2$s."
 msgstr "Vytvořen sandbox %1$s a kotvicí konverzace %2$s."
 
 #. translators: %s: sandbox id
-#: src/Admin/ConnectionsPage.php:793
+#: src/Admin/ConnectionsPage.php:813
 #, php-format
 msgid "Sandbox %s is waking up. \"Check key and rights\" shows the new state."
 msgstr "Sandbox %s se probouzí. „Zkontrolovat klíč a oprávnění“ ukazuje nový stav."
 
-#: src/Admin/ConnectionsPage.php:847
-#: src/Admin/ConnectionsPage.php:870
+#: src/Admin/ConnectionsPage.php:867
+#: src/Admin/ConnectionsPage.php:890
 msgid "Overview"
 msgstr "Přehled"
 
-#: src/Admin/ConnectionsPage.php:848
+#: src/Admin/ConnectionsPage.php:868
+#: src/Admin/ConnectionsPage.php:935
 #: src/Connectors/Admin.php:352
 #: src/Connectors/Admin.php:358
 msgid "Connectors"
 msgstr "Konektory"
 
-#: src/Admin/ConnectionsPage.php:849
-#: src/Admin/ConnectionsPage.php:1176
-#: src/Admin/ConnectionsPage.php:1819
+#: src/Admin/ConnectionsPage.php:869
+#: src/Admin/ConnectionsPage.php:1375
+#: src/Admin/ConnectionsPage.php:2020
 msgid "Currency"
 msgstr "Měna"
 
-#: src/Admin/ConnectionsPage.php:865
+#: src/Admin/ConnectionsPage.php:885
 msgid "Services that cost money only run once a limit is set. Checks here are free of charge. Keys are never shown again after saving."
 msgstr "Služby, které stojí peníze, se spustí, až když je nastaven limit. Kontroly zde jsou zdarma. Klíče se po uložení již nikdy nezobrazují."
 
-#: src/Admin/ConnectionsPage.php:927
-msgid "No connection yet. Add one below."
-msgstr "Zatím žádné připojení. Přidejte ho níže."
+#: src/Admin/ConnectionsPage.php:929
+msgid "Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Costs in USD are approximate."
+msgstr "Vlastní počítadlo pluginu pro každé připojení, v jednotce poskytovatele, se součtem za posledních 1, 7 a 30 dní. Náklady v USD jsou přibližné."
 
-#: src/Admin/ConnectionsPage.php:934
-#: src/Admin/StatsPage.php:645
+#: src/Admin/ConnectionsPage.php:931
+msgid "No connections yet."
+msgstr "Zatím žádná připojení."
+
+#: src/Admin/ConnectionsPage.php:1019
+#: src/Admin/ConnectionsPage.php:1125
+#: src/Admin/StatsPage.php:761
 msgid "Connection"
 msgstr "Připojení"
 
-#: src/Admin/ConnectionsPage.php:935
-#: src/Admin/SettingsPage.php:989
+#: src/Admin/ConnectionsPage.php:1020
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:1105
+msgid "Provider"
+msgstr "Poskytovatel"
+
+#: src/Admin/ConnectionsPage.php:1021
+msgid "Unit"
+msgstr "Jednotka"
+
+#: src/Admin/ConnectionsPage.php:1022
+msgid "Used today"
+msgstr "Dnes využito"
+
+#: src/Admin/ConnectionsPage.php:1023
+msgid "Last 7 days"
+msgstr "Posledních 7 dní"
+
+#: src/Admin/ConnectionsPage.php:1024
+msgid "Last 30 days"
+msgstr "Posledních 30 dní"
+
+#: src/Admin/ConnectionsPage.php:1025
+msgid "Limit"
+msgstr "Limit"
+
+#: src/Admin/ConnectionsPage.php:1026
+msgid "Cost today (USD)"
+msgstr "Náklady dnes (USD)"
+
+#: src/Admin/ConnectionsPage.php:1027
+msgid "Cost 7 days (USD)"
+msgstr "Náklady 7 dní (USD)"
+
+#: src/Admin/ConnectionsPage.php:1028
+msgid "Cost 30 days (USD)"
+msgstr "Náklady 30 dní (USD)"
+
+#: src/Admin/ConnectionsPage.php:1034
+#: src/Admin/SourcesAdmin.php:828
+#: src/Admin/SourcesAdmin.php:837
+msgid "inactive"
+msgstr "neaktivní"
+
+#: src/Admin/ConnectionsPage.php:1068
+#: src/Admin/ConnectionsPage.php:1260
+#: src/Admin/StatsPage.php:761
+msgid "Calls"
+msgstr "Volání"
+
+#: src/Admin/ConnectionsPage.php:1069
+#: src/Admin/ConnectionsPage.php:1372
+msgid "Credits"
+msgstr "Kredity"
+
+#: src/Admin/ConnectionsPage.php:1070
+#: src/Admin/ConnectionsPage.php:1373
+#: src/Admin/StatsPage.php:761
+msgid "Tokens"
+msgstr "Tokeny"
+
+#: src/Admin/ConnectionsPage.php:1118
+msgid "No connection yet. Add one below."
+msgstr "Zatím žádné připojení. Přidejte ho níže."
+
+#: src/Admin/ConnectionsPage.php:1126
+#: src/Admin/SettingsPage.php:997
 #: src/Focus/Focus.php:108
 msgid "Status"
 msgstr "Stav"
 
-#: src/Admin/ConnectionsPage.php:936
+#: src/Admin/ConnectionsPage.php:1127
 msgid "Account, model, response time"
 msgstr "Účet, model, doba odezvy"
 
-#: src/Admin/ConnectionsPage.php:937
+#: src/Admin/ConnectionsPage.php:1128
 msgid "Balance or limit"
 msgstr "Zůstatek nebo limit"
 
-#: src/Admin/ConnectionsPage.php:938
+#: src/Admin/ConnectionsPage.php:1129
 msgid "Last error"
 msgstr "Poslední chyba"
 
-#: src/Admin/ConnectionsPage.php:939
+#: src/Admin/ConnectionsPage.php:1130
 msgid "Actions"
 msgstr "Akce"
 
-#: src/Admin/ConnectionsPage.php:950
-#: src/Admin/ConnectionsPage.php:1023
+#: src/Admin/ConnectionsPage.php:1141
+#: src/Admin/ConnectionsPage.php:1214
 msgid "in use"
 msgstr "používá se"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:953
+#: src/Admin/ConnectionsPage.php:1144
 #, php-format
 msgid "Linked: %s"
 msgstr "Propojeno: %s"
 
-#: src/Admin/ConnectionsPage.php:960
-#: src/Admin/ConnectionsPage.php:1209
+#: src/Admin/ConnectionsPage.php:1151
+#: src/Admin/ConnectionsPage.php:1410
 #: src/Run/RunLog.php:33
 msgid "Check"
 msgstr "Zkontrolovat"
 
-#: src/Admin/ConnectionsPage.php:965
+#: src/Admin/ConnectionsPage.php:1156
 msgid "Check all"
 msgstr "Zkontrolovat vše"
 
-#: src/Admin/ConnectionsPage.php:1011
+#: src/Admin/ConnectionsPage.php:1202
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Tato přímá připojení jsou náhradou. Plugin nejdříve zkouší konektory (viz Konektory) a tato použije, jen když žádný konektor nemůže odpovědět. Přímá připojení budou v pozdějším vydání odstraněna."
 
-#: src/Admin/ConnectionsPage.php:1035
+#: src/Admin/ConnectionsPage.php:1226
 msgid "No connection of this kind yet."
 msgstr "Zatím žádné připojení tohoto druhu."
 
-#: src/Admin/ConnectionsPage.php:1041
+#: src/Admin/ConnectionsPage.php:1232
 msgid "Add a connection"
 msgstr "Přidat připojení"
 
-#: src/Admin/ConnectionsPage.php:1047
+#: src/Admin/ConnectionsPage.php:1238
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Název (volitelné)"
 
-#: src/Admin/ConnectionsPage.php:1048
+#: src/Admin/ConnectionsPage.php:1239
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Přidat"
 
-#: src/Admin/ConnectionsPage.php:1066
+#: src/Admin/ConnectionsPage.php:1257
 msgid "Token use per model"
 msgstr "Spotřeba tokenů podle modelu"
 
-#: src/Admin/ConnectionsPage.php:1068
-#: src/Admin/StatsPage.php:645
-#: src/Admin/StatsPage.php:708
-#: src/Admin/StatsPage.php:723
-#: src/Admin/StatsPage.php:989
+#: src/Admin/ConnectionsPage.php:1259
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:839
+#: src/Admin/StatsPage.php:1105
 #: src/Publish/Image/Fal.php:70
 #: src/Publish/Image/OpenAIImage.php:62
 msgid "Model"
 msgstr "Model"
 
-#: src/Admin/ConnectionsPage.php:1069
-#: src/Admin/StatsPage.php:645
-msgid "Calls"
-msgstr "Volání"
-
-#: src/Admin/ConnectionsPage.php:1070
+#: src/Admin/ConnectionsPage.php:1261
 msgid "Input tokens"
 msgstr "Vstupní tokeny"
 
-#: src/Admin/ConnectionsPage.php:1071
+#: src/Admin/ConnectionsPage.php:1262
 msgid "Output tokens"
 msgstr "Výstupní tokeny"
 
-#: src/Admin/ConnectionsPage.php:1072
+#: src/Admin/ConnectionsPage.php:1263
 msgid "of which thinking"
 msgstr "z toho uvažování"
 
-#: src/Admin/ConnectionsPage.php:1073
+#: src/Admin/ConnectionsPage.php:1264
 msgid "Average cost per call"
 msgstr "Průměrné náklady na volání"
 
-#: src/Admin/ConnectionsPage.php:1108
+#: src/Admin/ConnectionsPage.php:1301
 msgid "Saving this form confirms it."
 msgstr "Uložením tohoto formuláře jej potvrdíte."
 
-#: src/Admin/ConnectionsPage.php:1116
+#: src/Admin/ConnectionsPage.php:1309
 msgid "Last error:"
 msgstr "Poslední chyba:"
 
-#: src/Admin/ConnectionsPage.php:1133
+#: src/Admin/ConnectionsPage.php:1326
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
@@ -581,63 +675,72 @@ msgstr "Poslední chyba:"
 msgid "Name"
 msgstr "Název"
 
-#: src/Admin/ConnectionsPage.php:1137
+#: src/Admin/ConnectionsPage.php:1330
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Zapnuto"
 
-#: src/Admin/ConnectionsPage.php:1138
+#: src/Admin/ConnectionsPage.php:1331
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Používat toto připojení (vypnutím se klíč zachová)"
 
-#: src/Admin/ConnectionsPage.php:1147
+#: src/Admin/ConnectionsPage.php:1340
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "uloženo – nechte prázdné, aby se zachovalo"
 
-#: src/Admin/ConnectionsPage.php:1149
+#: src/Admin/ConnectionsPage.php:1342
 msgid "Delete the saved key"
 msgstr "Smazat uložený klíč"
 
-#: src/Admin/ConnectionsPage.php:1164
+#: src/Admin/ConnectionsPage.php:1357
 msgid "Limit: calls per day"
 msgstr "Limit: volání za den"
 
-#: src/Admin/ConnectionsPage.php:1168
+#: src/Admin/ConnectionsPage.php:1361
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Tato služba stojí peníze a spustí se, až když je nastaven limit (volání nebo částka)."
 
-#: src/Admin/ConnectionsPage.php:1168
+#: src/Admin/ConnectionsPage.php:1361
 msgid "Optional. This service runs without a limit."
 msgstr "Volitelné. Tato služba běží bez limitu."
 
-#: src/Admin/ConnectionsPage.php:1173
+#: src/Admin/ConnectionsPage.php:1366
 msgid "Limit: amount per day"
 msgstr "Limit: částka za den"
 
+#: src/Admin/ConnectionsPage.php:1369
+msgid "Limit unit"
+msgstr "Jednotka limitu"
+
+#: src/Admin/ConnectionsPage.php:1384
+msgid "Credits and tokens are counted in the unit of the provider; the currency is only used for USD limits."
+msgstr "Kredity a tokeny se počítají v jednotce poskytovatele; měna platí jen pro limity v USD."
+
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1186
+#: src/Admin/ConnectionsPage.php:1387
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Přibližně: 1 USD = %1$s %2$s k %3$s (kurz v době uložení)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1189
+#: src/Admin/ConnectionsPage.php:1390
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Poskytovatelé fakturují v amerických dolarech. Přibližně: 1 USD = %1$s %2$s k %3$s (viz Měna níže)."
 
-#: src/Admin/ConnectionsPage.php:1202
+#: src/Admin/ConnectionsPage.php:1403
 #: src/Admin/HelpPage.php:113
+#: src/Display/EventList.php:433
 msgid "Position"
 msgstr "Pořadí"
 
-#: src/Admin/ConnectionsPage.php:1204
+#: src/Admin/ConnectionsPage.php:1405
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Nejnižší číslo se zkouší jako první, ostatní slouží jako záloha."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1208
+#: src/Admin/ConnectionsPage.php:1409
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
@@ -645,125 +748,125 @@ msgstr "Nejnižší číslo se zkouší jako první, ostatní slouží jako zál
 msgid "Save"
 msgstr "Uložit"
 
-#: src/Admin/ConnectionsPage.php:1218
+#: src/Admin/ConnectionsPage.php:1419
 msgid "This connection is in use."
 msgstr "Toto připojení se používá."
 
-#: src/Admin/ConnectionsPage.php:1220
+#: src/Admin/ConnectionsPage.php:1421
 msgid "Use as the connection in use"
 msgstr "Použít jako používané připojení"
 
-#: src/Admin/ConnectionsPage.php:1245
+#: src/Admin/ConnectionsPage.php:1446
 msgid "Remove this connection"
 msgstr "Odebrat toto připojení"
 
-#: src/Admin/ConnectionsPage.php:1262
+#: src/Admin/ConnectionsPage.php:1463
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands: sandbox a kotvicí konverzace"
 
-#: src/Admin/ConnectionsPage.php:1265
+#: src/Admin/ConnectionsPage.php:1466
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Dosud neinicializováno. Inicializace vytvoří sandbox a spustí na něm kotvicí konverzaci, která přijímá všechny požadavky na kontrolu."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1269
+#: src/Admin/ConnectionsPage.php:1470
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Sandbox %1$s, kotvicí konverzace %2$s."
 
-#: src/Admin/ConnectionsPage.php:1272
+#: src/Admin/ConnectionsPage.php:1473
 msgid "Open in OpenHands"
 msgstr "Otevřít v OpenHands"
 
-#: src/Admin/ConnectionsPage.php:1286
+#: src/Admin/ConnectionsPage.php:1487
 msgid "Warm-up at run start:"
 msgstr "Předehřátí na začátku běhu:"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1290
+#: src/Admin/ConnectionsPage.php:1491
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Poslední pokus v %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1299
+#: src/Admin/ConnectionsPage.php:1500
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Odpověď čeká od %s UTC. Dokud čeká, druhý úkol se neodešle; opožděná odpověď se převezme při dalším běhu."
 
-#: src/Admin/ConnectionsPage.php:1308
+#: src/Admin/ConnectionsPage.php:1509
 msgid "Initialize"
 msgstr "Inicializovat"
 
-#: src/Admin/ConnectionsPage.php:1312
+#: src/Admin/ConnectionsPage.php:1513
 msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
 msgstr "Ano, vytvořit nový sandbox a novou základní relaci. Starý sandbox zůstává v OpenHands."
 
-#: src/Admin/ConnectionsPage.php:1314
+#: src/Admin/ConnectionsPage.php:1515
 msgid "Rebuild"
 msgstr "Obnovit"
 
-#: src/Admin/ConnectionsPage.php:1339
+#: src/Admin/ConnectionsPage.php:1540
 msgid "Health"
 msgstr "Stav"
 
-#: src/Admin/ConnectionsPage.php:1350
+#: src/Admin/ConnectionsPage.php:1551
 #: src/Focus/Reassign.php:577
 msgid "Resume"
 msgstr "Pokračovat"
 
-#: src/Admin/ConnectionsPage.php:1353
+#: src/Admin/ConnectionsPage.php:1554
 msgid "Read from the last \"Check key and rights\", including the running sessions. The model line follows the current setting. Nothing is repaired or deleted automatically: every action runs only on click."
 msgstr "Přečteno při posledním „Zkontrolovat klíč a práva“, včetně běžících relací. Řádek modelu sleduje aktuální nastavení. Nic se automaticky neopravuje ani nemaže: každá akce běží jen po kliknutí."
 
-#: src/Admin/ConnectionsPage.php:1366
+#: src/Admin/ConnectionsPage.php:1567
 msgid "Ready"
 msgstr "Připraveno"
 
-#: src/Admin/ConnectionsPage.php:1367
+#: src/Admin/ConnectionsPage.php:1568
 msgid "Limited"
 msgstr "Omezeno"
 
-#: src/Admin/ConnectionsPage.php:1368
+#: src/Admin/ConnectionsPage.php:1569
 msgid "Out of order"
 msgstr "Porucha"
 
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1610
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Spuštění sandboxu dnes: zatím nenačteno. Kliknutím na „Zkontrolovat“ načtete denní limit."
 
 #. translators: %s: date and time of the reset
-#: src/Admin/ConnectionsPage.php:1429
+#: src/Admin/ConnectionsPage.php:1630
 #, php-format
 msgid "A new start is possible after the reset at %s."
 msgstr "Nové spuštění bude možné po obnovení v %s."
 
 #. translators: %d: daily limit
-#: src/Admin/ConnectionsPage.php:1434
+#: src/Admin/ConnectionsPage.php:1635
 #, php-format
 msgid "A new sandbox start counts as 1 of %d starts today."
 msgstr "Nové spuštění sandboxu se počítá jako 1 z %d spuštění dnes."
 
-#: src/Admin/ConnectionsPage.php:1448
+#: src/Admin/ConnectionsPage.php:1649
 msgid "Credit balance: not read yet. Press \"Check\" to read it."
 msgstr "Kredit: zatím nepřečten. Stiskněte „Zkontrolovat“, aby se přečetl."
 
 #. translators: %s: credit balance in the site currency
-#: src/Admin/ConnectionsPage.php:1452
-#: src/Admin/ConnectionsPage.php:1579
+#: src/Admin/ConnectionsPage.php:1653
+#: src/Admin/ConnectionsPage.php:1780
 #, php-format
 msgid "Credit balance: %s."
 msgstr "Kredit: %s."
 
 #. translators: %s: date and time of the last read
-#: src/Admin/ConnectionsPage.php:1457
+#: src/Admin/ConnectionsPage.php:1658
 #, php-format
 msgid "Read at %s."
 msgstr "Přečteno %s."
 
-#: src/Admin/ConnectionsPage.php:1482
-#: src/Admin/ConnectionsPage.php:1543
-#: src/Admin/ConnectionsPage.php:1664
+#: src/Admin/ConnectionsPage.php:1683
+#: src/Admin/ConnectionsPage.php:1744
+#: src/Admin/ConnectionsPage.php:1865
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
 #: src/AI/OpenHands.php:538
@@ -771,49 +874,49 @@ msgid "No key entered."
 msgstr "Nebyl zadán klíč."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1489
-#: src/Admin/ConnectionsPage.php:1552
-#: src/Admin/ConnectionsPage.php:1677
+#: src/Admin/ConnectionsPage.php:1690
+#: src/Admin/ConnectionsPage.php:1753
+#: src/Admin/ConnectionsPage.php:1878
 #: src/AI/OpenHands.php:542
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Klíč odmítnut (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1491
+#: src/Admin/ConnectionsPage.php:1692
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "Klíč vypadá jako administrátorský klíč. Takové klíče slouží ke správě organizace; pokud ho OpenAI zde odmítne, vytvořte běžný klíč projektu."
 
-#: src/Admin/ConnectionsPage.php:1495
+#: src/Admin/ConnectionsPage.php:1696
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Server je dostupný, klíč (pokud je potřeba) byl přijat."
 
-#: src/Admin/ConnectionsPage.php:1495
+#: src/Admin/ConnectionsPage.php:1696
 msgid "API key accepted: it can list models."
 msgstr "Klíč API byl přijat: umí vypsat modely."
 
-#: src/Admin/ConnectionsPage.php:1497
+#: src/Admin/ConnectionsPage.php:1698
 msgid "Key type: project key."
 msgstr "Typ klíče: klíč projektu."
 
-#: src/Admin/ConnectionsPage.php:1498
+#: src/Admin/ConnectionsPage.php:1699
 msgid "Key type: service account key."
 msgstr "Typ klíče: klíč servisního účtu."
 
-#: src/Admin/ConnectionsPage.php:1499
+#: src/Admin/ConnectionsPage.php:1700
 msgid "Key type: older key (usable)."
 msgstr "Typ klíče: starší klíč (použitelný)."
 
-#: src/Admin/ConnectionsPage.php:1504
+#: src/Admin/ConnectionsPage.php:1705
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "Klíč vypadá jako administrátorský klíč. OpenAI ho přijalo pro seznam modelů, ale slouží ke správě organizace; pro kontroly použijte běžný klíč projektu."
 
-#: src/Admin/ConnectionsPage.php:1508
+#: src/Admin/ConnectionsPage.php:1709
 msgid "The model list is empty."
 msgstr "Seznam modelů je prázdný."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1511
-#: src/Admin/ConnectionsPage.php:1681
+#: src/Admin/ConnectionsPage.php:1712
+#: src/Admin/ConnectionsPage.php:1882
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -822,54 +925,54 @@ msgstr[1] "Dostupné jsou %d modely."
 msgstr[2] "Dostupných je %d modelů."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1515
-#: src/Admin/ConnectionsPage.php:1684
+#: src/Admin/ConnectionsPage.php:1716
+#: src/Admin/ConnectionsPage.php:1885
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Nastavený model %s není na seznamu tohoto klíče."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1518
+#: src/Admin/ConnectionsPage.php:1719
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Nastavený model %s je v seznamu."
 
-#: src/Admin/ConnectionsPage.php:1520
+#: src/Admin/ConnectionsPage.php:1721
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Schopnosti a velikost kontextu: nelze zjistit (seznam modelů tohoto API je neposkytuje)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1523
+#: src/Admin/ConnectionsPage.php:1724
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Nastavený model bude vypnut %s. Včas přejděte na novější."
 
-#: src/Admin/ConnectionsPage.php:1527
+#: src/Admin/ConnectionsPage.php:1728
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Limity: nelze zjistit (přicházejí s odpověďmi modelů, ne se seznamem modelů)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1555
+#: src/Admin/ConnectionsPage.php:1756
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "Server odpověděl kódem HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1558
+#: src/Admin/ConnectionsPage.php:1759
 msgid "Key accepted by OpenHands Cloud."
 msgstr "Klíč přijal OpenHands Cloud."
 
-#: src/Admin/ConnectionsPage.php:1558
+#: src/Admin/ConnectionsPage.php:1759
 msgid "Key accepted by your own OpenHands server."
 msgstr "Klíč přijal váš vlastní server OpenHands."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1561
+#: src/Admin/ConnectionsPage.php:1762
 #, php-format
 msgid "Account: %s"
 msgstr "Účet: %s"
 
 #. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:1570
+#: src/Admin/ConnectionsPage.php:1771
 #, php-format
 msgid "%1$s of %2$s sandbox start left today."
 msgid_plural "%1$s of %2$s sandbox starts left today."
@@ -878,225 +981,225 @@ msgstr[1] "Zbývají %1$s z %2$s startů sandboxu dnes."
 msgstr[2] "Zbývá %1$s z %2$s startů sandboxu dnes."
 
 #. translators: %s: date and time of the last read
-#: src/Admin/ConnectionsPage.php:1584
+#: src/Admin/ConnectionsPage.php:1785
 #, php-format
 msgid "Last read at %s."
 msgstr "Naposledy přečteno %s."
 
-#: src/Admin/ConnectionsPage.php:1594
+#: src/Admin/ConnectionsPage.php:1795
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Typ klíče: nelze zjistit (klíče OpenHands nemají čitelnou předponu; rozhoduje odpověď serveru)."
 
-#: src/Admin/ConnectionsPage.php:1597
+#: src/Admin/ConnectionsPage.php:1798
 #: src/AI/OpenHands.php:546
 #: src/AI/Warmup.php:105
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "Chybí sandbox a kotvicí konverzace: klikněte na „Inicializovat“."
 
-#: src/Admin/ConnectionsPage.php:1599
+#: src/Admin/ConnectionsPage.php:1800
 #: src/AI/Warmup.php:99
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "Kotvicí konverzace už neexistuje: klikněte na „Inicializovat znovu“."
 
-#: src/Admin/ConnectionsPage.php:1603
+#: src/Admin/ConnectionsPage.php:1804
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "Kotvicí konverzace existuje, sandbox běží."
 
-#: src/Admin/ConnectionsPage.php:1605
+#: src/Admin/ConnectionsPage.php:1806
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "Kotvicí konverzace existuje, sandbox je pozastaven. Probudí ho další kontrola; tato kontrola ho neprobudí."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1608
+#: src/Admin/ConnectionsPage.php:1809
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "Kotvicí konverzace existuje, ale sandbox je ve stavu %s: klikněte na „Inicializovat znovu“."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1812
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "Kotvicí konverzace existuje, stav sandboxu: %s."
 
-#: src/Admin/ConnectionsPage.php:1611
+#: src/Admin/ConnectionsPage.php:1812
 #: src/Admin/SourcesAdmin.php:489
-#: src/Admin/SourcesAdmin.php:839
+#: src/Admin/SourcesAdmin.php:872
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:565
 #: src/Publish/Renderer.php:871
 #: src/Publish/Renderer.php:874
-#: src/Sources/SourcePostType.php:152
-#: src/Sources/SourcePostType.php:169
-#: src/Sources/SourcePostType.php:189
+#: src/Sources/SourcePostType.php:165
+#: src/Sources/SourcePostType.php:182
+#: src/Sources/SourcePostType.php:202
 msgid "unknown"
 msgstr "neznámý"
 
-#: src/Admin/ConnectionsPage.php:1614
+#: src/Admin/ConnectionsPage.php:1815
 msgid "Anchor conversation: could not be determined."
 msgstr "Kotvicí konverzace: nepodařilo se ji zjistit."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1625
+#: src/Admin/ConnectionsPage.php:1826
 #: src/Publish/Renderer.php:300
 #, php-format
 msgid "Model: %s"
 msgstr "Model: %s"
 
-#: src/Admin/ConnectionsPage.php:1625
+#: src/Admin/ConnectionsPage.php:1826
 msgid "Model: account default (set in OpenHands)."
 msgstr "Model: výchozí pro účet (nastavený v OpenHands)."
 
-#: src/Admin/ConnectionsPage.php:1627
+#: src/Admin/ConnectionsPage.php:1828
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Seznam modelů a schopnosti: nelze zjistit (aplikační API OpenHands je neposkytuje)."
 
-#: src/Admin/ConnectionsPage.php:1628
+#: src/Admin/ConnectionsPage.php:1829
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Nástroje (konektory) jsou zapnuty v nastavení tohoto připojení."
 
-#: src/Admin/ConnectionsPage.php:1628
+#: src/Admin/ConnectionsPage.php:1829
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Nástroje (konektory) jsou vypnuty v nastavení tohoto připojení."
 
-#: src/Admin/ConnectionsPage.php:1632
+#: src/Admin/ConnectionsPage.php:1833
 msgid "Rate limits: not queryable (the server sends none)."
 msgstr "Limity požadavků: nelze zjistit (server žádné neposílá)."
 
-#: src/Admin/ConnectionsPage.php:1633
+#: src/Admin/ConnectionsPage.php:1834
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Limity a zůstatek účtu: nelze zjistit (server je neposílá)."
 
-#: src/Admin/ConnectionsPage.php:1639
+#: src/Admin/ConnectionsPage.php:1840
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Vlastní server: běží bez limitu tohoto pluginu."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1642
+#: src/Admin/ConnectionsPage.php:1843
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Limit tohoto pluginu: %d volání denně."
 
-#: src/Admin/ConnectionsPage.php:1667
+#: src/Admin/ConnectionsPage.php:1868
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Administrátorský klíč: spravuje organizaci, ale nemůže volat Claude. Zadejte běžný klíč API z Console."
 
-#: src/Admin/ConnectionsPage.php:1670
+#: src/Admin/ConnectionsPage.php:1871
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Vypadá to jako přihlašovací token předplatného, ne jako klíč API. Zadejte klíč API z Console."
 
-#: src/Admin/ConnectionsPage.php:1679
+#: src/Admin/ConnectionsPage.php:1880
 msgid "API key accepted: it can call Claude."
 msgstr "Klíč API přijat: může volat Claude."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1687
+#: src/Admin/ConnectionsPage.php:1888
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s umí: %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1691
+#: src/Admin/ConnectionsPage.php:1892
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Nastavený model bude vyřazen dne %s. Včas přejděte na novější."
 
-#: src/Admin/ConnectionsPage.php:1696
+#: src/Admin/ConnectionsPage.php:1897
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (beta): přístup k dispozici (zkontrolováno jen čtení; nic se nevytváří)."
 
-#: src/Admin/ConnectionsPage.php:1698
+#: src/Admin/ConnectionsPage.php:1899
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (beta): pro tento klíč není povoleno."
 
-#: src/Admin/ConnectionsPage.php:1700
+#: src/Admin/ConnectionsPage.php:1901
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (beta): nepodařilo se zjistit."
 
-#: src/Admin/ConnectionsPage.php:1716
+#: src/Admin/ConnectionsPage.php:1917
 msgid "Key and rights"
 msgstr "Klíč a oprávnění"
 
-#: src/Admin/ConnectionsPage.php:1718
+#: src/Admin/ConnectionsPage.php:1919
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Zatím nezkontrolováno. Kontrola pouze čte (klíč, modely, stav připojení) a nic nestojí."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1728
-#: src/Admin/ConnectionsPage.php:1761
+#: src/Admin/ConnectionsPage.php:1929
+#: src/Admin/ConnectionsPage.php:1962
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Zkontrolováno %s."
 
-#: src/Admin/ConnectionsPage.php:1736
+#: src/Admin/ConnectionsPage.php:1937
 msgid "Check key and rights"
 msgstr "Zkontrolovat klíč a oprávnění"
 
-#: src/Admin/ConnectionsPage.php:1749
+#: src/Admin/ConnectionsPage.php:1950
 msgid "Linked connectors (MCP)"
 msgstr "Propojené konektory (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1751
+#: src/Admin/ConnectionsPage.php:1952
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Zatím nezkontrolováno. Kontrola jen vypíše nástroje; nevolá žádný model a nic nestojí."
 
-#: src/Admin/ConnectionsPage.php:1769
+#: src/Admin/ConnectionsPage.php:1970
 msgid "Check connectors"
 msgstr "Zkontrolovat konektory"
 
-#: src/Admin/ConnectionsPage.php:1788
+#: src/Admin/ConnectionsPage.php:1989
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Konektor přes OpenAI (stojí několik tokenů)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1798
+#: src/Admin/ConnectionsPage.php:1999
 #, php-format
 msgid "Tested %s."
 msgstr "Otestováno %s."
 
-#: src/Admin/ConnectionsPage.php:1802
+#: src/Admin/ConnectionsPage.php:2003
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Zatím neotestováno. Tento test provede jedno malé volání OpenAI, které importuje povolené nástroje; spotřebuje tokeny, počítá se jako jedna dnešní kontrola s nástroji a respektuje limity tohoto připojení. Spustí se jen po stisknutí tlačítka."
 
-#: src/Admin/ConnectionsPage.php:1808
+#: src/Admin/ConnectionsPage.php:2009
 msgid "Test with OpenAI"
 msgstr "Otestovat přes OpenAI"
 
-#: src/Admin/ConnectionsPage.php:1825
+#: src/Admin/ConnectionsPage.php:2026
 msgid "Currency of limits"
 msgstr "Měna limitů"
 
-#: src/Admin/ConnectionsPage.php:1832
+#: src/Admin/ConnectionsPage.php:2033
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Předvoleno podle jazyka webu. Poskytovatelé fakturují v amerických dolarech."
 
-#: src/Admin/ConnectionsPage.php:1836
+#: src/Admin/ConnectionsPage.php:2037
 msgid "Rate (units per 1 USD)"
 msgstr "Kurz (jednotek za 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:1842
+#: src/Admin/ConnectionsPage.php:2043
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Nyní: 1 USD = %2$s %1$s k %3$s. Vestavěné přibližné hodnoty se automaticky neaktualizují; neprobíhá žádné živé vyhledávání. Zadejte aktuální kurz sami. Částky v přehledu jsou přibližné (≈)."
 
-#: src/Admin/ConnectionsPage.php:1848
+#: src/Admin/ConnectionsPage.php:2049
 msgid "Save currency"
 msgstr "Uložit měnu"
 
-#: src/Admin/ConnectionsPage.php:1858
+#: src/Admin/ConnectionsPage.php:2059
 msgid "External services"
 msgstr "Externí služby"
 
-#: src/Admin/ConnectionsPage.php:1859
+#: src/Admin/ConnectionsPage.php:2060
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Nic se neodesílá, dokud nezadáte klíč a nezapnete připojení."
 
-#: src/Admin/ConnectionsPage.php:1866
+#: src/Admin/ConnectionsPage.php:2067
 msgid "Terms"
 msgstr "Podmínky"
 
-#: src/Admin/ConnectionsPage.php:1869
+#: src/Admin/ConnectionsPage.php:2070
 msgid "Privacy"
 msgstr "Ochrana soukromí"
 
@@ -1176,14 +1279,14 @@ msgid "Changelog"
 msgstr "Protokol změn"
 
 #: src/Admin/EventsPage.php:154
-#: src/Admin/WebSourcesAdmin.php:167
-#: src/Display/EventList.php:381
+#: src/Admin/WebSourcesAdmin.php:168
+#: src/Display/EventList.php:382
 msgid "Time"
 msgstr "Čas"
 
 #: src/Admin/EventsPage.php:154
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:381
+#: src/Display/EventList.php:382
 msgid "Event"
 msgstr "Událost"
 
@@ -1197,9 +1300,9 @@ msgid "Action"
 msgstr "Akce"
 
 #: src/Admin/EventsPage.php:154
-#: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesAdmin.php:631
 #: src/Admin/SourcesDrawer.php:174
-#: src/Admin/StatsPage.php:668
+#: src/Admin/StatsPage.php:784
 msgid "Reason"
 msgstr "Důvod"
 
@@ -1210,7 +1313,7 @@ msgstr "Uživatel"
 #. translators: %d: number of media
 #. translators: %d: number of outlets
 #: src/Admin/EventsPage.php:183
-#: src/Display/Sidebar.php:421
+#: src/Display/Sidebar.php:424
 #: src/Publish/Renderer.php:202
 #, php-format
 msgid "%d outlet"
@@ -1250,12 +1353,12 @@ msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr "z toho %d nezávislých textů (znovu použitá agenturní kopie se počítá jednou)"
 
 #: src/Admin/EventsPage.php:213
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:345
 msgid "injured"
 msgstr "zranění"
 
 #: src/Admin/EventsPage.php:213
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:345
 msgid "dead"
 msgstr "mrtví"
 
@@ -1303,7 +1406,7 @@ msgstr "Požadavek"
 
 #: src/Admin/EventsPage.php:253
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 msgid "Result"
 msgstr "Výsledek"
 
@@ -1428,8 +1531,8 @@ msgid "No events yet. Add sources or import an OPML list."
 msgstr "Zatím žádné události. Přidejte zdroje nebo importujte seznam OPML."
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:381
-#: src/Display/EventList.php:520
+#: src/Display/EventList.php:382
+#: src/Display/EventList.php:548
 #: src/Display/Sidebar.php:62
 #: src/Focus/Page.php:211
 #: src/Publish/Categories.php:230
@@ -1437,7 +1540,7 @@ msgid "Rating"
 msgstr "Hodnocení"
 
 #: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:381
+#: src/Display/EventList.php:382
 msgid "Outlets"
 msgstr "Média"
 
@@ -1446,9 +1549,9 @@ msgid "Reports"
 msgstr "Zprávy"
 
 #: src/Admin/EventsPage.php:475
-#: src/Admin/StatsPage.php:360
-#: src/Admin/StatsPage.php:463
-#: src/Admin/StatsPage.php:495
+#: src/Admin/StatsPage.php:417
+#: src/Admin/StatsPage.php:579
+#: src/Admin/StatsPage.php:611
 msgid "First"
 msgstr "První"
 
@@ -1512,10 +1615,10 @@ msgid "Create page (as draft)"
 msgstr "Vytvořit stránku (jako koncept)"
 
 #: src/Admin/HelpPage.php:124
-#: src/Admin/WebSourcesAdmin.php:121
-#: src/Admin/WebSourcesAdmin.php:161
-#: src/Publish/Repair.php:282
-#: src/Publish/Repair.php:287
+#: src/Admin/WebSourcesAdmin.php:122
+#: src/Admin/WebSourcesAdmin.php:162
+#: src/Publish/Repair.php:303
+#: src/Publish/Repair.php:305
 msgid "Preview"
 msgstr "Náhled"
 
@@ -1548,6 +1651,7 @@ msgid "The reset is only available in test mode and to administrators."
 msgstr "Reset je dostupný jen v testovacím režimu a pro správce."
 
 #: src/Admin/ResetPage.php:87
+#: src/Publish/Repair.php:234
 msgid "The link has expired. Reload the page."
 msgstr "Odkaz vypršel. Načtěte stránku znovu."
 
@@ -1620,7 +1724,7 @@ msgstr "Smazat natrvalo (nelze vrátit zpět)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Admin/SettingsPage.php:973
+#: src/Focus/Suggest.php:214
 msgid "Confirm"
 msgstr "Potvrdit"
 
@@ -1638,7 +1742,7 @@ msgid "Log"
 msgstr "Záznam"
 
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 msgid "When"
 msgstr "Kdy"
 
@@ -1763,7 +1867,7 @@ msgid "Test mode: show the page \"Reset\" that sets the test system back to zero
 msgstr "Testovací režim: zobrazit stránku „Reset“, která vynuluje testovací systém"
 
 #: src/Admin/SettingsPage.php:100
-#: src/Admin/SettingsPage.php:964
+#: src/Admin/SettingsPage.php:982
 msgid "AI proposes new focus topics on click"
 msgstr "AI navrhuje nová sledovaná témata po kliknutí"
 
@@ -1780,8 +1884,8 @@ msgid "Grouping & check"
 msgstr "Seskupování a kontrola"
 
 #: src/Admin/SettingsPage.php:356
-#: src/Admin/SettingsPage.php:989
-#: src/Admin/StatsPage.php:980
+#: src/Admin/SettingsPage.php:997
+#: src/Admin/StatsPage.php:1096
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Příspěvky"
@@ -1791,8 +1895,8 @@ msgid "Rights & pages"
 msgstr "Práva a stránky"
 
 #: src/Admin/SettingsPage.php:359
-#: src/Admin/StatsPage.php:276
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:333
+#: src/Admin/StatsPage.php:1105
 msgid "Images"
 msgstr "Obrázky"
 
@@ -1812,8 +1916,8 @@ msgid "Filters"
 msgstr "Filtry"
 
 #: src/Admin/SettingsPage.php:362
-#: src/Admin/StatsPage.php:269
-#: src/Breaking/Banner.php:124
+#: src/Admin/StatsPage.php:326
+#: src/Breaking/Banner.php:132
 #: src/Breaking/Ticker.php:158
 #: src/Frontend/HeaderItems/breaking-ticker/options.php:19
 #: src/Frontend/HeaderTicker.php:59
@@ -1832,7 +1936,7 @@ msgid "How often a run starts: fetching feeds, grouping, checking and publishing
 msgstr "Jak často se spustí běh: stahování kanálů, seskupování, kontrola a publikování. Doporučeno: 15."
 
 #: src/Admin/SettingsPage.php:382
-#: src/Admin/SettingsPage.php:1160
+#: src/Admin/SettingsPage.php:1235
 msgid "minutes"
 msgstr "minut"
 
@@ -1873,7 +1977,7 @@ msgid "Reports further apart than this are not put into one event."
 msgstr "Zprávy vzdálenější od sebe než tato doba se nezařadí do jedné události."
 
 #: src/Admin/SettingsPage.php:387
-#: src/Admin/SettingsPage.php:1160
+#: src/Admin/SettingsPage.php:1235
 msgid "hours"
 msgstr "hodin"
 
@@ -1987,436 +2091,436 @@ msgstr "Jen pro testovací a vývojové weby. Nikdy ho nezapínejte na ostrém w
 msgid "Shows the button \"Create proposal\" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again."
 msgstr "Zobrazí tlačítko „Vytvořit návrh“ na kartě Sledovaná témata. Jeden AI hovor na kliknutí, nejvýše pět návrhů z událostí posledních 14 dnů, každý pod jednou zemí. Bez potvrzení se nic nevytvoří; zamítnutá a existující témata se už nenavrhují."
 
-#: src/Admin/SettingsPage.php:467
+#: src/Admin/SettingsPage.php:470
+msgid "The preview failed. Reload the page and try again."
+msgstr "Náhled se nezdařil. Obnovte stránku a zkuste to znovu."
+
+#: src/Admin/SettingsPage.php:483
 msgid "No setting matches your search."
 msgstr "Vašemu hledání neodpovídá žádné nastavení."
 
-#: src/Admin/SettingsPage.php:468
-#: src/Admin/SettingsPage.php:1195
+#: src/Admin/SettingsPage.php:484
+#: src/Admin/SettingsPage.php:1277
 msgid "You have unsaved changes."
 msgstr "Máte neuložené změny."
 
-#: src/Admin/SettingsPage.php:469
+#: src/Admin/SettingsPage.php:485
 msgid "Copied"
 msgstr "Zkopírováno"
 
-#: src/Admin/SettingsPage.php:470
+#: src/Admin/SettingsPage.php:486
 msgid "Choose default image"
 msgstr "Vybrat výchozí obrázek"
 
-#: src/Admin/SettingsPage.php:471
+#: src/Admin/SettingsPage.php:487
 msgid "Use this image"
 msgstr "Použít tento obrázek"
 
-#: src/Admin/SettingsPage.php:472
-#: src/Admin/SettingsPage.php:1052
+#: src/Admin/SettingsPage.php:488
+#: src/Admin/SettingsPage.php:1083
 msgid "Remove"
 msgstr "Odebrat"
 
-#: src/Admin/SettingsPage.php:473
-#: src/Admin/SettingsPage.php:1016
+#: src/Admin/SettingsPage.php:489
+#: src/Admin/SettingsPage.php:1047
 msgid "Move up"
 msgstr "Posunout nahoru"
 
-#: src/Admin/SettingsPage.php:474
-#: src/Admin/SettingsPage.php:1016
+#: src/Admin/SettingsPage.php:490
+#: src/Admin/SettingsPage.php:1047
 msgid "Move down"
 msgstr "Posunout dolů"
 
-#: src/Admin/SettingsPage.php:475
+#: src/Admin/SettingsPage.php:491
 msgid "Make a sub-section"
 msgstr "Udělat z toho podrubriku"
 
-#: src/Admin/SettingsPage.php:476
+#: src/Admin/SettingsPage.php:492
 msgid "Move out of the sub-section"
 msgstr "Přesunout z podrubriky"
 
-#: src/Admin/SettingsPage.php:477
+#: src/Admin/SettingsPage.php:493
 msgid "Add section"
 msgstr "Přidat rubriku"
 
-#: src/Admin/SettingsPage.php:478
+#: src/Admin/SettingsPage.php:494
 msgid "Section name"
 msgstr "Název rubriky"
 
-#: src/Admin/SettingsPage.php:479
+#: src/Admin/SettingsPage.php:495
 msgid "Drag to reorder"
 msgstr "Přetažením změníte pořadí"
 
-#: src/Admin/SettingsPage.php:488
+#: src/Admin/SettingsPage.php:506
 #: src/Publish/Images.php:201
 msgid "No featured images."
 msgstr "Žádné náhledové obrázky."
 
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:555
+#: src/Admin/SettingsPage.php:573
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Výchozí: %1$d (povoleno: %2$d až %3$d)."
 
-#: src/Admin/SettingsPage.php:567
-#: src/Admin/SettingsPage.php:1147
+#: src/Admin/SettingsPage.php:585
+#: src/Admin/SettingsPage.php:1222
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "zapnuto"
 
-#: src/Admin/SettingsPage.php:578
+#: src/Admin/SettingsPage.php:596
 msgid "Advanced settings"
 msgstr "Pokročilé nastavení"
 
-#: src/Admin/SettingsPage.php:578
+#: src/Admin/SettingsPage.php:596
 msgid "Reset these fields to their defaults"
 msgstr "Obnovit výchozí hodnoty těchto polí"
 
-#: src/Admin/SettingsPage.php:628
+#: src/Admin/SettingsPage.php:646
 msgid "External cron"
 msgstr "Externí cron"
 
-#: src/Admin/SettingsPage.php:628
+#: src/Admin/SettingsPage.php:646
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Tato adresa spustí běh, například ze systémového cronu nebo služby sledující dostupnost. Obsahuje tajný klíč."
 
-#: src/Admin/SettingsPage.php:629
+#: src/Admin/SettingsPage.php:647
 msgid "Copy"
 msgstr "Kopírovat"
 
-#: src/Admin/SettingsPage.php:630
+#: src/Admin/SettingsPage.php:648
 msgid "Or on the server:"
 msgstr "Nebo na serveru:"
 
-#: src/Admin/SettingsPage.php:638
+#: src/Admin/SettingsPage.php:656
 msgid "Last runs"
 msgstr "Poslední spuštění"
 
-#: src/Admin/SettingsPage.php:639
+#: src/Admin/SettingsPage.php:657
 msgid "One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column."
 msgstr "Jeden řádek na spuštění etapy, nejnovější první. Sloupec Výsledek ukazuje, co spuštění udělalo; chyby se zobrazují v posledním sloupci."
 
-#: src/Admin/SettingsPage.php:642
+#: src/Admin/SettingsPage.php:660
 msgid "No runs recorded yet."
 msgstr "Zatím nejsou zaznamenána žádná spuštění."
 
-#: src/Admin/SettingsPage.php:645
+#: src/Admin/SettingsPage.php:663
 #: src/Admin/SourcesAdmin.php:532
-#: src/Admin/StatsPage.php:811
+#: src/Admin/StatsPage.php:927
 #: src/Publish/Renderer.php:807
 #: src/Publish/Renderer.php:816
 msgid "Type"
 msgstr "Typ"
 
-#: src/Admin/SettingsPage.php:687
-#: src/Admin/SettingsPage.php:904
-#: src/Admin/SettingsPage.php:918
+#: src/Admin/SettingsPage.php:705
+#: src/Admin/SettingsPage.php:922
+#: src/Admin/SettingsPage.php:936
 #: src/Run/RunLog.php:34
 msgid "Publishing"
 msgstr "Publikování"
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:708
 msgid "Publish from"
 msgstr "Publikovat od"
 
-#: src/Admin/SettingsPage.php:690
+#: src/Admin/SettingsPage.php:708
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Příspěvky vytvořené jen z ukázek nebo metadat jsou vždy označeny. Úředně potvrzené události a aktuální zprávy se nezadržují."
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:712
 msgid "Keyword aliases"
 msgstr "Aliasy klíčových slov"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:714
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Jeden řádek na klíčové slovo: nejdřív pravopis, který zůstane, pak varianty oddělené znakem „=“ (například „USA = United States = Vereinigte Staaten“). Nové příspěvky používají první pravopis; opravný nástroj na záložce Rubriky sloučí již existující duplicity."
 
-#: src/Admin/SettingsPage.php:697
+#: src/Admin/SettingsPage.php:715
 msgid "Language of posts"
 msgstr "Jazyk příspěvků"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:701
+#: src/Admin/SettingsPage.php:719
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Jazyk tohoto webu (%s)"
 
-#: src/Admin/SettingsPage.php:706
+#: src/Admin/SettingsPage.php:724
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Shrnutí, tvrzení, názvy rubrik a popisky příspěvků se píší v tomto jazyce bez ohledu na to, jaký jazyk zdroje používají. Citace zůstávají v původním jazyce. Popisky, například hodnocení, se překládají jen pro jazyky, ke kterým má tento plugin překlad (angličtina, němčina, francouzština, španělština, italština, maďarština, polština, slovenština, chorvatština, čeština, nizozemština a portugalština); text od AI následuje libovolný jazyk."
 
-#: src/Admin/SettingsPage.php:707
+#: src/Admin/SettingsPage.php:725
 msgid "Length of posts"
 msgstr "Délka příspěvků"
 
-#: src/Admin/SettingsPage.php:707
+#: src/Admin/SettingsPage.php:725
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Počet slov je orientační pokyn pro AI, ne pevný limit. Delší texty používají jen tvrzení ze zdrojů a označují je [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:726
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Styl zobrazení"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:726
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Mění vzhled zpráv o kontrole v příspěvcích a v seznamu událostí, i u existujících příspěvků. Bloky, widgety a atribut shortcodu style=\"a\" mohou použít vlastní styl."
 
-#: src/Admin/SettingsPage.php:709
+#: src/Admin/SettingsPage.php:727
 msgid "Preview of the display styles"
 msgstr "Náhled stylů zobrazení"
 
-#: src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:732
 msgid "Author of posts"
 msgstr "Autor příspěvků"
 
-#: src/Admin/SettingsPage.php:720
+#: src/Admin/SettingsPage.php:738
 msgid "first administrator"
 msgstr "první administrátor"
 
-#: src/Admin/SettingsPage.php:727
+#: src/Admin/SettingsPage.php:745
 msgid "Different length per language"
 msgstr "Jiná délka pro každý jazyk"
 
-#: src/Admin/SettingsPage.php:729
+#: src/Admin/SettingsPage.php:747
 msgid "Overrides the length above for posts in that language."
 msgstr "Přepíše výše uvedenou délku u příspěvků v tomto jazyce."
 
-#: src/Admin/SettingsPage.php:746
+#: src/Admin/SettingsPage.php:764
 #: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Jazyk"
 
-#: src/Admin/SettingsPage.php:746
+#: src/Admin/SettingsPage.php:764
 msgid "– language –"
 msgstr "– jazyk –"
 
-#: src/Admin/SettingsPage.php:750
+#: src/Admin/SettingsPage.php:768
 msgid "Length"
 msgstr "Délka"
 
-#: src/Admin/SettingsPage.php:756
+#: src/Admin/SettingsPage.php:774
 msgid "Add language"
 msgstr "Přidat jazyk"
 
-#: src/Admin/SettingsPage.php:765
+#: src/Admin/SettingsPage.php:783
 msgid "Front page limits"
 msgstr "Limity úvodní stránky"
 
-#: src/Admin/SettingsPage.php:766
+#: src/Admin/SettingsPage.php:784
 msgid "limit posts per source and section on the posts page"
 msgstr "omezit počet příspěvků na zdroj a rubriku na stránce příspěvků"
 
-#: src/Admin/SettingsPage.php:768
+#: src/Admin/SettingsPage.php:786
 msgid "Per source"
 msgstr "Na zdroj"
 
-#: src/Admin/SettingsPage.php:769
+#: src/Admin/SettingsPage.php:787
 msgid "Per authority or police source"
 msgstr "Na úřad nebo policejní zdroj"
 
-#: src/Admin/SettingsPage.php:770
+#: src/Admin/SettingsPage.php:788
 msgid "Per section"
 msgstr "Na rubriku"
 
-#: src/Admin/SettingsPage.php:771
+#: src/Admin/SettingsPage.php:789
 msgid "Within the last days"
 msgstr "Během posledních dní"
 
-#: src/Admin/SettingsPage.php:776
+#: src/Admin/SettingsPage.php:794
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "promíchat zdroje tak, aby po sobě nenásledovaly příspěvky jednoho zdroje"
 
-#: src/Admin/SettingsPage.php:777
+#: src/Admin/SettingsPage.php:795
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Týká se jen stránky příspěvků. Příspěvky nad limit zůstávají publikované a objevují se na stránkách kategorií, ve vyhledávání a v archivech. Aktuální zprávy a příspěvky s více médii se nikdy nepočítají. 0 znamená bez limitu; zdroj může mít vlastní limit. Při použití mezipaměti stránek ji po změně těchto hodnot vymažte."
 
-#: src/Admin/SettingsPage.php:785
+#: src/Admin/SettingsPage.php:803
 msgid "Each post only once on the front page"
 msgstr "Každý příspěvek jen jednou na úvodní stránce"
 
-#: src/Admin/SettingsPage.php:786
+#: src/Admin/SettingsPage.php:804
 msgid "leave posts out that an earlier query block of the front page has already shown"
 msgstr "vynechat příspěvky, které už zobrazil dřívější blok dotazu na úvodní stránce"
 
-#: src/Admin/SettingsPage.php:787
+#: src/Admin/SettingsPage.php:805
 msgid "Works on the start page and only for query blocks that carry the additional CSS class \"fc-dedupe\". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched."
 msgstr "Funguje na úvodní stránce a jen pro bloky dotazu s dodatečnou třídou CSS „fc-dedupe“. Tyto bloky už nepotřebují pevné posuny; každý blok si zachová vlastní filtry a volná místa doplní dalšími odpovídajícími příspěvky. Neoznačené bloky dotazu, archivy a vyhledávání zůstávají nedotčené."
 
-#: src/Admin/SettingsPage.php:796
+#: src/Admin/SettingsPage.php:814
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Související zprávy"
 
-#: src/Admin/SettingsPage.php:797
+#: src/Admin/SettingsPage.php:815
 msgid "show related reports at the end of each report"
 msgstr "zobrazit související zprávy na konci každé zprávy"
 
-#: src/Admin/SettingsPage.php:798
+#: src/Admin/SettingsPage.php:816
 msgid "Number"
 msgstr "Počet"
 
-#: src/Admin/SettingsPage.php:799
+#: src/Admin/SettingsPage.php:817
 msgid "Look back (days, 0 = all)"
 msgstr "Zpětně (dny, 0 = vše)"
 
-#: src/Admin/SettingsPage.php:800
+#: src/Admin/SettingsPage.php:818
 msgid "Minimum points"
 msgstr "Minimum bodů"
 
-#: src/Admin/SettingsPage.php:801
+#: src/Admin/SettingsPage.php:819
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Vypočteno z klíčových slov, rubriky, země, sledovaného tématu a stáří příspěvků, bez volání AI. Pod minimem se nic nezobrazí. K dispozici také jako blok, shortcode [factchecker_related] a widget „Související zprávy“."
 
-#: src/Admin/SettingsPage.php:808
+#: src/Admin/SettingsPage.php:826
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "AI zařadí každou událost do jedné z těchto rubrik a, pokud nějaká sedí, do podrubriky. „Ostatní“ je vždy zahrnuto. Přetažením řádků změníte pořadí, šipkami z řádku uděláte podrubriku."
 
-#: src/Admin/SettingsPage.php:810
+#: src/Admin/SettingsPage.php:828
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Bez skriptu: jedna rubrika na řádek, podrubrika jako „Politika > Domácí“."
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:830
 msgid "Parent category"
 msgstr "Nadřazená kategorie"
 
-#: src/Admin/SettingsPage.php:820
-#: src/Admin/SettingsPage.php:932
+#: src/Admin/SettingsPage.php:838
+#: src/Admin/SettingsPage.php:950
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– žádná –"
 
-#: src/Admin/SettingsPage.php:824
+#: src/Admin/SettingsPage.php:842
 msgid "All sections are children of this category."
 msgstr "Všechny rubriky jsou potomky této kategorie."
 
-#: src/Admin/SettingsPage.php:825
+#: src/Admin/SettingsPage.php:843
 msgid "Breaking news category"
 msgstr "Kategorie aktuálních zpráv"
 
-#: src/Admin/SettingsPage.php:833
+#: src/Admin/SettingsPage.php:851
 msgid "– created automatically –"
 msgstr "– vytvořena automaticky –"
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:855
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Příspěvky o aktuálních zprávách se zařazují do této kategorie. Doba zobrazení a další nastavení aktuálních zpráv jsou na záložce Aktuální zprávy."
 
-#: src/Admin/SettingsPage.php:840
+#: src/Admin/SettingsPage.php:858
 msgid "Category levels"
 msgstr "Úrovně kategorií"
 
-#: src/Admin/SettingsPage.php:842
+#: src/Admin/SettingsPage.php:860
 msgid "Never use as section"
 msgstr "Nikdy nepoužívat jako rubriku"
 
-#: src/Admin/SettingsPage.php:844
+#: src/Admin/SettingsPage.php:862
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Jedno jméno na řádek, „*“ nahrazuje libovolný konec. Kategorie z kanálů, názvy z adres a návrhy AI s těmito názvy se nikdy nestanou podrubrikou."
 
-#: src/Admin/SettingsPage.php:847
+#: src/Admin/SettingsPage.php:865
 msgid "Progress"
 msgstr "Průběh"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:847
+#: src/Admin/SettingsPage.php:865
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "Přiřazeno %1$d z %2$d příspěvků."
 
-#: src/Admin/SettingsPage.php:873
+#: src/Admin/SettingsPage.php:891
 msgid "Standard section names"
 msgstr "Standardní názvy rubrik"
 
-#: src/Admin/SettingsPage.php:874
+#: src/Admin/SettingsPage.php:892
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Tyto názvy znamenají v každém jazyce stejnou rubriku, takže „Sports“ a „Sport“ se nikdy nestanou dvěma kategoriemi. Druhý sloupec ukazuje vaši kategorii pro daný název. Chcete-li sloučit již existující duplicitní kategorie, použijte níže „Sloučit duplicitní rubriky“."
 
-#: src/Admin/SettingsPage.php:875
+#: src/Admin/SettingsPage.php:893
 msgid "Recognised names"
 msgstr "Rozpoznané názvy"
 
-#: src/Admin/SettingsPage.php:875
+#: src/Admin/SettingsPage.php:893
 msgid "Your category"
 msgstr "Vaše kategorie"
 
-#: src/Admin/SettingsPage.php:878
+#: src/Admin/SettingsPage.php:896
 msgid "none yet"
 msgstr "zatím žádná"
 
-#: src/Admin/SettingsPage.php:897
+#: src/Admin/SettingsPage.php:915
 msgid "Groups, rights and default pages"
 msgstr "Skupiny, práva a výchozí stránky"
 
-#: src/Admin/SettingsPage.php:898
+#: src/Admin/SettingsPage.php:916
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Publikování: při „ručním schválení“ nové příspěvky rubriky čekají jako „Čeká na schválení“; kdo příspěvek publikuje, stane se jeho autorem a skupiny s právem publikovat dostanou upozornění e-mailem. Aktuální zprávy se nikdy nezadržují. Podrubrika se řídí nadřazenou rubrikou."
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:917
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Pro každou rubriku můžete omezit, které skupiny (uživatelské role) vidí její události, kontrolují je a publikují její příspěvky. Rubrika bez záznamu se řídí nadřazenou rubrikou; bez jakéhokoli záznamu vidí události každý s přístupem k pluginu, kontrolovat mohou jen administrátoři a publikování se řídí WordPressem. Administrátoři smějí vždy vše. Změny seznamu rubrik na záložce Rubriky se zde projeví po uložení."
 
-#: src/Admin/SettingsPage.php:900
-#: src/Admin/StatsPage.php:573
-#: src/Admin/StatsPage.php:694
-#: src/Admin/StatsPage.php:788
-#: src/Admin/StatsPage.php:839
-#: src/Admin/StatsPage.php:938
-#: src/Display/EventList.php:517
-#: src/Display/Sidebar.php:440
+#: src/Admin/SettingsPage.php:918
+#: src/Admin/StatsPage.php:689
+#: src/Admin/StatsPage.php:810
+#: src/Admin/StatsPage.php:904
+#: src/Admin/StatsPage.php:955
+#: src/Admin/StatsPage.php:1054
+#: src/Display/EventList.php:545
+#: src/Display/Sidebar.php:443
 #: src/Frontend/HeaderItems/HeaderSearch.php:85
 #: assets/home-feed-block.js:99
 msgid "Section"
 msgstr "Rubrika"
 
-#: src/Admin/SettingsPage.php:904
+#: src/Admin/SettingsPage.php:922
 msgid "Default page"
 msgstr "Výchozí stránka"
 
-#: src/Admin/SettingsPage.php:920
+#: src/Admin/SettingsPage.php:938
 msgid "– as parent section –"
 msgstr "– jako nadřazená rubrika –"
 
-#: src/Admin/SettingsPage.php:921
+#: src/Admin/SettingsPage.php:939
 msgid "automatic"
 msgstr "automaticky"
 
-#: src/Admin/SettingsPage.php:922
+#: src/Admin/SettingsPage.php:940
 msgid "manual approval"
 msgstr "ruční schválení"
 
-#: src/Admin/SettingsPage.php:949
+#: src/Admin/SettingsPage.php:967
 msgid "Create page with the events of this section"
 msgstr "Vytvořit stránku s událostmi této rubriky"
 
-#: src/Admin/SettingsPage.php:953
+#: src/Admin/SettingsPage.php:971
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "Výchozí stránka nahrazuje archiv kategorie rubriky všude, kam na ni plugin odkazuje."
 
-#: src/Admin/SettingsPage.php:960
+#: src/Admin/SettingsPage.php:978
 msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
 msgstr "Sledované téma shromažďuje události velkého tématu (konflikt, volby) na vlastní stránce. Pravidla klíčových slov přiřazují nové příspěvky automaticky; příspěvek může patřit do více sledovaných témat. Jedno zobrazíte blokem nebo shortcodem [factchecker_focus slug=\"…\"], probíhající pomocí [factchecker_focus_running]."
 
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:979
 msgid "Manage focus topics"
 msgstr "Spravovat sledovaná témata"
 
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:979
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Přiřadit stávající příspěvky podle pravidel (nejdřív náhled)"
 
-#: src/Admin/SettingsPage.php:969
-msgid "Suggestions of the AI"
-msgstr "Návrhy AI"
+#: src/Admin/SettingsPage.php:994
+msgid "No focus topics yet."
+msgstr "Zatím žádná sledovaná témata."
 
-#: src/Admin/SettingsPage.php:969
-msgid "Post"
-msgstr "Příspěvek"
-
-#: src/Admin/SettingsPage.php:969
-#: src/Admin/SettingsPage.php:989
-#: src/Display/Sidebar.php:443
+#: src/Admin/SettingsPage.php:997
+#: src/Display/Sidebar.php:446
 #: src/Focus/Focus.php:55
 #: src/Focus/Menu.php:100
 #: src/Focus/Reassign.php:535
+#: src/Focus/Suggest.php:210
 #: src/Frontend/HeaderItems/HeaderSearch.php:95
 #: assets/focus-block.js:99
 #: assets/focus-block.js:117
@@ -2424,189 +2528,244 @@ msgstr "Příspěvek"
 msgid "Focus topic"
 msgstr "Sledované téma"
 
-#: src/Admin/SettingsPage.php:973
-#: src/Focus/Proposals.php:706
-msgid "Reject"
-msgstr "Zamítnout"
-
-#: src/Admin/SettingsPage.php:986
-msgid "No focus topics yet."
-msgstr "Zatím žádná sledovaná témata."
-
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1000
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:167
 msgid "closed"
 msgstr "uzavřeno"
 
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1000
 #: src/Focus/Focus.php:126
 #: src/Focus/Page.php:167
 msgid "running"
 msgstr "probíhá"
 
-#: src/Admin/SettingsPage.php:1005
+#: src/Admin/SettingsPage.php:1013
+msgid "Own list: order or switches differ from the preset above. The list counts."
+msgstr "Vlastní seznam: pořadí nebo přepínače se liší od předvolby výše. Rozhoduje seznam."
+
+#: src/Admin/SettingsPage.php:1014
+msgid "The list matches the preset above."
+msgstr "Seznam odpovídá předvolbě výše."
+
+#: src/Admin/SettingsPage.php:1035
 msgid "only with approved image rights"
 msgstr "jen se schválenými právy k obrázkům"
 
-#: src/Admin/SettingsPage.php:1006
+#: src/Admin/SettingsPage.php:1036
 msgid "free image, with author and licence"
 msgstr "volný obrázek, s autorem a licencí"
 
-#: src/Admin/SettingsPage.php:1007
+#: src/Admin/SettingsPage.php:1037
 msgid "marked as AI-generated"
 msgstr "označeno jako vygenerované AI"
 
-#: src/Admin/SettingsPage.php:1008
+#: src/Admin/SettingsPage.php:1038
 msgid "image of a focus topic the post belongs to"
 msgstr "obrázek sledovaného tématu, ke kterému příspěvek patří"
 
-#: src/Admin/SettingsPage.php:1010
+#: src/Admin/SettingsPage.php:1040
 msgid "Order of the image sources"
 msgstr "Pořadí zdrojů obrázků"
 
-#: src/Admin/SettingsPage.php:1019
+#: src/Admin/SettingsPage.php:1050
 msgid "always at the end"
 msgstr "vždy na konci"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1032
+#: src/Admin/SettingsPage.php:1063
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Obrázky z AI: připraveno, hlavní poskytovatel %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1033
+#: src/Admin/SettingsPage.php:1064
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Obrázky z AI: nelze. V části Připojení nastavte obrazové připojení (fal.ai nebo OpenAI Images) s klíčem a limitem."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:1036
+#: src/Admin/SettingsPage.php:1067
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Poslední chyba (%1$s): %2$s"
 
-#: src/Admin/SettingsPage.php:1038
+#: src/Admin/SettingsPage.php:1069
 msgid "Featured image"
 msgstr "Náhledový obrázek"
 
-#: src/Admin/SettingsPage.php:1038
+#: src/Admin/SettingsPage.php:1069
 msgid "A preset fills in the list below; the list is what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
 msgstr "Předvolba vyplní seznam níže; rozhoduje seznam. Obrázky zdrojů se zobrazují s uvedením zdroje; autorská práva zůstávají majiteli, v případě potřeby je u zdroje vypněte. Obrázky AI potřebují obrazové připojení s klíčem a limitem, jsou označeny jako vygenerované AI v alternativním textu a popisku a nikdy nezobrazují skutečné osoby ani události. Obrázek, který nastavíte sami, se nikdy nenahradí."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1042
+#: src/Admin/SettingsPage.php:1073
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons: připraveno (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1043
+#: src/Admin/SettingsPage.php:1074
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons: není nastaveno. Přidejte připojení „Vyhledávání obrázků“ v části Připojení."
 
-#: src/Admin/SettingsPage.php:1044
+#: src/Admin/SettingsPage.php:1075
 msgid "Free images from Wikimedia Commons"
 msgstr "Svobodné obrázky z Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:1045
+#: src/Admin/SettingsPage.php:1076
 msgid "Contact address"
 msgstr "Kontaktní adresa"
 
-#: src/Admin/SettingsPage.php:1051
+#: src/Admin/SettingsPage.php:1082
 msgid "Default featured image"
 msgstr "Výchozí náhledový obrázek"
 
-#: src/Admin/SettingsPage.php:1052
+#: src/Admin/SettingsPage.php:1083
 msgid "Choose image"
 msgstr "Vybrat obrázek"
 
-#: src/Admin/SettingsPage.php:1054
+#: src/Admin/SettingsPage.php:1085
 msgid "Built-in default image"
 msgstr "Vestavěný výchozí obrázek"
 
-#: src/Admin/SettingsPage.php:1060
+#: src/Admin/SettingsPage.php:1091
 msgid "None"
 msgstr "Žádný"
 
-#: src/Admin/SettingsPage.php:1061
+#: src/Admin/SettingsPage.php:1092
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Neutrální obrázky dodávané s pluginem: žádná fotografie, žádný text, žádné osoby. Použijí se, když výše není vybrán žádný výchozí obrázek."
 
-#: src/Admin/SettingsPage.php:1070
+#: src/Admin/SettingsPage.php:1101
 msgid "Rules for all sources"
 msgstr "Pravidla pro všechny zdroje"
 
-#: src/Admin/SettingsPage.php:1076
+#: src/Admin/SettingsPage.php:1107
 msgid "External services (optional)"
 msgstr "Externí služby (volitelné)"
 
-#: src/Admin/SettingsPage.php:1078
+#: src/Admin/SettingsPage.php:1109
 msgid "Enter - to remove a saved key."
 msgstr "Zadejte - pro odebrání uloženého klíče."
 
-#: src/Admin/SettingsPage.php:1089
+#: src/Admin/SettingsPage.php:1120
 msgid "Newest report at most this many minutes old"
 msgstr "Nejnovější zpráva nejvýše tolik minut stará"
 
-#: src/Admin/SettingsPage.php:1090
+#: src/Admin/SettingsPage.php:1121
 msgid "Second source within this many minutes"
 msgstr "Druhý zdroj do tolika minut"
 
-#: src/Admin/SettingsPage.php:1091
+#: src/Admin/SettingsPage.php:1122
 msgid "Event began at most this many hours ago"
 msgstr "Událost začala nejvýše před tolika hodinami"
 
-#: src/Admin/SettingsPage.php:1092
+#: src/Admin/SettingsPage.php:1123
 msgid "Show as breaking news for this many hours"
 msgstr "Zobrazovat jako aktuální zprávu tolik hodin"
 
-#: src/Admin/SettingsPage.php:1093
+#: src/Admin/SettingsPage.php:1124
 msgid "At least this many outlets (except when marked)"
 msgstr "Alespoň tolik médií (kromě označených)"
 
-#: src/Admin/SettingsPage.php:1094
+#: src/Admin/SettingsPage.php:1125
 msgid "At most this many breaking news per day"
 msgstr "Nejvýše tolik aktuálních zpráv za den"
 
-#: src/Admin/SettingsPage.php:1095
+#: src/Admin/SettingsPage.php:1126
 msgid "At least this many minutes apart"
 msgstr "Alespoň tolik minut od sebe"
 
-#: src/Admin/SettingsPage.php:1144
+#: src/Admin/SettingsPage.php:1138
+msgid "Words that mark a report as breaking news"
+msgstr "Slova, která označují zprávu jako aktuální zprávu"
+
+#: src/Admin/SettingsPage.php:1139
+msgid "One term per line; a trailing * matches any ending. One of these words makes a report breaking news even from a single source."
+msgstr "Jeden výraz na řádek; * na konci odpovídá libovolné koncovce. Jedno z těchto slov dělá zprávu aktuální zprávou i z jediného zdroje."
+
+#: src/Admin/SettingsPage.php:1142
+msgid "Deaths: words in a headline"
+msgstr "Úmrtí: slova v titulku"
+
+#: src/Admin/SettingsPage.php:1143
+msgid "A report with one of these words counts as a death report. Add \"verstorben\" and \"gestorben\" here to let them count without an office."
+msgstr "Zpráva s jedním z těchto slov se počítá jako zpráva o úmrtí. Přidejte sem \"verstorben\" a \"gestorben\", aby se počítaly i bez úřadu."
+
+#: src/Admin/SettingsPage.php:1146
+msgid "Severe events: words in a headline"
+msgstr "Závažné události: slova v titulku"
+
+#: src/Admin/SettingsPage.php:1147
+msgid "Storms, attacks, accidents and similar events. One term per line; a trailing * matches any ending."
+msgstr "Bouře, útoky, nehody a podobné události. Jeden výraz na řádek; * na konci odpovídá libovolné koncovce."
+
+#: src/Admin/SettingsPage.php:1150
+msgid "Top office: offices and roles"
+msgstr "Hlavní úřad: úřady a role"
+
+#: src/Admin/SettingsPage.php:1151
+msgid "Together with a change word below, these offices make a report breaking news. One term per line; a trailing * matches any ending."
+msgstr "Spolu se slovem změny níže dělají tyto úřady ze zprávy aktuální zprávu. Jeden výraz na řádek; * na konci odpovídá libovolné koncovce."
+
+#: src/Admin/SettingsPage.php:1154
+msgid "Prominent people: additional roles and categories"
+msgstr "Významné osoby: další role a kategorie"
+
+#: src/Admin/SettingsPage.php:1155
+msgid "One term per line, for example \"Schauspieler\", \"Sänger\", \"Sportler\" or \"Promi\". Together with a change word such as \"gestorben\" a report about them becomes breaking news. Empty keeps the rule as before."
+msgstr "Jeden výraz na řádek, například \"Schauspieler\", \"Sänger\", \"Sportler\" nebo \"Promi\". Spolu se slovem změny, jako \"gestorben\", se zpráva o nich stane aktuální zprávou. Prázdné ponechá pravidlo jako dosud."
+
+#: src/Admin/SettingsPage.php:1158
+msgid "Top office and prominent people: changes"
+msgstr "Hlavní úřad a významné osoby: změny"
+
+#: src/Admin/SettingsPage.php:1159
+msgid "Resignation, dismissal, death and similar changes. One term per line; a trailing * matches any ending."
+msgstr "Odstoupení, odvolání, smrt a podobné změny. Jeden výraz na řádek; * na konci odpovídá libovolné koncovce."
+
+#: src/Admin/SettingsPage.php:1162
+msgid "Urgent events in the region: words in a headline"
+msgstr "Naléhavé události v regionu: slova v titulku"
+
+#: src/Admin/SettingsPage.php:1163
+msgid "Needs a place from the region list and one of these words. One term per line; a trailing * matches any ending."
+msgstr "Vyžaduje místo ze seznamu regionů a jedno z těchto slov. Jeden výraz na řádek; * na konci odpovídá libovolné koncovce."
+
+#: src/Admin/SettingsPage.php:1219
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Aktuální zpráva se publikuje okamžitě jako příspěvek s poznámkou „Probíhá kontrola“, v kategorii „Aktuální zprávy“ a v liště. Její kontrola AI jde na řadu první. Označení po nastaveném počtu hodin skončí, příspěvek zůstane. Počítají se jen události, které začaly nedávno. Aktuální kanály označte u zdroje."
 
-#: src/Admin/SettingsPage.php:1146
+#: src/Admin/SettingsPage.php:1221
 msgid "Detection"
 msgstr "Rozpoznávání"
 
-#: src/Admin/SettingsPage.php:1149
+#: src/Admin/SettingsPage.php:1224
 msgid "Region"
 msgstr "Region"
 
-#: src/Admin/SettingsPage.php:1151
+#: src/Admin/SettingsPage.php:1226
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Místa, země a instituce vašeho regionu, jedno na řádek; koncová * nahrazuje libovolný konec. Naléhavé události tam (bouřky, výpadky proudu, velké mimořádné události …) se stanou aktuálními zprávami už od minimálního počtu médií. Prázdné pole pravidlo vypne."
 
-#: src/Admin/SettingsPage.php:1152
+#: src/Admin/SettingsPage.php:1227
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Běžící řádek"
 
-#: src/Admin/SettingsPage.php:1153
+#: src/Admin/SettingsPage.php:1228
 msgid "show as a scrolling line below the header of every page"
 msgstr "zobrazit jako posouvající se řádek pod záhlavím každé stránky"
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1229
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Jinak kdekoli pomocí bloku „Aktuální zprávy“ nebo shortcodu [factchecker_breaking]; přidáním style=\"ticker\" se tam zobrazí posouvající se řádek."
 
-#: src/Admin/SettingsPage.php:1179
+#: src/Admin/SettingsPage.php:1261
 msgid "Search settings"
 msgstr "Hledat v nastavení"
 
-#: src/Admin/SettingsPage.php:1179
+#: src/Admin/SettingsPage.php:1261
 msgid "Search settings …"
 msgstr "Hledat v nastavení …"
 
@@ -2615,8 +2774,8 @@ msgid "One rule per line: \"keyword: text\", \"section: name\", \"language: de\"
 msgstr "Jedno pravidlo na řádek: „keyword: text“, „section: název“, „language: de“ nebo „age: 7d“ (h, d, w). Počáteční mínus vylučuje: „-keyword: horoskop“. Více pravidel zahrnutí stejného druhu jsou alternativy, různé druhy musí platit všechny; jakékoli pravidlo vyloučení položku vyřadí. Položky bez rubriky, jazyka nebo data se pravidly o nich nevyřazují. Řádky začínající # jsou komentáře. Pravidla se použijí při stahování kanálů."
 
 #: src/Admin/SourcesAdmin.php:93
-#: src/Admin/SourcesAdmin.php:964
-#: src/Admin/StatsPage.php:338
+#: src/Admin/SourcesAdmin.php:997
+#: src/Admin/StatsPage.php:395
 #: src/Sources/Folders.php:33
 msgid "All folders"
 msgstr "Všechny složky"
@@ -2640,12 +2799,12 @@ msgid "Not fetched for a day"
 msgstr "Nestaženo celý den"
 
 #: src/Admin/SourcesAdmin.php:244
-#: src/Admin/StatsPage.php:342
+#: src/Admin/StatsPage.php:399
 msgid "All languages"
 msgstr "Všechny jazyky"
 
 #: src/Admin/SourcesAdmin.php:245
-#: src/Admin/StatsPage.php:346
+#: src/Admin/StatsPage.php:403
 msgid "All countries"
 msgstr "Všechny země"
 
@@ -2687,7 +2846,7 @@ msgstr "Vynulovat chyby stahování"
 
 #: src/Admin/SourcesAdmin.php:375
 #: src/Admin/SourcesAdmin.php:387
-#: src/Admin/SourcesAdmin.php:556
+#: src/Admin/SourcesAdmin.php:559
 msgid "Filter rules"
 msgstr "Pravidla filtru"
 
@@ -2696,7 +2855,7 @@ msgid "– leave unchanged –"
 msgstr "– beze změny –"
 
 #: src/Admin/SourcesAdmin.php:402
-#: src/Admin/SourcesAdmin.php:825
+#: src/Admin/SourcesAdmin.php:858
 #: src/Connectors/Admin.php:553
 msgid "off"
 msgstr "vypnuto"
@@ -2707,7 +2866,7 @@ msgid "Load article text"
 msgstr "Načítat text článku"
 
 #: src/Admin/SourcesAdmin.php:416
-#: src/Admin/SourcesAdmin.php:543
+#: src/Admin/SourcesAdmin.php:546
 msgid "Fetch interval (minutes)"
 msgstr "Interval stahování (minuty)"
 
@@ -2725,7 +2884,7 @@ msgstr[1] "Aktualizovány %d zdroje."
 msgstr[2] "Aktualizováno %d zdrojů."
 
 #: src/Admin/SourcesAdmin.php:471
-#: src/Admin/SourcesAdmin.php:858
+#: src/Admin/SourcesAdmin.php:891
 msgid "Import and export sources"
 msgstr "Import a export zdrojů"
 
@@ -2762,7 +2921,7 @@ msgid "Language (e.g. de)"
 msgstr "Jazyk (např. de)"
 
 #: src/Admin/SourcesAdmin.php:530
-#: src/Admin/StatsPage.php:810
+#: src/Admin/StatsPage.php:926
 #: src/Publish/Renderer.php:816
 msgid "Funding"
 msgstr "Financování"
@@ -2776,143 +2935,151 @@ msgid "Alert feeds are collected but not grouped, not counted as breaking news a
 msgstr "Výstražné kanály se sbírají, ale neseskupují se, nepočítají se jako aktuální zprávy a nekontrolují se."
 
 #: src/Admin/SourcesAdmin.php:537
-#: src/Admin/SourcesAdmin.php:888
+msgid "CAP alert level for breaking news"
+msgstr "Úroveň výstrahy CAP pro aktuální zprávy"
+
+#: src/Admin/SourcesAdmin.php:539
+msgid "Applies to sources of type CAP. Alerts at this level count as breaking news; Moderate and Minor never do."
+msgstr "Platí pro zdroje typu CAP. Výstrahy této úrovně se počítají jako aktuální zprávy; Moderate a Minor nikdy."
+
+#: src/Admin/SourcesAdmin.php:540
+#: src/Admin/SourcesAdmin.php:921
 msgid "Terms of use"
 msgstr "Podmínky použití"
 
-#: src/Admin/SourcesAdmin.php:541
+#: src/Admin/SourcesAdmin.php:544
 msgid "Press council"
 msgstr "Tisková rada"
 
-#: src/Admin/SourcesAdmin.php:544
+#: src/Admin/SourcesAdmin.php:547
 msgid "Front page limit"
 msgstr "Limit úvodní stránky"
 
-#: src/Admin/SourcesAdmin.php:544
+#: src/Admin/SourcesAdmin.php:547
 #: src/Display/EventsWidget.php:96
 msgid "default"
 msgstr "výchozí"
 
-#: src/Admin/SourcesAdmin.php:544
+#: src/Admin/SourcesAdmin.php:547
 msgid "At most this many recent posts of this source on the front page. Empty uses the setting of the Posts tab, 0 means no limit."
 msgstr "Nejvýše tolik nejnovějších příspěvků tohoto zdroje na úvodní stránce. Prázdné použije nastavení ze záložky Příspěvky, 0 znamená bez limitu."
 
-#: src/Admin/SourcesAdmin.php:545
+#: src/Admin/SourcesAdmin.php:548
 msgid "– automatic –"
 msgstr "– automaticky –"
 
-#: src/Admin/SourcesAdmin.php:549
+#: src/Admin/SourcesAdmin.php:552
 msgid "Fixed section"
 msgstr "Pevná rubrika"
 
-#: src/Admin/SourcesAdmin.php:551
+#: src/Admin/SourcesAdmin.php:554
 msgid "Posts from events in which this source reports go to this section. \"Automatic\" lets the feed categories, the address and the AI decide."
 msgstr "Příspěvky z událostí, o kterých tento zdroj informuje, jdou do této rubriky. „Automaticky“ nechá rozhodnout kategorie z kanálu, adresu a AI."
 
-#: src/Admin/SourcesAdmin.php:552
+#: src/Admin/SourcesAdmin.php:555
 #: src/Admin/SourcesDrawer.php:172
 msgid "Image rights"
 msgstr "Práva k obrázku"
 
-#: src/Admin/SourcesAdmin.php:554
+#: src/Admin/SourcesAdmin.php:557
 msgid "Only sources with approved image rights supply the featured image; unknown and blocked sources supply none. This replaces the old \"no images\" switch."
 msgstr "Obrázek náhledu dodávají pouze zdroje se schválenými právy k obrázku; neznámé a zablokované zdroje nedodají žádný. Nahrazuje to starý přepínač „žádné obrázky“."
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "Options"
 msgstr "Možnosti"
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "active"
 msgstr "aktivní"
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "Load the article text from the linked page when the feed only has teasers"
 msgstr "Načíst text článku z odkazované stránky, když kanál obsahuje jen ukázky"
 
-#: src/Admin/SourcesAdmin.php:555
+#: src/Admin/SourcesAdmin.php:558
 msgid "Breaking feed: every new report from it counts as breaking news"
 msgstr "Aktuální kanál: každá nová zpráva z něj se počítá jako aktuální zpráva"
 
-#: src/Admin/SourcesAdmin.php:560
+#: src/Admin/SourcesAdmin.php:563
 msgid "Owner, funding, type, country and press council are verifiable facts about the source. Factchecker uses them to show how broadly an event is covered and does not assign sources to a political camp."
 msgstr "Vlastník, financování, typ, země a tisková rada jsou ověřitelná fakta o zdroji. Factchecker je používá k zobrazení, jak široce je událost pokryta, a nezařazuje zdroje do politického tábora."
 
 #. translators: 1: articles with full text, 2: only teaser, 3: only metadata
-#: src/Admin/SourcesAdmin.php:580
+#: src/Admin/SourcesAdmin.php:583
 #, php-format
 msgid "Latest articles: %1$d full text, %2$d teaser only, %3$d metadata only."
 msgstr "Nejnovější články: %1$d celý text, %2$d jen ukázka, %3$d jen metadata."
 
 #. translators: 1: successful downloads, 2: all downloads
-#: src/Admin/SourcesAdmin.php:601
+#: src/Admin/SourcesAdmin.php:604
 #, php-format
 msgid "Article text: works (%1$d of %2$d pages)."
 msgstr "Text článku: funguje (%1$d z %2$d stránek)."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:604
+#: src/Admin/SourcesAdmin.php:607
 #, php-format
 msgid "Article text: only partly (%1$d of %2$d pages)%3$s."
 msgstr "Text článku: jen částečně (%1$d z %2$d stránek)%3$s."
 
 #. translators: 1: successful downloads, 2: all downloads, 3: main reason
-#: src/Admin/SourcesAdmin.php:607
+#: src/Admin/SourcesAdmin.php:610
 #, php-format
 msgid "Article text: does not work (%1$d of %2$d pages)%3$s. The feed text is used instead."
 msgstr "Text článku: nefunguje (%1$d z %2$d stránek)%3$s. Místo něj se použije text z kanálu."
 
-#: src/Admin/SourcesAdmin.php:609
+#: src/Admin/SourcesAdmin.php:612
 msgid "Article text: not enough pages tried yet."
 msgstr "Text článku: zatím vyzkoušeno málo stránek."
 
-#: src/Admin/SourcesAdmin.php:623
+#: src/Admin/SourcesAdmin.php:626
 msgid "Reliability"
 msgstr "Spolehlivost"
 
-#: src/Admin/SourcesAdmin.php:623
+#: src/Admin/SourcesAdmin.php:626
 msgid "Classification"
 msgstr "Klasifikace"
 
-#: src/Admin/SourcesAdmin.php:627
+#: src/Admin/SourcesAdmin.php:630
 msgid "Secured sources are official primary sources such as police, authorities, courts or statistics offices. What a secured source confirms counts as proven in the check; if other media contradict it, this is marked."
 msgstr "Zajištěné zdroje jsou oficiální primární zdroje, například policie, úřady, soudy nebo statistické úřady. To, co zajištěný zdroj potvrdí, se při kontrole počítá jako prokázané; pokud mu jiná média odporují, je to označeno."
 
-#: src/Admin/SourcesAdmin.php:628
+#: src/Admin/SourcesAdmin.php:631
 msgid "e.g. state police, official press releases"
 msgstr "např. zemská policie, oficiální tiskové zprávy"
 
-#: src/Admin/SourcesAdmin.php:630
+#: src/Admin/SourcesAdmin.php:633
 #: src/Admin/SourcesDrawer.php:267
 msgid "Only administrators can change the classification."
 msgstr "Klasifikaci mohou měnit jen administrátoři."
 
-#: src/Admin/SourcesAdmin.php:634
+#: src/Admin/SourcesAdmin.php:637
 msgid "Changes"
 msgstr "Změny"
 
-#: src/Admin/SourcesAdmin.php:687
+#: src/Admin/SourcesAdmin.php:705
 #: src/Admin/SourcesDrawer.php:192
 msgid "Not fetched yet."
 msgstr "Zatím nestaženo."
 
 #. translators: 1: time, 2: items in feed, 3: new items
-#: src/Admin/SourcesAdmin.php:694
+#: src/Admin/SourcesAdmin.php:712
 #, php-format
 msgid "Last fetch %1$s: %2$d items, %3$d of them new."
 msgstr "Poslední stažení %1$s: %2$d položek, z toho %3$d nových."
 
-#: src/Admin/SourcesAdmin.php:699
+#: src/Admin/SourcesAdmin.php:717
 msgid "Error:"
 msgstr "Chyba:"
 
-#: src/Admin/SourcesAdmin.php:699
+#: src/Admin/SourcesAdmin.php:717
 msgid "Fetch failed:"
 msgstr "Stažení selhalo:"
 
 #. translators: %d: failed fetches in a row
-#: src/Admin/SourcesAdmin.php:699
-#: src/Admin/SourcesAdmin.php:816
+#: src/Admin/SourcesAdmin.php:717
+#: src/Admin/SourcesAdmin.php:849
 #, php-format
 msgid "%d failure in a row"
 msgid_plural "%d failures in a row"
@@ -2920,129 +3087,124 @@ msgstr[0] "%d selhání v řadě"
 msgstr[1] "%d selhání v řadě"
 msgstr[2] "%d selhání v řadě"
 
-#: src/Admin/SourcesAdmin.php:749
+#: src/Admin/SourcesAdmin.php:769
 msgid "\"Secured\" needs a reason. The classification was not changed."
 msgstr "„Zajištěný“ vyžaduje důvod. Klasifikace nebyla změněna."
 
-#: src/Admin/SourcesAdmin.php:771
+#: src/Admin/SourcesAdmin.php:804
 msgid "Feed"
 msgstr "Kanál"
 
-#: src/Admin/SourcesAdmin.php:772
+#: src/Admin/SourcesAdmin.php:805
 msgid "Last fetch"
 msgstr "Poslední stažení"
 
-#: src/Admin/SourcesAdmin.php:773
+#: src/Admin/SourcesAdmin.php:806
 msgid "Stored reports"
 msgstr "Uložené zprávy"
 
-#: src/Admin/SourcesAdmin.php:774
+#: src/Admin/SourcesAdmin.php:807
 msgid "Article text"
 msgstr "Text článku"
 
-#: src/Admin/SourcesAdmin.php:775
+#: src/Admin/SourcesAdmin.php:808
 #: src/Admin/SourcesDrawer.php:86
 #: src/Help/View.php:89
 msgid "Details"
 msgstr "Podrobnosti"
 
-#: src/Admin/SourcesAdmin.php:795
-#: src/Admin/SourcesAdmin.php:804
-msgid "inactive"
-msgstr "neaktivní"
-
-#: src/Admin/SourcesAdmin.php:805
+#: src/Admin/SourcesAdmin.php:838
 msgid "not fetched yet"
 msgstr "zatím nestaženo"
 
-#: src/Admin/SourcesAdmin.php:806
+#: src/Admin/SourcesAdmin.php:839
 #: src/Admin/SourcesDrawer.php:197
 msgid "error"
 msgstr "chyba"
 
-#: src/Admin/SourcesAdmin.php:807
+#: src/Admin/SourcesAdmin.php:840
 msgid "last fetch failed"
 msgstr "poslední stažení selhalo"
 
-#: src/Admin/SourcesAdmin.php:808
+#: src/Admin/SourcesAdmin.php:841
 msgid "not fetched for a long time"
 msgstr "dlouho nestaženo"
 
-#: src/Admin/SourcesAdmin.php:809
+#: src/Admin/SourcesAdmin.php:842
 msgid "ok"
 msgstr "ok"
 
-#: src/Admin/SourcesAdmin.php:818
+#: src/Admin/SourcesAdmin.php:851
 msgid "Fetch failed, trying again"
 msgstr "Stažení selhalo, zkouší se znovu"
 
 #. translators: %d: new items
-#: src/Admin/SourcesAdmin.php:820
+#: src/Admin/SourcesAdmin.php:853
 #, php-format
 msgid "%d new"
 msgstr "%d nových"
 
-#: src/Admin/SourcesAdmin.php:842
+#: src/Admin/SourcesAdmin.php:875
 #: src/Publish/Renderer.php:720
 #: src/Publish/Renderer.php:826
 msgid "secured"
 msgstr "zajištěný"
 
-#: src/Admin/SourcesAdmin.php:864
-#: src/Admin/SourcesAdmin.php:874
+#: src/Admin/SourcesAdmin.php:897
+#: src/Admin/SourcesAdmin.php:907
 msgid "Import"
 msgstr "Import"
 
-#: src/Admin/SourcesAdmin.php:865
+#: src/Admin/SourcesAdmin.php:898
 msgid "Paste feed addresses or normal web pages (one per line) or upload an OPML file from a feed reader or a Factchecker export (OPML or JSON, with all settings). For web pages Factchecker finds the announced feed itself. Feeds that already exist are skipped unless you choose to overwrite them. There is no limit."
 msgstr "Vložte adresy kanálů nebo běžných webových stránek (jednu na řádek) nebo nahrajte soubor OPML ze čtečky kanálů či exportu Factcheckeru (OPML nebo JSON, se všemi nastaveními). U webových stránek si Factchecker ohlášený kanál najde sám. Již existující kanály se přeskočí, pokud nezvolíte jejich přepsání. Není žádný limit."
 
-#: src/Admin/SourcesAdmin.php:869
-#: src/Admin/WebSourcesAdmin.php:113
+#: src/Admin/SourcesAdmin.php:902
+#: src/Admin/WebSourcesAdmin.php:114
 msgid "Addresses"
 msgstr "Adresy"
 
-#: src/Admin/SourcesAdmin.php:870
+#: src/Admin/SourcesAdmin.php:903
 msgid "OPML file"
 msgstr "Soubor OPML"
 
-#: src/Admin/SourcesAdmin.php:871
+#: src/Admin/SourcesAdmin.php:904
 msgid "Overwrite existing sources with the settings from the file (only for Factchecker exports)"
 msgstr "Přepsat existující zdroje nastavením ze souboru (jen pro exporty Factcheckeru)"
 
-#: src/Admin/SourcesAdmin.php:872
-#: src/Admin/SourcesAdmin.php:958
+#: src/Admin/SourcesAdmin.php:905
+#: src/Admin/SourcesAdmin.php:991
 #: src/Admin/SourcesDrawer.php:162
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Složka"
 
-#: src/Admin/SourcesAdmin.php:872
+#: src/Admin/SourcesAdmin.php:905
 msgid "optional, e.g. Austria"
 msgstr "volitelné, např. Rakousko"
 
-#: src/Admin/SourcesAdmin.php:872
+#: src/Admin/SourcesAdmin.php:905
 msgid "Folders from an OPML file are created automatically."
 msgstr "Složky ze souboru OPML se vytvoří automaticky."
 
-#: src/Admin/SourcesAdmin.php:873
+#: src/Admin/SourcesAdmin.php:906
 msgid "Load article text from linked pages"
 msgstr "Načítat text článku z odkazovaných stránek"
 
-#: src/Admin/SourcesAdmin.php:885
+#: src/Admin/SourcesAdmin.php:918
 msgid "Ready-made source lists"
 msgstr "Hotové seznamy zdrojů"
 
-#: src/Admin/SourcesAdmin.php:886
+#: src/Admin/SourcesAdmin.php:919
 msgid "Researched feeds of authorities and news agencies, with owner, funding, country and classification. Official sources are marked as secured. Sources you already have are not changed. You can delete or deactivate every source afterwards."
 msgstr "Prozkoumané kanály úřadů a zpravodajských agentur s vlastníkem, financováním, zemí a zařazením. Oficiální zdroje jsou označeny jako zabezpečené. Zdroje, které již máte, se nemění. Každý zdroj můžete poté smazat nebo deaktivovat."
 
-#: src/Admin/SourcesAdmin.php:887
+#: src/Admin/SourcesAdmin.php:920
 msgid "Alert feeds (civil protection, weather, CERT, product warnings) are collected, but they are not grouped, not counted as breaking news and not checked like news. They only keep the warnings available; they do not turn into posts."
 msgstr "Výstražné kanály (civilní ochrana, počasí, CERT, upozornění na výrobky) se sbírají, ale neseskupují se, nepočítají se jako aktuální zprávy a nekontrolují se jako zprávy. Jen uchovávají upozornění k dispozici; nestanou se příspěvky."
 
 #. translators: %d: number of feeds
-#: src/Admin/SourcesAdmin.php:897
+#: src/Admin/SourcesAdmin.php:930
 #, php-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -3051,7 +3213,7 @@ msgstr[1] "%d kanály"
 msgstr[2] "%d kanálů"
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:902
+#: src/Admin/SourcesAdmin.php:935
 #, php-format
 msgid "%d alert feed"
 msgid_plural "%d alert feeds"
@@ -3059,100 +3221,100 @@ msgstr[0] "%d výstražný kanál"
 msgstr[1] "%d výstražné kanály"
 msgstr[2] "%d výstražných kanálů"
 
-#: src/Admin/SourcesAdmin.php:906
+#: src/Admin/SourcesAdmin.php:939
 msgid "Countries and institutions"
 msgstr "Země a instituce"
 
-#: src/Admin/SourcesAdmin.php:910
+#: src/Admin/SourcesAdmin.php:943
 msgid "Nothing selected imports all. Hold Ctrl or Cmd to select several."
 msgstr "Bez výběru se importuje vše. Podržením Ctrl nebo Cmd vyberete více položek."
 
-#: src/Admin/SourcesAdmin.php:911
+#: src/Admin/SourcesAdmin.php:944
 msgid "Import selected lists"
 msgstr "Importovat vybrané seznamy"
 
-#: src/Admin/SourcesAdmin.php:926
+#: src/Admin/SourcesAdmin.php:959
 msgid "Select at least one list."
 msgstr "Vyberte alespoň jeden seznam."
 
 #. translators: 1: created, 2: skipped
 #. translators: 1: added, 2: skipped
-#: src/Admin/SourcesAdmin.php:931
-#: src/Admin/SourcesAdmin.php:1108
+#: src/Admin/SourcesAdmin.php:964
+#: src/Admin/SourcesAdmin.php:1141
 #, php-format
 msgid "%1$d sources created, %2$d already existed."
 msgstr "Vytvořeno %1$d zdrojů, %2$d již existovalo."
 
 #. translators: %d: number of alert feeds
-#: src/Admin/SourcesAdmin.php:937
+#: src/Admin/SourcesAdmin.php:970
 #, php-format
 msgid "%d of them are alert feeds (collected, not checked as news)."
 msgstr "%d z nich jsou výstražné kanály (sbírané, nekontrolované jako zprávy)."
 
 #. translators: %d: number of inactive sources
-#: src/Admin/SourcesAdmin.php:941
+#: src/Admin/SourcesAdmin.php:974
 #, php-format
 msgid "%d are inactive (outdated or unconfirmed feed)."
 msgstr "%d je neaktivních (zastaralý nebo nepotvrzený kanál)."
 
-#: src/Admin/SourcesAdmin.php:953
-#: src/Admin/SourcesAdmin.php:1032
+#: src/Admin/SourcesAdmin.php:986
+#: src/Admin/SourcesAdmin.php:1065
 msgid "Export"
 msgstr "Export"
 
-#: src/Admin/SourcesAdmin.php:953
+#: src/Admin/SourcesAdmin.php:986
 msgid "Downloads all sources with their settings, folders and classification, without keys, plugin options or fetch state. Import the file on another site to restore them unchanged."
 msgstr "Stáhne všechny zdroje s jejich nastavením, složkami a klasifikací, bez klíčů, voleb pluginu a stavu stahování. Importem souboru na jiném webu je obnovíte beze změny."
 
-#: src/Admin/SourcesAdmin.php:957
+#: src/Admin/SourcesAdmin.php:990
 msgid "JSON (all settings)"
 msgstr "JSON (všechna nastavení)"
 
-#: src/Admin/SourcesAdmin.php:957
+#: src/Admin/SourcesAdmin.php:990
 msgid "OPML with folders (usable in any feed reader, settings in an extra namespace)"
 msgstr "OPML se složkami (použitelné v jakékoli čtečce kanálů, nastavení v samostatném jmenném prostoru)"
 
-#: src/Admin/SourcesAdmin.php:970
+#: src/Admin/SourcesAdmin.php:1003
 msgid "Download export"
 msgstr "Stáhnout export"
 
-#: src/Admin/SourcesAdmin.php:982
+#: src/Admin/SourcesAdmin.php:1015
 msgid "Export sources"
 msgstr "Exportovat zdroje"
 
-#: src/Admin/SourcesAdmin.php:982
+#: src/Admin/SourcesAdmin.php:1015
 msgid "Import sources"
 msgstr "Importovat zdroje"
 
-#: src/Admin/SourcesAdmin.php:1027
+#: src/Admin/SourcesAdmin.php:1060
 msgid "Addresses with credentials"
 msgstr "Adresy s přihlašovacími údaji"
 
-#: src/Admin/SourcesAdmin.php:1027
+#: src/Admin/SourcesAdmin.php:1060
 msgid "Some feed addresses contain a user name, a password or an access token. In a shared file these would give others access to your accounts. Should they be exported anyway?"
 msgstr "Některé adresy kanálů obsahují uživatelské jméno, heslo nebo přístupový token. Ve sdíleném souboru by ostatním umožnily přístup k vašim účtům. Mají se přesto exportovat?"
 
-#: src/Admin/SourcesAdmin.php:1028
+#: src/Admin/SourcesAdmin.php:1061
 msgid "Export without credentials (recommended)"
 msgstr "Exportovat bez přihlašovacích údajů (doporučeno)"
 
-#: src/Admin/SourcesAdmin.php:1029
+#: src/Admin/SourcesAdmin.php:1062
 msgid "Include credentials"
 msgstr "Zahrnout přihlašovací údaje"
 
 #. translators: %d: number of sources
-#: src/Admin/SourcesAdmin.php:1114
+#: src/Admin/SourcesAdmin.php:1147
 #, php-format
 msgid "%d existing sources updated."
 msgstr "Aktualizováno %d existujících zdrojů."
 
 #. translators: %s: hosts
-#: src/Admin/SourcesAdmin.php:1118
+#: src/Admin/SourcesAdmin.php:1151
 #, php-format
 msgid "No feed found at: %s."
 msgstr "Nenalezen žádný kanál na: %s."
 
-#: src/Admin/SourcesAdmin.php:1118
+#: src/Admin/SourcesAdmin.php:1151
 msgid "For a page without a feed use \"Source without a feed\" below."
 msgstr "Pro stránku bez kanálu použijte níže „Zdroj bez kanálu“."
 
@@ -3260,548 +3422,543 @@ msgid "The feed can be read but has no items."
 msgstr "Kanál lze přečíst, ale neobsahuje žádné položky."
 
 #: src/Admin/StatsPage.php:55
-#: src/Admin/StatsPage.php:251
+#: src/Admin/StatsPage.php:308
 msgid "Source evaluation"
 msgstr "Hodnocení zdrojů"
 
-#: src/Admin/StatsPage.php:252
+#: src/Admin/StatsPage.php:309
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Klíčová čísla, nikoli posudek redakce. Počítají, jak se zdroje objevily v kontrolách daného období; podíl se zobrazí až od 20 případů, níže se uvádí „příliš málo dat“. Počítá se v noci na pozadí."
 
 #. translators: 1: last counted day, 2: date and time
-#: src/Admin/StatsPage.php:255
+#: src/Admin/StatsPage.php:312
 #, php-format
 msgid "Counted up to %1$s (updated %2$s)."
 msgstr "Započítáno do %1$s (aktualizováno %2$s)."
 
 #. translators: %s: date and time
-#: src/Admin/StatsPage.php:259
+#: src/Admin/StatsPage.php:316
 #, php-format
 msgid "Key figures calculated at %s."
 msgstr "Klíčová čísla vypočtena %s."
 
-#: src/Admin/StatsPage.php:261
+#: src/Admin/StatsPage.php:318
 msgid "The key figures are not calculated at night yet; until then they come straight from the daily counters."
 msgstr "Klíčová čísla se zatím nepočítají v noci; do té doby pocházejí přímo z denních počítadel."
 
-#: src/Admin/StatsPage.php:267
+#: src/Admin/StatsPage.php:324
 msgid "Source reliability (test set)"
 msgstr "Spolehlivost zdrojů (testovací sada)"
 
-#: src/Admin/StatsPage.php:268
+#: src/Admin/StatsPage.php:325
 msgid "AI cost"
 msgstr "Náklady na AI"
 
-#: src/Admin/StatsPage.php:270
+#: src/Admin/StatsPage.php:327
 msgid "Weak confirmation"
 msgstr "Slabé potvrzení"
 
-#: src/Admin/StatsPage.php:271
+#: src/Admin/StatsPage.php:328
 msgid "Run times and errors"
 msgstr "Doby běhu a chyby"
 
-#: src/Admin/StatsPage.php:272
+#: src/Admin/StatsPage.php:329
 msgid "AI check quality"
 msgstr "Kvalita kontroly pomocí AI"
 
-#: src/Admin/StatsPage.php:273
+#: src/Admin/StatsPage.php:330
 msgid "Section coverage"
 msgstr "Pokrytí rubrik"
 
-#: src/Admin/StatsPage.php:274
+#: src/Admin/StatsPage.php:331
 msgid "Countries and owners"
 msgstr "Země a vlastníci"
 
-#: src/Admin/StatsPage.php:275
+#: src/Admin/StatsPage.php:332
 msgid "Ratings over time"
 msgstr "Hodnocení v čase"
 
 #. translators: %d: days
 #. translators: %d: number of days
-#: src/Admin/StatsPage.php:332
-#: src/Admin/StatsPage.php:742
+#: src/Admin/StatsPage.php:389
+#: src/Admin/StatsPage.php:858
 #: src/Focus/Page.php:225
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
 msgstr "Posledních %d dní"
 
-#: src/Admin/StatsPage.php:334
+#: src/Admin/StatsPage.php:391
 #: src/Frontend/HeaderItems/HeaderSearch.php:86
 #: assets/home-feed-block.js:102
 msgid "All sections"
 msgstr "Všechny rubriky"
 
-#: src/Admin/StatsPage.php:350
-#: src/Admin/StatsPage.php:757
-#: src/Admin/StatsPage.php:824
-#: src/Admin/StatsPage.php:911
-#: src/Admin/StatsPage.php:964
+#: src/Admin/StatsPage.php:407
+#: src/Admin/StatsPage.php:873
+#: src/Admin/StatsPage.php:940
+#: src/Admin/StatsPage.php:1027
+#: src/Admin/StatsPage.php:1080
+#: src/Focus/Suggest.php:208
 #: assets/home-feed-block.js:85
 msgid "Show"
 msgstr "Zobrazit"
 
-#: src/Admin/StatsPage.php:351
+#: src/Admin/StatsPage.php:408
 msgid "Export CSV"
 msgstr "Exportovat CSV"
 
 #. translators: 1: number of sources, 2: number of articles, 3: number of statements, 4: from date, 5: to date, 6: days
-#: src/Admin/StatsPage.php:353
+#: src/Admin/StatsPage.php:410
 #, php-format
 msgid "Data volume: %1$d sources, %2$d articles, %3$d statements from %4$s to %5$s (%6$d days). A share is only shown from 20 statements per source; below that it says \"too little data\"."
 msgstr "Objem dat: %1$d zdrojů, %2$d článků, %3$d tvrzení od %4$s do %5$s (%6$d dní). Podíl se zobrazuje až od 20 tvrzení na zdroj; pod tím je \"málo dat\"."
 
-#: src/Admin/StatsPage.php:355
-#: src/Admin/StatsPage.php:404
-#: src/Admin/StatsPage.php:540
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:765
-#: src/Display/SourceArchive.php:48
-#: src/Sources/SourcePostType.php:29
-msgid "Source"
-msgstr "Zdroj"
+#: src/Admin/StatsPage.php:412
+msgid "Domain"
+msgstr "Doména"
 
-#: src/Admin/StatsPage.php:356
-#: src/Admin/StatsPage.php:398
-#: src/Admin/StatsPage.php:459
-#: src/Admin/StatsPage.php:492
-#: src/Admin/StatsPage.php:540
-#: src/Admin/StatsPage.php:765
-#: src/Admin/StatsPage.php:832
-#: src/Admin/StatsPage.php:839
-#: src/Admin/StatsPage.php:871
+#: src/Admin/StatsPage.php:413
+#: src/Admin/StatsPage.php:514
+#: src/Admin/StatsPage.php:575
+#: src/Admin/StatsPage.php:608
+#: src/Admin/StatsPage.php:656
+#: src/Admin/StatsPage.php:881
+#: src/Admin/StatsPage.php:948
+#: src/Admin/StatsPage.php:955
+#: src/Admin/StatsPage.php:987
 msgid "Articles"
 msgstr "Články"
 
-#: src/Admin/StatsPage.php:357
-#: src/Admin/StatsPage.php:399
-#: src/Admin/StatsPage.php:460
-#: src/Admin/StatsPage.php:493
+#: src/Admin/StatsPage.php:414
+#: src/Admin/StatsPage.php:515
+#: src/Admin/StatsPage.php:576
+#: src/Admin/StatsPage.php:609
 msgid "Full text"
 msgstr "Celý text"
 
-#: src/Admin/StatsPage.php:358
-#: src/Admin/StatsPage.php:400
-#: src/Admin/StatsPage.php:461
+#: src/Admin/StatsPage.php:415
+#: src/Admin/StatsPage.php:516
+#: src/Admin/StatsPage.php:577
 msgid "Statements confirmed"
 msgstr "Potvrzená tvrzení"
 
-#: src/Admin/StatsPage.php:359
-#: src/Admin/StatsPage.php:462
+#: src/Admin/StatsPage.php:416
+#: src/Admin/StatsPage.php:578
 msgid "Same wording as another source"
 msgstr "Stejné znění jako jiný zdroj"
 
-#: src/Admin/StatsPage.php:361
-#: src/Admin/StatsPage.php:402
+#: src/Admin/StatsPage.php:418
+#: src/Admin/StatsPage.php:518
 msgid "Share of first"
 msgstr "Podíl prvních"
 
-#: src/Admin/StatsPage.php:362
-#: src/Admin/StatsPage.php:464
-#: src/Admin/StatsPage.php:497
+#: src/Admin/StatsPage.php:419
+#: src/Admin/StatsPage.php:580
+#: src/Admin/StatsPage.php:613
 msgid "Median lag (minutes)"
 msgstr "Medián zpoždění (minuty)"
 
-#: src/Admin/StatsPage.php:371
+#: src/Admin/StatsPage.php:428
 msgid "No data yet. The counters are calculated at night; the button below starts the calculation now."
 msgstr "Zatím žádná data. Počítadla se počítají v noci; tlačítko níže spustí výpočet hned."
 
-#: src/Admin/StatsPage.php:377
+#: src/Admin/StatsPage.php:434
 msgid "Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count."
 msgstr "Rychlost používá čas z kanálu, je-li věrohodný, jinak čas prvního stažení; obojí závisí na zdroji a na tom, jak často se stahuje. Počítají se jen události s alespoň dvěma zdroji."
 
-#: src/Admin/StatsPage.php:381
+#: src/Admin/StatsPage.php:438
 msgid "Calculate now"
 msgstr "Vypočítat nyní"
 
+#: src/Admin/StatsPage.php:467
+#: src/Admin/StatsPage.php:520
+#: src/Admin/StatsPage.php:656
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:881
+#: src/Display/SourceArchive.php:48
+#: src/Sources/SourcePostType.php:31
+msgid "Source"
+msgstr "Zdroj"
+
 #. translators: 1: standard period in days, 2: comparison period in days
-#: src/Admin/StatsPage.php:394
+#: src/Admin/StatsPage.php:510
 #, php-format
 msgid "Comparison: last %1$d days against %2$d days"
 msgstr "Srovnání: posledních %1$d dní proti %2$d dnům"
 
-#: src/Admin/StatsPage.php:396
+#: src/Admin/StatsPage.php:512
 msgid "The standard period next to the longer period. Figures follow the same minimum of 20 statements per source, so a cell can say \"too little data\"."
 msgstr "Standardní období vedle delšího období. Čísla dodržují stejné minimum 20 tvrzení na zdroj, proto může buňka říci \"málo dat\"."
 
-#: src/Admin/StatsPage.php:401
+#: src/Admin/StatsPage.php:517
 msgid "Same wording"
 msgstr "Stejná formulace"
 
 #. translators: 1: metric, 2: standard period in days
 #. translators: 1: metric, 2: comparison period in days
-#: src/Admin/StatsPage.php:407
-#: src/Admin/StatsPage.php:409
+#: src/Admin/StatsPage.php:523
+#: src/Admin/StatsPage.php:525
 #, php-format
 msgid "%1$s (%2$d d)"
 msgstr "%1$s (%2$d d)"
 
-#: src/Admin/StatsPage.php:451
+#: src/Admin/StatsPage.php:567
 msgid "Back to all sources"
 msgstr "Zpět na všechny zdroje"
 
-#: src/Admin/StatsPage.php:452
+#: src/Admin/StatsPage.php:568
 msgid "Key figures, not a judgement of the newsroom. A share is only shown from at least 20 cases; below that it says \"too little data\". Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval."
 msgstr "Klíčová čísla, ne soud o redakci. Podíl se zobrazuje až od 20 případů; pod tím je \"málo dat\". Rychlost používá čas v kanálu, pokud je věrohodný, jinak čas prvního načtení."
 
-#: src/Admin/StatsPage.php:454
+#: src/Admin/StatsPage.php:570
 msgid "This source has no counted articles in the chosen period and filters."
 msgstr "Tento zdroj nemá ve zvoleném období a filtrech žádné započtené články."
 
-#: src/Admin/StatsPage.php:484
+#: src/Admin/StatsPage.php:600
 msgid "History"
 msgstr "Historie"
 
-#: src/Admin/StatsPage.php:485
+#: src/Admin/StatsPage.php:601
 msgid "Counters per day. The median lag stays empty on days without an event that has a second source."
 msgstr "Počítadla za den. Medián zpoždění zůstává prázdný ve dnech bez události s druhým zdrojem."
 
-#: src/Admin/StatsPage.php:487
+#: src/Admin/StatsPage.php:603
 msgid "No day counted in this period."
 msgstr "V tomto období nebyl započten žádný den."
 
-#: src/Admin/StatsPage.php:491
+#: src/Admin/StatsPage.php:607
 msgid "Day"
 msgstr "Den"
 
-#: src/Admin/StatsPage.php:494
+#: src/Admin/StatsPage.php:610
 msgid "Statements"
 msgstr "Tvrzení"
 
-#: src/Admin/StatsPage.php:521
+#: src/Admin/StatsPage.php:637
 msgid "Same wording: pairs"
 msgstr "Stejná formulace: dvojice"
 
-#: src/Admin/StatsPage.php:522
+#: src/Admin/StatsPage.php:638
 msgid "Articles in the same cluster: the oldest is the template, the others are derived. Pairs count which source took over from which; the share rests on the derived articles of this source and is only shown from 20 statements and 20 checked cases. A high share is a measurement, not a downgrade of the source."
 msgstr "Články ve stejném clusteru: nejstarší je šablona, ostatní jsou odvozené. Dvojice počítají, který zdroj převzal od kterého; podíl stojí na odvozených článcích tohoto zdroje a zobrazuje se až od 20 tvrzení a 20 ověřených případů. Vysoký podíl je měření, ne snížení hodnocení zdroje."
 
-#: src/Admin/StatsPage.php:523
+#: src/Admin/StatsPage.php:639
 msgid "Takes over most often from"
 msgstr "Nejčastěji přebírá od"
 
-#: src/Admin/StatsPage.php:525
+#: src/Admin/StatsPage.php:641
 msgid "Passes on most often to"
 msgstr "Nejčastěji předává dál"
 
-#: src/Admin/StatsPage.php:537
+#: src/Admin/StatsPage.php:653
 msgid "No pairs in this period."
 msgstr "V tomto období žádné dvojice."
 
-#: src/Admin/StatsPage.php:542
+#: src/Admin/StatsPage.php:658
 msgid "Share of derived"
 msgstr "Podíl odvozených"
 
-#: src/Admin/StatsPage.php:564
+#: src/Admin/StatsPage.php:680
 msgid "Events this source reported first"
 msgstr "Události, které tento zdroj přinesl první"
 
-#: src/Admin/StatsPage.php:565
+#: src/Admin/StatsPage.php:681
 msgid "Only events with at least two sources count. \"Behind\" is the median of the other sources after the first one, in minutes. The time comes from the feed when it is plausible and otherwise from the first retrieval."
 msgstr "Počítají se jen události s alespoň dvěma zdroji. \"Pozadu\" je medián ostatních zdrojů po prvním, v minutách. Čas pochází z kanálu, pokud je věrohodný, jinak z prvního načtení."
 
-#: src/Admin/StatsPage.php:567
+#: src/Admin/StatsPage.php:683
 msgid "No such event in this period."
 msgstr "V tomto období žádná taková událost."
 
-#: src/Admin/StatsPage.php:571
+#: src/Admin/StatsPage.php:687
 msgid "Date"
 msgstr "Datum"
 
-#: src/Admin/StatsPage.php:572
+#: src/Admin/StatsPage.php:688
 msgid "Headline"
 msgstr "Titulek"
 
-#: src/Admin/StatsPage.php:575
+#: src/Admin/StatsPage.php:691
 msgid "Behind (minutes)"
 msgstr "Pozadu (minuty)"
 
-#: src/Admin/StatsPage.php:603
+#: src/Admin/StatsPage.php:719
 msgid "Measured on the hand-confirmed test set: how often a source carried a claim and how that claim was confirmed. The hit rate is the share of covered claims among all confirmed claims that name the source. A share is only shown from the stated number of confirmed claims."
 msgstr "Měřeno na ručně potvrzené testovací sadě: jak často zdroj nesl tvrzení a jak bylo toto tvrzení potvrzeno. Úspěšnost je podíl pokrytých tvrzení ze všech potvrzených tvrzení, která uvádějí zdroj. Podíl se zobrazí až od uvedeného počtu potvrzených tvrzení."
 
-#: src/Admin/StatsPage.php:605
+#: src/Admin/StatsPage.php:721
 msgid "No measurement stored yet. Run the command with a confirmed test set, then reload this page."
 msgstr "Zatím není uloženo žádné měření. Spusťte příkaz s potvrzenou testovací sadou a poté tuto stránku znovu načtěte."
 
 #. translators: %s: date and time
-#: src/Admin/StatsPage.php:613
+#: src/Admin/StatsPage.php:729
 #, php-format
 msgid "Measured at %s."
 msgstr "Měřeno: %s."
 
 #. translators: 1: number of confirmed posts, 2: number of skipped posts
-#: src/Admin/StatsPage.php:616
+#: src/Admin/StatsPage.php:732
 #, php-format
 msgid "Confirmed posts: %1$d, skipped: %2$d."
 msgstr "Potvrzené příspevky: %1$d, přeskočeno: %2$d."
 
 #. translators: %d: minimum number of confirmed claims
-#: src/Admin/StatsPage.php:618
+#: src/Admin/StatsPage.php:734
 #, php-format
 msgid "Minimum per source: %d confirmed claims."
 msgstr "Minimum na zdroj: %d potvrzených tvrzení."
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Reliability (set by hand)"
 msgstr "Spolehlivost (nastaveno ručně)"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Confirmed claims"
 msgstr "Potvrzená tvrzení"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 #: src/Check/ClaimStatus.php:73
 #: src/Display/SidebarWidget.php:186
 msgid "Covered"
 msgstr "Pokryto"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Partly"
 msgstr "Částečně"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 #: src/Check/ClaimStatus.php:77
 #: src/Check/Rating.php:33
 #: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Neověřitelné"
 
-#: src/Admin/StatsPage.php:624
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:740
+#: src/Admin/StatsPage.php:746
 msgid "Hit rate"
 msgstr "Úspěšnost"
 
-#: src/Admin/StatsPage.php:630
+#: src/Admin/StatsPage.php:746
 msgid "By reliability"
 msgstr "Podle spolehlivosti"
 
-#: src/Admin/StatsPage.php:636
+#: src/Admin/StatsPage.php:752
 msgid "Claims confirmed as \"not verifiable\" name no source in the test set, so that column only fills when a correction keeps the source. The reliability is set by hand and is not checked by the measurement itself."
 msgstr "Tvrzení potvrzená jako „neověřitelná“ v testovací sadě neuvádějí zdroj, takže se tento sloupec vyplní jen tehdy, když oprava zdroj zachová. Spolehlivost se nastavuje ručně a samotné měření ji nekontroluje."
 
-#: src/Admin/StatsPage.php:644
+#: src/Admin/StatsPage.php:760
 msgid "Measured from the real calls since the token count began, priced with the approximate price list. Per check = cost divided by the finished checks with this model since then; a check with a retry on a stronger model counts for both."
 msgstr "Naměřeno ze skutečných volání od začátku počítání tokenů, oceněno přibližným ceníkem. Na kontrolu = náklady vydělené dokončenými kontrolami s tímto modelem od té doby; kontrola s opakováním na silnějším modelu se počítá u obou."
 
-#: src/Admin/StatsPage.php:645
-msgid "Tokens"
-msgstr "Tokeny"
-
-#: src/Admin/StatsPage.php:645
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:1105
 msgid "Cost (USD)"
 msgstr "Náklady (USD)"
 
-#: src/Admin/StatsPage.php:645
-#: src/Admin/StatsPage.php:708
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:761
+#: src/Admin/StatsPage.php:824
+#: src/Admin/StatsPage.php:839
 msgid "Checks"
 msgstr "Kontroly"
 
-#: src/Admin/StatsPage.php:645
+#: src/Admin/StatsPage.php:761
 msgid "Per check (USD)"
 msgstr "Na kontrolu (USD)"
 
-#: src/Admin/StatsPage.php:647
+#: src/Admin/StatsPage.php:763
 msgid "No token use measured yet."
 msgstr "Zatím nebyla naměřena žádná spotřeba tokenů."
 
-#: src/Admin/StatsPage.php:664
+#: src/Admin/StatsPage.php:780
 msgid "A breaking event counts as not confirmed when its check ended contradictory, not verifiable or held. A share is only shown from at least 20 checked events."
 msgstr "Aktuální událost se počítá jako nepotvrzená, když její kontrola skončila jako rozporuplná, neověřitelná nebo zadržená. Podíl se zobrazí až od 20 zkontrolovaných událostí."
 
 #. translators: 1: number of breaking events, 2: checked, 3: not confirmed, 4: share
-#: src/Admin/StatsPage.php:666
+#: src/Admin/StatsPage.php:782
 #, php-format
 msgid "Breaking events: %1$d, checked: %2$d, not confirmed: %3$d (%4$s)."
 msgstr "Aktuální události: %1$d, zkontrolováno: %2$d, nepotvrzeno: %3$d (%4$s)."
 
-#: src/Admin/StatsPage.php:668
+#: src/Admin/StatsPage.php:784
 msgid "Not confirmed"
 msgstr "Nepotvrzeno"
 
-#: src/Admin/StatsPage.php:691
+#: src/Admin/StatsPage.php:807
 msgid "Checked events that ended as \"Single source\" or rest on teasers only. A list to follow up, not a judgement of the sources."
 msgstr "Zkontrolované události, které skončily jako „Jediný zdroj“ nebo se opírají jen o upoutávky. Seznam k dalšímu prověření, ne posouzení zdrojů."
 
 #. translators: %d: number of events
-#: src/Admin/StatsPage.php:693
+#: src/Admin/StatsPage.php:809
 #, php-format
 msgid "Events: %d"
 msgstr "Události: %d"
 
-#: src/Admin/StatsPage.php:700
+#: src/Admin/StatsPage.php:816
 msgid "Teaser only"
 msgstr "Jen upoutávka"
 
-#: src/Admin/StatsPage.php:700
+#: src/Admin/StatsPage.php:816
 #: src/Check/Rating.php:31
 msgid "Single source"
 msgstr "Jediný zdroj"
 
-#: src/Admin/StatsPage.php:707
+#: src/Admin/StatsPage.php:823
 msgid "Duration and failures of the AI checks per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Doba trvání a selhání kontrol pomocí AI podle poskytovatele a modelu. Podíly se zobrazují až od 20 kontrol."
 
-#: src/Admin/StatsPage.php:708
-#: src/Admin/StatsPage.php:723
-#: src/Admin/StatsPage.php:989
-msgid "Provider"
-msgstr "Poskytovatel"
-
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "Median (s)"
 msgstr "Medián (s)"
 
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "90th percentile (s)"
 msgstr "90. percentil (s)"
 
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "Errors"
 msgstr "Chyby"
 
-#: src/Admin/StatsPage.php:708
+#: src/Admin/StatsPage.php:824
 msgid "Kinds of error"
 msgstr "Druhy chyb"
 
-#: src/Admin/StatsPage.php:710
-#: src/Admin/StatsPage.php:725
+#: src/Admin/StatsPage.php:826
+#: src/Admin/StatsPage.php:841
 msgid "No checks in this period."
 msgstr "V tomto období žádné kontroly."
 
-#: src/Admin/StatsPage.php:722
+#: src/Admin/StatsPage.php:838
 msgid "How often a check needed a second round, was held because quotes were not found, or returned no valid JSON, per provider and model. Shares are only shown from at least 20 checks."
 msgstr "Jak často kontrola potřebovala druhé kolo, byla pozdržena, protože citace nebyly nalezeny, nebo nevrátila platný JSON, podle poskytovatele a modelu. Podíly se zobrazují až od 20 kontrol."
 
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:839
 msgid "Second round"
 msgstr "Druhé kolo"
 
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:839
 msgid "Held (quotes not found)"
 msgstr "Pozdrženo (citace nenalezeny)"
 
-#: src/Admin/StatsPage.php:723
+#: src/Admin/StatsPage.php:839
 msgid "No valid JSON"
 msgstr "Žádný platný JSON"
 
 #. translators: 1: from date, 2: to date
-#: src/Admin/StatsPage.php:759
+#: src/Admin/StatsPage.php:875
 #, php-format
 msgid "Articles per source and section from %1$s to %2$s, counted from the daily counters. A section with only one source is a gap: it rests on one outlet alone."
 msgstr "Články podle zdroje a rubriky od %1$s do %2$s, počítané z denních počítadel. Rubrika s jediným zdrojem je mezera: stojí jen na jednom médiu."
 
-#: src/Admin/StatsPage.php:761
-#: src/Admin/StatsPage.php:829
+#: src/Admin/StatsPage.php:877
+#: src/Admin/StatsPage.php:945
 msgid "No articles in this period."
 msgstr "V tomto období žádné články."
 
 #. translators: 1: number of values, 2: section
-#: src/Admin/StatsPage.php:767
-#: src/Admin/StatsPage.php:790
-#: src/Admin/StatsPage.php:843
-#: src/Admin/StatsPage.php:847
-#: src/Admin/StatsPage.php:944
+#: src/Admin/StatsPage.php:883
+#: src/Admin/StatsPage.php:906
+#: src/Admin/StatsPage.php:959
+#: src/Admin/StatsPage.php:963
+#: src/Admin/StatsPage.php:1060
 msgid "(no section)"
 msgstr "(žádná rubrika)"
 
 #. translators: %d: number of sections not shown
-#: src/Admin/StatsPage.php:781
+#: src/Admin/StatsPage.php:897
 #, php-format
 msgid "%d further sections are not shown in the table."
 msgstr "%d dalších rubrik není v tabulce zobrazeno."
 
-#: src/Admin/StatsPage.php:783
+#: src/Admin/StatsPage.php:899
 msgid "Sections with one source"
 msgstr "Rubriky s jediným zdrojem"
 
-#: src/Admin/StatsPage.php:785
+#: src/Admin/StatsPage.php:901
 msgid "Every section has at least two sources in this period."
 msgstr "Každá rubrika má v tomto období alespoň dva zdroje."
 
-#: src/Admin/StatsPage.php:788
+#: src/Admin/StatsPage.php:904
 msgid "Only source"
 msgstr "Jediný zdroj"
 
-#: src/Admin/StatsPage.php:808
-#: src/Display/EventList.php:523
+#: src/Admin/StatsPage.php:924
+#: src/Display/EventList.php:551
 #: src/Focus/Page.php:212
-#: src/Focus/Proposals.php:695
+#: src/Focus/Proposals.php:725
 #: src/Publish/Categories.php:245
 #: src/Publish/Renderer.php:808
 #: src/Publish/Renderer.php:816
 msgid "Country"
 msgstr "Země"
 
-#: src/Admin/StatsPage.php:809
+#: src/Admin/StatsPage.php:925
 #: src/Publish/Renderer.php:816
 msgid "Owner"
 msgstr "Vlastník"
 
-#: src/Admin/StatsPage.php:816
+#: src/Admin/StatsPage.php:932
 msgid "(not set)"
 msgstr "(nenastaveno)"
 
 #. translators: 1: attribute, 2: from date, 3: to date
-#: src/Admin/StatsPage.php:826
+#: src/Admin/StatsPage.php:942
 #, php-format
 msgid "Distribution of the articles by %1$s from %2$s to %3$s. Sources without the attribute count as \"not set\". A share is only shown from 20 articles; the weekly figures come from the daily counters."
 msgstr "Rozdělení článků podle %1$s od %2$s do %3$s. Zdroje bez údaje se počítají jako \"nenastaveno\". Podíl se zobrazuje až od 20 článků; týdenní hodnoty pocházejí z denních počítadel."
 
-#: src/Admin/StatsPage.php:832
-#: src/Admin/StatsPage.php:980
+#: src/Admin/StatsPage.php:948
+#: src/Admin/StatsPage.php:1096
 msgid "Share"
 msgstr "Podíl"
 
-#: src/Admin/StatsPage.php:838
-#: src/Admin/StatsPage.php:937
+#: src/Admin/StatsPage.php:954
+#: src/Admin/StatsPage.php:1053
 msgid "By section"
 msgstr "Podle rubriky"
 
-#: src/Admin/StatsPage.php:847
+#: src/Admin/StatsPage.php:963
 #, php-format
 msgid "%1$d further values in %2$s are not shown."
 msgstr "%1$d dalších hodnot v %2$s není zobrazeno."
 
-#: src/Admin/StatsPage.php:852
-#: src/Admin/StatsPage.php:922
+#: src/Admin/StatsPage.php:968
+#: src/Admin/StatsPage.php:1038
 msgid "By week"
 msgstr "Podle týdne"
 
-#: src/Admin/StatsPage.php:855
+#: src/Admin/StatsPage.php:971
 msgid "No daily counters in this period."
 msgstr "V tomto období žádná denní počítadla."
 
-#: src/Admin/StatsPage.php:867
-#: src/Admin/StatsPage.php:923
+#: src/Admin/StatsPage.php:983
+#: src/Admin/StatsPage.php:1039
 msgid "Week"
 msgstr "Týden"
 
 #. translators: %d: number of values not shown
-#: src/Admin/StatsPage.php:883
+#: src/Admin/StatsPage.php:999
 #, php-format
 msgid "%d further values are not shown in the weekly table."
 msgstr "%d dalších hodnot není v týdenní tabulce zobrazeno."
 
 #. translators: 1: from date, 2: to date
-#: src/Admin/StatsPage.php:913
+#: src/Admin/StatsPage.php:1029
 #, php-format
 msgid "Overall rating of the checked events from %1$s to %2$s, per week and section. A share is only shown from 20 checked events; below that the table names the count only."
 msgstr "Celkové hodnocení ověřených událostí od %1$s do %2$s, podle týdne a rubriky. Podíl se zobrazuje až od 20 ověřených událostí; pod tím tabulka uvádí jen počet."
 
-#: src/Admin/StatsPage.php:915
+#: src/Admin/StatsPage.php:1031
 msgid "No checked events in this period."
 msgstr "V tomto období žádné ověřené události."
 
-#: src/Admin/StatsPage.php:927
-#: src/Admin/StatsPage.php:942
+#: src/Admin/StatsPage.php:1043
+#: src/Admin/StatsPage.php:1058
 #: src/Display/EventsWidget.php:23
 #: src/Display/EventsWidget.php:38
 #: src/Display/EventsWidget.php:63
@@ -3810,76 +3967,76 @@ msgid "Checked events"
 msgstr "Zkontrolované události"
 
 #. translators: 1: from date, 2: to date
-#: src/Admin/StatsPage.php:966
+#: src/Admin/StatsPage.php:1082
 #, php-format
 msgid "Featured images of the posts published from %1$s to %2$s. A share is only shown from 20 posts. The cost is an estimate from the remembered price list; no request is made for it."
 msgstr "Náhledové obrázky publikovaných příspěvků od %1$s do %2$s. Podíl se zobrazuje až od 20 příspěvků. Náklad je odhad ze zapamatovaného ceníku; žádný požadavek se kvůli tomu neposílá."
 
-#: src/Admin/StatsPage.php:968
+#: src/Admin/StatsPage.php:1084
 msgid "No published posts in this period."
 msgstr "V tomto období žádné publikované příspěvky."
 
-#: src/Admin/StatsPage.php:972
+#: src/Admin/StatsPage.php:1088
 msgid "Image of a source"
 msgstr "Obrázek zdroje"
 
-#: src/Admin/StatsPage.php:973
+#: src/Admin/StatsPage.php:1089
 #: src/Publish/Images.php:119
-#: src/Publish/Images.php:648
+#: src/Publish/Images.php:663
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
-#: src/Admin/StatsPage.php:974
+#: src/Admin/StatsPage.php:1090
 #: src/Publish/ImageRepair.php:226
 #: src/Publish/Images.php:120
-#: src/Publish/Images.php:603
+#: src/Publish/Images.php:618
 msgid "AI image"
 msgstr "Obrázek AI"
 
-#: src/Admin/StatsPage.php:975
+#: src/Admin/StatsPage.php:1091
 msgid "Focus topic image"
 msgstr "Obrázek sledovaného tématu"
 
-#: src/Admin/StatsPage.php:976
+#: src/Admin/StatsPage.php:1092
 #: src/Publish/Images.php:122
 msgid "Default image"
 msgstr "Výchozí obrázek"
 
-#: src/Admin/StatsPage.php:977
+#: src/Admin/StatsPage.php:1093
 msgid "Set by hand"
 msgstr "Nastaveno ručně"
 
-#: src/Admin/StatsPage.php:978
+#: src/Admin/StatsPage.php:1094
 msgid "No image"
 msgstr "Žádný obrázek"
 
-#: src/Admin/StatsPage.php:980
+#: src/Admin/StatsPage.php:1096
 msgid "Kind"
 msgstr "Druh"
 
-#: src/Admin/StatsPage.php:986
+#: src/Admin/StatsPage.php:1102
 msgid "AI images"
 msgstr "Obrázky AI"
 
 #. translators: 1: number of AI images, 2: number with a known price, 3: number without a known price, 4: estimated cost, 5: cost per image
-#: src/Admin/StatsPage.php:988
+#: src/Admin/StatsPage.php:1104
 #, php-format
 msgid "AI images: %1$d, with a known price: %2$d, without a known price: %3$d, estimated cost: %4$s USD, per image: %5$s USD."
 msgstr "Obrázky AI: %1$d, se známou cenou: %2$d, bez známé ceny: %3$d, odhadovaný náklad: %4$s USD, za obrázek: %5$s USD."
 
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:1105
 msgid "With a known price"
 msgstr "Se známou cenou"
 
-#: src/Admin/StatsPage.php:989
+#: src/Admin/StatsPage.php:1105
 msgid "Per image (USD)"
 msgstr "Za obrázek (USD)"
 
-#: src/Admin/StatsPage.php:991
+#: src/Admin/StatsPage.php:1107
 msgid "No AI images in this period."
 msgstr "V tomto období žádné obrázky AI."
 
-#: src/Admin/StatsPage.php:998
+#: src/Admin/StatsPage.php:1114
 msgid "The default image and \"no image\" are the visible trace of excluded topics and failed steps; the reason is not stored per post. The figures are key figures, not a judgement of the sources."
 msgstr "Výchozí obrázek a \"žádný obrázek\" jsou viditelnou stopou vyloučených témat a nezdařených kroků; důvod se u příspěvku neukládá. Čísla jsou klíčová čísla, ne soud o zdrojích."
 
@@ -3899,72 +4056,76 @@ msgstr "Odkazy z webové stránky (bez kanálu)"
 msgid "News search (connector, or Yep as replacement; needs a limit)"
 msgstr "Vyhledávání zpráv (konektor, nebo Yep jako náhrada; vyžaduje limit)"
 
-#: src/Admin/WebSourcesAdmin.php:57
-#: src/Admin/WebSourcesAdmin.php:114
+#: src/Admin/WebSourcesAdmin.php:47
+msgid "Alert (CAP document or feed with CAP links)"
+msgstr "Výstraha (dokument CAP nebo kanál s odkazy CAP)"
+
+#: src/Admin/WebSourcesAdmin.php:58
+#: src/Admin/WebSourcesAdmin.php:115
 msgid "Source type"
 msgstr "Typ zdroje"
 
-#: src/Admin/WebSourcesAdmin.php:61
+#: src/Admin/WebSourcesAdmin.php:62
 msgid "Without a feed the address is a sitemap or a front page. robots.txt is respected, the minimum interval is 60 minutes."
 msgstr "Bez kanálu je adresou mapa webu nebo úvodní stránka. Soubor robots.txt se respektuje, minimální interval je 60 minut."
 
-#: src/Admin/WebSourcesAdmin.php:62
-#: src/Admin/WebSourcesAdmin.php:119
+#: src/Admin/WebSourcesAdmin.php:63
+#: src/Admin/WebSourcesAdmin.php:120
 msgid "Selection rules"
 msgstr "Pravidla výběru"
 
-#: src/Admin/WebSourcesAdmin.php:64
-#: src/Admin/WebSourcesAdmin.php:120
+#: src/Admin/WebSourcesAdmin.php:65
+#: src/Admin/WebSourcesAdmin.php:121
 msgid "Search terms"
 msgstr "Hledané výrazy"
 
-#: src/Admin/WebSourcesAdmin.php:64
+#: src/Admin/WebSourcesAdmin.php:65
 msgid "Only for the news search."
 msgstr "Jen pro vyhledávání zpráv."
 
-#: src/Admin/WebSourcesAdmin.php:67
+#: src/Admin/WebSourcesAdmin.php:68
 msgid "Preview: which articles would be fetched?"
 msgstr "Náhled: které články by se stáhly?"
 
-#: src/Admin/WebSourcesAdmin.php:75
+#: src/Admin/WebSourcesAdmin.php:76
 msgid "One rule per line: \"pattern: /news/\" (the address must contain it, * matches anything; for the news search these are allowed domains), \"exclude: /tag/\", \"selector: main a\" (tag, .class, #id, descendants) and \"min_title: 30\" (shortest headline in characters)."
 msgstr "Jedno pravidlo na řádek: „pattern: /news/“ (adresa to musí obsahovat, * nahrazuje cokoli; u vyhledávání zpráv jde o povolené domény), „exclude: /tag/“, „selector: main a“ (značka, .třída, #id, potomci) a „min_title: 30“ (nejkratší titulek ve znacích)."
 
-#: src/Admin/WebSourcesAdmin.php:108
+#: src/Admin/WebSourcesAdmin.php:109
 msgid "Source without a feed"
 msgstr "Zdroj bez kanálu"
 
-#: src/Admin/WebSourcesAdmin.php:109
+#: src/Admin/WebSourcesAdmin.php:110
 msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You see which articles would be fetched before the source is saved. Pages built with JavaScript are not supported."
 msgstr "Pro weby bez RSS: mapa webu, zpravodajská mapa webu nebo úvodní stránka. Před uložením zdroje uvidíte, které články by se stáhly. Stránky vytvořené pomocí JavaScriptu nejsou podporovány."
 
-#: src/Admin/WebSourcesAdmin.php:167
+#: src/Admin/WebSourcesAdmin.php:168
 #: src/Display/EventAccordion.php:139
 #: src/Publish/Renderer.php:782
 msgid "Article"
 msgstr "Článek"
 
-#: src/Admin/WebSourcesAdmin.php:169
+#: src/Admin/WebSourcesAdmin.php:170
 msgid "new"
 msgstr "nový"
 
-#: src/Admin/WebSourcesAdmin.php:172
+#: src/Admin/WebSourcesAdmin.php:173
 msgid "The list shows candidates. Article pages are checked when fetching: only pages that announce themselves as articles are kept, and paywalls are never bypassed."
 msgstr "Seznam ukazuje kandidáty. Stránky článků se kontrolují při stahování: ponechají se jen stránky, které se prohlašují za články, a placené zdi se nikdy neobcházejí."
 
-#: src/Admin/WebSourcesAdmin.php:181
+#: src/Admin/WebSourcesAdmin.php:182
 msgid "Create source"
 msgstr "Vytvořit zdroj"
 
-#: src/Admin/WebSourcesAdmin.php:184
+#: src/Admin/WebSourcesAdmin.php:185
 msgid "Back"
 msgstr "Zpět"
 
-#: src/Admin/WebSourcesAdmin.php:273
+#: src/Admin/WebSourcesAdmin.php:274
 msgid "Optional paid services next to the built-in fetching (Yep, Tavily, Apify) are set up under Connections. They are off without your own key, and without a limit nothing runs."
 msgstr "Volitelné placené služby vedle vestavěného stahování (Yep, Tavily, Apify) se nastavují v části Připojení. Bez vlastního klíče jsou vypnuté a bez limitu nic neběží."
 
-#: src/Admin/WebSourcesAdmin.php:273
+#: src/Admin/WebSourcesAdmin.php:274
 msgid "Open Connections"
 msgstr "Otevřít Připojení"
 
@@ -4052,36 +4213,36 @@ msgstr "Claude: v odpovědi není žádný textový blok."
 msgid "Key valid, model %s available."
 msgstr "Klíč platný, model %s je dostupný."
 
-#: src/AI/Base.php:239
-#: src/Connections/Gate.php:66
+#: src/AI/Base.php:245
+#: src/Connections/Gate.php:73
 msgid "Key is missing."
 msgstr "Chybí klíč."
 
 #. translators: %d: HTTP status
-#: src/AI/Base.php:309
+#: src/AI/Base.php:315
 #, php-format
 msgid "Key rejected (%d)."
 msgstr "Klíč odmítnut (%d)."
 
-#: src/AI/Base.php:312
+#: src/AI/Base.php:318
 msgid "Not found (404): address or model is wrong."
 msgstr "Nenalezeno (404): adresa nebo model je špatně."
 
-#: src/AI/Base.php:315
+#: src/AI/Base.php:321
 msgid "Too many requests or limit reached at the provider (429)."
 msgstr "Příliš mnoho požadavků nebo dosažen limit u poskytovatele (429)."
 
 #. translators: %d: HTTP status
-#: src/AI/Base.php:319
+#: src/AI/Base.php:325
 #, php-format
 msgid "The server reports an error (%d)."
 msgstr "Server hlásí chybu (%d)."
 
-#: src/AI/Base.php:324
+#: src/AI/Base.php:330
 msgid "No answer in time (timeout)."
 msgstr "Žádná odpověď v čase (timeout)."
 
-#: src/AI/Base.php:327
+#: src/AI/Base.php:333
 msgid "Server not reachable."
 msgstr "Server není dostupný."
 
@@ -4585,30 +4746,30 @@ msgstr "Pro OpenHands není zadán žádný API klíč."
 msgid "Sandbox is in state %s: click \"Initialize again\"."
 msgstr "Sandbox je ve stavu %s: klikněte na „Inicializovat znovu“."
 
-#: src/Breaking/Banner.php:112
+#: src/Breaking/Banner.php:120
 #: src/Breaking/Ticker.php:118
 msgid "Preliminary headline, check in progress"
 msgstr "Předběžný titulek, probíhá kontrola"
 
-#: src/Breaking/Banner.php:124
+#: src/Breaking/Banner.php:132
 #: src/Breaking/Ticker.php:159
 #: assets/banner-block.js:3
 msgid "Breaking news alerts"
 msgstr "Upozornění na aktuální zprávy"
 
-#: src/Breaking/Detector.php:47
+#: src/Breaking/Detector.php:60
 msgid "Marked"
 msgstr "Označeno"
 
-#: src/Breaking/Detector.php:48
+#: src/Breaking/Detector.php:61
 msgid "Severity"
 msgstr "Závažnost"
 
-#: src/Breaking/Detector.php:49
+#: src/Breaking/Detector.php:62
 msgid "Top office"
 msgstr "Hlavní úřad"
 
-#: src/Breaking/Detector.php:50
+#: src/Breaking/Detector.php:63
 msgid "Regional relevance"
 msgstr "Regionální relevance"
 
@@ -4713,23 +4874,31 @@ msgstr "Špatné"
 msgid "Not checkable"
 msgstr "Nelze ověřit"
 
-#: src/Connections/Gate.php:64
+#: src/Connections/Gate.php:71
 msgid "Connection is switched off."
 msgstr "Připojení je vypnuto."
 
-#: src/Connections/Gate.php:68
+#: src/Connections/Gate.php:75
 msgid "Limit missing: this paid service only runs once a limit is set."
 msgstr "Chybí limit: tato placená služba se spustí, až když je nastaven limit."
 
-#: src/Connections/Gate.php:70
+#: src/Connections/Gate.php:77
 msgid "Limit reached, available again from 0:00 (UTC)."
 msgstr "Limit dosažen, opět dostupné od 0:00 (UTC)."
 
-#: src/Connections/Gate.php:72
+#: src/Connections/Gate.php:79
 msgid "Amount limit reached, available again from 0:00 (UTC)."
 msgstr "Limit částky dosažen, opět dostupné od 0:00 (UTC)."
 
-#: src/Connections/Gate.php:74
+#: src/Connections/Gate.php:81
+msgid "Credit limit reached, available again from 0:00 (UTC)."
+msgstr "Dosažen limit kreditů, znovu dostupný od 0:00 (UTC)."
+
+#: src/Connections/Gate.php:83
+msgid "Token limit reached, available again from 0:00 (UTC)."
+msgstr "Dosažen limit tokenů, znovu dostupný od 0:00 (UTC)."
+
+#: src/Connections/Gate.php:85
 msgid "Price unknown, please limit the number of calls instead."
 msgstr "Cena není známa, omezte raději počet volání."
 
@@ -4993,16 +5162,16 @@ msgstr[2] "%d tvrzení s důkazem"
 msgid "partly supports"
 msgstr "částečně potvrzuje"
 
-#: src/Display/EventList.php:324
+#: src/Display/EventList.php:325
 msgid "No checked events match."
 msgstr "Žádné zkontrolované události neodpovídají."
 
-#: src/Display/EventList.php:337
+#: src/Display/EventList.php:338
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Automatická kontrola konzistence a důkazů napříč uvedenými zdroji, nikoli nezávislé určení pravdy."
 
 #. translators: %d: number of further events in the accordion.
-#: src/Display/EventList.php:360
+#: src/Display/EventList.php:361
 #, php-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -5010,23 +5179,23 @@ msgstr[0] "%d další"
 msgstr[1] "%d další"
 msgstr[2] "%d dalších"
 
-#: src/Display/EventList.php:381
+#: src/Display/EventList.php:382
 msgid "Claims backed"
 msgstr "Podložená tvrzení"
 
-#: src/Display/EventList.php:525
+#: src/Display/EventList.php:553
 #: src/Focus/Page.php:209
 msgid "Filter events"
 msgstr "Filtrovat události"
 
-#: src/Display/EventList.php:528
+#: src/Display/EventList.php:556
 #: src/Focus/Page.php:214
 #: src/Focus/Page.php:222
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Vše"
 
-#: src/Display/EventList.php:534
+#: src/Display/EventList.php:562
 #: src/Focus/Page.php:227
 msgid "Filter"
 msgstr "Filtrovat"
@@ -5073,11 +5242,11 @@ msgstr "Nejvýše na rubriku (0 = bez limitu)"
 msgid "Mix sources"
 msgstr "Promíchat zdroje"
 
-#: src/Display/Limits.php:348
+#: src/Display/Limits.php:375
 msgid "Record the lead source of posts"
 msgstr "Zaznamenávat hlavní zdroj příspěvků"
 
-#: src/Display/Limits.php:349
+#: src/Display/Limits.php:376
 msgid "Older posts need it for the limits on the front page. Up to 300 posts per click; repeat until nothing is left."
 msgstr "Starší příspěvky ho potřebují pro limity na úvodní stránce. Nejvýše 300 příspěvků na kliknutí; opakujte, dokud nic nezbude."
 
@@ -5138,7 +5307,7 @@ msgid "Claims backed by sources: %s"
 msgstr "Tvrzení podložená zdroji: %s"
 
 #. translators: %d: number of further sources
-#: src/Display/Sidebar.php:376
+#: src/Display/Sidebar.php:379
 #, php-format
 msgid "+ %d more source"
 msgid_plural "+ %d more sources"
@@ -5146,38 +5315,38 @@ msgstr[0] "+ %d další zdroj"
 msgstr[1] "+ %d další zdroje"
 msgstr[2] "+ %d dalších zdrojů"
 
-#: src/Display/Sidebar.php:393
+#: src/Display/Sidebar.php:396
 msgid "Full texts of the sources were evaluated."
 msgstr "Byly vyhodnoceny plné texty zdrojů."
 
-#: src/Display/Sidebar.php:395
+#: src/Display/Sidebar.php:398
 #: src/Publish/Renderer.php:49
 msgid "The sources of this event were only available as teasers or metadata, so the check is limited and these outlets do not count as independent confirmation."
 msgstr "Zdroje této události byly k dispozici jen jako ukázky nebo metadata, proto je kontrola omezená a tato média se nepočítají jako nezávislé potvrzení."
 
-#: src/Display/Sidebar.php:406
+#: src/Display/Sidebar.php:409
 msgid "Check finished."
 msgstr "Kontrola dokončena."
 
 #. translators: %s: date and time
-#: src/Display/Sidebar.php:417
+#: src/Display/Sidebar.php:420
 #, php-format
 msgid "Checked %s"
 msgstr "Zkontrolováno %s"
 
 #. translators: %d: number of checks
-#: src/Display/Sidebar.php:425
+#: src/Display/Sidebar.php:428
 #, php-format
 msgid "%d checks so far"
 msgstr "Dosud %d kontrol"
 
 #. translators: %s: name of the focus topic
-#: src/Display/Sidebar.php:446
+#: src/Display/Sidebar.php:449
 #, php-format
 msgid "More on this focus topic: %s"
 msgstr "Více k tomuto sledovanému tématu: %s"
 
-#: src/Display/Sidebar.php:451
+#: src/Display/Sidebar.php:454
 msgid "Keywords"
 msgstr "Klíčová slova"
 
@@ -5262,6 +5431,34 @@ msgstr "Světlý"
 #: src/Display/Style.php:314
 msgid "Dark"
 msgstr "Tmavý"
+
+#: src/Fetch/Cap.php:180
+msgid "Severe and Extreme"
+msgstr "Severe a Extreme"
+
+#: src/Fetch/Cap.php:181
+msgid "Extreme only"
+msgstr "Pouze Extreme"
+
+#: src/Fetch/Cap.php:182
+msgid "Never"
+msgstr "Nikdy"
+
+#: src/Fetch/Cap.php:220
+msgid "Cancelled by the issuer."
+msgstr "Zrušeno vydavatelem."
+
+#: src/Fetch/Cap.php:280
+msgid "No CAP alert found at the address."
+msgstr "Na adrese nebyla nalezena žádná výstraha CAP."
+
+#: src/Fetch/Cap.php:307
+msgid "Only https addresses are read."
+msgstr "Čtou se pouze adresy https."
+
+#: src/Fetch/Cap.php:321
+msgid "The address did not return the alert."
+msgstr "Adresa výstrahu nevrátila."
 
 #: src/Fetch/Drivers/Apify.php:58
 msgid "API token"
@@ -5426,7 +5623,7 @@ msgid "To"
 msgstr "Do"
 
 #: src/Focus/Focus.php:109
-#: src/Focus/Proposals.php:700
+#: src/Focus/Proposals.php:730
 msgid "Keyword rules"
 msgstr "Pravidla klíčových slov"
 
@@ -5492,49 +5689,54 @@ msgstr "Období"
 msgid "Open the focus topic page"
 msgstr "Otevřít stránku sledovaného tématu"
 
-#: src/Focus/Proposals.php:580
+#: src/Focus/Proposals.php:607
 msgid "No events of the last 14 days with at least three reports and a country were found."
 msgstr "Nebyla nalezena žádná událost z posledních 14 dnů s alespoň třemi zprávami a zemí."
 
-#: src/Focus/Proposals.php:584
+#: src/Focus/Proposals.php:611
 msgid "The AI proposed no new focus topic."
 msgstr "AI nenavrhla žádné nové sledované téma."
 
-#: src/Focus/Proposals.php:603
+#: src/Focus/Proposals.php:630
 msgid "The focus topic could not be created."
 msgstr "Sledované téma se nepodařilo vytvořit."
 
-#: src/Focus/Proposals.php:678
+#: src/Focus/Proposals.php:705
 msgid "Propose new focus topics"
 msgstr "Navrhnout nová sledovaná témata"
 
-#: src/Focus/Proposals.php:680
+#: src/Focus/Proposals.php:707
 msgid "The AI proposal is switched off. Switch it on above to use it."
 msgstr "Návrh AI je vypnutý. Zapněte jej výše, abyste jej mohli používat."
 
-#: src/Focus/Proposals.php:682
+#: src/Focus/Proposals.php:709
 msgid "One AI call per click. The AI proposes at most five new focus topics from the events of the last 14 days, each under one country, with a reason and keyword rules. Nothing is created, changed or assigned before you confirm it. The result is kept for 24 hours, so a second click does not cost again. Rejected and existing focus topics are not offered again."
 msgstr "Jeden AI hovor na kliknutí. AI navrhne nejvýše pět nových sledovaných témat z událostí posledních 14 dnů, každé pod jednou zemí, s odůvodněním a pravidly klíčových slov. Bez potvrzení se nic nevytvoří, nezmění ani nepřiřadí. Výsledek se uchovává 24 hodin, takže druhé kliknutí nic nestojí. Zamítnutá a existující témata se už nenavrhují."
 
-#: src/Focus/Proposals.php:683
+#: src/Focus/Proposals.php:710
 msgid "Create proposal"
 msgstr "Vytvořit návrh"
 
-#: src/Focus/Proposals.php:691
+#: src/Focus/Proposals.php:721
 msgid "No new proposals."
 msgstr "Žádné nové návrhy."
 
-#: src/Focus/Proposals.php:695
+#: src/Focus/Proposals.php:725
 msgid "Name and reason"
 msgstr "Název a odůvodnění"
 
-#: src/Focus/Proposals.php:695
+#: src/Focus/Proposals.php:725
 msgid "Examples"
 msgstr "Příklady"
 
-#: src/Focus/Proposals.php:706
+#: src/Focus/Proposals.php:736
 msgid "Create"
 msgstr "Vytvořit"
+
+#: src/Focus/Proposals.php:736
+#: src/Focus/Suggest.php:214
+msgid "Reject"
+msgstr "Zamítnout"
 
 #: src/Focus/Reassign.php:384
 msgid "The focus topic no longer exists."
@@ -5609,6 +5811,14 @@ msgstr "Náhled pro %1$s: zkontrolovalo by se %2$d ze %3$d kandidátních přís
 #: src/Focus/Reassign.php:606
 msgid "Start the check"
 msgstr "Spustit kontrolu"
+
+#: src/Focus/Suggest.php:206
+msgid "Suggestions of the AI"
+msgstr "Návrhy AI"
+
+#: src/Focus/Suggest.php:210
+msgid "Post"
+msgstr "Příspěvek"
 
 #: src/Frontend/BlocksyHome.php:53
 #: src/Frontend/BlocksyHome.php:133
@@ -6635,12 +6845,12 @@ msgid "The first %d posts are listed."
 msgstr "Zobrazeno je prvních %d příspěvků."
 
 #: src/Publish/Images.php:58
-msgid "image of a source, otherwise an AI image, otherwise a Commons image"
-msgstr "obrázek ze zdroje, jinak obrázek AI, jinak obrázek Commons"
+msgid "image of a source, otherwise an AI image, otherwise a Commons image, otherwise a focus image"
+msgstr "obrázek zdroje, jinak obrázek AI, jinak obrázek z Commons, jinak obrázek sledovaného tématu"
 
 #: src/Publish/Images.php:59
-msgid "image of a source, otherwise a Commons image, otherwise an AI image"
-msgstr "obrázek ze zdroje, jinak obrázek Commons, jinak obrázek AI"
+msgid "image of a source, otherwise a Commons image, otherwise an AI image, otherwise a focus image"
+msgstr "obrázek zdroje, jinak obrázek z Commons, jinak obrázek AI, jinak obrázek sledovaného tématu"
 
 #: src/Publish/Images.php:60
 msgid "image of a source only"
@@ -6658,112 +6868,112 @@ msgstr "Obrázek zdroje"
 msgid "Focus image"
 msgstr "Obrázek sledovaného tématu"
 
-#: src/Publish/Images.php:295
+#: src/Publish/Images.php:310
 msgid "Light mosaic"
 msgstr "Světlá mozaika"
 
-#: src/Publish/Images.php:296
+#: src/Publish/Images.php:311
 msgid "Network (dark)"
 msgstr "Síť (tmavá)"
 
-#: src/Publish/Images.php:297
+#: src/Publish/Images.php:312
 msgid "Convergence (dark)"
 msgstr "Sbíhání (tmavé)"
 
-#: src/Publish/Images.php:350
+#: src/Publish/Images.php:365
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check: výchozí obrázek"
 
-#: src/Publish/Images.php:353
+#: src/Publish/Images.php:368
 msgid "Neutral decorative image"
 msgstr "Neutrální dekorativní obrázek"
 
-#: src/Publish/Images.php:571
+#: src/Publish/Images.php:586
 msgid "AI-generated image:"
 msgstr "Obrázek vytvořený AI:"
 
-#: src/Publish/Images.php:582
+#: src/Publish/Images.php:597
 msgid "AI-generated image, not a real photo."
 msgstr "Obrázek vytvořený AI, nikoli skutečná fotografie."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:586
+#: src/Publish/Images.php:601
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Obrázek: %s (obrázek ze zdroje, autorská práva u majitele)"
 
 #. translators: %s: focus topic
-#: src/Publish/Images.php:590
+#: src/Publish/Images.php:605
 #, php-format
 msgid "Image: %s (image of the focus topic)"
 msgstr "Obrázek: %s (obrázek sledovaného tématu)"
 
 #. translators: %s: outlet
 #. translators: %s: focus topic
-#: src/Publish/Images.php:607
-#: src/Publish/Images.php:611
+#: src/Publish/Images.php:622
+#: src/Publish/Images.php:626
 #, php-format
 msgid "Image: %s"
 msgstr "Obrázek: %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:624
+#: src/Publish/Images.php:639
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Ilustrační obrázek. Foto: %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:634
+#: src/Publish/Images.php:649
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Ilustrační obrázek: %s"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:650
+#: src/Publish/Images.php:665
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Ilustrační obrázek. Foto: %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:1235
+#: src/Publish/Images.php:1250
 msgid "The AI mark could not be added to the image."
 msgstr "Označení AI se nepodařilo přidat k obrázku."
 
-#: src/Publish/Images.php:1245
+#: src/Publish/Images.php:1260
 msgid "The image service returned no usable image."
 msgstr "Obrazová služba nevrátila použitelný obrázek."
 
-#: src/Publish/Publisher.php:41
+#: src/Publish/Publisher.php:42
 msgid "publish only after the AI check"
 msgstr "publikovat až po kontrole AI"
 
-#: src/Publish/Publisher.php:42
+#: src/Publish/Publisher.php:43
 msgid "publish at once, the check is added later"
 msgstr "publikovat okamžitě, kontrola se doplní později"
 
-#: src/Publish/Publisher.php:43
+#: src/Publish/Publisher.php:44
 msgid "create as draft, editors publish"
 msgstr "vytvořit jako koncept, redaktoři publikují"
 
-#: src/Publish/Publisher.php:65
+#: src/Publish/Publisher.php:66
 msgid "as before, with a notice when only teasers were available"
 msgstr "jako dosud, s upozorněním, když byly k dispozici jen ukázky"
 
-#: src/Publish/Publisher.php:66
+#: src/Publish/Publisher.php:67
 msgid "only when at least one outlet gave its full text"
 msgstr "jen pokud alespoň jedno médium poskytlo celý text"
 
-#: src/Publish/Publisher.php:67
+#: src/Publish/Publisher.php:68
 msgid "only when at least two outlets report and one of them gave its full text"
 msgstr "jen pokud informují alespoň dvě média a jedno z nich poskytlo celý text"
 
 #. translators: 1: Verletzte/Tote, 2: values per medium
-#: src/Publish/Publisher.php:336
+#: src/Publish/Publisher.php:345
 #, php-format
 msgid "The outlets give different numbers (%1$s): %2$s."
 msgstr "Média uvádějí různá čísla (%1$s): %2$s."
 
 #. translators: 1: quote, 2: quote
-#: src/Publish/Publisher.php:339
+#: src/Publish/Publisher.php:348
 #, php-format
 msgid "Different account: \"%1$s\" versus \"%2$s\""
 msgstr "Odlišná verze: „%1$s“ oproti „%2$s“"
@@ -6981,45 +7191,41 @@ msgstr[2] "+%d článků"
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s patří témuž vlastníkovi (%2$s)."
 
-#: src/Publish/Repair.php:48
+#: src/Publish/Repair.php:54
 msgid "Fix headings in posts"
 msgstr "Opravit mezititulky v příspěvcích"
 
-#: src/Publish/Repair.php:49
+#: src/Publish/Repair.php:55
 msgid "Turns \"## Heading\" lines that are shown as plain text into real headings."
 msgstr "Mění řádky „## Mezititulek“, které se zobrazují jako prostý text, na skutečné mezititulky."
 
-#: src/Publish/Repair.php:52
+#: src/Publish/Repair.php:58
 msgid "Merge duplicate sections"
 msgstr "Sloučit duplicitní rubriky"
 
-#: src/Publish/Repair.php:53
+#: src/Publish/Repair.php:59
 msgid "Merges categories that mean the same (for example Sports and Sport) and moves their posts to the one that stays."
 msgstr "Slučuje kategorie se stejným významem (například Sports a Sport) a přesouvá jejich příspěvky do té, která zůstane."
 
-#: src/Publish/Repair.php:56
+#: src/Publish/Repair.php:62
 msgid "Remove duplicate event posts"
 msgstr "Odstranit duplicitní příspěvky událostí"
 
-#: src/Publish/Repair.php:57
+#: src/Publish/Repair.php:63
 msgid "If several posts exist for one event, keeps the oldest and moves the others to the trash (they can be restored). Follow-up posts and posts you edited yourself are kept."
 msgstr "Pokud k jedné události existuje více příspěvků, ponechá nejstarší a ostatní přesune do koše (lze je obnovit). Navazující příspěvky a příspěvky, které jste sami upravili, se ponechají."
 
-#: src/Publish/Repair.php:259
-msgid "Repair existing posts"
-msgstr "Opravit existující příspěvky"
+#: src/Publish/Repair.php:238
+msgid "Unknown task."
+msgstr "Neznámý úkol."
 
-#: src/Publish/Repair.php:260
-msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
-msgstr "Nic z toho neběží samo. Nejdřív náhled, potom použití. Příspěvky, které jste upravili sami, se přeskočí."
-
-#: src/Publish/Repair.php:284
-#: src/Publish/Repair.php:288
+#: src/Publish/Repair.php:320
+#: src/Publish/Repair.php:322
 msgid "Apply"
 msgstr "Použít"
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:297
+#: src/Publish/Repair.php:337
 #, php-format
 msgid "%d post corrected."
 msgid_plural "%d posts corrected."
@@ -7028,13 +7234,21 @@ msgstr[1] "Opraveny %d příspěvky."
 msgstr[2] "Opraveno %d příspěvků."
 
 #. translators: %d: number of posts
-#: src/Publish/Repair.php:300
+#: src/Publish/Repair.php:340
 #, php-format
 msgid "%d post would change."
 msgid_plural "%d posts would change."
 msgstr[0] "%d příspěvek by se změnil."
 msgstr[1] "%d příspěvky by se změnily."
 msgstr[2] "%d příspěvků by se změnilo."
+
+#: src/Publish/Repair.php:405
+msgid "Repair existing posts"
+msgstr "Opravit existující příspěvky"
+
+#: src/Publish/Repair.php:406
+msgid "Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped."
+msgstr "Nic z toho neběží samo. Nejdřív náhled, potom použití. Příspěvky, které jste upravili sami, se přeskočí."
 
 #: src/Publish/Rights.php:42
 msgid "See events"
@@ -7211,103 +7425,103 @@ msgstr "Hledat složky"
 msgid "No folders found."
 msgstr "Žádné složky nenalezeny."
 
-#: src/Sources/SourcePostType.php:30
+#: src/Sources/SourcePostType.php:32
 msgid "New source"
 msgstr "Nový zdroj"
 
-#: src/Sources/SourcePostType.php:31
+#: src/Sources/SourcePostType.php:33
 msgid "Edit source"
 msgstr "Upravit zdroj"
 
-#: src/Sources/SourcePostType.php:33
+#: src/Sources/SourcePostType.php:35
 msgid "Search sources"
 msgstr "Hledat zdroje"
 
-#: src/Sources/SourcePostType.php:34
+#: src/Sources/SourcePostType.php:36
 msgid "No sources found."
 msgstr "Žádné zdroje nenalezeny."
 
-#: src/Sources/SourcePostType.php:128
+#: src/Sources/SourcePostType.php:132
 msgid "news source (grouped and checked)"
 msgstr "zpravodajský zdroj (seskupený a kontrolovaný)"
 
-#: src/Sources/SourcePostType.php:129
+#: src/Sources/SourcePostType.php:133
 msgid "alert feed (warnings and alarms, collected but not checked as news)"
 msgstr "výstražný kanál (upozornění a poplachy, sbírané, ale nekontrolované jako zprávy)"
 
-#: src/Sources/SourcePostType.php:140
+#: src/Sources/SourcePostType.php:153
 msgid "normal"
 msgstr "běžný"
 
-#: src/Sources/SourcePostType.php:141
+#: src/Sources/SourcePostType.php:154
 msgid "secured (official or primary source)"
 msgstr "zajištěný (oficiální nebo primární zdroj)"
 
-#: src/Sources/SourcePostType.php:153
+#: src/Sources/SourcePostType.php:166
 msgid "commercial"
 msgstr "komerční"
 
-#: src/Sources/SourcePostType.php:154
+#: src/Sources/SourcePostType.php:167
 msgid "public service (licence fee)"
 msgstr "veřejnoprávní (poplatky)"
 
-#: src/Sources/SourcePostType.php:155
+#: src/Sources/SourcePostType.php:168
 msgid "state-run"
 msgstr "státní"
 
-#: src/Sources/SourcePostType.php:156
+#: src/Sources/SourcePostType.php:169
 msgid "non-profit/foundation"
 msgstr "nezisková organizace/nadace"
 
-#: src/Sources/SourcePostType.php:157
+#: src/Sources/SourcePostType.php:170
 msgid "members/subscriptions/donations"
 msgstr "členové/předplatné/dary"
 
-#: src/Sources/SourcePostType.php:158
+#: src/Sources/SourcePostType.php:171
 msgid "party or association"
 msgstr "strana nebo sdružení"
 
-#: src/Sources/SourcePostType.php:170
+#: src/Sources/SourcePostType.php:183
 msgid "news agency"
 msgstr "zpravodajská agentura"
 
-#: src/Sources/SourcePostType.php:171
+#: src/Sources/SourcePostType.php:184
 msgid "broadcaster"
 msgstr "vysílatel"
 
-#: src/Sources/SourcePostType.php:172
+#: src/Sources/SourcePostType.php:185
 msgid "daily/weekly newspaper"
 msgstr "deník/týdeník"
 
-#: src/Sources/SourcePostType.php:173
+#: src/Sources/SourcePostType.php:186
 msgid "tabloid"
 msgstr "bulvár"
 
-#: src/Sources/SourcePostType.php:174
+#: src/Sources/SourcePostType.php:187
 msgid "regional outlet"
 msgstr "regionální médium"
 
-#: src/Sources/SourcePostType.php:175
+#: src/Sources/SourcePostType.php:188
 msgid "online-only outlet"
 msgstr "pouze online médium"
 
-#: src/Sources/SourcePostType.php:176
+#: src/Sources/SourcePostType.php:189
 msgid "trade publication"
 msgstr "odborná publikace"
 
-#: src/Sources/SourcePostType.php:177
+#: src/Sources/SourcePostType.php:190
 msgid "authority/institution"
 msgstr "úřad/instituce"
 
-#: src/Sources/SourcePostType.php:178
+#: src/Sources/SourcePostType.php:191
 msgid "blog/newsletter"
 msgstr "blog/newsletter"
 
-#: src/Sources/SourcePostType.php:190
+#: src/Sources/SourcePostType.php:203
 msgid "member of a press council"
 msgstr "člen tiskové rady"
 
-#: src/Sources/SourcePostType.php:191
+#: src/Sources/SourcePostType.php:204
 msgid "no press council"
 msgstr "bez tiskové rady"
 
@@ -7580,86 +7794,3 @@ msgstr "Alespoň tolik příspěvků"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Zobrazit počet příspěvků"
-
-#. translators: 1: tokens used, 2: tokens allowed, 3: percent
-#: src/Admin/ConnectionsPage.php:219
-#, php-format
-msgid "%1$s of %2$s tokens used (%3$s %%)"
-msgstr "Využito %1$s z %2$s tokenů (%3$s %%)"
-
-#. translators: %s: number of tokens
-#: src/Admin/ConnectionsPage.php:194
-#, php-format
-msgid "%s tokens today (own counter)"
-msgstr "%s tokenů dnes (vlastní počítadlo)"
-
-#. translators: %s: number of credits
-#: src/Admin/ConnectionsPage.php:197
-#, php-format
-msgid "%s credits today (own counter)"
-msgstr "%s kreditů dnes (vlastní počítadlo)"
-
-#: src/Admin/ConnectionsPage.php:1193
-msgid "Limit unit"
-msgstr "Jednotka limitu"
-
-#: src/Admin/ConnectionsPage.php:1196
-msgid "Credits"
-msgstr "Kredity"
-
-#: src/Admin/ConnectionsPage.php:1208
-msgid "Credits and tokens are counted in the unit of the provider; the currency is only used for USD limits."
-msgstr "Kredity a tokeny se počítají v jednotce poskytovatele; měna platí jen pro limity v USD."
-
-#: src/Connections/Gate.php:80
-msgid "Credit limit reached, available again from 0:00 (UTC)."
-msgstr "Dosažen limit kreditů, znovu dostupný od 0:00 (UTC)."
-
-#: src/Connections/Gate.php:82
-msgid "Token limit reached, available again from 0:00 (UTC)."
-msgstr "Dosažen limit tokenů, znovu dostupný od 0:00 (UTC)."
-
-#: src/Admin/ConnectionsPage.php:926
-msgid "Costs"
-msgstr "Náklady"
-
-#: src/Admin/ConnectionsPage.php:929
-msgid "Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Costs in USD are approximate."
-msgstr "Vlastní počítadlo pluginu pro každé připojení, v jednotce poskytovatele, se součtem za posledních 1, 7 a 30 dní. Náklady v USD jsou přibližné."
-
-#: src/Admin/ConnectionsPage.php:1021
-msgid "Unit"
-msgstr "Jednotka"
-
-#: src/Admin/ConnectionsPage.php:1022
-msgid "Used today"
-msgstr "Dnes využito"
-
-#: src/Admin/ConnectionsPage.php:1023
-msgid "Last 7 days"
-msgstr "Posledních 7 dní"
-
-#: src/Admin/ConnectionsPage.php:1024
-msgid "Last 30 days"
-msgstr "Posledních 30 dní"
-
-#: src/Admin/ConnectionsPage.php:1025
-msgid "Limit"
-msgstr "Limit"
-
-#: src/Admin/ConnectionsPage.php:1026
-msgid "Cost today (USD)"
-msgstr "Náklady dnes (USD)"
-
-#: src/Admin/ConnectionsPage.php:1027
-msgid "Cost 7 days (USD)"
-msgstr "Náklady 7 dní (USD)"
-
-#: src/Admin/ConnectionsPage.php:1028
-msgid "Cost 30 days (USD)"
-msgstr "Náklady 30 dní (USD)"
-
-#: src/Admin/ConnectionsPage.php:931
-msgid "No connections yet."
-msgstr "Zatím žádná připojení."
-
