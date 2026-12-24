@@ -780,6 +780,19 @@ final class SourcesAdmin {
 	}
 
 	/**
+	 * Domain of a source: host of the feed address, the website when there is no feed address.
+	 *
+	 * @param int $source_id Source id.
+	 */
+	public static function domain( int $source_id ): string {
+		$url = (string) get_post_meta( $source_id, 'fc_feed_url', true );
+		if ( '' === $url ) {
+			$url = (string) get_post_meta( $source_id, 'fc_site_url', true );
+		}
+		return Url::host( $url );
+	}
+
+	/**
 	 * List columns.
 	 *
 	 * @param array<string,string> $columns Columns.
