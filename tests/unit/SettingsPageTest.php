@@ -1,5 +1,6 @@
 <?php
 use Factchecker\Admin\SettingsPage;
+use Factchecker\Breaking\Detector;
 use Factchecker\Publish\Images;
 use PHPUnit\Framework\TestCase;
 
@@ -152,6 +153,36 @@ final class SettingsPageTest extends TestCase {
 		$this->assertStringContainsString( "'imagePresets' => Images::presets()", $src );
 		$this->assertStringContainsString( "'listOwn'", $src );
 		$this->assertStringContainsString( '$states[\'own\']', $src );
+	}
+
+	public function test_the_breaking_tab_offers_all_word_lists(): void {
+		$this->assertSame(
+			array( 'marked_words', 'death_words', 'serious_words', 'office_words', 'prominent_words', 'office_change_words', 'urgent_words' ),
+			array_keys( SettingsPage::breaking_texts() )
+		);
+		$this->assertStringContainsString( 'verstorben', SettingsPage::breaking_texts()['death_words'][1] );
+		$this->assertStringContainsString( 'Schauspieler', SettingsPage::breaking_texts()['prominent_words'][1] );
+	}
+
+	public function test_breaking_word_lists_are_saved_and_missing_ones_keep_the_defaults(): void {
+		if ( ! function_exists( 'sanitize_textarea_field' ) ) {
+			eval( 'function sanitize_textarea_field( $v ) { return trim( strip_tags( (string) $v ) ); }' );
+		}
+		$saved = SettingsPage::sanitize_breaking(
+			array(
+				'enabled'             => '1',
+				'death_words'         => "Tote*\nverstorben",
+				'prominent_words'     => "Schauspieler*\nSänger*",
+				'office_change_words' => 'gestorben',
+				'urgent_words'        => '',
+			)
+		);
+		$this->assertSame( "Tote*\nverstorben", $saved['death_words'] );
+		$this->assertSame( "Schauspieler*\nSänger*", $saved['prominent_words'] );
+		$this->assertSame( 'gestorben', $saved['office_change_words'] );
+		$this->assertSame( '', $saved['urgent_words'], 'an empty list is kept: it turns the rule off' );
+		$this->assertSame( Detector::DEFAULT_MARKED, $saved['marked_words'], 'a field missing from the form keeps the default' );
+		$this->assertArrayNotHasKey( 'breaking_sources', $saved );
 	}
 
 	private function stages_html(): string {

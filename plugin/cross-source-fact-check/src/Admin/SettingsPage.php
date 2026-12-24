@@ -1125,6 +1125,44 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Breaking-news word lists: key => label and help text. The defaults come from Detector.
+	 *
+	 * @return array<string,array{0:string,1:string}>
+	 */
+	public static function breaking_texts(): array {
+		return array(
+			'marked_words'        => array(
+				__( 'Words that mark a report as breaking news', 'cross-source-fact-check' ),
+				__( 'One term per line; a trailing * matches any ending. One of these words makes a report breaking news even from a single source.', 'cross-source-fact-check' ),
+			),
+			'death_words'         => array(
+				__( 'Deaths: words in a headline', 'cross-source-fact-check' ),
+				__( 'A report with one of these words counts as a death report. Add "verstorben" and "gestorben" here to let them count without an office.', 'cross-source-fact-check' ),
+			),
+			'serious_words'       => array(
+				__( 'Severe events: words in a headline', 'cross-source-fact-check' ),
+				__( 'Storms, attacks, accidents and similar events. One term per line; a trailing * matches any ending.', 'cross-source-fact-check' ),
+			),
+			'office_words'        => array(
+				__( 'Top office: offices and roles', 'cross-source-fact-check' ),
+				__( 'Together with a change word below, these offices make a report breaking news. One term per line; a trailing * matches any ending.', 'cross-source-fact-check' ),
+			),
+			'prominent_words'     => array(
+				__( 'Prominent people: additional roles and categories', 'cross-source-fact-check' ),
+				__( 'One term per line, for example "Schauspieler", "Sänger", "Sportler" or "Promi". Together with a change word such as "gestorben" a report about them becomes breaking news. Empty keeps the rule as before.', 'cross-source-fact-check' ),
+			),
+			'office_change_words' => array(
+				__( 'Top office and prominent people: changes', 'cross-source-fact-check' ),
+				__( 'Resignation, dismissal, death and similar changes. One term per line; a trailing * matches any ending.', 'cross-source-fact-check' ),
+			),
+			'urgent_words'        => array(
+				__( 'Urgent events in the region: words in a headline', 'cross-source-fact-check' ),
+				__( 'Needs a place from the region list and one of these words. One term per line; a trailing * matches any ending.', 'cross-source-fact-check' ),
+			),
+		);
+	}
+
+	/**
 	 * Cleans the list of the image stages: only known stages, the order of the form
 	 * counts. The default image is no stage of the list; it stays at the end whatever
 	 * the form sends.
@@ -1153,11 +1191,17 @@ final class SettingsPage {
 	public static function sanitize_breaking( $value ): array {
 		$value  = is_array( $value ) ? $value : array();
 		$region = sanitize_textarea_field( (string) ( $value['region'] ?? '' ) );
-		$clean  = Detector::settings(
+		$texts  = array();
+		foreach ( array_keys( self::breaking_texts() ) as $key ) {
+			if ( array_key_exists( $key, $value ) ) {
+				$texts[ $key ] = sanitize_textarea_field( (string) $value[ $key ] );
+			}
+		}
+		$clean = Detector::settings(
 			array(
 				'enabled' => ! empty( $value['enabled'] ),
 				'region'  => $region,
-			) + array_map( 'intval', array_intersect_key( $value, self::breaking_numbers() ) )
+			) + $texts + array_map( 'intval', array_intersect_key( $value, self::breaking_numbers() ) )
 		);
 		unset( $clean['breaking_sources'] );
 		return $clean;
@@ -1191,6 +1235,13 @@ final class SettingsPage {
 			echo '<input type="number" class="small-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" min="' . (int) $min . '" max="' . (int) $max . '" value="' . (int) $s[ $key ] . '" data-default="' . (int) Detector::settings( array() )[ $key ] . '">';
 			echo '' !== $unit ? ' <span class="fc-unit">' . esc_html( $unit ) . '</span>' : '';
 			self::row_end();
+		}
+		$defaults = Detector::settings( array() );
+		foreach ( self::breaking_texts() as $key => [ $label, $help ] ) {
+			$id = 'fc_breaking_' . $key;
+			self::row_start( $label, $id );
+			echo '<textarea class="large-text code" rows="6" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" data-default="' . esc_attr( (string) $defaults[ $key ] ) . '">' . esc_textarea( (string) $s[ $key ] ) . '</textarea>';
+			self::row_end( $help );
 		}
 		self::part_end( true );
 	}
