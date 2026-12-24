@@ -26,12 +26,25 @@ final class Fetcher {
 	public const DEFAULT_INTERVAL = 15;
 	private const MAX_ITEMS       = 100;
 	private const TIME_BUDGET_S   = 60;
+	private const FEED_TIMEOUT_S  = 20;
 
 	/**
 	 * Hooks the stage.
 	 */
 	public static function register(): void {
 		add_action( 'factchecker_stage_fetch', array( self::class, 'run' ) );
+		add_action( 'wp_feed_options', array( self::class, 'feed_options' ) );
+	}
+
+	/**
+	 * Raises SimplePie's 10-second default so slow but working feeds are not cut off.
+	 *
+	 * @param object $feed SimplePie instance handed over by fetch_feed().
+	 */
+	public static function feed_options( $feed ): void {
+		if ( is_object( $feed ) && method_exists( $feed, 'set_timeout' ) ) {
+			$feed->set_timeout( self::FEED_TIMEOUT_S );
+		}
 	}
 
 	/**
