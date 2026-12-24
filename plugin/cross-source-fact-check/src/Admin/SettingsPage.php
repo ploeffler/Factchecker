@@ -969,17 +969,7 @@ final class SettingsPage {
 		self::switch_row( Proposals::OPTION, false, __( 'AI proposes new focus topics on click', 'cross-source-fact-check' ) );
 		self::part_end( false );
 		echo Proposals::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
-		$pending = \Factchecker\Focus\Suggest::pending();
-		if ( $pending ) {
-			echo '<h3>' . esc_html__( 'Suggestions of the AI', 'cross-source-fact-check' ) . '</h3><table class="widefat striped" style="max-width:50em"><thead><tr><th>' . esc_html__( 'Post', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th></th></tr></thead><tbody>';
-			foreach ( $pending as $post_id => $slugs ) {
-				foreach ( $slugs as $slug ) {
-					$term = get_term_by( 'slug', $slug, \Factchecker\Focus\Focus::TAXONOMY );
-					echo '<tr><td><a href="' . esc_url( (string) get_permalink( $post_id ) ) . '">' . esc_html( get_the_title( $post_id ) ) . '</a></td><td>' . esc_html( $term instanceof \WP_Term ? $term->name : $slug ) . '</td><td><a class="button button-primary" href="' . esc_url( \Factchecker\Focus\Suggest::url( $post_id, $slug, 'confirm' ) ) . '">' . esc_html__( 'Confirm', 'cross-source-fact-check' ) . '</a> <a class="button" href="' . esc_url( \Factchecker\Focus\Suggest::url( $post_id, $slug, 'reject' ) ) . '">' . esc_html__( 'Reject', 'cross-source-fact-check' ) . '</a></td></tr>';
-				}
-			}
-			echo '</tbody></table>';
-		}
+		echo \Factchecker\Focus\Suggest::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo \Factchecker\Focus\Reassign::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		$terms = get_terms(
 			array(

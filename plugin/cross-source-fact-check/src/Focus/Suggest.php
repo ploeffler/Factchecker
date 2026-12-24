@@ -17,9 +17,10 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Suggest {
 
-	public const META   = '_fc_focus_suggest';
-	public const ACTION = 'factchecker_focus_suggestion';
-	private const MAX   = 20;
+	public const META     = '_fc_focus_suggest';
+	public const ACTION   = 'factchecker_focus_suggestion';
+	public const SHOW_ARG = 'fc_focus_suggestions';
+	private const MAX     = 20;
 
 	/**
 	 * Hooks.
@@ -166,7 +167,7 @@ final class Suggest {
 			}
 			self::dismiss( $post_id, $slug );
 		}
-		wp_safe_redirect( admin_url( 'admin.php?page=factchecker-settings&tab=focus' ) );
+		wp_safe_redirect( self::screen_url() );
 		exit;
 	}
 
@@ -190,5 +191,47 @@ final class Suggest {
 			),
 			self::ACTION
 		);
+	}
+
+	/**
+	 * Confirmation queue on the settings tab. The queue is read on every load,
+	 * but the table appears only after a click: a plain page load shows the
+	 * number of waiting suggestions, not the suggestions themselves.
+	 */
+	public static function render(): string {
+		$pending = self::pending();
+		if ( ! $pending ) {
+			return '';
+		}
+		$out = '<div id="fc-focus-suggestions"><h3>' . esc_html__( 'Suggestions of the AI', 'cross-source-fact-check' ) . '</h3>';
+		if ( ! self::requested() ) {
+			return $out . '<p><a class="button" href="' . esc_url( self::screen_url() ) . '">' . esc_html__( 'Show', 'cross-source-fact-check' ) . ' (' . count( $pending ) . ')</a></p></div>';
+		}
+		$out .= '<table class="widefat striped" style="max-width:50em"><thead><tr><th>' . esc_html__( 'Post', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th></th></tr></thead><tbody>';
+		foreach ( $pending as $post_id => $slugs ) {
+			foreach ( $slugs as $slug ) {
+				$term = get_term_by( 'slug', $slug, Focus::TAXONOMY );
+				$out .= '<tr><td><a href="' . esc_url( (string) get_permalink( $post_id ) ) . '">' . esc_html( get_the_title( $post_id ) ) . '</a></td><td>' . esc_html( $term instanceof \WP_Term ? $term->name : $slug ) . '</td><td><a class="button button-primary" href="' . esc_url( self::url( $post_id, $slug, 'confirm' ) ) . '">' . esc_html__( 'Confirm', 'cross-source-fact-check' ) . '</a> <a class="button" href="' . esc_url( self::url( $post_id, $slug, 'reject' ) ) . '">' . esc_html__( 'Reject', 'cross-source-fact-check' ) . '</a></td></tr>';
+			}
+		}
+		return $out . '</tbody></table></div>';
+	}
+
+	/**
+	 * Whether the queue may be shown in this request. The settings page carries
+	 * the marker only in the redirect after a click.
+	 *
+	 * @param array<string,mixed>|null $query Query to read; the current request by default.
+	 */
+	public static function requested( ?array $query = null ): bool {
+		$query = null === $query ? $_GET : $query; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display marker.
+		return isset( $query[ self::SHOW_ARG ] ) && '1' === (string) $query[ self::SHOW_ARG ];
+	}
+
+	/**
+	 * Address of the tab with the marker for showing the queue.
+	 */
+	public static function screen_url(): string {
+		return add_query_arg( array( self::SHOW_ARG => '1' ), admin_url( 'admin.php?page=factchecker-settings&tab=focus#fc-focus-suggestions' ) );
 	}
 }
