@@ -14,6 +14,25 @@ final class DisplayTest extends TestCase {
 		$this->assertSame( '', EventList::backed( array() ) );
 	}
 
+	public function test_geo_positions_appear_once_per_distinct_value(): void {
+		$articles = array(
+			(object) array( 'geo' => '46.5,13.25' ),
+			array( 'geo' => '46.5,13.25' ),
+			array( 'geo' => '' ),
+			array( 'geo' => '-33.9,18.4' ),
+		);
+		$this->assertSame( '46.5° N, 13.25° E · 33.9° S, 18.4° E', EventList::position_text( $articles ) );
+		$this->assertSame( '', EventList::position_text( array() ) );
+		$this->assertSame( '', EventList::position_text( array( array( 'geo' => '' ), array( 'url' => 'https://x.example' ) ) ) );
+	}
+
+	public function test_position_line_under_the_title_carries_label_and_escaped_text(): void {
+		$line = EventList::position_line( array( array( 'geo' => '46.5,13.25' ) ) );
+		$this->assertStringContainsString( 'fc-events-geo', $line );
+		$this->assertStringContainsString( 'Position: 46.5° N, 13.25° E', $line );
+		$this->assertSame( '', EventList::position_line( array( array( 'url' => 'https://x.example' ) ) ) );
+	}
+
 	public function test_query_args_use_the_filters(): void {
 		$args = EventList::query_args( 500, array( 'ressort' => 'politik', 'rating' => 'official', 'country' => 'at' ) );
 		$this->assertSame( 50, $args['posts_per_page'] );

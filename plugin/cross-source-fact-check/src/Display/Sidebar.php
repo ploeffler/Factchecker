@@ -368,7 +368,10 @@ final class Sidebar {
 		foreach ( $shown as $source ) {
 			$name  = esc_html( (string) ( $source['publisher'] ?? '' ) );
 			$url   = (string) ( $source['url'] ?? '' );
-			$html .= '<li>' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '" rel="noopener" target="_blank">' . $name . '</a>' : $name ) . '</li>';
+			$geo   = (string) ( $source['geo'] ?? '' );
+			$html .= '<li>' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '" rel="noopener" target="_blank">' . $name . '</a>' : $name );
+			$html .= '' !== $geo ? ' <span class="fc-muted">· ' . esc_html( $geo ) . '</span>' : '';
+			$html .= '</li>';
 		}
 		$html .= '</ul>';
 		if ( count( $sources ) > count( $shown ) ) {
