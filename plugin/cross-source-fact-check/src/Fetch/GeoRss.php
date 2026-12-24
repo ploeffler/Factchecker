@@ -8,6 +8,8 @@
 
 namespace Factchecker\Fetch;
 
+// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property names.
+
 final class GeoRss {
 
 	public const NS_GEORSS = 'http://www.georss.org/georss';
