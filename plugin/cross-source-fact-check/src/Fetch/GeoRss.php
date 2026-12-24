@@ -112,6 +112,37 @@ final class GeoRss {
 	}
 
 	/**
+	 * Position as readable text: "46.5° N, 13.25° E" from "46.5,13.25".
+	 *
+	 * @param string $geo "lat,lon" as stored on the article.
+	 * @return string Text of the position, empty if it is not a valid position.
+	 */
+	public static function text( string $geo ): string {
+		$parts = explode( ',', trim( $geo ) );
+		if ( 2 !== count( $parts ) || ! is_numeric( trim( $parts[0] ) ) || ! is_numeric( trim( $parts[1] ) ) ) {
+			return '';
+		}
+		$lat = (float) $parts[0];
+		$lon = (float) $parts[1];
+		if ( $lat < -90 || $lat > 90 || $lon < -180 || $lon > 180 ) {
+			return '';
+		}
+		return self::degree( $lat, 'N', 'S' ) . ', ' . self::degree( $lon, 'E', 'W' );
+	}
+
+	/**
+	 * One coordinate with its hemisphere, without trailing zeros.
+	 *
+	 * @param float  $value    Latitude or longitude.
+	 * @param string $positive Letter for the positive half.
+	 * @param string $negative Letter for the negative half.
+	 */
+	private static function degree( float $value, string $positive, string $negative ): string {
+		$text = rtrim( rtrim( number_format( abs( $value ), 5, '.', '' ), '0' ), '.' );
+		return $text . '° ' . ( $value < 0 ? $negative : $positive );
+	}
+
+	/**
 	 * Checks ranges and formats the pair.
 	 *
 	 * @param float $lat Latitude.

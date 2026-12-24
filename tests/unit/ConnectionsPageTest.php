@@ -48,6 +48,10 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertSame( 40.3, $credits['percent'] );
 		$this->assertStringContainsString( '1,210 of 3,000 credits used', $credits['text'] );
 
+		$tokens = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 120000.0, 200000.0, 'tokens', 'own' ) );
+		$this->assertStringContainsString( '120,000 of 200,000 tokens used', $tokens['text'] );
+		$this->assertStringContainsString( 'own counter', $tokens['text'] );
+
 		$c   = $this->claude( array( 'limit_calls' => null, 'limit_amount' => array( 'amount' => 5.0, 'currency' => 'EUR', 'rate' => 0.92, 'date' => '2026-12-20' ) ) );
 		$usd = ConnectionsPage::quota_view( new Quota( Quota::PERCENT, 3.0, $c->limit_usd(), 'usd', 'own' ), $c );
 		$this->assertStringContainsString( '55 %', $usd['text'] );
@@ -122,6 +126,19 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertNotSame( 0.5, $other->limit_amount['rate'] );
 		$none = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '' ) );
 		$this->assertNull( $none->limit_amount );
+
+		$tokens = ConnectionsPage::apply_post( $base, array( 'limit_amount' => '150000', 'limit_unit' => 'tokens' ) );
+		$this->assertSame( 'tokens', $tokens->limit_unit() );
+		$this->assertSame( 150000.0, $tokens->limit_value() );
+		$this->assertNull( $tokens->limit_usd() );
+
+		$credits = ConnectionsPage::apply_post( $base, array( 'limit_amount' => '2500', 'limit_unit' => 'credits' ) );
+		$this->assertSame( 'credits', $credits->limit_unit() );
+		$this->assertSame( 2500.0, $credits->limit_value() );
+
+		$back_to_usd = ConnectionsPage::apply_post( $credits, array( 'limit_amount' => '5,50', 'limit_currency' => 'EUR', 'limit_unit' => 'usd' ) );
+		$this->assertSame( 'usd', $back_to_usd->limit_unit() );
+		$this->assertGreaterThan( 0, $back_to_usd->limit_usd() );
 		$bad = ConnectionsPage::apply_post( $old, array( 'limit_amount' => '3', 'limit_currency' => 'XXX' ) );
 		$this->assertContains( $bad->limit_amount['currency'], \Factchecker\Connections\Currency::supported() );
 	}
@@ -197,6 +214,59 @@ final class ConnectionsPageTest extends TestCase {
 		$html = (string) ob_get_clean();
 		$_GET = array();
 		return $html;
+	}
+
+	public function test_cost_rows_use_the_unit_of_the_provider_and_sum_each_period(): void {
+		$ai  = $this->claude( array( 'limit_amount' => array( 'amount' => 100000.0, 'unit' => 'tokens' ) ) );
+		$fal = new Connection( 'fal-1', 'fal', 'fal.ai', true, array( 'image' ), array( 'key' => 'fal-key' ), null, array( 'amount' => 5.0, 'currency' => 'USD', 'rate' => 1.0 ) );
+		$groups = ConnectionsPage::cost_rows(
+			array( $ai, $fal ),
+			array(
+				1  => array(
+					$ai->id   => array( 'tokens' => 120, 'usd' => 0.02 ),
+					$fal->id  => array( 'usd' => 1.5 ),
+				),
+				7  => array(
+					$ai->id   => array( 'tokens' => 900, 'usd' => 0.1 ),
+					$fal->id  => array( 'usd' => 3.0 ),
+				),
+				30 => array(
+					$ai->id   => array( 'tokens' => 4000, 'usd' => 0.4 ),
+					$fal->id  => array( 'usd' => 9.0 ),
+				),
+			),
+			array( 'anthropic' => \Factchecker\AI\Anthropic::class, 'fal' => Fal::class )
+		);
+
+		$this->assertCount( 1, $groups['ai'] );
+		$this->assertCount( 1, $groups['other'] );
+		$this->assertSame( 'tokens', $groups['ai'][0]['unit'] );
+		$this->assertSame( 120.0, $groups['ai'][0]['today'] );
+		$this->assertSame( 900.0, $groups['ai'][0]['week'] );
+		$this->assertSame( 4000.0, $groups['ai'][0]['month'] );
+		$this->assertSame( 100000.0, $groups['ai'][0]['limit'] );
+		$this->assertEqualsWithDelta( 0.4, $groups['ai'][0]['usd_month'], 1e-9 );
+		$this->assertSame( 'usd', $groups['other'][0]['unit'] );
+		$this->assertEqualsWithDelta( 1.5, $groups['other'][0]['today'], 1e-9 );
+		$this->assertEqualsWithDelta( 5.0, $groups['other'][0]['limit'], 1e-9 );
+	}
+
+	public function test_costs_page_shows_the_sums_of_the_own_counter(): void {
+		$this->assertSame( 'factchecker-costs', ConnectionsPage::COSTS_SLUG );
+		Repository::save( $this->claude( array( 'limit_amount' => array( 'amount' => 100000.0, 'unit' => 'tokens' ) ) ) );
+		Usage::record( $this->claude(), 0.02, 120 );
+
+		ob_start();
+		ConnectionsPage::render_costs();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'Costs', $html );
+		$this->assertStringContainsString( 'AI providers', $html );
+		$this->assertStringContainsString( 'fc-costs', $html );
+		$this->assertStringContainsString( 'Tokens', $html );
+		$this->assertStringContainsString( '120', $html );
+		$this->assertStringContainsString( '100,000', $html );
+		$this->assertStringContainsString( 'Cost today (USD)', $html );
 	}
 
 	public function test_overview_is_its_own_section_with_check_all(): void {

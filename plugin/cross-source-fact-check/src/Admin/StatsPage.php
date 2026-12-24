@@ -81,6 +81,55 @@ final class StatsPage {
 	}
 
 	/**
+	 * One row per domain: the counters of its sources summed, the sources kept for the expandable list.
+	 * A source without a domain stays its own row. Shares follow the same minimum as by_source().
+	 *
+	 * @param array<int,array<string,mixed>> $rows       Counters (see Table::rows()).
+	 * @param array<int,array<string,mixed>> $attributes By source id, with domain.
+	 * @return array<int,array{domain:string,name:string,row:array<string,mixed>,sources:array<int,array<string,mixed>>}>
+	 */
+	public static function by_domain( array $rows, array $attributes ): array {
+		$groups = array();
+		$next   = 0;
+		foreach ( Report::by_source( $rows ) as $id => $source ) {
+			$domain = (string) ( $attributes[ (int) $id ]['domain'] ?? '' );
+			$key    = '' !== $domain ? 'domain:' . $domain : 'source:' . (int) $id;
+			if ( ! isset( $groups[ $key ] ) ) {
+				$groups[ $key ] = array(
+					'id'      => ++$next,
+					'domain'  => $domain,
+					'name'    => '' !== $domain ? $domain : (string) $source['name'],
+					'sources' => array(),
+				);
+			}
+			$groups[ $key ]['sources'][] = $source;
+		}
+		$summed = array();
+		foreach ( $rows as $row ) {
+			$id     = (int) $row['source_id'];
+			$domain = (string) ( $attributes[ $id ]['domain'] ?? '' );
+			$key    = '' !== $domain ? 'domain:' . $domain : 'source:' . $id;
+			if ( ! isset( $groups[ $key ] ) ) {
+				continue;
+			}
+			$row['source_id'] = $groups[ $key ]['id'];
+			$row['publisher'] = $groups[ $key ]['name'];
+			$summed[]         = $row;
+		}
+		$totals = Report::by_source( $summed );
+		$out    = array();
+		foreach ( $groups as $group ) {
+			$out[] = array(
+				'domain'  => $group['domain'],
+				'name'    => $group['name'],
+				'row'     => $totals[ $group['id'] ],
+				'sources' => $group['sources'],
+			);
+		}
+		return $out;
+	}
+
+	/**
 	 * Filters of the page from the request: section, folder, language and country.
 	 *
 	 * @return array{ressort:string,folder:string,language:string,country:string}
@@ -114,10 +163,10 @@ final class StatsPage {
 	}
 
 	/**
-	 * Folder, language, country, owner, funding and type of the sources, for the filters and the tables.
+	 * Folder, language, country, owner, funding, type and domain of the sources, for the filters and the tables.
 	 *
 	 * @param int[] $source_ids Source ids.
-	 * @return array<int,array{folders:string[],language:string,country:string,owner:string,financing:string,genre:string}>
+	 * @return array<int,array{folders:string[],language:string,country:string,owner:string,financing:string,genre:string,domain:string}>
 	 */
 	private static function source_attributes( array $source_ids ): array {
 		if ( ! $source_ids ) {
@@ -134,6 +183,7 @@ final class StatsPage {
 				'owner'     => (string) get_post_meta( (int) $id, 'fc_owner', true ),
 				'financing' => (string) get_post_meta( (int) $id, 'fc_financing', true ),
 				'genre'     => (string) get_post_meta( (int) $id, 'fc_genre', true ),
+				'domain'    => SourcesAdmin::domain( (int) $id ),
 			);
 		}
 		return $out;
@@ -234,8 +284,15 @@ final class StatsPage {
 		$filtered                 = Report::filter( $all, $filters, $attributes );
 		$by_source                = Report::by_source( $filtered );
 		$rows                     = Report::sort( $by_source, $sort, $desc );
-		$volume                   = Report::volume( $filtered );
-		$ressorts                 = array_values( array_unique( array_filter( array_map( static fn( array $r ): string => (string) $r['ressort'], $all ) ) ) );
+		$groups                   = self::by_domain( $filtered, $attributes );
+		$groups_by_id             = array();
+		foreach ( $groups as $group ) {
+			$groups_by_id[ (int) $group['row']['source_id'] ] = $group;
+		}
+		$table_rows = Report::sort( array_map( static fn( array $group ): array => $group['row'], $groups ), $sort, $desc );
+
+		$volume   = Report::volume( $filtered );
+		$ressorts = array_values( array_unique( array_filter( array_map( static fn( array $r ): string => (string) $r['ressort'], $all ) ) ) );
 		sort( $ressorts );
 		$folders      = self::attribute_values( $attributes, 'folders' );
 		$languages    = self::attribute_values( $attributes, 'language' );
@@ -352,7 +409,7 @@ final class StatsPage {
 		/* translators: 1: number of sources, 2: number of articles, 3: number of statements, 4: from date, 5: to date, 6: days */
 		echo '<p class="description">' . esc_html( sprintf( __( 'Data volume: %1$d sources, %2$d articles, %3$d statements from %4$s to %5$s (%6$d days). A share is only shown from 20 statements per source; below that it says "too little data".', 'cross-source-fact-check' ), $volume['sources'], $volume['articles'], $volume['statements'], $from, $to, $days ) ) . '</p>';
 		$heads = array(
-			'name'        => __( 'Source', 'cross-source-fact-check' ),
+			'name'        => __( 'Domain', 'cross-source-fact-check' ),
 			'articles'    => __( 'Articles', 'cross-source-fact-check' ),
 			'full_share'  => __( 'Full text', 'cross-source-fact-check' ),
 			'hit_rate'    => __( 'Statements confirmed', 'cross-source-fact-check' ),
@@ -367,11 +424,11 @@ final class StatsPage {
 			echo '<th scope="col"><a href="' . esc_url( $base . '&sort=' . $key . '&dir=' . $dir ) . '">' . esc_html( $label ) . '</a></th>';
 		}
 		echo '</tr></thead><tbody>';
-		if ( ! $rows ) {
+		if ( ! $table_rows ) {
 			echo '<tr><td colspan="8">' . esc_html__( 'No data yet. The counters are calculated at night; the button below starts the calculation now.', 'cross-source-fact-check' ) . '</td></tr>';
 		}
-		foreach ( $rows as $r ) {
-			echo '<tr><td><a href="' . esc_url( $base . '&source=' . (int) $r['source_id'] ) . '">' . esc_html( (string) $r['name'] ) . '</a></td><td>' . (int) $r['articles'] . '</td><td>' . esc_html( self::pct( $r['full_share'] ) ) . '</td><td>' . esc_html( self::pct( $r['hit_rate'] ) ) . ' <small>(' . (int) $r['supports'] . ')</small></td><td>' . esc_html( self::pct( $r['copy_share'] ) ) . '</td><td>' . (int) $r['firsts'] . '</td><td>' . esc_html( self::pct( $r['first_share'] ) ) . '</td><td>' . ( null === $r['median_lag'] ? '–' : esc_html( number_format_i18n( (float) $r['median_lag'], 0 ) ) ) . '</td></tr>';
+		foreach ( $table_rows as $r ) {
+			self::render_domain_row( $groups_by_id[ (int) $r['source_id'] ], $base, $heads );
 		}
 		echo '</tbody></table>';
 		echo '<p class="description">' . esc_html__( 'Speed uses the time in the feed when it is plausible and otherwise the time of the first retrieval; both depend on the source and on how often it is fetched. Only events with at least two sources count.', 'cross-source-fact-check' ) . '</p>';
@@ -379,6 +436,65 @@ final class StatsPage {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="factchecker_stats_run">';
 		wp_nonce_field( 'factchecker_stats_run' );
 		echo '<button class="button">' . esc_html__( 'Calculate now', 'cross-source-fact-check' ) . '</button></form></div>';
+	}
+
+	/**
+	 * One domain row with the summed figures, followed by the expandable list of its sources.
+	 *
+	 * @param array{domain:string,name:string,row:array<string,mixed>,sources:array<int,array<string,mixed>>} $group Group from by_domain().
+	 * @param string                                                                                          $base  URL to the table with period and filters.
+	 * @param array<string,string>                                                                             $heads Column labels.
+	 */
+	private static function render_domain_row( array $group, string $base, array $heads ): void {
+		$row   = $group['row'];
+		$count = count( $group['sources'] );
+		echo '<tr><td>';
+		if ( 1 === $count ) {
+			$source = $group['sources'][0];
+			echo '<a href="' . esc_url( $base . '&source=' . (int) $source['source_id'] ) . '">' . esc_html( $group['name'] ) . '</a>';
+			if ( (string) $source['name'] !== $group['name'] ) {
+				echo ' <small>' . esc_html( (string) $source['name'] ) . '</small>';
+			}
+		} else {
+			echo '<strong>' . esc_html( $group['name'] ) . '</strong> <small>(' . (int) $count . ')</small>';
+		}
+		echo '</td>';
+		self::figures( $row );
+		echo '</tr>';
+		if ( $count > 1 ) {
+			echo '<tr><td colspan="8"><details><summary>' . esc_html__( 'Sources', 'cross-source-fact-check' ) . ' (' . (int) $count . ')</summary><table class="widefat striped"><thead><tr>';
+			$labels    = array_values( $heads );
+			$labels[0] = __( 'Source', 'cross-source-fact-check' );
+			foreach ( $labels as $label ) {
+				echo '<th scope="col">' . esc_html( $label ) . '</th>';
+			}
+			echo '</tr></thead><tbody>';
+			foreach ( $group['sources'] as $source ) {
+				self::render_source_row( $source, $base );
+			}
+			echo '</tbody></table></details></td></tr>';
+		}
+	}
+
+	/**
+	 * One source row with its figures, used in the expandable list of a domain.
+	 *
+	 * @param array<string,mixed> $row  Row from Report::by_source().
+	 * @param string              $base URL to the table with period and filters.
+	 */
+	private static function render_source_row( array $row, string $base ): void {
+		echo '<tr><td><a href="' . esc_url( $base . '&source=' . (int) $row['source_id'] ) . '">' . esc_html( (string) $row['name'] ) . '</a></td>';
+		self::figures( $row );
+		echo '</tr>';
+	}
+
+	/**
+	 * The seven figure cells after the name.
+	 *
+	 * @param array<string,mixed> $row Row from Report::by_source().
+	 */
+	private static function figures( array $row ): void {
+		echo '<td>' . (int) $row['articles'] . '</td><td>' . esc_html( self::pct( $row['full_share'] ) ) . '</td><td>' . esc_html( self::pct( $row['hit_rate'] ) ) . ' <small>(' . (int) $row['supports'] . ')</small></td><td>' . esc_html( self::pct( $row['copy_share'] ) ) . '</td><td>' . (int) $row['firsts'] . '</td><td>' . esc_html( self::pct( $row['first_share'] ) ) . '</td><td>' . ( null === $row['median_lag'] ? '–' : esc_html( number_format_i18n( (float) $row['median_lag'], 0 ) ) ) . '</td>';
 	}
 
 	/**

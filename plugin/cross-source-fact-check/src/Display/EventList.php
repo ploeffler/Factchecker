@@ -10,6 +10,7 @@
 namespace Factchecker\Display;
 
 use Factchecker\Data\Store;
+use Factchecker\Fetch\GeoRss;
 use Factchecker\Publish\Categories;
 use Factchecker\Publish\Renderer;
 
@@ -393,7 +394,7 @@ final class EventList {
 			$event_claims   = $claims[ $event_id ] ?? array();
 			$accordions     = self::accordions( $event_articles, $event_claims );
 			$details        = Confirmations::html( $confirm[ $event_id ] ?? array() ) . $accordions;
-			$html          .= '<tr' . ( '' !== $details ? ' class="fc-events-has-details"' : '' ) . '><td class="fc-events-title">' . self::title_cell( $post, $image, $subtitle, $link ) . '</td>';
+			$html          .= '<tr' . ( '' !== $details ? ' class="fc-events-has-details"' : '' ) . '><td class="fc-events-title">' . self::title_cell( $post, $image, $subtitle, $link ) . self::position_line( $event_articles ) . '</td>';
 			$html          .= '<td>' . $rating . '</td>';
 			$html          .= '<td class="fc-nowrap">' . esc_html( self::backed( $event_claims ) ) . '</td>';
 			$html          .= '<td class="fc-nowrap">' . esc_html( $outlets ) . '</td>';
@@ -403,6 +404,33 @@ final class EventList {
 			}
 		}
 		return $html . '</tbody></table>';
+	}
+
+	/**
+	 * Positions of the articles of an event as text, each distinct one once.
+	 *
+	 * @param array<int,object|array<string,mixed>> $articles Articles of the event.
+	 */
+	public static function position_text( array $articles ): string {
+		$seen = array();
+		foreach ( $articles as $article ) {
+			$raw  = is_object( $article ) ? (string) ( $article->geo ?? '' ) : (string) ( $article['geo'] ?? '' );
+			$text = GeoRss::text( $raw );
+			if ( '' !== $text ) {
+				$seen[ $text ] = true;
+			}
+		}
+		return implode( ' · ', array_keys( $seen ) );
+	}
+
+	/**
+	 * Line under the title of an event row with its position, empty without one.
+	 *
+	 * @param array<int,object|array<string,mixed>> $articles Articles of the event.
+	 */
+	public static function position_line( array $articles ): string {
+		$text = self::position_text( $articles );
+		return '' === $text ? '' : '<span class="fc-events-sub fc-events-geo" style="display:block;margin-top:.2em;font-size:.85em;line-height:1.35;opacity:.8">' . esc_html__( 'Position', 'cross-source-fact-check' ) . ': ' . esc_html( $text ) . '</span>';
 	}
 
 	/**

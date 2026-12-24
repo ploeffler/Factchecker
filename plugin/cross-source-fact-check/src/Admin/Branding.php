@@ -43,12 +43,13 @@ final class Branding {
 	 */
 	public static function pages(): array {
 		$pages = array(
-			EventsPage::SLUG          => __( 'Events', 'cross-source-fact-check' ),
+			EventsPage::SLUG            => __( 'Events', 'cross-source-fact-check' ),
 			'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Sources', 'cross-source-fact-check' ),
 			'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Folders', 'cross-source-fact-check' ),
-			SourcesAdmin::IMPORT_SLUG => __( 'Import / export', 'cross-source-fact-check' ),
-			SettingsPage::SLUG        => __( 'Settings', 'cross-source-fact-check' ),
-			ConnectionsPage::SLUG     => __( 'Connections', 'cross-source-fact-check' ),
+			SourcesAdmin::IMPORT_SLUG   => __( 'Import / export', 'cross-source-fact-check' ),
+			SettingsPage::SLUG          => __( 'Settings', 'cross-source-fact-check' ),
+			ConnectionsPage::SLUG       => __( 'Connections', 'cross-source-fact-check' ),
+			ConnectionsPage::COSTS_SLUG => __( 'Costs', 'cross-source-fact-check' ),
 		);
 		if ( \Factchecker\Maintenance\Reset::enabled() ) {
 			$pages[ ResetPage::SLUG ] = __( 'Reset', 'cross-source-fact-check' );

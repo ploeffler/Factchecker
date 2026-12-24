@@ -7556,3 +7556,86 @@ msgstr "Legalább ennyi bejegyzés"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "A bejegyzések számának megjelenítése"
+
+#. translators: 1: tokens used, 2: tokens allowed, 3: percent
+#: src/Admin/ConnectionsPage.php:219
+#, php-format
+msgid "%1$s of %2$s tokens used (%3$s %%)"
+msgstr "%1$s / %2$s token felhasználva (%3$s %%)"
+
+#. translators: %s: number of tokens
+#: src/Admin/ConnectionsPage.php:194
+#, php-format
+msgid "%s tokens today (own counter)"
+msgstr "%s token ma (saját számláló)"
+
+#. translators: %s: number of credits
+#: src/Admin/ConnectionsPage.php:197
+#, php-format
+msgid "%s credits today (own counter)"
+msgstr "%s kredit ma (saját számláló)"
+
+#: src/Admin/ConnectionsPage.php:1193
+msgid "Limit unit"
+msgstr "Limit mértékegysége"
+
+#: src/Admin/ConnectionsPage.php:1196
+msgid "Credits"
+msgstr "Kreditek"
+
+#: src/Admin/ConnectionsPage.php:1208
+msgid "Credits and tokens are counted in the unit of the provider; the currency is only used for USD limits."
+msgstr "A krediteket és a tokeneket a szolgáltató mértékegységében számoljuk; a pénznem csak az USD-limiteknel számít."
+
+#: src/Connections/Gate.php:80
+msgid "Credit limit reached, available again from 0:00 (UTC)."
+msgstr "Elfogyott a kreditlimit, újra elérhető 0:00 (UTC) után."
+
+#: src/Connections/Gate.php:82
+msgid "Token limit reached, available again from 0:00 (UTC)."
+msgstr "Elfogyott a tokenlimit, újra elérhető 0:00 (UTC) után."
+
+#: src/Admin/ConnectionsPage.php:926
+msgid "Costs"
+msgstr "Költségek"
+
+#: src/Admin/ConnectionsPage.php:929
+msgid "Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Costs in USD are approximate."
+msgstr "A bővítmény saját számlálója kapcsolatonként, a szolgáltató mértékegységében, az utolsó 1, 7 és 30 nap összegével. Az USD-költségek hozzávetőlegesek."
+
+#: src/Admin/ConnectionsPage.php:1021
+msgid "Unit"
+msgstr "Mértékegység"
+
+#: src/Admin/ConnectionsPage.php:1022
+msgid "Used today"
+msgstr "Ma felhasználva"
+
+#: src/Admin/ConnectionsPage.php:1023
+msgid "Last 7 days"
+msgstr "Utolsó 7 nap"
+
+#: src/Admin/ConnectionsPage.php:1024
+msgid "Last 30 days"
+msgstr "Utolsó 30 nap"
+
+#: src/Admin/ConnectionsPage.php:1025
+msgid "Limit"
+msgstr "Limit"
+
+#: src/Admin/ConnectionsPage.php:1026
+msgid "Cost today (USD)"
+msgstr "Költség ma (USD)"
+
+#: src/Admin/ConnectionsPage.php:1027
+msgid "Cost 7 days (USD)"
+msgstr "Költség 7 nap (USD)"
+
+#: src/Admin/ConnectionsPage.php:1028
+msgid "Cost 30 days (USD)"
+msgstr "Költség 30 nap (USD)"
+
+#: src/Admin/ConnectionsPage.php:931
+msgid "No connections yet."
+msgstr "Még nincsenek kapcsolatok."
+

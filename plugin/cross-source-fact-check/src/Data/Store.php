@@ -349,7 +349,7 @@ final class Store {
 		}
 		$table  = Schema::table( 'articles' );
 		$list   = implode( ',', array_map( 'intval', $event_ids ) );
-		$rows   = $wpdb->get_results( "SELECT id, event_id, source_id, publisher, url, title, published_at, first_seen_at, text_origin FROM {$table} WHERE event_id IN ({$list}) ORDER BY first_seen_at" );
+		$rows   = $wpdb->get_results( "SELECT id, event_id, source_id, publisher, url, title, published_at, first_seen_at, text_origin, geo FROM {$table} WHERE event_id IN ({$list}) ORDER BY first_seen_at" );
 		$result = array();
 		foreach ( (array) $rows as $row ) {
 			$result[ (int) $row->event_id ][] = $row;
@@ -597,7 +597,7 @@ final class Store {
 	public static function event_articles( int $event_id ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		return self::with_language( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, categories, published_at, first_seen_at, alert_breaking, expires_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A ) );
+		return self::with_language( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, categories, published_at, first_seen_at, alert_breaking, expires_at, geo FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A ) );
 	}
 
 	/**
