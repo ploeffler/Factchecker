@@ -220,6 +220,7 @@ final class Fetcher {
 			'image_url'     => self::feed_image( $item, $url ),
 			'categories'    => (string) wp_json_encode( self::feed_categories( $item ) ),
 			'published_at'  => $published > 0 ? min( $published, $now ) : 0,
+			'geo'           => GeoRss::of_item( $item ),
 			'first_seen_at' => $now,
 			'updated_at'    => $now,
 		);
