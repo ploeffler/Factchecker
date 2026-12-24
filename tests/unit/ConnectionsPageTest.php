@@ -216,6 +216,59 @@ final class ConnectionsPageTest extends TestCase {
 		return $html;
 	}
 
+	public function test_cost_rows_use_the_unit_of_the_provider_and_sum_each_period(): void {
+		$ai  = $this->claude( array( 'limit_amount' => array( 'amount' => 100000.0, 'unit' => 'tokens' ) ) );
+		$fal = new Connection( 'fal-1', 'fal', 'fal.ai', true, array( 'image' ), array( 'key' => 'fal-key' ), null, array( 'amount' => 5.0, 'currency' => 'USD', 'rate' => 1.0 ) );
+		$groups = ConnectionsPage::cost_rows(
+			array( $ai, $fal ),
+			array(
+				1  => array(
+					$ai->id   => array( 'tokens' => 120, 'usd' => 0.02 ),
+					$fal->id  => array( 'usd' => 1.5 ),
+				),
+				7  => array(
+					$ai->id   => array( 'tokens' => 900, 'usd' => 0.1 ),
+					$fal->id  => array( 'usd' => 3.0 ),
+				),
+				30 => array(
+					$ai->id   => array( 'tokens' => 4000, 'usd' => 0.4 ),
+					$fal->id  => array( 'usd' => 9.0 ),
+				),
+			),
+			array( 'anthropic' => \Factchecker\AI\Anthropic::class, 'fal' => Fal::class )
+		);
+
+		$this->assertCount( 1, $groups['ai'] );
+		$this->assertCount( 1, $groups['other'] );
+		$this->assertSame( 'tokens', $groups['ai'][0]['unit'] );
+		$this->assertSame( 120.0, $groups['ai'][0]['today'] );
+		$this->assertSame( 900.0, $groups['ai'][0]['week'] );
+		$this->assertSame( 4000.0, $groups['ai'][0]['month'] );
+		$this->assertSame( 100000.0, $groups['ai'][0]['limit'] );
+		$this->assertEqualsWithDelta( 0.4, $groups['ai'][0]['usd_month'], 1e-9 );
+		$this->assertSame( 'usd', $groups['other'][0]['unit'] );
+		$this->assertEqualsWithDelta( 1.5, $groups['other'][0]['today'], 1e-9 );
+		$this->assertEqualsWithDelta( 5.0, $groups['other'][0]['limit'], 1e-9 );
+	}
+
+	public function test_costs_page_shows_the_sums_of_the_own_counter(): void {
+		$this->assertSame( 'factchecker-costs', ConnectionsPage::COSTS_SLUG );
+		Repository::save( $this->claude( array( 'limit_amount' => array( 'amount' => 100000.0, 'unit' => 'tokens' ) ) ) );
+		Usage::record( $this->claude(), 0.02, 120 );
+
+		ob_start();
+		ConnectionsPage::render_costs();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'Costs', $html );
+		$this->assertStringContainsString( 'AI providers', $html );
+		$this->assertStringContainsString( 'fc-costs', $html );
+		$this->assertStringContainsString( 'Tokens', $html );
+		$this->assertStringContainsString( '120', $html );
+		$this->assertStringContainsString( '100,000', $html );
+		$this->assertStringContainsString( 'Cost today (USD)', $html );
+	}
+
 	public function test_overview_is_its_own_section_with_check_all(): void {
 		Repository::save( $this->claude() );
 		$html = $this->page( array() );
