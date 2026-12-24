@@ -19,8 +19,18 @@ final class Cap {
 	public const NS        = 'urn:oasis:names:tc:emergency:cap:1.2';
 	public const MAX_LINKS = 20;
 
-	/** Severities that count as breaking news (Eilmeldung), see the source setting. */
+	/** Severities that count as breaking news (Eilmeldung) by default, see the source setting. */
 	public const BREAKING = array( 'Severe', 'Extreme' );
+
+	/** Source setting: which CAP severities count as breaking news. */
+	public const SEVERITY_OPTION = 'fc_cap_severity';
+
+	/** Severities per value of the source setting. */
+	public const SEVERITY_LEVELS = array(
+		'severe'  => array( 'Severe', 'Extreme' ),
+		'extreme' => array( 'Extreme' ),
+		'none'    => array(),
+	);
 
 	/**
 	 * Parses one CAP document.
@@ -139,13 +149,54 @@ final class Cap {
 	}
 
 	/**
-	 * Whether an alert is an Eilmeldung by its severity.
+	 * Whether an alert is an Eilmeldung by its severity. The source setting
+	 * decides which severities count, Severe and Extreme by default.
+	 *
+	 * @param array<string,mixed> $alert  Parsed alert.
+	 * @param string[]|null       $levels Severities that count; null uses BREAKING.
+	 */
+	public static function is_breaking( array $alert, ?array $levels = null ): bool {
+		$info = self::info( $alert );
+		return in_array( (string) ( $info['severity'] ?? '' ), $levels ?? self::BREAKING, true ) && 'Cancel' !== $alert['msg_type'];
+	}
+
+	/**
+	 * Severities that count as breaking news for a source setting.
+	 *
+	 * @param string $setting Value of SEVERITY_OPTION (severe, extreme or none).
+	 * @return string[]
+	 */
+	public static function levels( string $setting ): array {
+		return self::SEVERITY_LEVELS[ $setting ] ?? self::BREAKING;
+	}
+
+	/**
+	 * Choices for the source setting.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function level_options(): array {
+		return array(
+			'severe'  => __( 'Severe and Extreme', 'cross-source-fact-check' ),
+			'extreme' => __( 'Extreme only', 'cross-source-fact-check' ),
+			'none'    => __( 'Never', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * When an alert stops being shown. A cancellation ends at its sent time.
 	 *
 	 * @param array<string,mixed> $alert Parsed alert.
+	 * @param int                 $now   Current time, used for a cancellation without sent.
 	 */
-	public static function is_breaking( array $alert ): bool {
+	public static function expires( array $alert, int $now ): int {
 		$info = self::info( $alert );
-		return in_array( (string) ( $info['severity'] ?? '' ), self::BREAKING, true ) && 'Cancel' !== $alert['msg_type'];
+		if ( 'Cancel' === $alert['msg_type'] ) {
+			$sent = (int) strtotime( (string) $alert['sent'] );
+			return $sent > 0 ? $sent : $now;
+		}
+		$expires = (int) strtotime( (string) ( $info['expires'] ?? '' ) );
+		return $expires > 0 ? $expires : 0;
 	}
 
 	/**
@@ -155,9 +206,10 @@ final class Cap {
 	 * @param int                 $source    Source post id.
 	 * @param string              $feed_url  Address the alert was read from.
 	 * @param int                 $now       Current time.
+	 * @param string[]|null       $levels    Severities that count as breaking; null uses BREAKING.
 	 * @return array<string,mixed>|null
 	 */
-	public static function item( array $alert, int $source, string $feed_url, int $now ): ?array {
+	public static function item( array $alert, int $source, string $feed_url, int $now, ?array $levels = null ): ?array {
 		$info  = self::info( $alert );
 		$title = Text::prose( (string) ( $info['headline'] ?: $info['event'] ) );
 		if ( '' === $title || '' === (string) $alert['identifier'] ) {
@@ -170,17 +222,19 @@ final class Cap {
 		$sent = (int) strtotime( (string) $alert['sent'] );
 		$url  = '' !== (string) $info['web'] && preg_match( '#^https?://#', (string) $info['web'] ) ? (string) $info['web'] : $feed_url;
 		return array(
-			'uid'           => self::uid( $alert ),
-			'source_id'     => $source,
-			'publisher'     => mb_substr( (string) $alert['sender'], 0, 190 ),
-			'url'           => mb_substr( $url, 0, 2000 ),
-			'title'         => $title,
-			'rss_text'      => mb_substr( $text, 0, 24000 ),
-			'image_url'     => '',
-			'categories'    => (string) wp_json_encode( array_values( array_filter( array( (string) $info['event'] ) ) ) ),
-			'published_at'  => $sent > 0 ? min( $sent, $now ) : 0,
-			'first_seen_at' => $now,
-			'updated_at'    => $now,
+			'uid'            => self::uid( $alert ),
+			'source_id'      => $source,
+			'publisher'      => mb_substr( (string) $alert['sender'], 0, 190 ),
+			'url'            => mb_substr( $url, 0, 2000 ),
+			'title'          => $title,
+			'rss_text'       => mb_substr( $text, 0, 24000 ),
+			'image_url'      => '',
+			'categories'     => (string) wp_json_encode( array_values( array_filter( array( (string) $info['event'] ) ) ) ),
+			'published_at'   => $sent > 0 ? min( $sent, $now ) : 0,
+			'first_seen_at'  => $now,
+			'updated_at'     => $now,
+			'alert_breaking' => self::is_breaking( $alert, $levels ) ? 1 : 0,
+			'expires_at'     => self::expires( $alert, $now ),
 		);
 	}
 
@@ -193,6 +247,7 @@ final class Cap {
 	 */
 	public static function fetch( \WP_Post $source, int $now ): array {
 		$address = (string) get_post_meta( $source->ID, 'fc_feed_url', true );
+		$levels  = self::levels( (string) get_post_meta( $source->ID, self::SEVERITY_OPTION, true ) );
 		$body    = self::get( $address );
 		$error   = '';
 		$items   = array();
@@ -216,7 +271,7 @@ final class Cap {
 				}
 			}
 			foreach ( $alerts as [ $link, $alert ] ) {
-				$row = self::item( $alert, $source->ID, $link, $now );
+				$row = self::item( $alert, $source->ID, $link, $now, $levels );
 				if ( $row ) {
 					$items[ $row['uid'] ] = $row;
 				}

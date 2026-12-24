@@ -534,6 +534,9 @@ final class SourcesAdmin {
 		echo '</td></tr><tr><th><label for="fc_role">' . esc_html__( 'Role', 'cross-source-fact-check' ) . '</label></th><td>';
 		self::select( 'fc_role', SourcePostType::role_options(), (string) ( $m( 'fc_role' ) ?: 'news' ) );
 		echo '<p class="description">' . esc_html__( 'Alert feeds are collected but not grouped, not counted as breaking news and not checked.', 'cross-source-fact-check' ) . '</p>';
+		echo '</td></tr><tr><th><label for="fc_cap_severity">' . esc_html__( 'CAP alert level for breaking news', 'cross-source-fact-check' ) . '</label></th><td>';
+		self::select( 'fc_cap_severity', SourcePostType::cap_severity_options(), (string) ( $m( 'fc_cap_severity' ) ?: 'severe' ) );
+		echo '<p class="description">' . esc_html__( 'Applies to sources of type CAP. Alerts at this level count as breaking news; Moderate and Minor never do.', 'cross-source-fact-check' ) . '</p>';
 		echo '</td></tr><tr><th><label for="fc_license_note">' . esc_html__( 'Terms of use', 'cross-source-fact-check' ) . '</label></th><td><input class="large-text" type="text" id="fc_license_note" name="fc_license_note" value="' . esc_attr( (string) $m( 'fc_license_note' ) ) . '">';
 		if ( Catalog::owner_non_commercial( (string) $m( 'fc_owner' ) ) ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html( Catalog::license_notice() ) . '</p></div>';
@@ -739,12 +742,14 @@ final class SourcesAdmin {
 		update_post_meta( $post_id, 'fc_license_note', mb_substr( $value( 'fc_license_note' ), 0, 500 ) );
 		$choices = array(
 			'fc_role'          => SourcePostType::role_options(),
+			'fc_cap_severity'  => SourcePostType::cap_severity_options(),
 			'fc_financing'     => SourcePostType::financing_options(),
 			'fc_genre'         => SourcePostType::genre_options(),
 			'fc_press_council' => SourcePostType::press_council_options(),
 		);
 		foreach ( $choices as $key => $options ) {
-			update_post_meta( $post_id, $key, isset( $options[ $value( $key ) ] ) ? $value( $key ) : ( 'fc_role' === $key ? 'news' : '' ) );
+			$default = 'fc_role' === $key ? 'news' : ( 'fc_cap_severity' === $key ? 'severe' : '' );
+			update_post_meta( $post_id, $key, isset( $options[ $value( $key ) ] ) ? $value( $key ) : $default );
 		}
 		$section = trim( preg_replace( '/\s*>\s*/u', ' > ', $value( 'fc_section' ) ) );
 		update_post_meta( $post_id, 'fc_section', in_array( $section, \Factchecker\Publish\Categories::paths( \Factchecker\Publish\Categories::tree_with_fallback() ), true ) ? $section : '' );

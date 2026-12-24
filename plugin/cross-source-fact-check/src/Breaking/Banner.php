@@ -80,11 +80,19 @@ final class Banner {
 			)
 		);
 		// Honour the current display window, also for posts marked under an older, longer one.
-		$limit = time() - Detector::display_seconds();
+		$limit  = time() - Detector::display_seconds();
+		$events = array();
+		foreach ( $posts as $post ) {
+			$events[ $post->ID ] = (int) get_post_meta( $post->ID, '_fc_event_id', true );
+		}
+		$expired = array_flip( Store::expired_event_ids( array_values( $events ), time() ) );
 		return array_values(
 			array_filter(
 				$posts,
-				static function ( \WP_Post $post ) use ( $limit ): bool {
+				static function ( \WP_Post $post ) use ( $limit, $events, $expired ): bool {
+					if ( isset( $expired[ $events[ $post->ID ] ] ) ) {
+						return false;
+					}
 					$event = Store::event( (int) get_post_meta( $post->ID, '_fc_event_id', true ) );
 					return ! $event || (int) $event->breaking_at > $limit;
 				}
