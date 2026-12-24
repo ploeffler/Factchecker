@@ -11,6 +11,7 @@ namespace Factchecker\Publish;
 
 use Factchecker\Check\Rating;
 use Factchecker\Data\Store;
+use Factchecker\Fetch\GeoRss;
 use Factchecker\Fetch\Tier;
 use Factchecker\Sources\SourcePostType;
 use Factchecker\Run\RunLog;
@@ -416,6 +417,7 @@ final class Publisher {
 				'time'      => (string) ( $articles[ $i ]['time'] ?? '' ),
 				'title'     => (string) $row['title'],
 				'url'       => (string) $row['url'],
+				'geo'       => GeoRss::text( (string) ( $row['geo'] ?? '' ) ),
 				'tier'      => Tier::of( (string) ( $row['text_origin'] ?? 'rss' ), (string) $row['title'], (string) ( $row['text'] ?? '' ) ),
 				'count'     => 1,
 			);

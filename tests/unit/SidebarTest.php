@@ -64,6 +64,21 @@ final class SidebarTest extends TestCase {
 		$this->assertSame( '', Sidebar::inner( 'sources', $this->ctx( array( 'sources' => array() ) ) ) );
 	}
 
+	public function test_sources_show_the_position_of_the_feed_as_text(): void {
+		$ctx  = $this->ctx(
+			array(
+				'sources' => array(
+					array( 'publisher' => 'INGV', 'url' => 'https://i.example/q', 'geo' => '46.5° N, 13.25° E' ),
+					array( 'publisher' => 'GFZ <b>', 'url' => 'https://g.example/q' ),
+				),
+			)
+		);
+		$html = Sidebar::inner( 'sources', $ctx );
+		$this->assertStringContainsString( '· 46.5° N, 13.25° E', $html );
+		$this->assertStringContainsString( 'GFZ &lt;b&gt;', $html );
+		$this->assertSame( 1, substr_count( $html, 'fc-muted' ) );
+	}
+
 	public function test_basis(): void {
 		$this->assertStringContainsString( 'Full texts', Sidebar::inner( 'basis', $this->ctx() ) );
 		$this->assertStringContainsString( 'Only teasers evaluated', Sidebar::inner( 'basis', $this->ctx( array( 'basis' => 'teaser' ) ) ) );
