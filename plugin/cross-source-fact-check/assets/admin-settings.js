@@ -231,6 +231,25 @@
 				if (box && box.checked) { parts.push((i + 1) + '. ' + li.getAttribute('data-name')); }
 			});
 			if (stagePreview) { stagePreview.textContent = parts.join(' \u2192 '); }
+			drawState();
+		};
+		var stageState = form.querySelector('#fc-image-state');
+		var stagePresets = cfg.imagePresets || {};
+		var drawState = function () {
+			if (!stageState) { return; }
+			var picked = form.querySelector('input[name="' + (cfg.imageMode || '') + '"]:checked');
+			var preset = picked ? stagePresets[picked.value] : null;
+			if (!preset) { return; }
+			var keys = Object.keys(preset), rows = [];
+			stageRows().forEach(function (li) {
+				var box = li.querySelector('input[type="checkbox"]');
+				if (li.getAttribute('data-stage') && box) { rows.push([li.getAttribute('data-stage'), box.checked]); }
+			});
+			var own = keys.length !== rows.length;
+			for (var i = 0; i < keys.length && !own; i++) {
+				own = keys[i] !== rows[i][0] || !!preset[keys[i]] !== !!rows[i][1];
+			}
+			stageState.textContent = own ? (t.listOwn || '') : (t.listMatch || '');
 		};
 		stageList.addEventListener('click', function (e) {
 			var b = e.target.closest('.fc-stage-up, .fc-stage-down');

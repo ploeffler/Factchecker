@@ -458,12 +458,15 @@ final class SettingsPage {
 		wp_enqueue_style( Frontend::STYLE, plugins_url( 'assets/frontend.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
 		wp_enqueue_style( 'factchecker-admin', plugins_url( 'assets/admin.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
 		wp_enqueue_script( 'factchecker-admin-settings', plugins_url( 'assets/admin-settings.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
+		$states = self::stage_states();
 		wp_localize_script(
 			'factchecker-admin-settings',
 			'factcheckerSettings',
 			array(
-				'maxDepth' => Categories::max_depth() - 1,
-				'i18n'     => array(
+				'maxDepth'     => Categories::max_depth() - 1,
+				'imagePresets' => Images::presets(),
+				'imageMode'    => Images::MODE_OPTION,
+				'i18n'         => array(
 					'noMatch'   => __( 'No setting matches your search.', 'cross-source-fact-check' ),
 					'unsaved'   => __( 'You have unsaved changes.', 'cross-source-fact-check' ),
 					'copied'    => __( 'Copied', 'cross-source-fact-check' ),
@@ -477,6 +480,8 @@ final class SettingsPage {
 					'add'       => __( 'Add section', 'cross-source-fact-check' ),
 					'name'      => __( 'Section name', 'cross-source-fact-check' ),
 					'drag'      => __( 'Drag to reorder', 'cross-source-fact-check' ),
+					'listOwn'   => $states['own'],
+					'listMatch' => $states['match'],
 				),
 			)
 		);
@@ -995,6 +1000,28 @@ final class SettingsPage {
 	}
 
 	/**
+	 * The note above the list: the list matches the preset or is an own list. The
+	 * script repeats it while the list or the preset changes.
+	 *
+	 * @return array{own:string,match:string}
+	 */
+	private static function stage_states(): array {
+		return array(
+			'own'   => __( 'Own list: order or switches differ from the preset above. The list counts.', 'cross-source-fact-check' ),
+			'match' => __( 'The list matches the preset above.', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * The note the list row shows: the two texts come from stage_states(), the list
+	 * decides which one applies.
+	 */
+	private static function stage_state(): string {
+		$states = self::stage_states();
+		return Images::own_list() ? $states['own'] : $states['match'];
+	}
+
+	/**
 	 * The sortable list of the image stages: one row per stage with its switch and
 	 * two arrows. The order of the rows is the order of the chain; the default image
 	 * is the last row, cannot be moved and cannot be switched off.
@@ -1008,6 +1035,7 @@ final class SettingsPage {
 			'focus'   => __( 'image of a focus topic the post belongs to', 'cross-source-fact-check' ),
 		);
 		self::row_start( __( 'Order of the image sources', 'cross-source-fact-check' ) );
+		echo '<p class="description fc-stage-state" id="fc-image-state">' . esc_html( self::stage_state() ) . '</p>';
 		echo '<ol class="fc-stages" id="fc-image-stages">';
 		$no = 0;
 		foreach ( Images::stage_map() as $stage => $on ) {
