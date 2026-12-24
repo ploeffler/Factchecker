@@ -135,7 +135,7 @@ final class Limits {
 	/**
 	 * Decides which posts to hide.
 	 *
-	 * @param array<int,array{id:int,source:int,section:string,exempt:bool}> $rows        Posts, newest first.
+	 * @param array<int,array{id:int,source:int,section:string,exempt:bool,expired?:bool}> $rows        Posts, newest first.
 	 * @param callable                                                       $source_limit Source id => limit (0 = none).
 	 * @param int                                                            $per_section  Limit per section (0 = none).
 	 * @return int[] Ids to hide.
@@ -145,6 +145,10 @@ final class Limits {
 		$by_sec    = array();
 		$hidden    = array();
 		foreach ( $rows as $row ) {
+			if ( ! empty( $row['expired'] ) ) {
+				$hidden[] = $row['id'];
+				continue;
+			}
 			if ( $row['exempt'] ) {
 				continue;
 			}
@@ -204,8 +208,13 @@ final class Limits {
 	 * @return int[]
 	 */
 	public static function limit_list( array $ids, int $per_source, int $per_section, bool $mix ): array {
-		$rows = array();
-		$now  = time();
+		$now    = time();
+		$events = array();
+		$rows   = array();
+		foreach ( $ids as $id ) {
+			$events[ $id ] = (int) get_post_meta( $id, '_fc_event_id', true );
+		}
+		$expired = array_flip( Store::expired_event_ids( array_values( $events ), $now ) );
 		foreach ( $ids as $id ) {
 			$path   = (string) get_post_meta( $id, '_fc_section_path', true );
 			$rows[] = array(
@@ -213,6 +222,7 @@ final class Limits {
 				'source'  => (int) get_post_meta( $id, '_fc_lead_source', true ),
 				'section' => '' === $path ? '' : trim( explode( Categories::SEPARATOR, $path )[0] ),
 				'exempt'  => (bool) get_post_meta( $id, '_fc_multi', true ) || (int) get_post_meta( $id, '_fc_breaking_until', true ) > $now,
+				'expired' => isset( $expired[ $events[ $id ] ] ),
 			);
 		}
 		$hidden = self::hidden( $rows, static fn( int $source_id ): int => $source_id > 0 ? $per_source : 0, $per_section );
@@ -264,8 +274,8 @@ final class Limits {
 		if ( is_array( $cached ) ) {
 			return array_map( 'intval', $cached );
 		}
-		$s    = self::settings();
-		$ids  = get_posts(
+		$s       = self::settings();
+		$ids     = get_posts(
 			array(
 				'post_type'              => 'post',
 				'post_status'            => 'publish',
@@ -282,8 +292,9 @@ final class Limits {
 			),
 			)
 		);
-		$rows = array();
-		$now  = time();
+		$rows    = array();
+		$now     = time();
+		$expired = array_flip( Store::expired_posts( $now, $ids ) );
 		foreach ( $ids as $id ) {
 			$path   = (string) get_post_meta( $id, '_fc_section_path', true );
 			$top    = '' === $path ? '' : trim( explode( Categories::SEPARATOR, $path )[0] );
@@ -292,6 +303,7 @@ final class Limits {
 				'source'  => (int) get_post_meta( $id, '_fc_lead_source', true ),
 				'section' => $top,
 				'exempt'  => (bool) get_post_meta( $id, '_fc_multi', true ) || (int) get_post_meta( $id, '_fc_breaking_until', true ) > $now,
+				'expired' => isset( $expired[ (int) $id ] ),
 			);
 		}
 		$hidden = self::hidden( $rows, array( self::class, 'source_limit' ), $s['per_section'] );

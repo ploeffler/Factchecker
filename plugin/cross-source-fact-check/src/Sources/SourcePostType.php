@@ -8,6 +8,8 @@
 
 namespace Factchecker\Sources;
 
+use Factchecker\Fetch\Cap;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -77,6 +79,7 @@ final class SourcePostType {
 			'fc_fulltext'         => array( 'boolean', false ),
 			'fc_active'           => array( 'boolean', true ),
 			'fc_breaking_feed'    => array( 'boolean', false ),
+			'fc_cap_severity'     => array( 'string', 'severe' ),
 			'fc_owner'            => array( 'string', '' ),
 			'fc_financing'        => array( 'string', '' ),
 			'fc_genre'            => array( 'string', '' ),
@@ -128,6 +131,15 @@ final class SourcePostType {
 			'news'  => __( 'news source (grouped and checked)', 'cross-source-fact-check' ),
 			'alert' => __( 'alert feed (warnings and alarms, collected but not checked as news)', 'cross-source-fact-check' ),
 		);
+	}
+
+	/**
+	 * Choices for the CAP severity that counts as breaking news for a source.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function cap_severity_options(): array {
+		return Cap::level_options();
 	}
 
 	/**

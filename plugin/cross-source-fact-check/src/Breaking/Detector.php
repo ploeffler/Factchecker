@@ -156,6 +156,15 @@ final class Detector {
 		if ( ! $articles ) {
 			return array( '', 0 );
 		}
+		$articles = array_values(
+			array_filter(
+				$articles,
+				static fn( array $a ): bool => (int) ( $a['expires_at'] ?? 0 ) === 0 || (int) $a['expires_at'] > $now
+			)
+		);
+		if ( ! $articles ) {
+			return array( '', 0 ); // The alert has expired.
+		}
 		$window     = $settings['window_minutes'] * 60;
 		$times      = array_map( array( self::class, 'time' ), $articles );
 		$publishers = array();
@@ -174,6 +183,9 @@ final class Detector {
 			return array( '', $count ); // The event began too long ago: a running story, not breaking news.
 		}
 		foreach ( $articles as $a ) {
+			if ( ! empty( $a['alert_breaking'] ) ) {
+				return array( 'marked', $count ); // A CAP alert at Severe or Extreme, per the source setting.
+			}
 			if ( preg_match( self::MARKED, (string) $a['title'] ) || in_array( (int) ( $a['source_id'] ?? 0 ), $settings['breaking_sources'], true ) ) {
 				return array( 'marked', $count );
 			}

@@ -48,7 +48,7 @@ final class Store {
 		}
 		$table = Schema::table( 'articles' );
 		$place = implode( ',', array_fill( 0, count( $uids ), '%s' ) );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, uid, title, rss_text, text_origin, categories FROM {$table} WHERE uid IN ({$place})", $uids ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, uid, title, rss_text, text_origin, categories, alert_breaking, expires_at FROM {$table} WHERE uid IN ({$place})", $uids ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		$found = array();
 		foreach ( (array) $rows as $row ) {
 			$found[ $row->uid ] = $row;
@@ -143,7 +143,7 @@ final class Store {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
 		// Alert feeds (warnings, alarms) are stored but never grouped, so they cannot become events, breaking news or posts.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at, event_id FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND source_id NOT IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id", $since ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at, event_id FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND ( expires_at = 0 OR expires_at > %d ) AND source_id NOT IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id", $since, time() ), ARRAY_A );
 		return self::with_language(
 			array_map(
 				static function ( array $row ): array {
@@ -169,7 +169,7 @@ final class Store {
 		$table = Schema::table( 'articles' );
 		// Alerts are never grouped; they only confirm an event (confirm_event). An article
 		// already in an event stays there, even when its source was switched to the alert role.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND event_id = 0 AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id DESC LIMIT %d", $since, $limit ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, published_at, first_seen_at FROM {$table} WHERE GREATEST(first_seen_at, published_at) > %d AND ( expires_at = 0 OR expires_at > %d ) AND event_id = 0 AND confirm_event = 0 AND source_id IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'fc_role' AND meta_value = 'alert' ) ORDER BY id DESC LIMIT %d", $since, time(), $limit ), ARRAY_A );
 		return self::with_language(
 			array_map(
 				static function ( array $row ): array {
@@ -597,7 +597,7 @@ final class Store {
 	public static function event_articles( int $event_id ): array {
 		global $wpdb;
 		$table = Schema::table( 'articles' );
-		return self::with_language( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, categories, published_at, first_seen_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A ) );
+		return self::with_language( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_id, publisher, url, title, text, text_origin, fetch_status, image_url, categories, published_at, first_seen_at, alert_breaking, expires_at FROM {$table} WHERE event_id = %d ORDER BY first_seen_at, id", $event_id ), ARRAY_A ) );
 	}
 
 	/**
@@ -934,5 +934,44 @@ final class Store {
 		global $wpdb;
 		$events = Schema::table( 'events' );
 		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, headline, breaking_at, breaking_reason, post_id FROM {$events} WHERE breaking_at > %d ORDER BY breaking_at DESC", $since ) );
+	}
+
+	/**
+	 * Events whose alerts have all expired.
+	 *
+	 * An event stays alive while one of its reports has no expiry or a later one.
+	 *
+	 * @param int[] $event_ids Event ids.
+	 * @param int   $now       Current time.
+	 * @return int[]
+	 */
+	public static function expired_event_ids( array $event_ids, int $now ): array {
+		global $wpdb;
+		$event_ids = array_filter( array_map( 'intval', $event_ids ) );
+		if ( ! $event_ids ) {
+			return array();
+		}
+		$articles = Schema::table( 'articles' );
+		$list     = implode( ',', $event_ids );
+		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT event_id FROM {$articles} WHERE event_id IN ({$list}) GROUP BY event_id HAVING MIN(expires_at) > 0 AND MAX(expires_at) <= %d", $now ) ) );
+	}
+
+	/**
+	 * Posts of events whose alerts have all expired.
+	 *
+	 * @param int   $now      Current time.
+	 * @param int[] $post_ids Restrict to these posts (empty means all).
+	 * @return int[]
+	 */
+	public static function expired_posts( int $now, array $post_ids = array() ): array {
+		global $wpdb;
+		$events   = Schema::table( 'events' );
+		$articles = Schema::table( 'articles' );
+		$post_ids = array_filter( array_map( 'intval', $post_ids ) );
+		$where    = 'e.post_id > 0';
+		if ( $post_ids ) {
+			$where .= ' AND e.post_id IN (' . implode( ',', $post_ids ) . ')';
+		}
+		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT e.post_id FROM {$events} e INNER JOIN {$articles} a ON a.event_id = e.id WHERE {$where} GROUP BY e.id, e.post_id HAVING MIN(a.expires_at) > 0 AND MAX(a.expires_at) <= %d", $now ) ) );
 	}
 }

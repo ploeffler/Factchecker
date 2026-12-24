@@ -280,6 +280,15 @@ final class Fetcher {
 				Store::update_article( (int) $old->id, $change );
 				++$updated;
 			}
+			$alert = array();
+			foreach ( array( 'alert_breaking', 'expires_at' ) as $key ) {
+				if ( isset( $row[ $key ] ) && (int) $old->$key !== (int) $row[ $key ] ) {
+					$alert[ $key ] = (int) $row[ $key ];
+				}
+			}
+			if ( $alert ) {
+				Store::update_article( (int) $old->id, $alert );
+			}
 		}
 		return array(
 			'new'     => $new,

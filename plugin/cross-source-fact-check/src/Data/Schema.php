@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	public const VERSION = '12';
+	public const VERSION = '13';
 	public const OPTION  = 'factchecker_db_version';
 
 	/**
@@ -69,6 +69,8 @@ final class Schema {
   text_origin varchar(20) NOT NULL DEFAULT 'rss',
   image_url text NOT NULL,
   categories text NOT NULL,
+  alert_breaking tinyint(1) NOT NULL DEFAULT 0,
+  expires_at int(10) unsigned NOT NULL DEFAULT 0,
   geo varchar(60) NOT NULL DEFAULT '',
   fetch_status varchar(30) NOT NULL DEFAULT '',
   fetch_attempt_at int(10) unsigned NOT NULL DEFAULT 0,
@@ -82,6 +84,7 @@ final class Schema {
   KEY source_id (source_id),
   KEY event_id (event_id),
   KEY confirm_event (confirm_event),
+  KEY expires_at (expires_at),
   KEY first_seen_at (first_seen_at)
 ) {$charset};
 CREATE TABLE {$events} (

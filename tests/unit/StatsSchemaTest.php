@@ -47,10 +47,13 @@ final class StatsSchemaTest extends TestCase {
 	}
 
 	public function test_schema_eleven_adds_the_durable_evaluation_tables_and_the_report(): void {
-		$this->assertSame( '12', Schema::VERSION );
+		$this->assertSame( '13', Schema::VERSION );
 		Schema::install();
 		$sql = (string) ( $GLOBALS['fc_dbdelta'][0] ?? '' );
 		$this->assertStringContainsString( "geo varchar(60) NOT NULL DEFAULT ''", $sql );
+		$this->assertStringContainsString( 'alert_breaking tinyint(1) NOT NULL DEFAULT 0', $sql );
+		$this->assertStringContainsString( 'expires_at int(10) unsigned NOT NULL DEFAULT 0', $sql );
+		$this->assertStringContainsString( 'KEY expires_at (expires_at)', $sql );
 		$this->assertStringContainsString( 'CREATE TABLE wp_fc_stat_claims', $sql );
 		$this->assertStringContainsString( 'quote_found tinyint(1) NOT NULL DEFAULT 0', $sql );
 		$this->assertStringContainsString( 'claim_key char(64)', $sql );
@@ -60,7 +63,7 @@ final class StatsSchemaTest extends TestCase {
 		$this->assertStringContainsString( 'CREATE TABLE wp_fc_stat_report', $sql );
 		$this->assertStringContainsString( 'period smallint(5) unsigned', $sql );
 		$this->assertStringContainsString( 'generated_at int(10) unsigned', $sql );
-		$this->assertSame( '12', get_option( Schema::OPTION ) );
+		$this->assertSame( '13', get_option( Schema::OPTION ) );
 	}
 
 	public function test_maybe_install_only_runs_for_an_old_version(): void {
