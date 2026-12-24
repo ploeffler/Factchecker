@@ -2,6 +2,7 @@
 
 namespace Factchecker\Tests;
 
+use Factchecker\Fetch\Fetcher;
 use Factchecker\Fetch\FullText;
 use Factchecker\Fetch\Url;
 use Factchecker\Sources\Discovery;
@@ -81,5 +82,21 @@ final class FetchTest extends TestCase {
 	public function test_json_ld_article_body_is_used(): void {
 		$page = '<html><head><title>Großbrand in Graz</title><script type="application/ld+json">{"@graph":[{"@type":["NewsArticle"],"headline":"Großbrand in Graz","articleBody":"' . self::BODY . '"}]}</script></head><body><p>Nichts.</p></body></html>';
 		$this->assertSame( 'json_ld_article_body', FullText::extract( 'Großbrand in Graz', 'https://example.at/a', 'https://example.at/a', $page )['method'] );
+	}
+
+	public function test_slow_feeds_get_a_twenty_second_timeout(): void {
+		factchecker_test_reset();
+		Fetcher::register();
+		$this->assertArrayHasKey( 'wp_feed_options', $GLOBALS['factchecker_test_filters'] );
+		$feed = new class() {
+			public int $timeout = 10;
+
+			public function set_timeout( int $seconds ): void {
+				$this->timeout = $seconds;
+			}
+		};
+		apply_filters( 'wp_feed_options', $feed );
+		$this->assertSame( 20, $feed->timeout );
+		factchecker_test_reset();
 	}
 }

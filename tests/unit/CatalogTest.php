@@ -120,4 +120,30 @@ final class CatalogTest extends TestCase {
 		);
 		$this->assertSame( 'news', $other['settings']['role'] );
 	}
+
+	public function test_bpb_feeds_use_the_current_rss_feed_addresses(): void {
+		$expected = array(
+			'Hintergrund aktuell' => 'https://www.bpb.de/rss-feed/230153.rss',
+			'Online-Angebote'     => 'https://www.bpb.de/rss-feed/133223.rss',
+			'Pressemitteilungen'  => 'https://www.bpb.de/rss-feed/203612.rss',
+			'Publikationen'       => 'https://www.bpb.de/rss-feed/62409.rss',
+			'Veranstaltungen'     => 'https://www.bpb.de/rss-feed/133222.rss',
+		);
+		$checked = 0;
+		foreach ( Catalog::entries( 'official-more' ) as $entry ) {
+			if ( ! str_starts_with( (string) ( $entry['settings']['owner'] ?? '' ), 'Bundeszentrale für politische Bildung' ) ) {
+				continue;
+			}
+			$url = (string) $entry['feed_url'];
+			$this->assertMatchesRegularExpression( '#^https://www\.bpb\.de/rss-feed/\d+\.rss$#', $url );
+			foreach ( $expected as $label => $want ) {
+				if ( str_contains( (string) $entry['title'], $label ) ) {
+					$this->assertSame( $want, $url, $label );
+					++$checked;
+					break;
+				}
+			}
+		}
+		$this->assertSame( count( $expected ), $checked, 'all five bpb feeds are present' );
+	}
 }
