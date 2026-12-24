@@ -21,6 +21,11 @@ if ( ! function_exists( '_n' ) ) {
 		return 1 === (int) $number ? $single : $plural;
 	}
 }
+if ( ! function_exists( 'absint' ) ) {
+        function absint( $value ) {
+                return abs( (int) $value );
+        }
+}
 if ( ! function_exists( 'sanitize_html_class' ) ) {
 	function sanitize_html_class( $class ) {
 		return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $class );

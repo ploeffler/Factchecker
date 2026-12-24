@@ -458,6 +458,19 @@ final class SettingsPage {
 		wp_enqueue_style( Frontend::STYLE, plugins_url( 'assets/frontend.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
 		wp_enqueue_style( 'factchecker-admin', plugins_url( 'assets/admin.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
 		wp_enqueue_script( 'factchecker-admin-settings', plugins_url( 'assets/admin-settings.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
+		wp_enqueue_script( 'factchecker-admin-repair', plugins_url( 'assets/admin-repair.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
+		wp_localize_script(
+			'factchecker-admin-repair',
+			'factcheckerRepair',
+			array(
+				'ajax'   => admin_url( 'admin-ajax.php' ),
+				'action' => \Factchecker\Publish\Repair::AJAX_ACTION,
+				'nonce'  => wp_create_nonce( \Factchecker\Publish\Repair::ACTION ),
+				'i18n'   => array(
+					'failed' => __( 'The preview failed. Reload the page and try again.', 'cross-source-fact-check' ),
+				),
+			)
+		);
 		$states = self::stage_states();
 		wp_localize_script(
 			'factchecker-admin-settings',
