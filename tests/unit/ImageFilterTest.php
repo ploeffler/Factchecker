@@ -58,7 +58,7 @@ final class ImageFilterTest extends TestCase {
                 $restricted = Images::restricted( $details );
                 $queries    = Images::commons_queries( $details );
                 $ai_able    = ! $restricted && $suitable;
-                $plan       = Images::plan( 'source_ai', false, $ai_able, true, (bool) $queries, $restricted );
+                $plan       = Images::plan( 'list', false, $ai_able, true, (bool) $queries, $restricted );
                 return array( $suitable, $restricted, $plan, (bool) $queries );
         }
 
@@ -521,8 +521,8 @@ final class ImageFilterTest extends TestCase {
                 );
                 $this->assertFalse( Images::restricted( $details ), 'kind none no longer blocks the topic' );
                 $this->assertSame( array( 'Rathaus Graz' ), Images::commons_queries( $details ) );
-                $this->assertSame( 'commons', Images::plan( 'source_ai', false, false, true, true, false ) );
-                $this->assertSame( 'default', Images::plan( 'source_ai', false, false, true, true, true ), 'before P15-1 the same details were restricted' );
+                $this->assertSame( 'commons', Images::plan( 'list', false, false, true, true, false ) );
+                $this->assertSame( 'default', Images::plan( 'list', false, false, true, true, true ), 'before P15-1 the same details were restricted' );
         }
 
         public function test_violence_with_a_known_place_gets_the_neutral_place_picture(): void {
@@ -684,7 +684,7 @@ final class ImageFilterTest extends TestCase {
                 $place_only = Images::place_only( $details, $title, $neutral, $suitable );
                 $restricted = Images::restricted( $details ) && ! $place_only;
                 $queries    = Images::commons_queries( $details );
-                $plan       = Images::plan( 'source_ai', false, ! $restricted && $suitable, true, (bool) $queries, $restricted );
+                $plan       = Images::plan( 'list', false, ! $restricted && $suitable, true, (bool) $queries, $restricted );
                 return array(
                         'scene'      => $scene,
                         'place'      => (bool) $neutral['place'],

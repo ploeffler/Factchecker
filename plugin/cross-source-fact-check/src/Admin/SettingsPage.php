@@ -164,8 +164,8 @@ final class SettingsPage {
 			Images::MODE_OPTION,
 			array(
 				'type'              => 'string',
-				'default'           => 'source_ai',
-				'sanitize_callback' => static fn( $value ): string => isset( Images::modes()[ $value ] ) ? (string) $value : 'source_ai',
+				'default'           => 'list',
+				'sanitize_callback' => static fn( $value ): string => isset( Images::modes()[ $value ] ) ? (string) $value : 'list',
 			)
 		);
 		register_setting(
@@ -390,7 +390,7 @@ final class SettingsPage {
 			'factchecker_check_per_run'        => array( __( 'Protects your AI budget and keeps a run short.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
 			'factchecker_check_daily_limit'    => array( __( 'Hard limit per 24 hours, whatever the other settings say.', 'cross-source-fact-check' ), __( 'checks', 'cross-source-fact-check' ), true ),
 			Images::DEFAULT_OPTION             => array( __( 'Used when neither the sources nor the AI supply an image.', 'cross-source-fact-check' ), '', true ),
-			Images::STAGES_OPTION              => array( __( 'The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity "violence" or "people") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there.', 'cross-source-fact-check' ), '', false ),
+			Images::STAGES_OPTION              => array( __( 'Applies when the preset above is "as in the list". The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity "violence" or "people") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there.', 'cross-source-fact-check' ), '', false ),
 			Commons::EMAIL_OPTION              => array( __( 'Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site.', 'cross-source-fact-check' ), '', false ),
 			Commons::CC_BY_SA_OPTION           => array( __( 'CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files.', 'cross-source-fact-check' ), '', false ),
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
@@ -471,15 +471,12 @@ final class SettingsPage {
 				),
 			)
 		);
-		$states = self::stage_states();
 		wp_localize_script(
 			'factchecker-admin-settings',
 			'factcheckerSettings',
 			array(
-				'maxDepth'     => Categories::max_depth() - 1,
-				'imagePresets' => Images::presets(),
-				'imageMode'    => Images::MODE_OPTION,
-				'i18n'         => array(
+				'maxDepth' => Categories::max_depth() - 1,
+				'i18n'     => array(
 					'noMatch'   => __( 'No setting matches your search.', 'cross-source-fact-check' ),
 					'unsaved'   => __( 'You have unsaved changes.', 'cross-source-fact-check' ),
 					'copied'    => __( 'Copied', 'cross-source-fact-check' ),
@@ -493,39 +490,8 @@ final class SettingsPage {
 					'add'       => __( 'Add section', 'cross-source-fact-check' ),
 					'name'      => __( 'Section name', 'cross-source-fact-check' ),
 					'drag'      => __( 'Drag to reorder', 'cross-source-fact-check' ),
-					'listOwn'   => $states['own'],
-					'listMatch' => $states['match'],
 				),
 			)
-		);
-		wp_add_inline_script(
-			'factchecker-admin-settings',
-			'( function () {' .
-				'var presets = ' . wp_json_encode( Images::presets() ) . ';' .
-				'var stages = ' . wp_json_encode( Images::STAGES_OPTION ) . ';' .
-				'var none = ' . wp_json_encode( __( 'No featured images.', 'cross-source-fact-check' ) ) . ';' .
-				'var sync = function ( mode ) {' .
-					'var chosen = presets[ mode ] || {};' .
-					'var list = document.getElementById( "fc-image-stages" );' .
-					'var fixed = list ? list.querySelector( ".fc-stage-fixed" ) : null;' .
-					'if ( list && fixed ) {' .
-						'Object.keys( chosen ).forEach( function ( stage ) {' .
-							'var row = list.querySelector( \'li[data-stage="\' + stage + \'"]\' );' .
-							'if ( row ) { list.insertBefore( row, fixed ); }' .
-						'} );' .
-					'}' .
-					'Object.keys( chosen ).forEach( function ( stage ) {' .
-						'var box = document.querySelector( \'input[name="\' + stages + \'[\' + stage + \']"]\' );' .
-						'if ( box ) { box.checked = !! chosen[ stage ]; }' .
-					'} );' .
-					'if ( list ) { list.dispatchEvent( new Event( "change" ) ); }' .
-					'var preview = document.getElementById( "fc-image-preview" );' .
-					'if ( preview && "off" === mode ) { preview.textContent = none; }' .
-				'};' .
-				'Array.prototype.forEach.call( document.querySelectorAll( \'input[name="' . esc_js( Images::MODE_OPTION ) . '"]\' ), function ( radio ) {' .
-					'radio.addEventListener( \'change\', function () { sync( radio.value ); } );' .
-				'} );' .
-			'}() );'
 		);
 	}
 
@@ -1003,28 +969,6 @@ final class SettingsPage {
 	}
 
 	/**
-	 * The note above the list: the list matches the preset or is an own list. The
-	 * script repeats it while the list or the preset changes.
-	 *
-	 * @return array{own:string,match:string}
-	 */
-	private static function stage_states(): array {
-		return array(
-			'own'   => __( 'Own list: order or switches differ from the preset above. The list counts.', 'cross-source-fact-check' ),
-			'match' => __( 'The list matches the preset above.', 'cross-source-fact-check' ),
-		);
-	}
-
-	/**
-	 * The note the list row shows: the two texts come from stage_states(), the list
-	 * decides which one applies.
-	 */
-	private static function stage_state(): string {
-		$states = self::stage_states();
-		return Images::own_list() ? $states['own'] : $states['match'];
-	}
-
-	/**
 	 * The sortable list of the image stages: one row per stage with its switch and
 	 * two arrows. The order of the rows is the order of the chain; the default image
 	 * is the last row, cannot be moved and cannot be switched off.
@@ -1038,7 +982,6 @@ final class SettingsPage {
 			'focus'   => __( 'image of a focus topic the post belongs to', 'cross-source-fact-check' ),
 		);
 		self::row_start( __( 'Order of the image sources', 'cross-source-fact-check' ) );
-		echo '<p class="description fc-stage-state" id="fc-image-state">' . esc_html( self::stage_state() ) . '</p>';
 		echo '<ol class="fc-stages" id="fc-image-stages">';
 		$no = 0;
 		foreach ( Images::stage_map() as $stage => $on ) {
@@ -1066,7 +1009,7 @@ final class SettingsPage {
 		if ( ! empty( $error['message'] ) ) {
 			$state .= ' ' . sprintf( /* translators: 1: time, 2: message */ __( 'Last error (%1$s): %2$s', 'cross-source-fact-check' ), wp_date( 'j.n. H:i', (int) $error['at'] ), $error['message'] );
 		}
-		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( 'A preset fills in the list below; the list is what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
+		self::radio_row( __( 'Featured image', 'cross-source-fact-check' ), Images::MODE_OPTION, Images::modes(), Images::mode(), $state . ' ' . __( '"As in the list" takes the sources, their order and their switches from the list below. "Always the default image" uses the default image without looking at the list. "No featured image" adds no image. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced.', 'cross-source-fact-check' ) );
 		self::stages_row();
 		$commons = Commons::usable();
 		$search  = $commons

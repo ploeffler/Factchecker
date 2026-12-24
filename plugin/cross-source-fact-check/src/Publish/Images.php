@@ -32,69 +32,48 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Images {
 
-	public const MODE_OPTION        = 'factchecker_image_mode';
-	public const AI_DAY_OPTION      = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
-	public const DEFAULT_OPTION     = 'factchecker_image_default';
-	public const ERROR_OPTION       = 'factchecker_image_last_error';
-	public const BUILTIN_OPTION     = 'factchecker_image_builtin';
-	public const STAGES_OPTION      = 'factchecker_image_stages';
-	public const MIGRATED_OPTION    = 'factchecker_image_stages_migrated';
-	public const PERSON_RULE_OPTION = 'factchecker_image_public_person_rule'; // Off until the legal review is documented (#372, Peter 23.12.2026).
-	public const RIGHTS_META        = 'fc_image_rights';
-	public const BUILTIN_META       = '_fc_builtin_image';
-	public const META               = '_fc_image';
-	public const MIN_WIDTH          = 1000;
-	private const MAX_BYTES         = 5000000;
-	private const RETRY_AFTER       = 12 * HOUR_IN_SECONDS;
-	private const LOCK_FOR          = 10 * MINUTE_IN_SECONDS;
+	public const MODE_OPTION           = 'factchecker_image_mode';
+	public const MODE_LEGACY_OPTION    = 'factchecker_image_mode_legacy'; // Old preset, kept for a rollback.
+	public const AI_DAY_OPTION         = 'factchecker_image_ai_per_day'; // Only read when old settings are taken over.
+	public const DEFAULT_OPTION        = 'factchecker_image_default';
+	public const ERROR_OPTION          = 'factchecker_image_last_error';
+	public const BUILTIN_OPTION        = 'factchecker_image_builtin';
+	public const STAGES_OPTION         = 'factchecker_image_stages';
+	public const MIGRATED_OPTION       = 'factchecker_image_stages_migrated';
+	public const MODES_MIGRATED_OPTION = 'factchecker_image_modes_migrated';
+	public const PERSON_RULE_OPTION    = 'factchecker_image_public_person_rule'; // Off until the legal review is documented (#372, Peter 23.12.2026).
+	public const RIGHTS_META           = 'fc_image_rights';
+	public const BUILTIN_META          = '_fc_builtin_image';
+	public const META                  = '_fc_image';
+	public const MIN_WIDTH             = 1000;
+	private const MAX_BYTES            = 5000000;
+	private const RETRY_AFTER          = 12 * HOUR_IN_SECONDS;
+	private const LOCK_FOR             = 10 * MINUTE_IN_SECONDS;
 
 	/**
-	 * Modes: the old names stay as presets for the stages of the order.
+	 * The three choices for the featured image.
 	 *
 	 * @return array<string,string>
 	 */
 	public static function modes(): array {
 		return array(
-			'ai_first'  => __( 'image of a source, otherwise an AI image, otherwise a Commons image, otherwise a focus image', 'cross-source-fact-check' ),
-			'source_ai' => __( 'image of a source, otherwise a Commons image, otherwise an AI image, otherwise a focus image', 'cross-source-fact-check' ),
-			'source'    => __( 'image of a source only', 'cross-source-fact-check' ),
-			'off'       => __( 'no featured images', 'cross-source-fact-check' ),
+			'list'    => __( 'as in the list', 'cross-source-fact-check' ),
+			'default' => __( 'always the default image', 'cross-source-fact-check' ),
+			'none'    => __( 'no featured image', 'cross-source-fact-check' ),
 		);
 	}
 
 	/**
-	 * Stages each mode stands for, in the order of the chain: source, Commons, AI,
-	 * focus, with the default image last. "AI first" puts the AI image before
-	 * Commons. A mode only fills in the list of the settings; the list is what counts.
+	 * The list when nothing is stored: every stage, in the order of the chain.
 	 *
-	 * @return array<string,array<string,bool>>
+	 * @return array<string,bool>
 	 */
-	public static function presets(): array {
+	public static function default_stages(): array {
 		return array(
-			'ai_first'  => array(
-				'source'  => true,
-				'ai'      => true,
-				'commons' => true,
-				'focus'   => true,
-			),
-			'source_ai' => array(
-				'source'  => true,
-				'commons' => true,
-				'ai'      => true,
-				'focus'   => true,
-			),
-			'source'    => array(
-				'source'  => true,
-				'commons' => false,
-				'ai'      => false,
-				'focus'   => false,
-			),
-			'off'       => array(
-				'source'  => false,
-				'commons' => false,
-				'ai'      => false,
-				'focus'   => false,
-			),
+			'source'  => true,
+			'commons' => true,
+			'ai'      => true,
+			'focus'   => true,
 		);
 	}
 
@@ -128,13 +107,11 @@ final class Images {
 	 * the stored option is the order, so a later reordering of the settings survives.
 	 * Only known stages count, whatever the database holds. The switches travel with
 	 * the order: a list with every stage switched off is still a saved list, an empty
-	 * option means "never saved" and leaves the preset in charge.
+	 * option means "never saved" and leaves the default list in charge.
 	 *
-	 * @param string|null $mode Mode (preset); null = the stored mode.
 	 * @return array<string,bool> Stage => switched on, in the order of the chain.
 	 */
-	public static function stage_map( ?string $mode = null ): array {
-		$mode  = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
+	public static function stage_map(): array {
 		$saved = get_option( self::STAGES_OPTION, array() );
 		$map   = array();
 		foreach ( is_array( $saved ) ? $saved : array() as $stage => $on ) {
@@ -143,27 +120,28 @@ final class Images {
 			}
 		}
 		if ( ! $map ) {
-			return self::presets()[ $mode ];
+			return self::default_stages();
 		}
-		// Settings saved before the focus stage existed keep the preset for it, so the
-		// stage starts on. It joins the list at the end, as every stage a list lacks.
+		// Settings saved before the focus stage existed keep it on. It joins the list
+		// at the end, as every stage a list lacks.
 		foreach ( self::stage_keys() as $stage ) {
 			if ( ! array_key_exists( $stage, $map ) ) {
-				$map[ $stage ] = 'focus' === $stage && ! empty( self::presets()[ $mode ][ $stage ] );
+				$map[ $stage ] = 'focus' === $stage;
 			}
 		}
 		return $map;
 	}
 
 	/**
-	 * Enabled stages: the flags of the stored list, otherwise the preset of the mode.
+	 * Enabled stages: the flags of the list, otherwise none.
 	 *
-	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 * @param string|null $mode Mode; null = the stored mode.
 	 * @return array<string,bool> source, commons, ai and focus.
 	 */
 	public static function stages( ?string $mode = null ): array {
-		$map = self::stage_map( $mode );
-		$out = array();
+		$mode = self::mode_or_default( $mode );
+		$map  = 'list' === $mode ? self::stage_map() : array();
+		$out  = array();
 		foreach ( self::stage_keys() as $stage ) {
 			$out[ $stage ] = ! empty( $map[ $stage ] );
 		}
@@ -172,17 +150,17 @@ final class Images {
 
 	/**
 	 * Stages to try, in the stored order, without the ones that are switched off.
+	 * Only the choice "as in the list" runs stages.
 	 *
-	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 * @param string|null $mode Mode; null = the stored mode.
 	 * @return string[] source, commons, ai and focus.
 	 */
 	public static function sequence( ?string $mode = null ): array {
-		$mode = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
-		if ( 'off' === $mode ) {
+		if ( 'list' !== self::mode_or_default( $mode ) ) {
 			return array();
 		}
 		$out = array();
-		foreach ( self::stage_map( $mode ) as $stage => $on ) {
+		foreach ( self::stage_map() as $stage => $on ) {
 			if ( $on ) {
 				$out[] = $stage;
 			}
@@ -193,14 +171,17 @@ final class Images {
 	/**
 	 * The chain as a line of text for the settings, the default image at the end.
 	 *
-	 * @param string|null $mode Mode (preset); null = the stored mode.
+	 * @param string|null $mode Mode; null = the stored mode.
 	 */
 	public static function preview( ?string $mode = null ): string {
-		$mode = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
-		if ( 'off' === $mode ) {
+		$mode  = self::mode_or_default( $mode );
+		$names = self::stage_names();
+		if ( 'none' === $mode ) {
 			return __( 'No featured images.', 'cross-source-fact-check' );
 		}
-		$names   = self::stage_names();
+		if ( 'default' === $mode ) {
+			return '1. ' . $names['default'];
+		}
 		$order   = self::sequence( $mode );
 		$order[] = 'default';
 		$parts   = array();
@@ -208,21 +189,6 @@ final class Images {
 			$parts[] = ( $i + 1 ) . '. ' . $names[ $stage ];
 		}
 		return implode( ' → ', $parts );
-	}
-
-	/**
-	 * Whether the stored list differs from the preset of the mode, in the order or in
-	 * a switch. The settings say so above the list; the list is still what counts.
-	 *
-	 * @param string|null $mode Mode (preset); null = the stored mode.
-	 */
-	public static function own_list( ?string $mode = null ): bool {
-		$saved = get_option( self::STAGES_OPTION, array() );
-		if ( ! is_array( $saved ) || ! $saved ) {
-			return false;
-		}
-		$mode = isset( self::presets()[ (string) $mode ] ) ? (string) $mode : self::mode();
-		return self::stage_map( $mode ) !== self::presets()[ $mode ];
 	}
 
 	/**
@@ -236,18 +202,69 @@ final class Images {
 		}
 		$saved = get_option( self::STAGES_OPTION, array() );
 		if ( is_array( $saved ) && $saved ) {
-			$preset = self::presets()[ self::mode() ];
+			$legacy = (string) get_option( self::MODE_OPTION, 'source_ai' );
+			$keys   = 'ai_first' === $legacy ? array( 'source', 'ai', 'commons', 'focus' ) : array_keys( self::default_stages() );
+			$focus  = ! in_array( $legacy, array( 'source', 'off' ), true );
 			$order  = array();
-			foreach ( array_keys( $preset ) as $stage ) {
+			foreach ( $keys as $stage ) {
 				if ( array_key_exists( $stage, $saved ) ) {
 					$order[ $stage ] = ! empty( $saved[ $stage ] );
 				} elseif ( 'focus' === $stage ) {
-					$order[ $stage ] = ! empty( $preset[ $stage ] );
+					$order[ $stage ] = $focus;
 				}
 			}
 			update_option( self::STAGES_OPTION, $order );
 		}
 		update_option( self::MIGRATED_OPTION, '1', false );
+	}
+
+	/**
+	 * Moves the four presets of 2.0.1 to the three choices of 2.0.2, once. The list is
+	 * saved before the mode changes, so an installation without a stored list keeps
+	 * its behaviour. The old preset stays in MODE_LEGACY_OPTION for a rollback.
+	 */
+	public static function migrate_modes(): void {
+		if ( get_option( self::MODES_MIGRATED_OPTION ) ) {
+			return;
+		}
+		$legacy = (string) get_option( self::MODE_OPTION, '' );
+		if ( in_array( $legacy, array( 'ai_first', 'source_ai', 'source', 'off' ), true ) ) {
+			update_option( self::MODE_LEGACY_OPTION, $legacy, false );
+			$saved = get_option( self::STAGES_OPTION, array() );
+			if ( 'off' !== $legacy && ( ! is_array( $saved ) || ! $saved ) ) {
+				update_option( self::STAGES_OPTION, self::legacy_stages( $legacy ) );
+			}
+			update_option( self::MODE_OPTION, 'off' === $legacy ? 'none' : 'list' );
+		} elseif ( ! isset( self::modes()[ $legacy ] ) ) {
+			update_option( self::MODE_OPTION, 'list' );
+		}
+		update_option( self::MODES_MIGRATED_OPTION, '1', false );
+	}
+
+	/**
+	 * The list an old preset stood for.
+	 *
+	 * @param string $mode Old preset.
+	 * @return array<string,bool>
+	 */
+	private static function legacy_stages( string $mode ): array {
+		if ( 'ai_first' === $mode ) {
+			return array(
+				'source'  => true,
+				'ai'      => true,
+				'commons' => true,
+				'focus'   => true,
+			);
+		}
+		if ( 'source' === $mode ) {
+			return array(
+				'source'  => true,
+				'commons' => false,
+				'ai'      => false,
+				'focus'   => false,
+			);
+		}
+		return self::default_stages();
 	}
 
 	/**
@@ -383,8 +400,17 @@ final class Images {
 	 * Configured mode.
 	 */
 	public static function mode(): string {
-		$mode = (string) get_option( self::MODE_OPTION, 'source_ai' );
-		return isset( self::modes()[ $mode ] ) ? $mode : 'source_ai';
+		$mode = (string) get_option( self::MODE_OPTION, 'list' );
+		return isset( self::modes()[ $mode ] ) ? $mode : 'list';
+	}
+
+	/**
+	 * A mode given by the caller, otherwise the configured one.
+	 *
+	 * @param string|null $mode Mode; null or unknown = the stored mode.
+	 */
+	private static function mode_or_default( ?string $mode ): string {
+		return isset( self::modes()[ (string) $mode ] ) ? (string) $mode : self::mode();
 	}
 
 	/**
@@ -395,17 +421,20 @@ final class Images {
 		OpenAIImage::register();
 		Commons::register();
 		add_action( 'init', array( self::class, 'migrate' ), 100 );
+		add_action( 'init', array( self::class, 'migrate_modes' ), 101 );
 		add_filter( 'post_thumbnail_html', array( self::class, 'credit' ), 10, 5 );
 		add_filter( 'wp_get_attachment_caption', array( self::class, 'hide_stored_caption' ), 10, 2 );
 		add_action( 'before_delete_post', array( self::class, 'cleanup' ) );
 	}
 
 	/**
-	 * Which image to use. The order comes from the list of the settings: an approved
-	 * source image, Commons, an AI image and the image of the focus topic, in the
-	 * order the list gives; the default image is always the last resort.
+	 * Which image to use. "As in the list" takes the order from the list of the
+	 * settings: an approved source image, Commons, an AI image and the image of the
+	 * focus topic, in the order the list gives; the default image is always the last
+	 * resort. "Always the default image" skips every stage. "No featured image"
+	 * returns none.
 	 *
-	 * @param string $mode        Mode (preset of the stages).
+	 * @param string $mode        Mode.
 	 * @param bool   $has_source  An approved source image exists.
 	 * @param bool   $ai_ready    AI images are possible (key, limit left, topic).
 	 * @param bool   $has_default A default image is configured.
@@ -415,6 +444,13 @@ final class Images {
 	 * @return string source, commons, ai, focus, default or none.
 	 */
 	public static function plan( string $mode, bool $has_source, bool $ai_ready, bool $has_default, bool $has_commons = false, bool $restricted = false, bool $has_focus = false ): string {
+		$mode = self::mode_or_default( $mode );
+		if ( 'none' === $mode ) {
+			return 'none';
+		}
+		if ( 'default' === $mode ) {
+			return $has_default ? 'default' : 'none';
+		}
 		$order = self::order(
 			$mode,
 			array(
@@ -428,27 +464,27 @@ final class Images {
 		if ( $order ) {
 			return $order[0];
 		}
-		return 'off' === $mode ? 'none' : ( $has_default ? 'default' : 'none' );
+		return $has_default ? 'default' : 'none';
 	}
 
 	/**
 	 * Stages to try, in this order; every stage may fail and hand over to the next.
 	 *
-	 * @param string             $mode       Mode (preset of the stages).
+	 * @param string             $mode       Mode.
 	 * @param array<string,bool> $available  Stages that can deliver now.
 	 * @param bool               $restricted Sensitive topic: only source or default.
 	 * @return string[] source, commons, ai and focus.
 	 */
 	public static function order( string $mode, array $available, bool $restricted = false ): array {
-		if ( 'off' === $mode ) {
+		if ( 'list' !== self::mode_or_default( $mode ) ) {
 			return array();
 		}
 		if ( $restricted ) {
-			$stages = self::stages( $mode );
+			$stages = self::stages( 'list' );
 			return $stages['source'] && ! empty( $available['source'] ) ? array( 'source' ) : array();
 		}
 		$order = array();
-		foreach ( self::sequence( $mode ) as $stage ) {
+		foreach ( self::sequence( 'list' ) as $stage ) {
 			if ( ! empty( $available[ $stage ] ) ) {
 				$order[] = $stage;
 			}
@@ -956,12 +992,21 @@ final class Images {
 	 * @param bool $allow_ai False: no AI image (free steps only).
 	 */
 	public static function ensure( int $post_id, int $event_id, bool $force = false, bool $allow_ai = true, bool $override = false ): void {
-		if ( 'off' === self::mode() ) {
+		$mode = self::mode();
+		if ( 'none' === $mode ) {
 			return;
 		}
 		$current = (int) get_post_thumbnail_id( $post_id );
-		if ( $current && ! self::is_default( $current ) ) {
-			// Set by hand or already ours: leave it. Only the neutral default image makes room.
+		$ours    = $current > 0 && '' !== (string) get_post_meta( $current, self::META, true );
+		if ( $current && ! self::is_default( $current ) && ! ( 'default' === $mode && $ours ) ) {
+			// An image set by hand is never replaced. Our own image only gives way to the default image.
+			return;
+		}
+		if ( 'default' === $mode ) {
+			$default = self::default_id();
+			if ( $default > 0 && $current !== $default ) {
+				set_post_thumbnail( $post_id, $default );
+			}
 			return;
 		}
 		$event = Store::event( $event_id );

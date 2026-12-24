@@ -26,22 +26,21 @@ final class ImagesTest extends TestCase {
 		}
 	}
 
-	public function test_plan_follows_the_fixed_order(): void {
+	public function test_plan_follows_the_order_of_the_list(): void {
 		// Source image (approved rights), then Commons, then AI, the default image last.
-		$this->assertSame( 'source', Images::plan( 'source_ai', true, true, true, true ) );
-		$this->assertSame( 'commons', Images::plan( 'source_ai', false, true, true, true ) );
-		$this->assertSame( 'ai', Images::plan( 'source_ai', false, true, true ) );
-		$this->assertSame( 'default', Images::plan( 'source_ai', false, false, true ) );
-		$this->assertSame( 'none', Images::plan( 'source_ai', false, false, false ) );
-		$this->assertSame( 'source', Images::plan( 'ai_first', true, true, true, true ), 'the old AI-first preset keeps the source image first' );
-		$this->assertSame( 'default', Images::plan( 'source', false, true, true, true ), 'mode source has no Commons and no AI' );
-		$this->assertSame( 'none', Images::plan( 'off', true, true, true, true ) );
+		$this->assertSame( 'source', Images::plan( 'list', true, true, true, true ) );
+		$this->assertSame( 'commons', Images::plan( 'list', false, true, true, true ) );
+		$this->assertSame( 'ai', Images::plan( 'list', false, true, true ) );
+		$this->assertSame( 'default', Images::plan( 'list', false, false, true ) );
+		$this->assertSame( 'none', Images::plan( 'list', false, false, false ) );
+		$this->assertSame( 'default', Images::plan( 'default', false, true, true, true ), 'the default mode skips every stage' );
+		$this->assertSame( 'none', Images::plan( 'none', true, true, true, true ), 'the none mode adds no image' );
 	}
 
 	public function test_sensitive_topics_get_only_an_approved_source_image_or_the_default(): void {
-		$this->assertSame( 'source', Images::plan( 'source_ai', true, true, true, true, true ) );
-		$this->assertSame( 'default', Images::plan( 'source_ai', false, true, true, true, true ), 'no Commons and no AI image for a sensitive topic' );
-		$this->assertSame( 'none', Images::plan( 'source_ai', false, true, false, true, true ) );
+		$this->assertSame( 'source', Images::plan( 'list', true, true, true, true, true ) );
+		$this->assertSame( 'default', Images::plan( 'list', false, true, true, true, true ), 'no Commons and no AI image for a sensitive topic' );
+		$this->assertSame( 'none', Images::plan( 'list', false, true, false, true, true ) );
 		$this->assertTrue( Images::restricted( array( 'image_sensitivity' => 'violence', 'image_ok' => true ) ) );
 		$this->assertTrue( Images::restricted( array( 'image_sensitivity' => 'people', 'image_ok' => true ) ) );
 		$this->assertTrue( Images::restricted( array( 'image_ok' => false ) ), 'the check ruled an image out' );
@@ -50,30 +49,32 @@ final class ImagesTest extends TestCase {
 	}
 
 	public function test_order_lists_the_stages_that_may_run(): void {
+		factchecker_test_reset();
 		$all = array(
 			'source'  => true,
 			'commons' => true,
 			'ai'      => true,
 		);
-		$this->assertSame( array( 'source', 'commons', 'ai' ), Images::order( 'source_ai', $all ) );
-		$this->assertSame( array( 'source', 'commons' ), Images::order( 'source_ai', array( 'source' => true, 'commons' => true ) ) );
-		$this->assertSame( array( 'source' ), Images::order( 'source_ai', $all, true ) );
-		$this->assertSame( array(), Images::order( 'source_ai', array( 'commons' => true, 'ai' => true ), true ) );
-		$this->assertSame( array( 'source' ), Images::order( 'source', $all ), 'the preset source leaves Commons and AI out' );
-		$this->assertSame( array(), Images::order( 'off', $all ) );
+		$this->assertSame( array( 'source', 'commons', 'ai' ), Images::order( 'list', $all ) );
+		$this->assertSame( array( 'source', 'commons' ), Images::order( 'list', array( 'source' => true, 'commons' => true ) ) );
+		$this->assertSame( array( 'source' ), Images::order( 'list', $all, true ) );
+		$this->assertSame( array(), Images::order( 'list', array( 'commons' => true, 'ai' => true ), true ) );
+		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => false, 'ai' => false, 'focus' => false ) );
+		$this->assertSame( array( 'source' ), Images::order( 'list', $all ), 'the list leaves Commons and AI out' );
+		$this->assertSame( array(), Images::order( 'none', $all ) );
+		factchecker_test_reset();
 	}
 
-	public function test_stage_checkboxes_replace_the_preset(): void {
+	public function test_the_stored_list_replaces_the_default_list(): void {
 		factchecker_test_reset();
-		$this->assertSame( Images::presets()['source_ai'], Images::stages(), 'without checkboxes the mode decides' );
-		$this->assertSame( Images::presets()['source'], Images::stages( 'source' ) );
-		$this->assertSame( Images::presets()['source_ai'], Images::stages( 'unknown mode' ), 'an unknown mode falls back to the stored one' );
+		$this->assertSame( Images::default_stages(), Images::stages(), 'without a stored list the default list applies' );
+		$this->assertSame( array( 'source' => false, 'commons' => false, 'ai' => false, 'focus' => false ), Images::stages( 'none' ), 'the none mode has no stage' );
 		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => false, 'ai' => false ) );
-		$this->assertSame( array( 'source' => true, 'commons' => false, 'ai' => false, 'focus' => true ), Images::stages(), 'saved checkboxes without the focus stage keep the preset for it' );
-		$this->assertSame( array( 'source' ), Images::order( 'source_ai', array( 'source' => true, 'commons' => true, 'ai' => true ) ) );
+		$this->assertSame( array( 'source' => true, 'commons' => false, 'ai' => false, 'focus' => true ), Images::stages(), 'saved checkboxes without the focus stage keep it on' );
+		$this->assertSame( array( 'source' ), Images::order( 'list', array( 'source' => true, 'commons' => true, 'ai' => true ) ) );
 		update_option( Images::STAGES_OPTION, array( 'source' => false, 'commons' => false, 'ai' => false, 'focus' => false ) );
 		$this->assertSame( array( 'source' => false, 'commons' => false, 'ai' => false, 'focus' => false ), Images::stages(), 'every stage can be switched off' );
-		$this->assertSame( 'default', Images::plan( 'source_ai', true, true, true, true ), 'with all stages off the default image is all there is' );
+		$this->assertSame( 'default', Images::plan( 'list', true, true, true, true ), 'with all stages off the default image is all there is' );
 		factchecker_test_reset();
 	}
 
