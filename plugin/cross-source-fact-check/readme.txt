@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.19.0
+Stable tag: 2.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,14 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.0 =
+* New: alert sources (type "Alert (CAP document or feed with CAP links)") read CAP 1.2 alerts from public https addresses. Updates replace the alert they refer to and cancellations are shown as cancelled, so one warning stays one article.
+* New: earthquake feeds with GeoRSS points (georss:point or geo:lat and geo:long) store the position of each article; invalid positions are dropped and the article is kept.
+* New: filter hooks for extensions: factchecker_section_hints, factchecker_source_counts_in_section, factchecker_source_weight and factchecker_manage_source. The default behaviour is unchanged.
+* Note: the breaking-news link for alerts with severity Severe or Extreme and the hiding of alerts after their expiry time follow in a later update.
+* Note: the database schema changes to version 12 (one column for the position of an article). It is added automatically.
+* Not in this version: the paid edition (Pro). Its license and features come later.
 
 = 1.19.0 =
 * New: the page "Source evaluation" shows key figures per source: statements, articles, quality, same wording, speed, section coverage, countries and owners, ratings over time and images with the estimated AI costs.
@@ -319,6 +327,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Alert sources (CAP 1.2) and GeoRSS positions for earthquake feeds, plus filter hooks for extensions. The database is updated automatically to version 12. Behaviour without new sources and filters is unchanged.
 
 = 1.19.0 =
 The page "Source evaluation" with key figures per source (section coverage, countries and owners, ratings over time, images and AI image costs, single-source view with history), a sortable image chain with the focus topic image as a stage, the official confirmation of alert reports in the event list, credit balance and sessions in the OpenHands tab, the sandbox woken before the run, and the Blocksy start page, the single post layout and five header elements as Customizer and header builder choices. The database schema goes to 11 with four new tables; existing posts and checks stay readable. The new texts are AI translations in every language and can be reviewed by a native speaker.
