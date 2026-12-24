@@ -44,6 +44,7 @@ final class WebSourcesAdmin {
 			'sitemap' => __( 'Sitemap or news sitemap', 'cross-source-fact-check' ),
 			'page'    => __( 'Links from a web page (no feed)', 'cross-source-fact-check' ),
 			'search'  => __( 'News search (connector, or Yep as replacement; needs a limit)', 'cross-source-fact-check' ),
+			'cap'     => __( 'Alert (CAP document or feed with CAP links)', 'cross-source-fact-check' ),
 		);
 	}
 

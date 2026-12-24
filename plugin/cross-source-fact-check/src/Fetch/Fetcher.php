@@ -114,7 +114,11 @@ final class Fetcher {
 	 * @return array{new:int,updated:int}
 	 */
 	public static function fetch_source( \WP_Post $source, int $now ): array {
-		if ( WebSource::is_web( WebSource::type( get_post_meta( $source->ID, 'fc_source_type', true ) ) ) ) {
+		$type = WebSource::type( get_post_meta( $source->ID, 'fc_source_type', true ) );
+		if ( 'cap' === $type ) {
+			return Cap::fetch( $source, $now );
+		}
+		if ( WebSource::is_web( $type ) ) {
 			return WebSource::fetch( $source, $now );
 		}
 		require_once ABSPATH . WPINC . '/feed.php';
