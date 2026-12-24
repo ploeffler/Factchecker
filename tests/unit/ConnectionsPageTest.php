@@ -207,6 +207,26 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertMatchesRegularExpression( '#<option value="square_hd"\s+selected="selected">#', $m[1], 'the saved size is selected' );
 	}
 
+	public function test_image_size_select_defaults_to_landscape_16_9_and_keeps_only_known_presets(): void {
+		require_once __DIR__ . '/Support/HttpStubs.php';
+		$GLOBALS['fc_http_queue'] = array();
+		$GLOBALS['fc_http_log']   = array();
+		Fal::register();
+		$c = Repository::save( new Connection( '', 'fal', 'fal.ai', true, array( 'image' ), array( 'key' => 'fal-key' ), 5 ) );
+
+		$html = $this->page( array( 'section' => 'image' ) );
+
+		$this->assertSame( array(), $GLOBALS['fc_http_log'], 'rendering the page makes no request' );
+		$this->assertSame( 1, preg_match( '#<select id="fc-fal-1-size" name="f\[size\]">(.*?)</select>#s', $html, $m ), 'the size dropdown is rendered' );
+		$this->assertSame( 3, substr_count( $m[1], '<option' ), 'the dropdown offers the three presets' );
+		$this->assertMatchesRegularExpression( '#<option value="landscape_16_9"\s+selected="selected">#', $m[1], 'without a saved size the default is selected' );
+
+		$saved = ConnectionsPage::apply_post( $c, array( 'enabled' => '1', 'f' => array( 'size' => 'square_hd' ), 'limit_calls' => '5' ) );
+		$this->assertSame( 'square_hd', $saved->get( 'size' ), 'a known preset is stored' );
+		$unknown = ConnectionsPage::apply_post( $saved, array( 'enabled' => '1', 'f' => array( 'size' => 'huge' ), 'limit_calls' => '5' ) );
+		$this->assertSame( 'landscape_16_9', $unknown->get( 'size' ), 'a value outside the presets falls back to the default' );
+	}
+
 	private function page( array $get ): string {
 		$_GET = $get;
 		ob_start();
