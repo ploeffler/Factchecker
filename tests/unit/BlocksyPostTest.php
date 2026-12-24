@@ -196,6 +196,27 @@ namespace Factchecker\Tests {
 			$this->assertStringContainsString( 'single-post-factchecker.svg', $html );
 		}
 
+		public function test_tiles_share_the_control_name_so_the_customizer_links_them(): void {
+			$manager = new \WP_Customize_Manager();
+			$control = new TileRadio(
+				$manager,
+				BlocksyPost::LAYOUT,
+				array(
+					'label'   => 'Single Post',
+					'value'   => 'theme',
+					'choices' => BlocksyPost::choices(),
+				)
+			);
+
+			ob_start();
+			$control->render_content();
+			$html = (string) ob_get_clean();
+
+			$this->assertSame( 2, substr_count( $html, 'name="' . BlocksyPost::LAYOUT . '"' ) );
+			$this->assertMatchesRegularExpression( '/<input[^>]*name="factchecker_post_layout"[^>]*value="theme"/', $html );
+			$this->assertMatchesRegularExpression( '/<input[^>]*name="factchecker_post_layout"[^>]*value="factchecker"/', $html );
+		}
+
 		public function test_stylesheet_for_the_tiles_is_enqueued(): void {
 			BlocksyPost::styles();
 
