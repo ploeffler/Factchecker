@@ -825,9 +825,9 @@ final class Checker {
 		 */
 		$hints = (array) apply_filters( 'factchecker_section_hints', $hints, $ressorts );
 
-		$prompt    = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . ( '' !== (string) ( $hints['tree'] ?? '' ) ? $hints['tree'] : implode( ', ', $ressorts ) ) . self::hint_lines( $hints ) : '' );
-		$rounds    = 0;
-		$tools     = array();
+		$prompt = self::prompt( $sources ) . ( $ressorts ? "\n\nSections: " . ( '' !== (string) ( $hints['tree'] ?? '' ) ? $hints['tree'] : implode( ', ', $ressorts ) ) . self::hint_lines( $hints ) : '' );
+		$rounds = 0;
+		$tools  = array();
 		try {
 			$answer = self::first_answer( $provider, $system, $prompt, $schema, $tools );
 			++$rounds;
