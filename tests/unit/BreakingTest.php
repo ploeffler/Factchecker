@@ -97,6 +97,44 @@ final class BreakingTest extends TestCase {
 		$this->assertSame( 'office', self::reason( array( self::article( 'Nvidia-Chef Huang tritt zurück', 'Jensen Huang tritt als Chef von Nvidia zurück.', 'orf.at' ), self::article( 'Nvidia-Chef Huang tritt zurück', 'Der Nvidia-Chef ist zurückgetreten.', 'krone.at' ) ) ) );
 	}
 
+	public function test_death_words_can_be_extended_without_an_office(): void {
+		$articles = array(
+			self::article( 'Schauspieler Peter X ist verstorben', 'Der Schauspieler starb im Alter von 80 Jahren.', 'orf.at' ),
+			self::article( 'Schauspieler Peter X ist verstorben', 'Der Schauspieler starb in Wien.', 'derstandard.at', 10, 2 ),
+		);
+		$this->assertSame( '', self::reason( $articles ), 'verstorben alone is not a death word by default' );
+		$this->assertSame( 'severe', self::reason( $articles, array( 'death_words' => Detector::DEFAULT_DEATHS . "\nverstorben\ngestorben" ) ) );
+	}
+
+	public function test_prominent_rule_can_take_extra_roles(): void {
+		$articles = array(
+			self::article( 'Schauspielerin Maria X gestorben', '', 'orf.at' ),
+			self::article( 'Schauspielerin Maria X gestorben', '', 'derstandard.at', 10, 2 ),
+		);
+		$this->assertSame( '', self::reason( $articles ), 'a role is no top office by default' );
+		$this->assertSame( 'office', self::reason( $articles, array( 'prominent_words' => "Schauspieler*\nSänger*\nSportler*" ) ) );
+	}
+
+	public function test_marked_words_can_be_changed(): void {
+		$article = self::article( 'Blitzmeldung: Budget beschlossen', '', 'orf.at' );
+		$this->assertSame( '', self::reason( array( $article ) ) );
+		$this->assertSame( 'marked', self::reason( array( $article ), array( 'marked_words' => 'blitzmeldung' ) ) );
+	}
+
+	public function test_empty_lists_turn_the_rule_off(): void {
+		$this->assertSame( 'severe', self::reason( array( self::a(), self::b() ) ) );
+		$this->assertSame( '', self::reason( array( self::a(), self::b() ), array( 'death_words' => '', 'serious_words' => '' ) ) );
+	}
+
+	public function test_keyword_pattern_handles_wildcards_and_boundaries(): void {
+		$pattern = Detector::keyword_pattern( "Grazer*\n+++\nist tot" );
+		$this->assertSame( 1, preg_match( $pattern, 'Grazer Polizei' ) );
+		$this->assertSame( 0, preg_match( $pattern, 'ÖBBler' ) );
+		$this->assertSame( 1, preg_match( $pattern, '+++ Eilmeldung' ) );
+		$this->assertSame( 1, preg_match( $pattern, 'Der Mann ist tot' ) );
+		$this->assertSame( '', Detector::keyword_pattern( "\n * \n" ) );
+	}
+
 	public function test_region_rule_needs_urgency_and_can_be_changed(): void {
 		$x = self::article( 'Russland droht Wien mit Vergeltung', 'Russland droht Österreich wegen der Ausweisung von Diplomaten.', 'orf.at' );
 		$y = self::article( 'Russland droht Wien mit Vergeltung', 'Moskau droht Wien nach Ausweisungen mit Konsequenzen.', 'derstandard.at' );

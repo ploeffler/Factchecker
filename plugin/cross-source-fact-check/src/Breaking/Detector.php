@@ -32,6 +32,19 @@ final class Detector {
 	public const OFFICE_CHANGE = '/(*UCP)\b(rücktritt|tritt zurück|zurückgetreten|entlassen|abgesetzt|gestorben|verstorben|festgenommen|resigns|resigned|fired|dies|died)\b/iu';
 	public const URGENT        = '/(*UCP)\b(droht|drohung|warnt|warnung|alarm|notstand|neuwahl\w*|regierungskrise|koalitionsbruch|misstrauen\w*|ausweis\w*|vergeltung|unwetter\w*|hochwasser|überflutung\w*|lawine\w*|stromausfall|blackout|streik\w*|großeinsatz|vermisst\w*|festgenommen|razzia)\b/iu';
 
+	/*
+	 * Built-in defaults of the editable word lists, one term per line. A
+	 * trailing * matches any ending. They mirror the fixed patterns above,
+	 * which stay for callers without settings (headline picking, tests).
+	 */
+	public const DEFAULT_MARKED        = "eilmeldung\neil\nbreaking\n+++";
+	public const DEFAULT_DEATHS        = "Tote*\nTodesopfer\ngetötet\nist tot\ntot aufgefunden\ntot gefunden\ntot in";
+	public const DEFAULT_SERIOUS       = "explosion*\nexplodiert\nanschlag\nattentat\nterror*\nerdbeben\ntsunami\nevakuiert\nevakuierung\ngeiselnahme\nabsturz\nabgestürzt\nstürzt ab\namoklauf\nschüsse\nerschossen\ngroßbrand\neinsturz\neingestürzt\nkilled\ndead\nearthquake\nexplosion\nattack\nshooting";
+	public const DEFAULT_OFFICE_WORDS  = "kanzler*\npräsident*\nminister*\nregierung*\nceo\nchef*\npapst\nbürgermeister*\nlandeshauptm*\npresident\nprime minister";
+	public const DEFAULT_PROMINENT     = '';
+	public const DEFAULT_OFFICE_CHANGE = "rücktritt\ntritt zurück\nzurückgetreten\nentlassen\nabgesetzt\ngestorben\nverstorben\nfestgenommen\nresigns\nresigned\nfired\ndies\ndied";
+	public const DEFAULT_URGENT        = "droht\ndrohung\nwarnt\nwarnung\nalarm\nnotstand\nneuwahl*\nregierungskrise\nkoalitionsbruch\nmisstrauen*\nausweis*\nvergeltung\nunwetter*\nhochwasser\nüberflutung*\nlawine*\nstromausfall\nblackout\nstreik*\ngroßeinsatz\nvermisst*\nfestgenommen\nrazzia";
+
 	/**
 	 * Default region terms (Austria). A trailing * matches any ending.
 	 */
@@ -59,28 +72,42 @@ final class Detector {
 	 */
 	public static function settings( array $raw ): array {
 		$s = $raw + array(
-			'enabled'           => true,
-			'freshness_minutes' => 60,
-			'window_minutes'    => 180,
-			'max_age_hours'     => 12,
-			'display_hours'     => 6,
-			'min_publishers'    => 2,
-			'max_per_day'       => 6,
-			'interval_minutes'  => 15,
-			'region'            => self::DEFAULT_REGION,
-			'breaking_sources'  => array(),
+			'enabled'             => true,
+			'freshness_minutes'   => 60,
+			'window_minutes'      => 180,
+			'max_age_hours'       => 12,
+			'display_hours'       => 6,
+			'min_publishers'      => 2,
+			'max_per_day'         => 6,
+			'interval_minutes'    => 15,
+			'region'              => self::DEFAULT_REGION,
+			'marked_words'        => self::DEFAULT_MARKED,
+			'death_words'         => self::DEFAULT_DEATHS,
+			'serious_words'       => self::DEFAULT_SERIOUS,
+			'office_words'        => self::DEFAULT_OFFICE_WORDS,
+			'prominent_words'     => self::DEFAULT_PROMINENT,
+			'office_change_words' => self::DEFAULT_OFFICE_CHANGE,
+			'urgent_words'        => self::DEFAULT_URGENT,
+			'breaking_sources'    => array(),
 		);
 		return array(
-			'enabled'           => (bool) $s['enabled'],
-			'freshness_minutes' => min( 120, max( 5, (int) $s['freshness_minutes'] ) ),
-			'window_minutes'    => min( 720, max( 30, (int) $s['window_minutes'] ) ),
-			'max_age_hours'     => min( 72, max( 1, (int) $s['max_age_hours'] ) ),
-			'display_hours'     => min( 72, max( 1, (int) $s['display_hours'] ) ),
-			'min_publishers'    => min( 5, max( 1, (int) $s['min_publishers'] ) ),
-			'max_per_day'       => min( 48, max( 0, (int) $s['max_per_day'] ) ),
-			'interval_minutes'  => min( 1440, max( 15, (int) $s['interval_minutes'] ) ),
-			'region'            => (string) $s['region'],
-			'breaking_sources'  => array_map( 'intval', (array) $s['breaking_sources'] ),
+			'enabled'             => (bool) $s['enabled'],
+			'freshness_minutes'   => min( 120, max( 5, (int) $s['freshness_minutes'] ) ),
+			'window_minutes'      => min( 720, max( 30, (int) $s['window_minutes'] ) ),
+			'max_age_hours'       => min( 72, max( 1, (int) $s['max_age_hours'] ) ),
+			'display_hours'       => min( 72, max( 1, (int) $s['display_hours'] ) ),
+			'min_publishers'      => min( 5, max( 1, (int) $s['min_publishers'] ) ),
+			'max_per_day'         => min( 48, max( 0, (int) $s['max_per_day'] ) ),
+			'interval_minutes'    => min( 1440, max( 15, (int) $s['interval_minutes'] ) ),
+			'region'              => (string) $s['region'],
+			'marked_words'        => (string) $s['marked_words'],
+			'death_words'         => (string) $s['death_words'],
+			'serious_words'       => (string) $s['serious_words'],
+			'office_words'        => (string) $s['office_words'],
+			'prominent_words'     => (string) $s['prominent_words'],
+			'office_change_words' => (string) $s['office_change_words'],
+			'urgent_words'        => (string) $s['urgent_words'],
+			'breaking_sources'    => array_map( 'intval', (array) $s['breaking_sources'] ),
 		);
 	}
 
@@ -112,15 +139,46 @@ final class Detector {
 	}
 
 	/**
+	 * Regular expression for a list of words, or '' when the list is empty.
+	 * A trailing * matches any ending.
+	 *
+	 * @param string $terms One term per line.
+	 */
+	public static function keyword_pattern( string $terms ): string {
+		$parts = array();
+		foreach ( preg_split( '/\R/u', $terms ) as $term ) {
+			$term = trim( $term );
+			if ( '' === $term || '*' === $term ) {
+				continue;
+			}
+			$wild = str_ends_with( $term, '*' );
+			$base = rtrim( $term, '*' );
+			if ( '' === $base ) {
+				continue;
+			}
+			$quoted  = preg_quote( $base, '/' ) . ( $wild ? '\w*' : '' );
+			$start   = preg_match( '/^\w/u', $base ) ? '(?<!\w)' : '';
+			$end     = ( $wild || preg_match( '/\w$/u', $base ) ) ? '(?!\w)' : '';
+			$parts[] = $start . $quoted . $end;
+		}
+		return $parts ? '/(*UCP)(?:' . implode( '|', $parts ) . ')/iu' : '';
+	}
+
+	/**
 	 * Whether a headline reports deaths or a disaster (not about animals).
 	 *
-	 * @param string $title Headline.
+	 * @param string              $title    Headline.
+	 * @param array<string,mixed> $settings Settings from settings().
 	 */
-	public static function serious( string $title ): bool {
+	public static function serious( string $title, array $settings = array() ): bool {
+		$settings = $settings + self::settings( array() );
 		if ( self::retrospect( $title ) ) {
 			return false;
 		}
-		return ( preg_match( self::DEATHS, $title ) || preg_match( self::SERIOUS, $title ) ) && ! preg_match( self::ANIMALS, $title );
+		$deaths  = self::keyword_pattern( (string) $settings['death_words'] );
+		$serious = self::keyword_pattern( (string) $settings['serious_words'] );
+		$hit     = ( '' !== $deaths && preg_match( $deaths, $title ) ) || ( '' !== $serious && preg_match( $serious, $title ) );
+		return $hit && ! preg_match( self::ANIMALS, $title );
 	}
 
 	/**
@@ -153,6 +211,7 @@ final class Detector {
 	 * @return array{0:string,1:int} Reason key ('' if none) and number of media in the window.
 	 */
 	public static function assess( array $articles, array $settings, int $now ): array {
+		$settings = $settings + self::settings( array() );
 		if ( ! $articles ) {
 			return array( '', 0 );
 		}
@@ -182,11 +241,12 @@ final class Detector {
 		if ( $now - min( $times ) > $settings['max_age_hours'] * 3600 ) {
 			return array( '', $count ); // The event began too long ago: a running story, not breaking news.
 		}
+		$marked = self::keyword_pattern( $settings['marked_words'] );
 		foreach ( $articles as $a ) {
 			if ( ! empty( $a['alert_breaking'] ) ) {
 				return array( 'marked', $count ); // A CAP alert at Severe or Extreme, per the source setting.
 			}
-			if ( preg_match( self::MARKED, (string) $a['title'] ) || in_array( (int) ( $a['source_id'] ?? 0 ), $settings['breaking_sources'], true ) ) {
+			if ( ( '' !== $marked && preg_match( $marked, (string) $a['title'] ) ) || in_array( (int) ( $a['source_id'] ?? 0 ), $settings['breaking_sources'], true ) ) {
 				return array( 'marked', $count );
 			}
 		}
@@ -194,25 +254,31 @@ final class Detector {
 			return array( '', $count ); // Old story, or not yet confirmed by a second medium.
 		}
 		foreach ( $titles as $t ) {
-			if ( self::serious( $t ) ) {
+			if ( self::serious( $t, $settings ) ) {
 				return array( 'severe', $count );
 			}
 		}
-		foreach ( $titles as $t ) {
-			if ( ! self::retrospect( $t ) && preg_match( self::TOP_OFFICE, $t ) && preg_match( self::OFFICE_CHANGE, $t ) ) {
-				return array( 'office', $count );
+		$roles  = trim( $settings['office_words'] . "\n" . $settings['prominent_words'] );
+		$office = self::keyword_pattern( $roles );
+		$change = self::keyword_pattern( $settings['office_change_words'] );
+		if ( '' !== $office && '' !== $change ) {
+			foreach ( $titles as $t ) {
+				if ( ! self::retrospect( $t ) && preg_match( $office, $t ) && preg_match( $change, $t ) ) {
+					return array( 'office', $count );
+				}
 			}
 		}
 		$region = self::region_pattern( $settings['region'] );
 		if ( '' !== $region ) {
+			$urgent  = self::keyword_pattern( $settings['urgent_words'] );
 			$context = '';
 			foreach ( $articles as $a ) {
 				$first    = Text::sentence_units( (string) ( $a['text'] ?? '' ), (string) ( $a['language'] ?? 'de' ) );
 				$context .= ' ' . $a['title'] . ' ' . ( $first[0] ?? '' );
 			}
-			if ( preg_match( $region, $context ) ) {
+			if ( '' !== $urgent && preg_match( $region, $context ) ) {
 				foreach ( $titles as $t ) {
-					if ( ! self::retrospect( $t ) && preg_match( self::URGENT, $t ) ) {
+					if ( ! self::retrospect( $t ) && preg_match( $urgent, $t ) ) {
 						return array( 'regional', $count );
 					}
 				}
