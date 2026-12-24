@@ -834,19 +834,19 @@ final class SourcesAdmin {
 				$fails = FailCount::of( $post_id );
 				$state = self::state( (bool) get_post_meta( $post_id, 'fc_active', true ), $last, $error, time(), $fails );
 				$dots  = array(
-					'inactive' => array( '#a7aaad', __( 'inactive', 'cross-source-fact-check' ) ),
-					'new'      => array( '#a7aaad', __( 'not fetched yet', 'cross-source-fact-check' ) ),
-					'error'    => array( '#b32d2e', __( 'error', 'cross-source-fact-check' ) ),
-					'warning'  => array( '#dba617', __( 'last fetch failed', 'cross-source-fact-check' ) ),
-					'stale'    => array( '#dba617', __( 'not fetched for a long time', 'cross-source-fact-check' ) ),
-					'ok'       => array( '#00a32a', __( 'ok', 'cross-source-fact-check' ) ),
+					'inactive' => __( 'inactive', 'cross-source-fact-check' ),
+					'new'      => __( 'not fetched yet', 'cross-source-fact-check' ),
+					'error'    => __( 'error', 'cross-source-fact-check' ),
+					'warning'  => __( 'last fetch failed', 'cross-source-fact-check' ),
+					'stale'    => __( 'not fetched for a long time', 'cross-source-fact-check' ),
+					'ok'       => __( 'ok', 'cross-source-fact-check' ),
 				);
-				echo '<span title="' . esc_attr( $dots[ $state ][1] ) . '" style="display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.4em;background:' . esc_attr( $dots[ $state ][0] ) . '"></span><span class="screen-reader-text">' . esc_html( $dots[ $state ][1] ) . '</span>';
+				echo '<span class="fc-dot fc-dot-' . esc_attr( $state ) . '" title="' . esc_attr( $dots[ $state ] ) . '"></span><span class="screen-reader-text">' . esc_html( $dots[ $state ] ) . '</span>';
 				if ( ! $last ) {
 					echo '–';
 				} elseif ( 'error' === $state ) {
 					/* translators: %d: failed fetches in a row */
-					echo '<span style="color:#b32d2e">' . esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . $error . ' · ' . sprintf( _n( '%d failure in a row', '%d failures in a row', $fails, 'cross-source-fact-check' ), $fails ) ) . '</span>';
+					echo '<span class="fc-source-error">' . esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . $error . ' · ' . sprintf( _n( '%d failure in a row', '%d failures in a row', $fails, 'cross-source-fact-check' ), $fails ) ) . '</span>';
 				} elseif ( 'warning' === $state ) {
 					echo esc_html( wp_date( 'j.n. H:i', $last ) . ' · ' . __( 'Fetch failed, trying again', 'cross-source-fact-check' ) );
 				} else {
@@ -887,7 +887,7 @@ final class SourcesAdmin {
 	public static function render_import(): void {
 		$notice = get_transient( self::NOTICE );
 		delete_transient( self::NOTICE );
-		echo '<div class="wrap">';
+		echo '<div class="wrap fc-sources">';
 		Branding::heading( __( 'Import and export sources', 'cross-source-fact-check' ) );
 		Branding::nav( self::IMPORT_SLUG );
 		if ( $notice ) {

@@ -55,7 +55,7 @@ final class SourcesDrawer {
 		if ( ! self::on_list() ) {
 			return;
 		}
-		wp_enqueue_style( 'factchecker-sources', plugins_url( 'assets/admin-sources.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
+		wp_enqueue_style( 'factchecker-sources', plugins_url( 'assets/admin-sources.css', FACTCHECKER_FILE ), array( 'factchecker-admin' ), FACTCHECKER_VERSION );
 		wp_enqueue_script( 'factchecker-sources', plugins_url( 'assets/admin-sources.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
 		wp_localize_script(
 			'factchecker-sources',
