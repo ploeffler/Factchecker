@@ -3,11 +3,13 @@ namespace Factchecker\Tests;
 
 use Factchecker\AI\Provider;
 use Factchecker\Focus\Proposals;
+use Factchecker\Focus\Suggest;
 use PHPUnit\Framework\TestCase;
 
 final class FocusProposalsTest extends TestCase {
 	protected function setUp(): void {
 		factchecker_test_reset();
+		unset( $_GET[ Proposals::SHOW_ARG ], $_GET[ Suggest::SHOW_ARG ] );
 		if ( ! function_exists( 'wp_nonce_url' ) ) {
 			eval( 'function wp_nonce_url( $url, $action = -1 ) { return $url . "&_wpnonce=nonce"; }' );
 		}
@@ -75,6 +77,7 @@ final class FocusProposalsTest extends TestCase {
 
 	public function test_render_shows_proposals_with_create_and_reject_and_no_form(): void {
 		update_option( Proposals::OPTION, true );
+		$_GET[ Proposals::SHOW_ARG ] = '1';
 		set_transient(
 			'factchecker_focus_proposals_state_1',
 			array(
@@ -102,6 +105,45 @@ final class FocusProposalsTest extends TestCase {
 		$this->assertStringContainsString( 'do=reject', $html );
 		$this->assertStringContainsString( 'do=generate', $html );
 		$this->assertStringNotContainsString( '<form', $html );
+	}
+
+	public function test_render_keeps_the_cached_result_hidden_on_a_plain_page_load(): void {
+		update_option( Proposals::OPTION, true );
+		set_transient(
+			'factchecker_focus_proposals_state_1',
+			array(
+				'at'        => 1000,
+				'error'     => '',
+				'proposals' => array(
+					array(
+						'country'  => 'Österreich',
+						'name'     => 'Bahnstreik',
+						'reason'   => 'Seit Tagen steht der Verkehr.',
+						'rules'    => array( 'Bahn' ),
+						'examples' => array(),
+					),
+				),
+			)
+		);
+		$html = Proposals::render();
+		$this->assertStringContainsString( 'Create proposal', $html );
+		$this->assertStringNotContainsString( 'Bahnstreik', $html );
+		$this->assertStringNotContainsString( 'do=accept', $html );
+	}
+
+	public function test_result_url_carries_the_marker_for_the_click(): void {
+		$url = Proposals::result_url();
+		$this->assertStringContainsString( 'tab=focus', $url );
+		$this->assertStringContainsString( Proposals::SHOW_ARG . '=1', $url );
+		$this->assertStringContainsString( Suggest::SHOW_ARG . '=1', $url );
+	}
+
+	public function test_requested_reads_only_the_marker_value(): void {
+		$this->assertFalse( Proposals::requested( array() ) );
+		$this->assertFalse( Proposals::requested( array( Proposals::SHOW_ARG => '0' ) ) );
+		$this->assertFalse( Proposals::requested( array( Proposals::SHOW_ARG => 'yes' ) ) );
+		$this->assertTrue( Proposals::requested( array( Proposals::SHOW_ARG => '1' ) ) );
+		$this->assertTrue( Proposals::requested( array( Proposals::SHOW_ARG => 1 ) ) );
 	}
 
 	public function test_render_without_the_switch_shows_no_button(): void {

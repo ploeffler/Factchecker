@@ -27,6 +27,7 @@ final class Proposals {
 	public const OPTION          = 'factchecker_focus_proposals';
 	public const REJECTED_OPTION = 'factchecker_focus_proposals_rejected';
 	public const ACTION          = 'factchecker_focus_proposals';
+	public const SHOW_ARG        = 'fc_focus_proposals';
 	public const DAYS            = 14;
 	public const MIN_REPORTS     = 3;
 	public const MAX_CLUSTERS    = 20;
@@ -543,6 +544,32 @@ final class Proposals {
 	}
 
 	/**
+	 * Whether the last result may be shown in this request. The settings page
+	 * carries the marker only in the redirect after a click, so a plain load
+	 * stays empty.
+	 *
+	 * @param array<string,mixed>|null $query Query to read; the current request by default.
+	 */
+	public static function requested( ?array $query = null ): bool {
+		$query = null === $query ? $_GET : $query; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display marker.
+		return isset( $query[ self::SHOW_ARG ] ) && '1' === (string) $query[ self::SHOW_ARG ];
+	}
+
+	/**
+	 * Address of the tab that shows the last result. It also opens the queue of
+	 * suggestions, because both lists belong to the click.
+	 */
+	public static function result_url(): string {
+		return add_query_arg(
+			array(
+				self::SHOW_ARG    => '1',
+				Suggest::SHOW_ARG => '1',
+			),
+			admin_url( 'admin.php?page=factchecker-settings&tab=focus#fc-focus-proposals' )
+		);
+	}
+
+	/**
 	 * Handles the buttons. Nothing runs unless the feature is switched on.
 	 */
 	public static function action(): void {
@@ -561,7 +588,7 @@ final class Proposals {
 				self::reject( $index );
 			}
 		}
-		wp_safe_redirect( admin_url( 'admin.php?page=factchecker-settings&tab=focus#fc-focus-proposals' ) );
+		wp_safe_redirect( self::result_url() );
 		exit;
 	}
 
@@ -679,8 +706,11 @@ final class Proposals {
 		if ( ! self::enabled() ) {
 			return $out . '<p class="description">' . esc_html__( 'The AI proposal is switched off. Switch it on above to use it.', 'cross-source-fact-check' ) . '</p></div>';
 		}
-		$out  .= '<p class="description">' . esc_html__( 'One AI call per click. The AI proposes at most five new focus topics from the events of the last 14 days, each under one country, with a reason and keyword rules. Nothing is created, changed or assigned before you confirm it. The result is kept for 24 hours, so a second click does not cost again. Rejected and existing focus topics are not offered again.', 'cross-source-fact-check' ) . '</p>';
-		$out  .= '<p><a class="button" href="' . esc_url( self::url( 'generate' ) ) . '">' . esc_html__( 'Create proposal', 'cross-source-fact-check' ) . '</a></p>';
+		$out .= '<p class="description">' . esc_html__( 'One AI call per click. The AI proposes at most five new focus topics from the events of the last 14 days, each under one country, with a reason and keyword rules. Nothing is created, changed or assigned before you confirm it. The result is kept for 24 hours, so a second click does not cost again. Rejected and existing focus topics are not offered again.', 'cross-source-fact-check' ) . '</p>';
+		$out .= '<p><a class="button" href="' . esc_url( self::url( 'generate' ) ) . '">' . esc_html__( 'Create proposal', 'cross-source-fact-check' ) . '</a></p>';
+		if ( ! self::requested() ) {
+			return $out . '</div>';
+		}
 		$state = self::state();
 		if ( ! empty( $state['error'] ) ) {
 			$out .= '<div class="notice notice-warning inline" role="status"><p>' . esc_html( (string) $state['error'] ) . '</p></div>';
