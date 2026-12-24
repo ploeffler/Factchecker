@@ -1,49 +1,348 @@
-/* Factchecker › Connections */
-.fc-connections h2{margin-top:2em}
-.fc-conn-table td,.fc-conn-table th{vertical-align:top}
-.fc-state{white-space:nowrap}
-.fc-state-ok{color:#007017;font-weight:600}
-.fc-state-error{color:#b32d2e;font-weight:600}
-.fc-state-unchecked,.fc-state-not_configured,.fc-state-off{color:#50575e}
-.fc-bar{display:inline-block;width:10em;height:.6em;background:#dcdcde;border-radius:3px;overflow:hidden;vertical-align:middle}
-.fc-bar-fill{display:block;height:100%;background:#2271b1}
-.fc-bar-high{background:#dba617}
-.fc-bar-full{background:#b32d2e}
-.fc-standing-missing{color:#b32d2e;font-weight:600}
-.fc-starts-ok{color:#007017;font-weight:600}
-.fc-starts-bad{color:#b32d2e;font-weight:600}
-.fc-starts-info{color:#50575e}
-.fc-blocked,.fc-adopted{color:#8a2424}
-.fc-adopted{color:#6c5400}
-.fc-tablist{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 -1px;padding:0;list-style:none}
-.fc-tablist a{display:block;padding:8px 12px;border:1px solid #c3c4c7;background:#f6f7f7;text-decoration:none;color:#1d2327}
-.fc-tablist a[aria-selected=true]{background:#fff;border-bottom-color:#fff;font-weight:600}
-.fc-tablist a:focus{outline:2px solid #2271b1;outline-offset:-2px}
-.fc-tab-active{font-weight:600;color:#007017;margin-right:4px}
-.fc-panel{background:#fff;border:1px solid #c3c4c7;padding:4px 16px 16px;margin:0 0 12px}
-.fc-panel[hidden]{display:none}
-.fc-tabs-group:not(.fc-js) .fc-tablist{display:none}
-.fc-tabs-group:not(.fc-js) .fc-panel{margin-top:12px}
-.fc-tabs-group.fc-tabs-server:not(.fc-js) .fc-tablist{display:flex}
-.fc-tabs-group.fc-tabs-server:not(.fc-js) .fc-panel{margin-top:0}
-.fc-add{margin:12px 0}
-.fc-inline{display:inline-block;margin:8px 8px 0 0}
-.fc-confirm{display:block;margin:0 0 8px}
-.fc-service{margin:4px 0}
-@media (prefers-color-scheme:dark){
-	.fc-state-ok{color:#68de7c}
-	.fc-state-error{color:#f86368}
-	.fc-state-unchecked,.fc-state-not_configured,.fc-state-off{color:#a7aaad}
-	.fc-standing-missing{color:#f86368}
-	.fc-starts-ok{color:#68de7c}
-	.fc-starts-bad{color:#f86368}
-	.fc-starts-info{color:#a7aaad}
-	.fc-blocked{color:#f86368}
-	.fc-adopted{color:#f0c33c}
+/* Factchecker › Connections and costs. Colour tokens live in admin.css. */
+
+.fc-connections h2 {
+        margin-top: 26px;
+        font-size: 16px;
+        line-height: 1.4;
 }
-.fc-sections{margin-bottom:16px}
-.fc-sections .nav-tab{margin-bottom:-1px}
-.fc-rights{margin:.5em 0;padding-left:0;list-style:none}
-.fc-rights-ok{color:#007017}
-.fc-rights-bad{color:#b32d2e;font-weight:600}
-.fc-rights-warn{color:#8a5a00;font-weight:600}
+
+.fc-connections .fc-panel h3 {
+        margin-top: 14px;
+}
+
+.fc-connections .fc-panel form + form {
+        margin-top: 10px;
+}
+
+/* ---------------------------------------------------------------- sections and tabs. */
+
+.fc-sections {
+        margin-bottom: 16px;
+}
+
+.fc-sections .nav-tab {
+        margin-bottom: -1px;
+}
+
+.fc-tabs-group {
+        margin-bottom: 24px;
+}
+
+.fc-tabs-group:not(.fc-js) .fc-tablist {
+        display: none;
+}
+
+.fc-tabs-group:not(.fc-js) .fc-panel {
+        margin-top: 12px;
+}
+
+.fc-tabs-group.fc-tabs-server:not(.fc-js) .fc-tablist {
+        display: flex;
+}
+
+.fc-tabs-group.fc-tabs-server:not(.fc-js) .fc-panel {
+        margin-top: 0;
+}
+
+.fc-tab-active {
+        margin-right: 4px;
+        color: var(--fc-ok);
+        font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- overview table. */
+
+.fc-conn-table th,
+.fc-conn-table td {
+        vertical-align: top;
+}
+
+.fc-conn-table tbody th a {
+        font-weight: 600;
+}
+
+.fc-conn-table .description {
+        display: inline-block;
+        margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------- status. */
+
+.fc-state {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.6;
+        white-space: nowrap;
+}
+
+.fc-state-ok {
+        background: var(--fc-ok-soft);
+        color: var(--fc-ok);
+}
+
+.fc-state-error {
+        background: var(--fc-error-soft);
+        color: var(--fc-error);
+}
+
+.fc-state-unchecked,
+.fc-state-not_configured,
+.fc-state-off {
+        background: var(--fc-surface-alt);
+        color: var(--fc-text-muted);
+}
+
+/* The tab list carries a status without its own background. */
+.fc-tablist .fc-state {
+        margin-left: 6px;
+        padding: 0;
+        background: transparent;
+}
+
+/* ---------------------------------------------------------------- balance and limit. */
+
+.fc-bar {
+        display: inline-block;
+        width: 10em;
+        max-width: 100%;
+        height: .6em;
+        border-radius: 3px;
+        background: var(--fc-border);
+        overflow: hidden;
+        vertical-align: middle;
+}
+
+.fc-bar-fill {
+        display: block;
+        height: 100%;
+        background: var(--fc-accent);
+}
+
+.fc-bar-high {
+        background: var(--fc-warn);
+}
+
+.fc-bar-full {
+        background: var(--fc-error);
+}
+
+.fc-standing {
+        display: inline-block;
+        margin-top: 2px;
+        font-size: 12px;
+        color: var(--fc-text-muted);
+}
+
+.fc-standing-missing {
+        color: var(--fc-error);
+        font-weight: 600;
+}
+
+.fc-blocked,
+.fc-adopted {
+        display: inline-block;
+        margin-top: 2px;
+        font-size: 12px;
+        color: var(--fc-error);
+}
+
+.fc-adopted {
+        color: var(--fc-warn);
+}
+
+/* ---------------------------------------------------------------- checks and rights. */
+
+.fc-starts-ok {
+        color: var(--fc-ok);
+        font-weight: 600;
+}
+
+.fc-starts-bad {
+        color: var(--fc-error);
+        font-weight: 600;
+}
+
+.fc-starts-info {
+        color: var(--fc-text-muted);
+}
+
+.fc-rights {
+        margin: .5em 0;
+        padding-left: 0;
+        list-style: none;
+}
+
+.fc-rights li {
+        margin: 0 0 4px;
+        line-height: 1.5;
+}
+
+.fc-rights-ok {
+        color: var(--fc-ok);
+}
+
+.fc-rights-bad {
+        color: var(--fc-error);
+        font-weight: 600;
+}
+
+.fc-rights-warn {
+        color: var(--fc-warn);
+        font-weight: 600;
+}
+
+.fc-note {
+        color: var(--fc-text-muted);
+}
+
+/* ---------------------------------------------------------------- add and save. */
+
+.fc-add {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 16px 0 0;
+        padding: 12px 16px;
+        border: 1px solid var(--fc-border);
+        border-radius: var(--fc-radius-sm);
+        background: var(--fc-surface-alt);
+}
+
+.fc-add label {
+        font-weight: 600;
+}
+
+.fc-add input[type=text] {
+        min-width: 12em;
+}
+
+.fc-inline {
+        display: inline-block;
+        margin: 8px 8px 0 0;
+}
+
+.fc-confirm {
+        display: block;
+        margin: 0 0 8px;
+}
+
+.fc-service {
+        margin: 4px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+        /* Flat surfaces in dark mode: no light glow around cards and bars. */
+        .fc-conn-table tr,
+        .fc-add,
+        .fc-tablist a {
+                box-shadow: none;
+        }
+
+        .fc-conn-table tbody tr:hover {
+                background: var(--fc-surface-alt);
+        }
+
+        .fc-add {
+                border-color: var(--fc-border);
+        }
+
+        .fc-bar {
+                background: var(--fc-border);
+        }
+}
+
+/* ---------------------------------------------------------------- narrow screens. */
+
+@media (max-width: 782px) {
+        /* Each connection becomes a card; the list stays readable without scrolling sideways. */
+        .fc-conn-table,
+        .fc-conn-table tbody,
+        .fc-conn-table tr,
+        .fc-conn-table th,
+        .fc-conn-table td {
+                display: block;
+                width: auto;
+        }
+
+        .fc-conn-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                margin: -1px;
+                padding: 0;
+                overflow: hidden;
+                clip-path: inset(50%);
+                border: 0;
+        }
+
+        .fc-conn-table tr {
+                margin: 0 0 12px;
+                padding: 12px;
+                border: 1px solid var(--fc-border);
+                border-radius: var(--fc-radius-sm);
+                background: var(--fc-surface);
+        }
+
+        .fc-conn-table.striped tbody tr:nth-child(odd) {
+                background: var(--fc-surface);
+        }
+
+        .fc-conn-table td,
+        .fc-conn-table tbody th {
+                padding: 4px 0;
+                border-top: 0;
+        }
+
+        .fc-conn-table tbody th {
+                padding-bottom: 8px;
+                border-bottom: 1px solid var(--fc-border);
+                margin-bottom: 6px;
+        }
+
+        .fc-conn-table td[data-fc=error]:empty,
+        .fc-conn-table td[data-fc=detail]:empty {
+                display: none;
+        }
+
+        .fc-conn-table .fc-check,
+        .fc-add .button,
+        .fc-inline .button {
+                min-height: 40px;
+        }
+
+        .fc-add {
+                display: block;
+        }
+
+        .fc-add label,
+        .fc-add select,
+        .fc-add input[type=text] {
+                display: block;
+                width: 100%;
+                margin: 0 0 8px;
+        }
+
+        /* Costs keep their columns, the box scrolls instead of the page. */
+        .fc-costs {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+        }
+}
+
+@media (max-width: 480px) {
+        .fc-conn-table .fc-check {
+                width: 100%;
+                text-align: center;
+        }
+
+        .fc-bar {
+                width: 100%;
+        }
+}

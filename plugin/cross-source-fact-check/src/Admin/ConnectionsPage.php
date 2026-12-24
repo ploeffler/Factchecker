@@ -91,7 +91,7 @@ final class ConnectionsPage {
 		if ( false === strpos( (string) $hook, self::SLUG ) ) {
 			return;
 		}
-		wp_enqueue_style( 'factchecker-connections', plugins_url( 'assets/admin-connections.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
+		wp_enqueue_style( 'factchecker-connections', plugins_url( 'assets/admin-connections.css', FACTCHECKER_FILE ), array( 'factchecker-admin' ), FACTCHECKER_VERSION );
 		wp_enqueue_script( 'factchecker-connections', plugins_url( 'assets/admin-connections.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
 		wp_localize_script(
 			'factchecker-connections',

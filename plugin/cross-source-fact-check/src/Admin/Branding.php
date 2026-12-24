@@ -77,6 +77,63 @@ final class Branding {
 	public static function register(): void {
 		add_action( 'in_admin_header', array( self::class, 'screen_nav' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
+		add_filter( 'admin_body_class', array( self::class, 'body_class' ) );
+	}
+
+	/**
+	 * Marks the plugin's screens in the body class, so the styles can address them
+	 * without touching the WordPress shell of other pages.
+	 *
+	 * @param string $classes Space-separated body classes.
+	 */
+	public static function body_class( string $classes ): string {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		return self::body_class_for( $screen, $classes );
+	}
+
+	/**
+	 * Body classes for one screen; separate from body_class() so it needs no WordPress.
+	 *
+	 * @param object|null $screen  Screen with id and post_type, null outside the admin.
+	 * @param string      $classes Space-separated body classes.
+	 */
+	public static function body_class_for( ?object $screen, string $classes ): string {
+		$area = self::area( $screen );
+		if ( '' === $area ) {
+			return trim( $classes );
+		}
+		return trim( $classes . ' fc-admin fc-area-' . $area );
+	}
+
+	/**
+	 * Core area of a screen: settings, sources, connections, events, stats, reset or help.
+	 *
+	 * @param object|null $screen Screen with id and post_type, null outside the admin.
+	 */
+	public static function area( ?object $screen ): string {
+		if ( ! $screen ) {
+			return '';
+		}
+		if ( \Factchecker\Sources\SourcePostType::NAME === (string) ( $screen->post_type ?? '' ) ) {
+			return 'sources';
+		}
+		$id    = (string) ( $screen->id ?? '' );
+		$pages = array(
+			SettingsPage::SLUG          => 'settings',
+			ConnectionsPage::SLUG       => 'connections',
+			ConnectionsPage::COSTS_SLUG => 'connections',
+			SourcesAdmin::IMPORT_SLUG   => 'sources',
+			StatsPage::SLUG             => 'stats',
+			ResetPage::SLUG             => 'reset',
+			HelpPage::SLUG              => 'help',
+			EventsPage::SLUG            => 'events',
+		);
+		foreach ( $pages as $page => $area ) {
+			if ( '' !== $page && substr( $id, -strlen( $page ) ) === $page ) {
+				return $area;
+			}
+		}
+		return '';
 	}
 
 	/**

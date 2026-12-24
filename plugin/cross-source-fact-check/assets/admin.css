@@ -1,34 +1,770 @@
-/* Factchecker admin screens */
-.fc-nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid #dcdcde}
-.fc-nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.fc-nav a.current{font-weight:600;border-bottom-color:#2271b1}
-.fc-nav-wrap{padding:8px 20px 0 0}
-.fc-settings .fc-search{margin:8px 0}
-.fc-settings .fc-tabs{margin-bottom:12px}
-.fc-settings .fc-unit,.fc-settings .description{color:#50575e}
-.fc-settings .fc-advanced{margin:12px 0;padding:4px 12px;border:1px solid #dcdcde;background:#fff}
-.fc-settings .fc-advanced summary{cursor:pointer;font-weight:600;padding:6px 0}
-.fc-settings .fc-hide{display:none}
-.fc-savebar{position:sticky;bottom:0;background:#f0f0f1;padding:10px 0;border-top:1px solid #dcdcde;z-index:5}
-.fc-dirty{color:#b32d2e;margin-left:12px}
-.fc-media-preview img{vertical-align:middle;margin-right:8px}
-.fc-ressorts-list{list-style:none;margin:0 0 12px;padding:0;max-width:40em}
-.fc-ressorts-list li{display:flex;align-items:center;gap:4px;margin:0 0 4px;padding:4px 6px;background:#fff;border:1px solid #c3c4c7}
-.fc-ressorts-list li.fc-over{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1}
-.fc-ressorts-list .fc-grip{cursor:grab;color:#787c82;padding:0 4px;user-select:none}
-.fc-ressorts-list input[type=text]{flex:1;min-width:8em}
-.fc-ressorts-list button{min-width:2em}
-.fc-stages{list-style:none;margin:0 0 8px;padding:0;max-width:40em}
-.fc-stages li{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:4px 6px;background:#fff;border:1px solid #c3c4c7}
-.fc-stages li.fc-stage-fixed{background:#f6f7f7;color:#50575e}
-.fc-stages .fc-stage-no{min-width:1.4em;color:#787c82}
-.fc-stages label{flex:1}
-.fc-stages button{display:none;min-width:2em}
-.fc-stages.fc-sortable button{display:inline-block}
-.fc-stage-preview{font-style:italic}
-@media (prefers-color-scheme:dark){.fc-nav a.current{border-bottom-color:#72aee6}}
-.fc-dirty[hidden],.fc-nomatch[hidden]{display:none}
-.fc-settings .fc-panel>p.description:first-child{margin-top:14px}
+/*
+ * Factchecker admin screens.
+ *
+ * One shared layer for all plugin pages: colour tokens, page frame, tabs,
+ * panels, form tables, data tables, notices, status badges and the sticky
+ * save bar. The look stays close to WordPress and adds its own accents only
+ * for badges, status text and the active tab.
+ *
+ * Text colours meet WCAG AA (at least 4.5:1) on their surfaces in both the
+ * light and the dark variant; tests/unit/AdminThemeTest.php checks the pairs.
+ */
+
+:root {
+        --fc-page: #f0f0f1;
+        --fc-surface: #fff;
+        --fc-surface-alt: #f6f7f7;
+        --fc-border: #dcdcde;
+        --fc-border-strong: #8c8f94;
+        --fc-text: #1d2327;
+        --fc-text-muted: #50575e;
+        --fc-link: #135e96;
+        --fc-accent: #2271b1;
+        --fc-accent-strong: #135e96;
+        --fc-accent-soft: #eaf2f9;
+        --fc-ok: #007017;
+        --fc-ok-soft: #e7f5ea;
+        --fc-warn: #8a5a00;
+        --fc-warn-soft: #faf0da;
+        --fc-error: #b32d2e;
+        --fc-error-soft: #fbeaea;
+        --fc-radius: 8px;
+        --fc-radius-sm: 6px;
+        --fc-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+        --fc-gap: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+        :root {
+                --fc-page: #101517;
+                --fc-surface: #1d2327;
+                --fc-surface-alt: #23282d;
+                --fc-border: #3c434a;
+                --fc-border-strong: #6d7a82;
+                --fc-text: #f0f0f1;
+                --fc-text-muted: #a7aaad;
+                --fc-link: #72aee6;
+                --fc-accent: #72aee6;
+                --fc-accent-strong: #72aee6;
+                --fc-accent-soft: #1b2a36;
+                --fc-ok: #68de7c;
+                --fc-ok-soft: #16301c;
+                --fc-warn: #f0c33c;
+                --fc-warn-soft: #38401c;
+                --fc-error: #f86368;
+                --fc-error-soft: #3d2224;
+                --fc-shadow: none;
+        }
+}
+
+/* ---------------------------------------------------------------- page frame. */
+
+.fc-admin h1,
+.fc-admin h2,
+.fc-admin h3,
+.fc-admin h4 {
+        color: var(--fc-text);
+}
+
+.factchecker-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 4px;
+        color: var(--fc-text);
+        font-size: 23px;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: -.2px;
+}
+
+.factchecker-title img {
+        flex: none;
+}
+
+.fc-admin .wrap > p.description:first-of-type {
+        max-width: 60em;
+        margin-bottom: 12px;
+}
+
+/* Link bar to the plugin pages. */
+.fc-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 4px;
+        margin: 0 0 16px;
+        padding: 0;
+        border-bottom: 1px solid var(--fc-border);
+}
+
+.fc-nav a {
+        display: block;
+        padding: 8px 10px;
+        border-bottom: 2px solid transparent;
+        border-radius: var(--fc-radius-sm) var(--fc-radius-sm) 0 0;
+        color: var(--fc-text-muted);
+        font-size: 13px;
+        line-height: 1.4;
+        text-decoration: none;
+}
+
+.fc-nav a:hover,
+.fc-nav a:focus {
+        background: var(--fc-surface-alt);
+        color: var(--fc-accent-strong);
+}
+
+.fc-nav a.current {
+        border-bottom-color: var(--fc-accent);
+        background: transparent;
+        color: var(--fc-text);
+        font-weight: 600;
+}
+
+.fc-nav-wrap {
+        padding: 8px 20px 0 0;
+}
+
+/* ---------------------------------------------------------------- tabs. */
+
+.fc-tabs.nav-tab-wrapper,
+.fc-sections.nav-tab-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 0 0 16px;
+        padding: 0;
+        border-bottom: 1px solid var(--fc-border);
+}
+
+.fc-tabs .nav-tab,
+.fc-sections .nav-tab {
+        margin: 0;
+        padding: 9px 12px;
+        border: 1px solid transparent;
+        border-bottom: 2px solid transparent;
+        border-radius: var(--fc-radius-sm) var(--fc-radius-sm) 0 0;
+        background: transparent;
+        color: var(--fc-text-muted);
+        font-size: 13px;
+        line-height: 1.4;
+        text-decoration: none;
+}
+
+.fc-tabs .nav-tab:hover,
+.fc-sections .nav-tab:hover {
+        background: var(--fc-surface-alt);
+        color: var(--fc-accent-strong);
+}
+
+.fc-tabs .nav-tab-active,
+.fc-sections .nav-tab-active {
+        margin-bottom: -1px;
+        border-color: var(--fc-border);
+        border-bottom: 1px solid var(--fc-surface);
+        background: var(--fc-surface);
+        color: var(--fc-text);
+        font-weight: 600;
+}
+
+/* Tabs of one group of connections. */
+.fc-tablist {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 0 0 -1px;
+        padding: 0;
+        list-style: none;
+}
+
+.fc-tablist a {
+        display: block;
+        padding: 8px 12px;
+        border: 1px solid var(--fc-border);
+        border-radius: var(--fc-radius-sm) var(--fc-radius-sm) 0 0;
+        background: var(--fc-surface-alt);
+        color: var(--fc-text-muted);
+        text-decoration: none;
+}
+
+.fc-tablist a:hover {
+        color: var(--fc-accent-strong);
+}
+
+.fc-tablist a[aria-selected=true] {
+        border-bottom-color: var(--fc-surface);
+        background: var(--fc-surface);
+        color: var(--fc-text);
+        font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- panels. */
+
+.fc-panel {
+        box-sizing: border-box;
+        max-width: 100%;
+        margin: 0 0 var(--fc-gap);
+        padding: 8px 20px 20px;
+        border: 1px solid var(--fc-border);
+        border-radius: var(--fc-radius);
+        background: var(--fc-surface);
+        box-shadow: var(--fc-shadow);
+}
+
+.fc-panel[hidden] {
+        display: none;
+}
+
+.fc-panel > h2:first-child,
+.fc-panel > h3:first-child {
+        margin-top: 12px;
+}
+
+.fc-panel > h3 {
+        font-size: 15px;
+        line-height: 1.4;
+}
+
+.fc-panel > p.description:first-child {
+        margin-top: 14px;
+}
+
+/* ---------------------------------------------------------------- forms. */
+
+.fc-admin .form-table th {
+        width: 220px;
+        padding: 14px 12px 14px 0;
+        color: var(--fc-text);
+        font-size: 13px;
+        font-weight: 600;
+        vertical-align: top;
+}
+
+.fc-admin .form-table td {
+        padding: 12px 0;
+        color: var(--fc-text);
+        font-size: 13px;
+        vertical-align: top;
+}
+
+.fc-admin .form-table tr + tr > th,
+.fc-admin .form-table tr + tr > td {
+        border-top: 1px solid var(--fc-border);
+}
+
+.fc-admin input[type=text],
+.fc-admin input[type=url],
+.fc-admin input[type=search],
+.fc-admin input[type=number],
+.fc-admin input[type=password],
+.fc-admin select,
+.fc-admin textarea {
+        border-color: var(--fc-border-strong);
+        border-radius: var(--fc-radius-sm);
+        background-color: var(--fc-surface);
+        color: var(--fc-text);
+}
+
+.fc-admin input[type=text],
+.fc-admin input[type=url],
+.fc-admin input[type=search],
+.fc-admin input[type=number],
+.fc-admin input[type=password],
+.fc-admin select {
+        min-height: 32px;
+}
+
+.fc-admin input:focus,
+.fc-admin select:focus,
+.fc-admin textarea:focus,
+.fc-admin a:focus-visible,
+.fc-admin button:focus-visible,
+.fc-admin .button:focus-visible,
+.fc-nav a:focus-visible,
+.fc-tabs .nav-tab:focus-visible,
+.fc-sections .nav-tab:focus-visible,
+.fc-tablist a:focus-visible {
+        border-color: var(--fc-accent);
+        outline: 2px solid var(--fc-accent);
+        outline-offset: 1px;
+        box-shadow: none;
+}
+
+.fc-admin .description,
+.fc-settings .fc-unit {
+        color: var(--fc-text-muted);
+        font-size: 12px;
+        line-height: 1.5;
+}
+
+.fc-settings .fc-unit {
+        white-space: nowrap;
+}
+
+.fc-settings .form-table .description {
+        margin: 4px 0 0;
+}
+
+.fc-settings .fc-search {
+        margin: 0 0 12px;
+}
+
+.fc-settings .fc-search input[type=search] {
+        width: min(24em, 100%);
+}
+
+.fc-settings .fc-hide {
+        display: none;
+}
+
+.fc-settings .fc-tabs {
+        margin-bottom: 12px;
+}
+
+/* Folded advanced settings. */
+.fc-settings .fc-advanced {
+        margin: 12px 0;
+        padding: 0 16px;
+        border: 1px solid var(--fc-border);
+        border-radius: var(--fc-radius);
+        background: var(--fc-surface-alt);
+}
+
+.fc-settings .fc-advanced summary {
+        padding: 12px 0;
+        color: var(--fc-text);
+        cursor: pointer;
+        font-weight: 600;
+}
+
+.fc-settings .fc-advanced[open] summary {
+        margin-bottom: 4px;
+        border-bottom: 1px solid var(--fc-border);
+}
+
+.fc-settings .fc-advanced .form-table th {
+        width: 200px;
+}
+
+.fc-dirty {
+        margin-left: 12px;
+        color: var(--fc-error);
+        font-weight: 600;
+}
+
+.fc-dirty[hidden],
+.fc-nomatch[hidden] {
+        display: none;
+}
+
+.fc-nomatch {
+        padding: 12px 16px;
+        border: 1px solid var(--fc-warn);
+        border-radius: var(--fc-radius);
+        background: var(--fc-warn-soft);
+        color: var(--fc-warn);
+}
+
+/* Repeating rows of the settings: sections and check stages. */
+.fc-ressorts-list,
+.fc-stages {
+        max-width: 40em;
+        margin: 0 0 12px;
+        padding: 0;
+        list-style: none;
+}
+
+.fc-ressorts-list li,
+.fc-stages li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 6px;
+        padding: 6px 8px;
+        border: 1px solid var(--fc-border);
+        border-radius: var(--fc-radius-sm);
+        background: var(--fc-surface);
+}
+
+.fc-ressorts-list li.fc-over {
+        border-color: var(--fc-accent);
+        box-shadow: 0 0 0 1px var(--fc-accent);
+}
+
+.fc-ressorts-list .fc-grip {
+        padding: 0 4px;
+        color: var(--fc-text-muted);
+        cursor: grab;
+        user-select: none;
+}
+
+.fc-ressorts-list input[type=text] {
+        flex: 1;
+        min-width: 8em;
+}
+
+.fc-ressorts-list button,
+.fc-stages button {
+        min-width: 2em;
+}
+
+.fc-stages li.fc-stage-fixed {
+        background: var(--fc-surface-alt);
+        color: var(--fc-text-muted);
+}
+
+.fc-stages .fc-stage-no {
+        min-width: 1.4em;
+        color: var(--fc-text-muted);
+}
+
+.fc-stages label {
+        flex: 1;
+}
+
+.fc-stages button {
+        display: none;
+}
+
+.fc-stages.fc-sortable button {
+        display: inline-block;
+}
+
+.fc-stage-preview {
+        font-style: italic;
+}
+
+.fc-media-preview img {
+        margin-right: 8px;
+        vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------- save bar. */
+
+.fc-savebar {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: var(--fc-gap);
+        padding: 12px 16px;
+        border: 1px solid var(--fc-border);
+        border-radius: var(--fc-radius) var(--fc-radius) 0 0;
+        background: var(--fc-surface);
+        box-shadow: 0 -1px 8px rgba(0, 0, 0, .06);
+}
+
+/* ---------------------------------------------------------------- tables. */
+
+.fc-admin .fc-runs,
+.fc-admin .fc-lang-table,
+.fc-admin .fc-standard-names,
+table.fc-rights,
+.fc-admin .fc-costs,
+.fc-admin .fc-tokens,
+.fc-admin .fc-conn-table {
+        max-width: 100%;
+        border: 1px solid var(--fc-border);
+        border-spacing: 0;
+        border-radius: var(--fc-radius);
+        overflow: hidden;
+        background: var(--fc-surface);
+        color: var(--fc-text);
+}
+
+.fc-admin .fc-runs thead th,
+.fc-admin .fc-lang-table thead th,
+.fc-admin .fc-standard-names thead th,
+table.fc-rights thead th,
+.fc-admin .fc-costs thead th,
+.fc-admin .fc-tokens thead th,
+.fc-admin .fc-conn-table thead th,
+.fc-admin .fc-conn-table tbody th {
+        text-align: left;
+}
+
+.fc-admin .fc-conn-table thead th {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--fc-border);
+        background: var(--fc-surface-alt);
+        color: var(--fc-text-muted);
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+}
+
+.fc-admin .fc-runs td,
+.fc-admin .fc-lang-table td,
+.fc-admin .fc-standard-names td,
+table.fc-rights td,
+.fc-admin .fc-costs td,
+.fc-admin .fc-tokens td,
+.fc-admin .fc-conn-table td,
+.fc-admin .fc-conn-table tbody th {
+        padding: 10px 12px;
+        border-top: 1px solid var(--fc-border);
+        color: var(--fc-text);
+        font-size: 13px;
+        vertical-align: top;
+}
+
+.fc-admin .fc-runs tbody tr:first-child td,
+.fc-admin .fc-lang-table tbody tr:first-child td,
+.fc-admin .fc-standard-names tbody tr:first-child td,
+table.fc-rights tbody tr:first-child td,
+.fc-admin .fc-costs tbody tr:first-child td,
+.fc-admin .fc-tokens tbody tr:first-child td,
+.fc-admin .fc-conn-table tbody tr:first-child td,
+.fc-admin .fc-conn-table tbody tr:first-child th {
+        border-top: 0;
+}
+
+.fc-admin .fc-runs.striped tbody tr:nth-child(odd),
+.fc-admin .fc-lang-table.striped tbody tr:nth-child(odd),
+.fc-admin .fc-standard-names.striped tbody tr:nth-child(odd),
+table.fc-rights.striped tbody tr:nth-child(odd),
+.fc-admin .fc-costs.striped tbody tr:nth-child(odd),
+.fc-admin .fc-tokens.striped tbody tr:nth-child(odd),
+.fc-admin .fc-conn-table.striped tbody tr:nth-child(odd) {
+        background: var(--fc-surface-alt);
+}
+
+.fc-admin .fc-runs tbody tr:hover,
+.fc-admin .fc-costs tbody tr:hover,
+.fc-admin .fc-conn-table tbody tr:hover {
+        background: var(--fc-accent-soft);
+}
+
+/* Numbers line up in the cost and token tables. */
+.fc-admin .fc-costs td:nth-child(n+4),
+.fc-admin .fc-tokens td:nth-child(n+2) {
+        text-align: right;
+        white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- notices. */
+
+.fc-admin .notice {
+        margin: 0 0 var(--fc-gap);
+        border-radius: var(--fc-radius-sm);
+        background: var(--fc-surface);
+        color: var(--fc-text);
+}
+
+.fc-admin .notice.inline {
+        margin: 0 0 12px;
+}
+
+.fc-admin .notice p {
+        color: var(--fc-text);
+        font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- motion. */
+
+@media (prefers-reduced-motion: reduce) {
+        .fc-admin *,
+        .fc-admin *::before,
+        .fc-admin *::after {
+                animation-duration: 0ms !important;
+                transition-duration: 0ms !important;
+        }
+}
+
+/* ---------------------------------------------------------------- dark frame. */
+
+/*
+ * WordPress has no dark admin of its own. On the plugin screens the frame and
+ * the core list tables follow the operating system, so the plugin panels do
+ * not sit as dark cards on a bright page.
+ */
+@media (prefers-color-scheme: dark) {
+        body.fc-admin,
+        body.fc-admin #wpcontent,
+        body.fc-admin #wpbody-content,
+        body.fc-admin #wpfooter {
+                background: var(--fc-page);
+                color: var(--fc-text);
+        }
+
+        body.fc-admin #wpbody-content a,
+        body.fc-admin .subsubsub a {
+                color: var(--fc-link);
+        }
+
+        body.fc-admin .wp-heading-inline,
+        body.fc-admin .wrap > h2,
+        body.fc-admin .subsubsub a.current,
+        body.fc-admin .subsubsub li {
+                color: var(--fc-text);
+        }
+
+        body.fc-admin .page-title-action {
+                border-color: var(--fc-border-strong);
+                background: var(--fc-surface);
+                color: var(--fc-link);
+        }
+
+        body.fc-admin .wp-list-table,
+        body.fc-admin .wp-list-table thead th,
+        body.fc-admin .wp-list-table tfoot th {
+                border-color: var(--fc-border);
+                background: var(--fc-surface);
+                color: var(--fc-text);
+        }
+
+        body.fc-admin .wp-list-table thead th,
+        body.fc-admin .wp-list-table tfoot th {
+                background: var(--fc-surface-alt);
+        }
+
+        body.fc-admin .wp-list-table.striped > tbody > :nth-child(odd) {
+                background: var(--fc-surface-alt);
+        }
+
+        body.fc-admin .wp-list-table td,
+        body.fc-admin .wp-list-table th,
+        body.fc-admin .wp-list-table .row-title,
+        body.fc-admin .row-actions {
+                color: var(--fc-text);
+        }
+
+        body.fc-admin .row-actions .trash a {
+                color: var(--fc-error);
+        }
+
+        body.fc-admin .tablenav .displaying-num,
+        body.fc-admin .tablenav .paging-input {
+                color: var(--fc-text-muted);
+        }
+
+        .fc-admin .fc-savebar {
+                box-shadow: none;
+        }
+
+        body.fc-admin .search-box input[type=search],
+        body.fc-admin .tablenav select,
+        body.fc-admin .tablenav input[type=text] {
+                border-color: var(--fc-border-strong);
+                background: var(--fc-surface);
+                color: var(--fc-text);
+        }
+}
+
+/* ---------------------------------------------------------------- narrow screens. */
+
+@media (max-width: 960px) {
+        .fc-panel {
+                padding: 8px 14px 16px;
+        }
+
+        .fc-admin .form-table th {
+                width: 180px;
+        }
+}
+
+@media (max-width: 782px) {
+        .fc-nav-wrap {
+                padding: 8px 10px 0 0;
+        }
+
+        .fc-tabs.nav-tab-wrapper,
+        .fc-sections.nav-tab-wrapper,
+        .fc-tablist {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+        }
+
+        .fc-tabs .nav-tab,
+        .fc-sections .nav-tab,
+        .fc-tablist a {
+                flex: 0 0 auto;
+                min-height: 40px;
+        }
+
+        .fc-panel {
+                padding: 4px 12px 14px;
+        }
+
+        .fc-admin .form-table th,
+        .fc-admin .form-table td {
+                display: block;
+                width: auto;
+                padding: 8px 0;
+        }
+
+        .fc-admin .form-table tr + tr > th {
+                padding-top: 14px;
+                border-top: 1px solid var(--fc-border);
+        }
+
+        .fc-admin .form-table tr + tr > td {
+                padding-top: 2px;
+                border-top: 0;
+        }
+
+        .fc-savebar {
+                padding: 10px 12px;
+        }
+
+        .fc-savebar .button {
+                min-height: 40px;
+        }
+
+        /* Wide data tables scroll inside their own box, not with the page. */
+        .fc-admin .fc-runs,
+        .fc-admin .fc-lang-table,
+        .fc-admin .fc-standard-names,
+        table.fc-rights,
+        .fc-admin .fc-costs,
+        .fc-admin .fc-tokens {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+        }
+}
+
+@media (max-width: 480px) {
+        .fc-admin h1 {
+                font-size: 20px;
+        }
+
+        .fc-nav a,
+        .fc-tabs .nav-tab,
+        .fc-sections .nav-tab {
+                padding: 10px 8px;
+        }
+
+        .fc-panel {
+                padding: 2px 10px 12px;
+                border-radius: var(--fc-radius-sm);
+        }
+
+        .fc-savebar {
+                border-radius: var(--fc-radius-sm);
+        }
+
+        .fc-savebar .button {
+                width: 100%;
+                text-align: center;
+        }
+
+        .fc-dirty {
+                display: block;
+                margin-left: 0;
+        }
+
+        .fc-ressorts-list li,
+        .fc-stages li {
+                flex-wrap: wrap;
+        }
+}
 
 /* Preview of the display styles in the settings. */
 .fc-style-details { margin: 0 0 .6em; }
