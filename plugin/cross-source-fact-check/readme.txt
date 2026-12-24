@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,28 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.1 =
+* New: alert sources count as breaking news from a severity you set per source (`fc_cap_severity`: Severe and Extreme (default), Extreme only, never). One source is enough. Cancelled alerts end at the time they were sent.
+* New: alerts disappear when their `expires` time has passed: expired alerts are no longer grouped, no longer start breaking news and are hidden in the limit, the banner and the ticker. This closes the note of 2.0.0.
+* New: limits per connection in the unit of the provider (`calls`, `usd`, `credits`, `tokens`). The form "Limit: amount per day" takes the unit, a filter `factchecker_connection_limit_unit` allows a different one. The gate stops at the credit or token limit ("Credit limit reached", "Token limit reached"); the usage keeps tokens and credits with a history of 31 days.
+* New: the page "Costs" (between "Connections" and "Reset") shows per connection the unit of the provider, the own counter for today, the last 7 and the last 30 days, the limit and the costs in USD for the same periods. Only own counters, no requests to the provider.
+* New: the settings tab "Breaking news" edits all trigger lists, a line per term: marked words, death words, serious words, offices, prominent people, words that change an office, urgent words. A `*` at the end matches every ending. The new list "Prominent people: additional roles and categories" reports the death of an actor, singer or athlete as breaking news even without an office.
+* New: the page "Source evaluation", tab "Sources", has one row per domain; the figures of the sources of a domain are summed and shares are calculated from the sums. Opening the row shows the single sources with their figures and the link to the single-source view.
+* New: the "Position" of an event (GeoRSS) appears as text under the title of an event in the event list and next to the source in the "Sources" block, for example "46.5° N, 13.25° E". Several differing positions appear once each. No map.
+* New: the source fields are readable through the REST API (`/wp-json/wp/v2/fc_source`) under `meta`: feed address, last error, failures in a row, last fetch and the other source attributes. The write rights stay as they were.
+* New: the preview in the settings tab "Repair" appears without reloading the page; only the area next to the table is filled. The endpoint checks the capability `manage_options` and a nonce; "Apply" stays a normal form with nonce, and without JavaScript the preview works as before.
+* New: the core areas of the backend (settings, sources, connections) have a common design: colour tokens for light and dark, contrasts to WCAG AA, a visible keyboard focus, WordPress-like tabs, panels and tables, a save bar and mobile views under 782 and 480 px. Function, markup and stored settings are unchanged.
+* New: interface translations for all 17 shipped languages include the new texts.
+* Changed: a preset for the featured image and the source list below it no longer contradict each other: above the list a note says whether the list matches the preset or is your own list ("Own list: order or switches differ from the preset above. The list counts."). The note follows every change in the browser. The presets that include a focus image name it.
+* Changed: the Tavily counter matches the account: consumption and limit in credits, for example "1,210 of 3,000 credits used (40 %)".
+* Changed: slow feeds get 20 seconds instead of 10 before the fetch is stopped.
+* Changed: the AI suggestion lists in the tab "Focus topics" stay hidden when the page loads and appear after a click: "Show (N)" opens the queue, "Create proposal" opens the result of the click and the confirmation list. The cache stays, a second click does not start a new AI request.
+* Changed: the database schema is now 13 with two columns on `articles` (`alert_breaking`, `expires_at`) and an index on `expires_at`. They are added automatically.
+* Fixed: the tiles in the Customizer are selectable again: "FactChecker Start Page" in the start page layout and "FactChecker Post" in the single post. The radio field of the tile had no `name`, so the click only changed the look and the setting stayed on the theme.
+* Fixed: the five bpb sources use the current feed addresses `https://www.bpb.de/rss-feed/<id>.rss`.
+* Internal: a regression test holds the image size choice at fal.ai (three presets, `landscape_16_9` without a stored size, only a known preset is stored).
+* Internal: the paid edition (Pro) is not part of this version.
 
 = 2.0.0 =
 * New: alert sources (type "Alert (CAP document or feed with CAP links)") read CAP 1.2 alerts from public https addresses. Updates replace the alert they refer to and cancellations are shown as cancelled, so one warning stays one article.
@@ -327,6 +349,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Alert sources count as breaking news from a severity you set per source, and alerts disappear when their `expires` time has passed. Limits per connection are set in the unit of the provider (calls, credits, tokens, USD) with a new page "Costs", the settings tab "Breaking news" edits all trigger lists, the source evaluation groups by domain, events show their position as text, the REST API delivers the source fields, and the repair preview runs per AJAX. The core areas of the backend have a common design for light and dark. The database is updated automatically to version 13 (two columns on `articles`); existing posts and checks stay readable. The new texts are AI translations in every language and can be reviewed by a native speaker.
 
 = 2.0.0 =
 Alert sources (CAP 1.2) and GeoRSS positions for earthquake feeds, plus filter hooks for extensions. The database is updated automatically to version 12. Behaviour without new sources and filters is unchanged.
