@@ -234,7 +234,7 @@ final class ImageRepair {
 	 * @return array{days:int,replace:bool}
 	 */
 	public static function options(): array {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the nonce was checked by Repair::action().
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the nonce was checked by Repair::action() or Repair::ajax_preview().
 		return array(
 			'days'    => isset( $_GET['days'] ) ? max( 0, min( 3650, (int) $_GET['days'] ) ) : 30,
 			'replace' => isset( $_GET['replace'] ) && '1' === $_GET['replace'],

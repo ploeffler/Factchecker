@@ -19,6 +19,11 @@ final class Repair {
 	public const ACTION = 'factchecker_repair';
 
 	/**
+	 * AJAX action of the preview (admin-ajax.php).
+	 */
+	public const AJAX_ACTION = 'factchecker_repair_preview';
+
+	/**
 	 * Query string of the settings tab that shows the repair tools (the anchor is the section itself).
 	 */
 	public const SETTINGS_QUERY = 'page=factchecker-settings&tab=repair#fc-repair';
@@ -31,10 +36,11 @@ final class Repair {
 	private static array $forms = array();
 
 	/**
-	 * Hooks the admin action.
+	 * Hooks the admin action and the preview endpoint.
 	 */
 	public static function register(): void {
 		add_action( 'admin_post_' . self::ACTION, array( self::class, 'action' ) );
+		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( self::class, 'ajax_preview' ) );
 	}
 
 	/**
@@ -201,6 +207,146 @@ final class Repair {
 	}
 
 	/**
+	 * Last preview or apply of the current user.
+	 *
+	 * @return array{task:string,apply:bool,count:int}|null
+	 */
+	private static function last(): ?array {
+		$last = get_transient( self::ACTION . '_' . get_current_user_id() );
+		if ( ! is_array( $last ) ) {
+			return null;
+		}
+		return array(
+			'task'  => (string) ( $last['task'] ?? '' ),
+			'apply' => ! empty( $last['apply'] ),
+			'count' => absint( $last['count'] ?? 0 ),
+		);
+	}
+
+	/**
+	 * Answers the preview of one task as JSON: the result area right of the table and the apply control.
+	 */
+	public static function ajax_preview(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'cross-source-fact-check' ) ), 403 );
+		}
+		if ( ! check_ajax_referer( self::ACTION, 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'The link has expired. Reload the page.', 'cross-source-fact-check' ) ), 403 );
+		}
+		$task = isset( $_GET['task'] ) ? sanitize_key( wp_unslash( $_GET['task'] ) ) : '';
+		if ( ! isset( self::tasks()[ $task ] ) ) {
+			wp_send_json_error( array( 'message' => __( 'Unknown task.', 'cross-source-fact-check' ) ), 400 );
+		}
+		wp_send_json_success( self::preview( $task ) );
+	}
+
+	/**
+	 * Runs the preview of one task (never apply), keeps it as the last preview of the user and
+	 * returns the markup for the script: the result area and the apply control.
+	 *
+	 * @param string $task Key of a task.
+	 * @return array{count:int,result:string,apply:string}
+	 */
+	public static function preview( string $task ): array {
+		$tasks = self::tasks();
+		if ( ! isset( $tasks[ $task ] ) ) {
+			return array(
+				'count'  => 0,
+				'result' => '',
+				'apply'  => '',
+			);
+		}
+		$count = self::run( $task, false );
+		set_transient(
+			self::ACTION . '_' . get_current_user_id(),
+			array(
+				'task'  => $task,
+				'apply' => false,
+				'count' => $count,
+			),
+			HOUR_IN_SECONDS
+		);
+		$has_form = '' !== self::task_form( $task );
+		return array(
+			'count'  => $count,
+			'result' => self::result_html( $task, $tasks[ $task ], false, $count ),
+			'apply'  => self::apply_control( $task, $has_form, $count > 0 ),
+		);
+	}
+
+	/**
+	 * Id of the form of a task with options.
+	 *
+	 * @param string $task Key.
+	 */
+	private static function form_id( string $task ): string {
+		return 'fc-repair-form-' . sanitize_html_class( $task );
+	}
+
+	/**
+	 * Fields of a task, empty for tasks without options.
+	 *
+	 * @param string $task Key.
+	 */
+	private static function task_form( string $task ): string {
+		return (string) apply_filters( 'factchecker_repair_form_' . $task, '' );
+	}
+
+	/**
+	 * Preview button of a task: a link (tasks without options) or a submit button of the task form.
+	 *
+	 * @param string $task     Key.
+	 * @param bool   $has_form Whether the task has its own form.
+	 */
+	private static function preview_control( string $task, bool $has_form ): string {
+		if ( ! $has_form ) {
+			return '<a class="button" data-fc-repair-preview="1" href="' . esc_url( self::url( $task, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
+		}
+		return '<button type="submit" form="' . esc_attr( self::form_id( $task ) ) . '" class="button" data-fc-repair-preview="1" name="apply" value="0">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</button>';
+	}
+
+	/**
+	 * Apply control, only after a preview with hits. Applying stays a normal form with nonce.
+	 *
+	 * @param string $task     Key.
+	 * @param bool   $has_form Whether the task has its own form.
+	 * @param bool   $show     Whether the preview found posts to change.
+	 */
+	private static function apply_control( string $task, bool $has_form, bool $show ): string {
+		if ( ! $show ) {
+			return '';
+		}
+		if ( ! $has_form ) {
+			return '<a class="button button-primary" data-fc-repair-apply="1" href="' . esc_url( self::url( $task, true ) ) . '">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</a>';
+		}
+		return '<button type="submit" form="' . esc_attr( self::form_id( $task ) ) . '" class="button button-primary" data-fc-repair-apply="1" name="apply" value="1">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</button>';
+	}
+
+	/**
+	 * Result area of a task: title, number of posts and the detail of the task.
+	 *
+	 * @param string                            $task  Key.
+	 * @param array{label:string,text:string}   $entry Task.
+	 * @param bool                              $apply True after apply, false after preview.
+	 * @param int                               $count Posts changed (or that would change).
+	 */
+	private static function result_html( string $task, array $entry, bool $apply, int $count ): string {
+		$status = '';
+		if ( $apply ) {
+			/* translators: %d: number of posts */
+			$status = '<p role="status">' . esc_html( sprintf( _n( '%d post corrected.', '%d posts corrected.', $count, 'cross-source-fact-check' ), $count ) ) . '</p>';
+		} elseif ( $count > 0 ) {
+			/* translators: %d: number of posts */
+			$status = '<p role="status">' . esc_html( sprintf( _n( '%d post would change.', '%d posts would change.', $count, 'cross-source-fact-check' ), $count ) ) . '</p>';
+		}
+		$detail = (string) apply_filters( 'factchecker_repair_after_' . $task, '' );
+		if ( '' === $status && '' === $detail ) {
+			return '';
+		}
+		return '<h4 class="fc-repair-result-title">' . esc_html( $entry['label'] ) . '</h4>' . $status . $detail;
+	}
+
+	/**
 	 * Handles a click on preview or apply.
 	 */
 	public static function action(): void {
@@ -252,23 +398,25 @@ final class Repair {
 	 */
 	public static function render(): string {
 		self::forget_forms();
-		$last      = get_transient( self::ACTION . '_' . get_current_user_id() );
-		$last_task = is_array( $last ) ? (string) ( $last['task'] ?? '' ) : '';
-		$apply     = is_array( $last ) && ! empty( $last['apply'] );
-		$count     = is_array( $last ) ? (int) ( $last['count'] ?? 0 ) : 0;
+		$last      = self::last();
+		$last_task = $last['task'] ?? '';
+		$apply     = (bool) ( $last['apply'] ?? false );
+		$count     = (int) ( $last['count'] ?? 0 );
 		$out       = '<div id="fc-repair" class="fc-repair"><h3>' . esc_html__( 'Repair existing posts', 'cross-source-fact-check' ) . '</h3>';
 		$out      .= '<p class="description">' . esc_html__( 'Nothing here runs by itself. Preview first, then apply. Posts you edited yourself are skipped.', 'cross-source-fact-check' ) . '</p>';
 		$out      .= '<div class="fc-repair-grid"><table class="widefat striped fc-repair-list"><tbody>';
 		$result    = '';
 		foreach ( self::tasks() as $key => $task ) {
-			$form = (string) apply_filters( 'factchecker_repair_form_' . $key, '' );
-			$has  = $last_task === $key;
-			$out .= '<tr><td class="fc-repair-task"><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] );
-			if ( '' !== $form ) {
+			$key      = (string) $key;
+			$form     = self::task_form( $key );
+			$has_form = '' !== $form;
+			$has      = $last_task === $key;
+			$out     .= '<tr><td class="fc-repair-task"><strong>' . esc_html( $task['label'] ) . '</strong> – ' . esc_html( $task['text'] );
+			if ( $has_form ) {
 				// Task with its own options: a small GET form, the buttons carry apply=0|1. It must NOT be nested in the settings
 				// form (the browser drops the start tag and the end tag closes the settings form early, so the tabs after it
 				// stay hidden). forms() prints the empty form after the settings form; the fields point to it by the form attribute.
-				$fid                 = 'fc-repair-form-' . sanitize_html_class( (string) $key );
+				$fid                 = self::form_id( $key );
 				$attr                = ' form="' . esc_attr( $fid ) . '"';
 				self::$forms[ $fid ] = admin_url( 'admin-post.php' );
 				$out                .= '<div class="fc-repair-fields">'
@@ -277,32 +425,12 @@ final class Repair {
 					. (string) preg_replace( '/<(input|select|textarea|button)\b/i', '<$1' . $attr, $form )
 					. '</div>';
 			}
-			$out .= '</td><td class="fc-repair-actions">';
-			if ( '' === $form ) {
-				$out .= '<a class="button" href="' . esc_url( self::url( $key, false ) ) . '">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</a>';
-				if ( $has && ! $apply && $count > 0 ) {
-					$out .= '<a class="button button-primary" href="' . esc_url( self::url( $key, true ) ) . '">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</a>';
-				}
-			} else {
-				$out .= '<button type="submit"' . $attr . ' class="button" name="apply" value="0">' . esc_html__( 'Preview', 'cross-source-fact-check' ) . '</button>'
-					. ( $has && $count > 0 ? '<button type="submit"' . $attr . ' class="button button-primary" name="apply" value="1">' . esc_html__( 'Apply', 'cross-source-fact-check' ) . '</button>' : '' );
-			}
-			$out .= '</td></tr>';
+			$show = $has && $count > 0 && ( $has_form || ! $apply );
+			$out .= '</td><td class="fc-repair-actions">' . self::preview_control( $key, $has_form ) . self::apply_control( $key, $has_form, $show ) . '</td></tr>';
 			if ( ! $has ) {
 				continue;
 			}
-			$status = '';
-			if ( $apply ) {
-				/* translators: %d: number of posts */
-				$status = '<p role="status">' . esc_html( sprintf( _n( '%d post corrected.', '%d posts corrected.', $count, 'cross-source-fact-check' ), $count ) ) . '</p>';
-			} elseif ( $count > 0 ) {
-				/* translators: %d: number of posts */
-				$status = '<p role="status">' . esc_html( sprintf( _n( '%d post would change.', '%d posts would change.', $count, 'cross-source-fact-check' ), $count ) ) . '</p>';
-			}
-			$detail = (string) apply_filters( 'factchecker_repair_after_' . $key, '' );
-			if ( '' !== $status || '' !== $detail ) {
-				$result = '<h4 class="fc-repair-result-title">' . esc_html( $task['label'] ) . '</h4>' . $status . $detail;
-			}
+			$result = self::result_html( $key, $task, $apply, $count );
 		}
 		$out .= '</tbody></table><div class="fc-repair-results" aria-live="polite">' . $result . '</div></div>';
 		return $out . '</div>';
