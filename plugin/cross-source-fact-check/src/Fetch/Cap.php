@@ -12,6 +12,8 @@ namespace Factchecker\Fetch;
 use Factchecker\Grouping\Text;
 use Factchecker\Sources\FailCount;
 
+// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property names.
+
 final class Cap {
 
 	public const NS        = 'urn:oasis:names:tc:emergency:cap:1.2';
@@ -35,10 +37,11 @@ final class Cap {
 		if ( ! $ok || ! $doc->documentElement || 'alert' !== $doc->documentElement->localName || self::NS !== $doc->documentElement->namespaceURI ) {
 			return null;
 		}
-		$xp     = new \DOMXPath( $doc );
+		$xp = new \DOMXPath( $doc );
 		$xp->registerNamespace( 'c', self::NS );
-		$field  = static fn( string $path, $node = null ): string => trim( (string) $xp->evaluate( 'string(' . $path . ')', $node ?? $doc->documentElement ) );
-		$infos  = array();
+
+		$field = static fn( string $path, $node = null ): string => trim( (string) $xp->evaluate( 'string(' . $path . ')', $node ?? $doc->documentElement ) );
+		$infos = array();
 		foreach ( $xp->query( 'c:info' ) as $info ) {
 			$infos[] = array(
 				'language'    => $field( 'c:language', $info ) ?: 'en',
@@ -248,7 +251,14 @@ final class Cap {
 		if ( ! preg_match( '#^https://#', $url ) ) {
 			return new \WP_Error( 'cap_scheme', __( 'Only https addresses are read.', 'cross-source-fact-check' ) );
 		}
-		$response = wp_safe_remote_get( $url, array( 'timeout' => 20, 'redirection' => 3, 'limit_response_size' => 2 * MB_IN_BYTES ) );
+		$response = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout'             => 20,
+				'redirection'         => 3,
+				'limit_response_size' => 2 * MB_IN_BYTES,
+			)
+		);
 		if ( is_wp_error( $response ) ) {
 			return $response;
 		}
