@@ -51,21 +51,80 @@ final class Connection {
 	}
 
 	/**
-	 * Whether a usable limit (calls or amount) is set.
+	 * Whether a usable limit (calls, amount, credits or tokens) is set.
 	 */
 	public function has_limit(): bool {
-		return ( null !== $this->limit_calls && $this->limit_calls > 0 ) || null !== $this->limit_usd();
+		return null !== $this->limit_value();
 	}
 
 	/**
-	 * Amount limit converted to USD, or null.
+	 * Unit in which the limit is set: calls, usd, credits or tokens. Without a limit,
+	 * the unit in which the provider bills (see default_unit()).
+	 */
+	public function limit_unit(): string {
+		$l = $this->limit_amount;
+		if ( is_array( $l ) && (float) ( $l['amount'] ?? 0 ) > 0 ) {
+			$unit = (string) ( $l['unit'] ?? Quota::USD );
+			return in_array( $unit, array( Quota::CREDITS, Quota::TOKENS ), true ) ? $unit : Quota::USD;
+		}
+		if ( null !== $this->limit_calls && $this->limit_calls > 0 ) {
+			return Quota::CALLS;
+		}
+		return self::default_unit( $this->driver );
+	}
+
+	/**
+	 * Limit in the unit of limit_unit(), or null when none is set.
+	 */
+	public function limit_value(): ?float {
+		$l = $this->limit_amount;
+		if ( is_array( $l ) ) {
+			$unit = (string) ( $l['unit'] ?? Quota::USD );
+			if ( in_array( $unit, array( Quota::CREDITS, Quota::TOKENS ), true ) && (float) ( $l['amount'] ?? 0 ) > 0 ) {
+				return (float) $l['amount'];
+			}
+		}
+		$usd = $this->limit_usd();
+		if ( null !== $usd ) {
+			return $usd;
+		}
+		return null !== $this->limit_calls && $this->limit_calls > 0 ? (float) $this->limit_calls : null;
+	}
+
+	/**
+	 * Amount limit converted to USD, or null. Limits in credits or tokens are no money limit.
 	 */
 	public function limit_usd(): ?float {
 		$l = $this->limit_amount;
-		if ( ! is_array( $l ) || (float) ( $l['amount'] ?? 0 ) <= 0 || (float) ( $l['rate'] ?? 0 ) <= 0 ) {
+		if ( ! is_array( $l ) || ! in_array( (string) ( $l['unit'] ?? Quota::USD ), array( Quota::USD, '' ), true ) ) {
+			return null;
+		}
+		if ( (float) ( $l['amount'] ?? 0 ) <= 0 || (float) ( $l['rate'] ?? 0 ) <= 0 ) {
 			return null;
 		}
 		return (float) $l['amount'] / (float) $l['rate'];
+	}
+
+	/**
+	 * Unit in which a provider bills when the operator sets no unit. Filterable.
+	 *
+	 * @param string $driver Driver id.
+	 */
+	public static function default_unit( string $driver ): string {
+		$unit = match ( $driver ) {
+			'tavily'          => Quota::CREDITS,
+			'anthropic', 'openai' => Quota::TOKENS,
+			'fal', 'apify', 'openai-image' => Quota::USD,
+			default           => Quota::CALLS,
+		};
+		/**
+		 * Filters the unit in which a connection is limited when the form names none.
+		 *
+		 * @param string $unit   calls|usd|credits|tokens.
+		 * @param string $driver Driver id.
+		 */
+		$filtered = (string) apply_filters( 'factchecker_connection_limit_unit', $unit, $driver );
+		return in_array( $filtered, Quota::units(), true ) ? $filtered : $unit;
 	}
 
 	/**

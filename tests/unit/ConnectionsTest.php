@@ -256,6 +256,86 @@ final class ConnectionsTest extends TestCase {
 		$this->assertStringContainsString( '***', $t );
 	}
 
+	public function test_limit_units_follow_the_provider(): void {
+		$this->assertSame( Quota::CREDITS, Connection::default_unit( 'tavily' ) );
+		$this->assertSame( Quota::TOKENS, Connection::default_unit( 'anthropic' ) );
+		$this->assertSame( Quota::TOKENS, Connection::default_unit( 'openai' ) );
+		$this->assertSame( Quota::USD, Connection::default_unit( 'fal' ) );
+		$this->assertSame( Quota::CALLS, Connection::default_unit( 'commons' ) );
+		$this->assertSame( Quota::CREDITS, ( new Connection( 't-1', 'tavily', 'T' ) )->limit_unit() );
+
+		$credits = $this->paid( array( 'limit_amount' => array( 'amount' => 500.0, 'unit' => 'credits' ) ) );
+		$this->assertSame( Quota::CREDITS, $credits->limit_unit() );
+		$this->assertSame( 500.0, $credits->limit_value() );
+		$this->assertNull( $credits->limit_usd(), 'credits are no money limit' );
+		$this->assertTrue( $credits->has_limit() );
+
+		$tokens = $this->paid( array( 'limit_amount' => array( 'amount' => 100000.0, 'unit' => 'tokens' ) ) );
+		$this->assertSame( Quota::TOKENS, $tokens->limit_unit() );
+		$this->assertSame( 100000.0, $tokens->limit_value() );
+
+		$usd = $this->paid( array( 'limit_amount' => array( 'amount' => 4.6, 'currency' => 'EUR', 'rate' => 0.92 ) ) );
+		$this->assertSame( Quota::USD, $usd->limit_unit() );
+		$this->assertEqualsWithDelta( 5.0, $usd->limit_value(), 1e-9 );
+
+		$calls = $this->paid( array( 'limit_calls' => 7 ) );
+		$this->assertSame( Quota::CALLS, $calls->limit_unit() );
+		$this->assertSame( 7.0, $calls->limit_value() );
+
+		add_filter( 'factchecker_connection_limit_unit', static fn( $unit, $driver ) => 'tavily' === $driver ? 'calls' : $unit, 10, 2 );
+		$this->assertSame( Quota::CALLS, Connection::default_unit( 'tavily' ) );
+	}
+
+	public function test_usage_counts_tokens_credits_and_sums_the_history(): void {
+		$c = $this->paid( array( 'limit_amount' => array( 'amount' => 200.0, 'unit' => 'tokens' ) ) );
+		Usage::record( $c, 0.25, 120, 1.0 );
+		$today = Usage::today( $c );
+		$this->assertSame( 120, $today['tokens'] );
+		$this->assertEqualsWithDelta( 1.0, $today['credits'], 1e-9 );
+		$this->assertEqualsWithDelta( 0.25, $today['usd'], 1e-9 );
+
+		$q = Usage::quota( $c );
+		$this->assertSame( Quota::TOKENS, $q->unit );
+		$this->assertSame( 60.0, $q->percent() );
+
+		$data                                                          = get_option( Usage::OPTION );
+		$data['days'][ gmdate( 'Y-m-d', time() - 86400 ) ][ $c->id ]   = array(
+			'calls'   => 2,
+			'usd'     => 1.0,
+			'tokens'  => 80,
+			'credits' => 2.0,
+		);
+		update_option( Usage::OPTION, $data );
+
+		$week = Usage::totals( 7 )[ $c->id ];
+		$this->assertSame( 3, $week['calls'] );
+		$this->assertSame( 200, $week['tokens'] );
+		$this->assertEqualsWithDelta( 1.25, $week['usd'], 1e-9 );
+		$day = Usage::totals( 1 )[ $c->id ];
+		$this->assertSame( 1, $day['calls'] );
+		$this->assertSame( 120, $day['tokens'] );
+
+		Usage::forget( $c->id );
+		$this->assertArrayNotHasKey( $c->id, Usage::totals( 7 ) );
+	}
+
+	public function test_gate_counts_and_checks_credits_and_tokens(): void {
+		$credits = $this->paid( array( 'limit_amount' => array( 'amount' => 2.0, 'unit' => 'credits' ) ) );
+		$this->assertNull( Gate::check( $credits ) );
+		Gate::call( $credits, static fn() => 'a' );
+		Gate::call( $credits, static fn() => 'b' );
+		$this->assertEqualsWithDelta( 2.0, Usage::today( $credits )['credits'], 1e-9, 'one credit per call' );
+		$this->assertSame( 'credits_reached', Gate::check( $credits ) );
+		$this->assertStringContainsString( 'Credit limit', Gate::reason_text( 'credits_reached', $credits ) );
+
+		$tokens = $this->paid( array( 'limit_amount' => array( 'amount' => 100.0, 'unit' => 'tokens' ) ) );
+		Gate::call( $tokens, static fn() => 'a', 0.0, null, static fn() => 60 );
+		$this->assertSame( 60, Usage::today( $tokens )['tokens'] );
+		Gate::call( $tokens, static fn() => 'b', 0.0, null, static fn() => 60 );
+		$this->assertSame( 'tokens_reached', Gate::check( $tokens ) );
+		$this->assertStringContainsString( 'Token limit', Gate::reason_text( 'tokens_reached', $tokens ) );
+	}
+
 	public function test_connection_value_object(): void {
 		$c = $this->paid( array( 'limit_calls' => 3 ) );
 		$this->assertTrue( $c->has_limit() );

@@ -189,8 +189,16 @@ final class ConnectionsPage {
 		if ( null === $percent ) {
 			$text = __( 'not queryable', 'cross-source-fact-check' );
 			if ( 'own' === $q->source && null !== $q->used ) {
-				/* translators: %s: number of calls */
-				$text .= ' · ' . sprintf( __( '%s calls today (own counter)', 'cross-source-fact-check' ), self::num( $q->used ) );
+				if ( Quota::TOKENS === $q->unit ) {
+					/* translators: %s: number of tokens */
+					$text .= ' · ' . sprintf( __( '%s tokens today (own counter)', 'cross-source-fact-check' ), self::num( $q->used ) );
+				} elseif ( Quota::CREDITS === $q->unit ) {
+					/* translators: %s: number of credits */
+					$text .= ' · ' . sprintf( __( '%s credits today (own counter)', 'cross-source-fact-check' ), self::num( $q->used ) );
+				} else {
+					/* translators: %s: number of calls */
+					$text .= ' · ' . sprintf( __( '%s calls today (own counter)', 'cross-source-fact-check' ), self::num( $q->used ) );
+				}
 			}
 			return array(
 				'kind'    => 'unknown',
@@ -208,6 +216,9 @@ final class ConnectionsPage {
 		} elseif ( 'credits' === $q->unit ) {
 			/* translators: 1: credits used, 2: credits allowed, 3: percent */
 			$text = sprintf( __( '%1$s of %2$s credits used (%3$s %%)', 'cross-source-fact-check' ), self::num( (float) $q->used ), self::num( (float) $q->limit ), $shown );
+		} elseif ( 'tokens' === $q->unit ) {
+			/* translators: 1: tokens used, 2: tokens allowed, 3: percent */
+			$text = sprintf( __( '%1$s of %2$s tokens used (%3$s %%)', 'cross-source-fact-check' ), self::num( (float) $q->used ), self::num( (float) $q->limit ), $shown );
 		} else {
 			/* translators: 1: calls used, 2: calls allowed, 3: percent */
 			$text = sprintf( __( '%1$s of %2$s calls today (%3$s %%)', 'cross-source-fact-check' ), self::num( (float) $q->used ), self::num( (float) $q->limit ), $shown );
@@ -389,10 +400,17 @@ final class ConnectionsPage {
 
 		$calls = isset( $post['limit_calls'] ) ? (int) $post['limit_calls'] : 0;
 		$sum   = isset( $post['limit_amount'] ) ? (float) str_replace( ',', '.', (string) $post['limit_amount'] ) : 0.0;
+		$unit  = sanitize_key( (string) ( $post['limit_unit'] ?? Quota::USD ) );
+		$unit  = in_array( $unit, array( Quota::CREDITS, Quota::TOKENS ), true ) ? $unit : Quota::USD;
 		$code  = strtoupper( sanitize_text_field( (string) ( $post['limit_currency'] ?? Currency::code() ) ) );
 		$code  = in_array( $code, Currency::supported(), true ) ? $code : Currency::code();
 		$old   = $c->limit_amount;
-		if ( $sum > 0 && is_array( $old ) && (float) $old['amount'] === $sum && $old['currency'] === $code ) {
+		if ( Quota::USD !== $unit ) {
+			$amount = $sum > 0 ? array(
+				'amount' => $sum,
+				'unit'   => $unit,
+			) : null;
+		} elseif ( $sum > 0 && is_array( $old ) && (float) $old['amount'] === $sum && ( $old['currency'] ?? '' ) === $code ) {
 			$amount = $old; // Unchanged: keep the rate it was saved with.
 		} else {
 			$amount = $sum > 0 ? Currency::limit( $sum, $code ) : null;
@@ -1096,11 +1114,13 @@ final class ConnectionsPage {
 	 * @param bool       $selected Initially visible with JavaScript.
 	 */
 	private static function render_panel( Connection $c, string $driver_class, bool $selected ): void {
-		$row    = self::row_data( $c, StatusStore::get( $c->id ) );
-		$is_ai  = 'ai' === $driver_class::type();
-		$active = $is_ai && Registry::active_connection_id() === $c->id;
-		$limit  = is_array( $c->limit_amount ) ? $c->limit_amount : array();
-		$code   = (string) ( $limit['currency'] ?? Currency::code() );
+		$row         = self::row_data( $c, StatusStore::get( $c->id ) );
+		$is_ai       = 'ai' === $driver_class::type();
+		$active      = $is_ai && Registry::active_connection_id() === $c->id;
+		$limit       = is_array( $c->limit_amount ) ? $c->limit_amount : array();
+		$code        = (string) ( $limit['currency'] ?? Currency::code() );
+		$amount_unit = (string) ( $limit['unit'] ?? Quota::USD );
+		$amount_unit = in_array( $amount_unit, array( Quota::CREDITS, Quota::TOKENS ), true ) ? $amount_unit : Quota::USD;
 		?>
 		<section class="fc-panel" role="tabpanel" id="fc-panel-<?php echo esc_attr( $c->id ); ?>" aria-labelledby="fc-tab-<?php echo esc_attr( $c->id ); ?>" data-id="<?php echo esc_attr( $c->id ); ?>" <?php echo $selected ? '' : 'data-fc-unselected="1"'; ?>>
 			<h3><?php echo esc_html( $c->label ); ?><?php echo $c->label !== $driver_class::label() ? ' <small>(' . esc_html( $driver_class::label() ) . ')</small>' : ''; ?></h3>
@@ -1173,6 +1193,12 @@ final class ConnectionsPage {
 						<th scope="row"><label for="fc-amount-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Limit: amount per day', 'cross-source-fact-check' ); ?></label></th>
 						<td>
 							<input type="text" inputmode="decimal" class="small-text" id="fc-amount-<?php echo esc_attr( $c->id ); ?>" name="limit_amount" value="<?php echo esc_attr( isset( $limit['amount'] ) ? (string) $limit['amount'] : '' ); ?>">
+							<label class="screen-reader-text" for="fc-unit-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Limit unit', 'cross-source-fact-check' ); ?></label>
+							<select id="fc-unit-<?php echo esc_attr( $c->id ); ?>" name="limit_unit">
+								<option value="<?php echo esc_attr( Quota::USD ); ?>" <?php selected( $amount_unit, Quota::USD ); ?>>USD</option>
+								<option value="<?php echo esc_attr( Quota::CREDITS ); ?>" <?php selected( $amount_unit, Quota::CREDITS ); ?>><?php esc_html_e( 'Credits', 'cross-source-fact-check' ); ?></option>
+								<option value="<?php echo esc_attr( Quota::TOKENS ); ?>" <?php selected( $amount_unit, Quota::TOKENS ); ?>><?php esc_html_e( 'Tokens', 'cross-source-fact-check' ); ?></option>
+							</select>
 							<label class="screen-reader-text" for="fc-cur-<?php echo esc_attr( $c->id ); ?>"><?php esc_html_e( 'Currency', 'cross-source-fact-check' ); ?></label>
 							<select id="fc-cur-<?php echo esc_attr( $c->id ); ?>" name="limit_currency">
 								<?php foreach ( Currency::supported() as $cur ) : ?>
@@ -1181,7 +1207,9 @@ final class ConnectionsPage {
 							</select>
 							<p class="description">
 								<?php
-								if ( $limit ) {
+								if ( Quota::USD !== $amount_unit ) {
+									esc_html_e( 'Credits and tokens are counted in the unit of the provider; the currency is only used for USD limits.', 'cross-source-fact-check' );
+								} elseif ( $limit ) {
 									/* translators: 1: rate, 2: currency, 3: date */
 									printf( esc_html__( 'Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved).', 'cross-source-fact-check' ), esc_html( self::num( (float) $limit['rate'], 4 ) ), esc_html( (string) $limit['currency'] ), esc_html( (string) ( $limit['date'] ?? '' ) ) );
 								} else {

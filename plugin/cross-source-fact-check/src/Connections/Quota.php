@@ -17,13 +17,28 @@ final class Quota {
 	public const FREE      = 'free';
 	public const UNKNOWN   = 'unknown';
 
+	/** Units in which providers bill: calls, US dollars, credits or tokens. */
+	public const CALLS   = 'calls';
+	public const USD     = 'usd';
+	public const CREDITS = 'credits';
+	public const TOKENS  = 'tokens';
+
+	/**
+	 * Known units.
+	 *
+	 * @return string[]
+	 */
+	public static function units(): array {
+		return array( self::CALLS, self::USD, self::CREDITS, self::TOKENS );
+	}
+
 	/**
 	 * Creates a quota.
 	 *
 	 * @param string     $kind   percent|unlimited|free|unknown.
 	 * @param float|null $used   Used amount.
 	 * @param float|null $limit  Limit.
-	 * @param string     $unit   usd|credits|calls.
+	 * @param string     $unit   calls|usd|credits|tokens.
 	 * @param string     $source provider|own.
 	 */
 	public function __construct(

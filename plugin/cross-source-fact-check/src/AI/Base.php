@@ -197,7 +197,13 @@ abstract class Base implements Provider, Driver {
 	 */
 	protected function guarded( callable $call, ?float $estimate_usd ): array {
 		try {
-			$result = Gate::call( $this->connection, $call, $estimate_usd, static fn( $r ): float => (float) $r[1] );
+			$result = Gate::call(
+				$this->connection,
+				$call,
+				$estimate_usd,
+				static fn( $r ): float => (float) $r[1],
+				static fn( $r ): int => isset( $r[2] ) && is_array( $r[2] ) ? (int) ( $r[2][0] ?? 0 ) + (int) ( $r[2][1] ?? 0 ) : 0
+			);
 		} catch ( LimitException $e ) {
 			throw new AiException( esc_html( $this->connection->label . ': ' . $e->getMessage() ) );
 		}
