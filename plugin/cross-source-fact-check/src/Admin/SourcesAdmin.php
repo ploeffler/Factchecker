@@ -650,6 +650,21 @@ final class SourcesAdmin {
 	 * @param string $note    Reason.
 	 * @return bool False when "secured" lacked a reason.
 	 */
+	/**
+	 * Whether the current user may manage a source. Default: administrators only.
+	 *
+	 * @param int $source_id Source post id.
+	 */
+	public static function can_manage_source( int $source_id ): bool {
+		/**
+		 * Filters whether the current user may manage a source.
+		 *
+		 * @param bool $allowed   Default: manage_options.
+		 * @param int  $source_id Source post id.
+		 */
+		return (bool) apply_filters( 'factchecker_manage_source', current_user_can( 'manage_options' ), $source_id );
+	}
+
 	public static function set_reliability( int $post_id, string $to, string $note ): bool {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( SourcePostType::reliability_options()[ $to ] ) ) {
 			return true;
