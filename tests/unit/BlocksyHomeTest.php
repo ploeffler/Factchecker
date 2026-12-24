@@ -211,6 +211,28 @@ namespace Factchecker\Tests {
 			$this->assertStringContainsString( 'home-feed-startseite.svg', $html );
 		}
 
+		public function test_tiles_share_the_control_name_so_the_customizer_links_them(): void {
+			$manager = new \WP_Customize_Manager();
+			$control = new TileRadio(
+				$manager,
+				BlocksyHome::LAYOUT,
+				array(
+					'label'   => 'Start Page',
+					'value'   => 'blog',
+					'choices' => BlocksyHome::choices(),
+				)
+			);
+
+			ob_start();
+			$control->render_content();
+			$html = (string) ob_get_clean();
+
+			// WP_Customize_Control::linkElements() groups radios by name; without one the choice never reaches the setting (#459).
+			$this->assertSame( 2, substr_count( $html, 'name="' . BlocksyHome::LAYOUT . '"' ) );
+			$this->assertMatchesRegularExpression( '/<input[^>]*name="factchecker_home_layout"[^>]*value="blog"/', $html );
+			$this->assertMatchesRegularExpression( '/<input[^>]*name="factchecker_home_layout"[^>]*value="feed"/', $html );
+		}
+
 		public function test_stylesheet_for_the_tiles_is_enqueued(): void {
 			BlocksyHome::styles();
 

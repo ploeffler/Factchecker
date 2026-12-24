@@ -43,7 +43,8 @@ final class TileRadio extends \WP_Customize_Control {
 				$src   = is_array( $choice ) && isset( $choice['src'] ) ? (string) $choice['src'] : '';
 				?>
 				<label class="fc-tile">
-					<input class="fc-tile__input" type="radio" value="<?php echo esc_attr( (string) $value ); ?>" <?php $this->link(); ?> <?php checked( $this->value(), $value ); ?>>
+					<?php // The shared name lets WP_Customize_Control::linkElements() group the radios; without it the choice never reaches the setting. ?>
+					<input class="fc-tile__input" type="radio" name="<?php echo esc_attr( (string) $this->id ); ?>" value="<?php echo esc_attr( (string) $value ); ?>" <?php $this->link(); ?> <?php checked( $this->value(), $value ); ?>>
 					<?php if ( '' !== $src ) : ?>
 						<span class="fc-tile__preview"><img src="<?php echo esc_url( $src ); ?>" alt=""></span>
 					<?php endif; ?>
