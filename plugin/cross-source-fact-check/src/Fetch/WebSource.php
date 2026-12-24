@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class WebSource {
 
-	public const TYPES         = array( 'rss', 'sitemap', 'page', 'search' );
+	public const TYPES         = array( 'rss', 'sitemap', 'page', 'search', 'cap' );
 	public const MIN_INTERVAL  = 60;
 	public const PAGES_OPTION  = 'factchecker_web_pages_per_run';
 	private const MAX_DELAY_S  = 10;
