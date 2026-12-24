@@ -12,54 +12,48 @@ final class ImageOrderTest extends TestCase {
 		factchecker_test_reset();
 	}
 
-	public function test_commons_first_is_the_default_order(): void {
-		$all = array( 'source' => true, 'commons' => true, 'ai' => true );
-		$this->assertSame( array( 'source', 'commons', 'ai' ), Images::order( 'source_ai', $all ) );
+	public function test_exactly_three_modes_are_offered(): void {
+		$this->assertSame( array( 'list', 'default', 'none' ), array_keys( Images::modes() ) );
 	}
 
-	public function test_ai_first_puts_the_ai_image_before_commons(): void {
-		$all = array( 'source' => true, 'commons' => true, 'ai' => true );
-		$this->assertSame( array( 'source', 'ai', 'commons' ), Images::order( 'ai_first', $all ) );
-	}
-
-	public function test_ai_first_without_ai_falls_back_to_commons(): void {
-		$this->assertSame( array( 'commons' ), Images::order( 'ai_first', array( 'source' => false, 'commons' => true, 'ai' => false ) ) );
-	}
-
-	public function test_minimum_relevance_is_set(): void {
-		$this->assertSame( 20, \Factchecker\Publish\Image\Commons::MIN_SCORE );
-	}
-
-	public function test_the_focus_image_comes_after_the_ai_image_and_before_the_default(): void {
-		$all = array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true );
-		$this->assertSame( array( 'source', 'commons', 'ai', 'focus' ), Images::order( 'source_ai', $all ) );
-		$this->assertSame( array( 'source', 'ai', 'commons', 'focus' ), Images::order( 'ai_first', $all ) );
-		$this->assertSame( array( 'focus' ), Images::order( 'source_ai', array( 'focus' => true ) ), 'the topic image is a stage of its own' );
-		$this->assertSame( 'focus', Images::plan( 'source_ai', false, false, true, false, false, true ), 'instead of the default image' );
-		$this->assertSame( 'default', Images::plan( 'source_ai', false, false, true, false, false, false ) );
-		$this->assertSame( 'focus', Images::plan( 'source_ai', false, false, false, false, false, true ), 'the topic image needs no default image' );
-		$this->assertSame( 'none', Images::plan( 'source_ai', false, false, false, false, false, false ) );
-		$this->assertSame( array( 'source' ), Images::order( 'source', $all ), 'the preset "source only" leaves the focus stage out' );
-	}
-
-	public function test_a_sensitive_topic_never_runs_the_focus_stage(): void {
-		$this->assertSame( array(), Images::order( 'source_ai', array( 'commons' => true, 'ai' => true, 'focus' => true ), true ) );
-		$this->assertSame( array( 'source' ), Images::order( 'source_ai', array( 'source' => true, 'focus' => true ), true ) );
-		$this->assertSame( 'default', Images::plan( 'source_ai', false, false, true, false, true, true ) );
-		$this->assertSame( 'source', Images::plan( 'source_ai', true, false, true, false, true, true ) );
-	}
-
-	public function test_the_stored_list_decides_the_order(): void {
+	public function test_the_list_mode_runs_the_stored_order(): void {
 		update_option( Images::STAGES_OPTION, array( 'focus' => true, 'ai' => true, 'source' => true, 'commons' => true ) );
 		$all = array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true );
-		$this->assertSame( array( 'focus', 'ai', 'source', 'commons' ), Images::order( 'source_ai', $all ), 'the list is the only truth' );
-		$this->assertSame( 'focus', Images::plan( 'source_ai', true, true, true, true, false, true ) );
+		$this->assertSame( array( 'focus', 'ai', 'source', 'commons' ), Images::order( 'list', $all ), 'the list is the only truth' );
+		$this->assertSame( 'focus', Images::plan( 'list', true, true, true, true, false, true ) );
 	}
 
 	public function test_a_stage_that_is_off_leaves_the_list(): void {
 		update_option( Images::STAGES_OPTION, array( 'commons' => false, 'source' => true, 'ai' => true, 'focus' => true ) );
-		$this->assertSame( array( 'source', 'ai' ), Images::order( 'source_ai', array( 'source' => true, 'commons' => true, 'ai' => true ) ) );
-		$this->assertSame( array( 'source', 'ai', 'focus' ), Images::order( 'source_ai', array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) ) );
+		$this->assertSame( array( 'source', 'ai' ), Images::order( 'list', array( 'source' => true, 'commons' => true, 'ai' => true ) ) );
+		$this->assertSame( array( 'source', 'ai', 'focus' ), Images::order( 'list', array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) ) );
+	}
+
+	public function test_without_a_stored_list_every_stage_runs_in_the_default_order(): void {
+		$this->assertSame( array( 'source', 'commons', 'ai', 'focus' ), Images::sequence() );
+		$this->assertSame( Images::default_stages(), Images::stages() );
+		$this->assertSame( array( 'source', 'commons', 'ai', 'focus' ), Images::order( 'list', array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) ) );
+	}
+
+	public function test_the_default_mode_always_uses_the_default_image(): void {
+		$this->assertSame( array(), Images::order( 'default', array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) ) );
+		$this->assertSame( 'default', Images::plan( 'default', true, true, true, true, false, true ) );
+		$this->assertSame( 'none', Images::plan( 'default', true, true, false, true ), 'without a default image there is none' );
+		$this->assertSame( '1. Default image', Images::preview( 'default' ) );
+	}
+
+	public function test_the_none_mode_adds_no_image(): void {
+		$this->assertSame( array(), Images::sequence( 'none' ) );
+		$this->assertSame( array(), Images::order( 'none', array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) ) );
+		$this->assertSame( 'none', Images::plan( 'none', true, true, true, true ) );
+		$this->assertSame( 'No featured images.', Images::preview( 'none' ) );
+	}
+
+	public function test_a_sensitive_topic_only_runs_the_source_stage(): void {
+		$this->assertSame( array(), Images::order( 'list', array( 'commons' => true, 'ai' => true, 'focus' => true ), true ) );
+		$this->assertSame( array( 'source' ), Images::order( 'list', array( 'source' => true, 'focus' => true ), true ) );
+		$this->assertSame( 'default', Images::plan( 'list', false, false, true, false, true, true ) );
+		$this->assertSame( 'source', Images::plan( 'list', true, false, true, false, true, true ) );
 	}
 
 	public function test_unknown_stages_are_dropped_when_read(): void {
@@ -72,28 +66,74 @@ final class ImageOrderTest extends TestCase {
 		$this->assertSame( '1. Source image → 2. Wikimedia Commons → 3. AI image → 4. Focus image → 5. Default image', Images::preview() );
 		update_option( Images::STAGES_OPTION, array( 'focus' => true, 'source' => true, 'commons' => false, 'ai' => false ) );
 		$this->assertSame( '1. Focus image → 2. Source image → 3. Default image', Images::preview() );
-		$this->assertSame( 'No featured images.', Images::preview( 'off' ) );
 	}
 
-	public function test_a_list_that_differs_from_the_preset_is_an_own_list(): void {
-		$this->assertFalse( Images::own_list(), 'nothing stored, the preset is the list' );
+	public function test_the_migration_turns_a_source_list_into_the_list_mode(): void {
+		update_option( Images::MODE_OPTION, 'source_ai' );
+		Images::migrate_modes();
+		$this->assertSame( 'list', get_option( Images::MODE_OPTION ) );
+		$this->assertSame( 'source_ai', get_option( Images::MODE_LEGACY_OPTION ), 'the old preset stays for a rollback' );
+		$this->assertSame( Images::default_stages(), get_option( Images::STAGES_OPTION ), 'the list is saved before the mode changes' );
+		$this->assertSame( '1', get_option( Images::MODES_MIGRATED_OPTION ) );
+	}
+
+	public function test_the_migration_keeps_the_ai_first_order_in_the_list(): void {
 		update_option( Images::MODE_OPTION, 'ai_first' );
-		update_option( Images::STAGES_OPTION, Images::presets()['ai_first'] );
-		$this->assertFalse( Images::own_list(), 'same order, same switches' );
-		$this->assertTrue( Images::own_list( 'source_ai' ), 'the same list is no preset of the other mode' );
-		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => false ) );
-		$this->assertTrue( Images::own_list( 'source_ai' ), 'same order, but the focus stage is off' );
-		update_option( Images::STAGES_OPTION, array( 'commons' => true, 'source' => true, 'ai' => true, 'focus' => true ) );
-		$this->assertTrue( Images::own_list( 'source_ai' ), 'same switches, but another order' );
+		Images::migrate_modes();
+		$this->assertSame( array( 'source' => true, 'ai' => true, 'commons' => true, 'focus' => true ), get_option( Images::STAGES_OPTION ) );
+		$this->assertSame( 'source', Images::plan( 'list', true, true, true, true, false, true ), 'same image as before' );
 	}
 
-	public function test_the_preset_without_images_switches_the_list_off(): void {
-		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) );
-		$this->assertSame( array(), Images::sequence( 'off' ) );
-		$this->assertSame( 'none', Images::plan( 'off', true, true, true, true ) );
+	public function test_the_migration_keeps_the_source_only_preset_as_list(): void {
+		update_option( Images::MODE_OPTION, 'source' );
+		Images::migrate_modes();
+		$this->assertSame( 'list', get_option( Images::MODE_OPTION ) );
+		$this->assertSame( array( 'source' => true, 'commons' => false, 'ai' => false, 'focus' => false ), get_option( Images::STAGES_OPTION ) );
+		$this->assertSame( 'default', Images::plan( 'list', false, true, true, true ), 'Commons and AI stay off' );
 	}
 
-	public function test_the_migration_keeps_the_chain_of_1_18(): void {
+	public function test_the_migration_turns_the_off_preset_into_the_none_mode(): void {
+		$list = array( 'focus' => true, 'source' => true, 'commons' => false, 'ai' => false );
+		update_option( Images::MODE_OPTION, 'off' );
+		update_option( Images::STAGES_OPTION, $list );
+		Images::migrate_modes();
+		$this->assertSame( 'none', get_option( Images::MODE_OPTION ) );
+		$this->assertSame( $list, get_option( Images::STAGES_OPTION ), 'the list stays' );
+		$this->assertSame( 'off', get_option( Images::MODE_LEGACY_OPTION ) );
+	}
+
+	public function test_the_migration_leaves_a_stored_list_untouched(): void {
+		$list = array( 'commons' => true, 'source' => true, 'ai' => false, 'focus' => true );
+		update_option( Images::MODE_OPTION, 'ai_first' );
+		update_option( Images::STAGES_OPTION, $list );
+		Images::migrate_modes();
+		$this->assertSame( 'list', get_option( Images::MODE_OPTION ) );
+		$this->assertSame( $list, get_option( Images::STAGES_OPTION ) );
+	}
+
+	public function test_the_migration_runs_once(): void {
+		update_option( Images::MODE_OPTION, 'source_ai' );
+		Images::migrate_modes();
+		update_option( Images::MODE_OPTION, 'default' );
+		Images::migrate_modes();
+		$this->assertSame( 'default', get_option( Images::MODE_OPTION ), 'a later choice stays' );
+		$this->assertSame( 'source_ai', get_option( Images::MODE_LEGACY_OPTION ) );
+	}
+
+	public function test_the_migration_handles_a_site_without_a_mode(): void {
+		Images::migrate_modes();
+		$this->assertSame( 'list', get_option( Images::MODE_OPTION ) );
+		$this->assertSame( '1', get_option( Images::MODES_MIGRATED_OPTION ) );
+	}
+
+	public function test_the_migration_leaves_a_new_mode_alone(): void {
+		update_option( Images::MODE_OPTION, 'none' );
+		Images::migrate_modes();
+		$this->assertSame( 'none', get_option( Images::MODE_OPTION ) );
+		$this->assertSame( '1', get_option( Images::MODES_MIGRATED_OPTION ) );
+	}
+
+	public function test_the_migration_of_1_18_moves_the_ai_image_before_commons(): void {
 		update_option( Images::MODE_OPTION, 'ai_first' );
 		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => true, 'ai' => true ) );
 		Images::migrate();
@@ -102,12 +142,11 @@ final class ImageOrderTest extends TestCase {
 			get_option( Images::STAGES_OPTION ),
 			'the AI image moves before Commons, the focus stage joins'
 		);
-		$all = array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true );
-		$this->assertSame( array( 'source', 'ai', 'commons', 'focus' ), Images::order( 'ai_first', $all ), 'the same chain as before' );
+		$this->assertSame( array( 'source', 'ai', 'commons', 'focus' ), Images::order( 'list', Images::default_stages() ), 'the same chain as before' );
 		$this->assertSame( '1', get_option( Images::MIGRATED_OPTION ) );
 	}
 
-	public function test_the_migration_runs_once_and_keeps_a_later_order(): void {
+	public function test_the_migration_of_1_18_runs_once_and_keeps_a_later_order(): void {
 		update_option( Images::MODE_OPTION, 'ai_first' );
 		update_option( Images::STAGES_OPTION, array( 'source' => true, 'commons' => true, 'ai' => true ) );
 		Images::migrate();
@@ -117,9 +156,9 @@ final class ImageOrderTest extends TestCase {
 		$this->assertSame( $sorted, get_option( Images::STAGES_OPTION ), 'a chain the user sorted later stays' );
 	}
 
-	public function test_the_migration_leaves_a_site_without_stages_alone(): void {
+	public function test_the_migration_of_1_18_leaves_a_site_without_stages_alone(): void {
 		Images::migrate();
-		$this->assertFalse( get_option( Images::STAGES_OPTION, false ), 'nothing stored, the presets keep working' );
+		$this->assertFalse( get_option( Images::STAGES_OPTION, false ), 'nothing stored, the default list applies' );
 		$this->assertSame( '1', get_option( Images::MIGRATED_OPTION ) );
 	}
 }

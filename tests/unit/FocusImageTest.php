@@ -96,9 +96,9 @@ final class FocusImageTest extends TestCase {
 		$this->assertFalse( Images::stages()['focus'], 'the stage can be switched off' );
 		$this->assertSame(
 			array( 'source', 'commons', 'ai' ),
-			Images::order( 'source_ai', array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) )
+			Images::order( 'list', array( 'source' => true, 'commons' => true, 'ai' => true, 'focus' => true ) )
 		);
-		$this->assertFalse( Images::stages( 'source' )['focus'], 'the preset "source only" has no focus stage' );
+		$this->assertFalse( Images::stages( 'none' )['focus'], 'the preset "source only" has no focus stage' );
 	}
 
 	public function test_ensure_sideloads_the_focus_image_and_remembers_its_source(): void {

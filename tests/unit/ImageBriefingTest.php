@@ -76,7 +76,7 @@ final class ImageBriefingTest extends TestCase {
 			$this->assertSame( '', $briefing['image_scene'], $title . ': the event itself is never described' );
 			$this->assertFalse( $briefing['image_ok'], $title );
 			$this->assertFalse( Images::topic_suitable( $title, $briefing['image_scene'], $briefing['image_ok'], $briefing['image_sensitivity'] ), $title );
-			$this->assertSame( 'default', Images::plan( 'ai_first', false, false, true ), $title . ': standard image' );
+			$this->assertSame( 'default', Images::plan( 'list', false, false, true ), $title . ': standard image' );
 		}
 	}
 
@@ -103,7 +103,7 @@ final class ImageBriefingTest extends TestCase {
 		$this->assertSame( array( 'Bundeskanzleramt Berlin' ), $briefing['image_query'] );
 		$this->assertFalse( $briefing['image_ok'], 'the model says no' );
 		$this->assertFalse( Images::topic_suitable( 'Personalie im Kanzleramt sorgt für Debatten', $briefing['image_scene'], $briefing['image_ok'], $briefing['image_sensitivity'] ) );
-		$this->assertSame( 'default', Images::plan( 'ai_first', false, false, true ) );
+		$this->assertSame( 'default', Images::plan( 'list', false, false, true ) );
 	}
 
 	public function test_old_answers_without_a_briefing_stay_valid(): void {

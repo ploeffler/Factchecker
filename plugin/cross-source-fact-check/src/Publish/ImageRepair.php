@@ -444,7 +444,7 @@ final class ImageRepair {
 	 * @return int Posts that get (or would get) an image.
 	 */
 	public static function run( bool $apply, array $options ): int {
-		if ( 'off' === Images::mode() ) {
+		if ( 'list' !== Images::mode() ) {
 			self::remember( array( 'off' => true ) );
 			return 0;
 		}
@@ -459,7 +459,7 @@ final class ImageRepair {
 	 * @return int Posts that get (or would get) a new image.
 	 */
 	public static function run_rights( bool $apply ): int {
-		if ( 'off' === Images::mode() ) {
+		if ( 'list' !== Images::mode() ) {
 			self::remember( array( 'off' => true ), 'rights' );
 			return 0;
 		}
@@ -474,7 +474,7 @@ final class ImageRepair {
 	 * @return int Posts that got (or would get) a briefing.
 	 */
 	public static function run_briefing( bool $apply ): int {
-		if ( 'off' === Images::mode() ) {
+		if ( 'list' !== Images::mode() ) {
 			self::remember( array( 'off' => true ), 'briefing' );
 			return 0;
 		}

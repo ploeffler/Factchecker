@@ -374,7 +374,7 @@ final class ImageRepairTest extends TestCase {
 	}
 
 	public function test_switched_off_images_make_both_tasks_preview_and_apply_nothing(): void {
-		update_option( Images::MODE_OPTION, 'off' );
+		update_option( Images::MODE_OPTION, 'none' );
 		$options = array(
 			'days'    => 30,
 			'replace' => false,
@@ -397,7 +397,7 @@ final class ImageRepairTest extends TestCase {
 		$this->assertStringContainsString( 'Images you set yourself and posts you edited are skipped', $tasks[ ImageRepair::TASK ]['text'] );
 		$this->assertStringContainsString( 'the original image stays in the media library', $tasks[ ImageRepair::TASK_RIGHTS ]['text'] );
 
-		update_option( Images::MODE_OPTION, 'off' );
+		update_option( Images::MODE_OPTION, 'none' );
 		$this->assertSame( 0, (int) apply_filters( 'factchecker_repair_run_' . ImageRepair::TASK, 0, false ) );
 		$this->assertSame( 0, (int) apply_filters( 'factchecker_repair_run_' . ImageRepair::TASK_RIGHTS, 0, true ) );
 		$this->assertStringContainsString( 'Featured images are switched off', ImageRepair::rights_detail_html( '' ) );

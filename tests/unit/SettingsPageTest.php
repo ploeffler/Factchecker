@@ -13,11 +13,12 @@ final class SettingsPageTest extends TestCase {
 		}
 	}
 
-	public function test_the_four_presets_are_still_offered_and_saved(): void {
-		$this->assertSame( array( 'ai_first', 'source_ai', 'source', 'off' ), array_keys( Images::modes() ) );
+	public function test_the_three_modes_are_offered_and_saved(): void {
+		$this->assertSame( array( 'list', 'default', 'none' ), array_keys( Images::modes() ) );
 		$src = $this->settings_source();
 		$this->assertMatchesRegularExpression( '/register_setting\(.*?Images::MODE_OPTION/s', $src );
 		$this->assertStringContainsString( 'Images::modes()', $src );
+		$this->assertMatchesRegularExpression( "/'default'\\s+=> 'list'/", $src, 'the default mode is the list' );
 	}
 
 	public function test_the_stage_list_follows_the_stored_order_and_the_default_image_stays_last(): void {
@@ -103,9 +104,9 @@ final class SettingsPageTest extends TestCase {
 	}
 
 	public function test_violence_keeps_the_ai_stage_off(): void {
-		$this->assertSame( array( 'source' ), Images::order( 'source_ai', array( 'source' => true, 'commons' => true, 'ai' => true ), true ) );
-		$this->assertSame( array(), Images::order( 'source_ai', array( 'commons' => true, 'ai' => true ), true ) );
-		$this->assertSame( 'default', Images::plan( 'source_ai', false, true, true, true, true ) );
+		$this->assertSame( array( 'source' ), Images::order( 'list', array( 'source' => true, 'commons' => true, 'ai' => true ), true ) );
+		$this->assertSame( array(), Images::order( 'list', array( 'commons' => true, 'ai' => true ), true ) );
+		$this->assertSame( 'default', Images::plan( 'list', false, true, true, true, true ) );
 		$this->assertStringContainsString( 'violence', SettingsPage::info()[ Images::STAGES_OPTION ][0] );
 	}
 
@@ -120,39 +121,29 @@ final class SettingsPageTest extends TestCase {
 		$this->assertArrayHasKey( Images::MODE_OPTION, $GLOBALS['fc_registered_settings'] );
 	}
 
-	public function test_a_preset_fills_the_list_in_its_own_order(): void {
+	public function test_the_list_no_longer_shows_a_preset_note(): void {
+		$html = $this->stages_html();
+		$this->assertStringContainsString( 'id="fc-image-stages"', $html );
+		$this->assertStringNotContainsString( 'fc-image-state', $html, 'the note of 2.0.1 is gone' );
+		$this->assertStringNotContainsString( 'The list counts', $html );
 		$src = $this->settings_source();
-		$this->assertStringContainsString( 'wp_json_encode( Images::presets() )', $src );
-		$this->assertStringContainsString( 'list.insertBefore( row, fixed )', $src, 'a preset reorders the rows, the default image stays last' );
+		$this->assertStringNotContainsString( 'own_list', $src );
+		$this->assertStringNotContainsString( 'Images::presets()', $src );
+		$this->assertStringNotContainsString( 'imagePresets', $src );
 	}
 
-	public function test_the_list_says_whether_it_is_the_preset_or_an_own_list(): void {
-		$html = $this->stages_html();
-		$this->assertStringContainsString( 'id="fc-image-state"', $html );
-		$this->assertStringContainsString( 'The list matches the preset above.', $html, 'nothing stored, the preset applies' );
-		update_option( Images::MODE_OPTION, 'source_ai' );
-		update_option( Images::STAGES_OPTION, array( 'commons' => true, 'source' => true, 'ai' => true, 'focus' => true ) );
-		$html = $this->stages_html();
-		$this->assertStringContainsString( 'Own list: order or switches differ from the preset above. The list counts.', $html );
-		update_option( Images::STAGES_OPTION, Images::presets()['source_ai'] );
-		$this->assertStringContainsString( 'The list matches the preset above.', $this->stages_html(), 'the stored list is the preset again' );
-	}
-
-	public function test_the_presets_name_the_focus_image(): void {
+	public function test_the_modes_name_the_three_choices(): void {
 		$modes = Images::modes();
-		$this->assertStringContainsString( 'focus image', $modes['ai_first'] );
-		$this->assertStringContainsString( 'focus image', $modes['source_ai'] );
-		$this->assertStringNotContainsString( 'focus image', $modes['source'], 'the source-only preset leaves the focus stage out' );
+		$this->assertSame( 'as in the list', $modes['list'] );
+		$this->assertSame( 'always the default image', $modes['default'] );
+		$this->assertSame( 'no featured image', $modes['none'] );
 	}
 
-	public function test_the_note_follows_the_list_and_the_preset_in_the_browser(): void {
+	public function test_the_list_has_no_preset_comparison_in_the_browser(): void {
 		$js = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/admin-settings.js' );
-		$this->assertStringContainsString( 'fc-image-state', $js );
-		$this->assertStringContainsString( 'cfg.imagePresets', $js );
-		$src = $this->settings_source();
-		$this->assertStringContainsString( "'imagePresets' => Images::presets()", $src );
-		$this->assertStringContainsString( "'listOwn'", $src );
-		$this->assertStringContainsString( '$states[\'own\']', $src );
+		$this->assertStringContainsString( 'fc-image-stages', $js );
+		$this->assertStringNotContainsString( 'fc-image-state', $js );
+		$this->assertStringNotContainsString( 'cfg.imagePresets', $js );
 	}
 
 	public function test_the_breaking_tab_offers_all_word_lists(): void {
