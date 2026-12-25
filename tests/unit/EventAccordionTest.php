@@ -51,16 +51,6 @@ namespace {
 			return '<img src="https://example.test/bild.jpg" alt=""' . $style . '>';
 		}
 	}
-	if ( ! function_exists( 'get_the_time' ) ) {
-		function get_the_time( $format = '', $post = null ) {
-			return 'c' === $format ? '2026-12-23T09:00:00+00:00' : '2026-12-23';
-		}
-	}
-	if ( ! function_exists( 'wp_date' ) ) {
-		function wp_date( $format, $timestamp = null, $timezone = null ) {
-			return '2026-12-23';
-		}
-	}
 	if ( ! function_exists( 'wp_get_post_terms' ) ) {
 		function wp_get_post_terms( $post_id = 0, $taxonomy = '', $args = array() ) {
 			return array();

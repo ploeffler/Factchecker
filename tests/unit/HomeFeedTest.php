@@ -60,27 +60,6 @@ namespace {
 			return $GLOBALS['fc_test_meta'][ $id ][ $key ] ?? '';
 		}
 	}
-	if ( ! function_exists( 'get_the_time' ) ) {
-		function get_the_time( $format = '', $post = null ) {
-			$id    = is_object( $post ) ? (int) $post->ID : (int) $post;
-			$value = $GLOBALS['fc_home_feed_times'][ $id ] ?? '2026-12-23 10:00:00';
-			if ( 'c' === $format ) {
-				return '2026-12-23T10:00:00+00:00';
-			}
-			if ( 'Y-m-d' === $format ) {
-				return substr( $value, 0, 10 );
-			}
-			if ( 'H:i' === $format ) {
-				return substr( $value, 11, 5 );
-			}
-			return $value;
-		}
-	}
-	if ( ! function_exists( 'wp_date' ) ) {
-		function wp_date( $format, $timestamp = null, $timezone = null ) {
-			return (string) ( $GLOBALS['fc_home_feed_today'] ?? '2026-12-23' );
-		}
-	}
 	if ( ! function_exists( 'get_the_category' ) ) {
 		function get_the_category( $post = 0 ) {
 			$id    = is_object( $post ) ? (int) $post->ID : (int) $post;
@@ -384,6 +363,7 @@ namespace Factchecker\Tests {
 						'title'    => '0',
 						'subtitle' => '0',
 						'date'     => '0',
+						'time'     => '0',
 					)
 				)
 			);
@@ -549,6 +529,30 @@ namespace Factchecker\Tests {
 			$this->assertStringContainsString( 'fc-feed-card__date', $with_time );
 			$this->assertStringNotContainsString( '>23.12.2026</time>', $with_time );
 			$this->assertStringContainsString( '>23.12.2026</time>', $without );
+		}
+
+		public function test_time_switch_alone_shows_the_hour_without_the_date(): void {
+			$GLOBALS['fc_home_feed_times'][1] = '2026-12-23 07:12:00';
+			$html = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => 1, 'cycle' => 'cards1', 'date' => '0' ) ) );
+
+			$this->assertStringContainsString( '<time class="fc-feed-card__date" datetime="2026-12-23T10:00:00+00:00">07:12</time>', $html );
+			$this->assertStringNotContainsString( '23.12.2026', $html );
+		}
+
+		public function test_date_switch_alone_shows_the_date_without_the_hour(): void {
+			$GLOBALS['fc_home_feed_times'][1] = '2026-12-23 07:12:00';
+			$html = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => 1, 'cycle' => 'cards1', 'time' => '0' ) ) );
+
+			$this->assertStringContainsString( '<time class="fc-feed-card__date" datetime="2026-12-23T10:00:00+00:00">23.12.2026</time>', $html );
+			$this->assertStringNotContainsString( '07:12', $html );
+		}
+
+		public function test_marker_ignores_an_empty_or_zero_event_id(): void {
+			$GLOBALS['fc_test_meta'][1]['_fc_event_id'] = '0';
+			$GLOBALS['fc_test_meta'][2]['_fc_event_id'] = '';
+			$html = HomeFeed::render_posts( self::posts( 2 ), HomeFeed::options( array( 'rows' => 2, 'cycle' => 'cards1,list1' ) ) );
+
+			$this->assertStringNotContainsString( '__auto', $html );
 		}
 
 		public function test_meta_line_parts_follow_the_switches(): void {

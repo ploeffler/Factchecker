@@ -42,6 +42,33 @@ if ( ! function_exists( 'wp_parse_url' ) ) {
 		return parse_url( $url, $component );
 	}
 }
+if ( ! function_exists( 'get_the_time' ) ) {
+	function get_the_time( $format = '', $post = null ) {
+		$id    = is_object( $post ) ? (int) $post->ID : (int) $post;
+		$value = $GLOBALS['fc_home_feed_times'][ $id ] ?? '2026-12-23 10:00:00';
+		if ( 'c' === $format ) {
+			return '2026-12-23T10:00:00+00:00';
+		}
+		if ( 'Y-m-d' === $format ) {
+			return substr( $value, 0, 10 );
+		}
+		if ( 'H:i' === $format ) {
+			return substr( $value, 11, 5 );
+		}
+		if ( '' === $format ) {
+			return $value;
+		}
+		return gmdate( (string) $format, (int) strtotime( $value ) );
+	}
+}
+if ( ! function_exists( 'wp_date' ) ) {
+	function wp_date( $format, $timestamp = null, $timezone = null ) {
+		if ( null === $timestamp ) {
+			return (string) ( $GLOBALS['fc_home_feed_today'] ?? '2026-12-23' );
+		}
+		return gmdate( (string) $format, (int) $timestamp );
+	}
+}
 if ( ! function_exists( 'wp_json_encode' ) ) {
 	function wp_json_encode( $data, $flags = 0, $depth = 512 ) {
 		return json_encode( $data, $flags, $depth );
