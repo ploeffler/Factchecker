@@ -355,7 +355,17 @@ final class HomeFeed {
 			$parts[] = '<span class="' . $class . '__auto">' . esc_html__( 'Created automatically', 'cross-source-fact-check' ) . '</span>';
 		}
 
-		$text = self::when_text( $post, $opt, $kind );
+		$date = self::shows( $opt, 'date', $kind );
+		$time = self::shows( $opt, 'time', $kind );
+		if ( $date && $time ) {
+			$text = PostMeta::when( $post );
+		} elseif ( $date ) {
+			$text = (string) get_the_date( '', $post );
+		} elseif ( $time ) {
+			$text = PostMeta::clock( $post );
+		} else {
+			$text = '';
+		}
 		if ( '' !== $text ) {
 			$parts[] = '<time class="' . $class . '__date" datetime="' . esc_attr( PostMeta::iso( $post ) ) . '">' . esc_html( $text ) . '</time>';
 		}
@@ -373,23 +383,6 @@ final class HomeFeed {
 
 		$tag = 'list' === $kind ? 'span' : 'p';
 		return '<' . $tag . ' class="' . $class . '__meta">' . implode( ' · ', $parts ) . '</' . $tag . '>';
-	}
-
-	/**
-	 * Date part of the meta line. Date and hour have a switch of their own: with both
-	 * on, today shows only the hour and older posts date and hour; with one on, only
-	 * that part.
-	 *
-	 * @param \WP_Post            $post Article.
-	 * @param array<string,mixed> $opt  Options.
-	 * @param string              $kind Kind of the row: cards or list.
-	 */
-	private static function when_text( \WP_Post $post, array $opt, string $kind ): string {
-		$date = self::shows( $opt, 'date', $kind ) ? (string) get_the_date( '', $post ) : '';
-		if ( ! self::shows( $opt, 'time', $kind ) ) {
-			return trim( $date );
-		}
-		return PostMeta::time_text( $date, PostMeta::clock( $post ), PostMeta::is_today( $post ) );
 	}
 
 	/**
