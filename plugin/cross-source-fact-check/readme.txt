@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,15 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.2 =
+* New: the navigation has the tab "Quellen & Ordner" (sources and folders together); the tab "Ordner" is gone from the top bar, the folders stay in the left menu and are linked from the sources page. The top bar is now: Events, Sources & Folders, Import / Export, Connections, Costs, Settings.
+* New: the sources and folders pages show the same logo title as the other tabs.
+* New: the person rule for images (public role only) has a switch in the settings, off by default. It runs only with a documented legal review reference in the settings.
+* New: the focus topic description is updated automatically when new events are added (at most once a day, off by default for manual text; switches globally and per focus topic).
+* New: the start page grid shows the meta line (time, "Created automatically", source or folder) with switches `time`, `auto` and `source`.
+* Fixed: the feature image of focus topic variants A, B and C has the same size; two to three sentences of the summary show under the title.
+* Fixed: the image preset for post images has the three choices "as listed", "the default image" and "no image".
 
 = 2.0.1 =
 * New: cards and list rows of the start page grid (`[factchecker_home_feed]` and the block `factchecker/home-feed`) show the meta line of a post: the marker "Created automatically" for posts the plugin created, the time (today only the hour, older posts date and hour) and the sections the post is filed in, comma-separated. The shortcode and the block take the switches `time`, `auto` and `source` (default on); `date` and `time` work independently.
@@ -354,6 +363,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Navigation: the tab "Ordner" moves into "Quellen & Ordner". Nothing else changes; the person rule for images stays off until you switch it on in the settings with a documented legal review.
 
 = 2.0.1 =
 Alert sources count as breaking news from a severity you set per source, and alerts disappear when their `expires` time has passed. Limits per connection are set in the unit of the provider (calls, credits, tokens, USD) with a new page "Costs", the settings tab "Breaking news" edits all trigger lists, the source evaluation groups by domain, events show their position as text, the REST API delivers the source fields, and the repair preview runs per AJAX. The core areas of the backend have a common design for light and dark. The database is updated automatically to version 13 (two columns on `articles`); existing posts and checks stay readable. The new texts are AI translations in every language and can be reviewed by a native speaker.
