@@ -827,6 +827,21 @@ table.fc-rights.striped tbody tr:nth-child(odd),
 	color: var(--fc-accent-strong);
 }
 
+/* Folders share the source area; the link to their screen sits under the bar (#489). */
+.fc-nav__more {
+	margin: -8px 0 14px;
+}
+
+.fc-nav__more a {
+	color: var(--fc-text-muted);
+	font-size: 12px;
+}
+
+.fc-nav__more a:hover,
+.fc-nav__more a:focus {
+	color: var(--fc-accent-strong);
+}
+
 @media (max-width: 782px) {
 	.fc-nav__note {
 		margin-left: 0;
