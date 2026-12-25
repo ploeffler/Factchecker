@@ -1237,6 +1237,32 @@ final class Images {
 	}
 
 	/**
+	 * Status of each stage of a recorded run: taken, the reason it was skipped, or not reached.
+	 *
+	 * @param array<string,mixed> $decision Decision as stored.
+	 * @return array<string,string>
+	 */
+	public static function decision_table( array $decision ): array {
+		$chosen = (string) ( $decision['chosen'] ?? '' );
+		$order  = (array) ( $decision['order'] ?? array() );
+		$why    = (array) ( $decision['reasons'] ?? array() );
+		$out    = array();
+		foreach ( self::stage_keys() as $stage ) {
+			if ( $chosen === $stage ) {
+				$status = __( 'taken', 'cross-source-fact-check' );
+			} elseif ( ! empty( $why[ $stage ] ) ) {
+				$status = (string) $why[ $stage ];
+			} elseif ( ! in_array( $stage, $order, true ) ) {
+				$status = __( 'not in the list', 'cross-source-fact-check' );
+			} else {
+				$status = __( 'not reached', 'cross-source-fact-check' );
+			}
+			$out[ $stage ] = $status;
+		}
+		return $out;
+	}
+
+	/**
 	 * Search terms for Commons, or none for people without a public role and for
 	 * violence topics. A public person may be searched by name; with a title the
 	 * protected groups (victims, suspects, minors, missing persons) stay excluded.
@@ -1309,7 +1335,8 @@ final class Images {
 		$source     = ! self::person_topic( $title ) && null !== self::pick( $articles );
 		$queries    = self::commons_queries( $details, $title );
 		$commons    = self::commons_hit( $queries );
-		$plan       = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0, $commons, $restricted );
+		$focus      = ! $restricted && null !== self::focus_image( $post_id );
+		$plan       = self::plan( self::mode(), $source, $ai_able, self::default_id() > 0, $commons, $restricted, $focus );
 		return array(
 			'plan'          => $plan,
 			'topic_blocked' => ! $suitable && ! $source && ! $commons,

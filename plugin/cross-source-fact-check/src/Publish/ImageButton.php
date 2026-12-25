@@ -123,7 +123,7 @@ final class ImageButton {
 		$confirm  = isset( $_GET['confirm'] ) && '1' === $_GET['confirm']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$reasons  = self::blockers( $id, $event );
 		if ( ! $confirm && $reasons ) {
-			self::explain( $id, $reasons );
+			self::explain( $id, $event, $reasons );
 			return;
 		}
 		Images::ensure( $id, $event, $override, true, $override );
@@ -137,7 +137,7 @@ final class ImageButton {
 	 * @param int                                                   $id      Post.
 	 * @param array<int,array{code:string,text:string,overridable:bool}> $reasons Reasons.
 	 */
-	private static function explain( int $id, array $reasons ): void {
+	private static function explain( int $id, int $event_id, array $reasons ): void {
 		$base = array(
 			'action'   => self::ACTION,
 			'post'     => $id,
@@ -150,7 +150,24 @@ final class ImageButton {
 		foreach ( $reasons as $r ) {
 			echo '<li>' . esc_html( $r['text'] ) . ( $r['overridable'] ? ' <em>(' . esc_html__( 'can be overruled', 'cross-source-fact-check' ) . ')</em>' : '' ) . '</li>';
 		}
-		echo '</ul></details><p>';
+		echo '</ul></details>';
+		$route = $event_id ? Images::route( $id, $event_id ) : null;
+		if ( $route ) {
+			echo '<p>' . esc_html( sprintf( /* translators: %s: stage name or default image */ __( 'Next run would take: %s', 'cross-source-fact-check' ), $route['plan'] ) ) . '</p>';
+		}
+		$decision = Images::decision( $id );
+		if ( $decision ) {
+			$names = Images::stage_names();
+			echo '<h2>' . esc_html__( 'Last run', 'cross-source-fact-check' ) . '</h2><table class="widefat striped"><tbody>';
+			foreach ( Images::decision_table( $decision ) as $stage => $status ) {
+				echo '<tr><td>' . esc_html( (string) ( $names[ $stage ] ?? $stage ) ) . '</td><td>' . esc_html( $status ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+			if ( ! empty( $decision['prompt'] ) ) {
+				echo '<details><summary>' . esc_html__( 'AI prompt', 'cross-source-fact-check' ) . '</summary><pre style="white-space:pre-wrap">' . esc_html( (string) $decision['prompt'] ) . '</pre></details>';
+			}
+		}
+		echo '<p>';
 		echo '<a class="button button-primary" href="' . esc_url( admin_url( 'admin-post.php?' . http_build_query( $base ) ) ) . '">' . esc_html__( 'Try without overruling', 'cross-source-fact-check' ) . '</a> ';
 		if ( $can ) {
 			echo '<a class="button" href="' . esc_url( admin_url( 'admin-post.php?' . http_build_query( $base + array( 'override' => 1 ) ) ) ) . '">' . esc_html__( 'Overrule the soft reasons and try', 'cross-source-fact-check' ) . '</a>';
