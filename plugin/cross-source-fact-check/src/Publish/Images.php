@@ -426,6 +426,38 @@ final class Images {
 		add_filter( 'post_thumbnail_html', array( self::class, 'credit' ), 10, 5 );
 		add_filter( 'wp_get_attachment_caption', array( self::class, 'hide_stored_caption' ), 10, 2 );
 		add_action( 'before_delete_post', array( self::class, 'cleanup' ) );
+		add_action( 'rest_api_init', array( self::class, 'register_diagnosis_route' ) );
+	}
+
+	/**
+	 * GET /wp-json/factchecker/v1/image-route/{post_id}: read-only diagnosis of the
+	 * image choice of one post. Nothing is downloaded, generated, saved or logged;
+	 * it reports only how route() would choose the stages.
+	 */
+	public static function register_diagnosis_route(): void {
+		register_rest_route(
+			'factchecker/v1',
+			'/image-route/(?P<post_id>\d+)',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => static fn(): bool => current_user_can( 'edit_posts' ),
+				'callback'            => static function ( \WP_REST_Request $request ) {
+					$post_id  = (int) $request['post_id'];
+					$event_id = (int) get_post_meta( $post_id, '_fc_event_id', true );
+					return array(
+						'post_id'       => $post_id,
+						'mode'          => self::mode(),
+						'event_id'      => $event_id,
+						'route'         => $event_id ? self::route( $post_id, $event_id ) : null,
+						'focus_image'   => null !== self::focus_image( $post_id ),
+						'ai_ready'      => self::ai_ready(),
+						'badge'         => Badge::available(),
+						'default_id'    => self::default_id(),
+						'current_thumb' => (int) get_post_thumbnail_id( $post_id ),
+					);
+				},
+			)
+		);
 	}
 
 	/**
