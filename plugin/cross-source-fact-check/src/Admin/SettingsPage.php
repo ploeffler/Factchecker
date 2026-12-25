@@ -945,7 +945,7 @@ final class SettingsPage {
 	 * Tab "Focus topics": explanation and the focus topics with their numbers.
 	 */
 	private static function tab_focus(): void {
-		echo '<p class="description">' . esc_html__( 'A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug="…"], the running ones with [factchecker_focus_running].', 'cross-source-fact-check' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug="…"], the running ones with [factchecker_focus_running]. The attribute visible="0" (the default) shows all events in one table, a positive number puts the rest into an accordion.', 'cross-source-fact-check' ) . '</p>';
 		echo '<p><a class="button" href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=' . \Factchecker\Focus\Focus::TAXONOMY ) ) . '">' . esc_html__( 'Manage focus topics', 'cross-source-fact-check' ) . '</a> <a href="' . esc_url( admin_url( 'admin.php?' . \Factchecker\Publish\Repair::SETTINGS_QUERY ) ) . '">' . esc_html__( 'Assign existing posts by the rules (preview first)', 'cross-source-fact-check' ) . '</a></p>';
 		self::part_start( false );
 		self::number_row( Menu::MAX_OPTION, self::numbers()[ Menu::MAX_OPTION ], self::numbers()[ Menu::MAX_OPTION ][3] );

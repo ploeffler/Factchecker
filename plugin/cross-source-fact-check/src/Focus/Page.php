@@ -26,11 +26,6 @@ final class Page {
 	private const MAX_POSTS = 300;
 
 	/**
-	 * Events shown above the accordion in the block (layout B).
-	 */
-	private const VISIBLE_EVENTS = 3;
-
-	/**
 	 * Hooks.
 	 */
 	public static function register(): void {
@@ -55,17 +50,21 @@ final class Page {
 				'style'           => Frontend::STYLE,
 				'render_callback' => array( self::class, 'render' ),
 				'attributes'      => array(
-					'slug'   => array(
+					'slug'    => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'count'  => array(
+					'count'   => array(
 						'type'    => 'number',
-						'default' => 20,
+						'default' => 50,
 					),
-					'design' => array(
+					'design'  => array(
 						'type'    => 'string',
 						'default' => 'b',
+					),
+					'visible' => array(
+						'type'    => 'number',
+						'default' => 0,
 					),
 				),
 			)
@@ -270,36 +269,58 @@ final class Page {
 	}
 
 	/**
-	 * Block and shortcode: header and timeline of one focus topic. Layout B is
-	 * rendered; the design choice is emitted as a class on the section.
+	 * Attributes of the block and shortcode: slug, count (total limit of events),
+	 * design and visible (rows above the accordion, 0 for all events without one).
 	 *
-	 * @param array|string $atts Attributes slug, count, design.
+	 * @param array<string,mixed>|string $atts Attributes.
+	 * @return array{slug:string,count:int,design:string,visible:int}
 	 */
-	public static function render( $atts = array() ): string {
+	public static function atts( $atts ): array {
 		$atts = array_merge(
 			array(
-				'slug'   => '',
-				'count'  => 20,
-				'design' => 'b',
+				'slug'    => '',
+				'count'   => 20,
+				'design'  => 'b',
+				'visible' => 0,
 			),
 			is_array( $atts ) ? $atts : array()
 		);
-		$term = get_term_by( 'slug', sanitize_title( (string) $atts['slug'] ), Focus::TAXONOMY );
+		return array(
+			'slug'    => (string) $atts['slug'],
+			'count'   => (int) $atts['count'],
+			'design'  => self::design( $atts ),
+			'visible' => max( 0, (int) $atts['visible'] ),
+		);
+	}
+
+	/**
+	 * Block and shortcode: header and timeline of one focus topic. Layout B is
+	 * rendered; the design choice is emitted as a class on the section.
+	 *
+	 * Shortcode [factchecker_focus slug="ukraine-krieg" count="20" design="a|b|c" visible="0"]:
+	 * count is the total limit of events, visible the number of rows above the
+	 * accordion, 0 (the default) shows every event without an accordion.
+	 *
+	 * @param array|string $atts Attributes slug, count, design, visible.
+	 */
+	public static function render( $atts = array() ): string {
+		$atts = self::atts( $atts );
+		$term = get_term_by( 'slug', sanitize_title( $atts['slug'] ), Focus::TAXONOMY );
 		if ( ! $term instanceof \WP_Term ) {
 			return '';
 		}
 		Frontend::enqueue();
 		list( $lead, $rest ) = self::summary_parts( (string) $term->description );
-		$html                = '<section class="fc-focus fc-focus--' . esc_attr( self::design( $atts ) ) . '">' . self::block_header( $term, $lead );
+		$html                = '<section class="fc-focus fc-focus--' . esc_attr( $atts['design'] ) . '">' . self::block_header( $term, $lead );
 		if ( '' !== $rest ) {
 			$html .= '<div class="fc-focus-description">' . wp_kses_post( wpautop( $rest ) ) . '</div>';
 		}
 		$html .= EventList::render(
 			array(
-				'count'   => (int) $atts['count'],
+				'count'   => $atts['count'],
 				'filters' => true,
 				'focus'   => $term->slug,
-				'visible' => self::VISIBLE_EVENTS,
+				'visible' => $atts['visible'],
 			)
 		);
 		$html .= '<p><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html__( 'Open the focus topic page', 'cross-source-fact-check' ) . '</a></p>';
@@ -320,11 +341,12 @@ final class Page {
 	}
 
 	/**
-	 * Header of the block in layout B: small picture on the left, title and the
-	 * first sentence of the summary on the right. The status line is left out.
+	 * Header of the block: picture, title and the opening two to three sentences of
+	 * the summary. The status line is left out. Layouts B and C place the picture
+	 * beside the text, layout A above it (see the stylesheet).
 	 *
 	 * @param \WP_Term $term Focus topic.
-	 * @param string   $lead First sentence of the summary, empty if there is none.
+	 * @param string   $lead Opening sentences of the summary, empty if there is none.
 	 */
 	private static function block_header( \WP_Term $term, string $lead ): string {
 		$image = self::image_url( $term );
@@ -340,12 +362,13 @@ final class Page {
 	}
 
 	/**
-	 * First sentence of a summary and the rest. A text with HTML stays whole, so a
-	 * lead never carries a broken tag; then no lead is shown and the whole summary
-	 * stays below unchanged.
+	 * Opening two to three sentences of a summary and the rest. Short texts keep
+	 * every sentence they have, so nothing is cut off. A text with HTML stays
+	 * whole, so a lead never carries a broken tag; then no lead is shown and the
+	 * whole summary stays below unchanged.
 	 *
 	 * @param string $text Summary, usually the description of the focus topic.
-	 * @return array{0:string,1:string} First sentence and the rest.
+	 * @return array{0:string,1:string} Opening sentences and the rest.
 	 */
 	public static function summary_parts( string $text ): array {
 		$text = trim( $text );
@@ -359,12 +382,18 @@ final class Page {
 		if ( 2 > count( $units ) ) {
 			return array( $text, '' );
 		}
-		$first  = rtrim( (string) $units[0], '.!?' );
-		$offset = '' === $first ? false : mb_strpos( $text, $first );
-		if ( false === $offset ) {
-			return array( $text, '' );
+		$take   = min( 3, count( $units ) );
+		$offset = 0;
+		$end    = 0;
+		for ( $i = 0; $i < $take; $i++ ) {
+			$sentence = rtrim( (string) $units[ $i ], '.!?' );
+			$found    = '' === $sentence ? false : mb_strpos( $text, $sentence, $offset );
+			if ( false === $found ) {
+				return array( $text, '' );
+			}
+			$offset = $found + mb_strlen( $sentence );
+			$end    = $offset;
 		}
-		$end   = $offset + mb_strlen( $first );
 		$total = mb_strlen( $text );
 		while ( $end < $total && in_array( mb_substr( $text, $end, 1 ), array( '.', '!', '?' ), true ) ) {
 			++$end;
