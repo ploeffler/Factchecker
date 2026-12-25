@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.4 =
+* New: the page "Create image" shows the image choice of the post, and the focus stage is counted in the route (#513).
 
 = 2.0.3 =
 * Fixed: the tab "Work areas" in the top bar of the backend is no longer empty.
@@ -367,6 +370,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.4 =
+A patch release: the Create image page shows the image choice and counts the focus stage. No setting changes.
 
 = 2.0.3 =
 A patch release: the empty top bar tab "Work areas" is fixed, and an image diagnosis route for editors is added. No setting changes.
