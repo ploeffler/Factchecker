@@ -54,6 +54,43 @@ namespace {
 			return 'c' === $format ? '2026-12-23T10:00:00+00:00' : '23.12.2026';
 		}
 	}
+	if ( ! function_exists( 'get_post_meta' ) ) {
+		function get_post_meta( $post, $key = '', $single = false ) {
+			$id = is_object( $post ) ? (int) $post->ID : (int) $post;
+			return $GLOBALS['fc_test_meta'][ $id ][ $key ] ?? '';
+		}
+	}
+	if ( ! function_exists( 'get_the_time' ) ) {
+		function get_the_time( $format = '', $post = null ) {
+			$id    = is_object( $post ) ? (int) $post->ID : (int) $post;
+			$value = $GLOBALS['fc_home_feed_times'][ $id ] ?? '2026-12-23 10:00:00';
+			if ( 'c' === $format ) {
+				return '2026-12-23T10:00:00+00:00';
+			}
+			if ( 'Y-m-d' === $format ) {
+				return substr( $value, 0, 10 );
+			}
+			if ( 'H:i' === $format ) {
+				return substr( $value, 11, 5 );
+			}
+			return $value;
+		}
+	}
+	if ( ! function_exists( 'wp_date' ) ) {
+		function wp_date( $format, $timestamp = null, $timezone = null ) {
+			return (string) ( $GLOBALS['fc_home_feed_today'] ?? '2026-12-23' );
+		}
+	}
+	if ( ! function_exists( 'get_the_category' ) ) {
+		function get_the_category( $post = 0 ) {
+			$id    = is_object( $post ) ? (int) $post->ID : (int) $post;
+			$terms = array();
+			foreach ( $GLOBALS['fc_home_feed_cats'][ $id ] ?? array() as $name ) {
+				$terms[] = (object) array( 'name' => $name );
+			}
+			return $terms;
+		}
+	}
 	if ( ! function_exists( 'wp_enqueue_style' ) ) {
 		function wp_enqueue_style( $handle, $src = '', $deps = array(), $ver = false, $media = 'all' ) {
 			$GLOBALS['fc_home_feed_styles'][] = $handle;
@@ -79,6 +116,7 @@ namespace {
 namespace Factchecker\Tests {
 
 	use Factchecker\Display\HomeFeed;
+	use Factchecker\Display\PostMeta;
 	use PHPUnit\Framework\TestCase;
 
 	final class HomeFeedTest extends TestCase {
@@ -92,6 +130,10 @@ namespace Factchecker\Tests {
 			$GLOBALS['fc_home_feed_titles']   = array();
 			$GLOBALS['fc_home_feed_excerpts'] = array();
 			$GLOBALS['fc_home_feed_styles']   = array();
+			$GLOBALS['fc_home_feed_cats']     = array();
+			$GLOBALS['fc_home_feed_times']    = array();
+			$GLOBALS['fc_home_feed_today']    = '2026-12-23';
+			$GLOBALS['fc_test_meta']          = array();
 		}
 
 		protected function tearDown(): void {
@@ -105,6 +147,10 @@ namespace Factchecker\Tests {
 				$GLOBALS['fc_home_feed_excerpts'],
 				$GLOBALS['fc_home_feed_styles'],
 				$GLOBALS['fc_home_feed_posts'],
+				$GLOBALS['fc_home_feed_cats'],
+				$GLOBALS['fc_home_feed_times'],
+				$GLOBALS['fc_home_feed_today'],
+				$GLOBALS['fc_test_meta'],
 				$GLOBALS['fc_attachments']
 			);
 		}
@@ -122,20 +168,33 @@ namespace Factchecker\Tests {
 			return $posts;
 		}
 
-		private static function card( int $id, bool $image = true, bool $title = true, bool $subtitle = false ): string {
+		private static function meta( string $class, string $tag, int $id, bool $auto = false, bool $source = false, bool $time = true ): string {
+			$parts = array();
+			if ( $auto ) {
+				$parts[] = '<span class="' . $class . '__auto">Created automatically</span>';
+			}
+			$text    = $time ? PostMeta::when( new \WP_Post( $id ) ) : '23.12.2026';
+			$parts[] = '<time class="' . $class . '__date" datetime="2026-12-23T10:00:00+00:00">' . $text . '</time>';
+			if ( $source ) {
+				$parts[] = '<span class="' . $class . '__source">' . implode( ', ', $GLOBALS['fc_home_feed_cats'][ $id ] ?? array() ) . '</span>';
+			}
+			return '<' . $tag . ' class="' . $class . '__meta">' . implode( ' · ', $parts ) . '</' . $tag . '>';
+		}
+
+		private static function card( int $id, bool $image = true, bool $title = true, bool $subtitle = false, bool $auto = false, bool $source = false, bool $time = true ): string {
 			$link  = 'https://site.example/?p=' . $id;
 			$html  = '<article class="fc-feed-card">';
 			$html .= $image ? '<a class="fc-feed-card__media" href="' . $link . '"><img src="https://example.test/bild.jpg" alt=""></a>' : '';
 			$html .= $title ? '<h3 class="fc-feed-card__title"><a href="' . $link . '">Titel</a></h3>' : '';
 			$html .= $subtitle ? '<p class="fc-feed-card__sub">Teaser</p>' : '';
-			$html .= '<time class="fc-feed-card__date" datetime="2026-12-23T10:00:00+00:00">23.12.2026</time></article>';
-			return $html;
+			$html .= self::meta( 'fc-feed-card', 'p', $id, $auto, $source, $time );
+			return $html . '</article>';
 		}
 
-		private static function item( int $id, bool $title = true, bool $subtitle = true ): string {
+		private static function item( int $id, bool $title = true, bool $subtitle = true, bool $auto = false, bool $source = false, bool $time = true ): string {
 			$html  = '<li>';
 			$html .= $title ? '<a class="fc-feed-list__title" href="https://site.example/?p=' . $id . '">Titel</a>' : '';
-			$html .= '<span class="fc-feed-list__date">23.12.2026</span>';
+			$html .= self::meta( 'fc-feed-list', 'span', $id, $auto, $source, $time );
 			$html .= $subtitle ? '<span class="fc-feed-list__sub">Teaser</span>' : '';
 			return $html . '</li>';
 		}
@@ -149,6 +208,9 @@ namespace Factchecker\Tests {
 			$this->assertTrue( $opt['title'] );
 			$this->assertSame( 'auto', $opt['subtitle'] );
 			$this->assertTrue( $opt['date'] );
+			$this->assertTrue( $opt['time'], 'the hour shows by default' );
+			$this->assertTrue( $opt['auto'], 'the marker of an automatically created post shows by default' );
+			$this->assertTrue( $opt['source'], 'the source and folder line shows by default' );
 			$this->assertSame( '', $opt['ressort'] );
 			$this->assertSame( '', $opt['focus'] );
 		}
@@ -263,7 +325,7 @@ namespace Factchecker\Tests {
 			$this->assertArrayNotHasKey( 'tax_query', $args );
 		}
 
-		public function test_default_feed_renders_the_old_three_rows_unchanged(): void {
+		public function test_default_feed_renders_the_rows_with_the_meta_line(): void {
 			$html     = HomeFeed::render_posts( self::posts( 12 ), HomeFeed::options( array() ) );
 			$expected = '<div class="fc-feed">';
 			$expected .= '<div class="fc-feed-row fc-feed-row--three">' . self::card( 1 ) . self::card( 2 ) . self::card( 3 ) . '</div>';
@@ -355,7 +417,7 @@ namespace Factchecker\Tests {
 
 		public function test_image_off_leaves_the_card_without_media(): void {
 			$html = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => '1', 'cycle' => 'cards1', 'image' => '0' ) ) );
-			$this->assertSame( '<div class="fc-feed"><div class="fc-feed-row fc-feed-row--three"><article class="fc-feed-card"><h3 class="fc-feed-card__title"><a href="https://site.example/?p=1">Titel</a></h3><time class="fc-feed-card__date" datetime="2026-12-23T10:00:00+00:00">23.12.2026</time></article></div></div>', $html );
+			$this->assertSame( '<div class="fc-feed"><div class="fc-feed-row fc-feed-row--three">' . self::card( 1, false ) . '</div></div>', $html );
 		}
 
 		public function test_article_without_thumbnail_has_no_media_block(): void {
@@ -401,6 +463,9 @@ namespace Factchecker\Tests {
 					'title'    => '1',
 					'subtitle' => '1',
 					'date'     => '1',
+					'time'     => '1',
+					'auto'     => '1',
+					'source'   => '1',
 					'ressort'  => '',
 					'focus'    => '',
 				)
@@ -415,6 +480,9 @@ namespace Factchecker\Tests {
 					'title'    => true,
 					'subtitle' => true,
 					'date'     => true,
+					'time'     => true,
+					'auto'     => true,
+					'source'   => true,
 					'ressort'  => '',
 					'focus'    => '',
 				)
@@ -427,6 +495,85 @@ namespace Factchecker\Tests {
 			$GLOBALS['fc_home_feed_posts'] = array();
 			$this->assertSame( '', HomeFeed::render() );
 			$this->assertSame( '', HomeFeed::render( array( 'rows' => '3' ) ) );
+		}
+
+		public function test_meta_line_marks_an_automatically_created_post_in_card_and_list(): void {
+			$GLOBALS['fc_test_meta'][1]['_fc_event_id'] = 42;
+			$GLOBALS['fc_test_meta'][2]['_fc_event_id'] = 42;
+			$html = HomeFeed::render_posts( self::posts( 2 ), HomeFeed::options( array( 'rows' => 2, 'cycle' => 'cards1,list1' ) ) );
+
+			$this->assertStringContainsString( '<span class="fc-feed-card__auto">Created automatically</span>', $html );
+			$this->assertStringContainsString( '<span class="fc-feed-list__auto">Created automatically</span>', $html );
+		}
+
+		public function test_meta_line_leaves_the_marker_out_for_a_post_written_by_hand(): void {
+			$html = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => 1, 'cycle' => 'cards1' ) ) );
+
+			$this->assertStringNotContainsString( '__auto', $html );
+		}
+
+		public function test_meta_line_lists_the_sections_as_source_and_folder(): void {
+			$sections = array( 'Landkreis Mecklenburgische Seenplatte', 'Papenbergstrasse', 'Polizei', 'Waren (Müritz)' );
+			$GLOBALS['fc_home_feed_cats'][1] = $sections;
+			$GLOBALS['fc_home_feed_cats'][2] = $sections;
+			$html = HomeFeed::render_posts( self::posts( 2 ), HomeFeed::options( array( 'rows' => 2, 'cycle' => 'cards1,list1' ) ) );
+			$text = implode( ', ', $sections );
+
+			$this->assertStringContainsString( '<span class="fc-feed-card__source">' . $text . '</span>', $html );
+			$this->assertStringContainsString( '<span class="fc-feed-list__source">' . $text . '</span>', $html );
+		}
+
+		public function test_meta_line_keeps_the_order_marker_time_source(): void {
+			$GLOBALS['fc_test_meta'][1]['_fc_event_id'] = 42;
+			$GLOBALS['fc_home_feed_cats'][1] = array( 'Polizei', 'Waren (Müritz)' );
+			$html = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => 1, 'cycle' => 'cards1' ) ) );
+
+			$this->assertMatchesRegularExpression(
+				'/<p class="fc-feed-card__meta"><span class="fc-feed-card__auto">Created automatically<\/span> · <time class="fc-feed-card__date"[^>]*>[^<]*<\/time> · <span class="fc-feed-card__source">Polizei, Waren \(Müritz\)<\/span><\/p>/',
+				$html
+			);
+		}
+
+		public function test_meta_line_shows_only_the_time_for_today_and_date_and_time_before(): void {
+			$this->assertSame( '07:12', PostMeta::time_text( '23.12.2026', '07:12', true ) );
+			$this->assertSame( '23.12.2026, 07:12', PostMeta::time_text( '23.12.2026', '07:12', false ) );
+			$this->assertSame( '07:12', PostMeta::time_text( '', '07:12', false ) );
+			$this->assertSame( '23.12.2026', PostMeta::time_text( '23.12.2026', '', false ) );
+		}
+
+		public function test_time_switch_turns_the_hour_off_but_keeps_the_date(): void {
+			$with_time = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => 1, 'cycle' => 'cards1' ) ) );
+			HomeFeed::reset();
+			$without = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => 1, 'cycle' => 'cards1', 'time' => '0' ) ) );
+
+			$this->assertStringContainsString( 'fc-feed-card__date', $with_time );
+			$this->assertStringNotContainsString( '>23.12.2026</time>', $with_time );
+			$this->assertStringContainsString( '>23.12.2026</time>', $without );
+		}
+
+		public function test_meta_line_parts_follow_the_switches(): void {
+			$GLOBALS['fc_test_meta'][1]['_fc_event_id'] = 42;
+			$GLOBALS['fc_home_feed_cats'][1] = array( 'Politik' );
+			$html = HomeFeed::render_posts( self::posts( 2 ), HomeFeed::options( array( 'rows' => 2, 'cycle' => 'cards1,list1', 'auto' => '0', 'source' => '0', 'time' => '0' ) ) );
+
+			$this->assertStringNotContainsString( '__auto', $html );
+			$this->assertStringNotContainsString( '__source', $html );
+			$this->assertStringContainsString( '>23.12.2026</time>', $html );
+		}
+
+		public function test_meta_line_is_left_out_when_all_its_parts_are_off(): void {
+			$GLOBALS['fc_test_meta'][1]['_fc_event_id'] = 42;
+			$GLOBALS['fc_home_feed_cats'][1] = array( 'Politik' );
+			$html = HomeFeed::render_posts( self::posts( 1 ), HomeFeed::options( array( 'rows' => 1, 'cycle' => 'cards1', 'date' => '0', 'time' => '0', 'auto' => '0', 'source' => '0' ) ) );
+
+			$this->assertStringNotContainsString( '__meta', $html );
+			$this->assertStringContainsString( '<article class="fc-feed-card">', $html );
+		}
+
+		public function test_folders_returns_the_category_names(): void {
+			$GLOBALS['fc_home_feed_cats'][7] = array( 'Polizei', '', 'Waren (Müritz)' );
+
+			$this->assertSame( array( 'Polizei', 'Waren (Müritz)' ), PostMeta::folders( new \WP_Post( 7 ) ) );
 		}
 
 		public function test_stylesheet_is_loaded_once_articles_are_shown(): void {

@@ -30,7 +30,9 @@ final class HomeFeed {
 	 * cycle lists the rows in their order, e.g. "cards3,list5,cards4": cards or list plus the
 	 * number per row. image applies to card rows, columns to card rows alone (0 is automatic,
 	 * the look of the default feed). subtitle "auto" keeps the look of the default feed:
-	 * lists show the excerpt, cards do not.
+	 * lists show the excerpt, cards do not. date, time, auto and source build the meta line:
+	 * the date, the hour beside it, the marker of an automatically created post and the
+	 * sections the post is filed in.
 	 *
 	 * @var array<string,array{type:string,default:int|string|bool}>
 	 */
@@ -60,6 +62,18 @@ final class HomeFeed {
 			'default' => 'auto',
 		),
 		'date'     => array(
+			'type'    => 'boolean',
+			'default' => true,
+		),
+		'time'     => array(
+			'type'    => 'boolean',
+			'default' => true,
+		),
+		'auto'     => array(
+			'type'    => 'boolean',
+			'default' => true,
+		),
+		'source'   => array(
 			'type'    => 'boolean',
 			'default' => true,
 		),
@@ -128,6 +142,9 @@ final class HomeFeed {
 			'title'    => self::flag( $atts['title'] ?? self::FIELDS['title']['default'], true ),
 			'subtitle' => self::subtitle( $atts['subtitle'] ?? self::FIELDS['subtitle']['default'] ),
 			'date'     => self::flag( $atts['date'] ?? self::FIELDS['date']['default'], true ),
+			'time'     => self::flag( $atts['time'] ?? self::FIELDS['time']['default'], true ),
+			'auto'     => self::flag( $atts['auto'] ?? self::FIELDS['auto']['default'], true ),
+			'source'   => self::flag( $atts['source'] ?? self::FIELDS['source']['default'], true ),
 			'ressort'  => sanitize_title( (string) ( $atts['ressort'] ?? '' ) ),
 			'focus'    => sanitize_title( (string) ( $atts['focus'] ?? '' ) ),
 		);
@@ -187,13 +204,12 @@ final class HomeFeed {
 	public static function query_args( array $opt ): array {
 		$plan = self::plan( $opt );
 		$args = array(
-			'post_type'              => 'post',
-			'post_status'            => 'publish',
-			'posts_per_page'         => max( 1, array_sum( array_column( $plan, 'count' ) ) ),
-			'no_found_rows'          => true,
-			'update_post_term_cache' => false,
-			'orderby'                => 'date',
-			'order'                  => 'DESC',
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => max( 1, array_sum( array_column( $plan, 'count' ) ) ),
+			'no_found_rows'  => true,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
 		);
 		if ( '' !== $opt['ressort'] ) {
 			$args['category_name'] = (string) $opt['ressort'];
@@ -283,10 +299,8 @@ final class HomeFeed {
 		if ( self::shows( $opt, 'title', 'list' ) ) {
 			$item .= '<a class="fc-feed-list__title" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a>';
 		}
-		if ( self::shows( $opt, 'date', 'list' ) ) {
-			$item .= '<span class="fc-feed-list__date">' . esc_html( get_the_date( '', $post ) ) . '</span>';
-		}
-		$sub = self::excerpt( $post );
+		$item .= self::meta( $post, $opt, 'list' );
+		$sub   = self::excerpt( $post );
 		if ( '' !== $sub && self::shows( $opt, 'subtitle', 'list' ) ) {
 			$item .= '<span class="fc-feed-list__sub">' . esc_html( $sub ) . '</span>';
 		}
@@ -320,17 +334,52 @@ final class HomeFeed {
 		if ( '' !== $sub && self::shows( $opt, 'subtitle', 'cards' ) ) {
 			$html .= '<p class="fc-feed-card__sub">' . esc_html( $sub ) . '</p>';
 		}
-		if ( self::shows( $opt, 'date', 'cards' ) ) {
-			$html .= '<time class="fc-feed-card__date" datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( get_the_date( '', $post ) ) . '</time>';
-		}
+		$html .= self::meta( $post, $opt, 'cards' );
 		return '<article class="fc-feed-card">' . $html . '</article>';
+	}
+
+	/**
+	 * Meta line of an entry: marker of an automatically created post, time and the
+	 * sections the post is filed in. The parts follow the options; empty parts are
+	 * left out, and a line without parts is left out as a whole.
+	 *
+	 * @param \WP_Post            $post Article.
+	 * @param array<string,mixed> $opt  Options.
+	 * @param string              $kind Kind of the row: cards or list.
+	 */
+	private static function meta( \WP_Post $post, array $opt, string $kind ): string {
+		$class = esc_attr( 'list' === $kind ? 'fc-feed-list' : 'fc-feed-card' );
+		$parts = array();
+
+		if ( self::shows( $opt, 'auto', $kind ) && PostMeta::automatic( $post ) ) {
+			$parts[] = '<span class="' . $class . '__auto">' . esc_html__( 'Created automatically', 'cross-source-fact-check' ) . '</span>';
+		}
+
+		if ( self::shows( $opt, 'date', $kind ) ) {
+			$text    = self::shows( $opt, 'time', $kind ) ? PostMeta::when( $post ) : (string) get_the_date( '', $post );
+			$parts[] = '<time class="' . $class . '__date" datetime="' . esc_attr( PostMeta::iso( $post ) ) . '">' . esc_html( $text ) . '</time>';
+		}
+
+		if ( self::shows( $opt, 'source', $kind ) ) {
+			$folders = PostMeta::folders( $post );
+			if ( array() !== $folders ) {
+				$parts[] = '<span class="' . $class . '__source">' . esc_html( implode( ', ', $folders ) ) . '</span>';
+			}
+		}
+
+		if ( array() === $parts ) {
+			return '';
+		}
+
+		$tag = 'list' === $kind ? 'span' : 'p';
+		return '<' . $tag . ' class="' . $class . '__meta">' . implode( ' · ', $parts ) . '</' . $tag . '>';
 	}
 
 	/**
 	 * Whether one part of an entry is visible; subtitle "auto" follows the look of the default feed.
 	 *
 	 * @param array<string,mixed> $opt  Options.
-	 * @param string              $part image, title, subtitle or date.
+	 * @param string              $part image, title, subtitle, date, time, auto or source.
 	 * @param string              $kind Kind of the row: cards or list.
 	 */
 	private static function shows( array $opt, string $part, string $kind ): bool {

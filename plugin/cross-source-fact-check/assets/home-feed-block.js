@@ -27,6 +27,9 @@
 			title: { type: 'boolean', default: true },
 			subtitle: { type: 'string', default: 'auto' },
 			date: { type: 'boolean', default: true },
+			time: { type: 'boolean', default: true },
+			auto: { type: 'boolean', default: true },
+			source: { type: 'boolean', default: true },
 			ressort: { type: 'string', default: '' },
 			focus: { type: 'string', default: '' }
 		},
@@ -90,6 +93,21 @@
 							label: __( 'Show date', 'cross-source-fact-check' ),
 							checked: props.attributes.date,
 							onChange: set( 'date' )
+						} ),
+						el( components.ToggleControl, {
+							label: __( 'Show time', 'cross-source-fact-check' ),
+							checked: props.attributes.time,
+							onChange: set( 'time' )
+						} ),
+						el( components.ToggleControl, {
+							label: __( 'Show “Created automatically”', 'cross-source-fact-check' ),
+							checked: props.attributes.auto,
+							onChange: set( 'auto' )
+						} ),
+						el( components.ToggleControl, {
+							label: __( 'Show source and folder', 'cross-source-fact-check' ),
+							checked: props.attributes.source,
+							onChange: set( 'source' )
 						} )
 					),
 					el(

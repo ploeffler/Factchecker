@@ -904,9 +904,14 @@
 	line-height: 1.4;
 	opacity: .8;
 }
-.fc-feed-card__date {
+.fc-feed-card__meta {
+	margin: .2em 0 0;
 	font-size: .85em;
+	line-height: 1.4;
 	opacity: .75;
+}
+.fc-feed-card__auto {
+	font-weight: 600;
 }
 .fc-feed-list {
 	list-style: none;
@@ -953,7 +958,7 @@
 	grid-column: 2;
 	grid-row: 2;
 }
-.fc-feed-row--four .fc-feed-card__date {
+.fc-feed-row--four .fc-feed-card__meta {
 	grid-column: 1 / -1;
 	grid-row: 3;
 }
@@ -973,18 +978,21 @@
 	line-height: 1.4;
 }
 
-/* List row: date above the title, more room per entry */
+/* List row: meta line under the title, more room per entry */
 .fc-feed-list {
 	padding: 1.2em 1.4em;
 }
 .fc-feed-list li {
 	padding: .7em 0;
 }
-.fc-feed-list__date {
+.fc-feed-list__meta {
 	display: block;
 	font-size: .8em;
 	opacity: .7;
 	margin-bottom: .2em;
+}
+.fc-feed-list__auto {
+	font-weight: 600;
 }
 
 /* Focus topic list: layout grid, list or cards; image shape wide, square or round */
