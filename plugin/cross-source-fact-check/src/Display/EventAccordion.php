@@ -2,7 +2,8 @@
 /**
  * Accordions of one event for the focus list: the reports the existing
  * grouping assigned to the event and the claims with evidence, as
- * details/summary without JavaScript. Empty when there is nothing to show.
+ * details/summary without JavaScript. The summary is only an opening symbol;
+ * its accessible name says what it opens. Empty when there is nothing to show.
  *
  * @package Factchecker
  */
@@ -60,12 +61,12 @@ final class EventAccordion {
 		if ( 0 === $count ) {
 			return '';
 		}
-		$summary = sprintf(
+		$label = sprintf(
 			/* translators: %d: number of reports of an event. */
-			_n( '%d report', '%d reports', $count, 'cross-source-fact-check' ),
+			_n( 'Show %d report', 'Show %d reports', $count, 'cross-source-fact-check' ),
 			$count
 		);
-		return '<details class="fc-accordion fc-accordion--messages"><summary>' . esc_html( $summary ) . '</summary><ul>' . $items . '</ul></details>';
+		return '<details class="fc-accordion fc-accordion--messages"><summary aria-label="' . esc_attr( $label ) . '"></summary><ul>' . $items . '</ul></details>';
 	}
 
 	/**
@@ -103,12 +104,12 @@ final class EventAccordion {
 		if ( 0 === $count ) {
 			return '';
 		}
-		$summary = sprintf(
+		$label = sprintf(
 			/* translators: %d: number of claims with evidence of an event. */
-			_n( '%d claim with evidence', '%d claims with evidence', $count, 'cross-source-fact-check' ),
+			_n( 'Show %d claim with evidence', 'Show %d claims with evidence', $count, 'cross-source-fact-check' ),
 			$count
 		);
-		return '<details class="fc-accordion fc-accordion--claims"><summary>' . esc_html( $summary ) . '</summary><ul>' . $items . '</ul></details>';
+		return '<details class="fc-accordion fc-accordion--claims"><summary aria-label="' . esc_attr( $label ) . '"></summary><ul>' . $items . '</ul></details>';
 	}
 
 	/**

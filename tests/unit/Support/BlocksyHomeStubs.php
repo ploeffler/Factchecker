@@ -40,7 +40,8 @@ if ( ! function_exists( 'has_post_thumbnail' ) ) {
 }
 if ( ! function_exists( 'get_the_post_thumbnail' ) ) {
 	function get_the_post_thumbnail( $post = null, $size = 'post-thumbnail', $attr = array() ) {
-		return '<img src="https://example.test/bild.jpg" alt="">';
+		$style = isset( $attr['style'] ) ? ' style="' . $attr['style'] . '"' : '';
+		return '<img src="https://example.test/bild.jpg" alt=""' . $style . '>';
 	}
 }
 if ( ! function_exists( 'get_the_date' ) ) {
