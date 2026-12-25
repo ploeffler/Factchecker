@@ -364,6 +364,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 
 == Upgrade Notice ==
 
+= 2.0.2 =
+Navigation: the tab "Ordner" moves into "Quellen & Ordner". Nothing else changes; the person rule for images stays off until you switch it on in the settings with a documented legal review.
+
 = 2.0.1 =
 Alert sources count as breaking news from a severity you set per source, and alerts disappear when their `expires` time has passed. Limits per connection are set in the unit of the provider (calls, credits, tokens, USD) with a new page "Costs", the settings tab "Breaking news" edits all trigger lists, the source evaluation groups by domain, events show their position as text, the REST API delivers the source fields, and the repair preview runs per AJAX. The core areas of the backend have a common design for light and dark. The database is updated automatically to version 13 (two columns on `articles`); existing posts and checks stay readable. The new texts are AI translations in every language and can be reviewed by a native speaker.
 
