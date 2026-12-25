@@ -792,3 +792,44 @@ table.fc-rights.striped tbody tr:nth-child(odd),
 	.fc-repair-list tr + tr { border-top: 1px solid #c3c4c7; }
 	.fc-repair-list .fc-repair-actions { padding-top: 0; }
 }
+
+/* The top bar names the work areas; the reference pages sit in the left menu
+   only and are linked here in a muted note (#492). */
+.fc-nav__label {
+	align-self: center;
+	margin-right: 4px;
+	color: var(--fc-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.fc-nav__note {
+	margin-left: auto;
+	align-self: center;
+	color: var(--fc-text-muted);
+	font-size: 12px;
+}
+
+.fc-nav__note a {
+	display: inline;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	font-size: inherit;
+	text-decoration: underline;
+}
+
+.fc-nav__note a:hover,
+.fc-nav__note a:focus {
+	background: transparent;
+	color: var(--fc-accent-strong);
+}
+
+@media (max-width: 782px) {
+	.fc-nav__note {
+		margin-left: 0;
+		width: 100%;
+	}
+}
