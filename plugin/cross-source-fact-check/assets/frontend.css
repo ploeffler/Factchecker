@@ -720,46 +720,71 @@
 	margin: 0;
 }
 
-/* Focus topic block, layout B: small picture on the left, title and the first
-   sentence of the summary on the right, the rest of the summary and the event
-   list below over the full width. */
-.fc-focus--b .fc-focus-head {
+/* Focus topic block, layouts B and C: a small picture beside the title and the
+   opening sentences of the summary, the rest of the summary and the event list
+   below over the full width. B puts the picture on the left, C on the right. */
+.fc-focus--b .fc-focus-head,
+.fc-focus--c .fc-focus-head {
 	display: grid;
 	grid-template-columns: 28.5% minmax(0, 1fr);
 	gap: 1.25em;
 	align-items: start;
 	margin-bottom: 1em;
 }
-.fc-focus--b .fc-focus-image {
+.fc-focus--c .fc-focus-head {
+	grid-template-columns: minmax(0, 1fr) 28.5%;
+}
+.fc-focus--b .fc-focus-image,
+.fc-focus--c .fc-focus-image {
 	margin-bottom: 0;
 }
-.fc-focus--b .fc-focus-head__text {
+.fc-focus--c .fc-focus-image {
+	grid-column: 2;
+	grid-row: 1;
+}
+.fc-focus--b .fc-focus-head__text,
+.fc-focus--c .fc-focus-head__text {
 	min-width: 0;
 }
-.fc-focus--b .fc-focus-head__text:only-child {
+.fc-focus--c .fc-focus-head__text {
+	grid-column: 1;
+	grid-row: 1;
+}
+.fc-focus--b .fc-focus-head__text:only-child,
+.fc-focus--c .fc-focus-head__text:only-child {
 	grid-column: 1 / -1;
 }
-.fc-focus--b .fc-focus-title {
+.fc-focus--b .fc-focus-title,
+.fc-focus--c .fc-focus-title {
 	margin: 0;
 }
-.fc-focus--b .fc-focus-lead {
+.fc-focus--b .fc-focus-lead,
+.fc-focus--c .fc-focus-lead {
 	margin: .35em 0 0;
 	font-size: .9em;
 	line-height: 1.35;
 	opacity: .85;
 }
-.fc-focus--b .fc-focus-description {
+.fc-focus--b .fc-focus-description,
+.fc-focus--c .fc-focus-description {
 	margin: 0 0 1em;
 }
-.fc-focus--b .fc-events {
+.fc-focus--b .fc-events,
+.fc-focus--c .fc-events {
 	width: 100%;
 }
 .fc-events-more table {
 	margin-top: .5em;
 }
 @media (max-width: 600px) {
-	.fc-focus--b .fc-focus-head {
+	.fc-focus--b .fc-focus-head,
+	.fc-focus--c .fc-focus-head {
 		grid-template-columns: 1fr;
+	}
+	.fc-focus--c .fc-focus-image,
+	.fc-focus--c .fc-focus-head__text {
+		grid-column: 1;
+		grid-row: auto;
 	}
 }
 

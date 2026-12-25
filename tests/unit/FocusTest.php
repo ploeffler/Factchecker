@@ -34,27 +34,35 @@ final class FocusTest extends TestCase {
 		$this->assertFalse( Rules::running( 'running', 50, 100 ), 'the end date has passed' );
 	}
 
-	public function test_summary_parts_split_after_the_first_sentence(): void {
+	public function test_summary_parts_show_two_to_three_sentences(): void {
 		$this->assertSame(
-			array(
-				'Der Schwerpunkt läuft seit 2022.',
-				'Seitdem sind 124 Ereignisse zusammengefasst. Der Rest folgt.',
-			),
-			Page::summary_parts( ' Der Schwerpunkt läuft seit 2022. Seitdem sind 124 Ereignisse zusammengefasst. Der Rest folgt. ' )
+			array( 'Erster Satz. Zweiter Satz.', '' ),
+			Page::summary_parts( 'Erster Satz. Zweiter Satz.' ),
+			'two sentences stay together in the lead'
+		);
+		$this->assertSame(
+			array( 'Eins. Zwei. Drei.', '' ),
+			Page::summary_parts( 'Eins. Zwei. Drei.' ),
+			'three sentences stay together in the lead'
+		);
+		$this->assertSame(
+			array( 'Eins. Zwei. Drei.', 'Vier.' ),
+			Page::summary_parts( 'Eins. Zwei. Drei. Vier.' ),
+			'from the fourth sentence on the rest stays below the block'
 		);
 	}
 
 	public function test_summary_parts_keep_dates_and_abbreviations(): void {
 		$this->assertSame(
-			array( 'Am 24. Februar 2022 begann der Krieg.', 'Viele Menschen flohen.' ),
+			array( 'Am 24. Februar 2022 begann der Krieg. Viele Menschen flohen.', '' ),
 			Page::summary_parts( 'Am 24. Februar 2022 begann der Krieg. Viele Menschen flohen.' )
 		);
 		$this->assertSame(
-			array( 'Viele Staaten, z. B. Österreich, halfen.', 'Danach folgte mehr.' ),
+			array( 'Viele Staaten, z. B. Österreich, halfen. Danach folgte mehr.', '' ),
 			Page::summary_parts( 'Viele Staaten, z. B. Österreich, halfen. Danach folgte mehr.' )
 		);
 		$this->assertSame(
-			array( 'Die Lage bleibt ernst!', 'Weitere Angaben folgen.' ),
+			array( 'Die Lage bleibt ernst! Weitere Angaben folgen.', '' ),
 			Page::summary_parts( 'Die Lage bleibt ernst! Weitere Angaben folgen.' )
 		);
 	}
@@ -64,6 +72,40 @@ final class FocusTest extends TestCase {
 		$this->assertSame( array( '', $html ), Page::summary_parts( $html ) );
 		$this->assertSame( array( 'Nur ein Satz.', '' ), Page::summary_parts( 'Nur ein Satz.' ) );
 		$this->assertSame( array( '', '' ), Page::summary_parts( "  \n " ) );
+	}
+
+	public function test_focus_designs_are_a_b_and_c(): void {
+		foreach ( array( 'a', 'b', 'c' ) as $design ) {
+			$this->assertSame( $design, Page::design( array( 'design' => $design ) ) );
+		}
+		$this->assertSame( 'b', Page::design( array() ), 'the default is layout B' );
+		$this->assertSame( 'b', Page::design( array( 'design' => 'unknown' ) ), 'an unknown value falls back to B' );
+		$this->assertSame( 'c', Page::design( array( 'design' => ' C ' ) ), 'case and spaces do not matter' );
+	}
+
+	public function test_stylesheet_gives_layouts_b_and_c_the_same_picture_size(): void {
+		$css = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/frontend.css' );
+		$this->assertMatchesRegularExpression(
+			'/\.fc-focus--b \.fc-focus-head,\s*\.fc-focus--c \.fc-focus-head\s*\{[^}]*grid-template-columns:\s*28\.5% minmax\(0, 1fr\)/s',
+			$css,
+			'layouts B and C share the picture column'
+		);
+		$this->assertMatchesRegularExpression(
+			'/\.fc-focus--c \.fc-focus-head\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 28\.5%/s',
+			$css,
+			'layout C puts the picture on the right'
+		);
+		$this->assertMatchesRegularExpression(
+			'/\.fc-focus--c \.fc-focus-image\s*\{[^}]*grid-column:\s*2/s',
+			$css,
+			'the picture of layout C sits in the right column'
+		);
+		$this->assertMatchesRegularExpression(
+			'/@media \(max-width: 600px\)\s*\{[^}]*\.fc-focus--c \.fc-focus-head/s',
+			$css,
+			'layout C stacks on narrow screens'
+		);
+		$this->assertStringNotContainsString( '.fc-focus--a .fc-focus-head', $css, 'layout A keeps the classic picture on top' );
 	}
 
 	public function test_event_list_query_takes_tag_days_and_focus(): void {
