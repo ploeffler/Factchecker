@@ -97,6 +97,7 @@ final class Suggest {
 		}
 		if ( $auto ) {
 			wp_set_object_terms( $post_id, $auto, Focus::TAXONOMY, true );
+			Description::touch( $auto );
 		}
 		if ( $queue ) {
 			update_post_meta( $post_id, self::META, array_values( array_unique( $queue ) ) );
@@ -161,6 +162,7 @@ final class Suggest {
 			$term = get_term_by( 'slug', $slug, Focus::TAXONOMY );
 			if ( $confirm && $term instanceof \WP_Term ) {
 				wp_set_object_terms( $post_id, array( (int) $term->term_id ), Focus::TAXONOMY, true );
+				Description::touch( array( (int) $term->term_id ) );
 			}
 			if ( ! $confirm ) {
 				Reassign::remember( $post_id, Reassign::REJECTED_META, $slug ); // A later AI run does not ask again.

@@ -71,12 +71,14 @@ final class Focus {
 			)
 		);
 		foreach ( array(
-			'fc_image_url' => 'string',
-			'fc_from'      => 'string',
-			'fc_to'        => 'string',
-			'fc_status'    => 'string',
-			'fc_rules'     => 'string',
-			'fc_auto'      => 'string',
+			'fc_image_url'          => 'string',
+			'fc_from'               => 'string',
+			'fc_to'                 => 'string',
+			'fc_status'             => 'string',
+			'fc_rules'              => 'string',
+			'fc_auto'               => 'string',
+			'fc_focus_text_auto_on' => 'string',
+			'fc_focus_text_manual'  => 'string',
 		) as $key => $type ) {
 			register_term_meta(
 				self::TAXONOMY,
@@ -102,12 +104,14 @@ final class Focus {
 	 */
 	private static function fields(): array {
 		return array(
-			'fc_image_url' => __( 'Image (address)', 'cross-source-fact-check' ),
-			'fc_from'      => __( 'From', 'cross-source-fact-check' ),
-			'fc_to'        => __( 'To', 'cross-source-fact-check' ),
-			'fc_status'    => __( 'Status', 'cross-source-fact-check' ),
-			'fc_rules'     => __( 'Keyword rules', 'cross-source-fact-check' ),
-			'fc_auto'      => __( 'AI assignment', 'cross-source-fact-check' ),
+			'fc_image_url'          => __( 'Image (address)', 'cross-source-fact-check' ),
+			'fc_from'               => __( 'From', 'cross-source-fact-check' ),
+			'fc_to'                 => __( 'To', 'cross-source-fact-check' ),
+			'fc_status'             => __( 'Status', 'cross-source-fact-check' ),
+			'fc_rules'              => __( 'Keyword rules', 'cross-source-fact-check' ),
+			'fc_auto'               => __( 'AI assignment', 'cross-source-fact-check' ),
+			'fc_focus_text_auto_on' => __( 'Automatic description', 'cross-source-fact-check' ),
+			'fc_focus_text_manual'  => __( 'Description by hand', 'cross-source-fact-check' ),
 		);
 	}
 
@@ -128,6 +132,10 @@ final class Focus {
 				return '<textarea name="fc_rules" rows="5" class="large-text">' . esc_textarea( $value ) . '</textarea><p class="description">' . esc_html__( 'One keyword per line. Posts with one of these keywords (or an alias from the keyword aliases) join this focus topic when they are published, within the period. Existing posts: see the tab Focus topics in the settings.', 'cross-source-fact-check' ) . '</p>';
 			case 'fc_auto':
 				return '<label><input type="checkbox" name="fc_auto" value="1"' . checked( '1', $value, false ) . '> ' . esc_html__( 'assign automatically', 'cross-source-fact-check' ) . '</label><p class="description">' . esc_html__( 'The AI suggests posts for a running focus topic while it checks them (no extra AI call). By default suggestions wait for your confirmation in the settings tab Focus topics; with this option they are assigned at once.', 'cross-source-fact-check' ) . '</p>';
+			case 'fc_focus_text_auto_on':
+				return '<input type="hidden" name="fc_focus_text_auto_on" value="0"><label><input type="checkbox" name="fc_focus_text_auto_on" value="1"' . checked( '1', '' === $value ? '1' : $value, false ) . '> ' . esc_html__( 'update automatically when new posts arrive', 'cross-source-fact-check' ) . '</label><p class="description">' . esc_html__( 'At most one new description per day, and only when new posts were assigned since the last one. The description is written from the titles and short summaries of the latest posts.', 'cross-source-fact-check' ) . '</p>';
+			case 'fc_focus_text_manual':
+				return '<input type="hidden" name="fc_focus_text_manual" value="0"><label><input type="checkbox" name="fc_focus_text_manual" value="1"' . checked( '1', $value, false ) . '> ' . esc_html__( 'keep the description as written', 'cross-source-fact-check' ) . '</label><p class="description">' . esc_html__( 'A description changed by hand is protected automatically. Clear this option to let the automatic description take over again.', 'cross-source-fact-check' ) . '</p>';
 			default:
 				return '<input type="url" class="large-text" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
 		}
@@ -160,6 +168,9 @@ final class Focus {
 	 * @param int $term_id Term.
 	 */
 	public static function save( int $term_id ): void {
+		if ( Description::is_writing( $term_id ) ) {
+			return;
+		}
 		if ( ! current_user_can( 'manage_categories' ) ) {
 			return;
 		}
@@ -281,6 +292,7 @@ final class Focus {
 		$ids = self::matching( $post_id, true );
 		if ( $ids ) {
 			wp_set_object_terms( $post_id, $ids, self::TAXONOMY, true );
+			Description::touch( $ids );
 		}
 	}
 
@@ -324,6 +336,7 @@ final class Focus {
 				$count += count( $new );
 				if ( $apply ) {
 					wp_set_object_terms( (int) $id, array_values( $new ), self::TAXONOMY, true );
+					Description::touch( $new );
 				}
 			}
 		}
