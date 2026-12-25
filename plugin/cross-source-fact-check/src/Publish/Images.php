@@ -1094,6 +1094,7 @@ final class Images {
 
 		$ai_able = $allow_ai && ! $restricted && self::ai_ready() && Badge::available() && $suitable;
 		$queries = self::commons_queries( $details, $title );
+
 		// A sensitive topic keeps its approved source image or the default image: the topic image is not looked up at all.
 		$focus = $restricted ? null : self::focus_image( $post_id );
 		$order = self::order(
