@@ -26,6 +26,7 @@ final class PublicPersonTest extends TestCase {
 	 */
 	private static function enable_rule(): void {
 		update_option( Images::PERSON_RULE_OPTION, true );
+		update_option( Images::PERSON_REVIEW_OPTION, 'Juristische Prüfung vom 22.12.2026, dokumentiert in #372.' );
 	}
 
 	/**
@@ -49,8 +50,91 @@ final class PublicPersonTest extends TestCase {
 				return true;
 			}
 		);
-		$this->assertTrue( Images::public_person_rule(), 'the switch can be turned on in code' );
+		update_option( Images::PERSON_REVIEW_OPTION, 'Juristische Prüfung vom 22.12.2026, dokumentiert in #372.' );
+		$this->assertTrue( Images::public_person_rule(), 'the switch can be turned on in code with the documented review' );
 		$this->assertTrue( Images::public_person( 'public_office' ) );
+	}
+
+	/**
+	 * Turning the rule on needs the documented legal review: the switch alone
+	 * enables nothing, the review alone enables nothing, and the filter cannot
+	 * bypass the review.
+	 */
+	public function test_the_rule_needs_a_documented_legal_review(): void {
+		update_option( Images::PERSON_RULE_OPTION, true );
+		$this->assertFalse( Images::public_person_rule(), 'the switch alone enables nothing' );
+
+		factchecker_test_reset();
+		update_option( Images::PERSON_REVIEW_OPTION, 'Juristische Prüfung vom 22.12.2026, dokumentiert in #372.' );
+		$this->assertFalse( Images::public_person_rule(), 'the review alone enables nothing' );
+		$this->assertFalse( Images::public_person( 'public_office' ) );
+
+		factchecker_test_reset();
+		add_filter(
+			'factchecker_public_person_rule',
+			static function (): bool {
+				return true;
+			}
+		);
+		$this->assertFalse( Images::public_person_rule(), 'the filter does not bypass the review' );
+
+		factchecker_test_reset();
+		update_option( Images::PERSON_RULE_OPTION, true );
+		update_option( Images::PERSON_REVIEW_OPTION, '   ' );
+		$this->assertFalse( Images::public_person_rule(), 'a blank review does not count' );
+
+		factchecker_test_reset();
+		update_option( Images::PERSON_RULE_OPTION, true );
+		update_option( Images::PERSON_REVIEW_OPTION, array( 'not', 'a', 'reference' ) );
+		$this->assertFalse( Images::public_person_rule(), 'a review that is not text does not count' );
+	}
+
+	/**
+	 * Fixed cases of the rule: public role, private person, victim, minor and an
+	 * unclear case. With the rule on, only the public role may carry a person image.
+	 *
+	 * @return array<string,array{0:string,1:string,2:bool,3:bool}>
+	 */
+	public static function provider_fixed_cases(): array {
+		return array(
+			'public role'    => array( 'public_office', 'Bundeskanzler stellt die Reform vor', true, true ),
+			'private person' => array( 'people', 'Nachbar äußert sich zu den Vorwürfen', false, false ),
+			'victim'         => array( 'public_office', 'Opfer nach Anschlag identifiziert', true, false ),
+			'minor'          => array( 'public_mandate', '15-Jährige aus Neustrelitz vermisst', true, false ),
+			'unclear'        => array( 'public', 'Ein Mann äußert sich zu den Vorwürfen', false, false ),
+		);
+	}
+
+	/**
+	 * @dataProvider provider_fixed_cases
+	 *
+	 * @param string $sensitivity  Verdict the check returns.
+	 * @param string $title        Headline of the topic.
+	 * @param bool   $public       Whether the person counts as public.
+	 * @param bool   $person_image Whether a picture of the person is allowed.
+	 */
+	public function test_fixed_cases_with_the_rule_on( string $sensitivity, string $title, bool $public, bool $person_image ): void {
+		self::enable_rule();
+		$briefing = Checker::verify( self::answer( array( 'image_sensitivity' => $sensitivity, 'title' => $title ) ), array() );
+
+		$this->assertSame( $public, Images::public_person( (string) $briefing['image_sensitivity'] ) );
+		$this->assertSame( $person_image, Images::person_image_allowed( $briefing, $title ) );
+	}
+
+	/**
+	 * @dataProvider provider_fixed_cases
+	 *
+	 * @param string $sensitivity Verdict the check returns.
+	 * @param string $title       Headline of the topic.
+	 */
+	public function test_fixed_cases_with_the_rule_off_keep_the_strict_handling( string $sensitivity, string $title ): void {
+		$briefing = Checker::verify( self::answer( array( 'image_sensitivity' => $sensitivity, 'title' => $title ) ), array() );
+
+		$this->assertFalse( Images::public_person_rule() );
+		$this->assertFalse( Images::public_person( (string) $briefing['image_sensitivity'] ) );
+		$this->assertFalse( Images::person_image_allowed( $briefing, $title ) );
+		$this->assertTrue( Images::restricted( $briefing ) );
+		$this->assertSame( array(), Images::commons_queries( $briefing, $title ) );
 	}
 
 	/**
