@@ -206,18 +206,42 @@ final class Currency {
 	 */
 	public static function format( float $amount, string $code ): string {
 		$lang   = strtolower( substr( (string) get_locale(), 0, 2 ) );
-		$digits = 'JPY' === $code || 'HUF' === $code ? 0 : 2;
-		if ( in_array( $lang, array( 'de', 'es', 'it', 'nl', 'pt', 'tr', 'id' ), true ) ) {
-			$number = number_format( $amount, $digits, ',', '.' );
-		} elseif ( in_array( $lang, array( 'fr', 'pl', 'sk', 'hu', 'cs', 'sv', 'nb', 'da', 'ru', 'uk' ), true ) ) {
-			$number = number_format( $amount, $digits, ',', "\u{a0}" );
-		} else {
-			$number = number_format( $amount, $digits, '.', ',' );
-		}
+		$number = self::number( $amount, $code );
 		$symbol = self::SYMBOLS[ $code ] ?? $code;
 		return in_array( $lang, array( 'en' ), true ) && in_array( $code, array( 'USD', 'GBP', 'CAD', 'AUD', 'JPY' ), true )
 			? $symbol . $number
 			: $number . "\u{a0}" . $symbol;
+	}
+
+	/**
+	 * Formats an amount with the ISO code, e.g. "4,94 USD". Used where the
+	 * currency itself is the unit, so a bare "$" cannot be mistaken for another
+	 * dollar currency.
+	 *
+	 * @param float  $amount Amount.
+	 * @param string $code   Currency.
+	 */
+	public static function format_code( float $amount, string $code ): string {
+		$code = strtoupper( $code );
+		return self::number( $amount, $code ) . "\u{a0}" . $code;
+	}
+
+	/**
+	 * Number with the decimal style of the site language.
+	 *
+	 * @param float  $amount Amount.
+	 * @param string $code   Currency.
+	 */
+	private static function number( float $amount, string $code ): string {
+		$lang   = strtolower( substr( (string) get_locale(), 0, 2 ) );
+		$digits = 'JPY' === $code || 'HUF' === $code ? 0 : 2;
+		if ( in_array( $lang, array( 'de', 'es', 'it', 'nl', 'pt', 'tr', 'id' ), true ) ) {
+			return number_format( $amount, $digits, ',', '.' );
+		}
+		if ( in_array( $lang, array( 'fr', 'pl', 'sk', 'hu', 'cs', 'sv', 'nb', 'da', 'ru', 'uk' ), true ) ) {
+			return number_format( $amount, $digits, ',', "\u{a0}" );
+		}
+		return number_format( $amount, $digits, '.', ',' );
 	}
 
 	/**

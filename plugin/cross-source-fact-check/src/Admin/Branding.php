@@ -37,7 +37,12 @@ final class Branding {
 	}
 
 	/**
-	 * Pages of the plugin: slug or admin URL => label.
+	 * Work areas of the plugin: slug or admin URL => label.
+	 *
+	 * This is the top link bar. The reference pages (How it works, Source
+	 * evaluation) are not work areas and stay in the left menu only; see
+	 * reference_pages(). The left menu shows all areas. That difference is
+	 * deliberate (#492), not an oversight.
 	 *
 	 * @return array<string,string>
 	 */
@@ -47,9 +52,9 @@ final class Branding {
 			'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Sources', 'cross-source-fact-check' ),
 			'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Folders', 'cross-source-fact-check' ),
 			SourcesAdmin::IMPORT_SLUG   => __( 'Import / export', 'cross-source-fact-check' ),
-			SettingsPage::SLUG          => __( 'Settings', 'cross-source-fact-check' ),
 			ConnectionsPage::SLUG       => __( 'Connections', 'cross-source-fact-check' ),
 			ConnectionsPage::COSTS_SLUG => __( 'Costs', 'cross-source-fact-check' ),
+			SettingsPage::SLUG          => __( 'Settings', 'cross-source-fact-check' ),
 		);
 		if ( \Factchecker\Maintenance\Reset::enabled() ) {
 			$pages[ ResetPage::SLUG ] = __( 'Reset', 'cross-source-fact-check' );
@@ -58,17 +63,50 @@ final class Branding {
 	}
 
 	/**
-	 * Link bar to all pages of the plugin, shown on each of them.
+	 * Reference pages that appear only in the left menu.
+	 *
+	 * Kept out of pages() on purpose (#492): the top bar lists the work areas,
+	 * the left menu lists every area. The nav points here with a short note so
+	 * the difference stays visible instead of looking unfinished.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function reference_pages(): array {
+		return array(
+			HelpPage::SLUG  => __( 'How it works', 'cross-source-fact-check' ),
+			StatsPage::SLUG => __( 'Source evaluation', 'cross-source-fact-check' ),
+		);
+	}
+
+	/**
+	 * Link bar with the work areas, shown on each of them.
+	 *
+	 * The reference pages are linked separately at the end, so the bar says
+	 * what it is: the work areas, not every page of the plugin.
 	 *
 	 * @param string $current Key of the current page, as in pages().
 	 */
 	public static function nav( string $current ): void {
 		echo '<nav class="fc-nav" aria-label="' . esc_attr__( 'Factchecker', 'cross-source-fact-check' ) . '">';
+		echo '<span class="fc-nav__label">' . esc_html__( 'Work areas', 'cross-source-fact-check' ) . '</span>';
 		foreach ( self::pages() as $key => $label ) {
-			$url = false !== strpos( $key, '.php' ) ? admin_url( $key ) : admin_url( 'admin.php?page=' . $key );
-			echo '<a href="' . esc_url( $url ) . '"' . ( $key === $current ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
+			echo '<a href="' . esc_url( self::url( $key ) ) . '"' . ( $key === $current ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}
+		$links = array();
+		foreach ( self::reference_pages() as $key => $label ) {
+			$links[] = '<a href="' . esc_url( self::url( $key ) ) . '">' . esc_html( $label ) . '</a>';
+		}
+		echo '<span class="fc-nav__note">' . esc_html__( 'For reference in the left menu:', 'cross-source-fact-check' ) . ' ' . implode( ' · ', $links ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- links escaped above.
 		echo '</nav>';
+	}
+
+	/**
+	 * Admin URL of a key from pages() or reference_pages().
+	 *
+	 * @param string $key Page slug or admin path.
+	 */
+	private static function url( string $key ): string {
+		return false !== strpos( $key, '.php' ) ? admin_url( $key ) : admin_url( 'admin.php?page=' . $key );
 	}
 
 	/**

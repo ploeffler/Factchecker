@@ -289,6 +289,24 @@ final class ConnectionsPageTest extends TestCase {
 		$this->assertStringContainsString( 'Cost today (USD)', $html );
 	}
 
+	public function test_costs_show_usd_primary_with_currency_extra_and_mark_missing_limit(): void {
+		$money = $this->claude( array( 'limit_calls' => null, 'limit_amount' => array( 'amount' => 5.0, 'currency' => 'EUR', 'rate' => 0.92, 'date' => '2026-12-20' ) ) );
+		$none  = $this->claude( array( 'id' => 'anthropic-2', 'limit_calls' => null ) );
+		Repository::save( $money );
+		Repository::save( $none );
+		Usage::record( $money, 1.5, 0 );
+		Usage::record( $none, 0.02, 120 );
+
+		ob_start();
+		ConnectionsPage::render_costs();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'USD', $html, 'the unit of the provider is USD' );
+		$this->assertStringContainsString( 'fc-cost-converted', $html, 'the site currency is an extra' );
+		$this->assertStringContainsString( 'fc-cost-none', $html, 'a missing limit is marked' );
+		$this->assertStringContainsString( 'no limit set', $html, 'the footnote explains the dash' );
+	}
+
 	public function test_overview_is_its_own_section_with_check_all(): void {
 		Repository::save( $this->claude() );
 		$html = $this->page( array() );

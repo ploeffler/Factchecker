@@ -27,6 +27,7 @@ namespace Factchecker\Tests {
 			$GLOBALS['fc_test_thumbnail']   = false;
 			$GLOBALS['fc_home_feed_thumb']  = false;
 			$GLOBALS['fc_home_feed_styles'] = array();
+			$GLOBALS['fc_test_excerpt']   = '';
 		}
 
 		protected function tearDown(): void {
@@ -38,7 +39,8 @@ namespace Factchecker\Tests {
 				$GLOBALS['fc_the_author'],
 				$GLOBALS['fc_test_thumbnail'],
 				$GLOBALS['fc_home_feed_thumb'],
-				$GLOBALS['fc_home_feed_styles']
+				$GLOBALS['fc_home_feed_styles'],
+				$GLOBALS['fc_test_excerpt']
 			);
 			factchecker_test_reset();
 		}
@@ -108,6 +110,20 @@ namespace Factchecker\Tests {
 
 			$this->assertIsString( $html );
 			$this->assertStringNotContainsString( 'fc-single-post__author', $html );
+		}
+
+		public function test_header_puts_the_image_left_and_title_and_excerpt_right(): void {
+			$this->select( 'factchecker' );
+			$GLOBALS['fc_test_thumbnail'] = true;
+			$GLOBALS['fc_test_excerpt']   = 'Kurzfassung';
+
+			$html = BlocksyPost::output( null );
+
+			$this->assertIsString( $html );
+			$this->assertLessThan( strpos( $html, 'fc-single-post__text' ), strpos( $html, 'fc-single-post__media' ), 'the image comes first' );
+			$this->assertStringContainsString( '<div class="fc-single-post__text">', $html );
+			$this->assertStringContainsString( '<p class="fc-single-post__excerpt">Kurzfassung</p>', $html );
+			$this->assertGreaterThan( strpos( $html, '</header>' ), strpos( $html, 'fc-single-post__content' ), 'the content stays below the header' );
 		}
 
 		public function test_featured_image_is_shown_when_the_post_has_one(): void {

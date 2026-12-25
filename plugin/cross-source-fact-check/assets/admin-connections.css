@@ -346,3 +346,33 @@
                 width: 100%;
         }
 }
+
+/* Costs: vertical dividers, a clear header row and the conversion hint. */
+.fc-costs th,
+.fc-costs td {
+        border-right: 1px solid var(--fc-border);
+}
+
+.fc-costs th:last-child,
+.fc-costs td:last-child {
+        border-right: 0;
+}
+
+.fc-costs thead th {
+        background: var(--fc-surface-alt);
+        border-bottom: 1px solid var(--fc-border-strong);
+}
+
+.fc-costs .fc-cost-none {
+        color: var(--fc-text-muted);
+        text-align: center;
+}
+
+.fc-costs .fc-cost-converted {
+        color: var(--fc-text-muted);
+        white-space: nowrap;
+}
+
+.fc-costs-note {
+        margin-top: 6px;
+}
