@@ -41,7 +41,8 @@ final class Images {
 	public const STAGES_OPTION         = 'factchecker_image_stages';
 	public const MIGRATED_OPTION       = 'factchecker_image_stages_migrated';
 	public const MODES_MIGRATED_OPTION = 'factchecker_image_modes_migrated';
-	public const PERSON_RULE_OPTION    = 'factchecker_image_public_person_rule'; // Off until the legal review is documented (#372, Peter 23.12.2026).
+	public const PERSON_RULE_OPTION    = 'factchecker_image_public_person_rule';
+	public const PERSON_REVIEW_OPTION  = 'factchecker_image_public_person_legal_review'; // Reference of the documented legal review.
 	public const RIGHTS_META           = 'fc_image_rights';
 	public const BUILTIN_META          = '_fc_builtin_image';
 	public const META                  = '_fc_image';
@@ -767,12 +768,17 @@ final class Images {
 	}
 
 	/**
-	 * Whether the public person rule runs at all. Off by default: the rule stays
-	 * switched off in 1.18 until the legal review (right to one's own image,
-	 * GDPR) is documented (#372, Peter 23.12.2026). While it is off, every
-	 * person topic behaves as before.
+	 * Whether the public person rule runs at all. Off by default. It only runs
+	 * when the switch is on AND a documented legal review (right to one's own
+	 * image, GDPR) is recorded: the switch alone enables nothing, and there is
+	 * no other function that turns the rule on (#372, Peter 23.12.2026). While
+	 * the rule is off, every person topic behaves as before.
 	 */
 	public static function public_person_rule(): bool {
+		$review = get_option( self::PERSON_REVIEW_OPTION, '' );
+		if ( ! is_string( $review ) || '' === trim( $review ) ) {
+			return false;
+		}
 		return (bool) apply_filters( 'factchecker_public_person_rule', (bool) get_option( self::PERSON_RULE_OPTION, false ) );
 	}
 
