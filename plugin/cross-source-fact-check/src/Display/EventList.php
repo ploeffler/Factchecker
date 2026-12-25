@@ -36,6 +36,11 @@ final class EventList {
 	public const MAX_EVENTS = 50;
 
 	/**
+	 * Option: small images (about 150 × 150) before the event title, off by default.
+	 */
+	public const IMAGES_OPTION = 'factchecker_events_images';
+
+	/**
 	 * Hooks block, shortcode and widget.
 	 */
 	public static function register(): void {
@@ -301,15 +306,23 @@ final class EventList {
 	}
 
 	/**
+	 * Whether the event table shows small images before the title (setting).
+	 */
+	public static function images(): bool {
+		return (bool) get_option( self::IMAGES_OPTION, false );
+	}
+
+	/**
 	 * The list.
 	 *
-	 * @param array<string,mixed> $args count, filters, ressort, rating, country, style, tag, days, focus, per_source, per_ressort, mix, image, subtitle, link; visible is the number of rows before the accordion, 0 for all.
+	 * @param array<string,mixed> $args count, filters, ressort, rating, country, style, tag, days, focus, per_source, per_ressort, mix, image, subtitle, link; visible is the number of rows before the accordion, 0 for all. The setting IMAGES_OPTION shows the featured image small before the title.
 	 */
 	public static function render( array $args ): string {
 		Frontend::enqueue();
 		$filters  = self::filters( $args );
 		$count    = (int) ( $args['count'] ?? 10 );
-		$image    = self::flag( $args['image'] ?? false, false );
+		$thumb    = self::images();
+		$image    = self::flag( $args['image'] ?? false, false ) || $thumb;
 		$subtitle = self::flag( $args['subtitle'] ?? false, false );
 		$link     = self::flag( $args['link'] ?? true, true );
 		$visible  = max( 0, (int) ( $args['visible'] ?? 0 ) );
@@ -340,8 +353,8 @@ final class EventList {
 		$articles  = Store::articles_of( $event_ids );
 		$confirm   = Store::confirmations_of( $event_ids );
 		$rows      = self::rows( $posts, $visible );
-		$html     .= self::table( $rows[0], $events, $claims, $articles, $image, $subtitle, $link, $confirm );
-		$html     .= self::more_accordion( $rows[1], $events, $claims, $articles, $image, $subtitle, $link, $confirm );
+		$html     .= self::table( $rows[0], $events, $claims, $articles, $image, $subtitle, $link, $confirm, $thumb );
+		$html     .= self::more_accordion( $rows[1], $events, $claims, $articles, $image, $subtitle, $link, $confirm, $thumb );
 		$html     .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
 		return $html . '</div>';
 	}
@@ -373,8 +386,9 @@ final class EventList {
 	 * @param bool                         $subtitle Show the excerpt as subtitle.
 	 * @param bool                         $link     Link the title to the post.
 	 * @param array<int,array<int,object>> $confirm  Alert articles per event id (official confirmation).
+	 * @param bool                         $thumb    Show the featured image small (setting).
 	 */
-	private static function more_accordion( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link, array $confirm = array() ): string {
+	private static function more_accordion( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link, array $confirm = array(), bool $thumb = false ): string {
 		if ( ! $posts ) {
 			return '';
 		}
@@ -383,13 +397,13 @@ final class EventList {
 			_n( '%d more', '%d more', count( $posts ), 'cross-source-fact-check' ),
 			count( $posts )
 		);
-		return '<details class="fc-accordion fc-events-more"><summary>' . esc_html( $summary ) . '</summary>' . self::table( $posts, $events, $claims, $articles, $image, $subtitle, $link, $confirm ) . '</details>';
+		return '<details class="fc-accordion fc-events-more"><summary>' . esc_html( $summary ) . '</summary>' . self::table( $posts, $events, $claims, $articles, $image, $subtitle, $link, $confirm, $thumb ) . '</details>';
 	}
 
 	/**
 	 * One table of events, used for the visible rows and for the ones in the accordion.
-	 * The accordions of an event sit in their own row below its data, so they span
-	 * the full width of the row.
+	 * The symbols of the reports and the claims accordions sit next to the title and
+	 * next to the backed count; only the official confirmation keeps a row of its own.
 	 *
 	 * @param \WP_Post[]                   $posts    Posts of the rows.
 	 * @param array<int,int>               $events   Event id per post id.
@@ -399,8 +413,9 @@ final class EventList {
 	 * @param bool                         $subtitle Show the excerpt as subtitle.
 	 * @param bool                         $link     Link the title to the post.
 	 * @param array<int,array<int,object>> $confirm  Alert articles per event id (official confirmation).
+	 * @param bool                         $thumb    Show the featured image small (setting).
 	 */
-	private static function table( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link, array $confirm = array() ): string {
+	private static function table( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link, array $confirm = array(), bool $thumb = false ): string {
 		$html = '<table><thead><tr><th scope="col">' . esc_html__( 'Event', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Rating', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Claims backed', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Outlets', 'cross-source-fact-check' ) . '</th><th scope="col">' . esc_html__( 'Time', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
 		foreach ( $posts as $post ) {
 			$event     = $events[ $post->ID ] ? Store::event( $events[ $post->ID ] ) : null;
@@ -414,15 +429,16 @@ final class EventList {
 			$event_id       = (int) ( $events[ $post->ID ] ?? 0 );
 			$event_articles = $articles[ $event_id ] ?? array();
 			$event_claims   = $claims[ $event_id ] ?? array();
-			$accordions     = self::accordions( $event_articles, $event_claims );
-			$details        = Confirmations::html( $confirm[ $event_id ] ?? array() ) . $accordions;
-			$html          .= '<tr' . ( '' !== $details ? ' class="fc-events-has-details"' : '' ) . '><td class="fc-events-title">' . self::title_cell( $post, $image, $subtitle, $link ) . self::position_line( $event_articles ) . '</td>';
+			$messages       = EventAccordion::messages_from( $event_articles );
+			$claims_html    = EventAccordion::claims_from( $event_claims, $event_articles );
+			$confirmation   = Confirmations::html( $confirm[ $event_id ] ?? array() );
+			$html          .= '<tr' . ( '' !== $confirmation ? ' class="fc-events-has-details"' : '' ) . '><td class="fc-events-title">' . self::title_cell( $post, $image, $subtitle, $link, $messages, $thumb ) . self::position_line( $event_articles ) . '</td>';
 			$html          .= '<td>' . $rating . '</td>';
-			$html          .= '<td class="fc-nowrap">' . esc_html( self::backed( $event_claims ) ) . '</td>';
+			$html          .= '<td class="fc-nowrap">' . esc_html( self::backed( $event_claims ) ) . $claims_html . '</td>';
 			$html          .= '<td class="fc-nowrap">' . esc_html( $outlets ) . '</td>';
 			$html          .= '<td class="fc-nowrap"><time datetime="' . esc_attr( get_the_time( 'c', $post ) ) . '">' . esc_html( self::when( $post ) ) . '</time></td></tr>';
-			if ( '' !== $details ) {
-				$html .= '<tr class="fc-events-details-row"><td class="fc-events-details" colspan="5">' . $details . '</td></tr>';
+			if ( '' !== $confirmation ) {
+				$html .= '<tr class="fc-events-details-row"><td class="fc-events-details" colspan="5">' . $confirmation . '</td></tr>';
 			}
 		}
 		return $html . '</tbody></table>';
@@ -456,21 +472,23 @@ final class EventList {
 	}
 
 	/**
-	 * Title cell of one row: title with the optional link, small featured image
-	 * and subtitle from the excerpt. Without image and subtitle it returns the
-	 * former markup. The accordions of the event follow in their own row.
+	 * Title cell of one row: title with the optional link and the symbol of the
+	 * reports accordion next to it, small featured image and subtitle from the
+	 * excerpt. Without image and subtitle it returns the former markup.
 	 *
 	 * @param \WP_Post $post     Post of the event.
 	 * @param bool     $image    Show the featured image.
 	 * @param bool     $subtitle Show the excerpt as subtitle.
 	 * @param bool     $link     Link the title to the post.
+	 * @param string   $messages Accordion with the reports of the event, empty for none.
+	 * @param bool     $thumb    Show the image at about 150 × 150 (setting) instead of 4em.
 	 */
-	private static function title_cell( \WP_Post $post, bool $image, bool $subtitle, bool $link ): string {
+	private static function title_cell( \WP_Post $post, bool $image, bool $subtitle, bool $link, string $messages = '', bool $thumb = false ): string {
 		$title = esc_html( get_the_title( $post ) );
 		$name  = $link
 			? '<a href="' . esc_url( get_permalink( $post ) ) . '">' . $title . '</a>'
 			: '<span class="fc-events-name">' . $title . '</span>';
-		$name .= self::basis_badge( $post->ID );
+		$name .= self::basis_badge( $post->ID ) . $messages;
 
 		$text = $name;
 		if ( $subtitle ) {
@@ -486,24 +504,13 @@ final class EventList {
 			array(
 				'alt'     => '',
 				'loading' => 'lazy',
-				'style'   => 'display:block;width:4em;height:auto',
+				'style'   => $thumb ? 'display:block;width:150px;height:150px;object-fit:cover' : 'display:block;width:4em;height:auto',
 			)
 		) : '';
 		if ( '' === $media ) {
 			return $text;
 		}
 		return '<div class="fc-events-row" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6em 1em"><span class="fc-events-media" style="flex:0 0 auto">' . $media . '</span><div class="fc-events-text" style="flex:1 1 12em;min-width:0">' . $text . '</div></div>';
-	}
-
-	/**
-	 * Both accordions of one event with the data of the list, each one only when it has content.
-	 *
-	 * @param array<int,object|array<string,mixed>> $articles Articles of the event.
-	 * @param array<int,object|array<string,mixed>> $claims   Claims of the event.
-	 */
-	private static function accordions( array $articles, array $claims ): string {
-		$html = EventAccordion::messages_from( $articles ) . EventAccordion::claims_from( $claims, $articles );
-		return '' === $html ? '' : '<div class="fc-accordions">' . $html . '</div>';
 	}
 
 	/**
