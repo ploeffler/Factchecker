@@ -93,6 +93,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 == Changelog ==
 
 = 2.0.1 =
+* New: cards and list rows of the start page grid (`[factchecker_home_feed]` and the block `factchecker/home-feed`) show the meta line of a post: the marker "Created automatically" for posts the plugin created, the time (today only the hour, older posts date and hour) and the sections the post is filed in, comma-separated. The shortcode and the block take the switches `time`, `auto` and `source` (default on); `date` and `time` work independently.
 * New: in the event table the reports and the claims open with a small symbol next to the event title and next to "2/3", without a line of text of its own; the summary keeps an accessible name for screen readers. The new setting "Small images (about 150 × 150) before the event title" (tab "Focus topics", off by default) shows the featured image small before the title, lazy loaded.
 * New: the focus topic block and the shortcode `[factchecker_focus]` show every event in one table, without the accordion "N more". The new attribute `visible` (block and shortcode, default 0) sets the number of rows above the accordion; a positive number keeps the accordion as before. `count` stays the total limit (20 in the shortcode, 50 in the block), so the hard cap of 50 events per list is unchanged.
 * New: alert sources count as breaking news from a severity you set per source (`fc_cap_severity`: Severe and Extreme (default), Extreme only, never). One source is enough. Cancelled alerts end at the time they were sent.

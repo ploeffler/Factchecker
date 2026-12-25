@@ -31,8 +31,8 @@ final class HomeFeed {
 	 * number per row. image applies to card rows, columns to card rows alone (0 is automatic,
 	 * the look of the default feed). subtitle "auto" keeps the look of the default feed:
 	 * lists show the excerpt, cards do not. date, time, auto and source build the meta line:
-	 * the date, the hour beside it, the marker of an automatically created post and the
-	 * sections the post is filed in.
+	 * the date and the hour have a switch each, the marker of an automatically created post
+	 * and the sections the post is filed in.
 	 *
 	 * @var array<string,array{type:string,default:int|string|bool}>
 	 */
@@ -166,7 +166,7 @@ final class HomeFeed {
 	}
 
 	/**
-	 * Shortcode [factchecker_home_feed] with the attributes of FIELDS, e.g. rows="6" cycle="cards3,list5" columns="4" image="0".
+	 * Shortcode [factchecker_home_feed] with the attributes of FIELDS, e.g. rows="6" cycle="cards3,list5" columns="4" image="0" time="1" auto="1" source="1".
 	 *
 	 * @param array<string,mixed>|string $atts Attributes.
 	 * @return string
@@ -355,8 +355,18 @@ final class HomeFeed {
 			$parts[] = '<span class="' . $class . '__auto">' . esc_html__( 'Created automatically', 'cross-source-fact-check' ) . '</span>';
 		}
 
-		if ( self::shows( $opt, 'date', $kind ) ) {
-			$text    = self::shows( $opt, 'time', $kind ) ? PostMeta::when( $post ) : (string) get_the_date( '', $post );
+		$date = self::shows( $opt, 'date', $kind );
+		$time = self::shows( $opt, 'time', $kind );
+		if ( $date && $time ) {
+			$text = PostMeta::when( $post );
+		} elseif ( $date ) {
+			$text = (string) get_the_date( '', $post );
+		} elseif ( $time ) {
+			$text = PostMeta::clock( $post );
+		} else {
+			$text = '';
+		}
+		if ( '' !== $text ) {
 			$parts[] = '<time class="' . $class . '__date" datetime="' . esc_attr( PostMeta::iso( $post ) ) . '">' . esc_html( $text ) . '</time>';
 		}
 

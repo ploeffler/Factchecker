@@ -25,7 +25,7 @@ final class PostMeta {
 	 * @param \WP_Post $post Article.
 	 */
 	public static function automatic( \WP_Post $post ): bool {
-		return '' !== (string) get_post_meta( (int) $post->ID, self::EVENT_META, true );
+		return (int) get_post_meta( (int) $post->ID, self::EVENT_META, true ) > 0;
 	}
 
 	/**
@@ -39,6 +39,15 @@ final class PostMeta {
 			(string) get_the_time( 'H:i', $post ),
 			self::is_today( $post )
 		);
+	}
+
+	/**
+	 * Time of day of the post, e.g. 07:12.
+	 *
+	 * @param \WP_Post $post Article.
+	 */
+	public static function clock( \WP_Post $post ): string {
+		return (string) get_the_time( 'H:i', $post );
 	}
 
 	/**
