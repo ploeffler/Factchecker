@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,10 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.3 =
+* Fixed: the tab "Work areas" in the top bar of the backend is no longer empty.
+* New: a read-only diagnosis route for the image choice of a post (`/wp-json/factchecker/v1/image-route/{post_id}`, needs the right to edit posts). The event view shows the image decision per event.
 
 = 2.0.2 =
 * New: the navigation has the tab "Quellen & Ordner" (sources and folders together); the tab "Ordner" is gone from the top bar, the folders stay in the left menu and are linked from the sources page. The top bar is now: Events, Sources & Folders, Import / Export, Connections, Costs, Settings.
@@ -363,6 +367,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.3 =
+A patch release: the empty top bar tab "Work areas" is fixed, and an image diagnosis route for editors is added. No setting changes.
 
 = 2.0.2 =
 Navigation: the tab "Ordner" moves into "Quellen & Ordner". Nothing else changes; the person rule for images stays off until you switch it on in the settings with a documented legal review.
