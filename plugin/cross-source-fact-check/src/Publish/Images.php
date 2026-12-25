@@ -46,6 +46,7 @@ final class Images {
 	public const RIGHTS_META           = 'fc_image_rights';
 	public const BUILTIN_META          = '_fc_builtin_image';
 	public const META                  = '_fc_image';
+	public const DECISION_META         = '_fc_image_decision';
 	public const MIN_WIDTH             = 1000;
 	private const MAX_BYTES            = 5000000;
 	private const RETRY_AFTER          = 12 * HOUR_IN_SECONDS;
@@ -1077,7 +1078,9 @@ final class Images {
 		$title = (string) get_the_title( $post_id );
 
 		// No source photo of minors or missing persons: those rights and the person's rights are not ours to take.
-		$source = self::person_topic( $title ) ? null : self::pick( $articles );
+		$person = self::person_topic( $title );
+		$source = $person ? null : self::pick( $articles );
+		$why    = array( 'source' => null !== $source ? '' : ( $person ? __( 'Person topic, no source image', 'cross-source-fact-check' ) : __( 'no approved source image', 'cross-source-fact-check' ) ) );
 
 		$neutral  = self::neutral_scene( $details, $title );
 		$scene    = $neutral['scene'];
@@ -1103,6 +1106,10 @@ final class Images {
 			),
 			$restricted
 		);
+		$why['commons'] = $queries ? '' : __( 'no search terms', 'cross-source-fact-check' );
+		$why['ai']     = $ai_able ? '' : self::ai_reason( $allow_ai, $restricted, $suitable );
+		$why['focus']  = $focus ? '' : ( $restricted ? __( 'sensitive topic', 'cross-source-fact-check' ) : __( 'no focus image', 'cross-source-fact-check' ) );
+		$prompt        = $ai_able ? self::ai_prompt( $scene, (string) ( $details['place'] ?? '' ) ) : '';
 		self::trace( $post_id, sprintf( 'order=%s mode=%s source=%s commons=%s ai_able=%s focus=%s default=%d current=%d', implode( '>', $order ) ?: 'default', self::mode(), $source ? 'yes' : 'no', $queries ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $focus ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
 		foreach ( $order as $stage ) {
@@ -1112,10 +1119,14 @@ final class Images {
 					self::mark( $id, 'source', $title, (string) $event->rating, $source['publisher'], $source['page'] );
 					break;
 				}
+				$why['source'] = __( 'download failed', 'cross-source-fact-check' );
 				self::trace( $post_id, 'source image failed, next stage' );
 			}
 			if ( 'commons' === $stage ) {
 				$hit = Commons::find( $queries );
+				if ( ! $hit ) {
+					$why['commons'] = __( 'no Commons hit', 'cross-source-fact-check' );
+				}
 				if ( $hit ) {
 					$id = self::sideload( self::download( $hit['url'] ), $post_id, $hit['url'], $title );
 					if ( $id ) {
@@ -1137,6 +1148,7 @@ final class Images {
 						);
 						break;
 					}
+					$why['commons'] = __( 'download failed', 'cross-source-fact-check' );
 					self::trace( $post_id, 'Commons image failed, next stage' );
 				}
 			}
@@ -1147,6 +1159,7 @@ final class Images {
 					self::mark( $id, 'ai', $title, (string) $event->rating, '', '', $made['provider'], $made['model'] );
 					break;
 				}
+				$why['ai'] = __( 'AI image failed', 'cross-source-fact-check' );
 				self::trace( $post_id, 'AI image failed, next stage' );
 			}
 			if ( 'focus' === $stage && $focus ) {
@@ -1155,6 +1168,7 @@ final class Images {
 					self::mark( $id, 'focus', $title, (string) $event->rating, $focus['term'], $focus['page'], '', '', array( '_fc_image_source_url' => esc_url_raw( $focus['url'] ) ) );
 					break;
 				}
+				$why['focus'] = __( 'download failed', 'cross-source-fact-check' );
 				self::trace( $post_id, 'focus image failed, next stage' );
 			}
 		}
@@ -1166,9 +1180,60 @@ final class Images {
 		}
 		// Noted only now: a run that died above is tried again soon instead of after 12 hours.
 		update_post_meta( $post_id, '_fc_image_tried', time() );
+		self::remember(
+			$post_id,
+			array(
+				'at'      => time(),
+				'mode'    => self::mode(),
+				'order'   => $order,
+				'chosen'  => $id ? (string) get_post_meta( $id, self::META, true ) : ( $default ? 'default' : 'none' ),
+				'reasons' => $why,
+				'prompt'  => $prompt,
+			)
+		);
 		if ( isset( $details['image_scene'] ) ) {
 			update_post_meta( $post_id, '_fc_image_after_check', 1 );
 		}
+	}
+
+	/**
+	 * Why no AI image is made: the first rule that rules it out.
+	 */
+	private static function ai_reason( bool $allow_ai, bool $restricted, bool $suitable ): string {
+		if ( ! $allow_ai ) {
+			return __( 'AI images off in this run', 'cross-source-fact-check' );
+		}
+		if ( $restricted ) {
+			return __( 'sensitive topic', 'cross-source-fact-check' );
+		}
+		if ( ! $suitable ) {
+			return __( 'topic not suitable for an AI image', 'cross-source-fact-check' );
+		}
+		if ( ! self::ai_ready() ) {
+			return __( 'no image connection with key and limit left', 'cross-source-fact-check' );
+		}
+		return __( 'badge not available', 'cross-source-fact-check' );
+	}
+
+	/**
+	 * Keeps the decision of the last image run of a post for the backend.
+	 *
+	 * @param int                 $post_id  Post id.
+	 * @param array<string,mixed> $decision Stages, reasons, prompt and the image taken.
+	 */
+	private static function remember( int $post_id, array $decision ): void {
+		update_post_meta( $post_id, self::DECISION_META, $decision );
+	}
+
+	/**
+	 * Decision of the last image run of a post, or an empty array.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array<string,mixed>
+	 */
+	public static function decision( int $post_id ): array {
+		$decision = get_post_meta( $post_id, self::DECISION_META, true );
+		return is_array( $decision ) ? $decision : array();
 	}
 
 	/**
