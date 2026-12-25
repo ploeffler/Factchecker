@@ -47,7 +47,8 @@ namespace {
 	}
 	if ( ! function_exists( 'get_the_post_thumbnail' ) ) {
 		function get_the_post_thumbnail( $post = null, $size = 'post-thumbnail', $attr = array() ) {
-			return '<img src="https://example.test/bild.jpg" alt="">';
+			$style = isset( $attr['style'] ) ? ' style="' . $attr['style'] . '"' : '';
+			return '<img src="https://example.test/bild.jpg" alt=""' . $style . '>';
 		}
 	}
 	if ( ! function_exists( 'get_the_time' ) ) {
@@ -165,8 +166,8 @@ namespace Factchecker\Tests {
 			);
 		}
 
-		private static function title_cell( \WP_Post $post, bool $image, bool $subtitle, bool $link ): string {
-			return self::call( 'title_cell', $post, $image, $subtitle, $link );
+		private static function title_cell( \WP_Post $post, bool $image, bool $subtitle, bool $link, string $messages = '', bool $thumb = false ): string {
+			return self::call( 'title_cell', $post, $image, $subtitle, $link, $messages, $thumb );
 		}
 
 		private static function table( array $posts, array $events, array $claims, array $articles, bool $image, bool $subtitle, bool $link ): string {
@@ -205,7 +206,7 @@ namespace Factchecker\Tests {
 				)
 			);
 			$this->assertStringContainsString( '<details class="fc-accordion fc-accordion--messages">', $html );
-			$this->assertStringContainsString( '<summary>2 reports</summary>', $html );
+			$this->assertStringContainsString( '<summary aria-label="Show 2 reports"></summary>', $html, 'the summary is a symbol with an accessible name only' );
 			$this->assertStringContainsString( '<a href="https://orf.at/1" rel="nofollow noopener">Zugunglück in Graz</a>', $html );
 			$this->assertStringContainsString( '<span class="fc-accordion__meta">orf.at</span>', $html );
 			$this->assertStringContainsString( 'derstandard.at', $html );
@@ -213,7 +214,7 @@ namespace Factchecker\Tests {
 
 		public function test_one_report_uses_the_singular_summary(): void {
 			$html = EventAccordion::messages_from( array( self::article( 1, 'Zugunglück in Graz', 'orf.at' ) ) );
-			$this->assertStringContainsString( '<summary>1 report</summary>', $html );
+			$this->assertStringContainsString( '<summary aria-label="Show 1 report"></summary>', $html );
 		}
 
 		public function test_reports_without_title_and_url_are_left_out(): void {
@@ -268,7 +269,7 @@ namespace Factchecker\Tests {
 				$articles
 			);
 			$this->assertStringContainsString( '<details class="fc-accordion fc-accordion--claims">', $html );
-			$this->assertStringContainsString( '<summary>1 claim with evidence</summary>', $html );
+			$this->assertStringContainsString( '<summary aria-label="Show 1 claim with evidence"></summary>', $html );
 			$this->assertStringContainsString( '<span class="fc-accordion__claim">Zehn Menschen verletzt.</span>', $html );
 			$this->assertStringContainsString( '<span class="fc-accordion__rating">Officially confirmed</span>', $html );
 			$this->assertStringContainsString( 'supports: ', $html );
@@ -349,7 +350,7 @@ namespace Factchecker\Tests {
 
 			$with_image = self::title_cell( $post, true, false, true );
 			$this->assertStringContainsString( '<span class="fc-events-media"', $with_image );
-			$this->assertStringContainsString( '<img src="https://example.test/bild.jpg" alt="">', $with_image );
+			$this->assertStringContainsString( '<img src="https://example.test/bild.jpg" alt="" style="display:block;width:4em;height:auto">', $with_image );
 
 			$without_image = self::title_cell( $post, false, false, true );
 			$this->assertStringNotContainsString( 'fc-events-media', $without_image );
@@ -396,26 +397,22 @@ namespace Factchecker\Tests {
 			$this->assertStringContainsString( '<a href="https://site.example/?p=42">Zugunglück in Graz</a>', $html );
 		}
 
-		public function test_accordions_get_a_row_of_their_own_over_the_full_width(): void {
+		public function test_accordion_symbols_sit_next_to_the_title_and_the_backed_count(): void {
 			$GLOBALS['fc_test_title'] = 'Zugunglück in Graz';
 			$post                     = new \WP_Post( 42 );
 			$claims                   = array( self::claim( 'Zehn Menschen verletzt.', 'official', array( self::quote( 'Zehn Personen verletzt.', 11, 'stuetzt' ) ) ) );
 			$articles                 = array( self::article( 11, 'Meldung', 'orf.at' ) );
 
-			$html = self::table(
-				array( $post ),
-				array( 42 => 0 ),
-				array( 0 => $claims ),
-				array( 0 => $articles ),
-				false,
-				false,
-				true
-		);
-			$this->assertStringContainsString( '<tr class="fc-events-has-details">', $html );
-			$this->assertStringContainsString( '<tr class="fc-events-details-row"><td class="fc-events-details" colspan="5"><div class="fc-accordions">', $html );
-			$this->assertSame( 1, substr_count( $html, '<div class="fc-accordions">' ), 'the accordions are not repeated in the title cell' );
+			$html = self::table( array( $post ), array( 42 => 0 ), array( 0 => $claims ), array( 0 => $articles ), false, false, true );
+
 			preg_match( '~<td class="fc-events-title">(.*?)</td>~s', $html, $title );
-			$this->assertStringNotContainsString( 'fc-accordions', $title[1] ?? '' );
+			$this->assertStringContainsString( 'fc-accordion--messages', $title[1] ?? '', 'the reports open next to the title' );
+			$this->assertStringContainsString( '<summary aria-label="Show 1 report"></summary>', $title[1] ?? '', 'the summary is only a symbol with an accessible name' );
+			preg_match( '~<td class="fc-nowrap">1/1(.*?)</td>~s', $html, $backed );
+			$this->assertStringContainsString( 'fc-accordion--claims', $backed[1] ?? '', 'the claims open next to n/m' );
+			$this->assertStringContainsString( '<summary aria-label="Show 1 claim with evidence"></summary>', $backed[1] ?? '' );
+			$this->assertStringNotContainsString( 'fc-accordions', $html, 'no accordions block of its own' );
+			$this->assertStringNotContainsString( 'fc-events-details-row', $html, 'no details row without a confirmation' );
 		}
 
 		public function test_a_row_without_accordions_has_no_details_row(): void {
@@ -460,6 +457,31 @@ namespace Factchecker\Tests {
 
 			$this->assertStringNotContainsString( 'fc-confirmed', $html );
 			$this->assertStringNotContainsString( 'fc-events-details-row', $html );
+		}
+
+		public function test_title_cell_shows_the_small_image_of_the_setting(): void {
+			$GLOBALS['fc_test_title']     = 'Zugunglück in Graz';
+			$GLOBALS['fc_test_thumbnail'] = true;
+			$post                         = new \WP_Post( 42 );
+
+			$small = self::title_cell( $post, true, false, true, '', true );
+			$this->assertStringContainsString( 'width:150px;height:150px', $small );
+			$this->assertStringContainsString( '<span class="fc-events-media"', $small );
+			$this->assertStringContainsString( '<img src="https://example.test/bild.jpg" alt="" style="display:block;width:150px;height:150px;object-fit:cover">', $small );
+
+			$former = self::title_cell( $post, true, false, true );
+			$this->assertStringContainsString( 'width:4em', $former );
+			$this->assertStringNotContainsString( '150px', $former );
+		}
+
+		public function test_the_image_setting_is_off_by_default(): void {
+			$this->assertFalse( EventList::images() );
+
+			update_option( EventList::IMAGES_OPTION, true );
+			$this->assertTrue( EventList::images() );
+
+			delete_option( EventList::IMAGES_OPTION );
+			$this->assertFalse( EventList::images() );
 		}
 	}
 }

@@ -1,5 +1,6 @@
 <?php
 use Factchecker\Admin\SettingsPage;
+use Factchecker\Display\EventList;
 use Factchecker\Breaking\Detector;
 use Factchecker\Publish\Images;
 use PHPUnit\Framework\TestCase;
@@ -174,6 +175,18 @@ final class SettingsPageTest extends TestCase {
 		$this->assertSame( '', $saved['urgent_words'], 'an empty list is kept: it turns the rule off' );
 		$this->assertSame( Detector::DEFAULT_MARKED, $saved['marked_words'], 'a field missing from the form keeps the default' );
 		$this->assertArrayNotHasKey( 'breaking_sources', $saved );
+	}
+
+	public function test_the_small_image_switch_is_off_by_default_and_sits_in_the_focus_tab(): void {
+		$switches = SettingsPage::switches();
+		$this->assertArrayHasKey( EventList::IMAGES_OPTION, $switches );
+		$this->assertFalse( $switches[ EventList::IMAGES_OPTION ][0], 'the small images are off by default' );
+		$this->assertArrayHasKey( EventList::IMAGES_OPTION, SettingsPage::info(), 'the switch has a help text' );
+
+		$method = new \ReflectionMethod( SettingsPage::class, 'tab_of' );
+		$method->setAccessible( true );
+		$this->assertSame( 'focus', $method->invoke( null, EventList::IMAGES_OPTION ) );
+		$this->assertStringContainsString( 'switch_row( EventList::IMAGES_OPTION', $this->settings_source(), 'the switch is drawn on the focus tab' );
 	}
 
 	private function stages_html(): string {

@@ -150,8 +150,8 @@ final class Style {
 	/**
 	 * CSS of the focus topic list and its event accordions: rows with a picture
 	 * are about twice as high, the subtitle sits small under the title, the
-	 * accordion arrow stays on the right, reports and claims sit side by side in
-	 * a row of their own over the full width.
+	 * accordion arrow stays on the right. In the event table the opening symbol
+	 * of the reports and the claims sits next to the title and next to "n/m".
 	 */
 	public static function focus_list_css(): string {
 		return <<<'CSS'
@@ -202,6 +202,46 @@ final class Style {
 .fc-accordion[open] > summary::after {
 	transform: rotate(-135deg);
 }
+/* Opening symbols in the event table: next to the title and next to "n/m". */
+.fc-events td .fc-accordion {
+    display: inline;
+    margin: 0;
+    border: 0;
+}
+.fc-events td .fc-accordion > summary {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-inline-start: .25em;
+    padding: .3em;
+    font-weight: 400;
+}
+.fc-events td .fc-accordion > summary::after {
+    display: none;
+}
+.fc-events td .fc-accordion > summary::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-top: .34em solid transparent;
+    border-bottom: .34em solid transparent;
+    border-inline-start: .5em solid currentColor;
+    transition: transform .15s ease-in-out;
+}
+.fc-events td .fc-accordion[open] > summary::before {
+    transform: rotate(90deg);
+}
+.fc-events td .fc-accordion > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.fc-events td .fc-accordion > ul {
+    display: block;
+    margin: .3em 0 .4em;
+    padding-inline-start: 1.1em;
+    font-size: .95em;
+    line-height: 1.35;
+    white-space: normal;
+}
 /* Reports and claims of an event side by side, over the full width of the row. */
 .fc-accordions {
 	display: grid;
@@ -237,7 +277,8 @@ final class Style {
 	padding-inline-start: 1.1em;
 }
 @media (prefers-reduced-motion: reduce) {
-	.fc-accordion > summary::after {
+	.fc-accordion > summary::after,
+	.fc-events td .fc-accordion > summary::before {
 		transition: none;
 	}
 }
