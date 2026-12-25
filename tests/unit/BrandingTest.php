@@ -78,7 +78,7 @@ namespace Factchecker\Tests {
                         Branding::nav( self::SOURCES_KEY );
                         $html = (string) ob_get_clean();
 
-                        $this->assertStringContainsString( 'fc-nav__label', $html );
+                        $this->assertStringContainsString( 'fc-nav__label screen-reader-text', $html, 'The label is for screen readers, not a visible tab (no empty tab)' );
                         $this->assertStringContainsString( 'Sources &amp; folders', $html );
                         $this->assertMatchesRegularExpression( '/<a href="[^"]*post_type=' . preg_quote( SourcePostType::NAME, '/' ) . '"[^>]*class="current"/', $html );
                         $this->assertStringNotContainsString( 'taxonomy=' . Folders::TAXONOMY, $this->nav_part( $html ), 'Folders have no tab of their own (#489)' );

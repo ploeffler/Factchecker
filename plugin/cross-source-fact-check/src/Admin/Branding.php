@@ -99,7 +99,8 @@ final class Branding {
 	 */
 	public static function nav( string $current ): void {
 		echo '<nav class="fc-nav" aria-label="' . esc_attr__( 'Factchecker', 'cross-source-fact-check' ) . '">';
-		echo '<span class="fc-nav__label">' . esc_html__( 'Work areas', 'cross-source-fact-check' ) . '</span>';
+		// Screen-reader name only: as visible text it sat in the tab row like an empty tab.
+		echo '<span class="fc-nav__label screen-reader-text">' . esc_html__( 'Work areas', 'cross-source-fact-check' ) . '</span>';
 		foreach ( self::pages() as $key => $label ) {
 			echo '<a href="' . esc_url( self::url( $key ) ) . '"' . ( $key === $current ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}
