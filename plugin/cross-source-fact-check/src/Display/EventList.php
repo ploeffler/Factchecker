@@ -30,6 +30,12 @@ final class EventList {
 	private const BACKED = array( 'multiple', 'official', 'single' );
 
 	/**
+	 * Upper limit of events per list. One query without paging reads the rows, so
+	 * a larger list needs paging first.
+	 */
+	public const MAX_EVENTS = 50;
+
+	/**
 	 * Hooks block, shortcode and widget.
 	 */
 	public static function register(): void {
@@ -234,7 +240,7 @@ final class EventList {
 		$args = array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
-			'posts_per_page'      => max( 1, min( 50, $count ) ),
+			'posts_per_page'      => max( 1, min( self::MAX_EVENTS, $count ) ),
 			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,
 			'meta_key'            => '_fc_event_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only event posts.
@@ -308,14 +314,14 @@ final class EventList {
 		$link     = self::flag( $args['link'] ?? true, true );
 		$visible  = max( 0, (int) ( $args['visible'] ?? 0 ) );
 		$limited  = (int) ( $args['per_source'] ?? 0 ) > 0 || (int) ( $args['per_ressort'] ?? 0 ) > 0 || ! empty( $args['mix'] );
-		$posts    = get_posts( self::query_args( $limited ? min( 50, $count * 3 ) : $count, $filters ) );
+		$posts    = get_posts( self::query_args( $limited ? min( self::MAX_EVENTS, $count * 3 ) : $count, $filters ) );
 		if ( $limited && $posts ) {
 			$by_id = array();
 			foreach ( $posts as $post ) {
 				$by_id[ $post->ID ] = $post;
 			}
 			$ids   = Limits::limit_list( array_keys( $by_id ), max( 0, (int) ( $args['per_source'] ?? 0 ) ), max( 0, (int) ( $args['per_ressort'] ?? 0 ) ), ! empty( $args['mix'] ) );
-			$posts = array_map( static fn( int $id ) => $by_id[ $id ], array_slice( $ids, 0, max( 1, min( 50, $count ) ) ) );
+			$posts = array_map( static fn( int $id ) => $by_id[ $id ], array_slice( $ids, 0, max( 1, min( self::MAX_EVENTS, $count ) ) ) );
 		}
 		$html = '<div class="fc-events ' . esc_attr( Style::css_class( (string) ( $args['style'] ?? '' ) ) ) . '">';
 		if ( ! empty( $args['filters'] ) ) {
@@ -333,10 +339,26 @@ final class EventList {
 		$claims    = Store::claims_of( $event_ids );
 		$articles  = Store::articles_of( $event_ids );
 		$confirm   = Store::confirmations_of( $event_ids );
-		$html     .= self::table( $visible > 0 ? array_slice( $posts, 0, $visible ) : $posts, $events, $claims, $articles, $image, $subtitle, $link, $confirm );
-		$html     .= self::more_accordion( $visible > 0 ? array_slice( $posts, $visible ) : array(), $events, $claims, $articles, $image, $subtitle, $link, $confirm );
+		$rows      = self::rows( $posts, $visible );
+		$html     .= self::table( $rows[0], $events, $claims, $articles, $image, $subtitle, $link, $confirm );
+		$html     .= self::more_accordion( $rows[1], $events, $claims, $articles, $image, $subtitle, $link, $confirm );
 		$html     .= '<p class="fc-disclaimer">' . esc_html__( 'Automatic consistency and evidence check across the sources listed, not an independent determination of truth.', 'cross-source-fact-check' ) . '</p>';
 		return $html . '</div>';
+	}
+
+	/**
+	 * Rows above the accordion and the events inside it. Without a limit every
+	 * event has its own row and the accordion stays empty.
+	 *
+	 * @param \WP_Post[] $posts   Events of the list.
+	 * @param int        $visible Rows above the accordion, 0 for all.
+	 * @return array{0:\WP_Post[],1:\WP_Post[]}
+	 */
+	public static function rows( array $posts, int $visible ): array {
+		if ( $visible < 1 ) {
+			return array( array_values( $posts ), array() );
+		}
+		return array( array_slice( $posts, 0, $visible ), array_slice( $posts, $visible ) );
 	}
 
 	/**
