@@ -28,6 +28,7 @@ use Factchecker\Sources\FailCount;
 use Factchecker\Publish\SectionNames;
 use Factchecker\Publish\Sections;
 use Factchecker\Publish\Backfill;
+use Factchecker\Focus\Description;
 use Factchecker\Focus\Menu;
 use Factchecker\Focus\Proposals;
 use Factchecker\Lang\Target;
@@ -98,6 +99,7 @@ final class SettingsPage {
 			ClaimReview::OPTION            => array( true, __( 'Add fact-check markup (schema.org ClaimReview) to event posts', 'cross-source-fact-check' ) ),
 			Reset::MODE_OPTION             => array( false, __( 'Test mode: show the page "Reset" that sets the test system back to zero', 'cross-source-fact-check' ) ),
 			Proposals::OPTION              => array( false, __( 'AI proposes new focus topics on click', 'cross-source-fact-check' ) ),
+			Description::OPTION            => array( true, __( 'Update focus topic descriptions automatically', 'cross-source-fact-check' ) ),
 		);
 	}
 
@@ -405,6 +407,7 @@ final class SettingsPage {
 			ClaimReview::OPTION                => array( __( 'Helps search engines show the rating. Does not change what visitors see.', 'cross-source-fact-check' ), '', true ),
 			Reset::MODE_OPTION                 => array( __( 'Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php.', 'cross-source-fact-check' ), '', true ),
 			Proposals::OPTION                  => array( __( 'Shows the button "Create proposal" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again.', 'cross-source-fact-check' ), '', false ),
+			Description::OPTION                => array( __( 'Once a day, and only when new posts were assigned since the last description, the AI writes two or three sentences from the titles and short summaries of the latest posts. One short call per focus topic and day against the AI limit. A description changed by hand stays untouched until you clear its option. Each focus topic has its own switches in its edit form.', 'cross-source-fact-check' ), '', false ),
 		);
 	}
 
@@ -437,6 +440,7 @@ final class SettingsPage {
 			Categories::DEPTH_OPTION           => 'sections',
 			Menu::MAX_OPTION                   => 'focus',
 			Proposals::OPTION                  => 'focus',
+			Description::OPTION                => 'focus',
 			Publisher::THRESHOLD_OPTION        => 'posts',
 			Publisher::TITLE_MAX_OPTION        => 'posts',
 			ClaimReview::OPTION                => 'posts',
@@ -946,6 +950,7 @@ final class SettingsPage {
 		self::part_start( false );
 		self::number_row( Menu::MAX_OPTION, self::numbers()[ Menu::MAX_OPTION ], self::numbers()[ Menu::MAX_OPTION ][3] );
 		self::switch_row( Proposals::OPTION, false, __( 'AI proposes new focus topics on click', 'cross-source-fact-check' ) );
+		self::switch_row( Description::OPTION, true, __( 'Update focus topic descriptions automatically', 'cross-source-fact-check' ) );
 		self::part_end( false );
 		echo Proposals::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo \Factchecker\Focus\Suggest::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
