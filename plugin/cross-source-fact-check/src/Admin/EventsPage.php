@@ -141,6 +141,59 @@ final class EventsPage {
 	 *
 	 * @param object[] $rows Log rows, newest first.
 	 */
+	/**
+	 * Image choice of the posts of an event: each stage with its status or reason, and the AI prompt used.
+	 *
+	 * @param int $event_id Event id.
+	 */
+	private static function render_image_decision( int $event_id ): void {
+		$posts = get_posts(
+			array(
+				'post_type'   => 'post',
+				'post_status' => 'any',
+				'numberposts' => 5,
+				'fields'      => 'ids',
+				'meta_key'    => '_fc_event_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only posts of events.
+				'meta_value'  => $event_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- one event.
+			)
+		);
+		if ( ! $posts ) {
+			return;
+		}
+		echo '<details><summary>' . esc_html__( 'Image choice', 'cross-source-fact-check' ) . '</summary>';
+		foreach ( $posts as $post_id ) {
+			$decision = \Factchecker\Publish\Images::decision( (int) $post_id );
+			echo '<h4>' . esc_html( get_the_title( (int) $post_id ) ) . '</h4>';
+			if ( ! $decision ) {
+				echo '<p class="description">' . esc_html__( 'No image run recorded yet.', 'cross-source-fact-check' ) . '</p>';
+				continue;
+			}
+			$chosen = (string) ( $decision['chosen'] ?? '' );
+			$order  = (array) ( $decision['order'] ?? array() );
+			$why    = (array) ( $decision['reasons'] ?? array() );
+			$names  = \Factchecker\Publish\Images::stage_names();
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Stage', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Status', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
+			foreach ( array( 'source', 'commons', 'ai', 'focus' ) as $stage ) {
+				if ( $chosen === $stage ) {
+					$status = __( 'taken', 'cross-source-fact-check' );
+				} elseif ( ! empty( $why[ $stage ] ) ) {
+					$status = (string) $why[ $stage ];
+				} elseif ( ! in_array( $stage, $order, true ) ) {
+					$status = __( 'not in the list', 'cross-source-fact-check' );
+				} else {
+					$status = __( 'not reached', 'cross-source-fact-check' );
+				}
+				echo '<tr><td>' . esc_html( (string) ( $names[ $stage ] ?? $stage ) ) . '</td><td>' . esc_html( $status ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+			echo '<p>' . esc_html( sprintf( /* translators: %s: chosen stage or default image */ __( 'Image taken: %s', 'cross-source-fact-check' ), '' !== $chosen ? $chosen : __( 'none', 'cross-source-fact-check' ) ) ) . '</p>';
+			if ( ! empty( $decision['prompt'] ) ) {
+				echo '<details><summary>' . esc_html__( 'AI prompt', 'cross-source-fact-check' ) . '</summary><pre style="white-space:pre-wrap">' . esc_html( (string) $decision['prompt'] ) . '</pre></details>';
+			}
+		}
+		echo '</details>';
+	}
+
 	private static function render_log( array $rows ): void {
 		if ( ! $rows ) {
 			return;
@@ -485,6 +538,7 @@ final class EventsPage {
 			}
 			self::render_details( $details[ (int) $event->check_id ] ?? array(), $by_art );
 			self::render_similarity( $id );
+			self::render_image_decision( $id );
 			self::render_claims( $claims[ $id ] ?? array(), $by_art, $id, $reviews[ $id ] ?? array() );
 			echo '<ul>';
 			foreach ( $articles[ $id ] ?? array() as $article ) {
