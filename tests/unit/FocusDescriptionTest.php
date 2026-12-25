@@ -11,13 +11,11 @@ namespace {
 			public $term_id;
 			public $name;
 			public $slug;
-			public $description;
 
-			public function __construct( int $term_id = 0, string $name = '', string $slug = '', string $description = '' ) {
-				$this->term_id     = $term_id;
-				$this->name        = $name;
-				$this->slug        = $slug;
-				$this->description = $description;
+			public function __construct( int $term_id = 0, string $name = '', string $slug = '' ) {
+				$this->term_id = $term_id;
+				$this->name    = $name;
+				$this->slug    = $slug;
 			}
 		}
 	}
@@ -155,7 +153,14 @@ namespace Factchecker\Tests {
 		}
 
 		private function term( int $id, string $name = 'Ukraine', string $description = '' ): \WP_Term {
-			$term                                  = new \WP_Term( $id, $name, 'focus-' . $id, $description );
+			$term = new class( $id, $name, 'focus-' . $id, $description ) extends \WP_Term {
+				public string $description;
+
+				public function __construct( int $term_id, string $name, string $slug, string $description = '' ) {
+					parent::__construct( $term_id, $name, $slug );
+					$this->description = $description;
+				}
+			};
 			$GLOBALS['fc_test_term_objects'][ $id ] = $term;
 			$GLOBALS['fc_test_terms'][]            = $term;
 			return $term;
