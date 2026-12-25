@@ -2,6 +2,7 @@
 
 namespace Factchecker\Tests;
 
+use Factchecker\Admin\SettingsPage;
 use Factchecker\Check\Checker;
 use Factchecker\Publish\Images;
 use PHPUnit\Framework\TestCase;
@@ -19,6 +20,99 @@ final class PublicPersonTest extends TestCase {
 
 	protected function tearDown(): void {
 		factchecker_test_reset();
+	}
+
+	/**
+	 * The switch sits in the Images tab, is off by default and the evidence is a
+	 * normal setting of the same page, so the page keeps its capability.
+	 */
+	public function test_the_person_rule_is_a_switch_in_the_images_tab(): void {
+		$switches = SettingsPage::switches();
+		$this->assertArrayHasKey( Images::PERSON_RULE_OPTION, $switches, 'the person rule has its own switch' );
+		$this->assertFalse( $switches[ Images::PERSON_RULE_OPTION ][0], 'the switch is off by default' );
+		$this->assertArrayHasKey( Images::PERSON_RULE_OPTION, SettingsPage::info(), 'the switch has a help text' );
+		$this->assertArrayHasKey( Images::PERSON_REVIEW_OPTION, SettingsPage::info(), 'the evidence has a help text' );
+
+		$tab = new \ReflectionMethod( SettingsPage::class, 'tab_of' );
+		$tab->setAccessible( true );
+		$this->assertSame( 'images', $tab->invoke( null, Images::PERSON_RULE_OPTION ), 'the switch sits in the Images tab' );
+		$this->assertSame( 'images', $tab->invoke( null, Images::PERSON_REVIEW_OPTION ), 'the evidence sits in the Images tab' );
+
+		$registered = $this->registered_settings();
+		$this->assertArrayHasKey( Images::PERSON_RULE_OPTION, $registered, 'the switch is a setting of the page' );
+		$this->assertFalse( $registered[ Images::PERSON_RULE_OPTION ]['default'], 'the switch is registered off' );
+		$this->assertArrayHasKey( Images::PERSON_REVIEW_OPTION, $registered, 'the evidence is a setting of the page' );
+		$this->assertSame( '', $registered[ Images::PERSON_REVIEW_OPTION ]['default'], 'the evidence starts empty' );
+		$this->assertSame( array( SettingsPage::class, 'sanitize_review' ), $registered[ Images::PERSON_REVIEW_OPTION ]['sanitize_callback'] );
+
+		$src = $this->settings_source();
+		$this->assertStringContainsString( "'manage_options', self::SLUG", $src, 'the page keeps the capability of the other settings' );
+		$this->assertStringContainsString( 'switch_row( Images::PERSON_RULE_OPTION', $src, 'the switch is drawn on the images tab' );
+		$this->assertStringContainsString( 'esc_attr( Images::PERSON_REVIEW_OPTION )', $src, 'the evidence field is drawn on the images tab' );
+	}
+
+	/**
+	 * The form path of the settings page: nothing set keeps the rule off, the
+	 * switch alone keeps it off, both together turn it on and a blank evidence
+	 * turns it off again.
+	 */
+	public function test_the_settings_form_enables_the_rule_only_with_the_evidence(): void {
+		$settings = $this->registered_settings();
+
+		$this->assertFalse( Images::public_person_rule(), 'nothing set: the rule is off' );
+
+		update_option( Images::PERSON_RULE_OPTION, $settings[ Images::PERSON_RULE_OPTION ]['sanitize_callback']( '1' ) );
+		$this->assertTrue( (bool) get_option( Images::PERSON_RULE_OPTION, false ), 'the form saved the switch' );
+		$this->assertFalse( Images::public_person_rule(), 'the switch alone enables nothing' );
+		$this->assertFalse( Images::public_person( 'public_office' ) );
+
+		update_option( Images::PERSON_REVIEW_OPTION, $settings[ Images::PERSON_REVIEW_OPTION ]['sanitize_callback']( '  Juristische Prüfung vom 22.12.2026, dokumentiert in #372.  ' ) );
+		$this->assertTrue( Images::public_person_rule(), 'switch and evidence turn the rule on' );
+		$this->assertTrue( Images::public_person( 'public_office' ), 'a public role now counts as public' );
+
+		update_option( Images::PERSON_REVIEW_OPTION, $settings[ Images::PERSON_REVIEW_OPTION ]['sanitize_callback']( '   ' ) );
+		$this->assertFalse( Images::public_person_rule(), 'a blank evidence keeps the rule off' );
+		$this->assertFalse( Images::public_person( 'public_office' ) );
+
+		update_option( Images::PERSON_REVIEW_OPTION, $settings[ Images::PERSON_REVIEW_OPTION ]['sanitize_callback']( 'Juristische Prüfung vom 22.12.2026, dokumentiert in #372.' ) );
+		update_option( Images::PERSON_RULE_OPTION, $settings[ Images::PERSON_RULE_OPTION ]['sanitize_callback']( '0' ) );
+		$this->assertFalse( (bool) get_option( Images::PERSON_RULE_OPTION, false ), 'the unchecked box saves off' );
+		$this->assertFalse( Images::public_person_rule(), 'the evidence alone enables nothing' );
+	}
+
+	/**
+	 * The evidence stays plain text: markup is removed, surrounding space is
+	 * trimmed and anything that is not text stores nothing.
+	 */
+	public function test_the_evidence_is_stored_as_plain_text(): void {
+		$this->registered_settings();
+		$this->assertSame( 'Juristische Prüfung vom 22.12.2026', SettingsPage::sanitize_review( '  <b>Juristische Prüfung</b> vom 22.12.2026  ' ) );
+		$this->assertSame( '', SettingsPage::sanitize_review( '   ' ) );
+		$this->assertSame( '', SettingsPage::sanitize_review( array( 'kein Text' ) ) );
+	}
+
+	/**
+	 * Registered settings of the page, with stubs for the WordPress API.
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	private function registered_settings(): array {
+		if ( ! function_exists( 'register_setting' ) ) {
+			eval( 'function register_setting( $group, $option, $args = array() ) { $GLOBALS["fc_registered_settings"][ $option ] = $args; }' );
+		}
+		if ( ! function_exists( 'sanitize_text_field' ) ) {
+			eval( 'function sanitize_text_field( $value ) { return trim( strip_tags( (string) $value ) ); }' );
+		}
+		$GLOBALS['fc_registered_settings'] = array();
+		SettingsPage::settings();
+		return (array) $GLOBALS['fc_registered_settings'];
+	}
+
+	/**
+	 * Source of the settings page, for placement and capability checks.
+	 */
+	private function settings_source(): string {
+		return (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/src/Admin/SettingsPage.php' );
 	}
 
 	/**
