@@ -37,20 +37,31 @@ final class Branding {
 	}
 
 	/**
+	 * Source list in the top bar. The folder screen belongs to this work area
+	 * and is linked from the source list instead of having its own tab (#489).
+	 */
+	private const SOURCES_KEY = 'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME;
+
+	/**
+	 * Folder screen; stays in the left menu and is linked from the source list (#489).
+	 */
+	private const FOLDERS_KEY = 'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME;
+
+	/**
 	 * Work areas of the plugin: slug or admin URL => label.
 	 *
 	 * This is the top link bar. The reference pages (How it works, Source
 	 * evaluation) are not work areas and stay in the left menu only; see
 	 * reference_pages(). The left menu shows all areas. That difference is
-	 * deliberate (#492), not an oversight.
+	 * deliberate (#492), not an oversight. Folders share the source area and
+	 * have no tab of their own (#489).
 	 *
 	 * @return array<string,string>
 	 */
 	public static function pages(): array {
 		$pages = array(
 			EventsPage::SLUG            => __( 'Events', 'cross-source-fact-check' ),
-			'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Sources', 'cross-source-fact-check' ),
-			'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME => __( 'Folders', 'cross-source-fact-check' ),
+			self::SOURCES_KEY           => __( 'Sources & folders', 'cross-source-fact-check' ),
 			SourcesAdmin::IMPORT_SLUG   => __( 'Import / export', 'cross-source-fact-check' ),
 			ConnectionsPage::SLUG       => __( 'Connections', 'cross-source-fact-check' ),
 			ConnectionsPage::COSTS_SLUG => __( 'Costs', 'cross-source-fact-check' ),
@@ -185,15 +196,30 @@ final class Branding {
 	}
 
 	/**
-	 * Link bar on the WordPress list screens of sources and folders.
+	 * Title and link bar on the WordPress list screens of sources and folders.
+	 *
+	 * Both screens belong to one work area (#489): the bar marks "Sources & folders"
+	 * as current on both, and the folder screen is linked from the source list.
 	 */
 	public static function screen_nav(): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || \Factchecker\Sources\SourcePostType::NAME !== $screen->post_type || ( 'edit' !== $screen->base && 'edit-tags' !== $screen->base ) ) {
+		if ( ! $screen || \Factchecker\Sources\SourcePostType::NAME !== (string) ( $screen->post_type ?? '' ) ) {
+			return;
+		}
+		$base    = (string) ( $screen->base ?? '' );
+		$folders = 'edit-tags' === $base;
+		if ( 'edit' !== $base && ! $folders ) {
+			return;
+		}
+		if ( $folders && \Factchecker\Sources\Folders::TAXONOMY !== (string) ( $screen->taxonomy ?? '' ) ) {
 			return;
 		}
 		echo '<div class="fc-nav-wrap">';
-		self::nav( 'edit-tags' === $screen->base ? 'edit-tags.php?taxonomy=' . \Factchecker\Sources\Folders::TAXONOMY . '&post_type=' . \Factchecker\Sources\SourcePostType::NAME : 'edit.php?post_type=' . \Factchecker\Sources\SourcePostType::NAME );
+		self::heading( $folders ? __( 'Folders', 'cross-source-fact-check' ) : __( 'Sources & folders', 'cross-source-fact-check' ) );
+		self::nav( self::SOURCES_KEY );
+		if ( ! $folders ) {
+			echo '<p class="fc-nav__more"><a href="' . esc_url( admin_url( self::FOLDERS_KEY ) ) . '">' . esc_html__( 'Manage folders', 'cross-source-fact-check' ) . '</a></p>';
+		}
 		echo '</div>';
 	}
 }
