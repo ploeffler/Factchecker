@@ -215,6 +215,7 @@ final class ConnectionsTest extends TestCase {
 		$this->assertSame( 0.5, Currency::rate( 'EUR' ) );
 		$this->assertSame( gmdate( 'Y-m-d' ), Currency::rate_date( 'EUR' ) );
 		$this->assertSame( "≈ 4,60\u{a0}€", Currency::format_usd( 9.2, 'EUR' ) );
+		$this->assertSame( "4,94\u{a0}USD", Currency::format_code( 4.94, 'usd' ) );
 		$this->assertEqualsWithDelta( 9.2, Currency::to_usd( 4.6, 'EUR', 0.5 ), 1e-9 );
 		Currency::set_rate( 'EUR', 0 );
 		$this->assertSame( Currency::TABLE_DATE, Currency::rate_date( 'EUR' ) );
@@ -223,6 +224,7 @@ final class ConnectionsTest extends TestCase {
 		$this->assertGreaterThan( 0, $limit['rate'] );
 		$GLOBALS['factchecker_test_locale'] = 'en_US';
 		$this->assertSame( '≈ $1,234.50', Currency::format_usd( 1234.5, 'USD' ) );
+		$this->assertSame( "1,234.50\u{a0}USD", Currency::format_code( 1234.5, 'USD' ) );
 	}
 
 	public function test_legacy_is_adopted_once_with_adopted_limit_and_old_options_stay(): void {

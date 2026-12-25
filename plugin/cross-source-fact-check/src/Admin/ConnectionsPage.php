@@ -926,7 +926,7 @@ final class ConnectionsPage {
 			Branding::heading( __( 'Costs', 'cross-source-fact-check' ) );
 			Branding::nav( self::COSTS_SLUG );
 			?>
-			<p class="description"><?php esc_html_e( 'Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Costs in USD are approximate.', 'cross-source-fact-check' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Usage is shown in the unit of the provider; costs are shown in USD, with the site currency as an approximate extra.', 'cross-source-fact-check' ); ?></p>
 			<?php if ( ! $groups['ai'] && ! $groups['other'] ) : ?>
 				<p><?php esc_html_e( 'No connections yet.', 'cross-source-fact-check' ); ?></p>
 			<?php else : ?>
@@ -1037,25 +1037,42 @@ final class ConnectionsPage {
 						<td><?php echo esc_html( self::cost_amount( (float) $row['today'], (string) $row['unit'] ) ); ?></td>
 						<td><?php echo esc_html( self::cost_amount( (float) $row['week'], (string) $row['unit'] ) ); ?></td>
 						<td><?php echo esc_html( self::cost_amount( (float) $row['month'], (string) $row['unit'] ) ); ?></td>
-						<td><?php echo null === $row['limit'] ? '—' : esc_html( self::cost_amount( (float) $row['limit'], (string) $row['unit'] ) ); ?></td>
-						<td><?php echo esc_html( Currency::format_usd( (float) $row['usd_today'] ) ); ?></td>
-						<td><?php echo esc_html( Currency::format_usd( (float) $row['usd_week'] ) ); ?></td>
-						<td><?php echo esc_html( Currency::format_usd( (float) $row['usd_month'] ) ); ?></td>
+						<td class="<?php echo esc_attr( null === $row['limit'] ? 'fc-cost-none' : '' ); ?>"><?php echo null === $row['limit'] ? '—' : esc_html( self::cost_amount( (float) $row['limit'], (string) $row['unit'] ) ); ?></td>
+						<td><?php echo self::cost_money( (float) $row['usd_today'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></td>
+						<td><?php echo self::cost_money( (float) $row['usd_week'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></td>
+						<td><?php echo self::cost_money( (float) $row['usd_month'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		<?php if ( in_array( null, array_column( $rows, 'limit' ), true ) ) : ?>
+			<p class="description fc-costs-note"><?php esc_html_e( '— = no limit set. This row is an exception, e.g. a test connection.', 'cross-source-fact-check' ); ?></p>
+		<?php endif; ?>
 		<?php
 	}
 
 	/**
-	 * Amount in its unit: USD as money, everything else as a number.
+	 * Amount in the unit of the provider: USD with its ISO code, everything else
+	 * as a plain number.
 	 *
 	 * @param float  $value Amount.
 	 * @param string $unit  calls|usd|credits|tokens.
 	 */
 	private static function cost_amount( float $value, string $unit ): string {
-		return Quota::USD === $unit ? Currency::format_usd( $value ) : self::num( $value );
+		return Quota::USD === $unit ? Currency::format_code( $value, 'USD' ) : self::num( $value );
+	}
+
+	/**
+	 * Money column: USD first, the site currency only as an approximate extra.
+	 *
+	 * @param float $usd Amount in USD.
+	 */
+	private static function cost_money( float $usd ): string {
+		$primary = esc_html( Currency::format_code( $usd, 'USD' ) );
+		if ( 'USD' === Currency::code() ) {
+			return $primary;
+		}
+		return $primary . ' <span class="fc-cost-converted">' . esc_html( Currency::format_usd( $usd ) ) . '</span>';
 	}
 
 	/**
