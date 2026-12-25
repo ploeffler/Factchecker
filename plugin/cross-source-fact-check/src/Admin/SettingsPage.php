@@ -92,6 +92,7 @@ final class SettingsPage {
 		return array(
 			'factchecker_trigger_on_visit' => array( true, __( 'Page views in frontend and admin start a due run', 'cross-source-fact-check' ) ),
 			Commons::CC_BY_SA_OPTION       => array( true, __( 'Allow CC BY-SA images from Wikimedia Commons', 'cross-source-fact-check' ) ),
+			Images::PERSON_RULE_OPTION     => array( false, __( 'Person rule for images', 'cross-source-fact-check' ) ),
 			'factchecker_pair_judge'       => array( true, __( 'Let the language model decide borderline grouping cases', 'cross-source-fact-check' ) ),
 			Grouper::CROSS_OPTION          => array( true, __( 'Merge reports in different languages about the same event', 'cross-source-fact-check' ) ),
 			Sections::BACKFILL_OPTION      => array( true, __( 'Assign sub-sections to existing posts in the background', 'cross-source-fact-check' ) ),
@@ -334,6 +335,15 @@ final class SettingsPage {
 				'sanitize_callback' => 'sanitize_textarea_field',
 			)
 		);
+		register_setting(
+			self::GROUP,
+			Images::PERSON_REVIEW_OPTION,
+			array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => array( self::class, 'sanitize_review' ),
+			)
+		);
 		foreach ( self::switches() as $option => [ $default ] ) {
 			register_setting(
 				self::GROUP,
@@ -345,6 +355,16 @@ final class SettingsPage {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Cleans the reference of the documented legal review. It stays plain text:
+	 * no markup, no line breaks, trimmed. An empty result keeps the person rule off.
+	 *
+	 * @param mixed $value Submitted value.
+	 */
+	public static function sanitize_review( $value ): string {
+		return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
 	}
 
 	/**
@@ -397,6 +417,8 @@ final class SettingsPage {
 			Images::STAGES_OPTION              => array( __( 'Applies when the preset above is "as in the list". The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity "violence" or "people") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there.', 'cross-source-fact-check' ), '', false ),
 			Commons::EMAIL_OPTION              => array( __( 'Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site.', 'cross-source-fact-check' ), '', false ),
 			Commons::CC_BY_SA_OPTION           => array( __( 'CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files.', 'cross-source-fact-check' ), '', false ),
+			Images::PERSON_RULE_OPTION         => array( __( 'Off by default. The rule only runs when this switch is on and the documented legal review is recorded below: the switch alone enables nothing. While the rule is off, every person topic keeps the strict handling.', 'cross-source-fact-check' ), '', false ),
+			Images::PERSON_REVIEW_OPTION       => array( __( 'Reference of the documented legal review (right to one\'s own image, GDPR), for example a date and where the document is filed. An empty field keeps the person rule off, even when the switch above is on.', 'cross-source-fact-check' ), '', false ),
 			Categories::DEPTH_OPTION           => array( __( 'Including the parent category: 3 means parent category, section and sub-section.', 'cross-source-fact-check' ), __( 'levels', 'cross-source-fact-check' ), true ),
 			Sections::PER_DAY_OPTION           => array( __( 'When the limit is reached, further posts go into the section only. 0 creates no new sub-sections.', 'cross-source-fact-check' ), __( 'per day', 'cross-source-fact-check' ), true ),
 			Sections::BACKFILL_OPTION          => array( __( 'A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched.', 'cross-source-fact-check' ), '', true ),
@@ -438,6 +460,8 @@ final class SettingsPage {
 			Images::STAGES_OPTION              => 'images',
 			Commons::EMAIL_OPTION              => 'images',
 			Commons::CC_BY_SA_OPTION           => 'images',
+			Images::PERSON_RULE_OPTION         => 'images',
+			Images::PERSON_REVIEW_OPTION       => 'images',
 			Sections::PER_DAY_OPTION           => 'sections',
 			Sections::BACKFILL_OPTION          => 'sections',
 			Categories::DEPTH_OPTION           => 'sections',
@@ -1029,6 +1053,10 @@ final class SettingsPage {
 		echo '<p>' . esc_html( $search ) . '</p><label for="fc_image_contact_email">' . esc_html__( 'Contact address', 'cross-source-fact-check' ) . '</label> <input type="email" class="regular-text" id="fc_image_contact_email" name="' . esc_attr( Commons::EMAIL_OPTION ) . '" value="' . esc_attr( (string) get_option( Commons::EMAIL_OPTION, '' ) ) . '" placeholder="' . esc_attr( (string) get_option( 'admin_email', '' ) ) . '">';
 		self::row_end( self::info()[ Commons::EMAIL_OPTION ][0] );
 		self::switch_row( Commons::CC_BY_SA_OPTION, true, self::switches()[ Commons::CC_BY_SA_OPTION ][1] );
+		self::switch_row( Images::PERSON_RULE_OPTION, false, self::switches()[ Images::PERSON_RULE_OPTION ][1] );
+		self::row_start( __( 'Evidence of the legal review', 'cross-source-fact-check' ), 'fc_image_person_review' );
+		echo '<input type="text" class="large-text" id="fc_image_person_review" name="' . esc_attr( Images::PERSON_REVIEW_OPTION ) . '" value="' . esc_attr( (string) get_option( Images::PERSON_REVIEW_OPTION, '' ) ) . '">';
+		self::row_end( self::info()[ Images::PERSON_REVIEW_OPTION ][0] );
 		self::part_end( false );
 		self::part_start( true );
 		$id = (int) get_option( Images::DEFAULT_OPTION, 0 );
