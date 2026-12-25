@@ -8,7 +8,7 @@
 namespace Factchecker\Publish;
 
 use Factchecker\Publish\Image\Badge;
-use Factchecker\Store;
+use Factchecker\Data\Store;
 
 /**
  * Row action "Create image" on the posts list, with the reasons and an override for soft blocks.
