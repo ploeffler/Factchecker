@@ -1107,9 +1107,9 @@ final class Images {
 			$restricted
 		);
 		$why['commons'] = $queries ? '' : __( 'no search terms', 'cross-source-fact-check' );
-		$why['ai']     = $ai_able ? '' : self::ai_reason( $allow_ai, $restricted, $suitable );
-		$why['focus']  = $focus ? '' : ( $restricted ? __( 'sensitive topic', 'cross-source-fact-check' ) : __( 'no focus image', 'cross-source-fact-check' ) );
-		$prompt        = $ai_able ? self::ai_prompt( $scene, (string) ( $details['place'] ?? '' ) ) : '';
+		$why['ai']      = $ai_able ? '' : self::ai_reason( $allow_ai, $restricted, $suitable );
+		$why['focus']   = $focus ? '' : ( $restricted ? __( 'sensitive topic', 'cross-source-fact-check' ) : __( 'no focus image', 'cross-source-fact-check' ) );
+		$prompt         = $ai_able ? self::ai_prompt( $scene, (string) ( $details['place'] ?? '' ) ) : '';
 		self::trace( $post_id, sprintf( 'order=%s mode=%s source=%s commons=%s ai_able=%s focus=%s default=%d current=%d', implode( '>', $order ) ?: 'default', self::mode(), $source ? 'yes' : 'no', $queries ? 'yes' : 'no', $ai_able ? 'yes' : 'no', $focus ? 'yes' : 'no', $default, $current ) );
 		$id = 0;
 		foreach ( $order as $stage ) {
