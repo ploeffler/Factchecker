@@ -145,6 +145,7 @@ final class BlocksyPost {
 	public static function render(): string {
 		$title   = trim( (string) get_the_title() );
 		$content = (string) apply_filters( 'the_content', (string) get_the_content() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
+		$excerpt = trim( (string) get_the_excerpt() );
 
 		if ( '' === $title && '' === trim( wp_strip_all_tags( $content ) ) ) {
 			return '';
@@ -153,14 +154,19 @@ final class BlocksyPost {
 		$html  = '<div class="fc-single ct-container">';
 		$html .= '<article class="fc-single-post">';
 		$html .= '<header class="fc-single-post__header">';
+		if ( has_post_thumbnail() ) {
+			$html .= '<figure class="fc-single-post__media">' . get_the_post_thumbnail( null, 'large' ) . '</figure>';
+		}
+		$html .= '<div class="fc-single-post__text">';
 		if ( '' !== $title ) {
 			$html .= '<h1 class="fc-single-post__title">' . esc_html( $title ) . '</h1>';
 		}
 		$html .= self::meta();
-		$html .= '</header>';
-		if ( has_post_thumbnail() ) {
-			$html .= '<figure class="fc-single-post__media">' . get_the_post_thumbnail( null, 'large' ) . '</figure>';
+		if ( '' !== $excerpt ) {
+			$html .= '<p class="fc-single-post__excerpt">' . wp_kses_post( $excerpt ) . '</p>';
 		}
+		$html .= '</div>';
+		$html .= '</header>';
 		$html .= '<div class="entry-content fc-single-post__content">' . $content . '</div>';
 		$html .= '</article>';
 		$html .= '</div>';

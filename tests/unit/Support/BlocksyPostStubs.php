@@ -26,3 +26,8 @@ if ( ! function_exists( 'get_the_author' ) ) {
 		return (string) ( $GLOBALS['fc_the_author'] ?? '' );
 	}
 }
+if ( ! function_exists( 'wp_kses_post' ) ) {
+	function wp_kses_post( $t ) {
+		return strip_tags( (string) $t, '<p><a><strong><em><ul><li>' );
+	}
+}

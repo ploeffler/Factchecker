@@ -1032,3 +1032,52 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* Single post header like the focus page: picture on the left, title and excerpt
+   on the right, the rest of the post below over the full width. */
+.fc-single-post__header {
+	display: grid;
+	grid-template-columns: 28.5% minmax(0, 1fr);
+	gap: 1.25em;
+	align-items: start;
+	margin-bottom: 1.5em;
+}
+
+.fc-single-post__media {
+	margin: 0;
+}
+
+.fc-single-post__media img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+
+.fc-single-post__text {
+	min-width: 0;
+}
+
+.fc-single-post__text:only-child {
+	grid-column: 1 / -1;
+}
+
+.fc-single-post__title {
+	margin: 0;
+}
+
+.fc-single-post__meta {
+	margin: .35em 0 0;
+	opacity: .8;
+	font-size: .9em;
+}
+
+.fc-single-post__excerpt {
+	margin: .5em 0 0;
+}
+
+@media (max-width: 600px) {
+	.fc-single-post__header {
+		grid-template-columns: 1fr;
+	}
+}
