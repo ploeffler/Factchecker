@@ -102,8 +102,9 @@
 		category: 'widgets',
 		attributes: {
 			slug: { type: 'string', default: '' },
-			count: { type: 'number', default: 20 },
+			count: { type: 'number', default: 50 },
 			design: { type: 'string', default: 'b' },
+			visible: { type: 'number', default: 0 },
 		},
 		edit: function ( props ) {
 			return el(
@@ -129,6 +130,16 @@
 							value: props.attributes.count,
 							onChange: function ( value ) {
 								props.setAttributes( { count: value } );
+							},
+						} ),
+						el( components.RangeControl, {
+							label: __( 'Rows before the accordion', 'cross-source-fact-check' ),
+							help: __( '0 shows all events without an accordion.', 'cross-source-fact-check' ),
+							min: 0,
+							max: 50,
+							value: props.attributes.visible,
+							onChange: function ( value ) {
+								props.setAttributes( { visible: value } );
 							},
 						} )
 					),

@@ -26,11 +26,6 @@ final class Page {
 	private const MAX_POSTS = 300;
 
 	/**
-	 * Events shown above the accordion in the block (layout B).
-	 */
-	private const VISIBLE_EVENTS = 3;
-
-	/**
 	 * Hooks.
 	 */
 	public static function register(): void {
@@ -55,17 +50,21 @@ final class Page {
 				'style'           => Frontend::STYLE,
 				'render_callback' => array( self::class, 'render' ),
 				'attributes'      => array(
-					'slug'   => array(
+					'slug'    => array(
 						'type'    => 'string',
 						'default' => '',
 					),
-					'count'  => array(
+					'count'   => array(
 						'type'    => 'number',
-						'default' => 20,
+						'default' => 50,
 					),
-					'design' => array(
+					'design'  => array(
 						'type'    => 'string',
 						'default' => 'b',
+					),
+					'visible' => array(
+						'type'    => 'number',
+						'default' => 0,
 					),
 				),
 			)
@@ -270,36 +269,58 @@ final class Page {
 	}
 
 	/**
-	 * Block and shortcode: header and timeline of one focus topic. Layout B is
-	 * rendered; the design choice is emitted as a class on the section.
+	 * Attributes of the block and shortcode: slug, count (total limit of events),
+	 * design and visible (rows above the accordion, 0 for all events without one).
 	 *
-	 * @param array|string $atts Attributes slug, count, design.
+	 * @param array<string,mixed>|string $atts Attributes.
+	 * @return array{slug:string,count:int,design:string,visible:int}
 	 */
-	public static function render( $atts = array() ): string {
+	public static function atts( $atts ): array {
 		$atts = array_merge(
 			array(
-				'slug'   => '',
-				'count'  => 20,
-				'design' => 'b',
+				'slug'    => '',
+				'count'   => 20,
+				'design'  => 'b',
+				'visible' => 0,
 			),
 			is_array( $atts ) ? $atts : array()
 		);
-		$term = get_term_by( 'slug', sanitize_title( (string) $atts['slug'] ), Focus::TAXONOMY );
+		return array(
+			'slug'    => (string) $atts['slug'],
+			'count'   => (int) $atts['count'],
+			'design'  => self::design( $atts ),
+			'visible' => max( 0, (int) $atts['visible'] ),
+		);
+	}
+
+	/**
+	 * Block and shortcode: header and timeline of one focus topic. Layout B is
+	 * rendered; the design choice is emitted as a class on the section.
+	 *
+	 * Shortcode [factchecker_focus slug="ukraine-krieg" count="20" design="a|b|c" visible="0"]:
+	 * count is the total limit of events, visible the number of rows above the
+	 * accordion, 0 (the default) shows every event without an accordion.
+	 *
+	 * @param array|string $atts Attributes slug, count, design, visible.
+	 */
+	public static function render( $atts = array() ): string {
+		$atts = self::atts( $atts );
+		$term = get_term_by( 'slug', sanitize_title( $atts['slug'] ), Focus::TAXONOMY );
 		if ( ! $term instanceof \WP_Term ) {
 			return '';
 		}
 		Frontend::enqueue();
 		list( $lead, $rest ) = self::summary_parts( (string) $term->description );
-		$html                = '<section class="fc-focus fc-focus--' . esc_attr( self::design( $atts ) ) . '">' . self::block_header( $term, $lead );
+		$html                = '<section class="fc-focus fc-focus--' . esc_attr( $atts['design'] ) . '">' . self::block_header( $term, $lead );
 		if ( '' !== $rest ) {
 			$html .= '<div class="fc-focus-description">' . wp_kses_post( wpautop( $rest ) ) . '</div>';
 		}
 		$html .= EventList::render(
 			array(
-				'count'   => (int) $atts['count'],
+				'count'   => $atts['count'],
 				'filters' => true,
 				'focus'   => $term->slug,
-				'visible' => self::VISIBLE_EVENTS,
+				'visible' => $atts['visible'],
 			)
 		);
 		$html .= '<p><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html__( 'Open the focus topic page', 'cross-source-fact-check' ) . '</a></p>';
