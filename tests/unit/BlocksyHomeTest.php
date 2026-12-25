@@ -13,6 +13,7 @@ namespace Factchecker\Tests {
 
 	use Factchecker\Display\HomeFeed;
 	use Factchecker\Frontend\BlocksyHome;
+	use Factchecker\Frontend\BlocksyPost;
 	use Factchecker\Frontend\TileRadio;
 	use PHPUnit\Framework\TestCase;
 
@@ -169,6 +170,20 @@ namespace Factchecker\Tests {
 
 			$this->assertInstanceOf( TileRadio::class, $manager->controls[ BlocksyHome::LAYOUT ] );
 			$this->assertSame( 'checkbox', $manager->controls[ BlocksyHome::AUTO ]['type'] );
+		}
+
+		public function test_both_blocksy_sections_share_one_panel(): void {
+			$manager = new \WP_Customize_Manager();
+			BlocksyHome::customize( $manager );
+			BlocksyPost::customize( $manager );
+
+			$this->assertArrayHasKey( 'factchecker', $manager->panels );
+			$this->assertCount( 1, $manager->panels, 'one panel instead of two' );
+			$this->assertSame( 2, $manager->panels['factchecker']['priority'] );
+			$this->assertSame( 'factchecker', $manager->sections[ BlocksyHome::SECTION ]['panel'] );
+			$this->assertSame( 'factchecker', $manager->sections[ BlocksyPost::SECTION ]['panel'] );
+			$this->assertSame( 10, $manager->sections[ BlocksyHome::SECTION ]['priority'] );
+			$this->assertSame( 20, $manager->sections[ BlocksyPost::SECTION ]['priority'] );
 		}
 
 		public function test_choices_are_the_blog_listing_and_the_feed_with_preview_files(): void {

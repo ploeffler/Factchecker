@@ -38,9 +38,10 @@ folgenden Angaben beziehen sich auf diese Version.
 ## Customizer
 
 - Blocksy registriert im Customizer das Panel „Blog Posts“ mit Priorität 2
-  (`inc/options/customizer.php`, Container `blog_posts`). Das Plugin legt sein
-  eigenes Panel „FactChecker Start Page“ mit derselben Priorität 2 daneben an,
-  damit es in der Gruppe „Post types“ bleibt.
+  (`inc/options/customizer.php`, Container `blog_posts`). Das Plugin legt
+  einen eigenen Bereich „Factchecker“ mit derselben Priorität 2 daneben an.
+  Darin liegt der Abschnitt „Start Page“; der Abschnitt „Single Post“ aus
+  `docs/blocksy-einzelseite.md` steht im selben Bereich.
 - Blocksy bietet den Filter `blocksy:options:blog`
   (`inc/options/posts/blog.php`, seit 2.1.47). Das Plugin nutzt ihn bewusst
   nicht: Die dortigen Steuerelemente (`ct-image-picker`, `ct-radio`) gehören

@@ -13,12 +13,12 @@ namespace Factchecker\Frontend;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Adds the Customizer panel "FactChecker Single Post" next to "Blog Posts" and
- * renders the FactChecker layout when the author chooses it.
+ * Adds the Customizer section "Single Post" inside the shared panel
+ * "Factchecker" and renders the FactChecker layout when the author chooses it.
  */
 final class BlocksyPost {
 
-	public const PANEL   = 'factchecker_post';
+	public const PANEL   = BlocksyPanel::PANEL;
 	public const SECTION = 'factchecker_post_section';
 	public const LAYOUT  = 'factchecker_post_layout';
 	public const STYLE   = 'factchecker-customizer';
@@ -50,20 +50,14 @@ final class BlocksyPost {
 	 * @param \WP_Customize_Manager $wp_customize Customizer.
 	 */
 	public static function customize( $wp_customize ): void {
-		$wp_customize->add_panel(
-			self::PANEL,
-			array(
-				'title'       => __( 'FactChecker Single Post', 'cross-source-fact-check' ),
-				'description' => __( 'Takes effect with the Blocksy theme on single blog posts. Pages, archives and other post types keep their theme layout.', 'cross-source-fact-check' ),
-				'priority'    => 2,
-			)
-		);
+		BlocksyPanel::register( $wp_customize );
 
 		$wp_customize->add_section(
 			self::SECTION,
 			array(
-				'title'       => __( 'Single Post Layout', 'cross-source-fact-check' ),
-				'panel'       => self::PANEL,
+				'title'       => __( 'Single Post', 'cross-source-fact-check' ),
+				'panel'       => BlocksyPanel::PANEL,
+				'priority'    => 20,
 				'description' => __( 'Choose what a single blog post shows. "Blocksy Post" keeps the theme layout; "FactChecker Post" replaces it with the plugin layout.', 'cross-source-fact-check' ),
 			)
 		);

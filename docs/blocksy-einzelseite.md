@@ -55,8 +55,9 @@ P19-17) nannte die Hook-Namen noch nicht. Diese Prüfung bestätigt sie.
 
 - Blocksy führt „Single Post“ als Kind-Container des Panels „Blog Posts“
   (`inc/options/customizer.php`, `single_blog_posts`, Priorität 2, Typ
-  `child`). Das Plugin legt sein eigenes Panel „FactChecker Single Post“ mit
-  Priorität 2 daneben an, damit es in der Gruppe „Post types“ bleibt.
+  `child`). Das Plugin legt den Abschnitt „Single Post“ in den gemeinsamen
+  Bereich „Factchecker“ (Priorität 2), zusammen mit „Start Page“ aus
+  `docs/blocksy-startseite.md`.
 - Wie bei P19-16 nutzt das Plugin die WordPress-Customizer-API und das eigene
   Kachel-Steuerelement `Factchecker\Frontend\TileRadio`; Blocksys interne
   Steuerelemente (`ct-image-picker`, `ct-radio`) sind keine öffentliche API.

@@ -15,12 +15,12 @@ use Factchecker\Display\HomeFeed;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Adds the Customizer panel "FactChecker Start Page" next to "Blog Posts" and
- * renders the feed on the front page when the author chooses it.
+ * Adds the Customizer section "Start Page" inside the shared panel
+ * "Factchecker" and renders the feed on the front page when the author chooses it.
  */
 final class BlocksyHome {
 
-	public const PANEL   = 'factchecker_home';
+	public const PANEL   = BlocksyPanel::PANEL;
 	public const SECTION = 'factchecker_home_section';
 	public const LAYOUT  = 'factchecker_home_layout';
 	public const AUTO    = 'factchecker_home_auto';
@@ -47,20 +47,14 @@ final class BlocksyHome {
 	 * @param \WP_Customize_Manager $wp_customize Customizer.
 	 */
 	public static function customize( $wp_customize ): void {
-		$wp_customize->add_panel(
-			self::PANEL,
-			array(
-				'title'       => __( 'FactChecker Start Page', 'cross-source-fact-check' ),
-				'description' => __( 'Takes effect with the Blocksy theme when the start page shows the latest posts. A static start page uses the page layout instead.', 'cross-source-fact-check' ),
-				'priority'    => 2,
-			)
-		);
+		BlocksyPanel::register( $wp_customize );
 
 		$wp_customize->add_section(
 			self::SECTION,
 			array(
-				'title'       => __( 'Start Page Layout', 'cross-source-fact-check' ),
-				'panel'       => self::PANEL,
+				'title'       => __( 'Start Page', 'cross-source-fact-check' ),
+				'panel'       => BlocksyPanel::PANEL,
+				'priority'    => 10,
 				'description' => __( 'Choose what the Blocksy start page shows. "Blog Posts" keeps the theme listing; "FactChecker Start Page" replaces it with the feed [factchecker_home_feed].', 'cross-source-fact-check' ),
 			)
 		);
