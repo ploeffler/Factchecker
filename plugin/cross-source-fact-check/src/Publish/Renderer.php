@@ -275,6 +275,8 @@ final class Renderer {
 		$key = (string) ( $source['key'] ?? '' );
 		if ( preg_match( '/^source-(\d+)$/', $key, $match ) ) {
 			$source['source_id'] = (int) $match[1];
+			// Genre and title here are display texts; the anchor rule reads the source itself, as the check does.
+			unset( $source['genre'], $source['title'] );
 		}
 		return Anchor::classify( $source );
 	}
@@ -591,6 +593,8 @@ final class Renderer {
 			}
 			if ( 'stuetzt' === $e['stance'] ) {
 				$stance = 'supports';
+			} elseif ( 'teilweise' === $e['stance'] && 'none' === $stance ) {
+				$stance = 'partial';
 			}
 		}
 		return $stance;
@@ -705,6 +709,7 @@ final class Renderer {
 		list( $shown, $rest ) = self::columns( $claims, $sources );
 		$marks                = array(
 			'supports'    => array( '✓', __( 'supports', 'cross-source-fact-check' ) ),
+			'partial'     => array( '◐', __( 'partly supports', 'cross-source-fact-check' ) ),
 			'contradicts' => array( '✕', __( 'contradicts', 'cross-source-fact-check' ) ),
 			'none'        => array( '–', __( 'does not mention it', 'cross-source-fact-check' ) ),
 		);
@@ -742,6 +747,7 @@ final class Renderer {
 			if ( $rest ) {
 				$sum = array(
 					'supports'    => 0,
+					'partial'     => 0,
 					'contradicts' => 0,
 					'none'        => 0,
 				);
@@ -776,8 +782,12 @@ final class Renderer {
 			$open  = 'contradictory' === $claim['rating'] ? ' open' : '';
 			$items = '';
 			foreach ( $evidence as $e ) {
-				$contra = 'widerspricht' === $e['stance'];
-				$items .= '<li><span class="fc-m-' . ( $contra ? 'contradicts' : 'supports' ) . '" aria-hidden="true">' . ( $contra ? '✕' : '✓' ) . '</span> <strong>' . esc_html( $e['publisher'] ) . '</strong> <span class="fc-stance">' . esc_html( $contra ? __( 'contradicts', 'cross-source-fact-check' ) : __( 'supports', 'cross-source-fact-check' ) ) . '</span>: <q>' . esc_html( $e['quote'] ) . '</q>';
+				$kinds  = array(
+					'widerspricht' => array( 'contradicts', '✕', __( 'contradicts', 'cross-source-fact-check' ) ),
+					'teilweise'    => array( 'partial', '◐', __( 'partly supports', 'cross-source-fact-check' ) ),
+				);
+				$kind   = $kinds[ $e['stance'] ] ?? array( 'supports', '✓', __( 'supports', 'cross-source-fact-check' ) );
+				$items .= '<li><span class="fc-m-' . $kind[0] . '" aria-hidden="true">' . $kind[1] . '</span> <strong>' . esc_html( $e['publisher'] ) . '</strong> <span class="fc-stance">' . esc_html( $kind[2] ) . '</span>: <q>' . esc_html( $e['quote'] ) . '</q>';
 				if ( '' !== (string) ( $e['url'] ?? '' ) ) {
 					$items .= ' <a href="' . esc_url( $e['url'] ) . '" rel="nofollow noopener">' . esc_html__( 'Article', 'cross-source-fact-check' ) . '</a>';
 				}

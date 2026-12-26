@@ -11,9 +11,11 @@ namespace Factchecker\Check;
  * Rating rules.
  *
  * Claim: not checkable (opinion, forecast, quote) · contradictory (a verified
- * contradiction) · official (a secured source supports it) · multiple (two or
- * more independent sources support it) · single (one independent source).
- * Contradicting a secured source is flagged.
+ * contradiction from a full text; teasers and metadata do not contradict, as in
+ * ClaimStatus) · official (a secured source supports it, uncontradicted) ·
+ * multiple (two or more independent sources support it) · single (one
+ * independent source, or only a part of the claim is supported). Contradicting a
+ * secured source is flagged.
  */
 final class Rating {
 
@@ -55,14 +57,18 @@ final class Rating {
 	 */
 	public static function claim( array $claim, array $clusters, array $secured, array $weak = array() ): array {
 		$support    = array();
+		$partial    = array();
 		$contradict = array();
 		foreach ( $claim['evidence'] as $item ) {
 			if ( 'stuetzt' === $item['stance'] ) {
 				$support[] = $item['source_id'];
+			} elseif ( 'teilweise' === $item['stance'] ) {
+				$partial[] = $item['source_id'];
 			} elseif ( 'widerspricht' === $item['stance'] ) {
 				$contradict[] = $item['source_id'];
 			}
 		}
+		$contradict  = array_filter( $contradict, static fn( $id ): bool => empty( $weak[ $id ] ) );
 		$independent = count( array_unique( array_map( static fn( $id ) => $clusters[ $id ] ?? $id, $support ) ) );
 		$strong      = count( array_unique( array_map( static fn( $id ) => $clusters[ $id ] ?? $id, array_filter( $support, static fn( $id ): bool => empty( $weak[ $id ] ) ) ) ) );
 		$by_secured  = (bool) array_filter( $support, static fn( $id ): bool => ! empty( $secured[ $id ] ) );
@@ -79,13 +85,13 @@ final class Rating {
 		}
 		if ( 'tatsache' !== $claim['kind'] ) {
 			$rating = 'unverifiable';
-		} elseif ( $by_secured ) {
+		} elseif ( $by_secured && ! $contradict ) {
 			$rating = 'official';
 		} elseif ( $contradict ) {
 			$rating = 'contradictory';
 		} elseif ( $independent >= 2 && $strong >= 2 ) {
 			$rating = 'multiple'; // Teasers repeat the headline: they do not confirm each other.
-		} elseif ( $independent >= 1 ) {
+		} elseif ( $independent >= 1 || $partial ) {
 			$rating = 'single';
 		} else {
 			$rating = 'unverifiable';
