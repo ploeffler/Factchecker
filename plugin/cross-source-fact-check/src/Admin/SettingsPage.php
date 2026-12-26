@@ -981,6 +981,7 @@ final class SettingsPage {
 		self::switch_row( Proposals::OPTION, false, __( 'AI proposes new focus topics on click', 'cross-source-fact-check' ) );
 		self::switch_row( Description::OPTION, true, __( 'Update focus topic descriptions automatically', 'cross-source-fact-check' ) );
 		self::part_end( false );
+		echo \Factchecker\Focus\DescribeNow::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo Proposals::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo \Factchecker\Focus\Suggest::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		// One table with a row per focus topic: name, status, posts and the controls of the AI check.
@@ -1249,6 +1250,7 @@ final class SettingsPage {
 		echo '</form>';
 		echo \Factchecker\Publish\Repair::forms(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo \Factchecker\Focus\Reassign::forms(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+		echo \Factchecker\Focus\DescribeNow::form(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo '</div>';
 	}
 }

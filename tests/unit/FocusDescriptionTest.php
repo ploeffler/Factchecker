@@ -107,6 +107,11 @@ namespace {
 			return $GLOBALS['fc_scheduled'][ $hook ] ?? false;
 		}
 	}
+	if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
+		function wp_clear_scheduled_hook( $hook ) {
+			unset( $GLOBALS['fc_scheduled'][ $hook ] );
+		}
+	}
 	if ( ! function_exists( 'wp_schedule_single_event' ) ) {
 		function wp_schedule_single_event( $time, $hook ) {
 			$GLOBALS['fc_scheduled'][ $hook ] = $time;
@@ -118,6 +123,7 @@ namespace {
 namespace Factchecker\Tests {
 
 	use Factchecker\AI\Provider;
+	use Factchecker\Focus\DescribeNow;
 	use Factchecker\Focus\Description;
 	use PHPUnit\Framework\TestCase;
 
@@ -272,6 +278,78 @@ namespace Factchecker\Tests {
 
 			Description::on_terms( 1, array( 17 ), array( 98 ), 'category' );
 			$this->assertFalse( Description::dirty( 17 ), 'other taxonomies do not count' );
+		}
+
+		public function test_the_button_describes_topics_without_new_posts_and_keeps_the_others(): void {
+			$this->term( 31, 'Ukraine' );
+			$this->term( 32, 'Iran', 'Von Hand.' );
+			$this->term( 33, 'USA' );
+			$GLOBALS['fc_test_term_meta'][32][ Description::META_MANUAL ] = '1';
+			$GLOBALS['fc_test_term_meta'][33][ Description::META_AUTO ]   = '0';
+			$this->posts( array( 301 => 'Gespräche in Genf' ) );
+			$fake = $this->provider( 'Eins. Zwei.' );
+			$now  = (int) strtotime( '2026-01-02 12:00 UTC' );
+
+			$this->assertTrue( DescribeNow::start( $now ) );
+			$this->assertFalse( DescribeNow::start( $now ), 'a second click while running does nothing' );
+			$this->assertSame( 1, DescribeNow::step( $fake, static fn(): int => $now ) );
+			$this->assertSame( 1, $fake->calls );
+			$this->assertSame( 'Eins. Zwei.', $GLOBALS['fc_test_term_objects'][31]->description );
+			$this->assertSame( 'Von Hand.', $GLOBALS['fc_test_term_objects'][32]->description );
+			$this->assertSame( 'done', DescribeNow::state()['status'] );
+			$this->assertArrayNotHasKey( DescribeNow::HOOK, $GLOBALS['fc_scheduled'] );
+			$this->assertFalse( DescribeNow::start( $now ), 'once per day' );
+		}
+
+		public function test_the_button_respects_the_global_switch(): void {
+			$this->term( 34 );
+			$this->posts( array( 302 => 'Gespräche in Genf' ) );
+			update_option( Description::OPTION, false );
+			$this->assertFalse( DescribeNow::start( 1000 ) );
+		}
+
+		public function test_the_run_goes_on_in_steps_and_stops_at_the_ai_limit(): void {
+			$this->term( 35 );
+			$this->term( 36 );
+			$this->posts( array( 303 => 'Gespräche in Genf' ) );
+			$now  = (int) strtotime( '2026-01-02 12:00 UTC' );
+			$time = $now;
+			DescribeNow::start( $now );
+			// The clock moves on with every look, so one topic fills the step.
+			$clock = static function () use ( &$time ): int {
+				$time += 15;
+				return $time;
+			};
+			DescribeNow::step( $this->provider( 'Eins.' ), $clock );
+			$this->assertSame( 'running', DescribeNow::state()['status'] );
+			$this->assertSame( array( 36 ), DescribeNow::state()['queue'] );
+			$this->assertArrayHasKey( DescribeNow::HOOK, $GLOBALS['fc_scheduled'] );
+
+			$limit = new class() implements Provider {
+				public static function id(): string {
+					return 'limit';
+				}
+
+				public static function label(): string {
+					return 'Limit';
+				}
+
+				public static function fields(): array {
+					return array();
+				}
+
+				public function complete( string $system, string $user, array $schema ): array {
+					throw new \RuntimeException( 'Daily limit reached.' );
+				}
+
+				public function test(): string {
+					return 'ok';
+				}
+			};
+			$this->assertSame( 0, DescribeNow::step( $limit, static fn(): int => $now ) );
+			$this->assertSame( 'stopped', DescribeNow::state()['status'] );
+			$this->assertSame( 'Daily limit reached.', DescribeNow::state()['error'] );
+			$this->assertSame( 1, DescribeNow::state()['written'] );
 		}
 
 		public function test_run_writes_the_description_and_clears_the_marker(): void {
