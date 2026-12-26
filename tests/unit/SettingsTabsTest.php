@@ -49,6 +49,9 @@ final class SettingsTabsTest extends TestCase {
 		if ( ! function_exists( 'get_term_meta' ) ) {
 			eval( 'function get_term_meta( $id, $key = "", $single = false ) { return ""; }' );
 		}
+		if ( ! function_exists( 'get_edit_term_link' ) ) {
+			eval( 'function get_edit_term_link( $term, $taxonomy = "" ) { return "https://example.test/edit-term/" . (int) $term->term_id; }' );
+		}
 	}
 
 	/**
@@ -94,6 +97,7 @@ final class SettingsTabsTest extends TestCase {
 				'term_id' => 7,
 				'name'    => 'Krieg',
 				'slug'    => 'krieg',
+				'count'   => 0,
 			),
 		);
 		$html                     = Reassign::render();
@@ -105,6 +109,34 @@ final class SettingsTabsTest extends TestCase {
 		$this->assertSame( 1, substr_count( $forms, '<form' ) );
 		$this->assertStringContainsString( 'id="fc-reassign-t7"', $forms );
 		$this->assertStringContainsString( 'method="post"', $forms );
+		unset( $GLOBALS['fc_test_terms'] );
+	}
+
+	/**
+	 * Name, status, posts and the controls of the AI check share one table, one row per focus topic.
+	 */
+	public function test_focus_topics_and_ai_controls_share_one_table(): void {
+		$GLOBALS['fc_test_terms'] = array(
+			(object) array(
+				'term_id' => 7,
+				'name'    => 'Krieg',
+				'slug'    => 'krieg',
+				'count'   => 12,
+			),
+			(object) array(
+				'term_id' => 8,
+				'name'    => 'Wahl',
+				'slug'    => 'wahl',
+				'count'   => 3,
+			),
+		);
+		$html                     = Reassign::render();
+		$this->assertSame( 1, substr_count( $html, '<table' ) );
+		$this->assertSame( 2, substr_count( $html, '<tr>' ) - 1, 'one body row per focus topic besides the header' );
+		$this->assertStringContainsString( '<th style="width:22%">', $html );
+		$this->assertStringContainsString( '<td>12</td>', $html );
+		$this->assertStringContainsString( 'href="https://example.test/edit-term/8"', $html );
+		$this->assertSame( 1, preg_match( '/<input form="fc-reassign-t8" type="date" id="fc-ai-8-from"/', $html ) );
 		unset( $GLOBALS['fc_test_terms'] );
 	}
 
