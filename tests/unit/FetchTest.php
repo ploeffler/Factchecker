@@ -99,4 +99,17 @@ final class FetchTest extends TestCase {
 		$this->assertSame( 20, $feed->timeout );
 		factchecker_test_reset();
 	}
+
+	public function test_feeds_are_requested_under_the_plugins_own_name(): void {
+		$feed = new class() {
+			public string $agent = '';
+
+			public function set_useragent( string $agent ): void {
+				$this->agent = $agent;
+			}
+		};
+		Fetcher::identify( $feed );
+		$this->assertStringStartsWith( 'Factchecker/' . FACTCHECKER_VERSION . ' (+', $feed->agent );
+		$this->assertStringNotContainsStringIgnoringCase( 'wordpress', strtok( $feed->agent, ' ' ) );
+	}
 }
