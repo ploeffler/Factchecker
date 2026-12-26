@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,7 +51,7 @@ Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted mod
 
 = Which languages are supported? =
 
-The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch, Portuguese, Romanian, Bulgarian, Danish, Swedish, Irish and Maltese translations. All translations except German are machine translations that have not been reviewed by native speakers. The new texts of this release are AI translations in every language, German included, and can be reviewed by a native speaker. Corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
+The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch, Portuguese, Romanian, Bulgarian, Danish, Swedish, Irish, Maltese, Slovenian, Greek, Finnish, Estonian, Lithuanian and Latvian translations. All translations except German are machine translations that have not been reviewed by native speakers. The new texts of this release are AI translations in every language, German included, and can be reviewed by a native speaker. Corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
 
 = Does the plugin decide what is true? =
 
@@ -91,6 +91,15 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.5 =
+* New: interface translations for Slovenian, Greek, Finnish, Estonian, Lithuanian and Latvian (machine-translated, not reviewed by native speakers).
+* New: the button "Generate descriptions now" for focus topics (#518).
+* Changed: an event whose sources all go back to one text and include a trusted source is no longer checked a second time. The check can report that a source supports only a part of a claim (#517).
+* Fixed: a contradicting full text now shows "Contradictory" instead of "Officially confirmed"; a contradiction from a teaser or metadata alone no longer counts in the verdict (#517).
+* Fixed: "Create proposal" for new focus topics no longer fails with HTTP 400 (#515).
+* Fixed: the backend tables and buttons are readable in dark mode, the tables of events and source evaluation fit on phones, and the filter lists have names for screen readers (#508).
+* New: the filter hooks for extensions are documented in the repository (docs/hooks.md).
 
 = 2.0.4 =
 * New: the page "Create image" shows the image choice of the post, and the focus stage is counted in the route (#513).
@@ -370,6 +379,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.5 =
+Six new interface languages, a button for focus topic descriptions and fixes to the check rules and the backend. No setting changes.
 
 = 2.0.4 =
 A patch release: the Create image page shows the image choice and counts the focus stage. No setting changes.
