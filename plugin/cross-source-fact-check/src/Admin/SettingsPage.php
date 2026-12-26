@@ -983,23 +983,13 @@ final class SettingsPage {
 		self::part_end( false );
 		echo Proposals::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		echo \Factchecker\Focus\Suggest::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
-		echo \Factchecker\Focus\Reassign::render(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
-		$terms = get_terms(
-			array(
-				'taxonomy'   => \Factchecker\Focus\Focus::TAXONOMY,
-				'hide_empty' => false,
-			)
-		);
-		if ( ! is_array( $terms ) || ! $terms ) {
+		// One table with a row per focus topic: name, status, posts and the controls of the AI check.
+		$focus_table = \Factchecker\Focus\Reassign::render();
+		if ( '' === $focus_table ) {
 			echo '<p>' . esc_html__( 'No focus topics yet.', 'cross-source-fact-check' ) . '</p>';
 			return;
 		}
-		echo '<table class="widefat striped" style="max-width:50em"><thead><tr><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Status', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Posts', 'cross-source-fact-check' ) . '</th></tr></thead><tbody>';
-		foreach ( $terms as $term ) {
-			$status = (string) get_term_meta( $term->term_id, 'fc_status', true );
-			echo '<tr><td><a href="' . esc_url( get_edit_term_link( $term, \Factchecker\Focus\Focus::TAXONOMY ) ?: '' ) . '">' . esc_html( $term->name ) . '</a></td><td>' . esc_html( 'closed' === $status ? __( 'closed', 'cross-source-fact-check' ) : __( 'running', 'cross-source-fact-check' ) ) . '</td><td>' . (int) $term->count . '</td></tr>';
-		}
-		echo '</tbody></table>';
+		echo $focus_table; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 	}
 
 	/**

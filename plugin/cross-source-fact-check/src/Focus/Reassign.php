@@ -515,7 +515,9 @@ final class Reassign {
 	}
 
 	/**
-	 * Markup of the section: run in progress, preview and one form per focus topic.
+	 * Markup of the section: run in progress, preview and one table with a row per focus topic.
+	 * The row holds the name, the status, the number of posts and the controls of the AI check,
+	 * so that the settings tab needs no second table. Returns '' without focus topics.
 	 */
 	public static function render(): string {
 		self::$forms = array();
@@ -532,18 +534,37 @@ final class Reassign {
 		$out .= '<p class="description">' . esc_html__( 'Asks the AI for each existing post of the period whether it belongs to the focus topic. This costs money, so it only runs after you confirm the preview. Hits wait for your confirmation under "Suggestions of the AI" (or are assigned at once if the focus topic is set to assign automatically). Nothing is removed. Posts already assigned, queued, rejected or checked are skipped.', 'cross-source-fact-check' ) . '</p>';
 		$out .= self::run_box();
 		$out .= self::preview_box();
-		$out .= '<table class="widefat striped" style="max-width:60em"><thead><tr><th>' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'From', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'To', 'cross-source-fact-check' ) . '</th><th>' . esc_html__( 'Upper limit', 'cross-source-fact-check' ) . '</th><th></th></tr></thead><tbody>';
+		$out .= '<table class="widefat striped"><thead><tr>'
+			. '<th style="width:22%">' . esc_html__( 'Focus topic', 'cross-source-fact-check' ) . '</th>'
+			. '<th style="width:9%">' . esc_html__( 'Status', 'cross-source-fact-check' ) . '</th>'
+			. '<th style="width:7%">' . esc_html__( 'Posts', 'cross-source-fact-check' ) . '</th>'
+			. '<th style="width:14%">' . esc_html__( 'From', 'cross-source-fact-check' ) . '</th>'
+			. '<th style="width:14%">' . esc_html__( 'To', 'cross-source-fact-check' ) . '</th>'
+			. '<th style="width:9%">' . esc_html__( 'Upper limit', 'cross-source-fact-check' ) . '</th>'
+			. '<th></th>'
+			. '</tr></thead><tbody>';
 		foreach ( $terms as $term ) {
-			$from     = substr( (string) get_term_meta( $term->term_id, 'fc_from', true ), 0, 10 );
-			$to       = substr( (string) get_term_meta( $term->term_id, 'fc_to', true ), 0, 10 );
-			$id       = 'fc-ai-' . (int) $term->term_id;
-			$controls = wp_nonce_field( self::ACTION, '_wpnonce', true, false )
-				. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="preview"><input type="hidden" name="slug" value="' . esc_attr( $term->slug ) . '">'
-				. '<label for="' . esc_attr( $id ) . '-from" class="screen-reader-text">' . esc_html__( 'From', 'cross-source-fact-check' ) . '</label><input type="date" id="' . esc_attr( $id ) . '-from" name="from" value="' . esc_attr( $from ) . '"> '
-				. '<label for="' . esc_attr( $id ) . '-to" class="screen-reader-text">' . esc_html__( 'To', 'cross-source-fact-check' ) . '</label><input type="date" id="' . esc_attr( $id ) . '-to" name="to" value="' . esc_attr( $to ) . '"> '
-				. '<label for="' . esc_attr( $id ) . '-limit" class="screen-reader-text">' . esc_html__( 'Upper limit', 'cross-source-fact-check' ) . '</label><input type="number" id="' . esc_attr( $id ) . '-limit" name="limit" min="1" max="' . (int) self::MAX_LIMIT . '" value="' . (int) self::DEFAULT_LIMIT . '" style="width:6em"> '
-				. '<button type="submit" class="button">' . esc_html__( 'Check existing posts with AI (preview)', 'cross-source-fact-check' ) . '</button>';
-			$out     .= '<tr><td>' . esc_html( $term->name ) . '</td><td colspan="4">' . self::attached( 'fc-reassign-t' . (int) $term->term_id, $controls ) . '</td></tr>';
+			$status = (string) get_term_meta( $term->term_id, 'fc_status', true );
+			$from   = substr( (string) get_term_meta( $term->term_id, 'fc_from', true ), 0, 10 );
+			$to     = substr( (string) get_term_meta( $term->term_id, 'fc_to', true ), 0, 10 );
+			$id     = 'fc-ai-' . (int) $term->term_id;
+			$out   .= '<tr>'
+				. '<td><a href="' . esc_url( get_edit_term_link( $term, Focus::TAXONOMY ) ?: '' ) . '">' . esc_html( $term->name ) . '</a></td>'
+				. '<td>' . esc_html( 'closed' === $status ? __( 'closed', 'cross-source-fact-check' ) : __( 'running', 'cross-source-fact-check' ) ) . '</td>'
+				. '<td>' . (int) $term->count . '</td>'
+				. '<td><label for="' . esc_attr( $id ) . '-from" class="screen-reader-text">' . esc_html__( 'From', 'cross-source-fact-check' ) . '</label>'
+				. self::attached( 'fc-reassign-t' . (int) $term->term_id, '<input type="date" id="' . esc_attr( $id ) . '-from" name="from" value="' . esc_attr( $from ) . '" style="width:11em">' ) . '</td>'
+				. '<td><label for="' . esc_attr( $id ) . '-to" class="screen-reader-text">' . esc_html__( 'To', 'cross-source-fact-check' ) . '</label>'
+				. self::attached( 'fc-reassign-t' . (int) $term->term_id, '<input type="date" id="' . esc_attr( $id ) . '-to" name="to" value="' . esc_attr( $to ) . '" style="width:11em">' ) . '</td>'
+				. '<td><label for="' . esc_attr( $id ) . '-limit" class="screen-reader-text">' . esc_html__( 'Upper limit', 'cross-source-fact-check' ) . '</label>'
+				. self::attached( 'fc-reassign-t' . (int) $term->term_id, '<input type="number" id="' . esc_attr( $id ) . '-limit" name="limit" min="1" max="' . (int) self::MAX_LIMIT . '" value="' . (int) self::DEFAULT_LIMIT . '" style="width:6em">' ) . '</td>'
+				. '<td>' . self::attached(
+					'fc-reassign-t' . (int) $term->term_id,
+					wp_nonce_field( self::ACTION, '_wpnonce', true, false )
+					. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="preview"><input type="hidden" name="slug" value="' . esc_attr( $term->slug ) . '">'
+					. '<button type="submit" class="button">' . esc_html__( 'Check existing posts with AI (preview)', 'cross-source-fact-check' ) . '</button>'
+				) . '</td>'
+				. '</tr>';
 		}
 		return $out . '</tbody></table></div>';
 	}
