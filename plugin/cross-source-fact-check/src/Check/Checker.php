@@ -47,12 +47,13 @@ final class Checker {
 	 * Stances and kinds as the model names them. Stored values stay the
 	 * German ones used since 1.0 (see STANCE_STORED and KIND_STORED).
 	 */
-	public const STANCES = array( 'supports', 'contradicts', 'not_mentioned' );
+	public const STANCES = array( 'supports', 'partially_supports', 'contradicts', 'not_mentioned' );
 	public const KINDS   = array( 'fact', 'opinion', 'forecast', 'quote' );
 
 	public const STANCE_STORED = array(
-		'supports'    => 'stuetzt',
-		'contradicts' => 'widerspricht',
+		'supports'           => 'stuetzt',
+		'partially_supports' => 'teilweise',
+		'contradicts'        => 'widerspricht',
 	);
 	public const KIND_STORED   = array(
 		'fact'     => 'tatsache',
@@ -69,7 +70,8 @@ final class Checker {
 		. 'each labelled like Q1. Name 3 to ' . Calibration::MAX_CLAIMS . ' checkable core claims of the event (who, what, when, where, numbers) in your own neutral words, the most serious first (deaths, then injuries, then damage, then consequences). '
 		. 'Give the kind of each claim: fact, opinion, forecast or quote (a statement by a person without factual content of its own). '
 		. 'For every claim and every source say whether the source supports it, contradicts it or does not mention it '
-		. '(supports, contradicts, not_mentioned). For supports and contradicts, "quote" must be a verbatim, contiguous passage from exactly '
+		. '(supports, partially_supports, contradicts, not_mentioned). Use partially_supports when the source confirms only a part of the claim and leaves another part open, '
+		. 'for example the number is there but the place is not. For supports, partially_supports and contradicts, "quote" must be a verbatim, contiguous passage from exactly '
 		. 'that source, copied character by character in the source\'s original language and never translated, at most one sentence. '
 		. 'Invent nothing and add no outside knowledge. For sources marked "teaser only" or "metadata only" you may only support what is '
 		. 'literally there; what is missing is not contradicted but not_mentioned. The sources may be in different languages; compare their content regardless of language. '
@@ -794,6 +796,18 @@ final class Checker {
 	}
 
 	/**
+	 * Whether all sources go back to one text and one of them is an anchor. The
+	 * second review pass looks for a contradiction between sources, so there is
+	 * nothing it could find and its call is saved.
+	 *
+	 * @param array<mixed,int>  $clusters Independence cluster by source id.
+	 * @param array<mixed,bool> $anchors  Whether a source is an anchor, by id.
+	 */
+	private static function single_trusted_origin( array $clusters, array $anchors ): bool {
+		return 1 === count( array_unique( $clusters ) ) && in_array( true, $anchors, true );
+	}
+
+	/**
 	 * Checks one event.
 	 *
 	 * @param Provider                       $provider      Language model.
@@ -872,7 +886,7 @@ final class Checker {
 			'findings' => 0,
 			'error'    => '',
 		);
-		if ( $second_pass && ! $result['failed'] && $claims ) {
+		if ( $second_pass && ! $result['failed'] && $claims && ! self::single_trusted_origin( $clusters, $anchors ) ) {
 			$pass    = self::second_pass( $provider, $claims, $sources, $clusters, $anchors, $weak );
 			$claims  = $pass['claims'];
 			$second  = $pass['report'];

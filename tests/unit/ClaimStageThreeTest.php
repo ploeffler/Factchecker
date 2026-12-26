@@ -367,4 +367,19 @@ final class ClaimStageThreeTest extends TestCase {
 		$this->assertSame( 'mock', $check['model'] );
 		$this->assertSame( ClaimReview::log( self::POST ), $check['log'] );
 	}
+
+	public function test_display_reads_the_anchor_from_the_source_like_the_check(): void {
+		$GLOBALS['fc_test_meta'][977] = array( 'fc_genre' => 'official' );
+		$source = array(
+			'key'       => 'source-977',
+			'publisher' => 'amt.example',
+			'title'     => 'Warnung',
+			'genre'     => 'authority/institution',
+			'secured'   => false,
+		);
+
+		$this->assertTrue( \Factchecker\Check\Anchor::is_anchor( 977 ) );
+		$this->assertStringContainsString( '1 anchor', \Factchecker\Publish\Renderer::coverage_line( array( 'media' => 1 ), array( $source ) ) );
+		unset( $GLOBALS['fc_test_meta'][977] );
+	}
 }

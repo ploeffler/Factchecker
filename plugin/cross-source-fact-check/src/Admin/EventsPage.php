@@ -75,6 +75,7 @@ final class EventsPage {
 		}
 		$stances = array(
 			'stuetzt'      => __( 'supports', 'cross-source-fact-check' ),
+			'teilweise'    => __( 'partly supports', 'cross-source-fact-check' ),
 			'widerspricht' => __( 'contradicts', 'cross-source-fact-check' ),
 		);
 		$flags   = array(

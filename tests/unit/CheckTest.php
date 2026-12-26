@@ -77,8 +77,14 @@ final class CheckTest extends TestCase {
 		$this->assertSame( 'contradictory', Rating::claim( $claim( 'tatsache', array( array( 'a', 'stuetzt' ), array( 'b', 'widerspricht' ) ) ), $clusters, $secured )['rating'] );
 		$this->assertSame( 'unverifiable', Rating::claim( $claim( 'meinung', array( array( 'a', 'stuetzt' ), array( 'b', 'stuetzt' ) ) ), $clusters, $secured )['rating'] );
 		$official = Rating::claim( $claim( 'tatsache', array( array( 'p', 'stuetzt' ), array( 'a', 'widerspricht' ) ) ), $clusters, $secured );
-		$this->assertSame( 'official', $official['rating'] );
+		$this->assertSame( 'contradictory', $official['rating'], 'a contradicted claim is never officially confirmed' );
 		$this->assertSame( array( 'contradicts_secured' ), $official['flags'] );
+		$teaser = Rating::claim( $claim( 'tatsache', array( array( 'p', 'stuetzt' ), array( 'a', 'widerspricht' ) ) ), $clusters, $secured, array( 'a' => true ) );
+		$this->assertSame( array( 'official', array() ), array( $teaser['rating'], $teaser['flags'] ), 'a teaser does not contradict, as in the status' );
+		$only = Rating::claim( $claim( 'tatsache', array( array( 'a', 'widerspricht' ) ) ), $clusters, $secured, array( 'a' => true ) );
+		$this->assertSame( 'unverifiable', $only['rating'] );
+		$part = Rating::claim( $claim( 'tatsache', array( array( 'p', 'teilweise' ) ) ), $clusters, $secured );
+		$this->assertSame( 'single', $part['rating'], 'a part of a claim is not officially confirmed' );
 		$against = Rating::claim( $claim( 'tatsache', array( array( 'a', 'stuetzt' ), array( 'p', 'widerspricht' ) ) ), $clusters, $secured );
 		$this->assertSame( array( 'contradictory', array( 'contradicted_by_secured' ) ), array( $against['rating'], $against['flags'] ) );
 	}
@@ -179,6 +185,48 @@ final class CheckTest extends TestCase {
 		$this->assertSame( 'covered', $result['claims'][0]['status'] );
 		$this->assertSame( 'anchor', $result['claims'][0]['rule'] );
 		$this->assertSame( 'official', $result['claims'][0]['rating'] );
+	}
+
+	public function test_partial_support_reaches_the_status(): void {
+		$answer = self::answer( 'Bei dem Zugunglück wurden zehn Menschen verletzt.' );
+		$answer['claims'][1]['evidence'][1]['stance'] = 'partially_supports';
+
+		$result = Checker::check( new ArrayProvider( array( $answer ) ), self::members() );
+
+		$this->assertSame( 'teilweise', $result['claims'][1]['evidence'][0]['stance'] );
+		$this->assertSame( array( 'partial', 'partial_support' ), array( $result['claims'][1]['status'], $result['claims'][1]['rule'] ) );
+		$this->assertSame( 'single', $result['claims'][1]['rating'] );
+		$this->assertContains( 'partially_supports', Checker::schema()['properties']['claims']['items']['properties']['evidence']['items']['properties']['stance']['enum'] );
+	}
+
+	public function test_no_second_pass_for_one_trusted_text(): void {
+		$claim  = 'Bei dem Zugunglück wurden zehn Menschen verletzt.';
+		$answer = array(
+			'claims' => array(
+				array(
+					'claim'    => $claim,
+					'kind'     => 'fact',
+					'evidence' => array( array( 'source' => 'Q1', 'stance' => 'supports', 'quote' => $claim ) ),
+				),
+			),
+		);
+		$text   = $claim . ' Die Feuerwehr war mit mehreren Fahrzeugen an der Unfallstelle im Einsatz.';
+		$single = array( self::source( 'a', 'Zugunglück in München', $text, 'example.org', true ) );
+		$copies = array( $single[0], self::source( 'b', 'Zugunglück in München', $text, 'second.org' ) );
+
+		foreach ( array( $single, $copies ) as $sources ) {
+			$provider = new ArrayProvider( array( $answer ) );
+			$result   = Checker::check( $provider, $sources );
+
+			$this->assertSame( 'covered', $result['claims'][0]['status'] );
+			$this->assertSame( 0, $result['second_pass']['calls'] );
+			$this->assertCount( 1, $provider->prompts );
+		}
+
+		// A second, independent text could contradict: the pass stays.
+		$other    = array( $single[0], self::source( 'b', 'Störung im Bahnverkehr', 'Reisende mussten am Abend lange auf Ersatzbusse warten.', 'second.org' ) );
+		$provider = new ArrayProvider( array( $answer, array( 'findings' => array() ) ) );
+		$this->assertSame( 1, Checker::check( $provider, $other )['second_pass']['calls'] );
 	}
 
 	public function test_second_pass_samples_a_covered_claim_and_takes_a_contradiction(): void {
