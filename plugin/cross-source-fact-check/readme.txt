@@ -51,7 +51,7 @@ Locally with Ollama, `qwen3.5:4b` runs on a normal CPU with 8 GB RAM. Hosted mod
 
 = Which languages are supported? =
 
-The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch, Portuguese, Romanian, Bulgarian, Danish and Swedish translations. All translations except German are machine translations that have not been reviewed by native speakers. The new texts of this release are AI translations in every language, German included, and can be reviewed by a native speaker. Corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
+The admin is in English with German, French, Hungarian, Polish, Slovak, Croatian, Czech, Spanish, Italian, Dutch, Portuguese, Romanian, Bulgarian, Danish, Swedish, Irish and Maltese translations. All translations except German are machine translations that have not been reviewed by native speakers. The new texts of this release are AI translations in every language, German included, and can be reviewed by a native speaker. Corrections are welcome on GitHub. Grouping and the AI instructions are currently tuned for German-language news.
 
 = Does the plugin decide what is true? =
 

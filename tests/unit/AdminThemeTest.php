@@ -203,4 +203,18 @@ final class AdminThemeTest extends TestCase {
 		$this->assertStringContainsString( "array( 'factchecker-admin' )", (string) file_get_contents( $dir . 'ConnectionsPage.php' ) );
 		$this->assertStringContainsString( "array( 'factchecker-admin' )", (string) file_get_contents( $dir . 'SourcesDrawer.php' ) );
 	}
+
+	public function test_plain_wordpress_tables_and_buttons_follow_the_dark_variant(): void {
+		$css = $this->stylesheet( 'admin.css' );
+		$this->assertStringContainsString( 'body.fc-admin .wrap table.widefat td,', $css );
+		$this->assertStringContainsString( 'body.fc-admin .wrap .button:not(.button-primary):not(:disabled),', $css );
+	}
+
+	public function test_data_tables_stack_on_phones_in_events_and_source_evaluation(): void {
+		$this->assertSame( array( 'events', 'stats' ), Branding::STACKED );
+		$this->assertMatchesRegularExpression( '/@media \(max-width: 600px\)\s*\{\s*\.fc-admin table\.widefat\.fc-stack/', $this->stylesheet( 'admin.css' ) );
+		$script = (string) file_get_contents( dirname( __DIR__, 2 ) . '/plugin/cross-source-fact-check/assets/admin-tables.js' );
+		$this->assertStringContainsString( "classList.add( 'fc-stack' )", $script );
+		$this->assertStringContainsString( "setAttribute( 'data-fc-label'", $script );
+	}
 }
