@@ -20,7 +20,7 @@ final class CatalogTest extends TestCase {
 		$this->assertCount( 192, Catalog::entries( 'official-core' ) );
 		$this->assertCount( 291, Catalog::entries( 'official-more' ) );
 		$this->assertCount( 117, Catalog::entries( 'agencies' ) );
-		$this->assertCount( 60, Catalog::entries( 'broadcasters' ) );
+		$this->assertCount( 78, Catalog::entries( 'broadcasters' ) );
 	}
 
 	public function test_official_sources_are_secured_with_a_reason(): void {
