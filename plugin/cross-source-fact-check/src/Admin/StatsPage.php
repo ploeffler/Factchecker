@@ -332,7 +332,7 @@ final class StatsPage {
 			'ratings'        => __( 'Ratings over time', 'cross-source-fact-check' ),
 			'pictures'       => __( 'Images', 'cross-source-fact-check' ),
 		);
-		echo '<h2 class="nav-tab-wrapper">';
+		echo '<h2 class="nav-tab-wrapper fc-sections">';
 		foreach ( $tabs as $key => $label ) {
 			echo '<a class="nav-tab' . ( $tab === $key ? ' nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=' . $key ) ) . '">' . esc_html( $label ) . '</a>';
 		}
@@ -383,24 +383,24 @@ final class StatsPage {
 			echo '</div>';
 			return;
 		}
-		echo '<form method="get"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><select name="days">';
+		echo '<form method="get"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><select name="days" aria-label="' . esc_attr__( 'Period', 'cross-source-fact-check' ) . '">';
 		foreach ( self::PERIODS as $d ) {
 			/* translators: %d: days */
 			echo '<option value="' . (int) $d . '"' . selected( $days, $d, false ) . '>' . esc_html( sprintf( __( 'Last %d days', 'cross-source-fact-check' ), $d ) ) . '</option>';
 		}
-		echo '</select> <select name="ressort"><option value="">' . esc_html__( 'All sections', 'cross-source-fact-check' ) . '</option>';
+		echo '</select> <select name="ressort" aria-label="' . esc_attr__( 'Section', 'cross-source-fact-check' ) . '"><option value="">' . esc_html__( 'All sections', 'cross-source-fact-check' ) . '</option>';
 		foreach ( $ressorts as $r ) {
 			echo '<option value="' . esc_attr( $r ) . '"' . selected( $filters['ressort'], $r, false ) . '>' . esc_html( $r ) . '</option>';
 		}
-		echo '</select> <select name="folder"><option value="">' . esc_html__( 'All folders', 'cross-source-fact-check' ) . '</option>';
+		echo '</select> <select name="folder" aria-label="' . esc_attr__( 'Folder', 'cross-source-fact-check' ) . '"><option value="">' . esc_html__( 'All folders', 'cross-source-fact-check' ) . '</option>';
 		foreach ( $folders as $f ) {
 			echo '<option value="' . esc_attr( $f ) . '"' . selected( $filters['folder'], $f, false ) . '>' . esc_html( $f ) . '</option>';
 		}
-		echo '</select> <select name="language"><option value="">' . esc_html__( 'All languages', 'cross-source-fact-check' ) . '</option>';
+		echo '</select> <select name="language" aria-label="' . esc_attr__( 'Language', 'cross-source-fact-check' ) . '"><option value="">' . esc_html__( 'All languages', 'cross-source-fact-check' ) . '</option>';
 		foreach ( $languages as $l ) {
 			echo '<option value="' . esc_attr( $l ) . '"' . selected( $filters['language'], $l, false ) . '>' . esc_html( $l ) . '</option>';
 		}
-		echo '</select> <select name="country"><option value="">' . esc_html__( 'All countries', 'cross-source-fact-check' ) . '</option>';
+		echo '</select> <select name="country" aria-label="' . esc_attr__( 'Country', 'cross-source-fact-check' ) . '"><option value="">' . esc_html__( 'All countries', 'cross-source-fact-check' ) . '</option>';
 		foreach ( $countries as $c ) {
 			echo '<option value="' . esc_attr( $c ) . '"' . selected( $filters['country'], $c, false ) . '>' . esc_html( $c ) . '</option>';
 		}
@@ -852,7 +852,7 @@ final class StatsPage {
 	 * @param int $days Selected period.
 	 */
 	private static function period_select( int $days ): void {
-		echo '<select name="days">';
+		echo '<select name="days" aria-label="' . esc_attr__( 'Period', 'cross-source-fact-check' ) . '">';
 		foreach ( self::PERIODS as $d ) {
 			/* translators: %d: days */
 			echo '<option value="' . (int) $d . '"' . selected( $days, $d, false ) . '>' . esc_html( sprintf( __( 'Last %d days', 'cross-source-fact-check' ), $d ) ) . '</option>';
@@ -933,7 +933,7 @@ final class StatsPage {
 
 		echo '<form method="get" style="margin:1em 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><input type="hidden" name="tab" value="distribution">';
 		self::period_select( $days );
-		echo ' <select name="attr">';
+		echo ' <select name="attr" aria-label="' . esc_attr__( 'Countries and owners', 'cross-source-fact-check' ) . '">';
 		foreach ( $labels as $key => $text ) {
 			echo '<option value="' . esc_attr( $key ) . '"' . selected( $attr, $key, false ) . '>' . esc_html( $text ) . '</option>';
 		}

@@ -645,6 +645,42 @@ table.fc-rights.striped tbody tr:nth-child(odd),
                 box-shadow: none;
         }
 
+        /* Plain WordPress tables of the other plugin screens. */
+        body.fc-admin .wrap table.widefat,
+        body.fc-admin .wrap table.widefat thead th {
+                border-color: var(--fc-border);
+                background: var(--fc-surface);
+                color: var(--fc-text);
+        }
+
+        body.fc-admin .wrap table.widefat thead th {
+                background: var(--fc-surface-alt);
+        }
+
+        body.fc-admin .wrap table.widefat.striped > tbody > :nth-child(odd) {
+                background: var(--fc-surface-alt);
+        }
+
+        body.fc-admin .wrap table.widefat td,
+        body.fc-admin .wrap table.widefat th,
+        body.fc-admin .wrap table.widefat caption,
+        body.fc-admin .wrap table.widefat td p,
+        body.fc-admin .wrap table.widefat td ul,
+        body.fc-admin .wrap table.widefat td ol {
+                color: var(--fc-text);
+        }
+
+        body.fc-admin .wrap table.widefat .description {
+                color: var(--fc-text-muted);
+        }
+
+        body.fc-admin .wrap .button:not(.button-primary):not(:disabled),
+        body.fc-admin .wrap input[type=submit].button-secondary {
+                border-color: var(--fc-border-strong);
+                background: var(--fc-surface);
+                color: var(--fc-link);
+        }
+
         body.fc-admin .search-box input[type=search],
         body.fc-admin .tablenav select,
         body.fc-admin .tablenav input[type=text] {
@@ -838,4 +874,64 @@ table.fc-rights.striped tbody tr:nth-child(odd),
 		margin-left: 0;
 		width: 100%;
 	}
+}
+
+/* Data tables of events and source evaluation: one block per row on phones,
+   so nothing has to be scrolled sideways (assets/admin-tables.js adds the
+   class and the column names). */
+@media (max-width: 600px) {
+        .fc-admin table.widefat.fc-stack,
+        .fc-admin table.fc-stack > tbody,
+        .fc-admin table.fc-stack > tbody > tr,
+        .fc-admin table.fc-stack > tbody > tr > td {
+                display: block;
+                box-sizing: border-box;
+                width: 100%;
+                max-width: 100%;
+        }
+
+        .fc-admin table.fc-stack > thead {
+                position: absolute;
+                left: -9999px;
+        }
+
+        .fc-admin table.fc-stack > tbody > tr {
+                padding: 6px 0;
+                border-bottom: 1px solid var(--fc-border);
+        }
+
+        .fc-admin table.fc-stack > tbody > tr > td {
+                padding: 3px 10px;
+                overflow-wrap: anywhere;
+        }
+
+        .fc-admin table.fc-stack > tbody > tr > td[data-fc-label]::before {
+                content: attr(data-fc-label) ": ";
+                font-weight: 600;
+        }
+
+        .fc-admin table.fc-stack table,
+        .fc-admin table.fc-stack img {
+                max-width: 100%;
+        }
+
+        .fc-admin table.fc-stack table {
+                display: block;
+                overflow-x: auto;
+        }
+}
+
+@media (max-width: 782px) {
+        .fc-area-events .wrap input[type=text],
+        .fc-area-events .wrap select,
+        .fc-area-stats .wrap select {
+                max-width: 100%;
+        }
+
+        /* Other wide tables scroll inside their own box. */
+        .fc-area-stats .wrap table.widefat,
+        .fc-area-events .wrap table.widefat:not(.wp-list-table) {
+                display: block;
+                overflow-x: auto;
+        }
 }

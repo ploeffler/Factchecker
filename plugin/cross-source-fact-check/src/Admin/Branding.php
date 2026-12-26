@@ -187,12 +187,20 @@ final class Branding {
 	}
 
 	/**
+	 * Areas whose data tables turn into one block per row on narrow screens.
+	 */
+	public const STACKED = array( 'events', 'stats' );
+
+	/**
 	 * Style of the link bar on the plugin's screens.
 	 */
 	public static function enqueue(): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( $screen && ( \Factchecker\Sources\SourcePostType::NAME === $screen->post_type || false !== strpos( (string) $screen->id, 'factchecker' ) ) ) {
 			wp_enqueue_style( 'factchecker-admin', plugins_url( 'assets/admin.css', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION );
+			if ( in_array( self::area( $screen ), self::STACKED, true ) ) {
+				wp_enqueue_script( 'factchecker-admin-tables', plugins_url( 'assets/admin-tables.js', FACTCHECKER_FILE ), array(), FACTCHECKER_VERSION, true );
+			}
 		}
 	}
 
