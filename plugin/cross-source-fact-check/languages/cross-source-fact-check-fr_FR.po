@@ -7,9 +7,9 @@ msgstr ""
 "Last-Translator: Machine translation (Claude), not yet reviewed by a native speaker\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-24T18:45:56+00:00\n"
-"POT-Creation-Date: 2026-12-24T18:45:54+00:00\n"
+"POT-Creation-Date: 2026-12-26T12:52:47+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"Project-Id-Version: Cross-Source Fact Check 2.0.0\n"
+"Project-Id-Version: Cross-Source Fact Check 2.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cross-source-fact-check\n"
 "X-Domain: cross-source-fact-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -34,9 +34,9 @@ msgstr "Collecte les actualités d’un nombre quelconque de flux RSS, regroupe 
 msgid "ploeffler"
 msgstr "ploeffler"
 
-#: src/Admin/Branding.php:46
+#: src/Admin/Branding.php:63
 #: src/Admin/EventsPage.php:42
-#: src/Admin/EventsPage.php:411
+#: src/Admin/EventsPage.php:465
 #: src/Admin/StatsPage.php:612
 #: src/Admin/StatsPage.php:784
 #: src/Admin/StatsPage.php:788
@@ -47,60 +47,76 @@ msgstr "ploeffler"
 msgid "Events"
 msgstr "Événements"
 
-#: src/Admin/Branding.php:47
-#: src/Admin/StatsPage.php:323
-#: src/Admin/StatsPage.php:465
-#: src/Admin/StatsPage.php:690
-#: src/Admin/StatsPage.php:746
-#: src/Admin/StatsPage.php:948
-#: src/Display/Sidebar.php:68
-#: src/Display/SourceArchive.php:47
-#: src/Sources/SourcePostType.php:30
-#: src/Sources/SourcePostType.php:34
-msgid "Sources"
-msgstr "Sources"
+#: src/Admin/Branding.php:64
+#: src/Admin/Branding.php:227
+msgid "Sources & folders"
+msgstr "Sources et dossiers"
 
-#: src/Admin/Branding.php:48
+#: src/Admin/Branding.php:65
+#: src/Admin/SourcesAdmin.php:471
+msgid "Import / export"
+msgstr "Import / export"
+
+#: src/Admin/Branding.php:66
+#: src/Admin/ConnectionsPage.php:69
+#: src/Admin/ConnectionsPage.php:879
+#: src/Admin/ConnectionsPage.php:1117
+msgid "Connections"
+msgstr "Connexions"
+
+#: src/Admin/Branding.php:67
+#: src/Admin/ConnectionsPage.php:70
+#: src/Admin/ConnectionsPage.php:926
+msgid "Costs"
+msgstr "Coûts"
+
+#: src/Admin/Branding.php:68
+#: src/Admin/SettingsPage.php:113
+#: src/Admin/SettingsPage.php:1230
+#: assets/events-block.js:32
+#: assets/sidebar-blocks.js:55
+msgid "Settings"
+msgstr "Réglages"
+
+#: src/Admin/Branding.php:71
+#: src/Admin/ResetPage.php:40
+msgid "Reset"
+msgstr "Réinitialisation"
+
+#: src/Admin/Branding.php:87
+#: src/Admin/HelpPage.php:36
+msgid "How it works"
+msgstr "Comment ça marche"
+
+#: src/Admin/Branding.php:88
+#: src/Admin/StatsPage.php:55
+#: src/Admin/StatsPage.php:308
+msgid "Source evaluation"
+msgstr "Évaluation des sources"
+
+#: src/Admin/Branding.php:101
+#: src/Frontend/BlocksyPanel.php:34
+msgid "Factchecker"
+msgstr "Factchecker"
+
+#: src/Admin/Branding.php:103
+msgid "Work areas"
+msgstr "Espaces de travail"
+
+#: src/Admin/Branding.php:111
+msgid "For reference in the left menu:"
+msgstr "Pour référence dans le menu de gauche :"
+
+#: src/Admin/Branding.php:227
 #: src/Admin/SourcesAdmin.php:470
 #: src/Sources/Folders.php:30
 #: src/Sources/Folders.php:32
 msgid "Folders"
 msgstr "Dossiers"
 
-#: src/Admin/Branding.php:49
-#: src/Admin/SourcesAdmin.php:471
-msgid "Import / export"
-msgstr "Import / export"
-
-#: src/Admin/Branding.php:50
-#: src/Admin/SettingsPage.php:108
-#: src/Admin/SettingsPage.php:1258
-#: assets/events-block.js:32
-#: assets/sidebar-blocks.js:55
-msgid "Settings"
-msgstr "Réglages"
-
-#: src/Admin/Branding.php:51
-#: src/Admin/ConnectionsPage.php:69
-#: src/Admin/ConnectionsPage.php:879
-#: src/Admin/ConnectionsPage.php:1100
-msgid "Connections"
-msgstr "Connexions"
-
-#: src/Admin/Branding.php:52
-#: src/Admin/ConnectionsPage.php:70
-#: src/Admin/ConnectionsPage.php:926
-msgid "Costs"
-msgstr "Coûts"
-
-#: src/Admin/Branding.php:55
-#: src/Admin/ResetPage.php:40
-msgid "Reset"
-msgstr "Réinitialisation"
-
-#: src/Admin/Branding.php:66
-msgid "Factchecker"
-msgstr "Factchecker"
+#: src/Admin/Branding.php:230
+msgid "Manage folders"
+msgstr "Gérer les dossiers"
 
 #: src/Admin/ConnectionsPage.php:102
 msgid "Checking …"
@@ -140,8 +156,8 @@ msgid "OK"
 msgstr "OK"
 
 #: src/Admin/ConnectionsPage.php:136
-#: src/Admin/EventsPage.php:257
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/EventsPage.php:311
+#: src/Admin/SettingsPage.php:661
 msgid "Error"
 msgstr "Erreur"
 
@@ -230,7 +246,7 @@ msgstr "Démarrages de sandbox et crédit : pas encore lus. Cliquez sur « Véri
 
 #. translators: 1: starts left, 2: daily limit
 #: src/Admin/ConnectionsPage.php:292
-#: src/Admin/ConnectionsPage.php:1619
+#: src/Admin/ConnectionsPage.php:1636
 #, php-format
 msgid "%1$s of %2$s sandbox start left today"
 msgid_plural "%1$s of %2$s sandbox starts left today"
@@ -244,7 +260,7 @@ msgid "%d ms"
 msgstr "%d ms"
 
 #: src/Admin/ConnectionsPage.php:330
-#: src/Admin/ConnectionsPage.php:1626
+#: src/Admin/ConnectionsPage.php:1643
 msgid "No sandbox start left today. Running sessions stay usable."
 msgstr "Aucun démarrage de sandbox restant aujourd'hui. Les sessions en cours restent utilisables."
 
@@ -253,8 +269,8 @@ msgid "Limit taken over from the update, please review."
 msgstr "Limite reprise lors de la mise à jour, merci de la vérifier."
 
 #: src/Admin/ConnectionsPage.php:458
-#: src/Admin/EventsPage.php:321
-#: src/Admin/EventsPage.php:342
+#: src/Admin/EventsPage.php:375
+#: src/Admin/EventsPage.php:396
 #: src/Admin/HelpPage.php:44
 #: src/Admin/HelpPage.php:62
 #: src/Admin/SourcesAdmin.php:953
@@ -266,9 +282,10 @@ msgstr "Limite reprise lors de la mise à jour, merci de la vérifier."
 #: src/Admin/WebSourcesAdmin.php:131
 #: src/Admin/WebSourcesAdmin.php:193
 #: src/Connectors/Admin.php:197
+#: src/Focus/DescribeNow.php:199
 #: src/Focus/Proposals.php:577
 #: src/Focus/Reassign.php:441
-#: src/Focus/Suggest.php:154
+#: src/Focus/Suggest.php:155
 #: src/OAuth/Admin.php:56
 #: src/Publish/Repair.php:231
 #: src/Publish/Repair.php:354
@@ -474,8 +491,8 @@ msgid "Connectors"
 msgstr "Connecteurs"
 
 #: src/Admin/ConnectionsPage.php:869
-#: src/Admin/ConnectionsPage.php:1375
-#: src/Admin/ConnectionsPage.php:2020
+#: src/Admin/ConnectionsPage.php:1392
+#: src/Admin/ConnectionsPage.php:2037
 msgid "Currency"
 msgstr "Devise"
 
@@ -484,15 +501,15 @@ msgid "Services that cost money only run once a limit is set. Checks here are fr
 msgstr "Les services payants ne fonctionnent qu’une fois une limite définie. Les vérifications ici sont gratuites. Les clés ne sont plus jamais affichées après l’enregistrement."
 
 #: src/Admin/ConnectionsPage.php:929
-msgid "Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Costs in USD are approximate."
-msgstr "Compteur interne du plugin par connexion, dans l'unité du fournisseur, avec la somme des 1, 7 et 30 derniers jours. Les coûts en USD sont approximatifs."
+msgid "Own counter of the plugin per connection, in the unit of the provider, with the sum for the last 1, 7 and 30 days. Usage is shown in the unit of the provider; costs are shown in USD, with the site currency as an approximate extra."
+msgstr "Compteur propre à l’extension pour chaque connexion, dans l’unité du fournisseur, avec la somme des 1, 7 et 30 derniers jours. L’utilisation est affichée dans l’unité du fournisseur ; les coûts sont affichés en USD, avec la devise du site en complément approximatif."
 
 #: src/Admin/ConnectionsPage.php:931
 msgid "No connections yet."
 msgstr "Pas encore de connexions."
 
 #: src/Admin/ConnectionsPage.php:1019
-#: src/Admin/ConnectionsPage.php:1125
+#: src/Admin/ConnectionsPage.php:1142
 #: src/Admin/StatsPage.php:761
 msgid "Connection"
 msgstr "Connexion"
@@ -542,97 +559,102 @@ msgstr "Coût sur 30 jours (USD)"
 msgid "inactive"
 msgstr "inactif"
 
-#: src/Admin/ConnectionsPage.php:1068
-#: src/Admin/ConnectionsPage.php:1260
+#: src/Admin/ConnectionsPage.php:1049
+msgid "— = no limit set. This row is an exception, e.g. a test connection."
+msgstr "— = aucune limite définie. Cette ligne est une exception, par exemple une connexion de test."
+
+#: src/Admin/ConnectionsPage.php:1085
+#: src/Admin/ConnectionsPage.php:1277
 #: src/Admin/StatsPage.php:761
 msgid "Calls"
 msgstr "Appels"
 
-#: src/Admin/ConnectionsPage.php:1069
-#: src/Admin/ConnectionsPage.php:1372
+#: src/Admin/ConnectionsPage.php:1086
+#: src/Admin/ConnectionsPage.php:1389
 msgid "Credits"
 msgstr "Crédits"
 
-#: src/Admin/ConnectionsPage.php:1070
-#: src/Admin/ConnectionsPage.php:1373
+#: src/Admin/ConnectionsPage.php:1087
+#: src/Admin/ConnectionsPage.php:1390
 #: src/Admin/StatsPage.php:761
 msgid "Tokens"
 msgstr "Jetons"
 
-#: src/Admin/ConnectionsPage.php:1118
+#: src/Admin/ConnectionsPage.php:1135
 msgid "No connection yet. Add one below."
 msgstr "Aucune connexion pour l’instant. Ajoutez-en une ci-dessous."
 
-#: src/Admin/ConnectionsPage.php:1126
-#: src/Admin/SettingsPage.php:997
-#: src/Focus/Focus.php:108
+#: src/Admin/ConnectionsPage.php:1143
+#: src/Admin/EventsPage.php:176
+#: src/Focus/Focus.php:110
+#: src/Focus/Reassign.php:539
 msgid "Status"
 msgstr "Statut"
 
-#: src/Admin/ConnectionsPage.php:1127
+#: src/Admin/ConnectionsPage.php:1144
 msgid "Account, model, response time"
 msgstr "Compte, modèle, temps de réponse"
 
-#: src/Admin/ConnectionsPage.php:1128
+#: src/Admin/ConnectionsPage.php:1145
 msgid "Balance or limit"
 msgstr "Solde ou limite"
 
-#: src/Admin/ConnectionsPage.php:1129
+#: src/Admin/ConnectionsPage.php:1146
 msgid "Last error"
 msgstr "Dernière erreur"
 
-#: src/Admin/ConnectionsPage.php:1130
+#: src/Admin/ConnectionsPage.php:1147
 msgid "Actions"
 msgstr "Actions"
 
-#: src/Admin/ConnectionsPage.php:1141
-#: src/Admin/ConnectionsPage.php:1214
+#: src/Admin/ConnectionsPage.php:1158
+#: src/Admin/ConnectionsPage.php:1231
 msgid "in use"
 msgstr "utilisée"
 
 #. translators: %s: names of services
-#: src/Admin/ConnectionsPage.php:1144
+#: src/Admin/ConnectionsPage.php:1161
 #, php-format
 msgid "Linked: %s"
 msgstr "Lié : %s"
 
-#: src/Admin/ConnectionsPage.php:1151
-#: src/Admin/ConnectionsPage.php:1410
+#: src/Admin/ConnectionsPage.php:1168
+#: src/Admin/ConnectionsPage.php:1427
 #: src/Run/RunLog.php:33
 msgid "Check"
 msgstr "Vérifier"
 
-#: src/Admin/ConnectionsPage.php:1156
+#: src/Admin/ConnectionsPage.php:1173
 msgid "Check all"
 msgstr "Tout vérifier"
 
-#: src/Admin/ConnectionsPage.php:1202
+#: src/Admin/ConnectionsPage.php:1219
 msgid "These direct connections are the replacement. The plugin first tries the connectors (see Connectors) and uses these only when no connector can answer. Direct connections will be removed in a later release."
 msgstr "Ces connexions directes sont le remplacement. Le plugin essaie d'abord les connecteurs (voir Connecteurs) et n'utilise celles-ci que si aucun connecteur ne peut répondre. Les connexions directes seront supprimées dans une version ultérieure."
 
-#: src/Admin/ConnectionsPage.php:1226
+#: src/Admin/ConnectionsPage.php:1243
 msgid "No connection of this kind yet."
 msgstr "Aucune connexion de ce type pour l’instant."
 
-#: src/Admin/ConnectionsPage.php:1232
+#: src/Admin/ConnectionsPage.php:1249
 msgid "Add a connection"
 msgstr "Ajouter une connexion"
 
-#: src/Admin/ConnectionsPage.php:1238
+#: src/Admin/ConnectionsPage.php:1255
 #: src/Connectors/Admin.php:506
 msgid "Name (optional)"
 msgstr "Nom (facultatif)"
 
-#: src/Admin/ConnectionsPage.php:1239
+#: src/Admin/ConnectionsPage.php:1256
 #: src/Connectors/Admin.php:507
 msgid "Add"
 msgstr "Ajouter"
 
-#: src/Admin/ConnectionsPage.php:1257
+#: src/Admin/ConnectionsPage.php:1274
 msgid "Token use per model"
 msgstr "Utilisation de jetons par modèle"
 
-#: src/Admin/ConnectionsPage.php:1259
+#: src/Admin/ConnectionsPage.php:1276
 #: src/Admin/StatsPage.php:761
 #: src/Admin/StatsPage.php:824
 #: src/Admin/StatsPage.php:839
@@ -642,104 +664,104 @@ msgstr "Utilisation de jetons par modèle"
 msgid "Model"
 msgstr "Modèle"
 
-#: src/Admin/ConnectionsPage.php:1261
+#: src/Admin/ConnectionsPage.php:1278
 msgid "Input tokens"
 msgstr "Jetons d’entrée"
 
-#: src/Admin/ConnectionsPage.php:1262
+#: src/Admin/ConnectionsPage.php:1279
 msgid "Output tokens"
 msgstr "Jetons de sortie"
 
-#: src/Admin/ConnectionsPage.php:1263
+#: src/Admin/ConnectionsPage.php:1280
 msgid "of which thinking"
 msgstr "dont réflexion"
 
-#: src/Admin/ConnectionsPage.php:1264
+#: src/Admin/ConnectionsPage.php:1281
 msgid "Average cost per call"
 msgstr "Coût moyen par appel"
 
-#: src/Admin/ConnectionsPage.php:1301
+#: src/Admin/ConnectionsPage.php:1318
 msgid "Saving this form confirms it."
 msgstr "L’enregistrement de ce formulaire la confirme."
 
-#: src/Admin/ConnectionsPage.php:1309
+#: src/Admin/ConnectionsPage.php:1326
 msgid "Last error:"
 msgstr "Dernière erreur :"
 
-#: src/Admin/ConnectionsPage.php:1326
+#: src/Admin/ConnectionsPage.php:1343
 #: src/Admin/SourcesDrawer.php:160
 #: src/Connectors/Admin.php:422
 #: src/Connectors/Admin.php:505
-#: assets/focus-block.js:188
+#: assets/focus-block.js:199
 msgid "Name"
 msgstr "Nom"
 
-#: src/Admin/ConnectionsPage.php:1330
+#: src/Admin/ConnectionsPage.php:1347
 #: src/Connectors/Admin.php:424
 msgid "Switched on"
 msgstr "Activée"
 
-#: src/Admin/ConnectionsPage.php:1331
+#: src/Admin/ConnectionsPage.php:1348
 msgid "Use this connection (switching off keeps the key)"
 msgstr "Utiliser cette connexion (la désactiver conserve la clé)"
 
-#: src/Admin/ConnectionsPage.php:1340
+#: src/Admin/ConnectionsPage.php:1357
 #: src/Connectors/Admin.php:435
 msgid "saved – leave empty to keep it"
 msgstr "enregistrée – laisser vide pour la conserver"
 
-#: src/Admin/ConnectionsPage.php:1342
+#: src/Admin/ConnectionsPage.php:1359
 msgid "Delete the saved key"
 msgstr "Supprimer la clé enregistrée"
 
-#: src/Admin/ConnectionsPage.php:1357
+#: src/Admin/ConnectionsPage.php:1374
 msgid "Limit: calls per day"
 msgstr "Limite : appels par jour"
 
-#: src/Admin/ConnectionsPage.php:1361
+#: src/Admin/ConnectionsPage.php:1378
 msgid "This service costs money and only runs once a limit (calls or amount) is set."
 msgstr "Ce service est payant et ne fonctionne qu’une fois une limite (appels ou montant) définie."
 
-#: src/Admin/ConnectionsPage.php:1361
+#: src/Admin/ConnectionsPage.php:1378
 msgid "Optional. This service runs without a limit."
 msgstr "Facultatif. Ce service fonctionne sans limite."
 
-#: src/Admin/ConnectionsPage.php:1366
+#: src/Admin/ConnectionsPage.php:1383
 msgid "Limit: amount per day"
 msgstr "Limite : montant par jour"
 
-#: src/Admin/ConnectionsPage.php:1369
+#: src/Admin/ConnectionsPage.php:1386
 msgid "Limit unit"
 msgstr "Unité de la limite"
 
-#: src/Admin/ConnectionsPage.php:1384
+#: src/Admin/ConnectionsPage.php:1401
 msgid "Credits and tokens are counted in the unit of the provider; the currency is only used for USD limits."
 msgstr "Les crédits et les jetons sont comptés dans l'unité du fournisseur ; la devise ne s'applique qu'aux limites en USD."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1387
+#: src/Admin/ConnectionsPage.php:1404
 #, php-format
 msgid "Approximation: 1 USD = %1$s %2$s as of %3$s (rate when saved)."
 msgstr "Approximation : 1 USD = %1$s %2$s au %3$s (taux lors de l’enregistrement)."
 
 #. translators: 1: rate, 2: currency, 3: date
-#: src/Admin/ConnectionsPage.php:1390
+#: src/Admin/ConnectionsPage.php:1407
 #, php-format
 msgid "Providers bill in US dollars. Approximation: 1 USD = %1$s %2$s as of %3$s (see Currency below)."
 msgstr "Les fournisseurs facturent en dollars américains. Approximation : 1 USD = %1$s %2$s au %3$s (voir Devise ci-dessous)."
 
-#: src/Admin/ConnectionsPage.php:1403
+#: src/Admin/ConnectionsPage.php:1420
 #: src/Admin/HelpPage.php:113
-#: src/Display/EventList.php:433
+#: src/Display/EventList.php:471
 msgid "Position"
 msgstr "Position"
 
-#: src/Admin/ConnectionsPage.php:1405
+#: src/Admin/ConnectionsPage.php:1422
 msgid "Lowest number is tried first, the others serve as fallback."
 msgstr "Le numéro le plus bas est essayé en premier, les autres servent de secours."
 
 #. translators: %s: currency code
-#: src/Admin/ConnectionsPage.php:1409
+#: src/Admin/ConnectionsPage.php:1426
 #: src/Admin/HelpPage.php:115
 #: src/Admin/SourcesDrawer.php:167
 #: src/Connectors/Admin.php:450
@@ -747,125 +769,125 @@ msgstr "Le numéro le plus bas est essayé en premier, les autres servent de sec
 msgid "Save"
 msgstr "Enregistrer"
 
-#: src/Admin/ConnectionsPage.php:1419
+#: src/Admin/ConnectionsPage.php:1436
 msgid "This connection is in use."
 msgstr "Cette connexion est utilisée."
 
-#: src/Admin/ConnectionsPage.php:1421
+#: src/Admin/ConnectionsPage.php:1438
 msgid "Use as the connection in use"
 msgstr "Utiliser comme connexion active"
 
-#: src/Admin/ConnectionsPage.php:1446
+#: src/Admin/ConnectionsPage.php:1463
 msgid "Remove this connection"
 msgstr "Supprimer cette connexion"
 
-#: src/Admin/ConnectionsPage.php:1463
+#: src/Admin/ConnectionsPage.php:1480
 msgid "OpenHands: sandbox and anchor conversation"
 msgstr "OpenHands : bac à sable et conversation d’ancrage"
 
-#: src/Admin/ConnectionsPage.php:1466
+#: src/Admin/ConnectionsPage.php:1483
 msgid "Not initialized yet. Initializing creates a sandbox and starts an anchor conversation on it that receives all check requests."
 msgstr "Pas encore initialisé. L’initialisation crée un bac à sable et y démarre une conversation d’ancrage qui reçoit toutes les demandes de vérification."
 
 #. translators: 1: sandbox id, 2: conversation id
-#: src/Admin/ConnectionsPage.php:1470
+#: src/Admin/ConnectionsPage.php:1487
 #, php-format
 msgid "Sandbox %1$s, anchor conversation %2$s."
 msgstr "Bac à sable %1$s, conversation d’ancrage %2$s."
 
-#: src/Admin/ConnectionsPage.php:1473
+#: src/Admin/ConnectionsPage.php:1490
 msgid "Open in OpenHands"
 msgstr "Ouvrir dans OpenHands"
 
-#: src/Admin/ConnectionsPage.php:1487
+#: src/Admin/ConnectionsPage.php:1504
 msgid "Warm-up at run start:"
 msgstr "Préparation au début du passage :"
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1491
+#: src/Admin/ConnectionsPage.php:1508
 #, php-format
 msgid "Last attempt at %s UTC."
 msgstr "Dernière tentative à %s UTC."
 
 #. translators: %s: time of day (UTC)
-#: src/Admin/ConnectionsPage.php:1500
+#: src/Admin/ConnectionsPage.php:1517
 #, php-format
 msgid "Answer pending since %s UTC. No second task is sent while it waits; a late answer is picked up by the next run."
 msgstr "Réponse en attente depuis %s UTC. Aucune seconde tâche n’est envoyée pendant l’attente ; une réponse tardive est récupérée lors de la prochaine exécution."
 
-#: src/Admin/ConnectionsPage.php:1509
+#: src/Admin/ConnectionsPage.php:1526
 msgid "Initialize"
 msgstr "Initialiser"
 
-#: src/Admin/ConnectionsPage.php:1513
+#: src/Admin/ConnectionsPage.php:1530
 msgid "Yes, create a new sandbox and a new base session. The old sandbox stays in OpenHands."
 msgstr "Oui, créer une nouvelle sandbox et une nouvelle session de base. L’ancienne sandbox reste dans OpenHands."
 
-#: src/Admin/ConnectionsPage.php:1515
+#: src/Admin/ConnectionsPage.php:1532
 msgid "Rebuild"
 msgstr "Reconstruire"
 
-#: src/Admin/ConnectionsPage.php:1540
+#: src/Admin/ConnectionsPage.php:1557
 msgid "Health"
 msgstr "État"
 
-#: src/Admin/ConnectionsPage.php:1551
-#: src/Focus/Reassign.php:577
+#: src/Admin/ConnectionsPage.php:1568
+#: src/Focus/Reassign.php:598
 msgid "Resume"
 msgstr "Reprendre"
 
-#: src/Admin/ConnectionsPage.php:1554
+#: src/Admin/ConnectionsPage.php:1571
 msgid "Read from the last \"Check key and rights\", including the running sessions. The model line follows the current setting. Nothing is repaired or deleted automatically: every action runs only on click."
 msgstr "Lu lors du dernier « Vérifier la clé et les droits », y compris les sessions en cours. La ligne du modèle suit le réglage actuel. Rien n'est réparé ni supprimé automatiquement : chaque action ne s'exécute qu'au clic."
 
-#: src/Admin/ConnectionsPage.php:1567
+#: src/Admin/ConnectionsPage.php:1584
 msgid "Ready"
 msgstr "Prêt"
 
-#: src/Admin/ConnectionsPage.php:1568
+#: src/Admin/ConnectionsPage.php:1585
 msgid "Limited"
 msgstr "Limité"
 
-#: src/Admin/ConnectionsPage.php:1569
+#: src/Admin/ConnectionsPage.php:1586
 msgid "Out of order"
 msgstr "En panne"
 
-#: src/Admin/ConnectionsPage.php:1610
+#: src/Admin/ConnectionsPage.php:1627
 msgid "Sandbox starts today: not read yet. Press \"Check\" to read the daily quota."
 msgstr "Démarrages de sandbox aujourd'hui : pas encore lus. Cliquez sur « Vérifier » pour lire le quota quotidien."
 
 #. translators: %s: date and time of the reset
-#: src/Admin/ConnectionsPage.php:1630
+#: src/Admin/ConnectionsPage.php:1647
 #, php-format
 msgid "A new start is possible after the reset at %s."
 msgstr "Un nouveau démarrage sera possible après la réinitialisation à %s."
 
 #. translators: %d: daily limit
-#: src/Admin/ConnectionsPage.php:1635
+#: src/Admin/ConnectionsPage.php:1652
 #, php-format
 msgid "A new sandbox start counts as 1 of %d starts today."
 msgstr "Un nouveau démarrage de sandbox compte comme 1 sur %d démarrages aujourd'hui."
 
-#: src/Admin/ConnectionsPage.php:1649
+#: src/Admin/ConnectionsPage.php:1666
 msgid "Credit balance: not read yet. Press \"Check\" to read it."
 msgstr "Crédit : pas encore lu. Cliquez sur « Vérifier » pour le lire."
 
 #. translators: %s: credit balance in the site currency
-#: src/Admin/ConnectionsPage.php:1653
-#: src/Admin/ConnectionsPage.php:1780
+#: src/Admin/ConnectionsPage.php:1670
+#: src/Admin/ConnectionsPage.php:1797
 #, php-format
 msgid "Credit balance: %s."
 msgstr "Crédit : %s."
 
 #. translators: %s: date and time of the last read
-#: src/Admin/ConnectionsPage.php:1658
+#: src/Admin/ConnectionsPage.php:1675
 #, php-format
 msgid "Read at %s."
 msgstr "Lu le %s."
 
-#: src/Admin/ConnectionsPage.php:1683
-#: src/Admin/ConnectionsPage.php:1744
-#: src/Admin/ConnectionsPage.php:1865
+#: src/Admin/ConnectionsPage.php:1700
+#: src/Admin/ConnectionsPage.php:1761
+#: src/Admin/ConnectionsPage.php:1882
 #: src/AI/OpenAICompatible.php:76
 #: src/AI/OpenAICompatible.php:381
 #: src/AI/OpenHands.php:538
@@ -873,49 +895,49 @@ msgid "No key entered."
 msgstr "Aucune clé saisie."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1690
-#: src/Admin/ConnectionsPage.php:1753
-#: src/Admin/ConnectionsPage.php:1878
+#: src/Admin/ConnectionsPage.php:1707
+#: src/Admin/ConnectionsPage.php:1770
+#: src/Admin/ConnectionsPage.php:1895
 #: src/AI/OpenHands.php:542
 #, php-format
 msgid "Key rejected (HTTP %d)."
 msgstr "Clé refusée (HTTP %d)."
 
-#: src/Admin/ConnectionsPage.php:1692
+#: src/Admin/ConnectionsPage.php:1709
 msgid "The key looks like an Admin key. Admin keys are meant for managing the organization; if OpenAI refuses it here, create a normal project key."
 msgstr "La clé ressemble à une clé d'administrateur. Ces clés servent à gérer l'organisation ; si OpenAI la refuse ici, créez une clé de projet normale."
 
-#: src/Admin/ConnectionsPage.php:1696
+#: src/Admin/ConnectionsPage.php:1713
 msgid "Server reachable, the key (if needed) was accepted."
 msgstr "Serveur joignable, la clé (si nécessaire) a été acceptée."
 
-#: src/Admin/ConnectionsPage.php:1696
+#: src/Admin/ConnectionsPage.php:1713
 msgid "API key accepted: it can list models."
 msgstr "Clé API acceptée : elle peut lister les modèles."
 
-#: src/Admin/ConnectionsPage.php:1698
+#: src/Admin/ConnectionsPage.php:1715
 msgid "Key type: project key."
 msgstr "Type de clé : clé de projet."
 
-#: src/Admin/ConnectionsPage.php:1699
+#: src/Admin/ConnectionsPage.php:1716
 msgid "Key type: service account key."
 msgstr "Type de clé : clé de compte de service."
 
-#: src/Admin/ConnectionsPage.php:1700
+#: src/Admin/ConnectionsPage.php:1717
 msgid "Key type: older key (usable)."
 msgstr "Type de clé : ancienne clé (utilisable)."
 
-#: src/Admin/ConnectionsPage.php:1705
+#: src/Admin/ConnectionsPage.php:1722
 msgid "The key looks like an Admin key. OpenAI accepted it for the model list, but it is meant for managing the organization; use a normal project key for checks."
 msgstr "La clé ressemble à une clé d'administrateur. OpenAI l'a acceptée pour la liste des modèles, mais elle sert à gérer l'organisation ; utilisez une clé de projet normale pour les vérifications."
 
-#: src/Admin/ConnectionsPage.php:1709
+#: src/Admin/ConnectionsPage.php:1726
 msgid "The model list is empty."
 msgstr "La liste des modèles est vide."
 
 #. translators: %d: number of models
-#: src/Admin/ConnectionsPage.php:1712
-#: src/Admin/ConnectionsPage.php:1882
+#: src/Admin/ConnectionsPage.php:1729
+#: src/Admin/ConnectionsPage.php:1899
 #, php-format
 msgid "%d model available."
 msgid_plural "%d models available."
@@ -923,54 +945,54 @@ msgstr[0] "%d modèle disponible."
 msgstr[1] "%d modèles disponibles."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1716
-#: src/Admin/ConnectionsPage.php:1885
+#: src/Admin/ConnectionsPage.php:1733
+#: src/Admin/ConnectionsPage.php:1902
 #, php-format
 msgid "The set model %s is not in the list of this key."
 msgstr "Le modèle configuré %s ne figure pas dans la liste de cette clé."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1719
+#: src/Admin/ConnectionsPage.php:1736
 #, php-format
 msgid "The set model %s is in the list."
 msgstr "Le modèle défini %s figure dans la liste."
 
-#: src/Admin/ConnectionsPage.php:1721
+#: src/Admin/ConnectionsPage.php:1738
 msgid "Capabilities and context size: not queryable (the model list of this API does not provide them)."
 msgstr "Capacités et taille du contexte : non interrogeables (la liste des modèles de cette API ne les fournit pas)."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1724
+#: src/Admin/ConnectionsPage.php:1741
 #, php-format
 msgid "The set model is shut down on %s. Switch to a newer one in time."
 msgstr "Le modèle défini est arrêté le %s. Passez à un modèle plus récent à temps."
 
-#: src/Admin/ConnectionsPage.php:1728
+#: src/Admin/ConnectionsPage.php:1745
 msgid "Rate limits: not queryable (they arrive with model answers, not with the model list)."
 msgstr "Limites de débit : non interrogeables (elles arrivent avec les réponses des modèles, pas avec la liste)."
 
 #. translators: %d: HTTP status
-#: src/Admin/ConnectionsPage.php:1756
+#: src/Admin/ConnectionsPage.php:1773
 #, php-format
 msgid "The server answered with HTTP %d."
 msgstr "Le serveur a répondu avec HTTP %d."
 
-#: src/Admin/ConnectionsPage.php:1759
+#: src/Admin/ConnectionsPage.php:1776
 msgid "Key accepted by OpenHands Cloud."
 msgstr "Clé acceptée par OpenHands Cloud."
 
-#: src/Admin/ConnectionsPage.php:1759
+#: src/Admin/ConnectionsPage.php:1776
 msgid "Key accepted by your own OpenHands server."
 msgstr "Clé acceptée par votre propre serveur OpenHands."
 
 #. translators: %s: account
-#: src/Admin/ConnectionsPage.php:1762
+#: src/Admin/ConnectionsPage.php:1779
 #, php-format
 msgid "Account: %s"
 msgstr "Compte : %s"
 
 #. translators: 1: starts left, 2: daily limit
-#: src/Admin/ConnectionsPage.php:1771
+#: src/Admin/ConnectionsPage.php:1788
 #, php-format
 msgid "%1$s of %2$s sandbox start left today."
 msgid_plural "%1$s of %2$s sandbox starts left today."
@@ -978,338 +1000,388 @@ msgstr[0] "%1$s démarrage de sandbox sur %2$s restant aujourd'hui."
 msgstr[1] "%1$s démarrages de sandbox sur %2$s restants aujourd'hui."
 
 #. translators: %s: date and time of the last read
-#: src/Admin/ConnectionsPage.php:1785
+#: src/Admin/ConnectionsPage.php:1802
 #, php-format
 msgid "Last read at %s."
 msgstr "Dernière lecture le %s."
 
-#: src/Admin/ConnectionsPage.php:1795
+#: src/Admin/ConnectionsPage.php:1812
 msgid "Key type: not queryable (OpenHands keys have no prefix that can be read; the answer of the server decides)."
 msgstr "Type de clé : non interrogeable (les clés OpenHands n'ont pas de préfixe lisible ; la réponse du serveur décide)."
 
-#: src/Admin/ConnectionsPage.php:1798
+#: src/Admin/ConnectionsPage.php:1815
 #: src/AI/OpenHands.php:546
 #: src/AI/Warmup.php:105
 msgid "Sandbox and anchor conversation are missing: click \"Initialize\"."
 msgstr "La sandbox et la conversation d'ancrage sont absentes : cliquez sur « Initialiser »."
 
-#: src/Admin/ConnectionsPage.php:1800
+#: src/Admin/ConnectionsPage.php:1817
 #: src/AI/Warmup.php:99
 msgid "The anchor conversation no longer exists: click \"Initialize again\"."
 msgstr "La conversation d'ancrage n'existe plus : cliquez sur « Réinitialiser »."
 
-#: src/Admin/ConnectionsPage.php:1804
+#: src/Admin/ConnectionsPage.php:1821
 msgid "Anchor conversation exists, sandbox is running."
 msgstr "La conversation d'ancrage existe, la sandbox est en cours d'exécution."
 
-#: src/Admin/ConnectionsPage.php:1806
+#: src/Admin/ConnectionsPage.php:1823
 msgid "Anchor conversation exists, sandbox is paused. It is woken up by the next check; this check does not wake it."
 msgstr "La conversation d'ancrage existe, la sandbox est en pause. La prochaine vérification la réveille ; celle-ci ne le fait pas."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1809
+#: src/Admin/ConnectionsPage.php:1826
 #, php-format
 msgid "Anchor conversation exists, but the sandbox is in state %s: click \"Initialize again\"."
 msgstr "La conversation d'ancrage existe, mais la sandbox est dans l'état %s : cliquez sur « Réinitialiser »."
 
 #. translators: %s: sandbox state
-#: src/Admin/ConnectionsPage.php:1812
+#: src/Admin/ConnectionsPage.php:1829
 #, php-format
 msgid "Anchor conversation exists, sandbox state: %s."
 msgstr "La conversation d'ancrage existe, état de la sandbox : %s."
 
-#: src/Admin/ConnectionsPage.php:1812
+#: src/Admin/ConnectionsPage.php:1829
 #: src/Admin/SourcesAdmin.php:489
 #: src/Admin/SourcesAdmin.php:872
 #: src/AI/Connectors.php:434
 #: src/AI/OpenHands.php:565
-#: src/Publish/Renderer.php:871
-#: src/Publish/Renderer.php:874
+#: src/Publish/Renderer.php:881
+#: src/Publish/Renderer.php:884
 #: src/Sources/SourcePostType.php:165
 #: src/Sources/SourcePostType.php:182
 #: src/Sources/SourcePostType.php:202
 msgid "unknown"
 msgstr "inconnu"
 
-#: src/Admin/ConnectionsPage.php:1815
+#: src/Admin/ConnectionsPage.php:1832
 msgid "Anchor conversation: could not be determined."
 msgstr "Conversation d'ancrage : n'a pas pu être déterminée."
 
 #. translators: %s: model
-#: src/Admin/ConnectionsPage.php:1826
-#: src/Publish/Renderer.php:300
+#: src/Admin/ConnectionsPage.php:1843
+#: src/Publish/Renderer.php:302
 #, php-format
 msgid "Model: %s"
 msgstr "Modèle : %s"
 
-#: src/Admin/ConnectionsPage.php:1826
+#: src/Admin/ConnectionsPage.php:1843
 msgid "Model: account default (set in OpenHands)."
 msgstr "Modèle : valeur par défaut du compte (définie dans OpenHands)."
 
-#: src/Admin/ConnectionsPage.php:1828
+#: src/Admin/ConnectionsPage.php:1845
 msgid "Model list and capabilities: not queryable (the OpenHands app API does not provide them)."
 msgstr "Liste des modèles et capacités : non interrogeables (l'API d'application d'OpenHands ne les fournit pas)."
 
-#: src/Admin/ConnectionsPage.php:1829
+#: src/Admin/ConnectionsPage.php:1846
 msgid "Tools (connectors) are switched on in the settings of this connection."
 msgstr "Les outils (connecteurs) sont activés dans les réglages de cette connexion."
 
-#: src/Admin/ConnectionsPage.php:1829
+#: src/Admin/ConnectionsPage.php:1846
 msgid "Tools (connectors) are switched off in the settings of this connection."
 msgstr "Les outils (connecteurs) sont désactivés dans les réglages de cette connexion."
 
-#: src/Admin/ConnectionsPage.php:1833
+#: src/Admin/ConnectionsPage.php:1850
 msgid "Rate limits: not queryable (the server sends none)."
 msgstr "Limites de débit : non interrogeables (le serveur n'en envoie pas)."
 
-#: src/Admin/ConnectionsPage.php:1834
+#: src/Admin/ConnectionsPage.php:1851
 msgid "Rate limits and account balance: not queryable (the server sends none)."
 msgstr "Limites de débit et solde du compte : non interrogeables (le serveur n'en envoie pas)."
 
-#: src/Admin/ConnectionsPage.php:1840
+#: src/Admin/ConnectionsPage.php:1857
 msgid "Own server: runs without a limit of this plugin."
 msgstr "Serveur propre : fonctionne sans limite de ce plugin."
 
 #. translators: %d: calls per day
-#: src/Admin/ConnectionsPage.php:1843
+#: src/Admin/ConnectionsPage.php:1860
 #, php-format
 msgid "Limit of this plugin: %d calls per day."
 msgstr "Limite de ce plugin : %d appels par jour."
 
-#: src/Admin/ConnectionsPage.php:1868
+#: src/Admin/ConnectionsPage.php:1885
 msgid "Admin key: it manages the organization but cannot call Claude. Enter a normal API key from the Console."
 msgstr "Clé d’administration : elle gère l’organisation mais ne peut pas appeler Claude. Saisissez une clé API normale de la Console."
 
-#: src/Admin/ConnectionsPage.php:1871
+#: src/Admin/ConnectionsPage.php:1888
 msgid "This looks like a subscription sign-in token, not an API key. Enter an API key from the Console."
 msgstr "Cela ressemble à un jeton de connexion d’abonnement, pas à une clé API. Saisissez une clé API de la Console."
 
-#: src/Admin/ConnectionsPage.php:1880
+#: src/Admin/ConnectionsPage.php:1897
 msgid "API key accepted: it can call Claude."
 msgstr "Clé API acceptée : elle peut appeler Claude."
 
 #. translators: 1: model, 2: list of capabilities
-#: src/Admin/ConnectionsPage.php:1888
+#: src/Admin/ConnectionsPage.php:1905
 #, php-format
 msgid "%1$s can: %2$s."
 msgstr "%1$s peut : %2$s."
 
 #. translators: %s: date
-#: src/Admin/ConnectionsPage.php:1892
+#: src/Admin/ConnectionsPage.php:1909
 #, php-format
 msgid "The set model is retired on %s. Switch to a newer one in time."
 msgstr "Le modèle configuré est retiré le %s. Passez à un modèle plus récent à temps."
 
-#: src/Admin/ConnectionsPage.php:1897
+#: src/Admin/ConnectionsPage.php:1914
 msgid "Managed Agents (beta): access available (read only checked; nothing is created)."
 msgstr "Managed Agents (bêta) : accès disponible (vérifié en lecture seule ; rien n’est créé)."
 
-#: src/Admin/ConnectionsPage.php:1899
+#: src/Admin/ConnectionsPage.php:1916
 msgid "Managed Agents (beta): not enabled for this key."
 msgstr "Managed Agents (bêta) : non activé pour cette clé."
 
-#: src/Admin/ConnectionsPage.php:1901
+#: src/Admin/ConnectionsPage.php:1918
 msgid "Managed Agents (beta): could not be determined."
 msgstr "Managed Agents (bêta) : n’a pas pu être déterminé."
 
-#: src/Admin/ConnectionsPage.php:1917
+#: src/Admin/ConnectionsPage.php:1934
 msgid "Key and rights"
 msgstr "Clé et droits"
 
-#: src/Admin/ConnectionsPage.php:1919
+#: src/Admin/ConnectionsPage.php:1936
 msgid "Not checked yet. The check only reads (key, models, state of the connection) and costs nothing."
 msgstr "Pas encore vérifié. La vérification ne fait que lire (clé, modèles, état de la connexion) et ne coûte rien."
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1929
-#: src/Admin/ConnectionsPage.php:1962
+#: src/Admin/ConnectionsPage.php:1946
+#: src/Admin/ConnectionsPage.php:1979
 #: src/Connectors/Admin.php:469
 #, php-format
 msgid "Checked %s."
 msgstr "Vérifié %s."
 
-#: src/Admin/ConnectionsPage.php:1937
+#: src/Admin/ConnectionsPage.php:1954
 msgid "Check key and rights"
 msgstr "Vérifier la clé et les droits"
 
-#: src/Admin/ConnectionsPage.php:1950
+#: src/Admin/ConnectionsPage.php:1967
 msgid "Linked connectors (MCP)"
 msgstr "Connecteurs liés (MCP)"
 
-#: src/Admin/ConnectionsPage.php:1952
+#: src/Admin/ConnectionsPage.php:1969
 msgid "Not checked yet. The check only lists tools; it makes no model call and costs nothing."
 msgstr "Pas encore vérifié. La vérification ne fait que lister les outils ; elle n’appelle aucun modèle et ne coûte rien."
 
-#: src/Admin/ConnectionsPage.php:1970
+#: src/Admin/ConnectionsPage.php:1987
 msgid "Check connectors"
 msgstr "Vérifier les connecteurs"
 
-#: src/Admin/ConnectionsPage.php:1989
+#: src/Admin/ConnectionsPage.php:2006
 msgid "Connector through OpenAI (costs a few tokens)"
 msgstr "Connecteur via OpenAI (consomme quelques jetons)"
 
 #. translators: %s: date and time
-#: src/Admin/ConnectionsPage.php:1999
+#: src/Admin/ConnectionsPage.php:2016
 #, php-format
 msgid "Tested %s."
 msgstr "Testé le %s."
 
-#: src/Admin/ConnectionsPage.php:2003
+#: src/Admin/ConnectionsPage.php:2020
 msgid "Not tested yet. This test makes one small call to OpenAI that imports the allowed tools; it uses tokens, counts as one check with tools today and respects the limits of this connection. It only runs when you press the button."
 msgstr "Pas encore testé. Ce test effectue un petit appel à OpenAI qui importe les outils autorisés ; il consomme des jetons, compte comme une vérification avec outils aujourd’hui et respecte les limites de cette connexion. Il ne s’exécute que lorsque vous appuyez sur le bouton."
 
-#: src/Admin/ConnectionsPage.php:2009
+#: src/Admin/ConnectionsPage.php:2026
 msgid "Test with OpenAI"
 msgstr "Tester avec OpenAI"
 
-#: src/Admin/ConnectionsPage.php:2026
+#: src/Admin/ConnectionsPage.php:2043
 msgid "Currency of limits"
 msgstr "Devise des limites"
 
-#: src/Admin/ConnectionsPage.php:2033
+#: src/Admin/ConnectionsPage.php:2050
 msgid "Preset from the language of the site. Providers bill in US dollars."
 msgstr "Préréglée selon la langue du site. Les fournisseurs facturent en dollars américains."
 
-#: src/Admin/ConnectionsPage.php:2037
+#: src/Admin/ConnectionsPage.php:2054
 msgid "Rate (units per 1 USD)"
 msgstr "Taux (unités pour 1 USD)"
 
 #. translators: 1: currency, 2: rate, 3: date
-#: src/Admin/ConnectionsPage.php:2043
+#: src/Admin/ConnectionsPage.php:2060
 #, php-format
 msgid "Now: 1 USD = %2$s %1$s, as of %3$s. Built-in approximate values are not updated automatically; there is no live lookup. Enter the current rate yourself. Amounts in the overview are approximations (≈)."
 msgstr "Actuellement : 1 USD = %2$s %1$s au %3$s. Les valeurs approximatives intégrées ne sont pas mises à jour automatiquement ; il n’y a pas de consultation en direct. Saisissez vous-même le taux actuel. Les montants de l’aperçu sont des approximations (≈)."
 
-#: src/Admin/ConnectionsPage.php:2049
+#: src/Admin/ConnectionsPage.php:2066
 msgid "Save currency"
 msgstr "Enregistrer la devise"
 
-#: src/Admin/ConnectionsPage.php:2059
+#: src/Admin/ConnectionsPage.php:2076
 msgid "External services"
 msgstr "Services externes"
 
-#: src/Admin/ConnectionsPage.php:2060
+#: src/Admin/ConnectionsPage.php:2077
 msgid "Nothing is sent before you enter a key and switch a connection on."
 msgstr "Rien n’est envoyé avant que vous saisissiez une clé et activiez une connexion."
 
-#: src/Admin/ConnectionsPage.php:2067
+#: src/Admin/ConnectionsPage.php:2084
 msgid "Terms"
 msgstr "Conditions"
 
-#: src/Admin/ConnectionsPage.php:2070
+#: src/Admin/ConnectionsPage.php:2087
 msgid "Privacy"
 msgstr "Confidentialité"
 
 #: src/Admin/EventsPage.php:77
-#: src/Display/EventAccordion.php:153
-#: src/Publish/Renderer.php:707
-#: src/Publish/Renderer.php:780
+#: src/Display/EventAccordion.php:154
+#: src/Publish/Renderer.php:711
+#: src/Publish/Renderer.php:789
 msgid "supports"
 msgstr "confirme"
 
 #: src/Admin/EventsPage.php:78
 #: src/Display/EventAccordion.php:155
-#: src/Publish/Renderer.php:708
-#: src/Publish/Renderer.php:780
+#: src/Publish/Renderer.php:712
+#: src/Publish/Renderer.php:787
+msgid "partly supports"
+msgstr "confirme en partie"
+
+#: src/Admin/EventsPage.php:79
+#: src/Display/EventAccordion.php:156
+#: src/Publish/Renderer.php:713
+#: src/Publish/Renderer.php:786
 msgid "contradicts"
 msgstr "contredit"
 
-#: src/Admin/EventsPage.php:81
-#: src/Publish/Renderer.php:334
+#: src/Admin/EventsPage.php:82
+#: src/Publish/Renderer.php:336
 msgid "other media contradict the secured source"
 msgstr "d’autres médias contredisent la source sécurisée"
 
-#: src/Admin/EventsPage.php:82
-#: src/Publish/Renderer.php:335
+#: src/Admin/EventsPage.php:83
+#: src/Publish/Renderer.php:337
 msgid "a secured source contradicts"
 msgstr "une source sécurisée contredit"
 
 #. translators: %s: editorial verdict
-#: src/Admin/EventsPage.php:95
+#: src/Admin/EventsPage.php:96
 #, php-format
 msgid "Editorial: %s"
 msgstr "Éditorial : %s"
 
 #. translators: %s: reason for hiding
-#: src/Admin/EventsPage.php:98
+#: src/Admin/EventsPage.php:99
 #, php-format
 msgid "Hidden: %s"
 msgstr "Masqué : %s"
 
 #. translators: %s: quoted text
-#: src/Admin/EventsPage.php:104
+#: src/Admin/EventsPage.php:105
 #, php-format
 msgid "\"%s\""
 msgstr "« %s »"
 
-#: src/Admin/EventsPage.php:129
+#: src/Admin/EventsPage.php:130
 msgid "Note"
 msgstr "Note"
 
-#: src/Admin/EventsPage.php:131
+#: src/Admin/EventsPage.php:132
 msgid "Show again"
 msgstr "Afficher à nouveau"
 
-#: src/Admin/EventsPage.php:133
+#: src/Admin/EventsPage.php:134
 msgid "Reason for hiding (required)"
 msgstr "Motif du masquage (obligatoire)"
 
-#: src/Admin/EventsPage.php:134
-#: assets/home-feed-block.js:86
+#: src/Admin/EventsPage.php:135
+#: assets/home-feed-block.js:89
 msgid "Hide"
 msgstr "Masquer"
 
-#: src/Admin/EventsPage.php:149
+#: src/Admin/EventsPage.php:164
+msgid "Image choice"
+msgstr "Choix de l’image"
+
+#: src/Admin/EventsPage.php:169
+msgid "No image run recorded yet."
+msgstr "Aucune exécution d’image enregistrée pour l’instant."
+
+#: src/Admin/EventsPage.php:176
+msgid "Stage"
+msgstr "Étape"
+
+#: src/Admin/EventsPage.php:179
+#: src/Publish/Images.php:1252
+msgid "taken"
+msgstr "retenue"
+
+#: src/Admin/EventsPage.php:183
+#: src/Publish/Images.php:1256
+msgid "not in the list"
+msgstr "absente de la liste"
+
+#: src/Admin/EventsPage.php:185
+#: src/Publish/Images.php:1258
+msgid "not reached"
+msgstr "non atteinte"
+
+#. translators: %s: chosen stage or default image
+#: src/Admin/EventsPage.php:190
+#, php-format
+msgid "Image taken: %s"
+msgstr "Image retenue : %s"
+
+#. translators: %s: chosen stage or default image
+#: src/Admin/EventsPage.php:190
+msgid "none"
+msgstr "aucune"
+
+#: src/Admin/EventsPage.php:192
+#: src/Publish/ImageButton.php:167
+msgid "AI prompt"
+msgstr "Prompt IA"
+
+#: src/Admin/EventsPage.php:203
 msgid "Feedback"
 msgstr "Retour"
 
-#: src/Admin/EventsPage.php:150
+#: src/Admin/EventsPage.php:204
 msgid "Hidden"
 msgstr "Masqué"
 
-#: src/Admin/EventsPage.php:151
+#: src/Admin/EventsPage.php:205
 msgid "Shown again"
 msgstr "Affiché à nouveau"
 
-#: src/Admin/EventsPage.php:153
+#: src/Admin/EventsPage.php:207
 msgid "Changelog"
 msgstr "Journal des modifications"
 
-#: src/Admin/EventsPage.php:154
+#: src/Admin/EventsPage.php:208
 #: src/Admin/WebSourcesAdmin.php:168
-#: src/Display/EventList.php:382
+#: src/Display/EventList.php:419
 msgid "Time"
 msgstr "Heure"
 
-#: src/Admin/EventsPage.php:154
-#: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:382
+#: src/Admin/EventsPage.php:208
+#: src/Admin/EventsPage.php:529
+#: src/Display/EventList.php:419
 msgid "Event"
 msgstr "Événement"
 
-#: src/Admin/EventsPage.php:154
-#: src/Publish/Renderer.php:718
+#: src/Admin/EventsPage.php:208
+#: src/Publish/Renderer.php:723
 msgid "Claim"
 msgstr "Affirmation"
 
-#: src/Admin/EventsPage.php:154
+#: src/Admin/EventsPage.php:208
 msgid "Action"
 msgstr "Action"
 
-#: src/Admin/EventsPage.php:154
+#: src/Admin/EventsPage.php:208
 #: src/Admin/SourcesAdmin.php:631
 #: src/Admin/SourcesDrawer.php:174
 #: src/Admin/StatsPage.php:784
 msgid "Reason"
 msgstr "Motif"
 
-#: src/Admin/EventsPage.php:154
+#: src/Admin/EventsPage.php:208
 msgid "User"
 msgstr "Utilisateur"
 
 #. translators: %d: number of media
 #. translators: %d: number of outlets
-#: src/Admin/EventsPage.php:183
+#: src/Admin/EventsPage.php:237
 #: src/Display/Sidebar.php:424
 #: src/Publish/Renderer.php:202
 #, php-format
@@ -1319,7 +1391,7 @@ msgstr[0] "%d média"
 msgstr[1] "%d médias"
 
 #. translators: %d: number of secured sources
-#: src/Admin/EventsPage.php:187
+#: src/Admin/EventsPage.php:241
 #: src/Publish/Renderer.php:209
 #, php-format
 msgid "%d secured source"
@@ -1328,247 +1400,243 @@ msgstr[0] "%d source sécurisée"
 msgstr[1] "%d sources sécurisées"
 
 #. translators: %s: owners
-#: src/Admin/EventsPage.php:191
+#: src/Admin/EventsPage.php:245
 #: src/Publish/Renderer.php:230
 #, php-format
 msgid "Owners: %s"
 msgstr "Propriétaires : %s"
 
 #. translators: %s: countries
-#: src/Admin/EventsPage.php:195
+#: src/Admin/EventsPage.php:249
 #: src/Publish/Renderer.php:234
 #, php-format
 msgid "Countries: %s"
 msgstr "Pays : %s"
 
 #. translators: %d: independent texts
-#: src/Admin/EventsPage.php:200
+#: src/Admin/EventsPage.php:254
 #, php-format
 msgid "of which %d independent texts (reused agency copy counts once)"
 msgstr "dont %d textes indépendants (une dépêche d’agence reprise ne compte qu’une fois)"
 
-#: src/Admin/EventsPage.php:213
+#: src/Admin/EventsPage.php:267
 #: src/Publish/Publisher.php:345
 msgid "injured"
 msgstr "blessés"
 
-#: src/Admin/EventsPage.php:213
+#: src/Admin/EventsPage.php:267
 #: src/Publish/Publisher.php:345
 msgid "dead"
 msgstr "morts"
 
 #. translators: 1: metric, 2: values
-#: src/Admin/EventsPage.php:214
+#: src/Admin/EventsPage.php:268
 #, php-format
 msgid "Different number of %1$s: %2$s"
 msgstr "Nombre différent de %1$s : %2$s"
 
-#: src/Admin/EventsPage.php:216
+#: src/Admin/EventsPage.php:270
 msgid "negation"
 msgstr "négation"
 
-#: src/Admin/EventsPage.php:216
+#: src/Admin/EventsPage.php:270
 msgid "uncertainty"
 msgstr "incertitude"
 
 #. translators: 1: kind, 2: quote, 3: quote
-#: src/Admin/EventsPage.php:217
+#: src/Admin/EventsPage.php:271
 #, php-format
 msgid "Difference (%1$s): \"%2$s\" versus \"%3$s\""
 msgstr "Différence (%1$s) : « %2$s » contre « %3$s »"
 
-#: src/Admin/EventsPage.php:247
+#: src/Admin/EventsPage.php:301
 msgid "Tools in this check"
 msgstr "Outils de cette vérification"
 
 #. translators: %s: error message
-#: src/Admin/EventsPage.php:250
+#: src/Admin/EventsPage.php:304
 #, php-format
 msgid "Tools were tried and failed, the check went on without them: %s"
 msgstr "Des outils ont été essayés et ont échoué ; la vérification a continué sans eux : %s"
 
-#: src/Admin/EventsPage.php:253
+#: src/Admin/EventsPage.php:307
 msgid "Tool"
 msgstr "Outil"
 
-#: src/Admin/EventsPage.php:253
+#: src/Admin/EventsPage.php:307
 msgid "Server"
 msgstr "Serveur"
 
-#: src/Admin/EventsPage.php:253
+#: src/Admin/EventsPage.php:307
 msgid "Request"
 msgstr "Requête"
 
-#: src/Admin/EventsPage.php:253
+#: src/Admin/EventsPage.php:307
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/SettingsPage.php:661
 msgid "Result"
 msgstr "Résultat"
 
-#: src/Admin/EventsPage.php:263
+#: src/Admin/EventsPage.php:317
 msgid "Sources to check (found by tools, not evidence):"
 msgstr "Sources à vérifier (trouvées par des outils, pas des preuves) :"
 
-#: src/Admin/EventsPage.php:286
+#: src/Admin/EventsPage.php:340
 msgid "Similarity of the reports (percent)"
 msgstr "Similarité des reportages (pourcentage)"
 
-#: src/Admin/EventsPage.php:286
+#: src/Admin/EventsPage.php:340
 msgid "Pair"
 msgstr "Paire"
 
-#: src/Admin/EventsPage.php:286
-#: src/Publish/Renderer.php:816
+#: src/Admin/EventsPage.php:340
+#: src/Publish/Renderer.php:826
 msgid "Text"
 msgstr "Texte"
 
-#: src/Admin/EventsPage.php:286
+#: src/Admin/EventsPage.php:340
 msgid "Opening"
 msgstr "Début"
 
-#: src/Admin/EventsPage.php:286
+#: src/Admin/EventsPage.php:340
 msgid "Facts"
 msgstr "Faits"
 
-#: src/Admin/EventsPage.php:286
+#: src/Admin/EventsPage.php:340
 msgid "Agency"
 msgstr "Agence"
 
-#: src/Admin/EventsPage.php:286
+#: src/Admin/EventsPage.php:340
 msgid "Same origin"
 msgstr "Même origine"
 
-#: src/Admin/EventsPage.php:288
+#: src/Admin/EventsPage.php:342
 msgid "yes"
 msgstr "oui"
 
-#: src/Admin/EventsPage.php:288
+#: src/Admin/EventsPage.php:342
 msgid "no"
 msgstr "non"
 
 #. translators: %s: rating
-#: src/Admin/EventsPage.php:326
+#: src/Admin/EventsPage.php:380
 #, php-format
 msgid "Checked: %s."
 msgstr "Vérifié : %s."
 
 #. translators: %s: rating
-#: src/Admin/EventsPage.php:327
+#: src/Admin/EventsPage.php:381
 msgid "Held: the AI cited evidence that does not appear verbatim in the sources."
 msgstr "Suspendu : l’IA a cité des preuves qui n’apparaissent pas mot pour mot dans les sources."
 
-#: src/Admin/EventsPage.php:328
+#: src/Admin/EventsPage.php:382
 msgid "Check failed:"
 msgstr "Échec de la vérification :"
 
-#: src/Admin/EventsPage.php:359
+#: src/Admin/EventsPage.php:413
 msgid "The editorial feedback was saved."
 msgstr "Le retour éditorial a été enregistré."
 
-#: src/Admin/EventsPage.php:361
+#: src/Admin/EventsPage.php:415
 msgid "The claim is hidden and the reason is in the changelog."
 msgstr "L'affirmation est masquée et le motif figure dans le journal des modifications."
 
-#: src/Admin/EventsPage.php:363
+#: src/Admin/EventsPage.php:417
 msgid "The claim is visible again."
 msgstr "L'affirmation est de nouveau visible."
 
-#: src/Admin/EventsPage.php:366
+#: src/Admin/EventsPage.php:420
 msgid "Nothing was saved. Hiding a claim needs a reason; showing it needs an existing feedback entry."
 msgstr "Rien n'a été enregistré. Masquer une affirmation exige un motif ; l'afficher exige un retour existant."
 
-#: src/Admin/EventsPage.php:384
+#: src/Admin/EventsPage.php:438
 msgid "Stopped by the limit of checks per run."
 msgstr "Arrêté par la limite de vérifications par passage."
 
 #. translators: 1: checks in the last 24 hours, 2: limit
-#: src/Admin/EventsPage.php:388
+#: src/Admin/EventsPage.php:442
 #, php-format
 msgid "Daily limit for checks reached: %1$d of %2$d in the last 24 hours."
 msgstr "Limite quotidienne de vérifications atteinte : %1$d sur %2$d au cours des 24 dernières heures."
 
-#: src/Admin/EventsPage.php:393
+#: src/Admin/EventsPage.php:447
 msgid "Change in Settings, Grouping & check"
 msgstr "Modification dans Réglages, Regroupement et vérification"
 
 #. translators: 1: time, 2: sources, 3: new articles, 4: article texts
-#: src/Admin/EventsPage.php:417
+#: src/Admin/EventsPage.php:471
 #, php-format
 msgid "Last fetch %1$s: %2$d sources, %3$d new reports, %4$d article texts loaded."
 msgstr "Dernière récupération %1$s : %2$d sources, %3$d nouveaux articles, %4$d textes d’article chargés."
 
 #. translators: 1: articles, 2: events, 3: pairs decided by the model
-#: src/Admin/EventsPage.php:428
+#: src/Admin/EventsPage.php:482
 #, php-format
 msgid "Grouping: %1$d reports in %2$d events, %3$d borderline cases decided by the AI."
 msgstr "Regroupement : %1$d articles en %2$d événements, %3$d cas limites tranchés par l’IA."
 
-#: src/Admin/EventsPage.php:434
+#: src/Admin/EventsPage.php:488
 msgid "AI not reachable, only the rules applied:"
 msgstr "IA injoignable, seules les règles ont été appliquées :"
 
 #. translators: 1: checked events, 2: held events
-#: src/Admin/EventsPage.php:442
+#: src/Admin/EventsPage.php:496
 #, php-format
 msgid "Check: %1$d events checked, %2$d held."
 msgstr "Vérification : %1$d événements vérifiés, %2$d suspendus."
 
-#: src/Admin/EventsPage.php:450
+#: src/Admin/EventsPage.php:504
 msgid "AI error:"
 msgstr "Erreur de l’IA :"
 
-#: src/Admin/EventsPage.php:468
+#: src/Admin/EventsPage.php:522
 msgid "Fetch now (runs in the background)"
 msgstr "Récupérer maintenant (s’exécute en arrière-plan)"
 
-#: src/Admin/EventsPage.php:472
+#: src/Admin/EventsPage.php:526
 msgid "No events yet. Add sources or import an OPML list."
 msgstr "Aucun événement pour l’instant. Ajoutez des sources ou importez une liste OPML."
 
-#: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:382
-#: src/Display/EventList.php:548
+#: src/Admin/EventsPage.php:529
+#: src/Display/EventList.php:419
+#: src/Display/EventList.php:577
 #: src/Display/Sidebar.php:62
-#: src/Focus/Page.php:211
+#: src/Focus/Page.php:210
 #: src/Publish/Categories.php:230
 msgid "Rating"
 msgstr "Évaluation"
 
-#: src/Admin/EventsPage.php:475
-#: src/Display/EventList.php:382
+#: src/Admin/EventsPage.php:529
+#: src/Display/EventList.php:419
 msgid "Outlets"
 msgstr "Médias"
 
-#: src/Admin/EventsPage.php:475
+#: src/Admin/EventsPage.php:529
 msgid "Reports"
 msgstr "Articles"
 
-#: src/Admin/EventsPage.php:475
+#: src/Admin/EventsPage.php:529
 #: src/Admin/StatsPage.php:417
 #: src/Admin/StatsPage.php:579
 #: src/Admin/StatsPage.php:611
 msgid "First"
 msgstr "Premier"
 
-#: src/Admin/EventsPage.php:475
+#: src/Admin/EventsPage.php:529
 msgid "Last"
 msgstr "Dernier"
 
-#: src/Admin/EventsPage.php:482
+#: src/Admin/EventsPage.php:536
 msgid "(headline is being translated)"
 msgstr "(le titre est en cours de traduction)"
 
-#: src/Admin/EventsPage.php:499
+#: src/Admin/EventsPage.php:554
 msgid "Check again"
 msgstr "Revérifier"
 
-#: src/Admin/EventsPage.php:499
+#: src/Admin/EventsPage.php:554
 msgid "Check now"
 msgstr "Vérifier maintenant"
-
-#: src/Admin/HelpPage.php:36
-msgid "How it works"
-msgstr "Comment ça marche"
 
 #: src/Admin/HelpPage.php:69
 #: src/Admin/HelpPage.php:91
@@ -1581,7 +1649,7 @@ msgid "Readers see this page without any technical detail. Add the shortcode [fa
 msgstr "Les lecteurs voient cette page sans aucun détail technique. Ajoutez le shortcode [factchecker_how] ou le bloc « Comment fonctionne FactChecker ? » à n’importe quelle page, ou créez la page ici."
 
 #: src/Admin/HelpPage.php:98
-#: src/Admin/SettingsPage.php:357
+#: src/Admin/SettingsPage.php:381
 msgid "Sections"
 msgstr "Rubriques"
 
@@ -1671,7 +1739,7 @@ msgid "Run next batch"
 msgstr "Exécuter le lot suivant"
 
 #: src/Admin/ResetPage.php:216
-#: src/Focus/Reassign.php:574
+#: src/Focus/Reassign.php:595
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -1719,7 +1787,7 @@ msgstr "Supprimer définitivement (irréversible)"
 
 #. translators: %s: the word to type
 #: src/Admin/ResetPage.php:250
-#: src/Focus/Suggest.php:214
+#: src/Focus/Suggest.php:216
 msgid "Confirm"
 msgstr "Confirmer"
 
@@ -1737,7 +1805,7 @@ msgid "Log"
 msgstr "Journal"
 
 #: src/Admin/ResetPage.php:263
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/SettingsPage.php:661
 msgid "When"
 msgstr "Quand"
 
@@ -1757,145 +1825,158 @@ msgstr "supprimé définitivement"
 msgid "trash"
 msgstr "corbeille"
 
-#: src/Admin/SettingsPage.php:64
+#: src/Admin/SettingsPage.php:66
 msgid "Run every this many minutes (page-view trigger and Docker cron)"
 msgstr "Exécuter toutes les X minutes (déclenchement par consultation de page et cron Docker)"
 
-#: src/Admin/SettingsPage.php:65
+#: src/Admin/SettingsPage.php:67
 msgid "Keep this many runs in the history"
 msgstr "Conserver ce nombre d'exécutions dans l'historique"
 
-#: src/Admin/SettingsPage.php:66
+#: src/Admin/SettingsPage.php:68
 msgid "At most this many feeds per run"
 msgstr "Au maximum ce nombre de flux par exécution"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:69
 msgid "Load at most this many article pages per run"
 msgstr "Charger au maximum ce nombre de pages d’article par exécution"
 
-#: src/Admin/SettingsPage.php:68
+#: src/Admin/SettingsPage.php:70
 msgid "Grouping window in hours"
 msgstr "Fenêtre de regroupement en heures"
 
-#: src/Admin/SettingsPage.php:69
+#: src/Admin/SettingsPage.php:71
 msgid "At most this many AI borderline cases per run"
 msgstr "Au maximum ce nombre de cas limites soumis à l’IA par exécution"
 
-#: src/Admin/SettingsPage.php:70
+#: src/Admin/SettingsPage.php:72
 msgid "Delete reports without a post after this many days"
 msgstr "Supprimer les articles sans publication après ce nombre de jours"
 
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:73
 msgid "Default featured image (media ID, 0 = none)"
 msgstr "Image à la une par défaut (ID du média, 0 = aucune)"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:74
 msgid "At most this many new sub-sections per day"
 msgstr "Au maximum ce nombre de nouvelles sous-rubriques par jour"
 
-#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:75
 msgid "Menu placeholder \"Running focus topics\": at most this many entries (0 = all)"
 msgstr "Espace réservé de menu « Dossiers thématiques en cours » : au plus ce nombre d’entrées (0 = toutes)"
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:76
 msgid "Title length (characters the AI aims for)"
 msgstr "Longueur des titres (caractères visés par l'IA)"
 
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:77
 msgid "Post from this many outlets (officially confirmed events always)"
 msgstr "Publier à partir de ce nombre de médias (les événements confirmés officiellement toujours)"
 
-#: src/Admin/SettingsPage.php:76
+#: src/Admin/SettingsPage.php:78
 msgid "Load at most this many pages of events with several outlets first"
 msgstr "Charger d’abord au plus ce nombre de pages d’événements couverts par plusieurs médias"
 
-#: src/Admin/SettingsPage.php:77
+#: src/Admin/SettingsPage.php:79
 msgid "Same origin: identical text at least (percent)"
 msgstr "Même origine : texte identique à au moins (pourcentage)"
 
-#: src/Admin/SettingsPage.php:78
+#: src/Admin/SettingsPage.php:80
 msgid "Same origin: opening sentences at least (percent, together with the facts)"
 msgstr "Même origine : phrases d’ouverture à au moins (pourcentage, avec les faits)"
 
-#: src/Admin/SettingsPage.php:79
+#: src/Admin/SettingsPage.php:81
 msgid "Same origin: shared names and numbers at least (percent)"
 msgstr "Même origine : noms et chiffres communs à au moins (pourcentage)"
 
-#: src/Admin/SettingsPage.php:80
+#: src/Admin/SettingsPage.php:82
 msgid "Same origin with the same news agency: text at least (percent)"
 msgstr "Même origine avec la même agence de presse : texte à au moins (pourcentage)"
 
-#: src/Admin/SettingsPage.php:91
+#: src/Admin/SettingsPage.php:93
 msgid "Page views in frontend and admin start a due run"
 msgstr "Les consultations de pages (site public et administration) déclenchent une exécution due"
 
-#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:94
 msgid "Allow CC BY-SA images from Wikimedia Commons"
 msgstr "Autoriser les images CC BY-SA de Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:93
+#: src/Admin/SettingsPage.php:95
+msgid "Person rule for images"
+msgstr "Règle des personnes pour les images"
+
+#: src/Admin/SettingsPage.php:96
 msgid "Let the language model decide borderline grouping cases"
 msgstr "Laisser le modèle de langage trancher les cas limites de regroupement"
 
-#: src/Admin/SettingsPage.php:94
+#: src/Admin/SettingsPage.php:97
 msgid "Merge reports in different languages about the same event"
 msgstr "Fusionner les articles en différentes langues sur un même événement"
 
-#: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:98
 msgid "Assign sub-sections to existing posts in the background"
 msgstr "Attribuer les sous-rubriques aux publications existantes en arrière-plan"
 
-#: src/Admin/SettingsPage.php:96
+#: src/Admin/SettingsPage.php:99
 msgid "Tidy event cards on the home page and in archives (titles on up to four lines, credit on one line)"
 msgstr "Ordonner les cartes d'événements sur la page d'accueil et dans les archives (titres sur quatre lignes au plus, crédit sur une ligne)"
 
-#: src/Admin/SettingsPage.php:97
+#: src/Admin/SettingsPage.php:100
 msgid "Show the similarity values of the reports in the events list (diagnostic, administrators only)"
 msgstr "Afficher les valeurs de similarité des reportages dans la liste des événements (diagnostic, administrateurs uniquement)"
 
-#: src/Admin/SettingsPage.php:98
+#: src/Admin/SettingsPage.php:101
 msgid "Add fact-check markup (schema.org ClaimReview) to event posts"
 msgstr "Ajouter un balisage de vérification (schema.org ClaimReview) aux articles d’événements"
 
-#: src/Admin/SettingsPage.php:99
+#: src/Admin/SettingsPage.php:102
+msgid "Small images (about 150 × 150) before the event title"
+msgstr "Petites images (environ 150 × 150) devant le titre de l’événement"
+
+#: src/Admin/SettingsPage.php:103
 msgid "Test mode: show the page \"Reset\" that sets the test system back to zero"
 msgstr "Mode test : afficher la page « Réinitialisation » qui remet le système de test à zéro"
 
-#: src/Admin/SettingsPage.php:100
-#: src/Admin/SettingsPage.php:982
+#: src/Admin/SettingsPage.php:104
+#: src/Admin/SettingsPage.php:981
 msgid "AI proposes new focus topics on click"
 msgstr "L’IA propose de nouveaux sujets sur clic"
 
-#: src/Admin/SettingsPage.php:353
+#: src/Admin/SettingsPage.php:105
+#: src/Admin/SettingsPage.php:982
+msgid "Update focus topic descriptions automatically"
+msgstr "Mettre à jour automatiquement les descriptions des dossiers thématiques"
+
+#: src/Admin/SettingsPage.php:377
 msgid "Run"
 msgstr "Exécution"
 
-#: src/Admin/SettingsPage.php:354
+#: src/Admin/SettingsPage.php:378
 msgid "Runs"
 msgstr "Exécutions"
 
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:379
 msgid "Grouping & check"
 msgstr "Regroupement et vérification"
 
-#: src/Admin/SettingsPage.php:356
-#: src/Admin/SettingsPage.php:997
+#: src/Admin/SettingsPage.php:380
 #: src/Admin/StatsPage.php:1096
+#: src/Focus/Reassign.php:540
 #: src/Maintenance/Reset.php:41
 msgid "Posts"
 msgstr "Articles"
 
-#: src/Admin/SettingsPage.php:358
+#: src/Admin/SettingsPage.php:382
 msgid "Rights & pages"
 msgstr "Droits et pages"
 
-#: src/Admin/SettingsPage.php:359
+#: src/Admin/SettingsPage.php:383
 #: src/Admin/StatsPage.php:333
 #: src/Admin/StatsPage.php:1105
 msgid "Images"
 msgstr "Images"
 
-#: src/Admin/SettingsPage.php:360
+#: src/Admin/SettingsPage.php:384
 #: src/Focus/Focus.php:54
 #: src/Focus/Focus.php:56
 #: src/Focus/Menu.php:194
@@ -1905,12 +1986,12 @@ msgstr "Images"
 msgid "Focus topics"
 msgstr "Dossiers thématiques"
 
-#: src/Admin/SettingsPage.php:361
-#: assets/home-feed-block.js:97
+#: src/Admin/SettingsPage.php:385
+#: assets/home-feed-block.js:115
 msgid "Filters"
 msgstr "Filtres"
 
-#: src/Admin/SettingsPage.php:362
+#: src/Admin/SettingsPage.php:386
 #: src/Admin/StatsPage.php:326
 #: src/Breaking/Banner.php:132
 #: src/Breaking/Ticker.php:158
@@ -1922,845 +2003,829 @@ msgstr "Filtres"
 msgid "Breaking news"
 msgstr "Alerte info"
 
-#: src/Admin/SettingsPage.php:363
+#: src/Admin/SettingsPage.php:387
 msgid "Repair"
 msgstr "Réparation"
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:406
 msgid "How often a run starts: fetching feeds, grouping, checking and publishing. Recommended: 15."
 msgstr "Fréquence de lancement d’une exécution : récupération des flux, regroupement, vérification et publication. Recommandé : 15."
 
-#: src/Admin/SettingsPage.php:382
-#: src/Admin/SettingsPage.php:1235
+#: src/Admin/SettingsPage.php:406
+#: src/Admin/SettingsPage.php:1207
 msgid "minutes"
 msgstr "minutes"
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:407
 msgid "Every run of fetching, grouping, breaking news, checking and publishing adds one row to the Runs tab. Older rows are dropped."
 msgstr "Chaque exécution de récupération, regroupement, alerte info, vérification et publication ajoute une ligne à l'onglet « Exécutions ». Les lignes plus anciennes sont supprimées."
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:407
 msgid "runs"
 msgstr "exécutions"
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:408
 msgid "Limits the load of one run. Feeds not reached are fetched in the next run."
 msgstr "Limite la charge d’une exécution. Les flux non atteints sont récupérés à l’exécution suivante."
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:408
 msgid "feeds"
 msgstr "flux"
 
-#: src/Admin/SettingsPage.php:385
+#: src/Admin/SettingsPage.php:409
 msgid "Only for sources with \"load article text\". 0 turns loading article pages off."
 msgstr "Uniquement pour les sources avec « charger le texte de l’article ». 0 désactive le chargement des pages d’article."
 
-#: src/Admin/SettingsPage.php:385
+#: src/Admin/SettingsPage.php:409
 msgid "pages"
 msgstr "pages"
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:410
 msgid "Reports that did not become a post are removed after this time. Posts stay."
 msgstr "Les articles qui n’ont pas donné lieu à une publication sont supprimés après ce délai. Les publications restent."
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:410
 msgid "days"
 msgstr "jours"
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:411
 msgid "Reports further apart than this are not put into one event."
 msgstr "Les articles plus espacés que cela ne sont pas réunis en un même événement."
 
-#: src/Admin/SettingsPage.php:387
-#: src/Admin/SettingsPage.php:1235
+#: src/Admin/SettingsPage.php:411
+#: src/Admin/SettingsPage.php:1207
 msgid "hours"
 msgstr "heures"
 
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:412
 msgid "Limits the AI calls for grouping in one run. 0 never asks the AI."
 msgstr "Limite les appels à l’IA pour le regroupement lors d’une exécution. 0 ne sollicite jamais l’IA."
 
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:412
 msgid "cases"
 msgstr "cas"
 
-#: src/Admin/SettingsPage.php:389
+#: src/Admin/SettingsPage.php:413
 msgid "Events with fewer outlets wait for more reports before the AI checks them."
 msgstr "Les événements comptant moins de médias attendent d’autres articles avant que l’IA ne les vérifie."
 
-#: src/Admin/SettingsPage.php:389
-#: src/Admin/SettingsPage.php:401
+#: src/Admin/SettingsPage.php:413
+#: src/Admin/SettingsPage.php:427
 msgid "outlets"
 msgstr "médias"
 
-#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:414
 msgid "Protects your AI budget and keeps a run short."
 msgstr "Protège votre budget d’IA et garde une exécution courte."
 
-#: src/Admin/SettingsPage.php:390
-#: src/Admin/SettingsPage.php:391
+#: src/Admin/SettingsPage.php:414
+#: src/Admin/SettingsPage.php:415
 msgid "checks"
 msgstr "vérifications"
 
-#: src/Admin/SettingsPage.php:391
+#: src/Admin/SettingsPage.php:415
 msgid "Hard limit per 24 hours, whatever the other settings say."
 msgstr "Limite stricte par 24 heures, quels que soient les autres réglages."
 
-#: src/Admin/SettingsPage.php:392
+#: src/Admin/SettingsPage.php:416
 msgid "Used when neither the sources nor the AI supply an image."
 msgstr "Utilisée lorsque ni les sources ni l’IA ne fournissent d’image."
 
-#: src/Admin/SettingsPage.php:393
-msgid "The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity \"violence\" or \"people\") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there."
-msgstr "Les étapes vont de haut en bas ; une étape qui ne peut rien fournir passe la main à la suivante. La liste est l'ordre complet : déplacez une étape avec les flèches et désactivez-la avec sa case. L'image par défaut est toujours la dernière étape et ne peut être ni déplacée ni désactivée. Pour les sujets sensibles (image_sensitivity « violence » ou « people »), seules l'image de la source avec droits approuvés et l'image par défaut s'exécutent ; l'étape du dossier thématique et l'étape IA ne s'exécutent jamais là."
+#: src/Admin/SettingsPage.php:417
+msgid "Applies when the preset above is \"as in the list\". The stages run from top to bottom; a stage that cannot deliver hands over to the next one. The list is the whole order: move a stage with the arrows and switch it off with its checkbox. The default image is always the last stage and cannot be moved or switched off. For sensitive topics (image_sensitivity \"violence\" or \"people\") only the source image with approved rights and the default image run; the focus stage and the AI stage never run there."
+msgstr "S’applique lorsque le préréglage ci-dessus est « comme dans la liste ». Les étapes vont de haut en bas ; une étape qui ne peut rien fournir passe la main à la suivante. La liste est l’ordre complet : déplacez une étape avec les flèches et désactivez-la avec sa case. L’image par défaut est toujours la dernière étape et ne peut être ni déplacée ni désactivée. Pour les sujets sensibles (image_sensitivity « violence » ou « people »), seules l’image de la source avec droits approuvés et l’image par défaut s’exécutent ; l’étape du dossier thématique et l’étape IA ne s’exécutent jamais là."
 
-#: src/Admin/SettingsPage.php:394
+#: src/Admin/SettingsPage.php:418
 msgid "Only goes into the user agent of requests to Wikimedia Commons, nowhere else. Empty uses the admin email of the site."
 msgstr "Figure uniquement dans l’agent utilisateur des requêtes vers Wikimedia Commons, nulle part ailleurs. Vide utilise l’adresse e-mail de l’administrateur du site."
 
-#: src/Admin/SettingsPage.php:395
+#: src/Admin/SettingsPage.php:419
 msgid "CC BY-SA needs the author, the licence and a link. Switch it off to use only CC0, public domain and CC BY files."
 msgstr "CC BY-SA exige l’auteur, la licence et un lien. Désactivez pour n’utiliser que des fichiers CC0, domaine public et CC BY."
 
-#: src/Admin/SettingsPage.php:396
+#: src/Admin/SettingsPage.php:420
+msgid "Off by default. The rule only runs when this switch is on and the documented legal review is recorded below: the switch alone enables nothing. While the rule is off, every person topic keeps the strict handling."
+msgstr "Désactivée par défaut. La règle ne s’applique que lorsque cet interrupteur est activé et que l’examen juridique documenté est consigné ci-dessous : l’interrupteur seul n’active rien. Tant que la règle est désactivée, chaque sujet portant sur une personne conserve le traitement strict."
+
+#: src/Admin/SettingsPage.php:421
+msgid "Reference of the documented legal review (right to one's own image, GDPR), for example a date and where the document is filed. An empty field keeps the person rule off, even when the switch above is on."
+msgstr "Référence de l’examen juridique documenté (droit à l’image, RGPD), par exemple une date et le lieu de classement du document. Un champ vide laisse la règle des personnes désactivée, même lorsque l’interrupteur ci-dessus est activé."
+
+#: src/Admin/SettingsPage.php:422
 msgid "Including the parent category: 3 means parent category, section and sub-section."
 msgstr "Catégorie parente comprise : 3 signifie catégorie parente, rubrique et sous-rubrique."
 
-#: src/Admin/SettingsPage.php:396
+#: src/Admin/SettingsPage.php:422
 msgid "levels"
 msgstr "niveaux"
 
-#: src/Admin/SettingsPage.php:397
+#: src/Admin/SettingsPage.php:423
 msgid "When the limit is reached, further posts go into the section only. 0 creates no new sub-sections."
 msgstr "Lorsque la limite est atteinte, les publications suivantes vont uniquement dans la rubrique. 0 ne crée aucune nouvelle sous-rubrique."
 
-#: src/Admin/SettingsPage.php:397
+#: src/Admin/SettingsPage.php:423
 msgid "per day"
 msgstr "par jour"
 
-#: src/Admin/SettingsPage.php:398
+#: src/Admin/SettingsPage.php:424
 msgid "A few posts per run, starting with the oldest. Posts whose categories you changed by hand are not touched."
 msgstr "Quelques publications par exécution, en commençant par les plus anciennes. Les publications dont vous avez modifié les catégories à la main ne sont pas touchées."
 
-#: src/Admin/SettingsPage.php:399
+#: src/Admin/SettingsPage.php:425
 msgid "The menu entry is added in Appearance → Menus, box \"Running focus topics\". The most active topics come first."
 msgstr "L’entrée de menu est ajoutée sous Apparence → Menus, dans le bloc « Dossiers thématiques en cours ». Les sujets les plus actifs viennent en premier."
 
-#: src/Admin/SettingsPage.php:399
+#: src/Admin/SettingsPage.php:425
 msgid "entries"
 msgstr "entrées"
 
-#: src/Admin/SettingsPage.php:400
+#: src/Admin/SettingsPage.php:426
 msgid "Length the AI aims for in the short title of a post. Titles are never cut off; cards show at most four lines. The longer headline opens the post."
 msgstr "Longueur visée par l'IA pour le titre court d'un article. Les titres ne sont jamais coupés ; les cartes affichent quatre lignes au plus. Le titre long ouvre l'article."
 
-#: src/Admin/SettingsPage.php:400
+#: src/Admin/SettingsPage.php:426
 msgid "characters"
 msgstr "caractères"
 
-#: src/Admin/SettingsPage.php:401
+#: src/Admin/SettingsPage.php:427
 msgid "Events with fewer outlets wait until more report; officially confirmed events are always posted."
 msgstr "Les événements comptant moins de médias attendent que d’autres en parlent ; les événements confirmés officiellement sont toujours publiés."
 
-#: src/Admin/SettingsPage.php:402
+#: src/Admin/SettingsPage.php:428
 msgid "Without a system cron this keeps the plugin running. With an external cron you can switch it off."
 msgstr "Sans cron système, cela maintient le plugin en marche. Avec un cron externe, vous pouvez le désactiver."
 
-#: src/Admin/SettingsPage.php:403
+#: src/Admin/SettingsPage.php:429
 msgid "Candidates are found by shared names and numbers; the AI decides, so this only works while the AI decides borderline cases. Each pair costs two AI calls."
 msgstr "Les candidats sont repérés par des noms et des chiffres communs, l’IA tranche ; cela ne fonctionne que tant que l’IA tranche les cas limites. Chaque paire coûte deux appels à l’IA."
 
-#: src/Admin/SettingsPage.php:404
+#: src/Admin/SettingsPage.php:430
 msgid "Reports that are neither clearly the same nor clearly different are decided by the AI. Without it they stay apart."
 msgstr "Les articles qui ne sont ni clairement identiques ni clairement différents sont tranchés par l’IA. Sans elle, ils restent séparés."
 
-#: src/Admin/SettingsPage.php:405
+#: src/Admin/SettingsPage.php:431
 msgid "Helps search engines show the rating. Does not change what visitors see."
 msgstr "Aide les moteurs de recherche à afficher l’évaluation. Ne change rien pour les visiteurs."
 
-#: src/Admin/SettingsPage.php:406
+#: src/Admin/SettingsPage.php:432
 msgid "Only for test and development sites. Never switch it on for a live site. Alternatively set FACTCHECKER_ALLOW_RESET to true in wp-config.php."
 msgstr "Uniquement pour les sites de test et de développement. Ne l’activez jamais sur un site en production. Vous pouvez aussi définir FACTCHECKER_ALLOW_RESET sur true dans wp-config.php."
 
-#: src/Admin/SettingsPage.php:407
+#: src/Admin/SettingsPage.php:433
 msgid "Shows the button \"Create proposal\" in the tab Focus topics. One AI call per click, at most five proposals from the events of the last 14 days, each under one country. Nothing is created without your confirmation; rejected and existing focus topics are not offered again."
 msgstr "Affiche le bouton « Créer une proposition » dans l’onglet Sujets. Un appel IA par clic, au maximum cinq propositions issues des événements des 14 derniers jours, chacune sous un pays. Rien n’est créé sans votre confirmation ; les sujets rejetés et existants ne sont plus proposés."
 
-#: src/Admin/SettingsPage.php:470
+#: src/Admin/SettingsPage.php:434
+msgid "Once a day, and only when new posts were assigned since the last description, the AI writes two or three sentences from the titles and short summaries of the latest posts. One short call per focus topic and day against the AI limit. A description changed by hand stays untouched until you clear its option. Each focus topic has its own switches in its edit form."
+msgstr "Une fois par jour, et seulement lorsque de nouveaux articles ont été attribués depuis la dernière description, l’IA rédige deux ou trois phrases à partir des titres et des courts résumés des derniers articles. Un appel court par dossier thématique et par jour, décompté de la limite IA. Une description modifiée à la main reste intacte tant que vous ne décochez pas son option. Chaque dossier thématique a ses propres interrupteurs dans son formulaire de modification."
+
+#: src/Admin/SettingsPage.php:435
+msgid "Applies to the event table, for example in a focus topic: the featured image of the post stands small before the title. Posts without a featured image stay text only."
+msgstr "S’applique au tableau des événements, par exemple dans un dossier thématique : l’image à la une de l’article apparaît en petit devant le titre. Les articles sans image à la une restent en texte seul."
+
+#: src/Admin/SettingsPage.php:502
 msgid "The preview failed. Reload the page and try again."
 msgstr "L'aperçu a échoué. Rechargez la page et réessayez."
 
-#: src/Admin/SettingsPage.php:483
+#: src/Admin/SettingsPage.php:512
 msgid "No setting matches your search."
 msgstr "Aucun réglage ne correspond à votre recherche."
 
-#: src/Admin/SettingsPage.php:484
-#: src/Admin/SettingsPage.php:1277
+#: src/Admin/SettingsPage.php:513
+#: src/Admin/SettingsPage.php:1249
 msgid "You have unsaved changes."
 msgstr "Vous avez des modifications non enregistrées."
 
-#: src/Admin/SettingsPage.php:485
+#: src/Admin/SettingsPage.php:514
 msgid "Copied"
 msgstr "Copié"
 
-#: src/Admin/SettingsPage.php:486
+#: src/Admin/SettingsPage.php:515
 msgid "Choose default image"
 msgstr "Choisir l’image par défaut"
 
-#: src/Admin/SettingsPage.php:487
+#: src/Admin/SettingsPage.php:516
 msgid "Use this image"
 msgstr "Utiliser cette image"
 
-#: src/Admin/SettingsPage.php:488
-#: src/Admin/SettingsPage.php:1083
+#: src/Admin/SettingsPage.php:517
+#: src/Admin/SettingsPage.php:1055
 msgid "Remove"
 msgstr "Supprimer"
 
-#: src/Admin/SettingsPage.php:489
-#: src/Admin/SettingsPage.php:1047
+#: src/Admin/SettingsPage.php:518
+#: src/Admin/SettingsPage.php:1015
 msgid "Move up"
 msgstr "Monter"
 
-#: src/Admin/SettingsPage.php:490
-#: src/Admin/SettingsPage.php:1047
+#: src/Admin/SettingsPage.php:519
+#: src/Admin/SettingsPage.php:1015
 msgid "Move down"
 msgstr "Descendre"
 
-#: src/Admin/SettingsPage.php:491
+#: src/Admin/SettingsPage.php:520
 msgid "Make a sub-section"
 msgstr "Faire une sous-rubrique"
 
-#: src/Admin/SettingsPage.php:492
+#: src/Admin/SettingsPage.php:521
 msgid "Move out of the sub-section"
 msgstr "Sortir de la sous-rubrique"
 
-#: src/Admin/SettingsPage.php:493
+#: src/Admin/SettingsPage.php:522
 msgid "Add section"
 msgstr "Ajouter une rubrique"
 
-#: src/Admin/SettingsPage.php:494
+#: src/Admin/SettingsPage.php:523
 msgid "Section name"
 msgstr "Nom de la rubrique"
 
-#: src/Admin/SettingsPage.php:495
+#: src/Admin/SettingsPage.php:524
 msgid "Drag to reorder"
 msgstr "Glisser pour réordonner"
 
-#: src/Admin/SettingsPage.php:506
-#: src/Publish/Images.php:201
-msgid "No featured images."
-msgstr "Aucune image mise en avant."
-
 #. translators: 1: default value, 2: smallest value, 3: largest value
-#: src/Admin/SettingsPage.php:573
+#: src/Admin/SettingsPage.php:571
 #, php-format
 msgid "Default: %1$d (allowed: %2$d to %3$d)."
 msgstr "Par défaut : %1$d (autorisé : %2$d à %3$d)."
 
-#: src/Admin/SettingsPage.php:585
-#: src/Admin/SettingsPage.php:1222
+#: src/Admin/SettingsPage.php:583
+#: src/Admin/SettingsPage.php:1194
 #: src/Admin/SourcesAdmin.php:401
 msgid "on"
 msgstr "activé"
 
-#: src/Admin/SettingsPage.php:596
+#: src/Admin/SettingsPage.php:594
 msgid "Advanced settings"
 msgstr "Réglages avancés"
 
-#: src/Admin/SettingsPage.php:596
+#: src/Admin/SettingsPage.php:594
 msgid "Reset these fields to their defaults"
 msgstr "Réinitialiser ces champs à leurs valeurs par défaut"
 
-#: src/Admin/SettingsPage.php:646
+#: src/Admin/SettingsPage.php:644
 msgid "External cron"
 msgstr "Cron externe"
 
-#: src/Admin/SettingsPage.php:646
+#: src/Admin/SettingsPage.php:644
 msgid "This address starts a run, for example from a system cron or an uptime service. It contains a secret key."
 msgstr "Cette adresse lance une exécution, par exemple depuis un cron système ou un service de surveillance. Elle contient une clé secrète."
 
-#: src/Admin/SettingsPage.php:647
+#: src/Admin/SettingsPage.php:645
 msgid "Copy"
 msgstr "Copier"
 
-#: src/Admin/SettingsPage.php:648
+#: src/Admin/SettingsPage.php:646
 msgid "Or on the server:"
 msgstr "Ou sur le serveur :"
 
-#: src/Admin/SettingsPage.php:656
+#: src/Admin/SettingsPage.php:654
 msgid "Last runs"
 msgstr "Dernières exécutions"
 
-#: src/Admin/SettingsPage.php:657
+#: src/Admin/SettingsPage.php:655
 msgid "One row per run of a pipeline stage, newest first. The result column shows what that run did; errors appear in the last column."
 msgstr "Une ligne par exécution d'une étape, les plus récentes d'abord. La colonne Résultat montre ce que l'exécution a fait ; les erreurs figurent dans la dernière colonne."
 
-#: src/Admin/SettingsPage.php:660
+#: src/Admin/SettingsPage.php:658
 msgid "No runs recorded yet."
 msgstr "Aucune exécution enregistrée pour l'instant."
 
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/SettingsPage.php:661
 #: src/Admin/SourcesAdmin.php:532
 #: src/Admin/StatsPage.php:927
-#: src/Publish/Renderer.php:807
-#: src/Publish/Renderer.php:816
+#: src/Publish/Renderer.php:817
+#: src/Publish/Renderer.php:826
 msgid "Type"
 msgstr "Type"
 
-#: src/Admin/SettingsPage.php:705
-#: src/Admin/SettingsPage.php:922
-#: src/Admin/SettingsPage.php:936
+#: src/Admin/SettingsPage.php:703
+#: src/Admin/SettingsPage.php:920
+#: src/Admin/SettingsPage.php:934
 #: src/Run/RunLog.php:34
 msgid "Publishing"
 msgstr "Publication"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:706
 msgid "Publish from"
 msgstr "Publier à partir de"
 
-#: src/Admin/SettingsPage.php:708
+#: src/Admin/SettingsPage.php:706
 msgid "Posts written from teasers or metadata only are always marked. Officially confirmed events and breaking news are not held back."
 msgstr "Les articles rédigés uniquement à partir d’accroches ou de métadonnées sont toujours signalés. Les événements confirmés officiellement et les dernières nouvelles ne sont pas retenus."
 
-#: src/Admin/SettingsPage.php:712
+#: src/Admin/SettingsPage.php:710
 msgid "Keyword aliases"
 msgstr "Alias de mots-clés"
 
-#: src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:712
 msgid "One line per keyword: the spelling that stays first, then the variants, separated by \"=\" (for example \"USA = United States = Vereinigte Staaten\"). New posts use the first spelling; the repair tool on the Sections tab merges existing duplicates."
 msgstr "Une ligne par mot-clé : l’orthographe qui reste en premier, puis les variantes, séparées par « = » (par exemple « USA = United States = Vereinigte Staaten »). Les nouveaux articles utilisent la première orthographe ; l’outil de réparation de l’onglet Rubriques fusionne les doublons existants."
 
-#: src/Admin/SettingsPage.php:715
+#: src/Admin/SettingsPage.php:713
 msgid "Language of posts"
 msgstr "Langue des articles"
 
 #. translators: %s: language of the WordPress site
-#: src/Admin/SettingsPage.php:719
+#: src/Admin/SettingsPage.php:717
 #, php-format
 msgid "Language of this site (%s)"
 msgstr "Langue de ce site (%s)"
 
-#: src/Admin/SettingsPage.php:724
+#: src/Admin/SettingsPage.php:722
 msgid "Summary, claims, section names and labels of the posts are written in this language, whatever language the sources use. Quotes stay in their original language. Labels such as ratings are translated only for languages with a translation of this plugin (English, German, French, Spanish, Italian, Hungarian, Polish, Slovak, Croatian, Czech, Dutch, Portuguese, Romanian and Bulgarian); the AI text follows any language."
 msgstr "Le résumé, les affirmations, les noms de rubriques et les libellés des articles sont rédigés dans cette langue, quelle que soit la langue des sources. Les citations restent dans leur langue d’origine. Les libellés tels que les évaluations ne sont traduits que pour les langues disposant d’une traduction de cette extension (anglais, allemand, français, espagnol, italien, hongrois, polonais, slovaque, croate, tchèque, néerlandais et portugais) ; le texte de l’IA suit n’importe quelle langue."
 
-#: src/Admin/SettingsPage.php:725
+#: src/Admin/SettingsPage.php:723
 msgid "Length of posts"
 msgstr "Longueur des articles"
 
-#: src/Admin/SettingsPage.php:725
+#: src/Admin/SettingsPage.php:723
 msgid "The word count is a guideline for the AI, not a hard limit. Longer texts only use statements from the sources and mark them with [Q1], [Q2] …"
 msgstr "Le nombre de mots est une indication pour l’IA, pas une limite stricte. Les textes plus longs n’utilisent que des affirmations issues des sources et les signalent par [Q1], [Q2] …"
 
-#: src/Admin/SettingsPage.php:726
+#: src/Admin/SettingsPage.php:724
 #: src/Display/EventsWidget.php:91
 #: assets/events-block.js:50
 msgid "Display style"
 msgstr "Style d'affichage"
 
-#: src/Admin/SettingsPage.php:726
+#: src/Admin/SettingsPage.php:724
 msgid "Changes how check reports in posts and the event list look, also for existing posts. Blocks, widgets and the shortcode attribute style=\"a\" can use their own style."
 msgstr "Change l'apparence des rapports de vérification dans les articles et la liste des événements, y compris pour les articles existants. Les blocs, les widgets et l'attribut de shortcode style=\"a\" peuvent utiliser leur propre style."
 
-#: src/Admin/SettingsPage.php:727
+#: src/Admin/SettingsPage.php:725
 msgid "Preview of the display styles"
 msgstr "Aperçu des styles d'affichage"
 
-#: src/Admin/SettingsPage.php:732
+#: src/Admin/SettingsPage.php:730
 msgid "Author of posts"
 msgstr "Auteur des articles"
 
-#: src/Admin/SettingsPage.php:738
+#: src/Admin/SettingsPage.php:736
 msgid "first administrator"
 msgstr "premier administrateur"
 
-#: src/Admin/SettingsPage.php:745
+#: src/Admin/SettingsPage.php:743
 msgid "Different length per language"
 msgstr "Longueur différente par langue"
 
-#: src/Admin/SettingsPage.php:747
+#: src/Admin/SettingsPage.php:745
 msgid "Overrides the length above for posts in that language."
 msgstr "Remplace la longueur ci-dessus pour les articles dans cette langue."
 
-#: src/Admin/SettingsPage.php:764
+#: src/Admin/SettingsPage.php:762
+#: src/Admin/StatsPage.php:399
 #: src/Frontend/HeaderItems/LanguageSwitcher.php:51
 msgid "Language"
 msgstr "Langue"
 
-#: src/Admin/SettingsPage.php:764
+#: src/Admin/SettingsPage.php:762
 msgid "– language –"
 msgstr "– langue –"
 
-#: src/Admin/SettingsPage.php:768
+#: src/Admin/SettingsPage.php:766
 msgid "Length"
 msgstr "Longueur"
 
-#: src/Admin/SettingsPage.php:774
+#: src/Admin/SettingsPage.php:772
 msgid "Add language"
 msgstr "Ajouter une langue"
 
-#: src/Admin/SettingsPage.php:783
+#: src/Admin/SettingsPage.php:781
 msgid "Front page limits"
 msgstr "Limites de la page d’accueil"
 
-#: src/Admin/SettingsPage.php:784
+#: src/Admin/SettingsPage.php:782
 msgid "limit posts per source and section on the posts page"
 msgstr "limiter les articles par source et par rubrique sur la page des articles"
 
-#: src/Admin/SettingsPage.php:786
+#: src/Admin/SettingsPage.php:784
 msgid "Per source"
 msgstr "Par source"
 
-#: src/Admin/SettingsPage.php:787
+#: src/Admin/SettingsPage.php:785
 msgid "Per authority or police source"
 msgstr "Par source officielle ou policière"
 
-#: src/Admin/SettingsPage.php:788
+#: src/Admin/SettingsPage.php:786
 msgid "Per section"
 msgstr "Par rubrique"
 
-#: src/Admin/SettingsPage.php:789
+#: src/Admin/SettingsPage.php:787
 msgid "Within the last days"
 msgstr "Au cours des derniers jours"
 
-#: src/Admin/SettingsPage.php:794
+#: src/Admin/SettingsPage.php:792
 msgid "mix sources so that posts of one source do not follow each other"
 msgstr "mélanger les sources pour que les articles d’une même source ne se suivent pas"
 
-#: src/Admin/SettingsPage.php:795
+#: src/Admin/SettingsPage.php:793
 msgid "Only the posts page is affected. Posts over a limit stay published and appear in category pages, the search and the archives. Breaking news and posts with several outlets never count. 0 means no limit; a source can have its own limit. With a page cache, clear it after changing these values."
 msgstr "Seule la page des articles est concernée. Les articles au-delà d’une limite restent publiés et apparaissent dans les pages de catégories, la recherche et les archives. Les alertes info et les articles couvrant plusieurs médias ne comptent jamais. 0 signifie aucune limite ; une source peut avoir sa propre limite. Avec un cache de pages, videz-le après avoir modifié ces valeurs."
 
-#: src/Admin/SettingsPage.php:803
+#: src/Admin/SettingsPage.php:801
 msgid "Each post only once on the front page"
 msgstr "Chaque article une seule fois sur la page d'accueil"
 
-#: src/Admin/SettingsPage.php:804
+#: src/Admin/SettingsPage.php:802
 msgid "leave posts out that an earlier query block of the front page has already shown"
 msgstr "omettre les articles qu'un bloc de requête précédent de la page d'accueil a déjà affichés"
 
-#: src/Admin/SettingsPage.php:805
+#: src/Admin/SettingsPage.php:803
 msgid "Works on the start page and only for query blocks that carry the additional CSS class \"fc-dedupe\". Those blocks no longer need fixed offsets; each block keeps its own filters and fills free places with the next matching posts. Unmarked query blocks, the archives and the search stay untouched."
 msgstr "Fonctionne sur la page d'accueil et uniquement pour les blocs de requête portant la classe CSS supplémentaire « fc-dedupe ». Ces blocs n'ont plus besoin d'offsets fixes ; chaque bloc garde ses propres filtres et remplit les places libres avec les articles correspondants suivants. Les blocs de requête non marqués, les archives et la recherche restent inchangés."
 
-#: src/Admin/SettingsPage.php:814
+#: src/Admin/SettingsPage.php:812
 #: src/Display/Sidebar.php:92
 #: src/Related/Related.php:306
 msgid "Related reports"
 msgstr "Articles liés"
 
-#: src/Admin/SettingsPage.php:815
+#: src/Admin/SettingsPage.php:813
 msgid "show related reports at the end of each report"
 msgstr "afficher les articles liés à la fin de chaque article"
 
-#: src/Admin/SettingsPage.php:816
+#: src/Admin/SettingsPage.php:814
 msgid "Number"
 msgstr "Nombre"
 
-#: src/Admin/SettingsPage.php:817
+#: src/Admin/SettingsPage.php:815
 msgid "Look back (days, 0 = all)"
 msgstr "Période de recherche (jours, 0 = tout)"
 
-#: src/Admin/SettingsPage.php:818
+#: src/Admin/SettingsPage.php:816
 msgid "Minimum points"
 msgstr "Points minimum"
 
-#: src/Admin/SettingsPage.php:819
+#: src/Admin/SettingsPage.php:817
 msgid "Calculated from keywords, section, country, focus topic and age of the posts, without AI calls. Below the minimum nothing is shown. Also available as the block, shortcode [factchecker_related] and widget \"Related reports\"."
 msgstr "Calculé à partir des mots-clés, de la rubrique, du pays, du dossier thématique et de l’âge des articles, sans appel à l’IA. En dessous du minimum, rien n’est affiché. Également disponible sous forme de bloc, de shortcode [factchecker_related] et de widget « Articles liés »."
 
-#: src/Admin/SettingsPage.php:826
+#: src/Admin/SettingsPage.php:824
 msgid "The AI assigns each event to one of these sections and, where one fits, to a sub-section. \"Other\" is always included. Drag rows to reorder them, use the arrows to make a row a sub-section."
 msgstr "L’IA attribue chaque événement à l’une de ces rubriques et, lorsqu’une convient, à une sous-rubrique. « Autres » est toujours incluse. Glissez les lignes pour les réordonner, utilisez les flèches pour faire d’une ligne une sous-rubrique."
 
-#: src/Admin/SettingsPage.php:828
+#: src/Admin/SettingsPage.php:826
 msgid "Without the script: one section per line, a sub-section as \"Politics > Domestic\"."
 msgstr "Sans le script : une rubrique par ligne, une sous-rubrique sous la forme « Politique > National »."
 
-#: src/Admin/SettingsPage.php:830
+#: src/Admin/SettingsPage.php:828
 msgid "Parent category"
 msgstr "Catégorie parente"
 
-#: src/Admin/SettingsPage.php:838
-#: src/Admin/SettingsPage.php:950
+#: src/Admin/SettingsPage.php:836
+#: src/Admin/SettingsPage.php:948
 #: src/Admin/SourcesDrawer.php:163
 msgid "– none –"
 msgstr "– aucune –"
 
-#: src/Admin/SettingsPage.php:842
+#: src/Admin/SettingsPage.php:840
 msgid "All sections are children of this category."
 msgstr "Toutes les rubriques sont des enfants de cette catégorie."
 
-#: src/Admin/SettingsPage.php:843
+#: src/Admin/SettingsPage.php:841
 msgid "Breaking news category"
 msgstr "Catégorie des alertes info"
 
-#: src/Admin/SettingsPage.php:851
+#: src/Admin/SettingsPage.php:849
 msgid "– created automatically –"
 msgstr "– créée automatiquement –"
 
-#: src/Admin/SettingsPage.php:855
+#: src/Admin/SettingsPage.php:853
 msgid "Posts about breaking news go into this category. Display time and the other breaking news settings are on the Breaking news tab."
 msgstr "Les articles sur les alertes info vont dans cette catégorie. La durée d’affichage et les autres réglages des alertes info se trouvent dans l’onglet Alertes info."
 
-#: src/Admin/SettingsPage.php:858
+#: src/Admin/SettingsPage.php:856
 msgid "Category levels"
 msgstr "Niveaux de catégories"
 
-#: src/Admin/SettingsPage.php:860
+#: src/Admin/SettingsPage.php:858
 msgid "Never use as section"
 msgstr "Ne jamais utiliser comme rubrique"
 
-#: src/Admin/SettingsPage.php:862
+#: src/Admin/SettingsPage.php:860
 msgid "One name per line, \"*\" matches any ending. Feed categories, address names and AI suggestions with these names never become a sub-section."
 msgstr "Un nom par ligne, « * » correspond à n’importe quelle terminaison. Les catégories de flux, les noms d’adresses et les suggestions de l’IA portant ces noms ne deviennent jamais une sous-rubrique."
 
-#: src/Admin/SettingsPage.php:865
+#: src/Admin/SettingsPage.php:863
 msgid "Progress"
 msgstr "Progression"
 
 #. translators: 1: posts done, 2: all posts
-#: src/Admin/SettingsPage.php:865
+#: src/Admin/SettingsPage.php:863
 #, php-format
 msgid "%1$d of %2$d posts assigned."
 msgstr "%1$d publications attribuées sur %2$d."
 
-#: src/Admin/SettingsPage.php:891
+#: src/Admin/SettingsPage.php:889
 msgid "Standard section names"
 msgstr "Noms de rubriques standard"
 
-#: src/Admin/SettingsPage.php:892
+#: src/Admin/SettingsPage.php:890
 msgid "These names mean the same section in every language, so \"Sports\" and \"Sport\" never become two categories. The second column shows your category for it. To merge categories that already exist twice, use \"Merge duplicate sections\" below."
 msgstr "Ces noms désignent la même rubrique dans toutes les langues, de sorte que « Sports » et « Sport » ne deviennent jamais deux catégories. La deuxième colonne indique votre catégorie correspondante. Pour fusionner des catégories existant déjà en double, utilisez « Fusionner les rubriques en double » ci-dessous."
 
-#: src/Admin/SettingsPage.php:893
+#: src/Admin/SettingsPage.php:891
 msgid "Recognised names"
 msgstr "Noms reconnus"
 
-#: src/Admin/SettingsPage.php:893
+#: src/Admin/SettingsPage.php:891
 msgid "Your category"
 msgstr "Votre catégorie"
 
-#: src/Admin/SettingsPage.php:896
+#: src/Admin/SettingsPage.php:894
 msgid "none yet"
 msgstr "aucune pour l’instant"
 
-#: src/Admin/SettingsPage.php:915
+#: src/Admin/SettingsPage.php:913
 msgid "Groups, rights and default pages"
 msgstr "Groupes, droits et pages par défaut"
 
-#: src/Admin/SettingsPage.php:916
+#: src/Admin/SettingsPage.php:914
 msgid "Publishing: with \"manual approval\" new posts of the section wait as \"Pending\"; whoever publishes one becomes its author, and the groups with the right to publish are told by mail. Breaking news is never held back. A sub-section follows its parent section."
 msgstr "Publication : avec « validation manuelle », les nouveaux articles de la rubrique restent « En attente » ; la personne qui en publie un en devient l’auteur, et les groupes autorisés à publier sont prévenus par e-mail. Les alertes info ne sont jamais retenues. Une sous-rubrique suit sa rubrique parente."
 
-#: src/Admin/SettingsPage.php:917
+#: src/Admin/SettingsPage.php:915
 msgid "Per section you can limit which groups (user roles) see its events, check them and publish its posts. A section without entry follows its parent section; without any entry everyone with access to the plugin sees the events, only administrators check, and publishing follows WordPress. Administrators may always do everything. Changes to the section list on the Sections tab apply here after saving."
 msgstr "Pour chaque rubrique, vous pouvez limiter les groupes (rôles d’utilisateur) qui voient ses événements, les vérifient et publient ses articles. Une rubrique sans entrée suit sa rubrique parente ; sans aucune entrée, toutes les personnes ayant accès à l’extension voient les événements, seuls les administrateurs vérifient et la publication suit WordPress. Les administrateurs peuvent toujours tout faire. Les modifications de la liste des rubriques dans l’onglet Rubriques s’appliquent ici après enregistrement."
 
-#: src/Admin/SettingsPage.php:918
+#: src/Admin/SettingsPage.php:916
+#: src/Admin/StatsPage.php:391
 #: src/Admin/StatsPage.php:689
 #: src/Admin/StatsPage.php:810
 #: src/Admin/StatsPage.php:904
 #: src/Admin/StatsPage.php:955
 #: src/Admin/StatsPage.php:1054
-#: src/Display/EventList.php:545
+#: src/Display/EventList.php:574
 #: src/Display/Sidebar.php:443
 #: src/Frontend/HeaderItems/HeaderSearch.php:85
-#: assets/home-feed-block.js:99
+#: assets/home-feed-block.js:117
 msgid "Section"
 msgstr "Rubrique"
 
-#: src/Admin/SettingsPage.php:922
+#: src/Admin/SettingsPage.php:920
 msgid "Default page"
 msgstr "Page par défaut"
 
-#: src/Admin/SettingsPage.php:938
+#: src/Admin/SettingsPage.php:936
 msgid "– as parent section –"
 msgstr "– comme la rubrique parente –"
 
-#: src/Admin/SettingsPage.php:939
+#: src/Admin/SettingsPage.php:937
 msgid "automatic"
 msgstr "automatique"
 
-#: src/Admin/SettingsPage.php:940
+#: src/Admin/SettingsPage.php:938
 msgid "manual approval"
 msgstr "validation manuelle"
 
-#: src/Admin/SettingsPage.php:967
+#: src/Admin/SettingsPage.php:965
 msgid "Create page with the events of this section"
 msgstr "Créer une page avec les événements de cette rubrique"
 
-#: src/Admin/SettingsPage.php:971
+#: src/Admin/SettingsPage.php:969
 msgid "The default page replaces the category archive of the section where the plugin links to it."
 msgstr "La page par défaut remplace l’archive de catégorie de la rubrique là où le plugin y renvoie."
 
-#: src/Admin/SettingsPage.php:978
-msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]."
-msgstr "Un dossier thématique rassemble sur sa propre page les événements d’un grand sujet (un conflit, une élection). Des règles de mots-clés y affectent automatiquement les nouveaux articles ; un article peut appartenir à plusieurs dossiers thématiques. Affichez-en un avec le bloc ou le shortcode [factchecker_focus slug=\"…\"], et les dossiers en cours avec [factchecker_focus_running]."
+#: src/Admin/SettingsPage.php:976
+msgid "A focus topic gathers the events of a large subject (a conflict, an election) on its own page. Keyword rules assign new posts automatically; a post may belong to several focus topics. Show one with the block or shortcode [factchecker_focus slug=\"…\"], the running ones with [factchecker_focus_running]. The attribute visible=\"0\" (the default) shows all events in one table, a positive number puts the rest into an accordion."
+msgstr "Un dossier thématique rassemble les événements d’un grand sujet (un conflit, une élection) sur sa propre page. Des règles par mots-clés attribuent automatiquement les nouveaux articles ; un article peut appartenir à plusieurs dossiers thématiques. Affichez-en un avec le bloc ou le shortcode [factchecker_focus slug=\"…\"], ceux en cours avec [factchecker_focus_running]. L’attribut visible=\"0\" (par défaut) affiche tous les événements dans un seul tableau, un nombre positif place le reste dans un accordéon."
 
-#: src/Admin/SettingsPage.php:979
+#: src/Admin/SettingsPage.php:977
 msgid "Manage focus topics"
 msgstr "Gérer les dossiers thématiques"
 
-#: src/Admin/SettingsPage.php:979
+#: src/Admin/SettingsPage.php:977
 msgid "Assign existing posts by the rules (preview first)"
 msgstr "Affecter les articles existants selon les règles (aperçu d’abord)"
 
-#: src/Admin/SettingsPage.php:994
+#: src/Admin/SettingsPage.php:990
 msgid "No focus topics yet."
 msgstr "Aucun dossier thématique pour l’instant."
 
-#: src/Admin/SettingsPage.php:997
-#: src/Display/Sidebar.php:446
-#: src/Focus/Focus.php:55
-#: src/Focus/Menu.php:100
-#: src/Focus/Reassign.php:535
-#: src/Focus/Suggest.php:210
-#: src/Frontend/HeaderItems/HeaderSearch.php:95
-#: assets/focus-block.js:99
-#: assets/focus-block.js:117
-#: assets/home-feed-block.js:105
-msgid "Focus topic"
-msgstr "Dossier thématique"
-
-#: src/Admin/SettingsPage.php:1000
-#: src/Focus/Focus.php:126
-#: src/Focus/Page.php:167
-msgid "closed"
-msgstr "clos"
-
-#: src/Admin/SettingsPage.php:1000
-#: src/Focus/Focus.php:126
-#: src/Focus/Page.php:167
-msgid "running"
-msgstr "en cours"
-
-#: src/Admin/SettingsPage.php:1013
-msgid "Own list: order or switches differ from the preset above. The list counts."
-msgstr "Liste personnelle : l'ordre ou les interrupteurs diffèrent du préréglage ci-dessus. C'est la liste qui compte."
-
-#: src/Admin/SettingsPage.php:1014
-msgid "The list matches the preset above."
-msgstr "La liste correspond au préréglage ci-dessus."
-
-#: src/Admin/SettingsPage.php:1035
+#: src/Admin/SettingsPage.php:1004
 msgid "only with approved image rights"
 msgstr "uniquement avec des droits d'image approuvés"
 
-#: src/Admin/SettingsPage.php:1036
+#: src/Admin/SettingsPage.php:1005
 msgid "free image, with author and licence"
 msgstr "image libre, avec auteur et licence"
 
-#: src/Admin/SettingsPage.php:1037
+#: src/Admin/SettingsPage.php:1006
 msgid "marked as AI-generated"
 msgstr "marquée comme générée par IA"
 
-#: src/Admin/SettingsPage.php:1038
+#: src/Admin/SettingsPage.php:1007
 msgid "image of a focus topic the post belongs to"
 msgstr "image d'un dossier thématique auquel l'article appartient"
 
-#: src/Admin/SettingsPage.php:1040
+#: src/Admin/SettingsPage.php:1009
 msgid "Order of the image sources"
 msgstr "Ordre des sources d'images"
 
-#: src/Admin/SettingsPage.php:1050
+#: src/Admin/SettingsPage.php:1018
 msgid "always at the end"
 msgstr "toujours à la fin"
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1063
+#: src/Admin/SettingsPage.php:1031
 #, php-format
 msgid "AI images: ready, main provider %s."
 msgstr "Images IA : prêtes, fournisseur principal %s."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1064
+#: src/Admin/SettingsPage.php:1032
 msgid "AI images: not possible. Set up an image connection (fal.ai or OpenAI Images) with a key and a limit under Connections."
 msgstr "Images IA : impossible. Configurez sous Connexions une connexion d’images (fal.ai ou OpenAI Images) avec clé et limite."
 
 #. translators: 1: time, 2: message
-#: src/Admin/SettingsPage.php:1067
+#: src/Admin/SettingsPage.php:1035
 #, php-format
 msgid "Last error (%1$s): %2$s"
 msgstr "Dernière erreur (%1$s) : %2$s"
 
-#: src/Admin/SettingsPage.php:1069
+#: src/Admin/SettingsPage.php:1037
 msgid "Featured image"
 msgstr "Image à la une"
 
-#: src/Admin/SettingsPage.php:1069
-msgid "A preset fills in the list below; the list is what counts. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
-msgstr "Un préréglage remplit la liste ci-dessous ; c'est la liste qui compte. Les images de source sont affichées avec crédit ; le droit d'auteur reste au propriétaire, désactivez-le par source si nécessaire. Les images IA nécessitent une connexion d'image avec clé et limite, sont marquées comme générées par IA dans le texte alternatif et la légende et ne montrent jamais de personnes ou d'événements réels. Une image mise en avant que vous définissez vous-même n'est jamais remplacée."
+#: src/Admin/SettingsPage.php:1037
+msgid "\"As in the list\" takes the sources, their order and their switches from the list below. \"Always the default image\" uses the default image without looking at the list. \"No featured image\" adds no image. Source images are shown with credit; copyright stays with the owner, switch it off per source if needed. AI images need an image connection with a key and a limit, are marked as AI-generated in alt text and caption and never show real people or events. A featured image you set yourself is never replaced."
+msgstr "« Comme dans la liste » reprend les sources, leur ordre et leurs interrupteurs de la liste ci-dessous. « Toujours l’image par défaut » utilise l’image par défaut sans consulter la liste. « Aucune image à la une » n’ajoute aucune image. Les images de source sont affichées avec crédit ; le droit d’auteur reste au propriétaire, désactivez-le par source si nécessaire. Les images IA nécessitent une connexion d’image avec une clé et une limite, sont signalées comme générées par IA dans le texte alternatif et la légende, et ne montrent jamais de personnes ni d’événements réels. Une image à la une que vous définissez vous-même n’est jamais remplacée."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1073
+#: src/Admin/SettingsPage.php:1041
 #, php-format
 msgid "Wikimedia Commons: ready (%s)."
 msgstr "Wikimedia Commons : prêt (%s)."
 
 #. translators: %s: connection name
-#: src/Admin/SettingsPage.php:1074
+#: src/Admin/SettingsPage.php:1042
 msgid "Wikimedia Commons: not set up. Add an \"Image search\" connection under Connections."
 msgstr "Wikimedia Commons : non configuré. Ajoutez une connexion « Recherche d’images » sous Connexions."
 
-#: src/Admin/SettingsPage.php:1075
+#: src/Admin/SettingsPage.php:1043
 msgid "Free images from Wikimedia Commons"
 msgstr "Images libres de Wikimedia Commons"
 
-#: src/Admin/SettingsPage.php:1076
+#: src/Admin/SettingsPage.php:1044
 msgid "Contact address"
 msgstr "Adresse de contact"
 
-#: src/Admin/SettingsPage.php:1082
+#: src/Admin/SettingsPage.php:1048
+msgid "Evidence of the legal review"
+msgstr "Preuve de l’examen juridique"
+
+#: src/Admin/SettingsPage.php:1054
 msgid "Default featured image"
 msgstr "Image à la une par défaut"
 
-#: src/Admin/SettingsPage.php:1083
+#: src/Admin/SettingsPage.php:1055
 msgid "Choose image"
 msgstr "Choisir l’image"
 
-#: src/Admin/SettingsPage.php:1085
+#: src/Admin/SettingsPage.php:1057
 msgid "Built-in default image"
 msgstr "Image par défaut intégrée"
 
-#: src/Admin/SettingsPage.php:1091
+#: src/Admin/SettingsPage.php:1063
 msgid "None"
 msgstr "Aucune"
 
-#: src/Admin/SettingsPage.php:1092
+#: src/Admin/SettingsPage.php:1064
 msgid "Neutral images that come with the plugin: no photo, no text, no people. Used when no default image is chosen above."
 msgstr "Images neutres fournies avec l’extension : pas de photo, pas de texte, pas de personnes. Utilisées lorsqu’aucune image par défaut n’est choisie ci-dessus."
 
-#: src/Admin/SettingsPage.php:1101
+#: src/Admin/SettingsPage.php:1073
 msgid "Rules for all sources"
 msgstr "Règles pour toutes les sources"
 
-#: src/Admin/SettingsPage.php:1107
+#: src/Admin/SettingsPage.php:1079
 msgid "External services (optional)"
 msgstr "Services externes (facultatif)"
 
-#: src/Admin/SettingsPage.php:1109
+#: src/Admin/SettingsPage.php:1081
 msgid "Enter - to remove a saved key."
 msgstr "Saisissez - pour supprimer une clé enregistrée."
 
-#: src/Admin/SettingsPage.php:1120
+#: src/Admin/SettingsPage.php:1092
 msgid "Newest report at most this many minutes old"
 msgstr "Article le plus récent vieux de X minutes au plus"
 
-#: src/Admin/SettingsPage.php:1121
+#: src/Admin/SettingsPage.php:1093
 msgid "Second source within this many minutes"
 msgstr "Deuxième source dans un délai de X minutes"
 
-#: src/Admin/SettingsPage.php:1122
+#: src/Admin/SettingsPage.php:1094
 msgid "Event began at most this many hours ago"
 msgstr "L’événement a commencé il y a X heures au plus"
 
-#: src/Admin/SettingsPage.php:1123
+#: src/Admin/SettingsPage.php:1095
 msgid "Show as breaking news for this many hours"
 msgstr "Afficher comme alerte info pendant ce nombre d’heures"
 
-#: src/Admin/SettingsPage.php:1124
+#: src/Admin/SettingsPage.php:1096
 msgid "At least this many outlets (except when marked)"
 msgstr "Au moins ce nombre de médias (sauf si marqué)"
 
-#: src/Admin/SettingsPage.php:1125
+#: src/Admin/SettingsPage.php:1097
 msgid "At most this many breaking news per day"
 msgstr "Au maximum ce nombre d’alertes info par jour"
 
-#: src/Admin/SettingsPage.php:1126
+#: src/Admin/SettingsPage.php:1098
 msgid "At least this many minutes apart"
 msgstr "Espacées d’au moins ce nombre de minutes"
 
-#: src/Admin/SettingsPage.php:1138
+#: src/Admin/SettingsPage.php:1110
 msgid "Words that mark a report as breaking news"
 msgstr "Mots qui marquent un article comme alerte info"
 
-#: src/Admin/SettingsPage.php:1139
+#: src/Admin/SettingsPage.php:1111
 msgid "One term per line; a trailing * matches any ending. One of these words makes a report breaking news even from a single source."
 msgstr "Un terme par ligne ; un * en fin de terme correspond à toute terminaison. Un de ces mots fait d'un article une alerte info même avec une seule source."
 
-#: src/Admin/SettingsPage.php:1142
+#: src/Admin/SettingsPage.php:1114
 msgid "Deaths: words in a headline"
 msgstr "Décès : mots dans un titre"
 
-#: src/Admin/SettingsPage.php:1143
+#: src/Admin/SettingsPage.php:1115
 msgid "A report with one of these words counts as a death report. Add \"verstorben\" and \"gestorben\" here to let them count without an office."
 msgstr "Un article contenant un de ces mots compte comme article de décès. Ajoutez ici « verstorben » et « gestorben » pour qu'ils comptent aussi sans instance."
 
-#: src/Admin/SettingsPage.php:1146
+#: src/Admin/SettingsPage.php:1118
 msgid "Severe events: words in a headline"
 msgstr "Événements graves : mots dans un titre"
 
-#: src/Admin/SettingsPage.php:1147
+#: src/Admin/SettingsPage.php:1119
 msgid "Storms, attacks, accidents and similar events. One term per line; a trailing * matches any ending."
 msgstr "Tempêtes, attentats, accidents et événements similaires. Un terme par ligne ; un * en fin de terme correspond à toute terminaison."
 
-#: src/Admin/SettingsPage.php:1150
+#: src/Admin/SettingsPage.php:1122
 msgid "Top office: offices and roles"
 msgstr "Plus haute instance : instances et rôles"
 
-#: src/Admin/SettingsPage.php:1151
+#: src/Admin/SettingsPage.php:1123
 msgid "Together with a change word below, these offices make a report breaking news. One term per line; a trailing * matches any ending."
 msgstr "Avec un mot de changement ci-dessous, ces instances font d'un article une alerte info. Un terme par ligne ; un * en fin de terme correspond à toute terminaison."
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1126
 msgid "Prominent people: additional roles and categories"
 msgstr "Personnalités : rôles et catégories supplémentaires"
 
-#: src/Admin/SettingsPage.php:1155
+#: src/Admin/SettingsPage.php:1127
 msgid "One term per line, for example \"Schauspieler\", \"Sänger\", \"Sportler\" or \"Promi\". Together with a change word such as \"gestorben\" a report about them becomes breaking news. Empty keeps the rule as before."
 msgstr "Un terme par ligne, par exemple « Schauspieler », « Sänger », « Sportler » ou « Promi ». Avec un mot de changement comme « gestorben », un article à leur sujet devient une alerte info. Vide laisse la règle comme avant."
 
-#: src/Admin/SettingsPage.php:1158
+#: src/Admin/SettingsPage.php:1130
 msgid "Top office and prominent people: changes"
 msgstr "Plus haute instance et personnalités : changements"
 
-#: src/Admin/SettingsPage.php:1159
+#: src/Admin/SettingsPage.php:1131
 msgid "Resignation, dismissal, death and similar changes. One term per line; a trailing * matches any ending."
 msgstr "Démission, licenciement, décès et changements similaires. Un terme par ligne ; un * en fin de terme correspond à toute terminaison."
 
-#: src/Admin/SettingsPage.php:1162
+#: src/Admin/SettingsPage.php:1134
 msgid "Urgent events in the region: words in a headline"
 msgstr "Événements urgents dans la région : mots dans un titre"
 
-#: src/Admin/SettingsPage.php:1163
+#: src/Admin/SettingsPage.php:1135
 msgid "Needs a place from the region list and one of these words. One term per line; a trailing * matches any ending."
 msgstr "Nécessite un lieu de la liste des régions et un de ces mots. Un terme par ligne ; un * en fin de terme correspond à toute terminaison."
 
-#: src/Admin/SettingsPage.php:1219
+#: src/Admin/SettingsPage.php:1191
 msgid "Breaking news is published at once as a post with the note \"Check in progress\", in the category \"Breaking news\" and in the banner. Its AI check comes first. The mark ends after the set number of hours, the post stays. Only events that began recently count. Mark breaking feeds on the source."
 msgstr "Une alerte info est publiée immédiatement sous forme d’article avec la mention « Vérification en cours », dans la catégorie « Alerte info » et dans la bannière. Sa vérification par l’IA passe en premier. Le marquage prend fin après le nombre d’heures défini, l’article reste. Seuls les événements récents comptent. Marquez les flux d’alerte sur la source."
 
-#: src/Admin/SettingsPage.php:1221
+#: src/Admin/SettingsPage.php:1193
 msgid "Detection"
 msgstr "Détection"
 
-#: src/Admin/SettingsPage.php:1224
+#: src/Admin/SettingsPage.php:1196
 msgid "Region"
 msgstr "Région"
 
-#: src/Admin/SettingsPage.php:1226
+#: src/Admin/SettingsPage.php:1198
 msgid "Places, countries and institutions of your region, one per line; a trailing * matches any ending. Urgent events there (storms, power cuts, major emergencies …) become breaking news from the minimum number of outlets. Empty turns the rule off."
 msgstr "Lieux, pays et institutions de votre région, un par ligne ; un * final correspond à n’importe quelle terminaison. Les événements urgents qui s’y produisent (tempêtes, coupures de courant, urgences majeures …) deviennent des alertes info dès le nombre minimal de médias. Vide : la règle est désactivée."
 
-#: src/Admin/SettingsPage.php:1227
+#: src/Admin/SettingsPage.php:1199
 #: assets/banner-block.js:13
 msgid "Ticker"
 msgstr "Bandeau défilant"
 
-#: src/Admin/SettingsPage.php:1228
+#: src/Admin/SettingsPage.php:1200
 msgid "show as a scrolling line below the header of every page"
 msgstr "afficher sous forme de ligne défilante sous l’en-tête de chaque page"
 
-#: src/Admin/SettingsPage.php:1229
+#: src/Admin/SettingsPage.php:1201
 msgid "Otherwise anywhere with the block \"Breaking news\" or the shortcode [factchecker_breaking]; add style=\"ticker\" to show the scrolling line there."
 msgstr "Sinon, partout avec le bloc « Alertes info » ou le shortcode [factchecker_breaking] ; ajoutez style=\"ticker\" pour y afficher la ligne défilante."
 
-#: src/Admin/SettingsPage.php:1261
+#: src/Admin/SettingsPage.php:1233
 msgid "Search settings"
 msgstr "Rechercher dans les réglages"
 
-#: src/Admin/SettingsPage.php:1261
+#: src/Admin/SettingsPage.php:1233
 msgid "Search settings …"
 msgstr "Rechercher dans les réglages …"
 
@@ -2916,7 +2981,7 @@ msgstr "Langue (p. ex. de)"
 
 #: src/Admin/SourcesAdmin.php:530
 #: src/Admin/StatsPage.php:926
-#: src/Publish/Renderer.php:816
+#: src/Publish/Renderer.php:826
 msgid "Funding"
 msgstr "Financement"
 
@@ -3138,8 +3203,8 @@ msgid "%d new"
 msgstr "%d nouveaux"
 
 #: src/Admin/SourcesAdmin.php:875
-#: src/Publish/Renderer.php:720
-#: src/Publish/Renderer.php:826
+#: src/Publish/Renderer.php:725
+#: src/Publish/Renderer.php:836
 msgid "secured"
 msgstr "sécurisée"
 
@@ -3168,6 +3233,7 @@ msgstr "Écraser les sources existantes avec les réglages du fichier (uniquemen
 #: src/Admin/SourcesAdmin.php:905
 #: src/Admin/SourcesAdmin.php:991
 #: src/Admin/SourcesDrawer.php:162
+#: src/Admin/StatsPage.php:395
 #: src/Sources/Folders.php:31
 msgid "Folder"
 msgstr "Dossier"
@@ -3411,11 +3477,6 @@ msgstr "Le flux fonctionne. Élément le plus récent : « %s »"
 msgid "The feed can be read but has no items."
 msgstr "Le flux est lisible mais ne contient aucun élément."
 
-#: src/Admin/StatsPage.php:55
-#: src/Admin/StatsPage.php:308
-msgid "Source evaluation"
-msgstr "Évaluation des sources"
-
 #: src/Admin/StatsPage.php:309
 msgid "Key figures, not a judgement of the newsroom. They count how sources appeared in the checks of the period; a share is only shown from at least 20 cases, below that it says \"too little data\". Calculated at night in the background."
 msgstr "Chiffres clés, et non un jugement sur la rédaction. Ils comptent comment les sources sont apparues dans les vérifications de la période ; une part n’est affichée qu’à partir de 20 cas, en dessous de quoi « trop peu de données » s’affiche. Calculé la nuit en arrière-plan."
@@ -3435,6 +3496,18 @@ msgstr "Chiffres clés calculés le %s."
 #: src/Admin/StatsPage.php:318
 msgid "The key figures are not calculated at night yet; until then they come straight from the daily counters."
 msgstr "Les chiffres clés ne sont pas encore calculés la nuit ; d'ici là, ils viennent directement des compteurs quotidiens."
+
+#: src/Admin/StatsPage.php:323
+#: src/Admin/StatsPage.php:465
+#: src/Admin/StatsPage.php:690
+#: src/Admin/StatsPage.php:746
+#: src/Admin/StatsPage.php:948
+#: src/Display/Sidebar.php:68
+#: src/Display/SourceArchive.php:47
+#: src/Sources/SourcePostType.php:30
+#: src/Sources/SourcePostType.php:34
+msgid "Sources"
+msgstr "Sources"
 
 #: src/Admin/StatsPage.php:324
 msgid "Source reliability (test set)"
@@ -3461,6 +3534,7 @@ msgid "Section coverage"
 msgstr "Couverture par rubrique"
 
 #: src/Admin/StatsPage.php:331
+#: src/Admin/StatsPage.php:936
 msgid "Countries and owners"
 msgstr "Pays et propriétaires"
 
@@ -3468,11 +3542,18 @@ msgstr "Pays et propriétaires"
 msgid "Ratings over time"
 msgstr "Évaluations dans le temps"
 
+#: src/Admin/StatsPage.php:386
+#: src/Admin/StatsPage.php:855
+#: src/Focus/Page.php:221
+#: src/Publish/ImageRepair.php:870
+msgid "Period"
+msgstr "Période"
+
 #. translators: %d: days
 #. translators: %d: number of days
 #: src/Admin/StatsPage.php:389
 #: src/Admin/StatsPage.php:858
-#: src/Focus/Page.php:225
+#: src/Focus/Page.php:224
 #: src/Publish/ImageRepair.php:872
 #, php-format
 msgid "Last %d days"
@@ -3480,17 +3561,28 @@ msgstr "%d derniers jours"
 
 #: src/Admin/StatsPage.php:391
 #: src/Frontend/HeaderItems/HeaderSearch.php:86
-#: assets/home-feed-block.js:102
+#: assets/home-feed-block.js:120
 msgid "All sections"
 msgstr "Toutes les rubriques"
+
+#: src/Admin/StatsPage.php:403
+#: src/Admin/StatsPage.php:924
+#: src/Display/EventList.php:580
+#: src/Focus/Page.php:211
+#: src/Focus/Proposals.php:725
+#: src/Publish/Categories.php:245
+#: src/Publish/Renderer.php:818
+#: src/Publish/Renderer.php:826
+msgid "Country"
+msgstr "Pays"
 
 #: src/Admin/StatsPage.php:407
 #: src/Admin/StatsPage.php:873
 #: src/Admin/StatsPage.php:940
 #: src/Admin/StatsPage.php:1027
 #: src/Admin/StatsPage.php:1080
-#: src/Focus/Suggest.php:208
-#: assets/home-feed-block.js:85
+#: src/Focus/Suggest.php:210
+#: assets/home-feed-block.js:88
 msgid "Show"
 msgstr "Afficher"
 
@@ -3724,7 +3816,7 @@ msgstr "Partiellement"
 #: src/Admin/StatsPage.php:740
 #: src/Admin/StatsPage.php:746
 #: src/Check/ClaimStatus.php:77
-#: src/Check/Rating.php:33
+#: src/Check/Rating.php:35
 #: src/Display/SidebarWidget.php:204
 msgid "Not verifiable"
 msgstr "Non vérifiable"
@@ -3794,7 +3886,7 @@ msgid "Teaser only"
 msgstr "Accroche seulement"
 
 #: src/Admin/StatsPage.php:816
-#: src/Check/Rating.php:31
+#: src/Check/Rating.php:33
 msgid "Single source"
 msgstr "Source unique"
 
@@ -3877,18 +3969,8 @@ msgstr "Chaque rubrique a au moins deux sources dans cette période."
 msgid "Only source"
 msgstr "Source unique"
 
-#: src/Admin/StatsPage.php:924
-#: src/Display/EventList.php:551
-#: src/Focus/Page.php:212
-#: src/Focus/Proposals.php:725
-#: src/Publish/Categories.php:245
-#: src/Publish/Renderer.php:808
-#: src/Publish/Renderer.php:816
-msgid "Country"
-msgstr "Pays"
-
 #: src/Admin/StatsPage.php:925
-#: src/Publish/Renderer.php:816
+#: src/Publish/Renderer.php:826
 msgid "Owner"
 msgstr "Propriétaire"
 
@@ -3971,15 +4053,15 @@ msgid "Image of a source"
 msgstr "Image d'une source"
 
 #: src/Admin/StatsPage.php:1089
-#: src/Publish/Images.php:119
-#: src/Publish/Images.php:663
+#: src/Publish/Images.php:100
+#: src/Publish/Images.php:733
 msgid "Wikimedia Commons"
 msgstr "Wikimedia Commons"
 
 #: src/Admin/StatsPage.php:1090
 #: src/Publish/ImageRepair.php:226
-#: src/Publish/Images.php:120
-#: src/Publish/Images.php:618
+#: src/Publish/Images.php:101
+#: src/Publish/Images.php:688
 msgid "AI image"
 msgstr "Image IA"
 
@@ -3988,7 +4070,7 @@ msgid "Focus topic image"
 msgstr "Image du dossier thématique"
 
 #: src/Admin/StatsPage.php:1092
-#: src/Publish/Images.php:122
+#: src/Publish/Images.php:103
 msgid "Default image"
 msgstr "Image par défaut"
 
@@ -4090,8 +4172,8 @@ msgid "For sites without RSS: a sitemap, a news sitemap or the front page. You s
 msgstr "Pour les sites sans RSS : un sitemap, un sitemap d’actualités ou la page d’accueil. Vous voyez quels articles seraient récupérés avant d’enregistrer la source. Les pages construites avec JavaScript ne sont pas prises en charge."
 
 #: src/Admin/WebSourcesAdmin.php:168
-#: src/Display/EventAccordion.php:139
-#: src/Publish/Renderer.php:782
+#: src/Display/EventAccordion.php:140
+#: src/Publish/Renderer.php:792
 msgid "Article"
 msgstr "Article"
 
@@ -4835,19 +4917,19 @@ msgstr "moyen : résumé et texte d’environ %d mots"
 msgid "detailed: summary and text of about %d words"
 msgstr "détaillé : résumé et texte d’environ %d mots"
 
-#: src/Check/Rating.php:29
+#: src/Check/Rating.php:31
 msgid "Confirmed by several outlets"
 msgstr "Confirmé par plusieurs médias"
 
-#: src/Check/Rating.php:30
+#: src/Check/Rating.php:32
 msgid "Officially confirmed"
 msgstr "Confirmé officiellement"
 
-#: src/Check/Rating.php:32
+#: src/Check/Rating.php:34
 msgid "Contradictory"
 msgstr "Contradictoire"
 
-#: src/Check/Rating.php:34
+#: src/Check/Rating.php:36
 msgid "Held"
 msgstr "Suspendu"
 
@@ -5125,64 +5207,55 @@ msgid "Official confirmation by %s"
 msgstr "Confirmation officielle par %s"
 
 #. translators: %d: number of reports of an event.
-#. translators: %d: number of reports of a focus topic.
-#. translators: %d: number of reports
-#: src/Display/EventAccordion.php:65
-#: src/Focus/FocusList.php:277
-#: src/Focus/Page.php:174
-#: src/Frontend/HeaderItems/FocusSelect.php:86
+#: src/Display/EventAccordion.php:66
 #, php-format
-msgid "%d report"
-msgid_plural "%d reports"
-msgstr[0] "%d article"
-msgstr[1] "%d articles"
+msgid "Show %d report"
+msgid_plural "Show %d reports"
+msgstr[0] "Afficher %d article"
+msgstr[1] "Afficher %d articles"
 
 #. translators: %d: number of claims with evidence of an event.
-#: src/Display/EventAccordion.php:108
+#: src/Display/EventAccordion.php:109
 #, php-format
-msgid "%d claim with evidence"
-msgid_plural "%d claims with evidence"
-msgstr[0] "%d affirmation avec preuve"
-msgstr[1] "%d affirmations avec preuve"
+msgid "Show %d claim with evidence"
+msgid_plural "Show %d claims with evidence"
+msgstr[0] "Afficher %d affirmation avec preuve"
+msgstr[1] "Afficher %d affirmations avec preuve"
 
-#: src/Display/EventAccordion.php:154
-msgid "partly supports"
-msgstr "confirme en partie"
-
-#: src/Display/EventList.php:325
+#: src/Display/EventList.php:344
 msgid "No checked events match."
 msgstr "Aucun événement vérifié ne correspond."
 
-#: src/Display/EventList.php:338
+#: src/Display/EventList.php:358
 msgid "Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Vérification automatique de la cohérence et des preuves à travers les sources indiquées, et non une détermination indépendante de la vérité."
 
 #. translators: %d: number of further events in the accordion.
-#: src/Display/EventList.php:361
+#: src/Display/EventList.php:397
 #, php-format
 msgid "%d more"
 msgid_plural "%d more"
 msgstr[0] "%d de plus"
 msgstr[1] "%d de plus"
 
-#: src/Display/EventList.php:382
+#: src/Display/EventList.php:419
 msgid "Claims backed"
 msgstr "Affirmations étayées"
 
-#: src/Display/EventList.php:553
-#: src/Focus/Page.php:209
+#: src/Display/EventList.php:582
+#: src/Focus/Page.php:208
 msgid "Filter events"
 msgstr "Filtrer les événements"
 
-#: src/Display/EventList.php:556
-#: src/Focus/Page.php:214
-#: src/Focus/Page.php:222
+#: src/Display/EventList.php:585
+#: src/Focus/Page.php:213
+#: src/Focus/Page.php:221
 #: src/Publish/ImageRepair.php:872
 msgid "All"
 msgstr "Tous"
 
-#: src/Display/EventList.php:562
-#: src/Focus/Page.php:227
+#: src/Display/EventList.php:591
+#: src/Focus/Page.php:226
 msgid "Filter"
 msgstr "Filtrer"
 
@@ -5199,7 +5272,7 @@ msgstr "Titre"
 
 #: src/Display/EventsWidget.php:76
 #: assets/events-block.js:34
-#: assets/focus-block.js:126
+#: assets/focus-block.js:127
 msgid "Number of events"
 msgstr "Nombre d’événements"
 
@@ -5227,6 +5300,10 @@ msgstr "Au maximum par rubrique (0 = aucune limite)"
 #: assets/events-block.js:98
 msgid "Mix sources"
 msgstr "Mélanger les sources"
+
+#: src/Display/HomeFeed.php:355
+msgid "Created automatically"
+msgstr "Créé automatiquement"
 
 #: src/Display/Limits.php:375
 msgid "Record the lead source of posts"
@@ -5325,6 +5402,18 @@ msgstr "Vérifié %s"
 msgid "%d checks so far"
 msgstr "%d vérifications à ce jour"
 
+#: src/Display/Sidebar.php:446
+#: src/Focus/Focus.php:55
+#: src/Focus/Menu.php:100
+#: src/Focus/Reassign.php:538
+#: src/Focus/Suggest.php:212
+#: src/Frontend/HeaderItems/HeaderSearch.php:95
+#: assets/focus-block.js:99
+#: assets/focus-block.js:118
+#: assets/home-feed-block.js:123
+msgid "Focus topic"
+msgstr "Dossier thématique"
+
 #. translators: %s: name of the focus topic
 #: src/Display/Sidebar.php:449
 #, php-format
@@ -5353,7 +5442,7 @@ msgstr "Compact (pour les colonnes étroites)"
 
 #. translators: %d: number of claims
 #: src/Display/SidebarWidget.php:249
-#: src/Publish/Renderer.php:427
+#: src/Publish/Renderer.php:429
 #, php-format
 msgid "%d claim"
 msgid_plural "%d claims"
@@ -5408,11 +5497,11 @@ msgstr "Dix personnes ont été blessées."
 msgid "The road was closed for three hours."
 msgstr "La route a été fermée pendant trois heures."
 
-#: src/Display/Style.php:313
+#: src/Display/Style.php:354
 msgid "Light"
 msgstr "Clair"
 
-#: src/Display/Style.php:314
+#: src/Display/Style.php:355
 msgid "Dark"
 msgstr "Sombre"
 
@@ -5576,6 +5665,42 @@ msgstr "Le service de recherche n’a pas répondu."
 msgid "The search found nothing."
 msgstr "La recherche n’a rien trouvé."
 
+#. translators: 1: descriptions written, 2: focus topics of this run
+#: src/Focus/DescribeNow.php:221
+#, php-format
+msgid "Descriptions are being generated in the background: %1$d of %2$d written. Reload the page to see the progress."
+msgstr "Les descriptions sont générées en arrière-plan : %1$d sur %2$d rédigées. Rechargez la page pour voir la progression."
+
+#. translators: 1: descriptions written, 2: focus topics of this run
+#: src/Focus/DescribeNow.php:224
+#, php-format
+msgid "The last run stopped early: %1$d of %2$d descriptions written."
+msgstr "La dernière exécution s’est arrêtée avant la fin : %1$d descriptions sur %2$d rédigées."
+
+#. translators: 1: descriptions written, 2: focus topics of this run
+#: src/Focus/DescribeNow.php:227
+#, php-format
+msgid "Last run finished: %1$d of %2$d descriptions written."
+msgstr "Dernière exécution terminée : %1$d descriptions sur %2$d rédigées."
+
+#: src/Focus/DescribeNow.php:229
+msgid "Generate descriptions now"
+msgstr "Générer les descriptions maintenant"
+
+#: src/Focus/DescribeNow.php:231
+msgid "To use this button, switch on the automatic descriptions and save."
+msgstr "Pour utiliser ce bouton, activez les descriptions automatiques et enregistrez."
+
+#. translators: %d: number of focus topics
+#: src/Focus/DescribeNow.php:234
+#, php-format
+msgid "Focus topics to describe: %d, one AI call each. Text marked as written by hand stays; other descriptions are replaced."
+msgstr "Dossiers à décrire : %d, un appel à l’IA pour chacun. Le texte marqué comme écrit à la main est conservé ; les autres descriptions sont remplacées."
+
+#: src/Focus/DescribeNow.php:236
+msgid "No focus topic is waiting: each is switched off, written by hand, without posts or already generated today."
+msgstr "Aucun dossier en attente : chacun est désactivé, rédigé à la main, sans article ou déjà généré aujourd’hui."
+
 #: src/Focus/Focus.php:57
 msgid "Add focus topic"
 msgstr "Ajouter un dossier thématique"
@@ -5586,58 +5711,105 @@ msgstr "Modifier le dossier thématique"
 
 #: src/Focus/Focus.php:59
 #: src/Frontend/HeaderItems/HeaderSearch.php:96
-#: assets/home-feed-block.js:108
+#: assets/home-feed-block.js:126
 msgid "All focus topics"
 msgstr "Tous les dossiers thématiques"
 
-#: src/Focus/Focus.php:105
+#: src/Focus/Focus.php:107
 msgid "Image (address)"
 msgstr "Image (adresse)"
 
-#: src/Focus/Focus.php:106
-#: src/Focus/Reassign.php:535
-#: src/Focus/Reassign.php:542
+#: src/Focus/Focus.php:108
+#: src/Focus/Reassign.php:541
+#: src/Focus/Reassign.php:555
 msgid "From"
 msgstr "Du"
 
-#: src/Focus/Focus.php:107
-#: src/Focus/Reassign.php:535
-#: src/Focus/Reassign.php:543
+#: src/Focus/Focus.php:109
+#: src/Focus/Reassign.php:542
+#: src/Focus/Reassign.php:557
 msgid "To"
 msgstr "Au"
 
-#: src/Focus/Focus.php:109
+#: src/Focus/Focus.php:111
 #: src/Focus/Proposals.php:730
 msgid "Keyword rules"
 msgstr "Règles de mots-clés"
 
-#: src/Focus/Focus.php:110
+#: src/Focus/Focus.php:112
 msgid "AI assignment"
 msgstr "Affectation par l’IA"
 
-#: src/Focus/Focus.php:128
+#: src/Focus/Focus.php:113
+msgid "Automatic description"
+msgstr "Description automatique"
+
+#: src/Focus/Focus.php:114
+msgid "Description by hand"
+msgstr "Description manuelle"
+
+#: src/Focus/Focus.php:130
+#: src/Focus/Page.php:166
+#: src/Focus/Reassign.php:553
+msgid "running"
+msgstr "en cours"
+
+#: src/Focus/Focus.php:130
+#: src/Focus/Page.php:166
+#: src/Focus/Reassign.php:553
+msgid "closed"
+msgstr "clos"
+
+#: src/Focus/Focus.php:132
 msgid "One keyword per line. Posts with one of these keywords (or an alias from the keyword aliases) join this focus topic when they are published, within the period. Existing posts: see the tab Focus topics in the settings."
 msgstr "Un mot-clé par ligne. Les articles contenant l’un de ces mots-clés (ou un alias des alias de mots-clés) rejoignent ce dossier thématique à leur publication, dans la période indiquée. Articles existants : voir l’onglet Dossiers thématiques dans les réglages."
 
-#: src/Focus/Focus.php:130
+#: src/Focus/Focus.php:134
 msgid "assign automatically"
 msgstr "affecter automatiquement"
 
-#: src/Focus/Focus.php:130
+#: src/Focus/Focus.php:134
 msgid "The AI suggests posts for a running focus topic while it checks them (no extra AI call). By default suggestions wait for your confirmation in the settings tab Focus topics; with this option they are assigned at once."
 msgstr "L’IA suggère des articles pour un dossier thématique en cours pendant qu’elle les vérifie (sans appel d’IA supplémentaire). Par défaut, les suggestions attendent votre confirmation dans l’onglet Dossiers thématiques des réglages ; avec cette option, elles sont affectées immédiatement."
 
-#: src/Focus/Focus.php:295
+#: src/Focus/Focus.php:136
+msgid "update automatically when new posts arrive"
+msgstr "mettre à jour automatiquement à l’arrivée de nouveaux articles"
+
+#: src/Focus/Focus.php:136
+msgid "At most one new description per day, and only when new posts were assigned since the last one. The description is written from the titles and short summaries of the latest posts."
+msgstr "Au plus une nouvelle description par jour, et seulement lorsque de nouveaux articles ont été attribués depuis la dernière. La description est rédigée à partir des titres et des courts résumés des derniers articles."
+
+#: src/Focus/Focus.php:138
+msgid "keep the description as written"
+msgstr "conserver la description telle qu’écrite"
+
+#: src/Focus/Focus.php:138
+msgid "A description changed by hand is protected automatically. Clear this option to let the automatic description take over again."
+msgstr "Une description modifiée à la main est protégée automatiquement. Décochez cette option pour que la description automatique reprenne la main."
+
+#: src/Focus/Focus.php:307
 msgid "Assign existing posts to focus topics"
 msgstr "Affecter les articles existants aux dossiers thématiques"
 
-#: src/Focus/Focus.php:296
+#: src/Focus/Focus.php:308
 msgid "Applies the keyword rules of all focus topics to existing posts. Nothing is removed. The preview counts the assignments that would be added."
 msgstr "Applique les règles de mots-clés de tous les dossiers thématiques aux articles existants. Rien n’est retiré. L’aperçu compte les affectations qui seraient ajoutées."
 
+#. translators: %d: number of reports of a focus topic.
+#. translators: %d: number of reports
+#: src/Focus/FocusList.php:277
+#: src/Focus/Page.php:173
+#: src/Frontend/HeaderItems/FocusSelect.php:86
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] "%d article"
+msgstr[1] "%d articles"
+
 #: src/Focus/Menu.php:184
 #: src/Focus/Menu.php:192
-#: assets/focus-block.js:145
+#: assets/focus-block.js:156
 msgid "Running focus topics"
 msgstr "Dossiers thématiques en cours"
 
@@ -5650,7 +5822,7 @@ msgid "Add to menu"
 msgstr "Ajouter au menu"
 
 #. translators: %d: number of events
-#: src/Focus/Page.php:172
+#: src/Focus/Page.php:171
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -5658,17 +5830,12 @@ msgstr[0] "%d événement"
 msgstr[1] "%d événements"
 
 #. translators: %s: claims backed, e.g. 12/15
-#: src/Focus/Page.php:177
+#: src/Focus/Page.php:176
 #, php-format
 msgid "claims backed: %s"
 msgstr "affirmations étayées : %s"
 
-#: src/Focus/Page.php:222
-#: src/Publish/ImageRepair.php:870
-msgid "Period"
-msgstr "Période"
-
-#: src/Focus/Page.php:305
+#: src/Focus/Page.php:326
 msgid "Open the focus topic page"
 msgstr "Ouvrir la page du dossier thématique"
 
@@ -5717,7 +5884,7 @@ msgid "Create"
 msgstr "Créer"
 
 #: src/Focus/Proposals.php:736
-#: src/Focus/Suggest.php:214
+#: src/Focus/Suggest.php:216
 msgid "Reject"
 msgstr "Rejeter"
 
@@ -5725,55 +5892,55 @@ msgstr "Rejeter"
 msgid "The focus topic no longer exists."
 msgstr "Le dossier thématique n’existe plus."
 
-#: src/Focus/Reassign.php:531
+#: src/Focus/Reassign.php:533
 msgid "Check existing posts with AI"
 msgstr "Vérifier les articles existants avec l’IA"
 
-#: src/Focus/Reassign.php:532
+#: src/Focus/Reassign.php:534
 msgid "Asks the AI for each existing post of the period whether it belongs to the focus topic. This costs money, so it only runs after you confirm the preview. Hits wait for your confirmation under \"Suggestions of the AI\" (or are assigned at once if the focus topic is set to assign automatically). Nothing is removed. Posts already assigned, queued, rejected or checked are skipped."
 msgstr "Demande à l’IA, pour chaque article existant de la période, s’il appartient au dossier thématique. Cela coûte de l’argent ; la vérification ne démarre donc qu’après confirmation de l’aperçu. Les résultats attendent votre confirmation sous « Suggestions de l’IA » (ou sont attribués immédiatement si le dossier thématique est réglé sur l’attribution automatique). Rien n’est supprimé. Les articles déjà attribués, en file d’attente, rejetés ou vérifiés sont ignorés."
 
-#: src/Focus/Reassign.php:535
-#: src/Focus/Reassign.php:544
+#: src/Focus/Reassign.php:543
+#: src/Focus/Reassign.php:559
 msgid "Upper limit"
 msgstr "Limite supérieure"
 
-#: src/Focus/Reassign.php:545
+#: src/Focus/Reassign.php:565
 msgid "Check existing posts with AI (preview)"
 msgstr "Vérifier les articles existants avec l’IA (aperçu)"
 
-#: src/Focus/Reassign.php:560
+#: src/Focus/Reassign.php:581
 msgid "running in the background"
 msgstr "en cours en arrière-plan"
 
-#: src/Focus/Reassign.php:561
+#: src/Focus/Reassign.php:582
 msgid "paused"
 msgstr "en pause"
 
-#: src/Focus/Reassign.php:562
+#: src/Focus/Reassign.php:583
 msgid "cancelled"
 msgstr "annulé"
 
-#: src/Focus/Reassign.php:563
+#: src/Focus/Reassign.php:584
 msgid "finished"
 msgstr "terminé"
 
 #. translators: 1: focus topic slug, 2: status, 3: posts checked, 4: all posts, 5: hits
-#: src/Focus/Reassign.php:567
+#: src/Focus/Reassign.php:588
 #, php-format
 msgid "%1$s: %2$s. %3$d of %4$d posts checked, %5$d hits."
 msgstr "%1$s : %2$s. %3$d articles sur %4$d vérifiés, %5$d résultats."
 
-#: src/Focus/Reassign.php:580
+#: src/Focus/Reassign.php:601
 msgid "Dismiss"
 msgstr "Ignorer"
 
-#: src/Focus/Reassign.php:595
+#: src/Focus/Reassign.php:616
 msgid "Nothing to check: no post of the period is left that was not assigned, queued, rejected or checked."
 msgstr "Rien à vérifier : il ne reste aucun article de la période qui n’ait pas été attribué, mis en file d’attente, rejeté ou vérifié."
 
 #. translators: %s: USD
-#: src/Focus/Reassign.php:599
+#: src/Focus/Reassign.php:620
 #: src/Publish/ImageRepair.php:897
 #: src/Publish/ImageRepair.php:931
 #: src/Publish/ImageRepair.php:967
@@ -5781,86 +5948,71 @@ msgstr "Rien à vérifier : il ne reste aucun article de la période qui n’ait
 msgid "about %s USD"
 msgstr "environ %s USD"
 
-#: src/Focus/Reassign.php:600
+#: src/Focus/Reassign.php:621
 msgid "price of the model unknown"
 msgstr "prix du modèle inconnu"
 
 #. translators: 1: focus topic slug, 2: posts to check, 3: all candidates, 4: input tokens, 5: output tokens, 6: cost, 7: model
-#: src/Focus/Reassign.php:602
+#: src/Focus/Reassign.php:623
 #, php-format
 msgid "Preview for %1$s: %2$d of %3$d candidate posts would be checked (about %4$d input and %5$d output tokens, %6$s, model %7$s)."
 msgstr "Aperçu pour %1$s : %2$d articles candidats sur %3$d seraient vérifiés (environ %4$d jetons d’entrée et %5$d de sortie, %6$s, modèle %7$s)."
 
-#: src/Focus/Reassign.php:606
+#: src/Focus/Reassign.php:627
 msgid "Start the check"
 msgstr "Lancer la vérification"
 
-#: src/Focus/Suggest.php:206
+#: src/Focus/Suggest.php:208
 msgid "Suggestions of the AI"
 msgstr "Suggestions de l’IA"
 
-#: src/Focus/Suggest.php:210
+#: src/Focus/Suggest.php:212
 msgid "Post"
 msgstr "Article"
 
-#: src/Frontend/BlocksyHome.php:53
-#: src/Frontend/BlocksyHome.php:133
-msgid "FactChecker Start Page"
-msgstr "Page d'accueil FactChecker"
-
-#: src/Frontend/BlocksyHome.php:54
-msgid "Takes effect with the Blocksy theme when the start page shows the latest posts. A static start page uses the page layout instead."
-msgstr "Prend effet avec le thème Blocksy lorsque la page d'accueil affiche les derniers articles. Une page d'accueil statique utilise à la place la mise en page de la page."
-
-#: src/Frontend/BlocksyHome.php:62
-msgid "Start Page Layout"
-msgstr "Mise en page de la page d'accueil"
-
-#: src/Frontend/BlocksyHome.php:64
-msgid "Choose what the Blocksy start page shows. \"Blog Posts\" keeps the theme listing; \"FactChecker Start Page\" replaces it with the feed [factchecker_home_feed]."
-msgstr "Choisissez ce que la page d'accueil Blocksy affiche. « Articles du blog » garde la liste du thème ; « Page d'accueil FactChecker » la remplace par le flux [factchecker_home_feed]."
-
-#: src/Frontend/BlocksyHome.php:82
+#: src/Frontend/BlocksyHome.php:55
+#: src/Frontend/BlocksyHome.php:76
 msgid "Start Page"
 msgstr "Page d'accueil"
 
-#: src/Frontend/BlocksyHome.php:103
+#: src/Frontend/BlocksyHome.php:58
+msgid "Choose what the Blocksy start page shows. \"Blog Posts\" keeps the theme listing; \"FactChecker Start Page\" replaces it with the feed [factchecker_home_feed]."
+msgstr "Choisissez ce que la page d'accueil Blocksy affiche. « Articles du blog » garde la liste du thème ; « Page d'accueil FactChecker » la remplace par le flux [factchecker_home_feed]."
+
+#: src/Frontend/BlocksyHome.php:97
 msgid "Show the feed automatically"
 msgstr "Afficher le flux automatiquement"
 
-#: src/Frontend/BlocksyHome.php:104
+#: src/Frontend/BlocksyHome.php:98
 msgid "Turn this off when you place the shortcode [factchecker_home_feed] or the block yourself."
 msgstr "Désactivez ceci si vous placez vous-même le shortcode [factchecker_home_feed] ou le bloc."
 
-#: src/Frontend/BlocksyHome.php:129
+#: src/Frontend/BlocksyHome.php:123
 msgid "Blog Posts"
 msgstr "Articles du blog"
 
-#: src/Frontend/BlocksyPost.php:56
-msgid "FactChecker Single Post"
-msgstr "Article seul FactChecker"
+#: src/Frontend/BlocksyHome.php:127
+msgid "FactChecker Start Page"
+msgstr "Page d'accueil FactChecker"
 
-#: src/Frontend/BlocksyPost.php:57
-msgid "Takes effect with the Blocksy theme on single blog posts. Pages, archives and other post types keep their theme layout."
-msgstr "Prend effet avec le thème Blocksy sur les articles de blog seuls. Les pages, archives et autres types de contenu gardent la mise en page du thème."
+#: src/Frontend/BlocksyPanel.php:35
+msgid "Start page and single post layouts for the Blocksy theme."
+msgstr "Mises en page de la page d’accueil et des articles seuls pour le thème Blocksy."
 
-#: src/Frontend/BlocksyPost.php:65
-msgid "Single Post Layout"
-msgstr "Mise en page de l'article seul"
-
-#: src/Frontend/BlocksyPost.php:67
-msgid "Choose what a single blog post shows. \"Blocksy Post\" keeps the theme layout; \"FactChecker Post\" replaces it with the plugin layout."
-msgstr "Choisissez ce qu'un article de blog seul affiche. « Article Blocksy » garde la mise en page du thème ; « Article FactChecker » la remplace par la mise en page du plugin."
-
-#: src/Frontend/BlocksyPost.php:85
+#: src/Frontend/BlocksyPost.php:58
+#: src/Frontend/BlocksyPost.php:79
 msgid "Single Post"
 msgstr "Article seul"
 
-#: src/Frontend/BlocksyPost.php:113
+#: src/Frontend/BlocksyPost.php:61
+msgid "Choose what a single blog post shows. \"Blocksy Post\" keeps the theme layout; \"FactChecker Post\" replaces it with the plugin layout."
+msgstr "Choisissez ce qu'un article de blog seul affiche. « Article Blocksy » garde la mise en page du thème ; « Article FactChecker » la remplace par la mise en page du plugin."
+
+#: src/Frontend/BlocksyPost.php:107
 msgid "Blocksy Post"
 msgstr "Article Blocksy"
 
-#: src/Frontend/BlocksyPost.php:117
+#: src/Frontend/BlocksyPost.php:111
 msgid "FactChecker Post"
 msgstr "Article FactChecker"
 
@@ -6025,7 +6177,7 @@ msgid "Heading of the focus topic choice in the header."
 msgstr "Titre du choix de dossier thématique dans l'en-tête."
 
 #: src/Frontend/HeaderItems/focus-select/options.php:20
-#: assets/focus-block.js:184
+#: assets/focus-block.js:195
 msgid "Number of topics"
 msgstr "Nombre de thèmes"
 
@@ -6034,7 +6186,7 @@ msgid "0 shows all running focus topics."
 msgstr "0 affiche tous les dossiers thématiques en cours."
 
 #: src/Frontend/HeaderItems/focus-select/options.php:29
-#: assets/focus-block.js:209
+#: assets/focus-block.js:220
 msgid "Show number of reports"
 msgstr "Afficher le nombre de rapports"
 
@@ -6688,11 +6840,21 @@ msgstr "Pourquoi il n'y a pas encore d'image IA"
 msgid "can be overruled"
 msgstr "peut être outrepassé"
 
-#: src/Publish/ImageButton.php:154
+#. translators: %s: stage name or default image
+#: src/Publish/ImageButton.php:156
+#, php-format
+msgid "Next run would take: %s"
+msgstr "La prochaine exécution prendrait : %s"
+
+#: src/Publish/ImageButton.php:161
+msgid "Last run"
+msgstr "Dernière exécution"
+
+#: src/Publish/ImageButton.php:171
 msgid "Try without overruling"
 msgstr "Essayer sans outrepasser"
 
-#: src/Publish/ImageButton.php:156
+#: src/Publish/ImageButton.php:173
 msgid "Overrule the soft reasons and try"
 msgstr "Outrepasser les motifs souples et essayer"
 
@@ -6826,101 +6988,152 @@ msgstr "aucune raison dans la vérification"
 msgid "The first %d posts are listed."
 msgstr "Les %d premiers articles sont listés."
 
-#: src/Publish/Images.php:58
-msgid "image of a source, otherwise an AI image, otherwise a Commons image, otherwise a focus image"
-msgstr "image d'une source, sinon une image IA, sinon une image Commons, sinon une image du dossier thématique"
+#: src/Publish/Images.php:62
+msgid "as in the list"
+msgstr "comme dans la liste"
 
-#: src/Publish/Images.php:59
-msgid "image of a source, otherwise a Commons image, otherwise an AI image, otherwise a focus image"
-msgstr "image d'une source, sinon une image Commons, sinon une image IA, sinon une image du dossier thématique"
+#: src/Publish/Images.php:63
+msgid "always the default image"
+msgstr "toujours l’image par défaut"
 
-#: src/Publish/Images.php:60
-msgid "image of a source only"
-msgstr "image d’une source uniquement"
-
-#: src/Publish/Images.php:61
-msgid "no featured images"
+#: src/Publish/Images.php:64
+msgid "no featured image"
 msgstr "aucune image à la une"
 
-#: src/Publish/Images.php:118
+#: src/Publish/Images.php:99
 msgid "Source image"
 msgstr "Image de la source"
 
-#: src/Publish/Images.php:121
+#: src/Publish/Images.php:102
 msgid "Focus image"
 msgstr "Image du dossier thématique"
 
-#: src/Publish/Images.php:310
+#: src/Publish/Images.php:182
+msgid "No featured images."
+msgstr "Aucune image mise en avant."
+
+#: src/Publish/Images.php:329
 msgid "Light mosaic"
 msgstr "Mosaïque claire"
 
-#: src/Publish/Images.php:311
+#: src/Publish/Images.php:330
 msgid "Network (dark)"
 msgstr "Réseau (sombre)"
 
-#: src/Publish/Images.php:312
+#: src/Publish/Images.php:331
 msgid "Convergence (dark)"
 msgstr "Convergence (sombre)"
 
-#: src/Publish/Images.php:365
+#: src/Publish/Images.php:384
 msgid "Cross-Source Fact Check: default image"
 msgstr "Cross-Source Fact Check : image par défaut"
 
-#: src/Publish/Images.php:368
+#: src/Publish/Images.php:387
 msgid "Neutral decorative image"
 msgstr "Image décorative neutre"
 
-#: src/Publish/Images.php:586
+#: src/Publish/Images.php:656
 msgid "AI-generated image:"
 msgstr "Image générée par IA :"
 
-#: src/Publish/Images.php:597
+#: src/Publish/Images.php:667
 msgid "AI-generated image, not a real photo."
 msgstr "Image générée par IA, pas une vraie photo."
 
 #. translators: %s: outlet
-#: src/Publish/Images.php:601
+#: src/Publish/Images.php:671
 #, php-format
 msgid "Image: %s (source image, copyright with the owner)"
 msgstr "Image : %s (image de la source, droits d’auteur chez le propriétaire)"
 
 #. translators: %s: focus topic
-#: src/Publish/Images.php:605
+#: src/Publish/Images.php:675
 #, php-format
 msgid "Image: %s (image of the focus topic)"
 msgstr "Image : %s (image du dossier thématique)"
 
 #. translators: %s: outlet
 #. translators: %s: focus topic
-#: src/Publish/Images.php:622
-#: src/Publish/Images.php:626
+#: src/Publish/Images.php:692
+#: src/Publish/Images.php:696
 #, php-format
 msgid "Image: %s"
 msgstr "Image : %s"
 
 #. translators: 1: author, 2: licence
-#: src/Publish/Images.php:639
+#: src/Publish/Images.php:709
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via Wikimedia Commons"
 msgstr "Image d’illustration. Photo : %1$s, %2$s, via Wikimedia Commons"
 
 #. translators: %s: author
-#: src/Publish/Images.php:649
+#: src/Publish/Images.php:719
 #, php-format
 msgid "Symbolbild: %s"
 msgstr "Image d’illustration : %s"
 
 #. translators: 1: author, 2: licence with link, 3: Wikimedia Commons with link
-#: src/Publish/Images.php:665
+#: src/Publish/Images.php:735
 #, php-format
 msgid "Symbolbild. Foto: %1$s, %2$s, via %3$s"
 msgstr "Image d’illustration. Photo : %1$s, %2$s, via %3$s"
 
-#: src/Publish/Images.php:1250
+#: src/Publish/Images.php:1083
+msgid "Person topic, no source image"
+msgstr "Sujet sur une personne, pas d’image de source"
+
+#: src/Publish/Images.php:1083
+msgid "no approved source image"
+msgstr "aucune image de source approuvée"
+
+#: src/Publish/Images.php:1109
+msgid "no search terms"
+msgstr "aucun terme de recherche"
+
+#: src/Publish/Images.php:1111
+#: src/Publish/Images.php:1207
+msgid "sensitive topic"
+msgstr "sujet sensible"
+
+#: src/Publish/Images.php:1111
+msgid "no focus image"
+msgstr "aucune image du dossier thématique"
+
+#: src/Publish/Images.php:1122
+#: src/Publish/Images.php:1151
+#: src/Publish/Images.php:1171
+msgid "download failed"
+msgstr "échec du téléchargement"
+
+#: src/Publish/Images.php:1128
+msgid "no Commons hit"
+msgstr "aucun résultat sur Commons"
+
+#: src/Publish/Images.php:1162
+msgid "AI image failed"
+msgstr "échec de l’image IA"
+
+#: src/Publish/Images.php:1204
+msgid "AI images off in this run"
+msgstr "images IA désactivées pour cette exécution"
+
+#: src/Publish/Images.php:1210
+msgid "topic not suitable for an AI image"
+msgstr "sujet inadapté à une image IA"
+
+#: src/Publish/Images.php:1213
+msgid "no image connection with key and limit left"
+msgstr "aucune connexion d’image avec clé et limite restante"
+
+#: src/Publish/Images.php:1215
+msgid "badge not available"
+msgstr "badge non disponible"
+
+#: src/Publish/Images.php:1425
 msgid "The AI mark could not be added to the image."
 msgstr "La mention IA n’a pas pu être ajoutée à l’image."
 
-#: src/Publish/Images.php:1260
+#: src/Publish/Images.php:1435
 msgid "The image service returned no usable image."
 msgstr "Le service d’images n’a renvoyé aucune image utilisable."
 
@@ -7014,18 +7227,18 @@ msgid "all sources belong to one owner"
 msgstr "toutes les sources appartiennent à un même propriétaire"
 
 #. translators: %s: check date
-#: src/Publish/Renderer.php:296
+#: src/Publish/Renderer.php:298
 #, php-format
 msgid "Date: %s"
 msgstr "Date : %s"
 
-#: src/Publish/Renderer.php:296
-#: src/Publish/Renderer.php:300
+#: src/Publish/Renderer.php:298
+#: src/Publish/Renderer.php:302
 msgid "not recorded"
 msgstr "non enregistré"
 
 #. translators: %d: number of sources
-#: src/Publish/Renderer.php:298
+#: src/Publish/Renderer.php:300
 #, php-format
 msgid "%d source"
 msgid_plural "%d sources"
@@ -7033,92 +7246,92 @@ msgstr[0] "%d source"
 msgstr[1] "%d sources"
 
 #. translators: %s: rule version
-#: src/Publish/Renderer.php:302
+#: src/Publish/Renderer.php:304
 #, php-format
 msgid "Rule version: %s"
 msgstr "Version des règles : %s"
 
-#: src/Publish/Renderer.php:304
+#: src/Publish/Renderer.php:306
 msgid "Check state"
 msgstr "État de la vérification"
 
-#: src/Publish/Renderer.php:324
+#: src/Publish/Renderer.php:326
 msgid "Automatic review of the source situation. No determination of truth. Automatic consistency and evidence check across the sources listed, not an independent determination of truth."
 msgstr "Vérification automatique de la situation des sources. Aucune détermination de la vérité. Contrôle automatique de la cohérence et des preuves entre les sources listées, sans détermination indépendante de la vérité."
 
-#: src/Publish/Renderer.php:336
+#: src/Publish/Renderer.php:338
 msgid "only teasers or metadata, no full text"
 msgstr "seulement des accroches ou des métadonnées, pas de texte intégral"
 
-#: src/Publish/Renderer.php:366
+#: src/Publish/Renderer.php:368
 msgid "Check in progress"
 msgstr "Vérification en cours"
 
 #. translators: %s: date of the check
-#: src/Publish/Renderer.php:432
+#: src/Publish/Renderer.php:434
 #, php-format
 msgid "As of: %s"
 msgstr "Au : %s"
 
-#: src/Publish/Renderer.php:633
+#: src/Publish/Renderer.php:637
 msgid "Overall rating"
 msgstr "Évaluation globale"
 
-#: src/Publish/Renderer.php:645
+#: src/Publish/Renderer.php:649
 msgid "Claims"
 msgstr "Affirmations"
 
-#: src/Publish/Renderer.php:651
+#: src/Publish/Renderer.php:655
 msgid "Outlets / independent texts"
 msgstr "Médias / textes indépendants"
 
 #. translators: 1: news agency, 2: list of outlets
-#: src/Publish/Renderer.php:656
+#: src/Publish/Renderer.php:660
 #, php-format
 msgid "Same report (%1$s): %2$s"
 msgstr "Même reportage (%1$s) : %2$s"
 
 #. translators: %s: list of outlets
-#: src/Publish/Renderer.php:659
+#: src/Publish/Renderer.php:663
 #, php-format
 msgid "Same report or shared template: %s"
 msgstr "Même reportage ou modèle commun : %s"
 
-#: src/Publish/Renderer.php:661
+#: src/Publish/Renderer.php:665
 msgid "Common origin"
 msgstr "Origine commune"
 
-#: src/Publish/Renderer.php:663
+#: src/Publish/Renderer.php:667
 msgid "Secured sources · countries"
 msgstr "Sources sécurisées · pays"
 
-#: src/Publish/Renderer.php:681
+#: src/Publish/Renderer.php:685
 msgid "Reported differently"
 msgstr "Rapporté différemment"
 
-#: src/Publish/Renderer.php:695
+#: src/Publish/Renderer.php:699
 msgid "Basis of the check:"
 msgstr "Base de la vérification :"
 
-#: src/Publish/Renderer.php:695
+#: src/Publish/Renderer.php:699
 msgid "These outlets could only be compared on that basis; no paywall was bypassed."
 msgstr "Ces médias n’ont pu être comparés que sur cette base ; aucun paywall n’a été contourné."
 
-#: src/Publish/Renderer.php:709
+#: src/Publish/Renderer.php:714
 msgid "does not mention it"
 msgstr "ne le mentionne pas"
 
-#: src/Publish/Renderer.php:711
-#: src/Publish/Renderer.php:718
+#: src/Publish/Renderer.php:716
+#: src/Publish/Renderer.php:723
 msgid "Evidence matrix"
 msgstr "Matrice des preuves"
 
-#: src/Publish/Renderer.php:712
+#: src/Publish/Renderer.php:717
 msgid "Which source supports or contradicts which claim."
 msgstr "Quelle source confirme ou contredit quelle affirmation."
 
 #. translators: %d: number of further sources
-#: src/Publish/Renderer.php:724
+#: src/Publish/Renderer.php:729
 #, php-format
 msgid "+%d more"
 msgid_plural "+%d more"
@@ -7126,37 +7339,37 @@ msgstr[0] "+%d de plus"
 msgstr[1] "+%d de plus"
 
 #. translators: 1: claim number, 2: number of quotes
-#: src/Publish/Renderer.php:787
+#: src/Publish/Renderer.php:797
 #, php-format
 msgid "Evidence for claim %1$d (%2$d)"
 msgstr "Preuves pour l’affirmation %1$d (%2$d)"
 
-#: src/Publish/Renderer.php:803
+#: src/Publish/Renderer.php:813
 msgid "Coverage"
 msgstr "Couverture"
 
-#: src/Publish/Renderer.php:804
+#: src/Publish/Renderer.php:814
 msgid "Sources are described by verifiable attributes, not by political leaning."
 msgstr "Les sources sont décrites par des attributs vérifiables, et non par leur orientation politique."
 
-#: src/Publish/Renderer.php:815
+#: src/Publish/Renderer.php:825
 msgid "Who reports"
 msgstr "Qui rapporte"
 
-#: src/Publish/Renderer.php:816
+#: src/Publish/Renderer.php:826
 msgid "Outlet"
 msgstr "Média"
 
-#: src/Publish/Renderer.php:816
+#: src/Publish/Renderer.php:826
 msgid "First report"
 msgstr "Premier article"
 
-#: src/Publish/Renderer.php:829
+#: src/Publish/Renderer.php:839
 msgid "anchor"
 msgstr "ancrage"
 
 #. translators: %d: number of further articles
-#: src/Publish/Renderer.php:835
+#: src/Publish/Renderer.php:845
 #, php-format
 msgid "+%d article"
 msgid_plural "+%d articles"
@@ -7164,7 +7377,7 @@ msgstr[0] "+%d article"
 msgstr[1] "+%d articles"
 
 #. translators: 1: outlets, 2: owner
-#: src/Publish/Renderer.php:853
+#: src/Publish/Renderer.php:863
 #, php-format
 msgid "%1$s belong to the same owner (%2$s)."
 msgstr "%1$s appartiennent au même propriétaire (%2$s)."
@@ -7542,7 +7755,7 @@ msgid "Display"
 msgstr "Affichage"
 
 #: assets/banner-block.js:12
-#: assets/focus-block.js:197
+#: assets/focus-block.js:208
 msgid "List"
 msgstr "Liste"
 
@@ -7614,95 +7827,103 @@ msgstr "Design du bloc de dossier thématique"
 msgid "Header and timeline of the events of a focus topic."
 msgstr "En-tête et chronologie des événements d’un dossier thématique."
 
-#: assets/focus-block.js:119
+#: assets/focus-block.js:120
 msgid "Slug of the focus topic"
 msgstr "Slug du dossier thématique"
 
-#: assets/focus-block.js:183
-#: assets/focus-block.js:214
+#: assets/focus-block.js:136
+msgid "Rows before the accordion"
+msgstr "Rangées avant l’accordéon"
+
+#: assets/focus-block.js:137
+msgid "0 shows all events without an accordion."
+msgstr "0 affiche tous les événements sans accordéon."
+
+#: assets/focus-block.js:194
+#: assets/focus-block.js:225
 msgid "Focus topic list"
 msgstr "Liste des thèmes"
 
-#: assets/focus-block.js:185
+#: assets/focus-block.js:196
 msgid "Order"
 msgstr "Tri"
 
-#: assets/focus-block.js:186
+#: assets/focus-block.js:197
 msgid "Most reports"
 msgstr "Le plus d'articles"
 
-#: assets/focus-block.js:187
+#: assets/focus-block.js:198
 msgid "Most recent"
 msgstr "Le plus récent"
 
-#: assets/focus-block.js:190
+#: assets/focus-block.js:201
 msgid "Topics shown"
 msgstr "Thèmes affichés"
 
-#: assets/focus-block.js:191
+#: assets/focus-block.js:202
 msgid "All topics"
 msgstr "Tous les thèmes"
 
-#: assets/focus-block.js:192
+#: assets/focus-block.js:203
 msgid "Running topics only"
 msgstr "Thèmes en cours uniquement"
 
-#: assets/focus-block.js:194
+#: assets/focus-block.js:205
 msgid "Layout"
 msgstr "Mise en page"
 
-#: assets/focus-block.js:195
+#: assets/focus-block.js:206
 msgid "Simple list"
 msgstr "Liste simple"
 
-#: assets/focus-block.js:196
+#: assets/focus-block.js:207
 msgid "Grid"
 msgstr "Grille"
 
-#: assets/focus-block.js:198
-#: assets/home-feed-block.js:60
+#: assets/focus-block.js:209
+#: assets/home-feed-block.js:63
 msgid "Cards"
 msgstr "Cartes"
 
-#: assets/focus-block.js:200
+#: assets/focus-block.js:211
 msgid "Columns (grid)"
 msgstr "Colonnes (grille)"
 
-#: assets/focus-block.js:201
-#: assets/home-feed-block.js:70
+#: assets/focus-block.js:212
+#: assets/home-feed-block.js:73
 msgid "Show picture"
 msgstr "Afficher l'image"
 
-#: assets/focus-block.js:202
+#: assets/focus-block.js:213
 msgid "Picture shape"
 msgstr "Forme de l'image"
 
-#: assets/focus-block.js:203
+#: assets/focus-block.js:214
 msgid "Wide"
 msgstr "Large"
 
-#: assets/focus-block.js:204
+#: assets/focus-block.js:215
 msgid "Square"
 msgstr "Carré"
 
-#: assets/focus-block.js:205
+#: assets/focus-block.js:216
 msgid "Round"
 msgstr "Rond"
 
-#: assets/focus-block.js:207
-#: assets/home-feed-block.js:75
+#: assets/focus-block.js:218
+#: assets/home-feed-block.js:78
 msgid "Show title"
 msgstr "Afficher le titre"
 
-#: assets/focus-block.js:208
+#: assets/focus-block.js:219
 msgid "Show subtitle (description)"
 msgstr "Afficher le sous-titre (description)"
 
-#: assets/focus-block.js:210
+#: assets/focus-block.js:221
 msgid "Show date of latest report"
 msgstr "Afficher la date du dernier rapport"
 
-#: assets/focus-block.js:215
+#: assets/focus-block.js:226
 msgid "Overview of the focus topics with pictures, titles and counters."
 msgstr "Aperçu des thèmes avec images, titres et compteurs."
 
@@ -7714,41 +7935,53 @@ msgstr "Flux de la page d'accueil"
 msgid "Rows of cards and lists with the latest reports."
 msgstr "Des rangées de cartes et de listes avec les derniers articles."
 
-#: assets/home-feed-block.js:43
+#: assets/home-feed-block.js:46
 msgid "Rows"
 msgstr "Rangées"
 
-#: assets/home-feed-block.js:45
+#: assets/home-feed-block.js:48
 msgid "Number of rows"
 msgstr "Nombre de rangées"
 
-#: assets/home-feed-block.js:52
+#: assets/home-feed-block.js:55
 msgid "Cycle of rows"
 msgstr "Cycle des rangées"
 
-#: assets/home-feed-block.js:55
+#: assets/home-feed-block.js:58
 msgid "One row per entry: cards3 for three cards, list5 for five list lines. The cycle repeats until the number of rows is reached."
 msgstr "Une entrée par rangée : cards3 pour trois cartes, list5 pour cinq lignes de liste. Le cycle se répète jusqu'au nombre de rangées atteint."
 
-#: assets/home-feed-block.js:62
+#: assets/home-feed-block.js:65
 msgid "Columns"
 msgstr "Colonnes"
 
-#: assets/home-feed-block.js:67
+#: assets/home-feed-block.js:70
 msgid "0 keeps the default look: three columns, four cards side by side."
 msgstr "0 conserve l'apparence par défaut : trois colonnes, quatre cartes côte à côte."
 
-#: assets/home-feed-block.js:80
+#: assets/home-feed-block.js:83
 msgid "Subtitle"
 msgstr "Sous-titre"
 
-#: assets/home-feed-block.js:84
+#: assets/home-feed-block.js:87
 msgid "Automatic: lists only"
 msgstr "Automatique : listes uniquement"
 
-#: assets/home-feed-block.js:90
+#: assets/home-feed-block.js:93
 msgid "Show date"
 msgstr "Afficher la date"
+
+#: assets/home-feed-block.js:98
+msgid "Show time"
+msgstr "Afficher l’heure"
+
+#: assets/home-feed-block.js:103
+msgid "Show “Created automatically”"
+msgstr "Afficher « Créé automatiquement »"
+
+#: assets/home-feed-block.js:108
+msgid "Show source and folder"
+msgstr "Afficher la source et le dossier"
 
 #: assets/keywords-block.js:4
 #: assets/keywords-block.js:35
@@ -7770,35 +8003,3 @@ msgstr "Au moins ce nombre d’articles"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Afficher le nombre d’articles"
-
-#: src/Focus/DescribeNow.php
-#, php-format
-msgid "Descriptions are being generated in the background: %1$d of %2$d written. Reload the page to see the progress."
-msgstr "Les descriptions sont générées en arrière-plan : %1$d sur %2$d rédigées. Rechargez la page pour voir la progression."
-
-#: src/Focus/DescribeNow.php
-#, php-format
-msgid "The last run stopped early: %1$d of %2$d descriptions written."
-msgstr "La dernière exécution s’est arrêtée avant la fin : %1$d descriptions sur %2$d rédigées."
-
-#: src/Focus/DescribeNow.php
-#, php-format
-msgid "Last run finished: %1$d of %2$d descriptions written."
-msgstr "Dernière exécution terminée : %1$d descriptions sur %2$d rédigées."
-
-#: src/Focus/DescribeNow.php
-msgid "Generate descriptions now"
-msgstr "Générer les descriptions maintenant"
-
-#: src/Focus/DescribeNow.php
-msgid "To use this button, switch on the automatic descriptions and save."
-msgstr "Pour utiliser ce bouton, activez les descriptions automatiques et enregistrez."
-
-#: src/Focus/DescribeNow.php
-#, php-format
-msgid "Focus topics to describe: %d, one AI call each. Text marked as written by hand stays; other descriptions are replaced."
-msgstr "Dossiers à décrire : %d, un appel à l’IA pour chacun. Le texte marqué comme écrit à la main est conservé ; les autres descriptions sont remplacées."
-
-#: src/Focus/DescribeNow.php
-msgid "No focus topic is waiting: each is switched off, written by hand, without posts or already generated today."
-msgstr "Aucun dossier en attente : chacun est désactivé, rédigé à la main, sans article ou déjà généré aujourd’hui."
