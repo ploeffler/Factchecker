@@ -233,7 +233,9 @@ final class Proposals {
 	}
 
 	/**
-	 * JSON schema of the answer.
+	 * JSON schema of the answer. The provider's structured output accepts no
+	 * length limits such as maxItems or minItems, so the limits (five proposals,
+	 * eight rules) are named in the prompt and enforced in parse() instead.
 	 *
 	 * @param array<int,array<string,mixed>> $clusters Candidates.
 	 * @return array<string,mixed>
@@ -243,9 +245,8 @@ final class Proposals {
 			'type'                 => 'object',
 			'properties'           => array(
 				'proposals' => array(
-					'type'     => 'array',
-					'maxItems' => self::MAX_PROPOSALS,
-					'items'    => array(
+					'type'  => 'array',
+					'items' => array(
 						'type'                 => 'object',
 						'properties'           => array(
 							'country' => array(
@@ -255,9 +256,8 @@ final class Proposals {
 							'name'    => array( 'type' => 'string' ),
 							'reason'  => array( 'type' => 'string' ),
 							'rules'   => array(
-								'type'     => 'array',
-								'maxItems' => self::MAX_RULES,
-								'items'    => array( 'type' => 'string' ),
+								'type'  => 'array',
+								'items' => array( 'type' => 'string' ),
 							),
 						),
 						'required'             => array( 'country', 'name', 'reason', 'rules' ),

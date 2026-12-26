@@ -252,9 +252,44 @@ final class FocusProposalsTest extends TestCase {
 
 	public function test_schema_allows_only_candidate_countries_and_five_proposals(): void {
 		$schema = Proposals::schema( array( $this->cluster( 1, 1, 'Österreich', 'A' ), $this->cluster( 2, 2, 'Deutschland', 'B' ) ) );
-		$this->assertSame( Proposals::MAX_PROPOSALS, $schema['properties']['proposals']['maxItems'] );
 		$this->assertSame( array( 'Österreich', 'Deutschland' ), $schema['properties']['proposals']['items']['properties']['country']['enum'] );
 		$this->assertContains( 'rules', $schema['properties']['proposals']['items']['required'] );
+	}
+
+	public function test_schema_uses_no_length_keywords_the_structured_output_rejects(): void {
+		$unsupported = array( 'maxItems', 'minItems', 'uniqueItems', 'minLength', 'maxLength', 'minimum', 'maximum', 'pattern' );
+		$found       = array();
+		$walk        = static function ( $node ) use ( &$walk, &$found, $unsupported ): void {
+			if ( ! is_array( $node ) ) {
+				return;
+			}
+			foreach ( $node as $key => $value ) {
+				if ( in_array( $key, $unsupported, true ) ) {
+					$found[] = (string) $key;
+				}
+				$walk( $value );
+			}
+		};
+		$walk( Proposals::schema( array( $this->cluster( 1, 1, 'Österreich', 'A' ) ) ) );
+		$this->assertSame( array(), $found );
+	}
+
+	public function test_parse_enforces_five_proposals_and_eight_rules_without_schema_limits(): void {
+		$clusters = array( $this->cluster( 1, 1, 'Österreich', 'Bahnstreik' ) );
+		$items    = array();
+		for ( $i = 1; $i <= 7; $i++ ) {
+			$items[] = array(
+				'country' => 'Österreich',
+				'name'    => 'Thema ' . $i,
+				'reason'  => 'A',
+				'rules'   => array_map( static fn( int $r ): string => 'Regel ' . $i . '-' . $r, range( 1, 12 ) ),
+			);
+		}
+		$proposals = Proposals::parse( $this->answer( $items ), $clusters );
+		$this->assertCount( Proposals::MAX_PROPOSALS, $proposals );
+		foreach ( $proposals as $proposal ) {
+			$this->assertCount( Proposals::MAX_RULES, $proposal['rules'] );
+		}
 	}
 
 	public function test_generate_caches_identical_requests_and_asks_once(): void {
