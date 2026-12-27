@@ -99,10 +99,25 @@ final class ConnectorSourceTest extends TestCase {
 		$this->answers['tavily-search'] = "Title: Budget approved\nURL: https://news.example/budget\nContent: The council voted.\n\nTitle: Local\nURL: http://127.0.0.1/x\nContent: no\n\nTitle: Second\nURL: https://other.example/b2\nContent: More.";
 		$this->assertTrue( Providers::available( 'search' ) );
 		$rows = Providers::search( 'budget', array( 'include_domains' => array( 'news.example' ) ) );
-		$this->assertSame( array( 'https://news.example/budget', 'https://other.example/b2' ), array_column( $rows, 'url' ), 'private addresses are dropped' );
+		$this->assertSame( array( 'https://news.example/budget' ), array_column( $rows, 'url' ), 'hits outside the asked domains are dropped' );
 		$this->assertSame( 'Budget approved', $rows[0]['title'] );
 		$this->assertSame( array( 'query' => 'budget', 'max_results' => 8, 'include_domains' => array( 'news.example' ) ), $this->calls[0]['arguments'] );
 		$this->assertSame( 'tavily-search', $this->calls[0]['name'] );
+	}
+
+	public function test_search_without_domains_keeps_public_hits_of_any_site(): void {
+		$this->connector();
+		$this->answers['tavily-search'] = "Title: One\nURL: https://news.example/a\n\nTitle: Local\nURL: http://127.0.0.1/x\n\nTitle: Two\nURL: https://other.example/b";
+		$this->assertSame( array( 'https://news.example/a', 'https://other.example/b' ), array_column( Providers::search( 'x' ), 'url' ) );
+	}
+
+	public function test_search_keeps_subdomains_and_paths_of_the_asked_domain_only(): void {
+		$this->connector();
+		$this->answers['tavily-search'] = "Title: Sub\nURL: https://press.news.example/it/a\n\nTitle: Look alike\nURL: https://fakenews.example/it/b\n\nTitle: In query\nURL: https://other.example/?u=news.example/it/\n\nTitle: Other path\nURL: https://www.news.example/en/c";
+		$urls = array_column( (array) Providers::search( 'x', array( 'include_domains' => array( 'www.news.example' ) ) ), 'url' );
+		$this->assertSame( array( 'https://press.news.example/it/a', 'https://www.news.example/en/c' ), $urls );
+		$urls = array_column( (array) Providers::search( 'x', array( 'include_domains' => array( 'news.example/it/' ) ) ), 'url' );
+		$this->assertSame( array( 'https://press.news.example/it/a' ), $urls );
 	}
 
 	public function test_search_reads_json_lists(): void {

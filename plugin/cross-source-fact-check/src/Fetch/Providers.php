@@ -16,6 +16,7 @@ use Factchecker\Connections\Repository;
 use Factchecker\Fetch\Drivers\Apify;
 use Factchecker\Fetch\Drivers\Tavily;
 use Factchecker\Fetch\Drivers\Yep;
+use Factchecker\Sources\Listing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -77,7 +78,12 @@ final class Providers {
 	 * @return array<int,array{url:string,title:string,text:string,published:int}>|null Null when unavailable or failed.
 	 */
 	public static function search( string $query, array $options = array() ): ?array {
-		$found = ConnectorSource::search( $query, $options );
+		$domains = (array) ( $options['include_domains'] ?? array() );
+		$found   = ConnectorSource::search( $query, $options );
+		if ( $found ) {
+			// A connector without a domain filter answers with hits from anywhere.
+			$found = self::within( $found, $domains );
+		}
 		if ( $found ) {
 			return $found;
 		}
@@ -87,10 +93,46 @@ final class Providers {
 			}
 			$data = self::run( $c, static fn( Connection $x ): array => Yep::search( $x, $query, $options ), 0.001, array( Yep::class, 'cost' ) );
 			if ( is_array( $data ) ) {
-				return self::parse_search( $data );
+				return self::within( self::parse_search( $data ), $domains );
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Keeps the hits that lie in the asked domains, so that no foreign page is
+	 * stored as a report of a source.
+	 *
+	 * @param array<int,array{url:string,title:string,text:string,published:int}> $rows    Hits.
+	 * @param array<int,mixed>                                                    $domains Domains or address patterns; empty for any.
+	 * @return array<int,array{url:string,title:string,text:string,published:int}>
+	 */
+	private static function within( array $rows, array $domains ): array {
+		$domains = array_filter( array_map( static fn( $d ): string => trim( (string) $d ), $domains ) );
+		if ( ! $domains ) {
+			return $rows;
+		}
+		return array_values(
+			array_filter(
+				$rows,
+				static function ( array $row ) use ( $domains ): bool {
+					$host = Url::host( $row['url'] );
+					foreach ( $domains as $pattern ) {
+						$domain = (string) preg_replace( '#^(https?://)?(\*\.)?(www\.)?#i', '', $pattern );
+						// A domain, optionally with a path: the host has to match it, whatever the address contains.
+						if ( preg_match( '#^([a-z0-9-]+(?:\.[a-z0-9-]+)+)(/.*)?$#i', $domain, $m ) ) {
+							$want = strtolower( $m[1] );
+							if ( ( $host === $want || str_ends_with( $host, '.' . $want ) ) && Listing::matches( $row['url'], $m[2] ?? '' ) ) {
+								return true;
+							}
+						} elseif ( Listing::matches( $row['url'], $pattern ) ) {
+							return true;
+						}
+					}
+					return false;
+				}
+			)
+		);
 	}
 
 	/**
