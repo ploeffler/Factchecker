@@ -16,6 +16,8 @@ use Factchecker\AI\Connectors;
 use Factchecker\AI\OpenAI;
 use Factchecker\AI\OpenAICompatible;
 use Factchecker\AI\OpenHands;
+use Factchecker\Api\Jobs;
+use Factchecker\Connections\CallerUsage;
 use Factchecker\Mirror\Display;
 use Factchecker\Mirror\Pickup;
 use Factchecker\Mirror\Puller;
@@ -935,7 +937,88 @@ final class ConnectionsPage {
 				self::render_cost_table( __( 'Connectors', 'cross-source-fact-check' ), $groups['other'] );
 				?>
 			<?php endif; ?>
+			<?php
+			self::render_callers();
+			self::render_jobs();
+			?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Calls of other plugins over the AI connections and jobs, per plugin.
+	 */
+	private static function render_callers(): void {
+		$month = CallerUsage::totals( 30 );
+		if ( ! $month ) {
+			return;
+		}
+		$today = CallerUsage::totals( 1 );
+		$week  = CallerUsage::totals( 7 );
+		?>
+		<h2><?php esc_html_e( 'Use by other plugins', 'cross-source-fact-check' ); ?></h2>
+		<table class="widefat striped fc-costs">
+			<thead>
+				<tr>
+					<th scope="col"><?php esc_html_e( 'Plugin', 'cross-source-fact-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Used today', 'cross-source-fact-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Last 7 days', 'cross-source-fact-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Last 30 days', 'cross-source-fact-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Cost 30 days (USD)', 'cross-source-fact-check' ); ?></th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php foreach ( $month as $caller => $row ) : ?>
+					<tr>
+						<td><?php echo esc_html( $caller ); ?></td>
+						<td><?php echo esc_html( self::num( (float) ( $today[ $caller ]['calls'] ?? 0 ) ) ); ?></td>
+						<td><?php echo esc_html( self::num( (float) ( $week[ $caller ]['calls'] ?? 0 ) ) ); ?></td>
+						<td><?php echo esc_html( self::num( (float) $row['calls'] ) ); ?></td>
+						<td><?php echo self::cost_money( (float) $row['usd'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+		<?php
+	}
+
+	/**
+	 * The newest jobs of other plugins.
+	 */
+	private static function render_jobs(): void {
+		$jobs = Jobs::recent( 20 );
+		if ( ! $jobs ) {
+			return;
+		}
+		$states = array(
+			Jobs::QUEUED    => __( 'queued', 'cross-source-fact-check' ),
+			Jobs::RUNNING   => __( 'running', 'cross-source-fact-check' ),
+			Jobs::DONE      => __( 'done', 'cross-source-fact-check' ),
+			Jobs::FAILED    => __( 'failed', 'cross-source-fact-check' ),
+			Jobs::CANCELLED => __( 'cancelled', 'cross-source-fact-check' ),
+		);
+		?>
+		<h2><?php esc_html_e( 'Jobs of other plugins', 'cross-source-fact-check' ); ?></h2>
+		<table class="widefat striped">
+			<thead>
+				<tr>
+					<th scope="col"><?php esc_html_e( 'Job', 'cross-source-fact-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Plugin', 'cross-source-fact-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'State', 'cross-source-fact-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Progress', 'cross-source-fact-check' ); ?></th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php foreach ( $jobs as $job ) : ?>
+					<tr>
+						<td><?php echo esc_html( $job['id'] . ' · ' . wp_date( 'j.n.Y H:i', (int) $job['created'] ) ); ?></td>
+						<td><?php echo esc_html( (string) $job['caller'] ); ?></td>
+						<td><?php echo esc_html( trim( ( $states[ $job['status'] ] ?? $job['status'] ) . ' ' . $job['error'] . $job['note'] ) ); ?></td>
+						<td><?php echo esc_html( (int) ( $job['progress']['percent'] ?? 0 ) . ' %' ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
 		<?php
 	}
 

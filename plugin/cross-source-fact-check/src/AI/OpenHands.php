@@ -23,6 +23,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class OpenHands extends Base {
 
+	use OpenHandsJobs;
+
 	public const OPT_SANDBOX      = 'factchecker_openhands_sandbox_id';
 	public const OPT_CONVERSATION = 'factchecker_openhands_conversation_id';
 	public const OPT_UI_URL       = 'factchecker_openhands_ui_url';

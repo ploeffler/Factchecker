@@ -13,6 +13,14 @@ foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 
 	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'fc_' . $factchecker_table ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed table names.
 }
 delete_option( 'factchecker_db_version' );
+delete_option( 'factchecker_api_usage' );
+foreach ( (array) get_option( 'factchecker_jobs', array() ) as $factchecker_job ) {
+	wp_clear_scheduled_hook( 'factchecker_job_tick', array( (string) $factchecker_job ) );
+	delete_option( 'factchecker_job_' . $factchecker_job );
+	delete_option( 'factchecker_job_' . $factchecker_job . '_used' );
+	delete_option( 'factchecker_job_' . $factchecker_job . '_lock' );
+}
+delete_option( 'factchecker_jobs' );
 delete_option( 'factchecker_last_fetch_summary' );
 delete_option( 'factchecker_last_group_summary' );
 delete_option( 'factchecker_last_check_summary' );

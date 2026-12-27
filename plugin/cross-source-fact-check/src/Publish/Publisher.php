@@ -574,6 +574,7 @@ final class Publisher {
 			update_post_meta( $previous, '_fc_next_post', $post_id );
 		}
 		Store::save_event( $event_id, array( 'post_id' => $post_id ) );
+		\Factchecker\Api\Hooks::saved( $event_id, $post_id, $existing_post );
 		return $action;
 	}
 
