@@ -67,11 +67,16 @@ final class Grouper {
 		$decisions = Store::decisions();
 		$judged    = self::judge( $articles, $decisions, $now );
 		$decisions = $judged['decisions'] + $decisions;
-		$groups    = ( new EventMatcher( $decisions, (bool) get_option( self::CROSS_OPTION, true ) ) )->grouping( $articles );
+		$cross     = (bool) get_option( self::CROSS_OPTION, true );
+		$groups    = ( new EventMatcher( $decisions, $cross ) )->grouping( $articles );
+		$posted    = Store::posted_events( array_column( $articles, 'event_id' ) );
+		$merge     = self::judge_events( $groups, $decisions, $posted, $now, $cross );
+		$count     = count( $groups );
+		$groups    = EventMerger::merge( $groups, $merge['decisions'] + $decisions, $posted );
 		$events    = 0;
 		$touched   = array();
 		foreach ( $groups as $group ) {
-			$touched[] = self::save_group( $group, $now );
+			$touched[] = self::save_group( $group, $posted, $now );
 			++$events;
 		}
 		Store::refresh_event_stats( $touched );
@@ -82,9 +87,10 @@ final class Grouper {
 			'at'       => $now,
 			'articles' => count( $articles ),
 			'events'   => $events,
-			'judged'   => count( $judged['decisions'] ),
+			'judged'   => count( $judged['decisions'] ) + count( $merge['decisions'] ),
+			'merged'   => $count - count( $groups ),
 			'alerts'   => $alerts['assigned'],
-			'error'    => $judged['error'],
+			'error'    => $judged['error'] ?: $merge['error'],
 		);
 		update_option( 'factchecker_last_group_summary', $summary, false );
 		RunLog::record( 'group', $summary );
@@ -130,6 +136,41 @@ final class Grouper {
 	}
 
 	/**
+	 * Lets the model decide whether two whole events are the same one.
+	 *
+	 * @param array<int,array<int,array<string,mixed>>> $groups    Events of this run.
+	 * @param array<string,bool>                        $decisions Known decisions.
+	 * @param int[]                                     $posted    Ids of events that have a post.
+	 * @param int                                       $now       Current time.
+	 * @param bool                                      $cross     Compare reports in different languages.
+	 * @return array{decisions:array<string,bool>,error:string}
+	 */
+	private static function judge_events( array $groups, array $decisions, array $posted, int $now, bool $cross ): array {
+		$none = array(
+			'decisions' => array(),
+			'error'     => '',
+		);
+		if ( ! get_option( 'factchecker_pair_judge', true ) || 0 === (int) get_option( 'factchecker_pair_max', PairJudge::MAX_PAIRS ) ) {
+			return $none;
+		}
+		$candidates = EventMerger::candidates( $groups, $decisions, $posted, $now, $cross );
+		if ( ! $candidates ) {
+			return $none;
+		}
+		try {
+			$provider = \Factchecker\AI\Base::tiered( Registry::make(), 'routine' );
+		} catch ( AiException $e ) {
+			return array(
+				'decisions' => array(),
+				'error'     => $e->getMessage(),
+			);
+		}
+		$result = EventMerger::judge( $provider, $candidates );
+		Store::save_decisions( $result['decisions'], $provider::id() );
+		return $result;
+	}
+
+	/**
 	 * Headline of an event in the target language, never in a foreign one.
 	 *
 	 * A report in the target language comes first (no AI call). Otherwise an earlier
@@ -162,16 +203,16 @@ final class Grouper {
 	}
 
 	/**
-	 * Stores one group as an event. The group keeps the smallest event id
-	 * among its members, so an event and its later post stay the same.
+	 * Stores one group as an event. The group keeps the event id that has a post,
+	 * else the smallest among its members, so an event and its post stay the same.
 	 *
-	 * @param array<int,array<string,mixed>> $group Articles of one event.
-	 * @param int                            $now   Current time.
+	 * @param array<int,array<string,mixed>> $group  Articles of one event.
+	 * @param int[]                          $posted Ids of events that have a post.
+	 * @param int                            $now    Current time.
 	 * @return int Event id.
 	 */
-	private static function save_group( array $group, int $now ): int {
-		$existing = array_filter( array_map( static fn( array $a ): int => (int) $a['event_id'], $group ) );
-		$event_id = $existing ? min( $existing ) : 0;
+	private static function save_group( array $group, array $posted, int $now ): int {
+		$event_id = EventMerger::event_id( $group, $posted );
 		$ages     = array_map( array( EventMatcher::class, 'age' ), $group );
 		$oldest   = $group[ array_search( min( $ages ), $ages, true ) ];
 		$row      = array(
