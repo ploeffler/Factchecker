@@ -8028,3 +8028,25 @@ msgstr "Bent tiek įrašų"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Rodyti įrašų skaičių"
+
+#: src/Publish/StoryRepair.php
+msgid "Merge posts about the same story"
+msgstr "Sujungti įrašus apie tą pačią naujieną"
+
+#: src/Publish/StoryRepair.php
+msgid "Compares the posts of the last 72 hours; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one."
+msgstr "Palygina pastarųjų 72 valandų įrašus; DI nusprendžia, ar du praneša apie tą patį įvykį (peržiūra naudoja DI kreditus). Senesnis įrašas lieka, naujesnis perkeliamas į šiukšlinę, o jo adresas veda į senesnį."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "Stays: %1$s. Goes to the trash: %2$s."
+msgstr "Lieka: %1$s. Į šiukšlinę: %2$s."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "The AI could not be asked: %s"
+msgstr "Nepavyko paklausti DI: %s"
+
+#: src/Publish/StoryRepair.php
+msgid "Not all posts were compared yet. Run the preview again."
+msgstr "Dar ne visi įrašai palyginti. Paleiskite peržiūrą dar kartą."

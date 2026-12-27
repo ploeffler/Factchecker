@@ -8003,3 +8003,25 @@ msgstr "Τουλάχιστον τόσα άρθρα"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Εμφάνιση του αριθμού άρθρων"
+
+#: src/Publish/StoryRepair.php
+msgid "Merge posts about the same story"
+msgstr "Συγχώνευση άρθρων για την ίδια είδηση"
+
+#: src/Publish/StoryRepair.php
+msgid "Compares the posts of the last 72 hours; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one."
+msgstr "Συγκρίνει τα άρθρα των τελευταίων 72 ωρών· η ΤΝ αποφασίζει αν δύο αναφέρουν το ίδιο γεγονός (η προεπισκόπηση χρησιμοποιεί μονάδες ΤΝ). Το παλαιότερο άρθρο μένει, το νεότερο πηγαίνει στον κάδο και η διεύθυνσή του οδηγεί στο παλαιότερο."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "Stays: %1$s. Goes to the trash: %2$s."
+msgstr "Μένει: %1$s. Πηγαίνει στον κάδο: %2$s."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "The AI could not be asked: %s"
+msgstr "Δεν ήταν δυνατή η ερώτηση στην ΤΝ: %s"
+
+#: src/Publish/StoryRepair.php
+msgid "Not all posts were compared yet. Run the preview again."
+msgstr "Δεν έχουν συγκριθεί ακόμη όλα τα άρθρα. Εκτελέστε ξανά την προεπισκόπηση."
