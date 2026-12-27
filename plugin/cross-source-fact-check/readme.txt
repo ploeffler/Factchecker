@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,12 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.9 =
+* Fixed: one story in sources of different languages no longer appears as two posts. The titles of the events are compared as well, both in the normal run and in the repair tool.
+* Fixed: feeds are fetched under the plugin's own name, so that servers which refuse WordPress's default user agent answer. Feeds that are dead are disabled in the source lists.
+* Fixed: hits of a news search outside the requested domains are dropped.
+* New: 18 public broadcasters in Austria, Germany and Switzerland in the broadcaster list, with a usage note per feed.
 
 = 2.0.8 =
 * New: the repair tool "Merge posts about the same story" compares the posts of the last 72 hours. The older post stays, the newer one goes to the trash and its address leads to the older one.
@@ -389,6 +395,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.9 =
+A patch release: fewer duplicate posts across languages, repaired feeds and more public broadcasters. No setting changes.
 
 = 2.0.8 =
 A patch release: a repair tool merges existing duplicate posts. No setting changes.
