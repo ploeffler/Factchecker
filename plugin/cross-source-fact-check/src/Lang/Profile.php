@@ -64,7 +64,7 @@ final class Profile {
 				'articles'    => 'der|dem|den|die|das|einem|einer',
 				'place_kind'  => 'Bezirk|Stadt',
 				'upper'       => 'A-ZÄÖÜ',
-				'generic'     => array( 'unfall', 'zugunglück', 'erdbeben', 'angriff', 'regierung', 'polizei', 'bericht', 'meldung', 'eilmeldung', 'breaking', 'live', 'krankenhaus', 'untersuchungshaft' ),
+				'generic'     => array( 'unfall', 'zugunglück', 'erdbeben', 'angriff', 'regierung', 'polizei', 'bericht', 'meldung', 'eilmeldung', 'breaking', 'live', 'krankenhaus', 'untersuchungshaft', 'folge', 'protesten', 'nahen osten' ),
 			),
 			'en' => array(
 				'stop'        => array( 'the', 'a', 'an', 'and', 'or', 'but', 'with', 'from', 'for', 'into', 'onto', 'after', 'before', 'over', 'against', 'about', 'was', 'were', 'will', 'been', 'being', 'is', 'are', 'has', 'have', 'had', 'its', 'their', 'his', 'her', 'not', 'more', 'new', 'says', 'said', 'say', 'today', 'now', 'report', 'reports', 'reported', 'people', 'that', 'this', 'than', 'who', 'what', 'amid', 'as', 'at', 'by', 'in', 'on', 'of', 'to', 'up', 'out' ),
