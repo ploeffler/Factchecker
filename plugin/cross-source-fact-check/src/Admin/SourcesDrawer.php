@@ -319,10 +319,9 @@ final class SourcesDrawer {
 		if ( '' === $url || ! Url::allowed( $url ) ) {
 			wp_send_json_success( array( 'message' => __( 'This address cannot be fetched.', 'cross-source-fact-check' ) ) );
 		}
-		require_once ABSPATH . WPINC . '/feed.php';
 		$ttl  = static fn(): int => 60;
 		add_filter( 'wp_feed_cache_transient_lifetime', $ttl );
-		$feed = fetch_feed( $url );
+		$feed = Fetcher::read_feed( $url );
 		remove_filter( 'wp_feed_cache_transient_lifetime', $ttl );
 		if ( is_wp_error( $feed ) ) {
 			wp_send_json_success( array( 'message' => sprintf( /* translators: %s: error */ __( 'Test failed: %s', 'cross-source-fact-check' ), mb_substr( $feed->get_error_message(), 0, 200 ) ) ) );
