@@ -254,7 +254,8 @@ final class StoryRepair {
 		$known = Store::decisions();
 		$open  = array();
 		$keys  = array();
-		$found = EventMerger::candidates( array_column( $posts, 'reports' ), array(), array(), time(), (bool) get_option( Grouper::CROSS_OPTION, true ), 2 * self::HOURS * HOUR_IN_SECONDS );
+		$heads = Store::headings( array_column( $posts, 'event' ) );
+		$found = EventMerger::candidates( array_column( $posts, 'reports' ), array(), array(), time(), (bool) get_option( Grouper::CROSS_OPTION, true ), 2 * self::HOURS * HOUR_IN_SECONDS, $heads );
 		foreach ( $found as $pair ) {
 			$key = self::key( (int) $pair[0][0]['event_id'], (int) $pair[1][0]['event_id'] );
 			if ( ! array_key_exists( $key, $known ) ) {
@@ -271,7 +272,7 @@ final class StoryRepair {
 			self::$error = $e->getMessage();
 			return;
 		}
-		$result  = EventMerger::judge( $provider, $open );
+		$result  = EventMerger::judge( $provider, $open, $heads );
 		$answers = array();
 		foreach ( $result['decisions'] as $key => $same ) {
 			$answers[ $keys[ $key ] ] = $same;

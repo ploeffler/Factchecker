@@ -75,9 +75,25 @@ final class Grouper {
 		$groups    = EventMerger::merge( $groups, $merge['decisions'] + $decisions, $posted );
 		$events    = 0;
 		$touched   = array();
-		foreach ( $groups as $group ) {
-			$touched[] = self::save_group( $group, $posted, $now );
+		foreach ( $groups as $index => $group ) {
+			$id        = self::save_group( $group, $posted, $now );
+			$touched[] = $id;
+			foreach ( array_keys( $group ) as $key ) {
+				$groups[ $index ][ $key ]['event_id'] = $id;
+			}
 			++$events;
+		}
+		// Second look: only now does every event have a headline in the target language,
+		// which connects reports in different languages. Before the check and the posts.
+		$heads = Store::headings( $touched );
+		$again = self::judge_events( $groups, $merge['decisions'] + $decisions, $posted, $now, $cross, $heads );
+		if ( $again['decisions'] ) {
+			foreach ( EventMerger::merge( $groups, $again['decisions'] + $merge['decisions'] + $decisions, $posted ) as $group ) {
+				if ( count( array_unique( array_column( $group, 'event_id' ) ) ) > 1 ) {
+					$touched[] = self::save_group( $group, $posted, $now );
+					--$events;
+				}
+			}
 		}
 		Store::refresh_event_stats( $touched );
 		Store::delete_empty_events();
@@ -87,10 +103,10 @@ final class Grouper {
 			'at'       => $now,
 			'articles' => count( $articles ),
 			'events'   => $events,
-			'judged'   => count( $judged['decisions'] ) + count( $merge['decisions'] ),
-			'merged'   => $count - count( $groups ),
+			'judged'   => count( $judged['decisions'] ) + count( $merge['decisions'] ) + count( $again['decisions'] ),
+			'merged'   => $count - $events,
 			'alerts'   => $alerts['assigned'],
-			'error'    => $judged['error'] ?: $merge['error'],
+			'error'    => $judged['error'] ?: ( $merge['error'] ?: $again['error'] ),
 		);
 		update_option( 'factchecker_last_group_summary', $summary, false );
 		RunLog::record( 'group', $summary );
@@ -143,9 +159,10 @@ final class Grouper {
 	 * @param int[]                                     $posted    Ids of events that have a post.
 	 * @param int                                       $now       Current time.
 	 * @param bool                                      $cross     Compare reports in different languages.
+	 * @param array<int,array<string,string>>           $heads     Headline, summary and language by event id.
 	 * @return array{decisions:array<string,bool>,error:string}
 	 */
-	private static function judge_events( array $groups, array $decisions, array $posted, int $now, bool $cross ): array {
+	private static function judge_events( array $groups, array $decisions, array $posted, int $now, bool $cross, array $heads = array() ): array {
 		$none = array(
 			'decisions' => array(),
 			'error'     => '',
@@ -153,7 +170,7 @@ final class Grouper {
 		if ( ! get_option( 'factchecker_pair_judge', true ) || 0 === (int) get_option( 'factchecker_pair_max', PairJudge::MAX_PAIRS ) ) {
 			return $none;
 		}
-		$candidates = EventMerger::candidates( $groups, $decisions, $posted, $now, $cross );
+		$candidates = EventMerger::candidates( $groups, $decisions, $posted, $now, $cross, DAY_IN_SECONDS, $heads );
 		if ( ! $candidates ) {
 			return $none;
 		}
@@ -165,7 +182,7 @@ final class Grouper {
 				'error'     => $e->getMessage(),
 			);
 		}
-		$result = EventMerger::judge( $provider, $candidates );
+		$result = EventMerger::judge( $provider, $candidates, $heads );
 		Store::save_decisions( $result['decisions'], $provider::id() );
 		return $result;
 	}
