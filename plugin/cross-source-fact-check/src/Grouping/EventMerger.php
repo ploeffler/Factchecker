@@ -28,9 +28,11 @@ final class EventMerger {
 	private const REPORTS = 3;
 
 	/**
-	 * Undecided event pairs worth asking about, newest first: at least one report
-	 * of each is close enough to be a borderline or headline match, and the
-	 * places of both events do not contradict each other.
+	 * Undecided event pairs worth asking about, newest first: two reports of
+	 * them, or their headlines in the target language, are close enough to be a
+	 * borderline or headline match, and the places of both events do not
+	 * contradict each other. Headlines connect events whose reports share no
+	 * words because they are in different languages (Kuba, Cuba, Куба).
 	 *
 	 * @param array<int,array<int,array<string,mixed>>> $groups  Events.
 	 * @param array<string,mixed>                       $decided Existing decisions by key.
@@ -38,9 +40,10 @@ final class EventMerger {
 	 * @param int                                       $now     Current time.
 	 * @param bool                                      $cross   Include pairs in different languages.
 	 * @param int                                       $max_age Only events with a report younger than this, in seconds.
+	 * @param array<int,array<string,string>>           $heads   Headline, summary and language by event id.
 	 * @return array<int,array{0:array<int,array<string,mixed>>,1:array<int,array<string,mixed>>}>
 	 */
-	public static function candidates( array $groups, array $decided, array $posted, int $now, bool $cross = true, int $max_age = DAY_IN_SECONDS ): array {
+	public static function candidates( array $groups, array $decided, array $posted, int $now, bool $cross = true, int $max_age = DAY_IN_SECONDS, array $heads = array() ): array {
 		$matcher = new EventMatcher( array(), $cross );
 		$recent  = array_values(
 			array_filter(
@@ -56,7 +59,7 @@ final class EventMerger {
 				$b = $recent[ $j ];
 				if ( array_key_exists( self::key( $a, $b ), $decided )
 					|| count( self::posted_in( array_merge( $a, $b ), $posted ) ) > 1
-					|| ! self::linked( $matcher, $a, $b )
+					|| ! self::linked( $matcher, $a, $b, self::head( $a, $posted, $heads ), self::head( $b, $posted, $heads ) )
 					|| ! self::places_fit( $matcher, $a, $b ) ) {
 					continue;
 				}
@@ -72,9 +75,10 @@ final class EventMerger {
 	 *
 	 * @param Provider                  $provider Language model.
 	 * @param array<int,array{0:array,1:array}> $pairs Candidates.
+	 * @param array<int,array<string,string>>   $heads Headline, summary and language by event id.
 	 * @return array{decisions:array<string,bool>,error:string}
 	 */
-	public static function judge( Provider $provider, array $pairs ): array {
+	public static function judge( Provider $provider, array $pairs, array $heads = array() ): array {
 		$start     = microtime( true );
 		$decisions = array();
 		$error     = '';
@@ -83,8 +87,11 @@ final class EventMerger {
 				break;
 			}
 			try {
-				$first  = self::ask( $provider, $a, $b );
-				$second = self::ask( $provider, $b, $a );
+				// The headline of the event goes first, in the same language on both sides.
+				$x      = array_merge( array_filter( array( self::head( $a, array(), $heads ) ) ), $a );
+				$y      = array_merge( array_filter( array( self::head( $b, array(), $heads ) ) ), $b );
+				$first  = self::ask( $provider, $x, $y );
+				$second = self::ask( $provider, $y, $x );
 			} catch ( AiException $e ) {
 				$error = $e->getMessage();
 				break;
@@ -194,17 +201,48 @@ final class EventMerger {
 	}
 
 	/**
-	 * Whether any two reports of the events are close to each other.
+	 * The headline of a group's event as if it were a report, or null.
+	 *
+	 * @param array<int,array<string,mixed>>  $group  Reports.
+	 * @param int[]                           $posted Ids of events that have a post.
+	 * @param array<int,array<string,string>> $heads  Headline, summary and language by event id.
+	 * @return array<string,mixed>|null
+	 */
+	private static function head( array $group, array $posted, array $heads ): ?array {
+		$id = self::event_id( $group, $posted );
+		if ( '' === trim( (string) ( $heads[ $id ]['title'] ?? '' ) ) ) {
+			return null;
+		}
+		return array(
+			'id'       => 'event-' . $id,
+			'title'    => $heads[ $id ]['title'],
+			'text'     => (string) ( $heads[ $id ]['summary'] ?? '' ),
+			'language' => (string) ( $heads[ $id ]['language'] ?? '' ),
+		);
+	}
+
+	/**
+	 * Whether any two reports of the events are close to each other, or their
+	 * headlines are and the events happened at about the same time.
 	 *
 	 * @param EventMatcher                   $matcher Rules.
 	 * @param array<int,array<string,mixed>> $first   Reports.
 	 * @param array<int,array<string,mixed>> $second  Reports.
+	 * @param array<string,mixed>|null       $head_a  Headline of the first event.
+	 * @param array<string,mixed>|null       $head_b  Headline of the second event.
 	 */
-	private static function linked( EventMatcher $matcher, array $first, array $second ): bool {
+	private static function linked( EventMatcher $matcher, array $first, array $second, ?array $head_a = null, ?array $head_b = null ): bool {
+		$heads = false;
+		if ( $head_a && $head_b ) {
+			// Compared by headline only: the summaries name further places of the background.
+			$x     = array( 'text' => '' ) + $head_a;
+			$y     = array( 'text' => '' ) + $head_b;
+			$heads = ( $matcher->borderline( $x, $y ) || $matcher->title_match( $x, $y ) ) && $matcher->places_compatible( $x, $y );
+		}
 		foreach ( $first as $a ) {
 			foreach ( $second as $b ) {
 				$near = abs( EventMatcher::age( $a ) - EventMatcher::age( $b ) ) <= EventMatcher::PAIR_MAX_HOURS_APART * HOUR_IN_SECONDS;
-				if ( $near && ( $matcher->borderline( $a, $b ) || $matcher->title_match( $a, $b ) ) && $matcher->places_compatible( $a, $b ) ) {
+				if ( $near && ( $heads || ( ( $matcher->borderline( $a, $b ) || $matcher->title_match( $a, $b ) ) && $matcher->places_compatible( $a, $b ) ) ) ) {
 					return true;
 				}
 			}

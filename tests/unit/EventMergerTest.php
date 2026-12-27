@@ -84,4 +84,20 @@ final class EventMergerTest extends TestCase {
 		$this->assertSame( 9, EventMerger::event_id( $merged[0], array( 9 ) ) );
 		$this->assertSame( 7, EventMerger::event_id( $merged[0], array() ) );
 	}
+
+	public function test_headlines_connect_events_in_different_languages(): void {
+		$italian = array( 'language' => 'it' ) + self::article( 1, "Nave da guerra degli Usa al largo delle coste di Cuba", 'La nave è stata avvistata.', 7 );
+		$german  = self::article( 2, 'Karibik: US-Militär hält sich bedeckt', 'Weiter ist unklar, was geplant ist.', 8 );
+		$groups  = array( array( $italian ), array( $german ) );
+		$heads   = array(
+			7 => array( 'title' => 'US-Kriegsschiff vor Kuba gesichtet, Spannungen nehmen zu', 'summary' => '', 'language' => 'de' ),
+			8 => array( 'title' => 'US-Kriegsschiff vor Kuba gesichtet – Sorgen vor Militäreinsatz', 'summary' => '', 'language' => 'de' ),
+		);
+		$this->assertSame( array(), EventMerger::candidates( $groups, array(), array(), self::NOW ) );
+		$found = EventMerger::candidates( $groups, array(), array(), self::NOW, true, DAY_IN_SECONDS, $heads );
+		$this->assertCount( 1, $found );
+		$this->assertSame( array( 'g:1|2' => true ), EventMerger::judge( new FakeJudge( array( true, true ) ), $found, $heads )['decisions'] );
+		$heads[8]['title'] = 'Wetter: Schnee in Tirol';
+		$this->assertSame( array(), EventMerger::candidates( $groups, array(), array(), self::NOW, true, DAY_IN_SECONDS, $heads ) );
+	}
 }

@@ -353,6 +353,32 @@ final class Store {
 	}
 
 	/**
+	 * Headline and summary of events, in the target language.
+	 *
+	 * @param int[] $ids Event ids.
+	 * @return array<int,array<string,string>>
+	 */
+	public static function headings( array $ids ): array {
+		global $wpdb;
+		$ids = array_unique( array_filter( array_map( 'intval', $ids ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$table    = Schema::table( 'events' );
+		$list     = implode( ',', $ids );
+		$language = \Factchecker\Lang\Target::code();
+		$result   = array();
+		foreach ( (array) $wpdb->get_results( "SELECT id, title, headline, summary FROM {$table} WHERE id IN ({$list})" ) as $row ) {
+			$result[ (int) $row->id ] = array(
+				'title'    => '' !== trim( (string) $row->title ) ? (string) $row->title : (string) $row->headline,
+				'summary'  => (string) $row->summary,
+				'language' => $language,
+			);
+		}
+		return $result;
+	}
+
+	/**
 	 * Deletes events without articles that have no post yet.
 	 */
 	public static function delete_empty_events(): int {
