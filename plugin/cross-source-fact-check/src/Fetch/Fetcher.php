@@ -48,6 +48,36 @@ final class Fetcher {
 	}
 
 	/**
+	 * Reads a feed under the plugin's own name. Some servers refuse WordPress's
+	 * default "WordPress/x" user agent. The name is set for this call only, so
+	 * feeds read by WordPress or other plugins stay as they are.
+	 *
+	 * @param string $url Feed address.
+	 * @return \SimplePie|\SimplePie\SimplePie|\WP_Error
+	 */
+	public static function read_feed( string $url ) {
+		require_once ABSPATH . WPINC . '/feed.php';
+		$agent = array( self::class, 'identify' );
+		add_action( 'wp_feed_options', $agent );
+		try {
+			return fetch_feed( $url );
+		} finally {
+			remove_action( 'wp_feed_options', $agent );
+		}
+	}
+
+	/**
+	 * Sets the user agent of one feed request.
+	 *
+	 * @param object $feed SimplePie instance handed over by fetch_feed().
+	 */
+	public static function identify( $feed ): void {
+		if ( is_object( $feed ) && method_exists( $feed, 'set_useragent' ) ) {
+			$feed->set_useragent( 'Factchecker/' . FACTCHECKER_VERSION . ' (+' . home_url( '/' ) . ')' );
+		}
+	}
+
+	/**
 	 * Fetches due sources, oldest fetch first, within the batch and time budget.
 	 *
 	 * @return array{sources:int,new:int,updated:int,texts:int,removed:int}
@@ -134,11 +164,10 @@ final class Fetcher {
 		if ( WebSource::is_web( $type ) ) {
 			return WebSource::fetch( $source, $now );
 		}
-		require_once ABSPATH . WPINC . '/feed.php';
 		$feed_url = (string) get_post_meta( $source->ID, 'fc_feed_url', true );
 		$ttl      = static fn(): int => 5 * MINUTE_IN_SECONDS;
 		add_filter( 'wp_feed_cache_transient_lifetime', $ttl );
-		$feed     = fetch_feed( $feed_url );
+		$feed     = self::read_feed( $feed_url );
 		remove_filter( 'wp_feed_cache_transient_lifetime', $ttl );
 		update_post_meta( $source->ID, 'fc_last_fetch', $now );
 		if ( is_wp_error( $feed ) ) {
