@@ -376,6 +376,9 @@ final class Images {
 		if ( $found ) {
 			return (int) $found[0];
 		}
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php'; // Cron and command-line runs do not load it.
+		}
 		$file = FACTCHECKER_DIR . 'assets/default-images/' . $slug . '.jpg';
 		$tmp  = is_readable( $file ) ? wp_tempnam( $slug . '.jpg' ) : '';
 		if ( '' === $tmp || ! copy( $file, $tmp ) ) {

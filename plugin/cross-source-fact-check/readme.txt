@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.9
+Stable tag: 2.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -83,7 +83,7 @@ This plugin connects to the following services. Nothing is sent before you confi
 * **GitHub** (`https://api.github.com`), only in the GitHub and Docker builds, never in the WordPress.org package: asks for the latest release to offer updates; the link "Check for updates" in the plugin list asks right away. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [Privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 * **Images of your sources**: if a source provides an image and you set its image rights to "approved", the plugin downloads it from the publisher's server into your media library and shows credit below it. Sources with unknown or blocked rights supply no image; only photos of at least 1000 px width are used, no logos or placeholders.
 * **OpenAI-compatible server** at the address you enter, only if selected: same data. The terms of that server's operator apply.
-* **OpenHands** (`https://app.all-hands.dev` or your own server), only if selected: same data, sent to a sandbox conversation in your account. [Terms](https://openhands.dev/tos), [Privacy](https://openhands.dev/privacy).
+* **OpenHands** (`https://app.all-hands.dev` or your own server), only if selected: same data, sent to a sandbox conversation in your account. If another plugin on your site creates a job through Factchecker, its task and input files are sent there too. [Terms](https://openhands.dev/tos), [Privacy](https://openhands.dev/privacy).
 
 == Screenshots ==
 
@@ -91,6 +91,11 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.1.0 =
+* New: an interface for other plugins (version 1.0.0): read events with claims, evidence and sources by PHP and REST, and actions when a post is published or updated.
+* New: other plugins can send AI text tasks over your connections. Limits and cost counting apply; the use is shown per plugin under Costs.
+* New: other plugins can hand jobs with a file result (audio, video, images, text) to your OpenHands environment. The result lands in the media library.
 
 = 2.0.9 =
 * Fixed: one story in sources of different languages no longer appears as two posts. The titles of the events are compared as well, both in the normal run and in the repair tool.
@@ -395,6 +400,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds an interface for other plugins (reading events, AI tasks, OpenHands file jobs). No setting changes.
 
 = 2.0.9 =
 A patch release: fewer duplicate posts across languages, repaired feeds and more public broadcasters. No setting changes.

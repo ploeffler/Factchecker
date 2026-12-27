@@ -97,6 +97,15 @@ final class Plugin {
 			Admin\ResetPage::register();
 			Admin\HelpPage::register();
 		}
+		Api\Hooks::register();
+		Api\Rest::register();
+		Api\Jobs::register();
+		/**
+		 * Fires when Factchecker is ready; other plugins start their integration here.
+		 *
+		 * @param string $api_version Version of the interface (FACTCHECKER_API_VERSION).
+		 */
+		do_action( 'factchecker_loaded', FACTCHECKER_API_VERSION );
 	}
 
 	/**

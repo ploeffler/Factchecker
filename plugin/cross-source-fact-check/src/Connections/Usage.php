@@ -24,6 +24,35 @@ final class Usage {
 	public const RETAIN_DAYS = 31;
 
 	/**
+	 * While set, every recorded call is also added here (see measure()).
+	 *
+	 * @var array{calls:int,usd:float,tokens:int}|null
+	 */
+	private static ?array $meter = null;
+
+	/**
+	 * Runs $callback and adds up what was recorded meanwhile, also when it throws.
+	 *
+	 * @param callable                                   $callback Work that may use connections.
+	 * @param array{calls:int,usd:float,tokens:int}|null $spent    Receives the sum.
+	 * @return mixed Result of $callback.
+	 */
+	public static function measure( callable $callback, ?array &$spent ) {
+		$outer       = self::$meter;
+		self::$meter = array(
+			'calls'  => 0,
+			'usd'    => 0.0,
+			'tokens' => 0,
+		);
+		try {
+			return $callback();
+		} finally {
+			$spent       = self::$meter;
+			self::$meter = $outer;
+		}
+	}
+
+	/**
 	 * Today's counters of a connection.
 	 *
 	 * @param Connection $c Connection.
@@ -61,6 +90,11 @@ final class Usage {
 		$history[ $today ][ $c->id ] = $row;
 		$data['days']                = self::prune( $history );
 		update_option( self::OPTION, $data, false );
+		if ( null !== self::$meter ) {
+			self::$meter['calls']  += 1;
+			self::$meter['usd']    += max( 0.0, $usd );
+			self::$meter['tokens'] += max( 0, $tokens );
+		}
 	}
 
 	/**

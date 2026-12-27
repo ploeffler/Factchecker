@@ -138,3 +138,5 @@ vendor/bin/phpcs
 ```
 
 Die Filter-Hooks für Erweiterungen stehen in [docs/hooks.md](docs/hooks.md).
+
+Die stabile Schnittstelle für Fremd-Plugins (Ereignisse lesen, KI-Aufrufe, Dateiaufträge) steht in [docs/api.md](docs/api.md).
