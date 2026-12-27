@@ -69,6 +69,7 @@ final class Plugin {
 		Publish\Publisher::register();
 		Publish\Backfill::register();
 		Publish\Repair::register();
+		Publish\StoryRepair::register();
 		Publish\ImageRepair::register();
 		Publish\ImageButton::register();
 		Publish\TitleRepair::register();

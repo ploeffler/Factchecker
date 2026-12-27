@@ -93,7 +93,16 @@ final class PairJudge {
 	public static function ask( Provider $provider, array $a, array $b ): ?bool {
 		$user   = 'Report A: ' . self::brief( $a ) . "\n\nReport B: " . self::brief( $b ) . "\n\nThe same specific event?";
 		$answer = $provider->complete( self::SYSTEM, $user, self::SCHEMA );
-		$value  = $answer['same'] ?? $answer['gleich'] ?? null;
+		return self::verdict( $answer );
+	}
+
+	/**
+	 * Yes, no or nothing usable in a model answer.
+	 *
+	 * @param array<string,mixed> $answer Model answer.
+	 */
+	public static function verdict( array $answer ): ?bool {
+		$value = $answer['same'] ?? $answer['gleich'] ?? null;
 		if ( is_string( $value ) ) {
 			$value = array(
 				'ja'    => true,

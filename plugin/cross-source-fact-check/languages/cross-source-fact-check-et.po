@@ -8003,3 +8003,25 @@ msgstr "Vähemalt nii mitu postitust"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Näita postituste arvu"
+
+#: src/Publish/StoryRepair.php
+msgid "Merge posts about the same story"
+msgstr "Liida sama loo kohta käivad postitused"
+
+#: src/Publish/StoryRepair.php
+msgid "Compares the posts of the last 72 hours; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one."
+msgstr "Võrdleb viimase 72 tunni postitusi; tehisaru otsustab, kas kaks kajastavad sama sündmust (eelvaade kulutab tehisaru krediiti). Vanem postitus jääb, uuem läheb prügikasti ja selle aadress viib vanemale."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "Stays: %1$s. Goes to the trash: %2$s."
+msgstr "Jääb: %1$s. Läheb prügikasti: %2$s."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "The AI could not be asked: %s"
+msgstr "Tehisarult ei saanud küsida: %s"
+
+#: src/Publish/StoryRepair.php
+msgid "Not all posts were compared yet. Run the preview again."
+msgstr "Kõiki postitusi pole veel võrreldud. Käivita eelvaade uuesti."

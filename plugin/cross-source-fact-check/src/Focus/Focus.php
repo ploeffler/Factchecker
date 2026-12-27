@@ -163,7 +163,8 @@ final class Focus {
 	}
 
 	/**
-	 * Saves the term fields.
+	 * Saves the term fields of the term form. Other updates (REST, WP-CLI, quick
+	 * edit) do not send them and must leave the stored values alone.
 	 *
 	 * @param int $term_id Term.
 	 */
@@ -175,6 +176,10 @@ final class Focus {
 			return;
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- the term form of WordPress checks its nonce before these actions.
+		// The status list is always part of the term form; the check boxes are not when unticked.
+		if ( ! isset( $_POST['fc_status'] ) ) {
+			return;
+		}
 		$text = static fn( string $key ): string => isset( $_POST[ $key ] ) ? wp_unslash( (string) $_POST[ $key ] ) : '';
 		update_term_meta( $term_id, 'fc_image_url', esc_url_raw( $text( 'fc_image_url' ) ) );
 		foreach ( array( 'fc_from', 'fc_to' ) as $key ) {

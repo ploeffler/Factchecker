@@ -298,6 +298,27 @@ final class Store {
 	}
 
 	/**
+	 * Moves all reports and confirmations of one event to another and empties it.
+	 *
+	 * @param int $from Event that is emptied.
+	 * @param int $to   Event that takes over.
+	 */
+	public static function move_event( int $from, int $to ): void {
+		global $wpdb;
+		$table = Schema::table( 'articles' );
+		$wpdb->update( $table, array( 'event_id' => $to ), array( 'event_id' => $from ) );
+		$wpdb->update( $table, array( 'confirm_event' => $to ), array( 'confirm_event' => $from ) );
+		self::refresh_event_stats( array( $to ) );
+		self::save_event(
+			$from,
+			array(
+				'article_count'   => 0,
+				'publisher_count' => 0,
+			)
+		);
+	}
+
+	/**
 	 * Creates or updates an event row.
 	 *
 	 * @param int                 $id  Event id, 0 for a new one.
@@ -312,6 +333,23 @@ final class Store {
 		}
 		$wpdb->insert( $table, $row );
 		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Which of these events already have a post.
+	 *
+	 * @param int[] $ids Event ids (zeros and repeats are fine).
+	 * @return int[]
+	 */
+	public static function posted_events( array $ids ): array {
+		global $wpdb;
+		$ids = array_unique( array_filter( array_map( 'intval', $ids ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$table = Schema::table( 'events' );
+		$list  = implode( ',', $ids );
+		return array_map( 'intval', (array) $wpdb->get_col( "SELECT id FROM {$table} WHERE post_id > 0 AND id IN ({$list})" ) );
 	}
 
 	/**
@@ -564,13 +602,17 @@ final class Store {
 		global $wpdb;
 		$events   = Schema::table( 'events' );
 		$articles = Schema::table( 'articles' );
+		$pairs    = Schema::table( 'pairs' );
 		$secured  = $source_ids ? implode( ',', array_map( 'intval', $source_ids ) ) : '0';
+		// Events the repair tool joined in the last day are checked again even when they are older.
 		return (array) $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT * FROM {$events} e WHERE e.article_count <> e.checked_count AND e.last_at > %d
+				"SELECT * FROM {$events} e WHERE e.article_count <> e.checked_count AND ( e.last_at > %d OR e.id IN ( SELECT CAST( SUBSTRING( pair_key, 3 ) AS UNSIGNED ) FROM {$pairs} WHERE pair_key LIKE %s AND decided_at > %d ) )
 				AND ( e.publisher_count >= %d OR e.breaking_at > 0 OR EXISTS ( SELECT 1 FROM {$articles} a WHERE a.event_id = e.id AND a.source_id IN ({$secured}) ) )
 				ORDER BY e.breaking_at DESC, e.publisher_count DESC, e.last_at DESC LIMIT %d",
 				$since,
+				'j:%',
+				time() - DAY_IN_SECONDS,
 				$min_publishers,
 				$limit
 			)
