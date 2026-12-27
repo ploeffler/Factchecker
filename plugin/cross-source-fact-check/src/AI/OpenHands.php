@@ -1031,8 +1031,8 @@ final class OpenHands extends Base {
 				++$step;
 			}
 			$first  = false;
-			$events = Http::ok( 'GET', $this->base() . '/api/v1/conversation/' . rawurlencode( (string) $pending['conversation'] ) . '/events/search?limit=100', $this->headers(), null, 30 );
 			$marker = (string) $pending['marker'];
+			$events = $this->events_since( (string) $pending['conversation'], $marker );
 			$now    = self::now();
 
 			$signature = self::activity_signature( $events, $marker );
@@ -1060,6 +1060,32 @@ final class OpenHands extends Base {
 				throw new AiException( esc_html( sprintf( __( 'OpenHands: no answer and no sign of life for %d minutes. The task stays pending; a later run picks up a late answer.', 'cross-source-fact-check' ), (int) round( $idle / 60 ) ) ) );
 			}
 		}
+	}
+
+	/**
+	 * The newest events back to the one that carries the marker. The log comes in
+	 * pages of 100, oldest first by default, and the anchor conversation grows
+	 * with every task, so it is read from its end.
+	 *
+	 * @param string $conversation_id Conversation.
+	 * @param string $marker          Marker.
+	 * @return array<int,mixed>
+	 * @throws AiException On failure.
+	 */
+	private function events_since( string $conversation_id, string $marker ): array {
+		$url   = $this->base() . '/api/v1/conversation/' . rawurlencode( $conversation_id ) . '/events/search?limit=100&sort_order=TIMESTAMP_DESC';
+		$items = array();
+		$next  = '';
+		for ( $page = 0; $page < self::SEARCH_PAGES; $page++ ) {
+			$data  = Http::ok( 'GET', $url . ( '' !== $next ? '&page_id=' . rawurlencode( $next ) : '' ), $this->headers(), null, 30 );
+			$found = self::ordered( $data );
+			$items = array_merge( $items, $found );
+			$next  = is_array( $data ) ? (string) ( $data['next_page_id'] ?? '' ) : '';
+			if ( '' === $next || self::marker_index( $found, $marker ) >= 0 ) {
+				break;
+			}
+		}
+		return $items;
 	}
 
 	/**

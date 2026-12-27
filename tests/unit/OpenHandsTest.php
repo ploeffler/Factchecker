@@ -53,7 +53,16 @@ final class OpenHandsTest extends TestCase {
 			if ( str_contains( $url, '/events/search' ) ) {
 				++$this->polls;
 				( $this->on_poll )( $this->polls );
-				return array( 200, array( 'items' => $this->events ) );
+				// Like the real API: oldest first unless asked otherwise, at most 100 per page.
+				$all = str_contains( $url, 'sort_order=TIMESTAMP_DESC' ) ? array_reverse( $this->events ) : $this->events;
+				$at  = preg_match( '/page_id=(\d+)/', $url, $p ) ? (int) $p[1] : 0;
+				return array(
+					200,
+					array(
+						'items'        => array_slice( $all, $at, 100 ),
+						'next_page_id' => count( $all ) > $at + 100 ? (string) ( $at + 100 ) : null,
+					),
+				);
 			}
 			if ( str_contains( $url, '/api/v1/app-conversations?ids=' ) ) {
 				return array(
@@ -145,6 +154,22 @@ final class OpenHandsTest extends TestCase {
 		};
 		$this->assertSame( array( 'ok' => true ), $this->ask( $this->provider() ) );
 		$this->assertNull( OpenHands::pending() );
+	}
+
+	public function test_answer_in_a_conversation_with_more_than_a_page_of_events(): void {
+		for ( $i = 0; $i < 250; $i++ ) {
+			$this->events[] = $this->event( 'agent', 'ActionEvent', 'alt ' . $i );
+		}
+		$this->on_poll = function ( int $n ): void {
+			if ( 1 === $n ) {
+				// The agent works for more than a page before it answers.
+				for ( $i = 0; $i < 130; $i++ ) {
+					$this->events[] = $this->event( 'agent', 'ActionEvent', 'neu ' . $i );
+				}
+				$this->events[] = $this->event( 'agent', 'MessageEvent', '{"ok":true}' );
+			}
+		};
+		$this->assertSame( array( 'ok' => true ), $this->ask( $this->provider( array( 'idle_timeout' => '300' ) ) ) );
 	}
 
 	public function test_answer_after_more_than_the_old_300_seconds_while_events_keep_coming(): void {
