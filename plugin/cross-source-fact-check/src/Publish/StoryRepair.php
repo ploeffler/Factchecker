@@ -29,6 +29,9 @@ final class StoryRepair {
 	public const OPTION = 'factchecker_redirects';
 	public const HOURS  = 72;
 
+	/** Periods offered for the comparison, in hours. */
+	public const PERIODS = array( 3, 6, 12, 24, 48, 72, 168 );
+
 	/** Redirects kept, oldest dropped first. */
 	private const MAX_REDIRECTS = 300;
 
@@ -51,6 +54,7 @@ final class StoryRepair {
 	 */
 	public static function register(): void {
 		add_filter( 'factchecker_repair_tasks', array( self::class, 'task' ) );
+		add_filter( 'factchecker_repair_form_' . self::TASK, array( self::class, 'form_html' ) );
 		add_filter( 'factchecker_repair_run_' . self::TASK, array( self::class, 'run' ), 10, 2 );
 		add_filter( 'factchecker_repair_after_' . self::TASK, array( self::class, 'detail' ) );
 		add_action( 'template_redirect', array( self::class, 'redirect' ) );
@@ -65,9 +69,39 @@ final class StoryRepair {
 	public static function task( array $tasks ): array {
 		$tasks[ self::TASK ] = array(
 			'label' => __( 'Merge posts about the same story', 'cross-source-fact-check' ),
-			'text'  => __( 'Compares the posts of the last 72 hours; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one.', 'cross-source-fact-check' ),
+			'text'  => __( 'Compares the posts of the chosen period; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one.', 'cross-source-fact-check' ),
 		);
 		return $tasks;
+	}
+
+	/**
+	 * The dropdown with the period.
+	 *
+	 * @param string $html Markup so far.
+	 */
+	public static function form_html( string $html ): string {
+		$chosen = self::hours();
+		$html  .= ' <label>' . esc_html__( 'Period', 'cross-source-fact-check' ) . ' <select name="hours">';
+		foreach ( self::PERIODS as $hours ) {
+			$html .= '<option value="' . (int) $hours . '"' . ( $chosen === $hours ? ' selected="selected"' : '' ) . '>' . (int) $hours . ' h</option>';
+		}
+		return $html . '</select></label>';
+	}
+
+	/**
+	 * Period of this request, else the one the user used last, so that
+	 * "Apply" after a preview covers the same posts.
+	 */
+	public static function hours(): int {
+		$key = 'factchecker_repair_hours_' . get_current_user_id();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Repair checks the nonce before it runs a task.
+		$asked = isset( $_GET['hours'] ) ? absint( $_GET['hours'] ) : 0;
+		if ( in_array( $asked, self::PERIODS, true ) ) {
+			set_transient( $key, $asked, HOUR_IN_SECONDS );
+			return $asked;
+		}
+		$last = (int) get_transient( $key );
+		return in_array( $last, self::PERIODS, true ) ? $last : self::HOURS;
 	}
 
 	/**
@@ -211,7 +245,7 @@ final class StoryRepair {
 				'date_query'     => array(
 					array(
 						'column' => 'post_date_gmt',
-						'after'  => gmdate( 'Y-m-d H:i:s', time() - self::HOURS * HOUR_IN_SECONDS ),
+						'after'  => gmdate( 'Y-m-d H:i:s', time() - self::hours() * HOUR_IN_SECONDS ),
 					),
 				),
 				'posts_per_page' => -1,
