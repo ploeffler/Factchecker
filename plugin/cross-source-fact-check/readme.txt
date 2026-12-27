@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,10 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.0.7 =
+* Fixed: one story no longer appears as two posts when one outlet names the country and another the city. After grouping, the language model also compares whole events with each other. Two events that both already have a post are not merged.
+* Fixed: focus topics keep their keyword rules, image, period and status when they are updated by REST, WP-CLI or quick edit.
 
 = 2.0.6 =
 * Fixed: newer texts of the backend (image choice, person rule, focus topic descriptions and others) were missing from the translation template and showed in English in every language. They are now translated (machine translation).
@@ -382,6 +386,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.0.7 =
+A patch release: fewer duplicate posts, and focus topics keep their rules on updates. No setting changes.
 
 = 2.0.6 =
 A patch release: newer backend texts are now translated in all languages. No setting changes.
