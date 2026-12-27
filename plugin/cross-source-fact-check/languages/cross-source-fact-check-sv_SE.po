@@ -8003,3 +8003,25 @@ msgstr "Minst så många inlägg"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Visa antalet inlägg"
+
+#: src/Publish/StoryRepair.php
+msgid "Merge posts about the same story"
+msgstr "Slå ihop inlägg om samma nyhet"
+
+#: src/Publish/StoryRepair.php
+msgid "Compares the posts of the last 72 hours; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one."
+msgstr "Jämför inläggen från de senaste 72 timmarna; AI avgör om två rapporterar om samma händelse (förhandsvisningen använder AI-krediter). Det äldre inlägget blir kvar, det nyare flyttas till papperskorgen och dess adress leder till det äldre."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "Stays: %1$s. Goes to the trash: %2$s."
+msgstr "Blir kvar: %1$s. Till papperskorgen: %2$s."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "The AI could not be asked: %s"
+msgstr "AI kunde inte tillfrågas: %s"
+
+#: src/Publish/StoryRepair.php
+msgid "Not all posts were compared yet. Run the preview again."
+msgstr "Alla inlägg har inte jämförts ännu. Kör förhandsvisningen igen."

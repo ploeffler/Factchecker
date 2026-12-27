@@ -8003,3 +8003,25 @@ msgstr "Al menos esta cantidad de entradas"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Mostrar el número de entradas"
+
+#: src/Publish/StoryRepair.php
+msgid "Merge posts about the same story"
+msgstr "Fusionar entradas sobre la misma noticia"
+
+#: src/Publish/StoryRepair.php
+msgid "Compares the posts of the last 72 hours; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one."
+msgstr "Compara las entradas de las últimas 72 horas; la IA decide si dos informan del mismo suceso (la vista previa consume créditos de IA). La entrada más antigua se conserva, la más reciente va a la papelera y su dirección lleva a la antigua."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "Stays: %1$s. Goes to the trash: %2$s."
+msgstr "Se conserva: %1$s. Va a la papelera: %2$s."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "The AI could not be asked: %s"
+msgstr "No se pudo consultar a la IA: %s"
+
+#: src/Publish/StoryRepair.php
+msgid "Not all posts were compared yet. Run the preview again."
+msgstr "Aún no se han comparado todas las entradas. Vuelve a ejecutar la vista previa."

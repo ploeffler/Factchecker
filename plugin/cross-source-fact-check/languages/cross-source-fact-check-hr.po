@@ -8028,3 +8028,25 @@ msgstr "Najmanje toliko objava"
 #: assets/keywords-block.js:40
 msgid "Show the number of posts"
 msgstr "Prikaži broj objava"
+
+#: src/Publish/StoryRepair.php
+msgid "Merge posts about the same story"
+msgstr "Spoji objave o istoj vijesti"
+
+#: src/Publish/StoryRepair.php
+msgid "Compares the posts of the last 72 hours; the AI decides whether two report the same event (the preview uses AI credits). The older post stays, the newer one goes to the trash and its address leads to the older one."
+msgstr "Uspoređuje objave iz posljednja 72 sata; UI odlučuje izvještavaju li dvije o istom događaju (pregled troši UI kredite). Starija objava ostaje, novija ide u smeće, a njezina adresa vodi na stariju."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "Stays: %1$s. Goes to the trash: %2$s."
+msgstr "Ostaje: %1$s. Ide u smeće: %2$s."
+
+#: src/Publish/StoryRepair.php
+#, php-format
+msgid "The AI could not be asked: %s"
+msgstr "UI se nije mogla pitati: %s"
+
+#: src/Publish/StoryRepair.php
+msgid "Not all posts were compared yet. Run the preview again."
+msgstr "Još nisu uspoređene sve objave. Ponovno pokrenite pregled."

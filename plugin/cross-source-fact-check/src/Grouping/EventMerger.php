@@ -37,14 +37,15 @@ final class EventMerger {
 	 * @param int[]                                     $posted  Ids of events that have a post.
 	 * @param int                                       $now     Current time.
 	 * @param bool                                      $cross   Include pairs in different languages.
+	 * @param int                                       $max_age Only events with a report younger than this, in seconds.
 	 * @return array<int,array{0:array<int,array<string,mixed>>,1:array<int,array<string,mixed>>}>
 	 */
-	public static function candidates( array $groups, array $decided, array $posted, int $now, bool $cross = true ): array {
+	public static function candidates( array $groups, array $decided, array $posted, int $now, bool $cross = true, int $max_age = DAY_IN_SECONDS ): array {
 		$matcher = new EventMatcher( array(), $cross );
 		$recent  = array_values(
 			array_filter(
 				$groups,
-				static fn( array $g ): bool => $now - DAY_IN_SECONDS < max( array_map( array( EventMatcher::class, 'age' ), $g ) )
+				static fn( array $g ): bool => $now - $max_age < max( array_map( array( EventMatcher::class, 'age' ), $g ) )
 			)
 		);
 		$found   = array();
@@ -109,7 +110,7 @@ final class EventMerger {
 	 */
 	public static function merge( array $groups, array $decisions, array $posted ): array {
 		$merged = array();
-		foreach ( $groups as $group ) {
+		foreach ( self::join_repaired( $groups, $decisions ) as $group ) {
 			foreach ( $merged as $index => $parts ) {
 				$answers = array_map( static fn( array $part ) => $decisions[ self::key( $part, $group ) ] ?? null, $parts );
 				if ( in_array( true, $answers, true ) && ! in_array( false, $answers, true )
@@ -121,6 +122,40 @@ final class EventMerger {
 			$merged[] = array( $group );
 		}
 		return array_map( static fn( array $parts ): array => array_merge( ...$parts ), $merged );
+	}
+
+	/**
+	 * Keeps together what the repair tool joined (decision "j:<event id>"):
+	 * the rules alone would split these reports again.
+	 *
+	 * @param array<int,array<int,array<string,mixed>>> $groups    Events.
+	 * @param array<string,mixed>                       $decisions By key.
+	 * @return array<int,array<int,array<string,mixed>>>
+	 */
+	private static function join_repaired( array $groups, array $decisions ): array {
+		$out   = array();
+		$first = array();
+		foreach ( $groups as $group ) {
+			$target = null;
+			$ids    = array();
+			foreach ( $group as $report ) {
+				$id = (int) ( $report['event_id'] ?? 0 );
+				if ( $id && ! empty( $decisions[ 'j:' . $id ] ) ) {
+					$ids[ $id ] = true;
+					$target     = $target ?? ( $first[ $id ] ?? null );
+				}
+			}
+			if ( null === $target ) {
+				$target = count( $out );
+				$out[]  = $group;
+			} else {
+				$out[ $target ] = array_merge( $out[ $target ], $group );
+			}
+			foreach ( array_keys( $ids ) as $id ) {
+				$first[ $id ] = $first[ $id ] ?? $target;
+			}
+		}
+		return $out;
 	}
 
 	/**
