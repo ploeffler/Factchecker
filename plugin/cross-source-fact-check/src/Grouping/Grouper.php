@@ -86,9 +86,18 @@ final class Grouper {
 		// Second look: only now does every event have a headline in the target language,
 		// which connects reports in different languages. Before the check and the posts.
 		$heads = Store::headings( $touched );
-		$again = self::judge_events( $groups, $merge['decisions'] + $decisions, $posted, $now, $cross, $heads );
-		if ( $again['decisions'] ) {
-			foreach ( EventMerger::merge( $groups, $again['decisions'] + $merge['decisions'] + $decisions, $posted ) as $group ) {
+		$again = self::judge_headlines( $groups, $merge['decisions'] + $decisions, $posted, $now, $cross, $heads );
+		$yes   = array_keys( array_filter( $again['decisions'] ) );
+		if ( $yes ) {
+			// Only the events with a "yes" are merged and saved again.
+			$joined = array();
+			foreach ( $again['pairs'] as list( $a, $b ) ) {
+				if ( in_array( EventMerger::key( $a, $b ), $yes, true ) ) {
+					$joined[ $a[0]['event_id'] ] = $a;
+					$joined[ $b[0]['event_id'] ] = $b;
+				}
+			}
+			foreach ( EventMerger::merge( array_values( $joined ), $again['decisions'] + $merge['decisions'] + $decisions, $posted ) as $group ) {
 				if ( count( array_unique( array_column( $group, 'event_id' ) ) ) > 1 ) {
 					$touched[] = self::save_group( $group, $posted, $now );
 					--$events;
@@ -159,10 +168,9 @@ final class Grouper {
 	 * @param int[]                                     $posted    Ids of events that have a post.
 	 * @param int                                       $now       Current time.
 	 * @param bool                                      $cross     Compare reports in different languages.
-	 * @param array<int,array<string,string>>           $heads     Headline, summary and language by event id.
 	 * @return array{decisions:array<string,bool>,error:string}
 	 */
-	private static function judge_events( array $groups, array $decisions, array $posted, int $now, bool $cross, array $heads = array() ): array {
+	private static function judge_events( array $groups, array $decisions, array $posted, int $now, bool $cross ): array {
 		$none = array(
 			'decisions' => array(),
 			'error'     => '',
@@ -170,7 +178,41 @@ final class Grouper {
 		if ( ! get_option( 'factchecker_pair_judge', true ) || 0 === (int) get_option( 'factchecker_pair_max', PairJudge::MAX_PAIRS ) ) {
 			return $none;
 		}
-		$candidates = EventMerger::candidates( $groups, $decisions, $posted, $now, $cross, DAY_IN_SECONDS, $heads );
+		$candidates = EventMerger::candidates( $groups, $decisions, $posted, $now, $cross );
+		return self::ask_model( $candidates );
+	}
+
+	/**
+	 * The second look: pairs that only the headlines of the saved events connect.
+	 *
+	 * @param array<int,array<int,array<string,mixed>>> $groups    Saved events of this run.
+	 * @param array<string,bool>                        $decisions Known decisions.
+	 * @param int[]                                     $posted    Ids of events that have a post.
+	 * @param int                                       $now       Current time.
+	 * @param bool                                      $cross     Compare reports in different languages.
+	 * @param array<int,array<string,string>>           $heads     Headline, summary and language by event id.
+	 * @return array{decisions:array<string,bool>,error:string,pairs:array<int,array>}
+	 */
+	private static function judge_headlines( array $groups, array $decisions, array $posted, int $now, bool $cross, array $heads ): array {
+		$pairs = array();
+		if ( get_option( 'factchecker_pair_judge', true ) && 0 !== (int) get_option( 'factchecker_pair_max', PairJudge::MAX_PAIRS ) ) {
+			$pairs = EventMerger::headline_candidates( $groups, $decisions, $posted, $now, $cross, $heads );
+		}
+		return self::ask_model( $pairs, $heads ) + array( 'pairs' => $pairs );
+	}
+
+	/**
+	 * Asks the model about event pairs and stores the answers.
+	 *
+	 * @param array<int,array>                $candidates Event pairs.
+	 * @param array<int,array<string,string>> $heads      Headline, summary and language by event id.
+	 * @return array{decisions:array<string,bool>,error:string}
+	 */
+	private static function ask_model( array $candidates, array $heads = array() ): array {
+		$none = array(
+			'decisions' => array(),
+			'error'     => '',
+		);
 		if ( ! $candidates ) {
 			return $none;
 		}

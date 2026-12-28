@@ -97,6 +97,10 @@ final class EventMergerTest extends TestCase {
 		$found = EventMerger::candidates( $groups, array(), array(), self::NOW, true, DAY_IN_SECONDS, $heads );
 		$this->assertCount( 1, $found );
 		$this->assertSame( array( 'g:1|2' => true ), EventMerger::judge( new FakeJudge( array( true, true ) ), $found, $heads )['decisions'] );
+		// The second look of a run finds the same pair by the headlines alone.
+		$this->assertSame( $found, EventMerger::headline_candidates( $groups, array(), array(), self::NOW, true, $heads ) );
+		$this->assertSame( array(), EventMerger::headline_candidates( $groups, array( 'g:1|2' => false ), array(), self::NOW, true, $heads ) );
+		$this->assertSame( array(), EventMerger::headline_candidates( $groups, array(), array( 7, 8 ), self::NOW, true, $heads ) );
 		$heads[8]['title'] = 'Wetter: Schnee in Tirol';
 		$this->assertSame( array(), EventMerger::candidates( $groups, array(), array(), self::NOW, true, DAY_IN_SECONDS, $heads ) );
 	}
