@@ -14,6 +14,7 @@ foreach ( array( 'articles', 'events', 'pairs', 'checks', 'claims', 'evidence', 
 }
 delete_option( 'factchecker_db_version' );
 delete_option( 'factchecker_api_usage' );
+delete_option( 'factchecker_run_stage' );
 foreach ( (array) get_option( 'factchecker_jobs', array() ) as $factchecker_job ) {
 	wp_clear_scheduled_hook( 'factchecker_job_tick', array( (string) $factchecker_job ) );
 	delete_option( 'factchecker_job_' . $factchecker_job );
