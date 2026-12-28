@@ -192,4 +192,24 @@ final class RunLogTest extends TestCase {
                 $this->assertSame( 'kaputt', $rows[0]['error'] );
                 $this->assertFalse( get_transient( 'factchecker_run_lock' ), 'The lock is released after the error.' );
         }
+
+	public function test_a_stage_that_never_finished_is_reported_by_the_next_run(): void {
+		update_option( Runner::CURRENT, 'group', false );
+
+		Runner::run( 'test', array() );
+
+		$rows = RunLog::all();
+		$this->assertCount( 1, $rows );
+		$this->assertSame( 'group', $rows[0]['type'] );
+		$this->assertStringContainsString( 'without a message', $rows[0]['error'] );
+		$this->assertSame( '', (string) get_option( Runner::CURRENT, '' ) );
+	}
+
+	public function test_the_fatal_error_page_of_wordpress_leaves_the_reason(): void {
+		update_option( Runner::CURRENT, 'group', false );
+
+		$this->assertSame( 'page', Runner::on_wp_error_message( 'page', array( 'message' => 'Allowed memory size exhausted' ) ) );
+
+		$this->assertSame( 'Allowed memory size exhausted', RunLog::all()[0]['error'] );
+	}
 }

@@ -209,6 +209,9 @@ final class EventMerger {
 	 * @return array<string,mixed>|null
 	 */
 	private static function head( array $group, array $posted, array $heads ): ?array {
+		if ( ! $heads ) {
+			return null; // Called for every pair of events: without headlines there is nothing to work out.
+		}
 		$id = self::event_id( $group, $posted );
 		if ( '' === trim( (string) ( $heads[ $id ]['title'] ?? '' ) ) ) {
 			return null;
