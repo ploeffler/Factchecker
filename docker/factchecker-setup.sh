@@ -24,9 +24,23 @@ install_plugin() {
   fi
 }
 
+# Is the database reachable? Not "wp db check": that needs mysqlcheck/mariadb-check,
+# which the image does not have. DB_HOST may be host, host:port or host:/socket.
+db_ready() {
+  FC_DB_HOST="$(wpcli config get DB_HOST)" FC_DB_USER="$(wpcli config get DB_USER)" \
+  FC_DB_PASSWORD="$(wpcli config get DB_PASSWORD)" FC_DB_NAME="$(wpcli config get DB_NAME)" \
+  php -r '
+    mysqli_report(MYSQLI_REPORT_OFF);
+    [$host, $extra] = explode(":", getenv("FC_DB_HOST"), 2) + [1 => ""];
+    $socket = str_starts_with($extra, "/") ? $extra : null;
+    $port = $socket === null && $extra !== "" ? (int) $extra : 3306;
+    exit(@mysqli_connect($host, getenv("FC_DB_USER"), getenv("FC_DB_PASSWORD"), getenv("FC_DB_NAME"), $port, $socket) ? 0 : 1);
+  '
+}
+
 wait_for_wordpress() {
   until [ -f "$WP_PATH/wp-config.php" ]; do sleep 2; done
-  until wpcli db check >/dev/null 2>&1; do sleep 2; done
+  until db_ready >/dev/null 2>&1; do sleep 2; done
 }
 
 setup() {
