@@ -40,7 +40,7 @@ jobs:
           for _ in $(seq 60); do
             # factchecker_trigger_on_visit is set by the last step of the setup.
             if [ "$(docker compose exec -T wordpress wp --allow-root option get factchecker_trigger_on_visit 2>/dev/null)" = 0 ] \
-              && docker compose logs cron | grep -q 'Run finished'; then ok=1; break; fi
+              && docker compose logs cron | grep -q 'Success:'; then ok=1; break; fi
             sleep 5
           done
           [ -n "$ok" ] || { docker compose logs wordpress cron; exit 1; }
