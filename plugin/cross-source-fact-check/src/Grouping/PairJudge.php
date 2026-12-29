@@ -45,18 +45,19 @@ final class PairJudge {
 	 * @return array<int,array{0:array<string,mixed>,1:array<string,mixed>}>
 	 */
 	public static function pending_pairs( array $articles, array $decided, int $now, bool $cross = true ): array {
-		$matcher = new EventMatcher( array(), $cross );
-		$recent  = array_values(
+		$matcher  = new EventMatcher( array(), $cross );
+		$recent   = array_values(
 			array_filter(
 				$articles,
 				static fn( array $a ): bool => ! empty( $a['id'] ) && ! empty( $a['title'] )
 					&& $now - DAY_IN_SECONDS < EventMatcher::age( $a ) && EventMatcher::age( $a ) <= $now
 			)
 		);
-		$pairs   = array();
-		$count   = count( $recent );
+		$pairs    = array();
+		$count    = count( $recent );
+		$possible = $matcher->possible_pairs( $recent );
 		for ( $i = 0; $i < $count; $i++ ) {
-			for ( $j = $i + 1; $j < $count; $j++ ) {
+			foreach ( $possible[ $i ] ?? array() as $j ) {
 				$a = $recent[ $i ];
 				$b = $recent[ $j ];
 				if ( ( $a['publisher'] ?? '' ) === ( $b['publisher'] ?? '' ) || array_key_exists( EventMatcher::pair_key( $a, $b ), $decided ) ) {
