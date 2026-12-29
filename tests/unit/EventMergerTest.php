@@ -104,4 +104,13 @@ final class EventMergerTest extends TestCase {
 		$heads[8]['title'] = 'Wetter: Schnee in Tirol';
 		$this->assertSame( array(), EventMerger::candidates( $groups, array(), array(), self::NOW, true, DAY_IN_SECONDS, $heads ) );
 	}
+
+	public function test_only_reports_with_shared_words_or_names_are_compared(): void {
+		$reports = array(
+			self::article( 1, 'Hochwasser überschwemmt Keller in Graz', '' ),
+			self::article( 2, 'Parlament beschließt neues Budget', '' ),
+			self::article( 3, 'Keller in Graz nach Hochwasser überschwemmt', '' ),
+		);
+		$this->assertSame( array( 0 => array( 2 ) ), ( new EventMatcher() )->possible_pairs( $reports ) );
+	}
 }

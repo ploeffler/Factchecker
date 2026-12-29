@@ -53,8 +53,10 @@ final class EventMerger {
 		);
 		$found   = array();
 		$count   = count( $recent );
+		// With headlines, events can match without any report matching.
+		$possible = $heads ? null : self::possible_events( $matcher, $recent );
 		for ( $i = 0; $i < $count; $i++ ) {
-			for ( $j = $i + 1; $j < $count; $j++ ) {
+			foreach ( $possible[ $i ] ?? ( null === $possible && $i + 1 < $count ? range( $i + 1, $count - 1 ) : array() ) as $j ) {
 				$a = $recent[ $i ];
 				$b = $recent[ $j ];
 				if ( array_key_exists( self::key( $a, $b ), $decided )
@@ -68,6 +70,39 @@ final class EventMerger {
 		}
 		usort( $found, static fn( array $x, array $y ): int => $y[0] <=> $x[0] );
 		return array_map( static fn( array $f ): array => array( $f[1], $f[2] ), $found );
+	}
+
+	/**
+	 * For every event, the later events with a report that can match one of its reports.
+	 *
+	 * @param EventMatcher                              $matcher Rules.
+	 * @param array<int,array<int,array<string,mixed>>> $groups  Events, numbered from 0.
+	 * @return array<int,int[]> Number => higher numbers, ascending.
+	 */
+	private static function possible_events( EventMatcher $matcher, array $groups ): array {
+		$reports = array();
+		$event   = array();
+		foreach ( $groups as $number => $group ) {
+			foreach ( $group as $report ) {
+				$reports[] = $report;
+				$event[]   = $number;
+			}
+		}
+		$events = array();
+		foreach ( $matcher->possible_pairs( $reports ) as $i => $later ) {
+			foreach ( $later as $j ) {
+				if ( $event[ $i ] !== $event[ $j ] ) {
+					$events[ min( $event[ $i ], $event[ $j ] ) ][ max( $event[ $i ], $event[ $j ] ) ] = true;
+				}
+			}
+		}
+		return array_map(
+			static function ( array $later ): array {
+				ksort( $later );
+				return array_keys( $later );
+			},
+			$events
+		);
 	}
 
 	/**
@@ -188,19 +223,51 @@ final class EventMerger {
 	 * @return array<int,array<int,array<string,mixed>>>
 	 */
 	public static function merge( array $groups, array $decisions, array $posted ): array {
-		$merged = array();
+		$merged   = array();
+		$partners = self::partners( $decisions );
+		$places   = array(); // Oldest report id of a joined part => number of the merged event.
 		foreach ( self::join_repaired( $groups, $decisions ) as $group ) {
-			foreach ( $merged as $index => $parts ) {
+			$oldest = min( array_column( $group, 'id' ) );
+			// Only an event the model said "yes" about can be joined; comparing all of them took too long.
+			$near = array();
+			foreach ( $partners[ $oldest ] ?? array() as $partner ) {
+				if ( isset( $places[ $partner ] ) ) {
+					$near[ $places[ $partner ] ] = true;
+				}
+			}
+			ksort( $near );
+			foreach ( array_keys( $near ) as $index ) {
+				$parts   = $merged[ $index ];
 				$answers = array_map( static fn( array $part ) => $decisions[ self::key( $part, $group ) ] ?? null, $parts );
 				if ( in_array( true, $answers, true ) && ! in_array( false, $answers, true )
 					&& count( self::posted_in( array_merge( $group, ...$parts ), $posted ) ) <= 1 ) {
 					$merged[ $index ][] = $group;
+					$places[ $oldest ]  = $index;
 					continue 2;
 				}
 			}
-			$merged[] = array( $group );
+			$places[ $oldest ] = count( $merged );
+			$merged[]          = array( $group );
 		}
 		return array_map( static fn( array $parts ): array => array_merge( ...$parts ), $merged );
+	}
+
+	/**
+	 * Oldest report ids the model joined, from the "yes" decisions on events.
+	 *
+	 * @param array<string,mixed> $decisions By key, see key().
+	 * @return array<string,string[]>
+	 */
+	private static function partners( array $decisions ): array {
+		$partners = array();
+		foreach ( $decisions as $key => $same ) {
+			$ids = true === $same && str_starts_with( (string) $key, 'g:' ) ? explode( '|', substr( (string) $key, 2 ) ) : array();
+			if ( 2 === count( $ids ) ) {
+				$partners[ $ids[0] ][] = $ids[1];
+				$partners[ $ids[1] ][] = $ids[0];
+			}
+		}
+		return $partners;
 	}
 
 	/**

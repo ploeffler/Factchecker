@@ -539,26 +539,130 @@ final class EventMatcher {
 			static fn( array $a, array $b ): int => ( self::age( $b ) <=> self::age( $a ) ) ?: strcmp( (string) $a['id'], (string) $b['id'] )
 		);
 		$groups = array();
+		$index  = array(); // Stem of a group's first headline => group numbers.
+		$joined = $this->decided_partners();
+		$firsts = array(); // Article id => number of the group it started.
 		foreach ( $articles as $article ) {
+			$stems  = array_keys( $this->cached( $article, 'title' ) );
 			$placed = false;
-			foreach ( $groups as $index => $group ) {
+			foreach ( $this->open_groups( (string) $article['id'], $stems, $index, $joined, $firsts ) as $number ) {
 				$all = true;
-				foreach ( $group as $other ) {
+				foreach ( $groups[ $number ] as $other ) {
 					if ( ! $this->same_event( $article, $other ) ) {
 						$all = false;
 						break;
 					}
 				}
 				if ( $all ) {
-					$groups[ $index ][] = $article;
-					$placed             = true;
+					$groups[ $number ][] = $article;
+					$placed              = true;
 					break;
 				}
 			}
 			if ( ! $placed ) {
-				$groups[] = array( $article );
+				$number = count( $groups );
+				foreach ( $stems as $stem ) {
+					$index[ $stem ][] = $number;
+				}
+				$firsts[ (string) $article['id'] ] = $number;
+				$groups[]                          = array( $article );
 			}
 		}
 		return $groups;
+	}
+
+	/**
+	 * Article ids the model joined, both ways round.
+	 *
+	 * @return array<string,string[]>
+	 */
+	private function decided_partners(): array {
+		$partners = array();
+		foreach ( array_keys( array_filter( $this->decisions ) ) as $key ) {
+			$ids = explode( '|', (string) $key );
+			if ( 2 === count( $ids ) ) {
+				$partners[ $ids[0] ][] = $ids[1];
+				$partners[ $ids[1] ][] = $ids[0];
+			}
+		}
+		return $partners;
+	}
+
+	/**
+	 * The groups an article can join at all, in the order they were opened.
+	 * Every member has to be the same event, the first one too, and that needs
+	 * two shared headline stems or a "yes" of the model. Looking at all other
+	 * groups took longer than servers allow once there were many reports.
+	 *
+	 * @param string                 $id     Article id.
+	 * @param array<int,string>      $stems  Stems of its headline.
+	 * @param array<string,int[]>    $index  Stem => group numbers.
+	 * @param array<string,string[]> $joined Ids the model joined.
+	 * @param array<string,int>      $firsts Article id => group it started.
+	 * @return int[]
+	 */
+	private function open_groups( string $id, array $stems, array $index, array $joined, array $firsts ): array {
+		$shared = array();
+		foreach ( $stems as $stem ) {
+			foreach ( $index[ $stem ] ?? array() as $number ) {
+				$shared[ $number ] = ( $shared[ $number ] ?? 0 ) + 1;
+			}
+		}
+		$open = array_keys( array_filter( $shared, static fn( int $count ): bool => $count >= 2 ) );
+		foreach ( $joined[ $id ] ?? array() as $partner ) {
+			if ( isset( $firsts[ $partner ] ) ) {
+				$open[] = $firsts[ $partner ];
+			}
+		}
+		$open = array_unique( $open );
+		sort( $open );
+		return $open;
+	}
+
+	/**
+	 * For every report, the later reports it can match at all: two shared
+	 * headline stems (title_match() and borderline() in one language) or, in
+	 * different languages, a shared name (cross_candidate()). Trying every pair
+	 * of reports took longer than servers allow once there were many of them.
+	 *
+	 * @param array<int,array<string,mixed>> $reports Reports, numbered from 0.
+	 * @return array<int,int[]> Number => higher numbers, ascending.
+	 */
+	public function possible_pairs( array $reports ): array {
+		$stems = array();
+		$names = array();
+		$pairs = array();
+		foreach ( $reports as $number => $report ) {
+			$shared = array();
+			foreach ( array_keys( $this->cached( $report, 'title' ) ) as $stem ) {
+				foreach ( $stems[ $stem ] ?? array() as $other ) {
+					$shared[ $other ] = ( $shared[ $other ] ?? 0 ) + 1;
+				}
+				$stems[ $stem ][] = $number;
+			}
+			foreach ( $shared as $other => $count ) {
+				if ( $count >= 2 ) {
+					$pairs[ $other ][ $number ] = true;
+				}
+			}
+			if ( ! $this->cross_language ) {
+				continue;
+			}
+			foreach ( array_keys( $this->cached( $report, 'anchors' )['names'] ) as $name ) {
+				foreach ( $names[ $name ] ?? array() as $other ) {
+					if ( ! isset( $pairs[ $other ][ $number ] ) && ! self::same_language( $reports[ $other ], $report ) ) {
+						$pairs[ $other ][ $number ] = true;
+					}
+				}
+				$names[ $name ][] = $number;
+			}
+		}
+		return array_map(
+			static function ( array $later ): array {
+				ksort( $later );
+				return array_keys( $later );
+			},
+			$pairs
+		);
 	}
 }
