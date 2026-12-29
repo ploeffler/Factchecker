@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,10 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.2.6 =
+* Fixed: when a run spent several minutes on borderline cases and then on checks, the server could end it. A run started over the web now spends at most 90 seconds on borderline cases and starts no further check after 200 seconds. The rest follows in the next run. Runs on the command line are not limited.
+* Added: the run trace also notes which event is being checked.
 
 = 2.2.5 =
 * Fixed: the server ended runs while the model was asked about borderline cases, and every run started over. Each answer is now saved at once. After a run that ended this way, the following runs spend less time on the model, or none, and finish.
@@ -424,6 +428,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.2.6 =
+Runs stay below common time limits of web servers. No setting changes.
 
 = 2.2.5 =
 Runs finish even when the server cuts off model questions. No setting changes.

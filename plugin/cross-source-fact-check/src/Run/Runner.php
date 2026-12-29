@@ -24,6 +24,22 @@ final class Runner {
 	/** The stage that is running right now; stays behind when PHP dies in it. */
 	public const CURRENT = 'factchecker_run_stage';
 
+	/**
+	 * Seconds after which a run over the web starts no further check. Web servers
+	 * commonly end a request after 300 seconds without telling PHP.
+	 */
+	public const WEB_SECONDS = 200;
+
+	/** Seconds of these that grouping may spend on model questions. */
+	public const WEB_MODEL_SECONDS = 90;
+
+	/**
+	 * Start of the run in this process; 0 when none runs.
+	 *
+	 * @var float
+	 */
+	private static float $started = 0.0;
+
 	/** Memory a run may use, if the server allows raising it. */
 	private const MEMORY = '512M';
 
@@ -46,6 +62,7 @@ final class Runner {
 			return false;
 		}
 		set_transient( self::LOCK, $trigger, self::LOCK_TTL );
+		self::$started = microtime( true );
 		self::report_unfinished( '' );
 		self::raise_limits();
 		register_shutdown_function( array( self::class, 'on_shutdown' ) );
@@ -75,9 +92,24 @@ final class Runner {
 			}
 			update_option( self::LAST_RUN, time(), false );
 		} finally {
+			self::$started = 0.0;
 			delete_transient( self::LOCK );
 		}
 		return true;
+	}
+
+	/**
+	 * Seconds left until the run should start nothing long anymore, or null
+	 * without a limit: on the command line and outside a run.
+	 *
+	 * @param float|null  $now  Current time, for tests.
+	 * @param string|null $sapi How PHP runs, for tests.
+	 */
+	public static function seconds_left( ?float $now = null, ?string $sapi = null ): ?float {
+		if ( ! self::$started || 'cli' === ( $sapi ?? PHP_SAPI ) ) {
+			return null;
+		}
+		return self::WEB_SECONDS - ( ( $now ?? microtime( true ) ) - self::$started );
 	}
 
 	/**

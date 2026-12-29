@@ -12,6 +12,7 @@ use Factchecker\AI\AiException;
 use Factchecker\AI\Registry;
 use Factchecker\Data\Store;
 use Factchecker\Run\RunLog;
+use Factchecker\Run\Runner;
 use Factchecker\Run\Trace;
 
 defined( 'ABSPATH' ) || exit;
@@ -69,7 +70,12 @@ final class Grouper {
 	 */
 	public static function run(): array {
 		self::reset_translation();
-		$limit          = Trace::model_seconds();
+		$limit = Trace::model_seconds();
+		$left  = Runner::seconds_left();
+		if ( null !== $left ) {
+			$most  = (int) max( 0, min( $left, Runner::WEB_MODEL_SECONDS ) );
+			$limit = null === $limit ? $most : min( $limit, $most );
+		}
 		self::$deadline = null === $limit ? null : microtime( true ) + $limit;
 		$now            = time();
 		$window         = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
