@@ -57,6 +57,19 @@ final class Rest {
 		);
 		register_rest_route(
 			self::NS,
+			'/runs',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => $manage,
+				'callback'            => static fn() => array(
+					'runs'    => \Factchecker\Run\RunLog::all(),
+					'current' => get_option( \Factchecker\Run\Trace::OPTION, array() ),
+					'failed'  => get_option( \Factchecker\Run\Trace::FAILED, array() ),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
 			'/ai',
 			array(
 				'methods'             => 'POST',

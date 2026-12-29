@@ -12,6 +12,7 @@ use Factchecker\AI\AiException;
 use Factchecker\AI\Registry;
 use Factchecker\Data\Store;
 use Factchecker\Run\RunLog;
+use Factchecker\Run\Trace;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -61,20 +62,24 @@ final class Grouper {
 	 */
 	public static function run(): array {
 		self::reset_translation();
-		$now       = time();
-		$window    = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
-		$articles  = Store::recent_articles( $now - $window * HOUR_IN_SECONDS );
+		$now      = time();
+		$window   = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
+		$articles = Store::recent_articles( $now - $window * HOUR_IN_SECONDS );
+		Trace::mark( 'loaded ' . count( $articles ) . ' reports' );
 		$decisions = Store::decisions();
 		$judged    = self::judge( $articles, $decisions, $now );
 		$decisions = $judged['decisions'] + $decisions;
 		$cross     = (bool) get_option( self::CROSS_OPTION, true );
-		$groups    = ( new EventMatcher( $decisions, $cross ) )->grouping( $articles );
-		$posted    = Store::posted_events( array_column( $articles, 'event_id' ) );
-		$merge     = self::judge_events( $groups, $decisions, $posted, $now, $cross );
-		$count     = count( $groups );
-		$groups    = EventMerger::merge( $groups, $merge['decisions'] + $decisions, $posted );
-		$events    = 0;
-		$touched   = array();
+		Trace::mark( 'pairs judged: ' . count( $judged['decisions'] ) );
+		$groups = ( new EventMatcher( $decisions, $cross ) )->grouping( $articles );
+		$posted = Store::posted_events( array_column( $articles, 'event_id' ) );
+		Trace::mark( 'grouped into ' . count( $groups ) );
+		$merge  = self::judge_events( $groups, $decisions, $posted, $now, $cross );
+		$count  = count( $groups );
+		$groups = EventMerger::merge( $groups, $merge['decisions'] + $decisions, $posted );
+		Trace::mark( 'events compared, ' . count( $groups ) . ' left' );
+		$events  = 0;
+		$touched = array();
 		foreach ( $groups as $index => $group ) {
 			$id        = self::save_group( $group, $posted, $now );
 			$touched[] = $id;
@@ -82,10 +87,14 @@ final class Grouper {
 				$groups[ $index ][ $key ]['event_id'] = $id;
 			}
 			++$events;
+			if ( 0 === $events % 500 ) {
+				Trace::mark( 'saved ' . $events . ' events' );
+			}
 		}
 		// Second look: only now does every event have a headline in the target language,
 		// which connects reports in different languages. Before the check and the posts.
 		$heads = Store::headings( $touched );
+		Trace::mark( 'all ' . $events . ' events saved' );
 		$again = self::judge_headlines( $groups, $merge['decisions'] + $decisions, $posted, $now, $cross, $heads );
 		$yes   = array_keys( array_filter( $again['decisions'] ) );
 		if ( $yes ) {
@@ -104,9 +113,11 @@ final class Grouper {
 				}
 			}
 		}
+		Trace::mark( 'headlines compared' );
 		Store::refresh_event_stats( $touched );
 		Store::delete_empty_events();
 		// Alerts never form events of their own; they only confirm an existing event.
+		Trace::mark( 'event numbers updated' );
 		$alerts  = AlertAssign::run( $now, $window );
 		$summary = array(
 			'at'       => $now,
@@ -142,6 +153,7 @@ final class Grouper {
 		if ( ! $pairs ) {
 			return $none;
 		}
+		Trace::mark( 'asking the model about ' . count( $pairs ) . ' pairs' );
 		try {
 			$provider = \Factchecker\AI\Base::tiered( Registry::make(), 'routine' );
 		} catch ( AiException $e ) {
@@ -216,6 +228,7 @@ final class Grouper {
 		if ( ! $candidates ) {
 			return $none;
 		}
+		Trace::mark( 'asking the model about ' . count( $candidates ) . ' event pairs' );
 		try {
 			$provider = \Factchecker\AI\Base::tiered( Registry::make(), 'routine' );
 		} catch ( AiException $e ) {

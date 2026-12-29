@@ -4,7 +4,7 @@ Tags: news, fact check, rss, aggregator, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 2. Settings for posts and breaking news.
 
 == Changelog ==
+
+= 2.2.4 =
+* Added: each grouping step notes how far it got, with seconds and memory, so that a run the server ends without a message shows where it stopped. The run history can be read over REST (factchecker/v1/runs, administrators).
 
 = 2.2.3 =
 * Fixed: runs stopped in the grouping step on sites with many reports. Reports and events were compared with almost all others; now only with those that share headline words, names or an answer of the model. Same results, far less time.
@@ -418,6 +421,9 @@ This plugin connects to the following services. Nothing is sent before you confi
 * First version: sources, grouping, cross-source check, posts, breaking news.
 
 == Upgrade Notice ==
+
+= 2.2.4 =
+Shows where a run stops. No setting changes.
 
 = 2.2.3 =
 Much faster grouping, for runs that still stop there. No setting changes.
