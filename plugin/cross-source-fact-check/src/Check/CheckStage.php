@@ -16,6 +16,8 @@ use Factchecker\Fetch\Tier;
 use Factchecker\Grouping\Text;
 use Factchecker\Sources\SourcePostType;
 use Factchecker\Run\RunLog;
+use Factchecker\Run\Runner;
+use Factchecker\Run\Trace;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -80,7 +82,8 @@ final class CheckStage {
 			'daily'   => $daily,
 		);
 		foreach ( self::due( $now ) as $event ) {
-			if ( microtime( true ) - $start > self::TIME_BUDGET_S ) {
+			$run_left = Runner::seconds_left();
+			if ( microtime( true ) - $start > self::TIME_BUDGET_S || ( null !== $run_left && $run_left <= 0 ) ) {
 				break;
 			}
 			$event_id    = (int) $event->id;
@@ -101,6 +104,7 @@ final class CheckStage {
 				continue;
 			}
 			--$left;
+			Trace::mark( 'checking event ' . $event_id );
 			$result = self::run_check( $event_id, $sources, $fingerprint );
 			if ( 'error' === $result['status'] ) {
 				++$summary['errors'];
