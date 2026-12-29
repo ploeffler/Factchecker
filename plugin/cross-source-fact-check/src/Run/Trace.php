@@ -18,6 +18,12 @@ final class Trace {
 	public const OPTION = 'factchecker_run_trace';
 	public const FAILED = 'factchecker_run_trace_failed';
 
+	/** Set after the server ended a run during model questions: seconds it had lived. */
+	public const MODEL_LIMIT = 'factchecker_model_limit';
+
+	/** Labels of marks set around model questions start with this. */
+	public const MODEL = 'model ';
+
 	/**
 	 * Start of the step; 0 when nothing is traced.
 	 *
@@ -68,6 +74,21 @@ final class Trace {
 	}
 
 	/**
+	 * Seconds a run may spend on model questions, or null without a limit.
+	 * After a run the server ended during them: half of what that run lived,
+	 * and none when it lived too short to tell. So the next run finishes; the
+	 * limit is forgotten after some hours.
+	 */
+	public static function model_seconds(): ?int {
+		$limit = get_transient( self::MODEL_LIMIT );
+		if ( ! is_array( $limit ) ) {
+			return null;
+		}
+		$half = (int) ( (float) ( $limit['seconds'] ?? 0 ) / 2 );
+		return $half >= 10 ? $half : 0;
+	}
+
+	/**
 	 * Keeps the marks of a step that never finished and describes the last one.
 	 *
 	 * @param string $stage Stage name.
@@ -79,6 +100,9 @@ final class Trace {
 		}
 		update_option( self::FAILED, $trace, false );
 		$last = end( $trace['marks'] );
+		if ( str_starts_with( (string) $last['label'], self::MODEL ) ) {
+			set_transient( self::MODEL_LIMIT, array( 'seconds' => (float) $last['seconds'] ), 6 * HOUR_IN_SECONDS );
+		}
 		return sprintf( ' [%s, %s s, %d MB]', $last['label'], $last['seconds'], $last['mb'] );
 	}
 }

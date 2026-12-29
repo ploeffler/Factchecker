@@ -126,14 +126,15 @@ final class PairJudge {
 	 * @param int                                                          $max      Most pairs this run.
 	 * @param int                                                          $budget   Seconds.
 	 * @param callable|null                                                $clock    Returns seconds (tests).
+	 * @param callable|null                                                $each     Gets every decision at once, and the pair's number.
 	 * @return array{decisions:array<string,bool>,error:string}
 	 */
-	public static function judge( Provider $provider, array $pairs, int $max = self::MAX_PAIRS, int $budget = self::TIME_BUDGET_S, ?callable $clock = null ): array {
+	public static function judge( Provider $provider, array $pairs, int $max = self::MAX_PAIRS, int $budget = self::TIME_BUDGET_S, ?callable $clock = null, ?callable $each = null ): array {
 		$clock     = $clock ?? static fn(): float => microtime( true );
 		$start     = $clock();
 		$decisions = array();
 		$error     = '';
-		foreach ( array_slice( $pairs, 0, max( 0, $max ) ) as [ $a, $b ] ) {
+		foreach ( array_slice( $pairs, 0, max( 0, $max ) ) as $number => [ $a, $b ] ) {
 			if ( $clock() - $start > $budget ) {
 				break;
 			}
@@ -147,7 +148,11 @@ final class PairJudge {
 			if ( null === $first || null === $second ) {
 				continue;
 			}
-			$decisions[ EventMatcher::pair_key( $a, $b ) ] = $first && $second;
+			$key               = EventMatcher::pair_key( $a, $b );
+			$decisions[ $key ] = $first && $second;
+			if ( $each ) {
+				$each( array( $key => $decisions[ $key ] ), $number + 1 );
+			}
 		}
 		return array(
 			'decisions' => $decisions,

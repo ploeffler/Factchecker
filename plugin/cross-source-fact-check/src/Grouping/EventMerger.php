@@ -185,12 +185,12 @@ final class EventMerger {
 	 * @param array<int,array<string,string>>   $heads Headline, summary and language by event id.
 	 * @return array{decisions:array<string,bool>,error:string}
 	 */
-	public static function judge( Provider $provider, array $pairs, array $heads = array() ): array {
+	public static function judge( Provider $provider, array $pairs, array $heads = array(), int $budget = self::TIME_BUDGET_S, ?callable $each = null ): array {
 		$start     = microtime( true );
 		$decisions = array();
 		$error     = '';
-		foreach ( array_slice( $pairs, 0, self::MAX_PER_RUN ) as [ $a, $b ] ) {
-			if ( microtime( true ) - $start > self::TIME_BUDGET_S ) {
+		foreach ( array_slice( $pairs, 0, self::MAX_PER_RUN ) as $number => [ $a, $b ] ) {
+			if ( microtime( true ) - $start > $budget ) {
 				break;
 			}
 			try {
@@ -204,7 +204,11 @@ final class EventMerger {
 				break;
 			}
 			if ( null !== $first && null !== $second ) {
-				$decisions[ self::key( $a, $b ) ] = $first && $second;
+				$key               = self::key( $a, $b );
+				$decisions[ $key ] = $first && $second;
+				if ( $each ) {
+					$each( array( $key => $decisions[ $key ] ), $number + 1 );
+				}
 			}
 		}
 		return array(

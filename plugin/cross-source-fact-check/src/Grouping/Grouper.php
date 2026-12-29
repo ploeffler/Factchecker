@@ -41,6 +41,13 @@ final class Grouper {
 	private static $translator = null;
 
 	/**
+	 * When the model questions of this run have to end; null without a limit.
+	 *
+	 * @var float|null
+	 */
+	private static ?float $deadline = null;
+
+	/**
 	 * Hooks the stage.
 	 */
 	public static function register(): void {
@@ -62,9 +69,11 @@ final class Grouper {
 	 */
 	public static function run(): array {
 		self::reset_translation();
-		$now      = time();
-		$window   = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
-		$articles = Store::recent_articles( $now - $window * HOUR_IN_SECONDS );
+		$limit          = Trace::model_seconds();
+		self::$deadline = null === $limit ? null : microtime( true ) + $limit;
+		$now            = time();
+		$window         = max( 6, (int) get_option( 'factchecker_group_window_hours', 48 ) );
+		$articles       = Store::recent_articles( $now - $window * HOUR_IN_SECONDS );
 		Trace::mark( 'loaded ' . count( $articles ) . ' reports' );
 		$decisions = Store::decisions();
 		$judged    = self::judge( $articles, $decisions, $now );
@@ -134,6 +143,27 @@ final class Grouper {
 	}
 
 	/**
+	 * Seconds this run may still ask the model, at most the given number.
+	 *
+	 * @param int $most Budget without a limit.
+	 */
+	private static function model_budget( int $most ): int {
+		return null === self::$deadline ? $most : max( 0, min( $most, (int) ( self::$deadline - microtime( true ) ) ) );
+	}
+
+	/**
+	 * Saves each answer at once, so a run the server ends does not ask again.
+	 *
+	 * @param string $model Model id.
+	 */
+	private static function keep( string $model ): callable {
+		return static function ( array $decision, int $number ) use ( $model ): void {
+			Store::save_decisions( $decision, $model );
+			Trace::mark( Trace::MODEL . 'answered ' . $number );
+		};
+	}
+
+	/**
 	 * Lets the configured model decide pending borderline pairs.
 	 *
 	 * @param array<int,array<string,mixed>> $articles  Articles.
@@ -149,11 +179,12 @@ final class Grouper {
 		if ( ! get_option( 'factchecker_pair_judge', true ) ) {
 			return $none;
 		}
-		$pairs = PairJudge::pending_pairs( $articles, $decisions, $now, (bool) get_option( self::CROSS_OPTION, true ) );
-		if ( ! $pairs ) {
+		$pairs  = PairJudge::pending_pairs( $articles, $decisions, $now, (bool) get_option( self::CROSS_OPTION, true ) );
+		$budget = self::model_budget( min( 600, max( 10, (int) get_option( 'factchecker_pair_budget', PairJudge::TIME_BUDGET_S ) ) ) );
+		if ( ! $pairs || ! $budget ) {
 			return $none;
 		}
-		Trace::mark( 'asking the model about ' . count( $pairs ) . ' pairs' );
+		Trace::mark( Trace::MODEL . 'asked about ' . count( $pairs ) . ' pairs' );
 		try {
 			$provider = \Factchecker\AI\Base::tiered( Registry::make(), 'routine' );
 		} catch ( AiException $e ) {
@@ -166,9 +197,10 @@ final class Grouper {
 			$provider,
 			$pairs,
 			min( 200, max( 0, (int) get_option( 'factchecker_pair_max', PairJudge::MAX_PAIRS ) ) ),
-			min( 600, max( 10, (int) get_option( 'factchecker_pair_budget', PairJudge::TIME_BUDGET_S ) ) )
+			$budget,
+			null,
+			self::keep( $provider::id() )
 		);
-		Store::save_decisions( $result['decisions'], $provider::id() );
 		return $result;
 	}
 
@@ -221,14 +253,15 @@ final class Grouper {
 	 * @return array{decisions:array<string,bool>,error:string}
 	 */
 	private static function ask_model( array $candidates, array $heads = array() ): array {
-		$none = array(
+		$none   = array(
 			'decisions' => array(),
 			'error'     => '',
 		);
-		if ( ! $candidates ) {
+		$budget = self::model_budget( EventMerger::TIME_BUDGET_S );
+		if ( ! $candidates || ! $budget ) {
 			return $none;
 		}
-		Trace::mark( 'asking the model about ' . count( $candidates ) . ' event pairs' );
+		Trace::mark( Trace::MODEL . 'asked about ' . count( $candidates ) . ' event pairs' );
 		try {
 			$provider = \Factchecker\AI\Base::tiered( Registry::make(), 'routine' );
 		} catch ( AiException $e ) {
@@ -237,8 +270,7 @@ final class Grouper {
 				'error'     => $e->getMessage(),
 			);
 		}
-		$result = EventMerger::judge( $provider, $candidates, $heads );
-		Store::save_decisions( $result['decisions'], $provider::id() );
+		$result = EventMerger::judge( $provider, $candidates, $heads, $budget, self::keep( $provider::id() ) );
 		return $result;
 	}
 
@@ -269,7 +301,7 @@ final class Grouper {
 				return $kept;
 			}
 		}
-		self::$translator = self::$translator ?? \Factchecker\Breaking\Headline::translator( $target, self::TRANSLATIONS_PER_RUN, self::$translated );
+		self::$translator = self::$translator ?? \Factchecker\Breaking\Headline::translator( $target, self::model_budget( 1 ) > 0 ? self::TRANSLATIONS_PER_RUN : 0, self::$translated );
 		$result           = \Factchecker\Breaking\Headline::localized( $group, $target, $oldest, self::$translator );
 		return $result['title'];
 	}
