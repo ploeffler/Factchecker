@@ -62,7 +62,9 @@ final class Runner {
 				 */
 				try {
 					update_option( self::CURRENT, $stage, false );
+					Trace::start( $stage );
 					do_action( 'factchecker_stage_' . $stage, $trigger );
+					Trace::mark( 'done' );
 					delete_option( self::CURRENT );
 				} catch ( \Throwable $error ) {
 					// A stage that dies before writing its summary still leaves a row in the run history.
@@ -112,7 +114,7 @@ final class Runner {
 		delete_option( self::CURRENT );
 		RunLog::record(
 			$stage,
-			array( 'error' => '' !== $reason ? $reason : __( 'The run stopped during this step without a message, probably because of a time or memory limit of the server.', 'cross-source-fact-check' ) )
+			array( 'error' => ( '' !== $reason ? mb_substr( $reason, 0, 200 ) : __( 'The run stopped during this step without a message, probably because of a time or memory limit of the server.', 'cross-source-fact-check' ) ) . Trace::failed( $stage ) )
 		);
 	}
 
